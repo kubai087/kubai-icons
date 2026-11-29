@@ -35,9 +35,10 @@ describe('kubai-icons/line', () => {
     expect(lock.name).toBe(layeredLock.name);
   });
 
+  // re-imports the whole set, which takes longer than the default limit on a slow runner
   it('stays in step with the skill it was drawn with', () => {
     expect(() => execFileSync('node', ['tools/line-import.mjs', '--check'], { cwd: root, stdio: 'pipe' })).not.toThrow();
-  });
+  }, 180000);
 
   it('draws every icon exactly as the skill does, in every variant at every kept stroke', () => {
     // The package redraws icons from the imported layers; the skill is where they were checked.
