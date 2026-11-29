@@ -4,8 +4,9 @@
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
 import { keyBox, gapOf, circ, slash } from '../kit.mjs';
 import { off, offFill, notched } from '../variants.mjs';
-import { fitEnds } from '../ends.mjs';
+import { fitEnds, flatten, distance } from '../ends.mjs';
 import INTERFACE from './interface.mjs';
+import { tidy, tidied } from '../tidy.mjs';
 
 // Corner marks, drawn about their centre (x, y): kit.mjs's badge marks (plus, minus, check, x in
 // an 8 box) and a few more for objects that carry a small sign (a dot, a magnifier, an
@@ -76,11 +77,11 @@ export const MARK_FX = {
   plus: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true },
   x: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true },
   check: { t: 'draw', on: ['badge'] },
-  minus: { t: 'keys', on: ['badge'], oBadge: true, sx: [0.2], ms: 260 },
+  minus: { t: 'draw', on: ['badge'] },
   dot: { t: 'beat', on: ['badge'], oBadge: true, amp: 0.22 },
   search: { t: 'orbit', on: ['badge', 'badge1'], R: 0.9 },
-  alert: { t: 'wiggle', on: ['badge', 'badge1'], oBadge: true, deg: 12, hz: 4 },
-  lock: { t: 'keys', on: ['badge1'], y: [-1, 0.3], ms: 260 }
+  alert: { t: 'shake', on: ['badge', 'badge1'], x: 0.8 },
+  lock: { t: 'keys', on: ['badge1'], y: [-1, 0], ms: 260 }
 };
 
 // An envelope as mail in icons.mjs, in the box x, y, w, hh (outer edges): the outline and the
@@ -122,7 +123,8 @@ function bellParts(g) {
 }
 // Ring tabs and cover of a bound book (notebook in files.mjs).
 const cover = (g) => shell(g.box(6, 2, 14, 20, 3.5), { n: 'cover', role: P });
-const rings = (g, ys = [7, 12, 17]) => line(ys.map((y) => g.span(4, y, 8, y)).join(''), { n: 'rings', role: S });
+// each ring ends on the cover's centre line
+const rings = (g, ys = [7, 12, 17]) => line(ys.map((y) => g.seg(4 + g.h, y, 6 + g.h, y)).join(''), { n: 'rings', role: S });
 
 // Copies of icons.mjs's mail and message-square, the bases of their variants here.
 // The flap: an arc from the middles of the two top corners, sagging by sag; also its centre and
@@ -205,12 +207,39 @@ function tray(g, y0 = 10, sy = 13) {
 const trayArea = (g, y0 = 10) => [{ n: 'tray', d: g.rr(2 + g.h, y0, 20 - g.s, 21 - g.h - y0, [0, 0, 3.75 - g.h, 3.75 - g.h]) }];
 const BELL = { label: '通知', key: 'square', draw: (g) => bellParts(g) };
 // A mark at the bell's top right (where Lucide puts it), clear of the clapper.
+// The body's right side stands on the rim below the mark: what is left of it under the mark's
+// clear band is a stub, at any stroke, so the side goes up to the rim.
 const bellMark = (mark, label) => ({
-  ...notch(corner(BELL, mark, { label, at: [18, 6] })),
+  ...tidy(notch(corner(BELL, mark, { label, at: [18, 6] })), { hook: 5 }),
   allow: { keyline: '角标在右上角伸出方框一点，铃身不缩小' },
   fx: [{ t: 'wiggle', on: ['body', 'rim', 'clapper'], o: [12, 3], deg: 6 }, MARK_FX[mark]]
 });
-const mailMark = (mark, label, o = {}) => ({ ...notch(corner(MAIL, mark, { label, ...o }), o.at ? undefined : flapClear), fx: MARK_FX[mark] });
+// Line variants of a mail with a mark: the whole flap is kept. Where the mark (a plus, an x)
+// reaches up towards the flap's right arm, the flap sags a little less, just enough to pass the
+// mark at the clear space of GUIDE.md §3.1.
+const shallowFlap = (v) => ({
+  ...v,
+  draw(g, ctx) {
+    const L = v.draw(g, ctx);
+    if (ctx?.variant === 'fill') return L;
+    const ink = flatten(L.filter((l) => l.part === 'badge').map((l) => l.d).join('')), clear = g.s + gapOf(g.s) + 0.15;
+    const clears = (d) => flatten(d).every((poly) => poly.every((p) => distance(p, ink) >= clear));
+    let sag = 6 - g.h * 0.6;
+    while (sag > 3 && !clears(mailFlap(g, sag).d)) sag -= 0.05;
+    return L.map((l) => (l.n === 'flap' ? { ...l, d: mailFlap(g, sag).d } : l));
+  }
+});
+// Where the flap would still be split, only the arm from the left shoulder is kept, as in the
+// fill (flapClear); the other arm would hang from the top-right corner like an arrowhead.
+const leftFlap = (v) => ({
+  ...v,
+  draw(g, ctx) {
+    const L = v.draw(g, ctx);
+    if (ctx?.variant === 'fill') return L;
+    return L.map((l) => { const p = l.n === 'flap' ? l.d.split(/(?=M)/) : []; return p.length > 1 ? { ...l, d: p.at(-1) } : l; });
+  }
+});
+const mailMark = (mark, label, o = {}) => ({ ...leftFlap(tidy(notch(shallowFlap(corner(MAIL, mark, { label, ...o })), o.at ? undefined : flapClear))), fx: MARK_FX[mark] });
 
 const SET = {
   'mail-open': {
@@ -359,7 +388,8 @@ const SET = {
     draw(g) {
       const { h } = g;
       return [
-        line(cup(5, 14, 9, 19, 2), { n: 'grip', role: S }),
+        // the right leg ends on the centre line of the horn's slanted lower edge
+        line(`M5 14V17A2 2 0 0 0 7 19A2 2 0 0 0 9 17V${n(14 + (5 - h) / (14 - h))}`, { n: 'grip', role: S }),
         shell(g.polygon([[2 + h, 8], [8, 8], [22 - h, 3 + h], [22 - h, 19 - h], [8, 14], [2 + h, 14]], [1.8, 0.6, 1.2, 1.2, 0.6, 1.8]), { n: 'horn', role: P })
       ];
     },
@@ -571,7 +601,8 @@ const SET = {
     draw(g) {
       return [{ ...bubble(g), role: S }, line(g.span(12, 7.75, 12, 11.75), { n: 'bar', role: P, on: 'bubble' }), solid(g.dot(12, 14.75, 0.85 - (g.s - 2) * 0.3), { n: 'dot', role: P, on: 'bubble' })];
     },
-    fx: { t: 'wiggle', on: ['bar', 'dot'], o: [12, 16], deg: 12, hz: 3 }
+    // 警告: the mark shakes, like every warning mark in the set
+    fx: { t: 'shake', on: ['bar', 'dot'], x: 0.8 }
   },
   'message-circle-plus': {
     label: '发起聊天', key: 'circle',
@@ -788,7 +819,133 @@ const SET = {
   }
 };
 
-export default {
+// The reply arrow of message-circle-reply fitted to message-square's bubble, whose inside is
+// lower: the shaft on y 11 and the bend down on x 16 (whole pixels), the head's arms 2.5 long, so
+// it keeps a clear space from the top and the bottom. At heavy weights it shrinks about the shaft;
+// in the fill the head is knocked out whole.
+function replyArrow(g, ctx) {
+  const k = 1 - Math.max(0, g.s - 2) * 0.4, Pt = ([x, y]) => [11.5 + (x - 11.5) * k, 11 + (y - 11) * k], r = 2.5 * k;
+  const t = Pt([7, 11]), a = Pt([9.5, 8.5]), b = Pt([9.5, 13.5]), e = Pt([13.5, 11]), f = Pt([16, 13.5]), z = Pt([16, 15]);
+  const arrow = `M${g.pt(...t)}H${n(e[0])}A${n(r)} ${n(r)} 0 0 1 ${g.pt(...f)}V${n(z[1])}` + g.pl([a, t, b]);
+  return [
+    line(arrow, { n: 'reply', role: P, on: 'bubble' }),
+    ...(ctx?.variant === 'fill' ? [solid(g.pl([t, a, [a[0] + g.h, a[1]], [b[0] + g.h, b[1]], b], true), { n: 'head', role: P, on: 'bubble' })] : [])
+  ];
+}
+// A card with a person cropped by its bottom edge (contact's portrait): the head at hy and the
+// shoulders an arc about (cx, cy) whose ends run into the bottom edge yb (outer). Filled, the
+// shoulders are a dome cut out a stroke above the bottom edge (cut through it, they would meet the
+// card's rounded corners in thin wedges), and the head keeps a stroke clear of them.
+// On a narrow card the dome is kept within wmax of the middle, off the corners' rounding.
+function cardPerson(g, ctx, { cx = 12, hy, R, cy, r, yb, on, wmax = Infinity }) {
+  const { h, s } = g, fill = ctx?.variant === 'fill', y = yb - h, a = (Math.asin(Math.min(1, (y - cy) / r)) * 180) / Math.PI;
+  const yd = yb - s, w = Math.min(wmax, Math.sqrt((r + h) ** 2 - (yd - cy) ** 2)), Rd = Math.hypot(w, cy - yd);
+  const head = fill ? Math.min(hy, cy - Rd - s - R) : hy;
+  return [
+    shell(g.ring(cx, head, R), { n: 'head', role: S, on }),
+    fill ? solid(`M${n(cx - w)} ${n(yd)}A${n(Rd)} ${n(Rd)} 0 0 1 ${n(cx + w)} ${n(yd)}Z`, { n: 'body', role: S, on }) : line(g.arc(cx, cy, r, 180 - a, 360 + a), { n: 'body', role: S, on })
+  ];
+}
+
+Object.assign(SET, {
+  'contact-round': {
+    label: '联系人卡片', key: 'portrait',
+    plan: '主体：竖放的卡片；辅助：人像（头和肩，肩线接到卡片底边）和上沿的两个挂扣',
+    weights: { [P]: 0.6, [S]: 0.4 },
+    draw(g, ctx) {
+      const { h } = g;
+      return [
+        shell(g.box(4, 4, 16, 18, 3.5), { n: 'card', role: P }),
+        // the tabs end on the card's top centre line; the shoulders end on the straight part of its
+        // bottom edge, clear of the rounded corners, so no end pokes through the card
+        line(g.seg(8, 2 + h, 8, 4 + h) + g.seg(16, 2 + h, 16, 4 + h), { n: 'tabs', role: S }),
+        ...cardPerson(g, ctx, { hy: 10.75 + Math.max(0, g.s - 2) * 0.5, R: 3.25 - (g.s - 2) * 0.5, cy: 23, r: 4.75, yb: 22, on: 'card', wmax: 4.5 })
+      ];
+    },
+    // The person on the card pops up and settles.
+    fx: { t: 'bounce', on: ['head', 'body'], o: [12, 21], amp: 0.9 }
+  },
+  'message-square-reply': {
+    label: '回复消息', key: 'landscape',
+    light: ['reply', 'head'],
+    plan: '主体：回复箭头（与圆形的回复消息相同）；辅助：对话框（与留言相同）',
+    weights: { [P]: 0.25, [S]: 0.75 },
+    draw(g, ctx) { return [{ ...bubble(g), role: S }, ...replyArrow(g, ctx)]; },
+    // The arrow goes back the way it points.
+    fx: { t: 'keys', on: ['reply', 'head'], x: [-1, 0.2] }
+  },
+  'message-square-code': {
+    label: '代码消息', key: 'landscape',
+    ends: 'in',
+    light: ['left', 'right'],
+    plan: '主体：对话框（与留言相同）；细节：里面一对尖括号（与代码（方形）相同）',
+    weights: { [P]: 0.72, [D]: 0.28 },
+    draw(g, ctx) {
+      // the tips keep a clear space from the sides and the open ends from each other; filled, a
+      // stroke of ink instead
+      // (as square-code); at heavy weights they are shorter, a clear space under the bubble's top
+      const { s, clear } = g, fill = ctx?.variant === 'fill', v = 3.5 - Math.max(0, s - 2);
+      const tip = 3 + 1.5 * s + (fill ? 0.6 : clear), end = 12 - (fill ? s : (clear + s) / 2);
+      return [
+        bubble(g),
+        line(g.pl([[end, 12 - v], [tip, 12], [end, 12 + v]]), { n: 'left', role: D, on: 'bubble' }),
+        line(g.pl([[24 - end, 12 - v], [24 - tip, 12], [24 - end, 12 + v]]), { n: 'right', role: D, on: 'bubble' })
+      ];
+    },
+    // The brackets open out and close again.
+    fx: [{ t: 'keys', on: ['left'], x: [-0.8, 0.2], ms: 300 }, { t: 'keys', on: ['right'], x: [0.8, -0.2], ms: 300 }]
+  },
+  'bot-message-square': {
+    label: '机器人消息', key: 'live',
+    nudge: [0, -1], // the head is heavy and the antenna light: drawn 1 higher
+    plan: '主体：机器人的头，也是对话框（与留言相同的尾角）和顶上的天线（竖线和实心圆点，与机器人相同，与头相连）；细节：两只眼睛（短竖线）',
+    weights: { [P]: 0.84, [D]: 0.16 },
+    draw(g) {
+      return [
+        line(g.seg(12, 3.5, 12, 6), { n: 'antenna', role: P, part: 'bot' }),
+        solid(g.circ(12, 2.5, 1.5), { n: 'tip', role: P, part: 'bot' }),
+        shell(g.box(2, 6, 20, 15, [4.5, 4.5, 4.5, 1]), { n: 'bubble', role: P, part: 'bot' }),
+        line(g.seg(9, 12, 9, 15) + g.seg(15, 12, 15, 15), { n: 'eyes', role: D, on: 'bubble' })
+      ];
+    },
+    // The bot blinks.
+    fx: { t: 'keys', on: ['eyes'], o: [12, 13.5], sy: [0.1, 1, 0.1], ms: 420 }
+  },
+  'phone-log': {
+    ...phoneWith('通话记录', '三行记录（短横线，落在听筒弧线以内的空处）', (g) => g.seg(14, 3, 20.5, 3) + g.seg(15, 7, 20.5, 7) + g.seg(17.5, 11, 20.5, 11), { t: 'draw', on: ['mark'] })
+  },
+  'message-square-diff': {
+    label: '变更消息', key: 'landscape',
+    plan: '主体：加号在上、减号在下（与文件对比相同，表示增删）；辅助：对话框（与留言相同）',
+    weights: { [P]: 0.22, [S]: 0.78 },
+    draw(g, ctx) {
+      // the marks keep a clear space from the bubble and from each other, growing shorter with
+      // the weight; fill: the minus moves down so a stroke of bubble stays between the two holes
+      const { s, h } = g, a = 2.5 - Math.max(0, s - 2), T = 5.5 + s, b = T + 2 * a, y = Math.max(15, b + (ctx?.variant === 'fill' ? s : g.clear) + h);
+      return [
+        { ...bubble(g), role: S },
+        line(g.span(12, T, 12, b) + g.span(12 - a, T + a, 12 + a, T + a), { n: 'plus', role: P, on: 'bubble' }),
+        line(g.span(12 - a, y, 12 + a, y), { n: 'minus', role: P, on: 'bubble' })
+      ];
+    },
+    // 变更: the plus and the minus are written in turn
+    fx: { t: 'draw', on: ['plus', 'minus'] }
+  },
+  'message-square-share': {
+    ...notch(corner(BUBBLE, { draw: (g, x, y) => [line(g.seg(x - 2, y + 2, x + 2, y - 2) + g.pl([[x - 0.5, y - 2], [x + 2, y - 2], [x + 2, y + 0.5]]))], reach: (g) => 2.83 + g.h }, { label: '分享消息', at: [18, 6] })),
+    allow: { keyline: '分享箭头从对话框的右上角伸出去，高出对话框上沿' },
+    // 分享: the arrow leaves the bubble's corner and settles back
+    fx: { t: 'keys', on: ['badge'], x: [0.8, -0.2], y: [-0.8, 0.2], ms: 300 }
+  },
+  'mail-question-mark': {
+    // a question mark: a hook (three quarters of a circle) and a dot below it, about the badge's centre
+    ...leftFlap(tidy(notch(corner(MAIL, { draw: (g, x, y) => [line(g.arc(x, y - 2.1, 1.65, 195, 450)), solid(g.dot(x, y + 3.5, 0.85))], reach: () => 4.5 }, { label: '邮件疑问', at: [18, 15.5] }), flapClear))),
+    // 疑问: the question mark tilts on its dot, as if puzzled, and rights itself
+    fx: { t: 'wiggle', on: ['badge', 'badge1'], o: [18, 19], deg: 12, hz: 2.4 }
+  }
+});
+
+export default tidied({
   ...SET,
   'megaphone-off': off({ ...slash(SET.megaphone, { label: '关闭广播' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'megaphone', { t: 'keys', on: ['horn', 'grip'], o: [12, 12], s: [0.88], ms: 240 }),
   forward: {
@@ -797,4 +954,4 @@ export default {
     plan: '主体：向右的箭头（回复左右翻转），杆向左后弯下',
     fx: { t: 'keys', on: 'all', x: [1.3, -0.3] }
   }
-};
+});

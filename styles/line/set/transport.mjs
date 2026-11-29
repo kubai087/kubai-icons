@@ -4,6 +4,19 @@
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
 import { slash, badge } from '../kit.mjs';
 import { off, notched } from '../variants.mjs';
+import { lineFix } from './devices.mjs';
+import { tidy } from '../tidy.mjs';
+import { flatten } from '../ends.mjs';
+
+// Where a vertical line at x crosses a path lowest (a strut meeting a rounded bottom edge).
+function lowAt(d, x) {
+  let y = -Infinity;
+  for (const P of flatten(d)) for (let k = 1; k < P.length; k++) {
+    const [a, b] = [P[k - 1], P[k]];
+    if (a[0] !== b[0] && (a[0] - x) * (b[0] - x) <= 0) y = Math.max(y, a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]));
+  }
+  return y;
+}
 
 // --- Shared parts ----------------------------------------------------------------------------
 // Road vehicles seen from the side (car, taxi, bus, truck): one wheel, ring R 3 centred on the
@@ -90,6 +103,7 @@ function plane(g, cx, cy, deg, k) {
   return g.polygon(pts, all.map((p) => p[2]));
 }
 
+
 const set = {
   car: {
     label: '汽车', key: 'landscape',
@@ -157,8 +171,8 @@ const set = {
         ...wheels(g)
       ];
     },
-    // 公交到站: the bus pulls in and settles
-    fx: { t: 'keys', on: 'all', x: [-1.2, 0.3], ms: 320 }
+    // 公交到站: the bus pulls forward, the way every side-view vehicle drives, and settles
+    fx: { t: 'keys', on: 'all', x: [1.2, -0.3], ms: 320 }
   },
   truck: {
     label: '货车', key: 'landscape',
@@ -269,7 +283,7 @@ const set = {
     draw(g) {
       return [
         ...bikeWheels(g),
-        line(g.seg(BX[0], BY, 12, 10.6) + g.seg(BX[1], BY, 15.3, 4) + g.span(12.5, 4, 16.5, 4), { n: 'frame', role: S, part: 'bike' }),
+        line(g.seg(BX[0], BY, 12, 10.6) + g.seg(BX[1], BY, 15.3, 4) + g.seg(12.5 + g.h, 4, 15.3, 4), { n: 'frame', role: S, part: 'bike' }),
         line(g.seg(3, 8, 10.3, 8), { n: 'seat', role: P, part: 'bike' }),
         shell(g.polygon([[9.5, 6], [15.5, 6], [12.8, 11], [11.5, 11]], [1.2, 1.2, 1, 1]), { n: 'tank', role: P, part: 'bike' })
       ];
@@ -563,8 +577,9 @@ Object.assign(set, {
       ];
     },
     light: ['spokes', 'hub'],
-    // 掌舵: the wheel turns an eighth of a turn, landing on itself
-    fx: { t: 'rotate', on: 'all', o: [12, 12], deg: 45 }
+    // 掌舵: the wheel turns a quarter turn, landing on itself (the two spokes through the hub
+    // repeat only every quarter)
+    fx: { t: 'rotate', on: 'all', o: [12, 12], deg: 90 }
   },
   'traffic-cone': {
     anchor: 'base',
@@ -627,9 +642,15 @@ Object.assign(set, {
 // Variants made by rule (kit.mjs) on the charger.
 const base = (k) => ({ ...set[k], name: k });
 Object.assign(set, {
-  'ev-charger-off': { ...off(slash(base('ev-charger'), { label: '充电桩停用' }), 'ev-charger', { t: 'keys', on: ['bolt'], o: [9, 12], s: [0.6], ms: 240 }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } },
+  // the bolt's top end lies in the slash's band: it starts a little lower, so its round end does not
+  // show past the band as a scrap
+  'ev-charger-off': { ...off(slash(lineFix(base('ev-charger'), (L) => L.map((l) => {
+    if (l.n !== 'bolt') return l;
+    const [a, b, ...rest] = l.d.match(/-?[\d.]+ -?[\d.]+/g).map((p) => p.split(' ').map(Number)), t = 0.4 / Math.hypot(b[0] - a[0], b[1] - a[1]);
+    return { ...l, d: 'M' + [[a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], b, ...rest].map((p) => p.map(n).join(' ')).join('L') };
+  })), { label: '充电桩停用' }), 'ev-charger', { t: 'keys', on: ['bolt'], o: [9, 12], s: [0.6], ms: 240 }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } },
   // fill: the bolt moves up and left, keeping a stroke of ink between it and the badge's notch
-  'ev-charger-check': { ...notched(badge(base('ev-charger'), 'check', { label: '充电完成', drop: ['cable', 'plug'] }), (L) => L.map((l) => (l.n === 'bolt' ? { ...l, tf: 'translate(-1 -1.5)' } : l))), fx: { t: 'draw', on: ['badge'] } }
+  'ev-charger-check': { ...tidy(notched(badge(base('ev-charger'), 'check', { label: '充电完成', drop: ['cable', 'plug'] }), (L) => L.map((l) => (l.n === 'bolt' ? { ...l, tf: 'translate(-1 -1.5)' } : l)))), fx: { t: 'draw', on: ['badge'] } }
 });
 
 // --- Work vehicles, cargo and car care --------------------------------------------------------
@@ -649,8 +670,8 @@ Object.assign(set, {
       ];
     },
     allow: { keyline: '顶篷高出横向参考线 3，同出租车的顶灯' },
-    // 露营: the roof pops up and settles
-    fx: { t: 'keys', on: ['roof'], o: [8.5, 5], sy: [1.25, 0.95], ms: 320 }
+    // 露营: the roof pops up and settles; the path is rewritten, so the stroke keeps its width
+    fx: { t: 'keys', on: ['roof'], o: [8.5, 5], gy: [1.25, 0.95], ms: 320 }
   },
   'fire-truck': {
     anchor: 'base',
@@ -659,7 +680,7 @@ Object.assign(set, {
     weights: { [P]: 0.5, [S]: 0.4, [D]: 0.1 },
     draw(g, ctx) {
       const { h } = g, y = Math.max(2, 1 + h);
-      return [line(g.span(2, y, 13, y) + [5, 8, 11].map((x) => g.seg(x, y, x, 4 + h)).join(''), { n: 'ladder', role: S }), ...set.truck.draw(g, ctx)];
+      return [line(g.span(2, y, 14, y) + [5, 8, 11].map((x) => g.seg(x, y, x, 4 + h)).join(''), { n: 'ladder', role: S }), ...set.truck.draw(g, ctx)];
     },
     allow: { keyline: '云梯高出横向参考线 3，同出租车的顶灯' },
     // 出警: the ladder lifts and the truck pulls out
@@ -725,8 +746,9 @@ Object.assign(set, {
       ];
     },
     light: ['drop'],
-    // 滴油: the drop falls from the spout
-    fx: { t: 'keys', on: ['drop'], y: [2, 0], ms: 420 }
+    // 滴油: the drop falls on and fades; unseen, it goes back up under the spout and falls into
+    // place as it fades in
+    fx: { t: 'keys', on: ['drop'], y: [2.5, -6], a: [0, 0], ms: 420 }
   },
   'cable-car': {
     label: '缆车', key: 'live',
@@ -756,13 +778,16 @@ Object.assign(set, {
     draw(g) {
       const { h } = g;
       return [
-        line(`M4 10V5A1 1 0 0 1 5 4H10L12 ${n(10 + h)}` + g.seg(13 - h, 13, 17, 13) + g.seg(17, 3 + h, 17, 21) + g.seg(17, 21, 22 - h, 21), { n: 'mast', role: S }),
+        line(`M4 10V5A1 1 0 0 1 5 4H10L12 ${n(10 + h)}` + g.seg(13 - h, 13, 17, 13), { n: 'mast', role: S }),
+        line(g.seg(17, 3 + h, 17, 21), { n: 'rail', role: S }),
+        line(g.seg(17, 21, 22 - h, 21), { n: 'forks', role: S }),
         shell(g.box(2, 10, 11, 7, 2), { n: 'body', role: P }),
         solid(g.circ(5.5, 19, 2.5) + g.circ(10.5, 19, 2.5), { n: 'wheels', role: S })
       ];
     },
-    // 叉起: the forks lift and set down
-    fx: { t: 'keys', on: ['mast'], y: [-1.5, 0.3], ms: 360 }
+    // 叉起: the forks ride up the mast and set down; the guard stays put, and the mast's foot
+    // stays on the forks (reshaped from its top, so its stroke keeps its width)
+    fx: [{ t: 'keys', on: ['forks'], y: [-3, 0.3], ms: 380 }, { t: 'keys', on: ['rail'], o: [17, 4], gy: [14 / 17, 17.3 / 17], ms: 380 }]
   },
   tractor: {
     anchor: 'base',
@@ -787,11 +812,11 @@ Object.assign(set, {
     plan: '主体：机舱（圆角矩形）；辅助：顶上的旋翼和桅杆、向右的尾梁和尾桨、下面的起落架',
     weights: { [P]: 0.42, [S]: 0.58 },
     draw(g) {
-      const { h } = g;
+      const { h } = g, cabin = g.box(3, 8, 12, 9, 4);
       return [
         line(g.span(2, 4, 18, 4) + g.seg(9, 4, 9, 8 + h), { n: 'rotor', role: S }),
-        line(g.seg(15 - h, 12, 21, 12) + g.seg(21, 9, 21, 15) + g.seg(6, 16 - h, 6, 20) + g.seg(11, 16 - h, 11, 20) + g.span(3, 20, 15, 20), { n: 'frame', role: S }),
-        shell(g.box(3, 8, 12, 9, 4), { n: 'cabin', role: P })
+        line(g.seg(15 - h, 12, 21, 12) + g.seg(21, 9, 21, 15) + g.seg(6, lowAt(cabin, 6), 6, 20) + g.seg(11, lowAt(cabin, 11), 11, 20) + g.span(3, 20, 15, 20), { n: 'frame', role: S }),
+        shell(cabin, { n: 'cabin', role: P })
       ];
     },
     // 起飞: the rotor spins and the helicopter lifts
@@ -899,5 +924,14 @@ Object.assign(set, {
     fx: { t: 'keys', on: 'all', x: [1.2, -0.3], ms: 340 }
   }
 });
+
+// --- Tyres, engines and the forecourt ---------------------------------------------------------
+Object.assign(set, {});
+
+// --- Work, rail and cargo ---------------------------------------------------------------------
+Object.assign(set, {});
+
+// --- Modern trains ----------------------------------------------------------------------------
+Object.assign(set, {});
 
 export default set;

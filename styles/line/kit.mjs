@@ -406,9 +406,159 @@ export function mixTone(color, share, bg = '#FFFFFF') {
   return `color-mix(in srgb, ${color} ${Math.round(share * 100)}%, ${bg})`;
 }
 
+// A path as segments: { k: 'L' | 'C' | 'A', a, b, ... } per subpath, with closed subpaths marked.
+function segmentsOf(d) {
+  if (/[a-z]/.test(d.replace(/e-?\d/g, ''))) return null; // relative commands are not read here
+  const t = d.match(/[MLHVCAZ]|-?\d*\.?\d+(?:e-?\d+)?/g) || [], subs = [];
+  let i = 0, c = '', x = 0, y = 0, x0 = 0, y0 = 0, cur = null;
+  const num = () => +t[i++];
+  while (i < t.length) {
+    if (/[A-Z]/.test(t[i])) c = t[i++];
+    if (c === 'M') { x = x0 = num(); y = y0 = num(); cur = { segs: [], closed: false }; subs.push(cur); c = 'L'; }
+    else if (c === 'L' || c === 'H' || c === 'V') {
+      const b = c === 'L' ? [num(), num()] : c === 'H' ? [num(), y] : [x, num()];
+      cur.segs.push({ k: 'L', a: [x, y], b }); [x, y] = b;
+    } else if (c === 'C') { const q = [num(), num(), num(), num(), num(), num()]; cur.segs.push({ k: 'C', a: [x, y], c1: q.slice(0, 2), c2: q.slice(2, 4), b: q.slice(4) }); [x, y] = q.slice(4); }
+    else if (c === 'A') {
+      // the centre form of an elliptical arc (SVG 1.1, F.6.5)
+      let [rx, ry, rot, large, sweep, bx, by] = [num(), num(), num(), num(), num(), num(), num()];
+      const ph = (rot * Math.PI) / 180, cs = Math.cos(ph), sn = Math.sin(ph);
+      const dx = (x - bx) / 2, dy = (y - by) / 2, x1 = cs * dx + sn * dy, y1 = -sn * dx + cs * dy;
+      rx = Math.abs(rx); ry = Math.abs(ry);
+      const lam = (x1 * x1) / (rx * rx) + (y1 * y1) / (ry * ry);
+      if (lam > 1) { rx *= Math.sqrt(lam); ry *= Math.sqrt(lam); }
+      const num2 = rx * rx * ry * ry - rx * rx * y1 * y1 - ry * ry * x1 * x1, den = rx * rx * y1 * y1 + ry * ry * x1 * x1;
+      const co = (large === sweep ? -1 : 1) * Math.sqrt(Math.max(0, num2 / (den || 1e-12)));
+      const cxp = (co * rx * y1) / ry, cyp = (-co * ry * x1) / rx;
+      const ox = cs * cxp - sn * cyp + (x + bx) / 2, oy = sn * cxp + cs * cyp + (y + by) / 2;
+      const ang = (ux, uy, vx, vy) => Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy);
+      const t1 = ang(1, 0, (x1 - cxp) / rx, (y1 - cyp) / ry);
+      let dt = ang((x1 - cxp) / rx, (y1 - cyp) / ry, (-x1 - cxp) / rx, (-y1 - cyp) / ry);
+      if (!sweep && dt > 0) dt -= 2 * Math.PI; else if (sweep && dt < 0) dt += 2 * Math.PI;
+      cur.segs.push({ k: 'A', a: [x, y], b: [bx, by], o: [ox, oy], rx, ry, rot, ph, t1, dt }); [x, y] = [bx, by];
+    } else if (c === 'Z') { if (Math.hypot(x - x0, y - y0) > 1e-6) cur.segs.push({ k: 'L', a: [x, y], b: [x0, y0] }); cur.closed = true; [x, y] = [x0, y0]; }
+    else i++;
+  }
+  return subs;
+}
+const lerp2 = (p, q, u) => [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u];
+function segAt(sg, u) {
+  if (sg.k === 'L') return lerp2(sg.a, sg.b, u);
+  if (sg.k === 'A') { const t = sg.t1 + sg.dt * u, c = Math.cos(sg.ph), sn = Math.sin(sg.ph); return [sg.o[0] + sg.rx * Math.cos(t) * c - sg.ry * Math.sin(t) * sn, sg.o[1] + sg.rx * Math.cos(t) * sn + sg.ry * Math.sin(t) * c]; }
+  const p = lerp2(sg.a, sg.c1, u), q = lerp2(sg.c1, sg.c2, u), w = lerp2(sg.c2, sg.b, u);
+  return lerp2(lerp2(p, q, u), lerp2(q, w, u), u);
+}
+function segLen(sg, u0 = 0, u1 = 1) {
+  let L = 0, p = segAt(sg, u0);
+  for (let j = 1; j <= 16; j++) { const q = segAt(sg, u0 + ((u1 - u0) * j) / 16); L += Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; }
+  return L;
+}
+function segPiece(sg, u, v) {
+  const pt = (p) => `${n(p[0])} ${n(p[1])}`;
+  if (sg.k === 'L') return `L${pt(segAt(sg, v))}`;
+  if (sg.k === 'A') return `A${n(sg.rx)} ${n(sg.ry)} ${n(sg.rot)} ${Math.abs(sg.dt * (v - u)) > Math.PI ? 1 : 0} ${sg.dt > 0 ? 1 : 0} ${pt(segAt(sg, v))}`;
+  const st = [sg.a, sg.c1, sg.c2, sg.b];
+  const at = (u1, u2, u3) => { const r1 = [lerp2(st[0], st[1], u1), lerp2(st[1], st[2], u1), lerp2(st[2], st[3], u1)]; const r2 = [lerp2(r1[0], r1[1], u2), lerp2(r1[1], r1[2], u2)]; return lerp2(r2[0], r2[1], u3); };
+  return `C${pt(at(u, u, v))} ${pt(at(u, v, v))} ${pt(segAt(sg, v))}`;
+}
+/**
+ * A stroked path cut back around a badge the way Lucide cuts a shape for a corner mark: the part
+ * where `near(point)` holds is removed, so the path keeps a clear gap to the mark; where a cut end
+ * leaves only a short hook of a corner curve (under `hook` long), that hook goes too, so each end is
+ * a round cap on a straight run or on a good length of curve; scraps shorter than `min` go.
+ * Returns null when the path stays clear of the mark.
+ */
+export function trimForBadge(d, near, { hook = 2.5, min = 1.5 } = {}) {
+  const subs = segmentsOf(d);
+  if (!subs) return null;
+  let hit = false;
+  const pieces = [];
+  for (const sub of subs) {
+    const from = pieces.length;
+    // the stretches of each segment clear of the mark, as [u0, u1]
+    const runs = sub.segs.map((sg) => {
+      const N = 64, out = [];
+      let start = near(segAt(sg, 0)) ? null : 0;
+      for (let j = 1; j <= N; j++) {
+        let u0 = (j - 1) / N, u1 = j / N;
+        const i0 = near(segAt(sg, u0)), i1 = near(segAt(sg, u1));
+        if (i0 === i1) continue;
+        hit = true;
+        for (let m = 0; m < 30; m++) { const um = (u0 + u1) / 2; if (near(segAt(sg, um)) === i0) u0 = um; else u1 = um; }
+        const u = (u0 + u1) / 2;
+        if (i0) start = u; else { out.push([start, u]); start = null; }
+      }
+      if (start !== null) out.push([start, 1]);
+      else if (!out.length) hit = true;
+      return out;
+    });
+    // chain the stretches: one ending at u = 1 runs on into the next segment's starting at 0
+    let cur = null;
+    sub.segs.forEach((sg, k) => runs[k].forEach(([u0, u1]) => {
+      const r = { sg, k, u0, u1 }, last = cur?.at(-1);
+      if (last && last.u1 > 1 - 1e-9 && u0 < 1e-9 && last.k === k - 1) cur.push(r);
+      else { cur = [r]; pieces.push(cur); }
+    }));
+    // a closed path: the last piece runs on into the first
+    const mine = pieces.slice(from);
+    if (sub.closed && mine.length > 1) {
+      const first = mine[0], last = mine[mine.length - 1];
+      if (first[0].u0 < 1e-9 && first[0].k === 0 && last.at(-1).u1 > 1 - 1e-9 && last.at(-1).k === sub.segs.length - 1) {
+        pieces.splice(pieces.indexOf(first), 1); last.push(...first);
+      }
+    }
+  }
+  if (!hit) return null;
+  const out = [];
+  for (let p of pieces) {
+    // a short hook of a curve left at a cut end goes, back to the run it turns from
+    if (p[0].u0 > 1e-9 && p.length > 1 && p[0].sg.k !== 'L' && segLen(p[0].sg, p[0].u0, p[0].u1) < hook) p = p.slice(1);
+    const e = p.at(-1);
+    if (e.u1 < 1 - 1e-9 && p.length > 1 && e.sg.k !== 'L' && segLen(e.sg, e.u0, e.u1) < hook) p = p.slice(0, -1);
+    const len = p.reduce((a, r) => a + segLen(r.sg, r.u0, r.u1), 0);
+    if (len < min) continue;
+    const s0 = segAt(p[0].sg, p[0].u0);
+    out.push(`M${n(s0[0])} ${n(s0[1])}` + p.map((r) => segPiece(r.sg, r.u0, r.u1)).join(''));
+  }
+  return out.join('');
+}
+
+// Points along a mark's path, to measure how close another stroke comes to it.
+function sampleOf(d) {
+  const pts = [];
+  for (const sub of segmentsOf(d) || []) for (const sg of sub.segs) for (let j = 0; j <= 24; j++) pts.push(segAt(sg, j / 24));
+  return pts;
+}
+
 /** The layers of an icon at stroke width s in one variant. */
 export function layersOf(icon, s, variant = 'outline') {
-  const L = icon.draw(geo(s), { variant }).filter((l) => !l.only || l.only === variant);
+  let L = icon.draw(geo(s), { variant }).filter((l) => !l.only || l.only === variant);
+  // Badges in a corner notch (GUIDE.md §4.4): in the line variants every stroke the notch reaches
+  // is cut back to a clean end instead of being masked, so no stub of a rounded corner is left;
+  // the closed shapes stay as they are for the fill variant and the tint.
+  const marks = L.filter((l) => l.part === 'badge' && l.cutD && l.at && !l.tf);
+  if (marks.length) {
+    // a stroke keeps the standard gap between parts (GUIDE.md §3.1) to the mark's own ink
+    // every part of the mark counts (a lock mark has a body and a shackle)
+    const ink = L.filter((l) => l.part === 'badge' && !l.tf);
+    const clear = s + gapOf(s), pts = ink.flatMap((b) => sampleOf(b.d));
+    const near = (p) => pts.some((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < clear);
+    const reach = (l) => l.part !== 'badge' && !l.tf && (l.k === 'line' || l.k === 'shell') && trimForBadge(l.d, near) !== null;
+    if (variant === 'fill') L = L.map((l) => (l.k === 'shell' && reach(l) ? { ...l, only: 'fill' } : l));
+    else {
+      L = L.flatMap((l) => {
+        // a small solid mark (a date dot) the badge comes too close to is left out
+        if (l.k === 'solid' && l.part !== 'badge' && !l.tf && sampleOf(l.d).some((p) => near(p))) return [];
+        if (!reach(l)) return [l];
+        const d = trimForBadge(l.d, near);
+        return d ? [{ ...l, k: 'line', d }] : [];
+      });
+      // the strokes now keep their own gap, so the round notch is no longer cut out of them;
+      // it stays only where a part could not be read (transformed or relative paths)
+      const unread = L.some((l) => l.part !== 'badge' && (l.k === 'line' || l.k === 'shell') && (l.tf || !segmentsOf(l.d)));
+      if (!unread) L = L.map((l) => (marks.includes(l) ? { ...l, cutD: undefined } : l));
+    }
+  }
   if (variant !== 'fill') return L;
   // Knock-outs that reach their host's edge go fully in or fully out (GUIDE.md §4.1).
   const byName = Object.fromEntries(L.filter((l) => l.n).map((l) => [l.n, l]));

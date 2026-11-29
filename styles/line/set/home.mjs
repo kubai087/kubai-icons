@@ -2,8 +2,10 @@
 // home: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: building building-office factory hospital school door bed sofa lamp lightbulb fan thermostat socket plant bath shower window-frame candle warehouse
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
-import { clearOf, slash } from '../kit.mjs';
+import { clearOf, gapOf, slash, rot } from '../kit.mjs';
 import { off } from '../variants.mjs';
+import { lineFix, ringSide } from './devices.mjs';
+import { hit } from './commerce.mjs';
 
 // Buildings stand on one ground line, x 3..21 at the bottom of the square (as home's walls end
 // there). Their walls rise from it with the same top corners as home's body (outer 3.5).
@@ -21,11 +23,78 @@ const door = (g, host) => [
   line(`M10 ${n(21 - g.h)}V18A2 2 0 0 1 14 18V${n(21 - g.h)}`, { n: 'door', role: D, on: host, only: 'outline' }),
   solid(`M9 21V18A3 3 0 0 1 15 18V21Z`, { n: 'door', role: D, on: host, only: 'fill' })
 ];
+// The dark inside of door's doorway and the leaf that swings open in front of it (outline only,
+// hidden at rest); the leaf hides what it covers.
+const insideAndLeaf = (g) => {
+  const d = door(g)[0].d;
+  return [solid(d + 'Z', { n: 'inside', role: D, ghost: true, only: 'outline' }), line(d, { n: 'swing', role: D, ghost: true, cutD: d + 'Z', only: 'outline' })];
+};
 // Window dots: the size of calendar's dates.
 const winR = (g) => Math.min(g.dr * 0.7, 1.15);
 // A leaf or blade: two arcs of radius rho between A and B (centre line).
 const lens = (A, B, rho) => `M${n(A[0])} ${n(A[1])}A${n(rho)} ${n(rho)} 0 0 1 ${n(B[0])} ${n(B[1])}A${n(rho)} ${n(rho)} 0 0 1 ${n(A[0])} ${n(A[1])}Z`;
 const lensBy = (A, B, sag) => { const L = Math.hypot(B[0] - A[0], B[1] - A[1]); return lens(A, B, (L * L / 4 + sag * sag) / (2 * sag)); };
+const DEG = Math.PI / 180;
+// A convex polygon given by its outer edge, moved in by h to its centre line.
+function inset(pts, h) {
+  const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+  const edges = pts.map((p, i) => {
+    const q = pts[(i + 1) % pts.length], L = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    let nx = (q[1] - p[1]) / L, ny = (p[0] - q[0]) / L;
+    if ((cx - p[0]) * nx + (cy - p[1]) * ny < 0) { nx = -nx; ny = -ny; }
+    return [p[0] + nx * h, p[1] + ny * h, q[0] - p[0], q[1] - p[1]];
+  });
+  return edges.map((e, i) => {
+    const [x1, y1, dx1, dy1] = edges[(i - 1 + edges.length) % edges.length], [x2, y2, dx2, dy2] = e;
+    const t = ((x2 - x1) * dy2 - (y2 - y1) * dx2) / (dx1 * dy2 - dy1 * dx2);
+    return [x1 + dx1 * t, y1 + dy1 * t];
+  });
+}
+// A point map that turns by deg (clockwise) about (12, 12), then moves by dx, dy: for objects
+// drawn upright and then leant over (a broom, a toothbrush, a spatula).
+const tilt = (deg, dx = 0, dy = 0) => {
+  const c = Math.cos(deg * DEG), s = Math.sin(deg * DEG);
+  return ([x, y]) => [12 + dx + (x - 12) * c - (y - 12) * s, 12 + dy + (x - 12) * s + (y - 12) * c];
+};
+// The x of the straight edge a..b at height y.
+const xOn = (a, b, y) => a[0] + ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]);
+// A solid flame: a circle of radius r whose bottom is on base, drawn up to a point at tip.
+const flame = (cx, base, r, tip) => {
+  const cy = base - r, b = Math.acos(r / (cy - tip)), Pt = (a) => `${n(cx + r * Math.cos(a))} ${n(cy + r * Math.sin(a))}`;
+  return `M${n(cx)} ${n(tip)}L${Pt(-Math.PI / 2 - b)}A${n(r)} ${n(r)} 0 1 0 ${Pt(-Math.PI / 2 + b)}Z`;
+};
+
+// Four-point sparkle about (cx, cy), outlined as sparkle (interface.mjs): its points reach R (outer
+// edge), k is the waist. The rounding of a point takes some length back, so the points are drawn
+// out until the rounded outline reaches R.
+function sparkleShell(g, cx, cy, R, k) {
+  const path = (Rv) => g.polygon(Array.from({ length: 8 }, (_, i) => {
+    const a = ((-90 + i * 45) * Math.PI) / 180, r = i % 2 ? R * k : Rv;
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  }), Array.from({ length: 8 }, (_, i) => (i % 2 ? 0.4 : 0.5)));
+  // the top of the outline: the path is lines and cubic curves, sampled
+  const top = (d) => {
+    const t = d.match(/[MLCZ]|-?[\d.]+/g); let i = 0, x = 0, y = 0, c = '', m = Infinity;
+    while (i < t.length) {
+      if (/[MLCZ]/.test(t[i])) c = t[i++];
+      if (c === 'Z') continue;
+      if (c === 'C') {
+        const q = [x, y, +t[i], +t[i + 1], +t[i + 2], +t[i + 3], +t[i + 4], +t[i + 5]]; i += 6;
+        for (let j = 0; j <= 20; j++) { const u = j / 20, v = 1 - u; m = Math.min(m, v ** 3 * q[1] + 3 * v * v * u * q[3] + 3 * v * u * u * q[5] + u ** 3 * q[7]); }
+        x = q[6]; y = q[7];
+      } else { x = +t[i]; y = +t[i + 1]; i += 2; m = Math.min(m, y); }
+    }
+    return m;
+  };
+  let Rv = R;
+  for (let j = 0; j < 8; j++) Rv += R - (cy - top(path(Rv)) + g.h);
+  return path(Rv);
+}
+// A point map that turns by deg (clockwise) about c: for a part drawn level and then tilted.
+const about = (deg, [cx, cy]) => {
+  const c = Math.cos(deg * DEG), s = Math.sin(deg * DEG);
+  return ([x, y]) => [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c];
+};
 
 const H = {
   building: {
@@ -55,7 +124,7 @@ const H = {
       const { h } = g, r = winR(g), c = CORNER - h, yb = 21 - h, t2 = 8;
       const dots = [[8, 8], [8, 12], [8, 16], [16, 12], [16, 16]].map(([x, y], i) => solid(g.circ(x, y, r), { n: `w${i}`, role: D, on: x < 12 ? 'tall' : 'low', vc: i }));
       return [
-        line(block(g, 3, 13, 3) + `M12 ${t2}H${n(21 - h - c)}A${n(c)} ${n(c)} 0 0 1 ${n(21 - h)} ${n(t2 + c)}V${n(yb)}`, { n: 'body', role: P, only: 'outline' }),
+        line(block(g, 3, 13, 3) + `M${n(13 - h)} ${t2}H${n(21 - h - c)}A${n(c)} ${n(c)} 0 0 1 ${n(21 - h)} ${n(t2 + c)}V${n(yb)}`, { n: 'body', role: P, only: 'outline' }),
         shell(blockFill(g, 3, 13, 3), { n: 'tall', role: P, only: 'fill' }),
         shell(g.rr(12, t2, 9 - h, yb - t2, [0, c, 0, 0]), { n: 'low', role: P, only: 'fill' }),
         ground(g), ...dots
@@ -105,14 +174,22 @@ const H = {
       return [
         shell(g.polygon([[x0, yb], [x0, wy], [8, wy], [8, ty], [12, top], [16, ty], [16, wy], [x1, wy], [x1, yb]], [c, 1.75, 0, 0.8, 1.4, 0.8, 0, 1.75, c]), { n: 'house', role: P }),
         solid(g.circ(12, 9.5, winR(g)), { n: 'window', role: D, on: 'house' }),
-        ...door(g, 'house')
+        ...door(g, 'house'),
+        // hidden at rest: the dark inside of the doorway, and the door leaf in front of it, which
+        // swings open (the doorway's outline stays) and hides what it covers
+        ...insideAndLeaf(g)
       ];
     },
-    // 上学：校舍落地弹一下，门从地面画出
-    fx: [{ t: 'bounce', on: 'all', o: [12, 21], amp: 0.6 }, { t: 'draw', on: ['door'] }]
+    // 上学: the door swings open on its left hinge, showing the dark inside, and closes, narrowing
+    // with the turn, the stroke at its width (GUIDE.md §5.1); in the fill the door is a hole and
+    // narrows to its hinge the same way
+    fx: [
+      { t: 'keys', on: ['inside'], a: [1], ms: 490 },
+      { t: 'keys', on: ['swing'], o: [10, 19], gx: [0.3, 0.3, 1.03], a: [1], fill: { on: ['door'], a: null, o: [9, 19] } }
+    ]
   },
   door: {
-    label: '门', key: 'portrait',
+    label: '门', key: 'portrait', fit: 'y',
     plan: '主体：门扇；辅助：地面线；细节：门把手（实心点）',
     weights: { [P]: 0.72, [S]: 0.24, [D]: 0.04 },
     draw(g) {
@@ -120,12 +197,19 @@ const H = {
       return [
         line(`M${n(a)} ${n(yb)}V${n(t + c)}A${n(c)} ${n(c)} 0 0 1 ${n(a + c)} ${n(t)}H${n(b - c)}A${n(c)} ${n(c)} 0 0 1 ${n(b)} ${n(t + c)}V${n(yb)}`, { n: 'leaf', role: P, only: 'outline' }),
         shell(g.rr(a, t, b - a, yb - t, [c, c, 0, 0]), { n: 'leaf', role: P, only: 'fill' }),
-        line(g.span(4, yb, 20, yb), { n: 'ground', role: S }),
-        solid(g.circ(14, 12.5, winR(g)), { n: 'knob', role: D, on: 'leaf' })
+        // the ground runs a full stroke past the leaf's outer edge (5, 19) at every weight
+        line(g.seg(Math.min(2 + h, 5 - g.s), yb, Math.max(22 - h, 19 + g.s), yb), { n: 'ground', role: S }),
+        solid(g.circ(14, 12.5, winR(g)), { n: 'knob', role: D, on: 'leaf' }),
+        // the leaf that swings open, hidden at rest; the outline stays as the doorway
+        line(`M${n(a)} ${n(yb)}V${n(t + c)}A${n(c)} ${n(c)} 0 0 1 ${n(a + c)} ${n(t)}H${n(b - c)}A${n(c)} ${n(c)} 0 0 1 ${n(b)} ${n(t + c)}V${n(yb)}`, { n: 'swing', role: P, ghost: true, only: 'outline' })
       ];
     },
-    // 敲门：门扇左右轻震两下（不做门扇转开的三维压扁，GUIDE.md §5）
-    fx: { t: 'shake', on: ['leaf', 'knob'], x: 0.5, ms: 380 }
+    // 开门: the leaf swings open on its left hinge and closes, narrowing with the turn, the stroke
+    // at its width, the knob going with it (GUIDE.md §5.1); in the fill the solid leaf itself narrows
+    fx: [
+      { t: 'keys', on: ['swing'], o: [6, 12], gx: [0.35, 0.35, 1.03], a: [1], fill: { on: ['leaf'], a: null } },
+      { t: 'keys', on: ['knob'], o: [6, 12], gx: [0.35, 0.35, 1.03] }
+    ]
   },
   bed: {
     anchor: 'base',
@@ -258,15 +342,17 @@ const H = {
     plan: '主体：浴缸（缸沿、缸身和两条腿）；辅助：水龙头',
     weights: { [P]: 0.82, [S]: 0.18 },
     draw(g) {
-      const { h } = g, rim = 11, yb = 17, c = 3.25 - h, a = 3 + h;
+      // The tub's outer edge is at 5 and 19, and the rim runs a full stroke past it at every
+      // weight, so its ends read as the rim's lip.
+      const { h } = g, rim = 11, yb = 17, c = 3.25 - h, a = 5 + h, k = Math.min(2 + h, 5 - g.s);
       return [
         // the tap rises from the tub's own wall
         line(`M${n(a)} ${rim}V6.5A2 2 0 0 1 ${n(a + 2)} ${n(4 + h)}H${n(a + 3)}A2 2 0 0 1 ${n(a + 5)} 6.5V7.5`, { n: 'tap', role: S }),
-        solid(g.dot(9, 9.6, 0.55), { n: 'drop', role: S, ghost: true }),
-        line(cup(3 + h, rim, 21 - h, yb, c) + g.seg(7, yb, 7, 20 - h) + g.seg(17, yb, 17, 20 - h), { n: 'tub', role: P, only: 'outline' }),
-        shell(g.rr(3 + h, rim, 18 - g.s, yb - rim, [0, 0, c, c]), { n: 'tub', role: P, only: 'fill' }),
-        line(g.seg(7, yb, 7, 20 - h) + g.seg(17, yb, 17, 20 - h), { n: 'legs', role: P, only: 'fill' }),
-        line(g.span(2, rim, 22, rim), { n: 'rim', role: P })
+        solid(g.dot(11, 9.6, 0.55), { n: 'drop', role: S, ghost: true }),
+        line(cup(5 + h, rim, 19 - h, yb, c) + g.seg(9, yb, 9, 20 - h) + g.seg(15, yb, 15, 20 - h), { n: 'tub', role: P, only: 'outline' }),
+        shell(g.rr(5 + h, rim, 14 - g.s, yb - rim, [0, 0, c, c]), { n: 'tub', role: P, only: 'fill' }),
+        line(g.seg(9, yb, 9, 20 - h) + g.seg(15, yb, 15, 20 - h), { n: 'legs', role: P, only: 'fill' }),
+        line(g.seg(k, rim, 24 - k, rim), { n: 'rim', role: P })
       ];
     },
     // 放水：一滴水从龙头落下
@@ -279,7 +365,7 @@ const H = {
     draw(g) {
       const { h } = g, r = winR(g);
       return [
-        line(`M5 ${n(21 - h)}V7A3 3 0 0 1 8 ${n(3 + h)}H13A3 3 0 0 1 16 7V8`, { n: 'pipe', role: S }),
+        line(`M5 ${n(21 - h)}V7A3 3 0 0 1 8 ${n(3 + h)}H13A3 3 0 0 1 16 7V${n(7 + h)}`, { n: 'pipe', role: S }),
         shell(`M${n(11 + h)} 12A${n(5 - h)} ${n(5 - h)} 0 0 1 ${n(21 - h)} 12Z`, { n: 'head', role: P }),
         ...[[13.5, 15.75], [18.5, 15.75], [16, 19.5]].map(([x, y], i) => solid(g.circ(x, y, r), { n: `d${i}`, role: D, vc: i }))
       ];
@@ -290,7 +376,7 @@ const H = {
   },
   'window-frame': {
     anchor: 'base',
-    label: '窗户', key: 'square',
+    label: '窗户', key: 'square', fit: 'y',
     plan: '主体：窗框（顶角与楼房相同）；辅助：窗台（宽出窗框）；细节：十字窗棂',
     weights: { [P]: 0.44, [S]: 0.19, [D]: 0.37 },
     draw(g, ctx) {
@@ -298,11 +384,13 @@ const H = {
       // In the fill variant the bars cut the frame through into four panes (GUIDE.md §4.1); the
       // lower two stand on the sill.
       const e = ctx?.variant === 'fill' ? -h : h;
+      // the sill runs a full stroke past the frame's outer edge (5, 19) at every weight
+      const k = Math.min(2 + h, 5 - g.s);
       return [
-        line(block(g, 4, 20, 3), { n: 'frame', role: P, only: 'outline' }),
-        shell(blockFill(g, 4, 20, 3), { n: 'frame', role: P, only: 'fill' }),
-        line(g.span(3, yb, 21, yb), { n: 'sill', role: S }),
-        line(g.seg(12, 3 + e, 12, ctx?.variant === 'fill' ? 21 - e : yb) + g.seg(4 + e, 12, 20 - e, 12), { n: 'bars', role: D, on: 'frame' })
+        line(block(g, 5, 19, 3), { n: 'frame', role: P, only: 'outline' }),
+        shell(blockFill(g, 5, 19, 3), { n: 'frame', role: P, only: 'fill' }),
+        line(g.seg(k, yb, 24 - k, yb), { n: 'sill', role: S }),
+        line(g.seg(12, 3 + e, 12, ctx?.variant === 'fill' ? 21 - e : yb) + g.seg(5 + e, 12, 19 - e, 12), { n: 'bars', role: D, on: 'frame' })
       ];
     },
     fx: { t: 'draw', on: ['bars'] }
@@ -340,8 +428,8 @@ const H = {
         line(g.seg(8, 15, 16, 15), { n: 'slat', role: D, on: 'door' })
       ];
     },
-    // 卷帘门拉起再落下
-    fx: { t: 'keys', on: ['door', 'slat'], o: [12, 11], sy: [0.55, 1.04] },
+    // 卷帘门: the doorway stays; the door's slat rolls up to its top and comes down again
+    fx: { t: 'keys', on: ['slat'], y: [-3, 0.2], ms: 420 },
     allow: { keyline: '屋檐伸出墙外 1，与首页的屋檐同一做法' }
   },
   'door-open': {
@@ -357,8 +445,9 @@ const H = {
         solid(g.circ(8.5, 12.5, 0.75 - Math.max(0, g.s - 2) * 0.3), { n: 'knob', role: D, on: 'leaf' })
       ];
     },
-    // 开门: the leaf swings a little further open and back
-    fx: { t: 'keys', on: ['leaf', 'knob'], x: [-0.8, 0.2], ms: 380 }
+    // 开门: the leaf swings a little further open on its hinge and back: it narrows toward the
+    // hinge, the stroke keeps its width (GUIDE.md §5.1)
+    fx: { t: 'keys', on: ['leaf', 'knob'], o: [12, 12], gx: [0.6, 1.05], ms: 380 }
   },
   garage: {
     anchor: 'base',
@@ -376,8 +465,8 @@ const H = {
         line(g.seg(7, 15, 17, 15) + g.seg(7, 18, 17, 18), { n: 'slats', role: D, on: 'door' })
       ];
     },
-    // 开车库: the door rolls up and comes down again
-    fx: { t: 'keys', on: ['door', 'slats'], o: [12, 12], sy: [0.5, 1.04] },
+    // 开车库: the doorway stays; the door's slats roll up to its top and come down again
+    fx: { t: 'keys', on: ['slats'], y: [-3, 0.2], ms: 420 },
     allow: { keyline: '屋檐伸出墙外 1，与首页的屋檐同一做法' }
   },
   doorbell: {
@@ -405,12 +494,13 @@ const H = {
       const { h } = g, yb = 21 - h;
       return [
         line(g.span(3, yb, 13, yb), { n: 'base', role: S }),
-        line(g.pl([[8, yb], [4.5, 13], [11, 7]]), { n: 'arm', role: S }),
+        // the arm ends on the centre line of the shade's lower edge, (10, 6.5) to (17, 14)
+        line(g.pl([[8, yb], [4.5, 13], [10.7, 7.25]]), { n: 'arm', role: S }),
         shell(g.polygon([[10, 6.5], [13.5, 3 + h], [21 - h, 10.5], [17, 14]], [0.8, 1, 1, 1]), { n: 'shade', role: P })
       ];
     },
     // 调灯: the shade nods on its joint
-    fx: { t: 'keys', on: ['shade'], o: [11, 7], r: [-10, 4] }
+    fx: { t: 'keys', on: ['shade'], o: [10.7, 7.25], r: [-10, 4] }
   },
   'floor-lamp': {
     anchor: 'base',
@@ -551,8 +641,8 @@ const H = {
       ];
     },
     light: ['panel', 'door'],
-    // 洗衣: the drum turns
-    fx: { t: 'keys', on: ['door'], o: [12, 14], r: [-20, 8, 0], s: [0.9, 1], ms: 560 }
+    // 洗衣: the machine shakes through its spin cycle (a plain ring shows no turn)
+    fx: { t: 'shake', on: 'all', x: 0.6, ms: 640 }
   },
   dishwasher: {
     label: '洗碗机', key: 'square', fit: 'x',
@@ -661,19 +751,20 @@ const H = {
   },
   'cooking-pot': {
     anchor: 'base',
-    label: '汤锅', key: 'square',
+    label: '汤锅', key: 'square', fit: 'y',
     plan: '主体：锅身（下面圆角、上面敞开）；辅助：比锅身宽的锅沿（两端是把手）和圆顶的锅盖带盖钮',
     weights: { [P]: 0.5, [S]: 0.5 },
     draw(g) {
-      const { h } = g, yr = 10;
-      const a = (Math.asin((yr - 5 - h - 12 + 7) / 7) * 180) / Math.PI;
+      // The pot's outer edge is at 5 and 19; the rim runs a full stroke past it at every weight,
+      // its ends the pot's handles.
+      const { h } = g, yr = 10, x0 = 5 + h, k = Math.min(2 + h, 5 - g.s);
       return [
-        line(cup(5, yr, 19, 21 - h, 4 - h), { n: 'pot', role: P }),
-        line(g.span(3, yr, 21, yr), { n: 'rim', role: S }),
+        line(cup(x0, yr, 24 - x0, 21 - h, 4 - h), { n: 'pot', role: P }),
+        line(g.seg(k, yr, 24 - k, yr), { n: 'rim', role: S }),
         line(g.arc(12, 12.5, 7, 205, 335) + g.seg(12, 5.5, 12, 3 + h), { n: 'lid', role: S })
       ];
     },
-    area: (g) => [{ n: 'pot', d: `M5 10V${n(21 - g.h - 4 + g.h)}A${n(4 - g.h)} ${n(4 - g.h)} 0 0 0 ${n(9 - g.h)} ${n(21 - g.h)}H${n(15 + g.h)}A${n(4 - g.h)} ${n(4 - g.h)} 0 0 0 19 ${n(17)}V10Z` }],
+    area: (g) => [{ n: 'pot', d: `M${n(5 + g.h)} 10V17A${n(4 - g.h)} ${n(4 - g.h)} 0 0 0 9 ${n(21 - g.h)}H15A${n(4 - g.h)} ${n(4 - g.h)} 0 0 0 ${n(19 - g.h)} 17V10Z` }],
     light: [],
     // 煮汤: the lid lifts as it boils
     fx: { t: 'keys', on: ['lid'], o: [12, 10], y: [-1.4, 0, -0.8, 0], ms: 560 }
@@ -730,10 +821,11 @@ const H = {
     plan: '主体：衣架的三角形；辅助：顶上的挂钩（竖线卷成大半个圆）',
     weights: { [P]: 0.76, [S]: 0.24 },
     draw(g) {
-      const { h } = g;
+      // the hook ends on the centre line of the triangle's rounded top
+      const { h } = g, bar = g.polygon([[12, 9.5], [23.7 - h, 19 - h], [0.3 + h, 19 - h]], [1, 1, 1]), y = hit(bar, [12, 7.5], [12, 12])[1];
       return [
-        line(`M12 10V7.5` + g.arc(12, 5.25, 2.25, 90, 330).replace(/^M[^A]+/, ''), { n: 'hook', role: S }),
-        shell(g.polygon([[12, 9.5], [23.7 - h, 19 - h], [0.3 + h, 19 - h]], [1, 1, 1]), { n: 'bar', role: P })
+        line(`M12 ${n(y)}V7.5` + g.arc(12, 5.25, 2.25, 90, 330).replace(/^M[^A]+/, ''), { n: 'hook', role: S }),
+        shell(bar, { n: 'bar', role: P })
       ];
     },
     light: [],
@@ -813,18 +905,32 @@ const H = {
     ends: 'out',
     plan: '主体：柜体（竖长的圆角矩形）；辅助：两条矮腿；细节：两扇门的中缝（面性中切开）和两个把手（实心点）',
     weights: { [P]: 0.7, [S]: 0.08, [D]: 0.22 },
-    draw(g) {
-      const { h } = g, r = 0.85 - Math.max(0, g.s - 2) * 0.3;
+    draw(g, ctx) {
+      const { h } = g, r = 0.85 - Math.max(0, g.s - 2) * 0.3, fill = ctx?.variant === 'fill', c = 3 - h;
+      // the right door from the split (in the fill from where the split's hole ends) to the right edge
+      const x0 = fill ? 12 + g.s : 12;
+      const rightDoor = `M${n(x0)} ${n(3 + h)}H${n(21 - h - c)}A${n(c)} ${n(c)} 0 0 1 ${n(21 - h)} ${n(3 + h + c)}V${n(19 - h - c)}A${n(c)} ${n(c)} 0 0 1 ${n(21 - h - c)} ${n(19 - h)}H${n(x0)}Z`;
       return [
         shell(g.box(3, 3, 18, 16, 3), { n: 'body', role: P }),
         line(g.seg(12, 3 + h, 12, 19 - h), { n: 'split', role: D, on: 'body' }),
-        solid(g.circ(8, 10.5, r) + g.circ(16, 10.5, r), { n: 'knobs', role: D, on: 'body' }),
-        line(g.seg(6, 19 - h, 6, 21 - h) + g.seg(18, 19 - h, 18, 21 - h), { n: 'legs', role: S })
+        solid(g.circ(8, 10.5, r), { n: 'knobs', role: D, on: 'body' }),
+        solid(g.circ(16, 10.5, r), { n: 'knob2', role: D, on: 'body', part: 'knobs' }),
+        line(g.seg(6, 19 - h, 6, 21 - h) + g.seg(18, 19 - h, 18, 21 - h), { n: 'legs', role: S, part: 'cabinet' }),
+        // the right door that swings open on the right edge, hidden at rest; in the fill a solid
+        // leaf with a clear band round it and its own knob hole
+        ...(fill ? [
+          shell(rightDoor, { n: 'leaf', role: D, ghost: true, occ: true, part: 'cabinet' }),
+          solid(g.circ(16, 10.5, r), { n: 'leafKnob', role: D, on: 'leaf', ghost: true })
+        ] : [line(rightDoor, { n: 'leaf', role: D, ghost: true })])
       ];
     },
-    light: ['split', 'knobs'],
-    // 开柜门: the knobs are pulled outward
-    fx: [{ t: 'keys', on: ['knobs'], s: [0.7, 1], o: [12, 10.5], ms: 300 }]
+    light: ['split', 'knobs', 'knob2'],
+    // 开柜门: the right door swings open on its hinge and closes, narrowing toward the hinge with
+    // the stroke at its width (GUIDE.md §5.1); its knob goes with it
+    fx: [
+      { t: 'keys', on: ['leaf', 'leafKnob'], o: [20, 11], gx: [0.3, 0.3, 1.03], a: [1] },
+      { t: 'keys', on: ['knob2'], o: [20, 11], gx: [0.3, 0.3, 1.03] }
+    ]
   },
   bookshelf: {
     label: '书柜', key: 'square', fit: 'x',
@@ -923,7 +1029,80 @@ const base = (k) => ({ ...H[k], name: k });
 const SLASH_SLIVER = { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' };
 Object.assign(H, {
   'lightbulb-off': off({ ...slash(base('lightbulb'), { label: '关灯' }), allow: SLASH_SLIVER }, 'lightbulb', { t: 'keys', on: ['bulb', 'seam'], o: [12, 9], s: [0.92], ms: 240 }),
-  'fan-off': off({ ...slash(base('fan'), { label: '风扇关闭' }), allow: SLASH_SLIVER }, 'fan', { t: 'keys', on: ['blades'], o: [12, 12], r: [-25], ms: 420 })
+  // the hub: only the arc below the slash is long enough to keep
+  'fan-off': off({ ...slash(lineFix(base('fan'), (L, g) => L.map((l) => (l.n === 'hub' ? { ...l, k: 'line', d: ringSide(g, 12, 12, 3.4, 3.5) } : l))), { label: '风扇关闭' }), allow: SLASH_SLIVER }, 'fan', { t: 'keys', on: ['blades'], o: [12, 12], r: [-25], ms: 420 })
 });
+
+// The spatula's tilt, and where its handle ends (the hand that flicks it).
+const SPATULA = tilt(35, -2.4, 1.9), T0 = SPATULA([12, 21.2]).map(n);
+// A house with eaves, as home draws it (icons.mjs), by its outer edge: walls x0..x1 standing on
+// yb, the roof rising at `slope` from eaves that reach out to ex (home: 2..22) up to a ridge at top.
+function houseShape(g, { x0 = 5, x1 = 19, top = 2, yb = 21, slope = 1, ex = 22, corner = 3.25 } = {}) {
+  const { h } = g, t = top + h, cx = (x0 + x1) / 2, e = ex - h, ey = t + (e - cx) * slope, c = Math.max(0, corner - h);
+  return g.polygon([[cx, t], [e, ey], [x1 - h, ey], [x1 - h, yb - h], [x0 + h, yb - h], [x0 + h, ey], [2 * cx - e, ey]], [1.6, 0.8, 0, c, c, 0, 0.8]);
+}
+const MORE = {
+  'brush-cleaning': {
+    anchor: 'base',
+    label: '清洁刷', key: 'square',
+    light: [], // one object (GUIDE.md §4.2)
+    plan: '主体：刷座（横放的圆角矩形）和竖直的手柄（一个物体）；辅助：下面的四束刷毛（竖线，中间两束长）',
+    weights: { [P]: 0.58, [S]: 0.42 },
+    draw(g) {
+      // the bristles hang from the block's lower centre line
+      const { h } = g, y = 14 - h;
+      return [
+        line(g.seg(12, 3 + h, 12, 9), { n: 'handle', role: P }),
+        ...[[6, 19], [10, 21 - h], [14, 21 - h], [18, 19]].map(([x, yb], i) => line(g.seg(x, y, x, yb), { n: `b${i}`, role: S, part: 'bristles' })),
+        shell(g.box(3, 9, 18, 5, 2), { n: 'block', role: P })
+      ];
+    },
+    // Scrubbing: the brush works side to side, its bristles dragging behind; each bristle swings
+    // about its own top, so its end stays on the block.
+    fx: [{ t: 'keys', on: 'all', x: [1.3, -1.3, 0], ms: 640 }, ...[6, 10, 14, 18].map((x, i) => ({ t: 'keys', on: [`b${i}`], o: [x, 13], r: [5, -5, 0], ms: 640 }))]
+  },
+  'broom-sparkles': {
+    label: '智能清理',
+    key: 'live',
+    ends: 'out',
+    plan: '主体：扫帚头（梯形，与扫帚相同）；辅助：斜靠的长柄和左上方的一颗闪光（线框的四角星，与闪光同形，缩小到粗字重下中间仍留得住）；细节：扫帚头上的捆扎线',
+    weights: { [P]: 0.45, [S]: 0.42, [D]: 0.13 },
+    draw(g) {
+      const { h } = g, T = tilt(30, 5.3, -0.58), band = 15;
+      const head2 = inset([[9, 10.5], [15, 10.5], [18.5, 21.5], [5.5, 21.5]], h);
+      const L = [xOn(head2[0], head2[3], band), band], R = [xOn(head2[1], head2[2], band), band];
+      return [
+        line(g.pl([[12, 3.6 + h], [12, 10.5 + h]].map(T)), { n: 'handle', role: S }),
+        shell(g.polygon(head2.map(T), [0.8, 0.8, 1, 1]), { n: 'head', role: P }),
+        line(g.pl([L, R].map(T)), { n: 'band', role: D, on: 'head', ends: 'in' }),
+        shell(sparkleShell(g, 6.5, 6.5, 4.5, 0.42), { n: 'big', role: S })
+      ];
+    },
+    light: ['band', 'big'],
+    // Cleaned up: the broom sweeps to and fro about the hand at the top of its handle, and the
+    // sparkle twinkles.
+    fx: [
+      { t: 'keys', on: ['handle', 'head', 'band'], o: [21, 5], r: [8, -6, 3, 0], ms: 640 },
+      { t: 'keys', on: ['big'], o: [6.5, 6.5], s: [0.5, 1.15, 1], ms: 520 }
+    ]
+  },
+  'map-pin-house': {
+    nudge: [0, 0.45],
+    label: '家庭地址', key: 'portrait',
+    plan: '主体：定位针（与位置相同）；细节：针里的一座小房子（线框：尖顶和墙身一个闭合形，与首页同样的画法，不带屋檐）',
+    weights: { [P]: 0.74, [D]: 0.26 },
+    draw(g) {
+      // the house by its outer edge: walls x 8..16 on whole pixels, a 45° roof; at heavy weights it
+      // gets a little smaller, so it keeps clear of the pin
+      const k = 1 - Math.max(0, g.s - 2) * 0.1, at = ([x, y]) => [12 + (x - 12) * k, 10.5 + (y - 10.5) * k];
+      const pts = inset([[12, 5.75], [16, 9.75], [16, 14], [8, 14], [8, 9.75]].map(at), g.h);
+      return [shell(pin(g), { n: 'pin', role: P }), shell(g.polygon(pts, [0.9, 0.5, 1.25 - g.h * 0.5, 1.25 - g.h * 0.5, 0.5]), { n: 'house', role: D, on: 'pin' })];
+    },
+    light: ['house'],
+    // Home located: the pin hops and lands.
+    fx: { t: 'bounce', on: 'all', o: [12, 22], amp: 1 }
+  }
+};
+Object.assign(H, MORE);
 
 export default H;

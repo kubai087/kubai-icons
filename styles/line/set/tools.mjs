@@ -29,6 +29,34 @@ function sparkle(g, cx, cy, R, k = 0.34) {
   for (let i = 0; i < 8; i++) { const a = ((-90 + i * 45) * Math.PI) / 180, r = i % 2 ? Rc * k : Rc; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
   return g.polygon(pts, pts.map((_, i) => (i % 2 ? 0 : 0.8)));
 }
+// The kite of a pointer, as cursor (interface.mjs): tip at T, length L along the diagonal, notch
+// and wings by ratio.
+function kite(g, T, L) {
+  const u = Math.SQRT1_2, q = (a, b) => [T[0] + (a * u - b * u) * L, T[1] + (a * u + b * u) * L];
+  // along the axis a, across b (positive b to the lower left)
+  const pts = [[0, 0], [0.98, -0.42], [0.72, 0], [0.98, 0.42]].map(([a, b]) => q(a, b));
+  return g.polygon(pts, [1.1, 1.1, 0.4, 1.1]);
+}
+
+// Any simple polygon given by its outer edge, moved in by h to its centre line: each edge moves
+// in along its normal (by the winding of the points) and meets its neighbours.
+function inward(pts, h) {
+  const N = pts.length, A = pts.reduce((a, p, i) => { const q = pts[(i + 1) % N]; return a + p[0] * q[1] - q[0] * p[1]; }, 0), k = A > 0 ? 1 : -1;
+  const E = pts.map((p, i) => {
+    const q = pts[(i + 1) % N], L = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    return [p[0] - ((q[1] - p[1]) / L) * k * h, p[1] + ((q[0] - p[0]) / L) * k * h, q[0] - p[0], q[1] - p[1]];
+  });
+  return E.map((e, i) => {
+    const [x1, y1, dx1, dy1] = E[(i - 1 + N) % N], [x2, y2, dx2, dy2] = e, den = dx1 * dy2 - dy1 * dx2;
+    if (Math.abs(den) < 1e-9) return [x2, y2];
+    const t = ((x2 - x1) * dy2 - (y2 - y1) * dx2) / den;
+    return [x1 + dx1 * t, y1 + dy1 * t];
+  });
+}
+// A tool lying at 45° drawn by its outer edge in the u, v frame of diag(), moved in to its centre line.
+const diagShape = (g, pts, sh = [0, 0]) => inward(pts.map(diag(0, sh)), g.h);
+// How far each leg of compass-drawing turns open in its motion (degrees).
+const OPEN = 6;
 
 const SET = {
   hammer: {
@@ -203,9 +231,11 @@ const SET = {
       const { h, s } = g, T = diag(h), W = 6.2, top = 16, hole = 9;
       const nib = [[0.2, 0], [9.5, -W + h], [top - h, -W * 0.62 + h], [top - h, W * 0.62 - h], [9.5, W - h]].map(T);
       const holder = [[top + 1.5 + h, -3.4 + h], [26.4 - h * 1.4, -3.4 + h], [26.4 - h * 1.4, 3.4 - h], [top + 1.5 + h, 3.4 - h]].map(T);
+      // the slit starts on the tip's rounded centre line (radius 1, half-angle a)
+      const a = Math.atan2(W - h, 9.5 - 0.2), tip = 0.2 + 1 / Math.sin(a) - 1;
       return [
         shell(g.polygon(nib, [1, 2.6, 1, 1, 2.6]), { n: 'nib', role: P }),
-        line(g.pl([[0.6, 0], [hole - g.dr - 0.2, 0]].map(T)), { n: 'slit', role: D, on: 'nib' }),
+        line(g.pl([[tip, 0], [hole - g.dr - 0.2, 0]].map(T)), { n: 'slit', role: D, on: 'nib' }),
         solid(g.dot(...T([hole, 0]), 1 - (s - 2) * 0.5), { n: 'hole', role: D, on: 'nib' }),
         shell(g.polygon(holder, [1.4, 2, 2, 1.4]), { n: 'holder', role: S })
       ];
@@ -280,6 +310,26 @@ const SET = {
     },
     // 施法: the wand flicks, the star twinkles
     fx: [{ t: 'wiggle', on: ['stick', 'star'], o: [3.3, 20.7], deg: 6, hz: 2.6 }, { t: 'keys', on: ['star'], o: [16.6, 7.4], s: [0.6, 1.1], ms: 420 }, { t: 'keys', on: ['d1', 'd2'], by: true, a: [0.2, 1], stagger: 120 }]
+  },
+  'wand-sparkles': {
+    label: '魔法棒特效', key: 'live',
+    light: ['stick'],
+    plan: '主体：棒身两侧的两颗四角星（一大一小，与魔法棒一样，星说明是魔法和特效）；辅助：斜放的魔法棒（棒身和隔开的一截棒头，从左下角到右上角，没有星）',
+    weights: { [P]: 0.58, [S]: 0.42 },
+    draw(g) {
+      const { h } = g, e = 2.6 + h * 0.7;
+      return [
+        line(g.seg(e, 24 - e, 13.75, 10.25) + g.seg(16.25, 7.75, 24 - e, e), { n: 'stick', role: S }),
+        shell(sparkle(g, 7, 7, 6.5, 0.4), { n: 's1', role: P }),
+        shell(sparkle(g, 17.5, 17.5, 5, 0.4), { n: 's2', role: P })
+      ];
+    },
+    // A spell: the wand flicks about its handle and the two sparkles twinkle one after the other.
+    fx: [
+      { t: 'wiggle', on: ['stick'], o: [3.3, 20.7], deg: 5, hz: 2.6 },
+      { t: 'keys', on: ['s1'], o: [7, 7], s: [0.55, 1.1, 1, 1], ms: 640 },
+      { t: 'keys', on: ['s2'], o: [17.5, 17.5], s: [1, 0.55, 1.1, 1], ms: 640 }
+    ]
   },
   pipette: {
     label: '取色器', key: 'live',
@@ -414,8 +464,8 @@ const SET = {
         shell(g.box(2, 3, 16, 6, 2.5), { n: 'roller', role: P })
       ];
     },
-    // 刷墙: the roller runs left and right along the wall
-    fx: { t: 'keys', on: 'all', x: [-1.2, 1, 0], ms: 560 }
+    // A stroke on the wall: the tool rolls up and down, across its axle, and settles.
+    fx: { t: 'keys', on: 'all', y: [-1.4, 1, 0], ms: 560 }
   },
   'spray-can': {
     nudge: [-1, 0],
@@ -443,14 +493,15 @@ const SET = {
       const { h } = g;
       return [
         line('M11 9L13.6 6.4A2.4 2.4 0 0 1 17 6.4L18.6 8A2.4 2.4 0 0 1 18.6 11.4L11 19', { n: 'card2', role: S }),
-        line(`M17 13H${n(21 - h - 2)}A2 2 0 0 1 ${n(21 - h)} 15V${n(21 - h - 2)}A2 2 0 0 1 ${n(21 - h - 2)} ${n(21 - h)}H11`, { n: 'card3', role: S }),
+        line(`M17 13H${n(21 - h - 2)}A2 2 0 0 1 ${n(21 - h)} 15V${n(21 - h - 2)}A2 2 0 0 1 ${n(21 - h - 2)} ${n(21 - h)}H10`, { n: 'card3', role: S }),
         shell(g.box(3, 3, 9, 18, [2.5, 2.5, 4.5, 4.5]), { n: 'card1', role: P }),
         // the pin shrinks at heavy weights to keep its space from the card's sides
         solid(g.circ(7.5, 16.5, 0.9 - Math.max(0, g.s - 2) * 0.6), { n: 'hole', role: D, on: 'card1' })
       ];
     },
-    // 展开: the cards fan out about the pin and close again
-    fx: [{ t: 'keys', on: ['card2'], o: [7.5, 16.5], r: [-8, 2], ms: 340 }, { t: 'keys', on: ['card3'], o: [7.5, 16.5], r: [-4, 1], ms: 340 }]
+    // 展开: the cards fan out about the pin and close again, stopping where they rest against the
+    // first card
+    fx: [{ t: 'keys', on: ['card2'], o: [7.5, 16.5], r: [-8, 0], ms: 340 }, { t: 'keys', on: ['card3'], o: [7.5, 16.5], r: [-4, 0], ms: 340 }]
   },
   stamp: {
     label: '印章', key: 'portrait',
@@ -534,13 +585,20 @@ const SET = {
       const l = at(3 + h), r = at(21 - h), deg = (x) => (Math.atan2(21 - h - c[1], x - c[0]) * 180) / Math.PI;
       return [
         line(g.seg(r[0], r[1], 21 - h, 21 - h), { n: 'right', role: P, part: 'legs' }),
-        line(g.arc(12, 6, 9.5, deg(21 - h), deg(3 + h)), { n: 'bar', role: S, part: 'legs' }),
+        // the bar in two halves, each fixed to its leg; they overlap by the opening of the motion
+        // so they still meet in the middle when the legs are spread
+        line(g.arc(12, 6, 9.5, deg(21 - h), 90 + OPEN), { n: 'barR', role: S, part: 'legs' }),
+        line(g.arc(12, 6, 9.5, 90 - OPEN, deg(3 + h)), { n: 'barL', role: S, part: 'legs' }),
         line(g.seg(l[0], l[1], 3 + h, 21 - h), { n: 'left', role: P, part: 'legs' }),
         shell(g.ring(c[0], c[1], R), { n: 'hinge', role: P, part: 'legs' })
       ];
     },
-    // 画圆: the legs open out about the hinge and close again
-    fx: { t: 'rotate', on: 'all', deg: 9, o: [12, 6] }
+    // The legs spread about the hinge, each carrying its half of the bar (which only lengthens
+    // along its circle), then spring closed; the hinge stays.
+    fx: [
+      { t: 'keys', on: ['left', 'barL'], o: [12, 6], r: [OPEN], ms: 380 },
+      { t: 'keys', on: ['right', 'barR'], o: [12, 6], r: [-OPEN], ms: 380 }
+    ]
   },
   'tape-measure': {
     anchor: 'base', nudge: [1, 0],
@@ -720,6 +778,66 @@ const SET = {
     },
     // 锻打: the anvil takes a blow and rings
     fx: { t: 'keys', on: 'all', o: [12, 19], sy: [0.92], ms: 200 }
+  },
+
+
+
+
+
+
+
+
+
+
+
+
+  'vector-square': {
+    label: '矢量方框', key: 'square',
+    light: ['sides'],
+    plan: '主体：方形路径（四条边）；辅助：四个角上的锚点（实心小方块，太小画不出线框，作为一组）',
+    weights: { [P]: 0.56, [S]: 0.44 },
+    draw(g) {
+      const pts = [[5, 5], [19, 5], [19, 19], [5, 19]];
+      return [
+        line(g.pl(pts, true), { n: 'sides', role: P }),
+        solid(pts.map(([x, y]) => g.area(x - 2, y - 2, 4, 4, 1)).join(''), { n: 'anchors', role: S })
+      ];
+    },
+    area: (g) => [{ n: 'sides', d: g.rr(5, 5, 14, 14, 0) }],
+    // The path is drawn from anchor to anchor.
+    fx: { t: 'draw', on: ['sides'] }
+  },
+  'vector-polygon': {
+    label: '矢量多边形', key: 'live',
+    light: ['sides'],
+    plan: '主体：五个顶点上的锚点（实心小方块，与矢量方框相同，作为一组）；辅助：连接锚点的五条边',
+    weights: { [P]: 0.56, [S]: 0.44 },
+    draw(g) {
+      const pts = [[12, 4], [20, 10], [17, 20], [7, 20], [4, 10]];
+      return [
+        line(g.pl(pts, true), { n: 'sides', role: S }),
+        solid(pts.map(([x, y]) => g.area(x - 2, y - 2, 4, 4, 1)).join(''), { n: 'anchors', role: P })
+      ];
+    },
+    area: (g) => [{ n: 'sides', d: g.polygon([[12, 4], [20, 10], [17, 20], [7, 20], [4, 10]], 0) }],
+    // The path is drawn from anchor to anchor.
+    fx: { t: 'draw', on: ['sides'] }
+  },
+  'spline-pointer': {
+    label: '曲线工具', key: 'live',
+    light: ['curve'],
+    plan: '主体：被编辑的路径（凸向左上的曲线和两端的锚点，锚点是实心小方块，与矢量方框相同，太小画不出线框）；辅助：右下的指针（尖朝左上，线框，与指针同形，缩小）',
+    weights: { [P]: 0.62, [S]: 0.38 },
+    draw(g) {
+      // cursor's kite at about half its size, its tip a little up and left of the middle
+      return [
+        line(g.arc(20, 20, 16, 180, 270), { n: 'curve', role: P }),
+        solid(g.area(2, 18, 4, 4, 1) + g.area(18, 2, 4, 4, 1), { n: 'anchors', role: P }),
+        shell(kite(g, [11.5 + g.h, 11.5 + g.h], (21.6 - g.s) * 0.53), { n: 'pointer', role: S })
+      ];
+    },
+    // The pointer presses toward its tip, as when it drags the curve, and comes back.
+    fx: { t: 'keys', on: ['pointer'], x: [-0.9, 0.2], y: [-0.9, 0.2], ms: 260 }
   },
   //NEW
 };

@@ -102,12 +102,18 @@ const REST = { x: 0, y: 0, r: 0, s: 1, sx: 1, sy: 1, a: 1, w: 1 };
 const KEYS = Object.keys(REST);
 const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const restOf = (p) => ({ ...REST, ...(p.rest || {}) });
+// Keys that keep moving the same way are one stretch: the motion runs through them without
+// stopping and slows only where it turns back or holds still.
 function track(from, v, q, ease) {
   const pts = [from, ...(Array.isArray(v) ? v : [v])], m = pts.length - 1;
   if (m === 1) return from + (pts[1] - from) * ease(q);
   // q below 0 would index before the first keyframe and give NaN.
-  const kq = Math.min(m - 1e-9, Math.max(0, q * m)), i = Math.floor(kq), t = kq - i;
-  return pts[i] + (pts[i + 1] - pts[i]) * (i === m - 1 ? ease(t) : inOut(t));
+  const k = Math.min(m - 1e-9, Math.max(0, q * m)), way = (j) => Math.sign(pts[j + 1] - pts[j]);
+  let a = Math.floor(k), b = a + 1;
+  const d = way(a);
+  if (d) { while (a > 0 && way(a - 1) === d) a--; while (b < m && way(b) === d) b++; }
+  const t = (k - a) / (b - a);
+  return pts[a] + (pts[b] - pts[a]) * (b === m ? ease(t) : inOut(t));
 }
 const count = (p) => Math.max(1, ...KEYS.filter((k) => Array.isArray(p[k])).map((k) => p[k].length));
 /** How long an icon's hover motion runs, in ms. */

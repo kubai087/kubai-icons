@@ -4,6 +4,7 @@
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
 import { slash } from '../kit.mjs';
 import { off, offFill } from '../variants.mjs';
+import { lineFix, eraseUp } from './devices.mjs';
 
 // A point on an axis turned by deg about o (telescope, satellite).
 const tilt = (o, deg) => { const a = (deg * Math.PI) / 180, c = Math.cos(a), s0 = Math.sin(a); return ([u, v]) => [o[0] + u * c - v * s0, o[1] + u * s0 + v * c]; };
@@ -27,6 +28,19 @@ function flame(g, cx, cy, R, tip) {
   return `M${n(cx)} ${n(ty)}L${Pt(-Math.PI / 2 - b)}A${n(r)} ${n(r)} 0 1 0 ${Pt(-Math.PI / 2 + b)}Z`;
 }
 
+// A full ellipse by its centre line, as two half arcs.
+const ellipse = (cx, cy, rx, ry) => `M${n(cx - rx)} ${n(cy)}A${n(rx)} ${n(ry)} 0 0 1 ${n(cx + rx)} ${n(cy)}A${n(rx)} ${n(ry)} 0 0 1 ${n(cx - rx)} ${n(cy)}Z`;
+// Lenses stand upright in the middle, 3..21 tall; rays of light run across at y 8 and 16. A side
+// of a lens is a circular arc through its two ends (half a chord hc apart from the middle) that
+// bows out by sag at y 12; sideX gives where the side whose middle is at xm meets the height y
+// (sag > 0 bows toward +x).
+const lensR = (hc, sag) => (hc * hc + sag * sag) / (2 * Math.abs(sag));
+const sideX = (xm, sag, hc, y) => { const R = lensR(hc, sag), c = xm - Math.sign(sag) * R; return c + Math.sign(sag) * Math.sqrt(R * R - (y - 12) ** 2); };
+
+// The rungs of dna by their place along the helix axis, and how long each is (a share of its
+// rest length) at each keyframe of the turn: a wave running down the axis.
+const DNA_RUNGS = [-7, -3.5, 3.5, 7];
+const DNA_TURN = [[0.15, 1, 1, 1, 1], [0.6, 0.15, 1, 1, 1], [1, 0.6, 0.15, 1, 1], [1, 1, 0.6, 0.15, 1]];
 const SET = {
   atom: {
     label: '原子', key: 'circle',
@@ -332,6 +346,7 @@ const SET = {
     allow: { keyline: '三片扇叶各占 60°，外圈只在上方和左右下方贴到圆' }
   },
 
+
   //NEW
 };
 
@@ -347,6 +362,8 @@ export default {
     allow: { keyline: '试管沿对角线斜放，两端离参考线约 0.45，再加长会超出画布' }
   },
   'dna-off': off({ ...slash(SET.dna, { label: 'DNA 关闭' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'dna', { t: 'keys', on: ['rungs'], a: [0.15], ms: 260 }),
-  'flask-off': off({ ...offFill(slash(SET.flask, { label: '烧瓶关闭' })), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'flask', { t: 'keys', on: ['liquid'], a: [0.15], ms: 260 }),
+  // the slash runs almost along the right wall, and its band would leave a thin strip of it: the
+  // wall goes below the shoulder, on the band's upper side
+  'flask-off': off({ ...offFill(slash(lineFix(SET.flask, (L, g) => [...L, eraseUp(g, [13.6, 9.3, 23, 23])]), { label: '烧瓶关闭' })), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'flask', { t: 'keys', on: ['liquid'], a: [0.15], ms: 260 }),
   //VAR
 };

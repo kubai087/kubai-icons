@@ -4,6 +4,7 @@
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
 import { badge } from '../kit.mjs';
 import { notched } from '../variants.mjs';
+import { tidy } from '../tidy.mjs';
 
 // A point on an axis turned by deg about o (a leaning book).
 const tilt = (o, deg) => { const a = (deg * Math.PI) / 180, c = Math.cos(a), s0 = Math.sin(a); return ([u, v]) => [o[0] + u * c - v * s0, o[1] + u * s0 + v * c]; };
@@ -28,13 +29,35 @@ const openBook = (g) => {
   return { book: `M12 ${n(yt + 3)}` + right + left, page: `M12 ${n(yt + 3)}` + right, spine: g.seg(12, yt + 3, 12, dip) };
 };
 
+// Road vehicles seen from the side (school-bus), as transport.mjs draws car, bus and truck: one
+// wheel, ring R 3 centred on the body's bottom line at x 7 and 17. In the outline the body's line
+// stops at the wheel's centre line, so the wheel sits in it; filled, the body is one solid piece
+// that arches over each wheel a clear space away, the wheels a little smaller (FR).
+const WR = 3, WY = 17, WX = [7, 17], FR = 2.5;
+const wheels = (g) => WX.flatMap((x, i) => [
+  shell(g.ring(x, WY, WR), { n: `w${i}`, role: S, cutD: g.circ(x, WY, WR - g.h), part: `w${i}`, only: 'outline' }),
+  shell(g.ring(x, WY, WR), { n: `w${i}`, role: S, cutD: g.circ(x, WY, FR + g.clear), only: 'fill' }),
+  line(g.circ(x, WY, FR + g.h), { n: `wr${i}`, role: S, on: `w${i}`, only: 'fill' })
+]);
+function bottomFill(g) {
+  const A = FR + g.clear, at = (w) => WY - Math.sqrt(Math.max(0, A * A - w * w));
+  return { end: at(WX[0] - 2 - g.s), sill: at((WX[1] - WX[0]) / 2 - 0.7 * g.s) };
+}
+
 const SET = {
   book: {
-    label: '书本', key: 'portrait',
+    label: '书本',
+    key: 'portrait',
     plan: '主体：封面；细节：底部书页（一条线从右边进来，绕过左下角的圆角）',
     weights: { [P]: 0.8, [D]: 0.2 },
-    draw(g, ctx) { return [cover(g), pages(g, ctx)]; },
-    fx: { t: 'bounce', on: 'all', o: [12, 22], amp: 1 },
+    draw(g, ctx) {
+      const { h, s } = g, top = [[4 + h, 2 + h], [20 - h, 2 + h]];
+      const front = ctx?.variant === 'fill' ? shell(g.polygon([[4 + h, 16 + h - s], ...top, [20 - h, 16 + h - s]], [0, 3.5 - h, 2.5 - h, 0]), { n: 'front', role: P, ghost: true, occ: true }) : line(g.polygon([[4 + h, 19], ...top, [20 - h, 16 + h], [7, 16 + h]], [0, 3.5 - h, 2.5 - h, 0, 0]).replace(/Z$/, `A${n(3 - h)} ${n(3 - h)} 0 0 0 ${n(4 + h)} 19Z`), { n: 'front', role: P, ghost: true });
+      return [cover(g), pages(g, ctx), front];
+    },
+    // 翻开封面: the cover swings open on the spine and closes, narrowing with the turn, the stroke
+    // at its width (GUIDE.md §5.1)
+    fx: { t: 'keys', on: ['front'], o: [5, 12], gx: [0.3, 0.3, 1.03], a: [1] },
     swap: 'book-open'
   },
   'book-open': {
@@ -75,8 +98,9 @@ const SET = {
       const yt = 11 + h * (1 + Math.SQRT2), ribbon = g.polygon([[10 - h, 0], [14 + h, 0], [14 + h, yt], [12, 9 + h * Math.SQRT2], [10 - h, yt]], [0, 0, h, 0.5, h]);
       return [cover(g), pages(g, ctx), solid(ribbon, { n: 'ribbon', role: S, on: 'cover' })];
     },
-    // the ribbon draws back up and grows down again, like the bookmark
-    fx: { t: 'keys', on: ['ribbon'], o: [12, 2], sy: [0.5], ms: 200 }
+    // the ribbon draws back up and grows down again, like the bookmark; reshaped from the cover's
+    // top edge, so its ends stay in that edge and its stroke keeps its width
+    fx: { t: 'keys', on: ['ribbon'], o: [12, 3.25], gy: [0.5], ms: 200 }
   },
   'graduation-cap': {
     label: '学士帽', key: 'landscape',
@@ -85,10 +109,15 @@ const SET = {
     draw(g) {
       const { h } = g, xl = 1.6 + h, xr = 21.6 - h, my = 9, top = 4.8, bot = 14;
       const edge = (x) => my + ((x < 11.6 ? x - xl : xr - x) * (bot - my)) / (11.6 - xl);
+      // the tassel's cord leaves the right corner from its rounded centre line (radius 0.5), not its
+      // sharp tip, and turns down at x 21
+      const u = [[11.6, top], [11.6, bot]].map(([x, y]) => { const L = Math.hypot(x - xr, y - my); return [(x - xr) / L, (y - my) / L]; });
+      const half = Math.acos(u[0][0] * u[1][0] + u[0][1] * u[1][1]) / 2, b = [u[0][0] + u[1][0], u[0][1] + u[1][1]], bl = Math.hypot(...b);
+      const tip = [xr + (b[0] / bl) * (0.5 / Math.sin(half) - 0.5), my + (b[1] / bl) * (0.5 / Math.sin(half) - 0.5)];
       return [
         line(cup(7, edge(7), 16, 19, 3.5 - h), { n: 'band', role: S }),
         shell(g.polygon([[11.6, top], [xr, my], [11.6, bot], [xl, my]], [1.2, 0.5, 1.2, 0.5]), { n: 'board', role: P }),
-        line(g.seg(21, my, 21, 15), { n: 'tassel', role: S })
+        line(g.pl([tip, [21, my], [21, 15]]), { n: 'tassel', role: S })
       ];
     },
     light: ['tassel'],
@@ -262,28 +291,70 @@ const SET = {
   },
   'globe-stand': {
     anchor: 'base',
-    label: '地球仪', key: 'live', fit: 'y',
+    label: '地球仪',
+    key: 'live',
+    fit: 'y',
     plan: '主体：球体（圆环）；辅助：从右上绕到左下的半圆支架、竖杆和底座（一个整体）',
     weights: { [P]: 0.42, [S]: 0.58 },
     draw(g) {
-      const { h } = g, c = [11, 9], R = 9;
+      const { h } = g, c = [11, 9], R = 9, r = 6.5 - h;
       return [
         line(g.arc(c[0], c[1], R, -45, 135) + g.seg(c[0], c[1] + R, c[0], 22 - h) + g.span(6, 22 - h, 16, 22 - h), { n: 'stand', role: S }),
-        shell(g.ring(c[0], c[1], 6.5), { n: 'globe', role: P })
+        shell(g.ring(c[0], c[1], 6.5), { n: 'globe', role: P }),
+        // a meridian, hidden at rest: drawn upright on the western rim and turned to the axis the
+        // frame holds (its poles at -45° and 135°), it comes round the globe as it turns
+        line(`M${c[0]} ${n(c[1] - r)}A${n(r)} ${n(r)} 0 0 0 ${c[0]} ${n(c[1] + r)}`, { n: 'meridian', role: S, on: 'globe', ghost: true, tf: `rotate(45 ${c[0]} ${c[1]})` })
       ];
     },
-    // 转动: the globe and its frame turn a little on the stand and settle
-    fx: { t: 'keys', on: 'all', o: [11, 21], r: [-6, 3], ms: 400 }
+    // 转动: the frame stays; the globe turns on its axis, a meridian coming round from the western
+    // rim and going behind the eastern one, so each cycle ends as it began (globe, GUIDE.md §5.1)
+    fx: { t: 'turn', on: ['meridian'], at: [-90], step: 180, ms: 1300, o: [11, 9], edge: [66, 90], fill: { edge: [38, 54] } }
   },
   //NEW
 };
 
+Object.assign(SET, {
+  'book-open-text': {
+    nudge: [0, 1],
+    label: '打开的书本文字',
+    key: 'landscape',
+    ends: 'in',
+    plan: '主体：左右两页和书脊线（与打开的书同一个外形，一个物体）；细节：每页两行短字线，两行在书页里按间距居中，离页边和书脊各 1.5',
+    weights: { [P]: 0.8, [D]: 0.2 },
+    draw(g, ctx) {
+      const b = openBook(g), { s, h } = g, C = g.clear, fill = ctx?.variant === 'fill', T = 5 + s, B = 18 - s, c = (B - T - 2 * s) / 3, two = c >= (fill ? 0.8 * s : C);
+      const ys = two ? [T + c + h, B - c - h] : [(T + B) / 2], x0 = fill ? 2 + s + h : 2 + s + C + h, x1 = fill ? 12 - 2 * s : 12 - s - C;
+      return [
+        shell(b.book, { n: 'book', role: P }), line(b.spine, { n: 'spine', role: P, on: 'book' }),
+        line(ys.map((y) => g.seg(x0, y, x1, y)).join(''), { n: 'left', role: D, on: 'book' }),
+        line(ys.map((y) => g.seg(24 - x1, y, 24 - x0, y)).join(''), { n: 'right', role: D, on: 'book' })
+      ];
+    },
+    // 阅读: the lines are read on the left page, then the right
+    fx: { t: 'draw', on: ['left', 'right'], stagger: 160 },
+    allow: { pixel: '书页内高 9，两行字按间距居中，落在半像素上' }
+  },
+  'book-a': {
+    label: '字典',
+    key: 'portrait',
+    plan: '主体：封面和底部书页（与书本相同，一个物体）；细节：封面上的字母 A（两条斜腿和横杠，一笔连成）',
+    weights: { [P]: 0.78, [D]: 0.22 },
+    draw(g, ctx) {
+      const k = 1 - 0.3 * Math.max(0, g.s - 2), P0 = ([x, y]) => [12 + (x - 12) * k, 10 + (y - 10) * k];
+      const L = [9.25, 13.5], T = [12, 6.5], R = [14.75, 13.5], t = 2.5 / 7, a = [L[0] + (T[0] - L[0]) * t, L[1] + (T[1] - L[1]) * t], c = [R[0] + (T[0] - R[0]) * t, a[1]];
+      return [cover(g), { ...pages(g, ctx), role: P }, line(g.pl([L, T, R].map(P0)), { n: 'letter', role: D, on: 'cover', part: 'A' }), line(g.seg(...P0(a), ...P0(c)), { n: 'bar', role: D, on: 'cover', part: 'A' })];
+    },
+    // 查字典: the letter is written on the cover, its legs and then its bar
+    fx: { t: 'draw', on: ['letter', 'bar'], stagger: 170 },
+    allow: { sliver: '细字重面性中，A 的顶角里留下一小块，是字母本身的尖角，不是夹出来的碎块' }
+  }});
+
 // Variants made by rule (kit.mjs) of the icons above.
 export default {
   ...SET,
-  'book-check': { ...notched(badge(SET.book, 'check', { label: '已读' })), fx: { t: 'draw', on: ['badge'] } },
-  'book-plus': { ...notched(badge(SET.book, 'plus', { label: '添加书籍' })), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
-  'book-minus': { ...notched(badge(SET.book, 'minus', { label: '移除书籍' })), fx: { t: 'keys', on: ['badge'], oBadge: true, sx: [0.2], ms: 260 } },
-  'book-x': { ...notched(badge(SET.book, 'x', { label: '删除书籍' })), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
+  'book-check': { ...tidy(notched(badge(SET.book, 'check', { label: '已读' }))), fx: { t: 'draw', on: ['badge'] } },
+  'book-plus': { ...tidy(notched(badge(SET.book, 'plus', { label: '添加书籍' }))), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
+  'book-minus': { ...tidy(notched(badge(SET.book, 'minus', { label: '移除书籍' }))), fx: { t: 'draw', on: ['badge'] } },
+  'book-x': { ...tidy(notched(badge(SET.book, 'x', { label: '删除书籍' }))), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
   //VAR
 };

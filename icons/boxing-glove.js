@@ -2,8 +2,10 @@ import { defineIcon, f, DEEPS, rr } from '../packages/core/src/kit.js';
 import { layer, moveAll } from './_science-edu-sports.js';
 
 const FIST = 'M9.4 14.2C7.4 12.6 6.8 10.2 6.8 8.2C6.8 4.2 10 1.4 14.6 1.4H17.6C21.8 1.4 24.8 4.4 24.8 8.6V12.8C24.8 15.2 23.4 16.8 21.6 17.4H10.8Z';
-const THUMB = 'M5.6 11.8C5.6 9.6 7.2 8.2 9.2 8.4C11.2 8.6 12.6 10 12.6 12V15.4H9.2C7.2 15.4 5.6 14 5.6 11.8Z';
-const CUFF = rr(9.4, 15.8, 13.6, 7.6, 2);
+// The thumb lies along the fist's left side and runs down into the cuff, so it reads as part
+// of one glove rather than a separate blob.
+const THUMB = rr(5.6, 7.8, 6.4, 9, [3.2, 3.2, 0, 3.2]);
+const CUFF = rr(7.6, 15.8, 15.4, 7.6, 2);
 const NAMES = ['f', 't', 'c'];
 
 export default defineIcon({

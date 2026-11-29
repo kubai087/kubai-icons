@@ -20,11 +20,16 @@
 //     optical  the optical centre (halfway between the box centre and the centre of the filled
 //              silhouette) more than 0.75 from the canvas centre; icons on a base (anchor:
 //              'base') only across. Variants follow their base icon and are not measured.
+//     stub     in the line variants, a cut leaves a scrap of a line or outline on its own
+//     poke     in the line variants, a line's round cap pokes through the stroke it ends on
+//     arrow    the head of a curved arrow is turned away from the curve's direction at its tip
 //     sliver   in the fill variant, a knock-out leaves a rim or scrap of ink thinner than three
 //              quarters of a stroke (at any checked stroke): it should stay inside with a rim of
 //              one stroke, or run out through the edge (ends: 'in' / 'out', GUIDE.md §4.1)
 //
-//   node check.mjs [--only a,b]
+//   node check.mjs [--only a,b] [--changed]
+//   --changed checks only the icons that are not as they last passed (passed.mjs); each run
+//   remembers the icons it found nothing wrong with in check-out/passed.json
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -34,16 +39,29 @@ import { ALL } from './icons.mjs';
 import { audit } from './pixel.mjs';
 import { measure } from './optical.mjs';
 import { slivers } from './sliver.mjs';
+import { stubs } from './stub.mjs';
+import { pokes } from './poke.mjs';
+import { heads, TURN } from './arrow.mjs';
 import { screenshot, evaluate } from './chrome.mjs';
+import { changed, record } from './passed.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 // --out dir writes everything there instead of check-out/, so several checks can run at once
 const out = args.includes('--out') ? path.resolve(args[args.indexOf('--out') + 1]) : path.join(here, 'check-out');
 fs.mkdirSync(out, { recursive: true });
-const onlyArg = args.includes('--only') ? args[args.indexOf('--only') + 1] : '';
+let onlyArg = args.includes('--only') ? args[args.indexOf('--only') + 1] : '';
+for (const n of onlyArg ? onlyArg.split(',') : []) if (!ALL[n]) throw new Error(`No icon named ${n}`);
+// --changed: only the icons (of --only, or of the whole set) not passed as they are now (passed.mjs)
+if (args.includes('--changed')) {
+  const todo = changed(ALL, onlyArg ? onlyArg.split(',') : undefined);
+  if (!todo.length) { console.log('Nothing changed since the last passing check.'); process.exit(0); }
+  // the optical check needs at least one base icon on the page
+  if (!todo.some((n) => !ALL[n].kind)) todo.push('file-text');
+  console.log(`Checking ${todo.length} changed icon(s): ${todo.slice(0, 20).join(', ')}${todo.length > 20 ? ' …' : ''}`);
+  onlyArg = todo.join(',');
+}
 const names = onlyArg ? onlyArg.split(',') : Object.keys(ALL);
-for (const n of names) if (!ALL[n]) throw new Error(`No icon named ${n}`);
 execFileSync('node', [path.join(here, 'build.mjs'), ...(args.includes('--out') ? ['--out', out] : [])], { stdio: 'inherit' });
 execFileSync('node', [path.join(here, 'sheet.mjs'), '--out', out, ...(onlyArg ? ['--only', onlyArg] : [])], { stdio: 'inherit' });
 
@@ -161,7 +179,8 @@ jobs.forEach((j, i) => {
     const axes = icon.fit === 'x' ? [0, 2] : icon.fit === 'y' ? [1, 3] : [0, 1, 2, 3];
     const px = audit(icon, j.s);
     if (px.length) add('pixel', `不在整像素上：${px.join('，')}`);
-    if (axes.some((k) => Math.abs(miss[k]) > 0.4)) add('keyline', `离关键形状 左 ${miss[0]} 上 ${miss[1]} 右 ${miss[2]} 下 ${miss[3]}`);
+    // a badge variant keeps its base icon's place: its outline is cut back round the mark (GUIDE.md §4.4)
+    if (icon.kind !== 'badge' && axes.some((k) => Math.abs(miss[k]) > 0.4)) add('keyline', `离关键形状 左 ${miss[0]} 上 ${miss[1]} 右 ${miss[2]} 下 ${miss[3]}`);
     if (icon.weights && r.share) {
       const plan = { primary: 0, secondary: 0, detail: 0, ...icon.weights };
       const off = Object.keys(plan).filter((k) => Math.abs(plan[k] - r.share[k]) > 0.08);
@@ -186,6 +205,25 @@ for (const n of own) {
   if (off && !(icon.allow || {}).optical) find.push(`- \`${n}\` **optical**: 光学中心偏离画布中心 ${o[0]}, ${o[1]}`);
 }
 
+// scraps of a line or outline cut off on their own by a part in front (GUIDE.md §3.1)
+for (const f of stubs(names, STROKES)) {
+  if ((ALL[f.n].allow || {}).stub) continue;
+  find.push(`- \`${f.n}\` s${f.s}/outline **stub**: 切开后留下孤立的碎段，面积 ${f.area}，位置 ${f.at.join(', ')}`);
+}
+// line ends whose round cap pokes through the stroke they end on (GUIDE.md §3.1)
+for (const n of names) {
+  if ((ALL[n].allow || {}).poke) continue;
+  for (const s of STROKES) {
+    const f = pokes(ALL[n], s);
+    if (f.length) { const w = f.reduce((a, b) => (b.over > a.over ? b : a)); find.push(`- \`${n}\` s${s}/outline **poke**: ${w.a} 的端点穿出 ${w.b} ${w.over}，位置 ${w.at.join(', ')}`); }
+  }
+}
+// heads of curved arrows turned away from the curve (GUIDE.md §3.2)
+for (const n of names) {
+  if ((ALL[n].allow || {}).arrow) continue;
+  const bad = heads(ALL[n], 2).find((f) => Math.abs(f.turn) > TURN);
+  if (bad) find.push(`- \`${n}\` regular/outline **arrow**: 箭头偏离圆弧切线 ${bad.turn}°，位置 ${bad.at.join(', ')}`);
+}
 // slivers left by knock-outs in the fill variant (GUIDE.md §4.1)
 for (const f of slivers(names, STROKES)) {
   if ((ALL[f.n].allow || {}).sliver) continue;
@@ -201,12 +239,17 @@ const framePages = Array.from({ length: Math.max(1, Math.ceil(moving.length / FR
 const framesPage = fs.readFileSync(path.join(out, 'frames.html'), 'utf8');
 framePages.forEach((list, i) => {
   const html = `<script>globalThis.FRAMES_ONLY = ${JSON.stringify(list.join(','))};</script>` + framesPage;
-  for (const r of evaluate(html)) if (names.includes(r.name) && !(ALL[r.name].allow || {}).reach) find.push(`- \`${r.name}\` **reach**: 动效中超出画布 ${r.out}`);
+  const { reach, poke } = evaluate(html);
+  for (const r of reach) if (names.includes(r.name) && !(ALL[r.name].allow || {}).reach) find.push(`- \`${r.name}\` **reach**: 动效中超出画布 ${r.out}`);
+  // a frame pushes a line end through another stroke (GUIDE.md §3.1)
+  for (const r of poke) { const n = r.name.split(' ')[0]; if (names.includes(n) && !(ALL[n].allow || {}).poke) find.push(`- \`${r.name}\` **poke**: 动效第 ${r.at} ms 有端点穿出别的笔画`); }
   const file = framePages.length > 1 ? `frames-${i + 1}.png` : 'frames.png';
   screenshot(html, path.join(out, file), { width: 800, height: 24 + list.length * 55 * 1.4 });
 });
 
 fs.writeFileSync(path.join(out, 'findings.md'), `# Findings\n\n${find.length ? find.join('\n') : '无'}\n\n## 权重（预设 / 实测，%）\n\n| 图标 | 主体 | 辅助 | 细节 |\n| --- | --- | --- | --- |\n${weightsTable.join('\n')}\n`);
 console.log(find.length ? find.join('\n') : 'Findings: 无');
+// remember what passed, so the next --changed run skips it
+record(ALL, names, new Set(find.map((f) => (f.match(/`([^`\s]+)/) || [])[1]).filter(Boolean)));
 // CI fails while any finding is left.
 if (find.length) process.exitCode = 1;

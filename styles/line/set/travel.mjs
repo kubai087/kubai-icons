@@ -4,6 +4,8 @@
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
 import { slash, badge } from '../kit.mjs';
 import { off, notched } from '../variants.mjs';
+import { lineFix } from './devices.mjs';
+import { tidy } from '../tidy.mjs';
 
 // How far a rounded corner of radius c pulls the outline in from its corner point, along the
 // bisector (the corner smoothing passes through the middle of that arc): for sharp tips.
@@ -40,6 +42,19 @@ function planeGlyph(g, cx, cy, t = 0) {
   const pts = [...p, ...p.slice(1, -1).reverse().map(([x, y]) => [x, -y])].map(([x, y]) => [cx + x, cy + y]);
   return g.polygon(pts, pts.map((_, i) => (i === 0 ? 1 : 0.3)));
 }
+// The outer tangent of two circles on one side (side 1 or -1): the points where it touches each,
+// [p1, p2], and its outward normal.
+function tangent([x1, y1], r1, [x2, y2], r2, side = 1) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), a = (r1 - r2) / L, b = Math.sqrt(1 - a * a);
+  const ux = dx / L, uy = dy / L, nx = a * ux - side * b * uy, ny = a * uy + side * b * ux;
+  return [[x1 + r1 * nx, y1 + r1 * ny], [x2 + r2 * nx, y2 + r2 * ny], [nx, ny]];
+}
+// planeGlyph drawn at k of its size (a ticket too small for the full plane); t as there.
+function planeSmall(g, cx, cy, k, t = 0) {
+  const p = [[3.6, 0], [2.2, 1], [0.8, 1], [-1.2, 4], [-2.3, 4], [-1.4, 1], [-2.5, 1], [-3.3, 2.6], [-3.5, 0]].map(([x, y], i) => [x * k - (i >= 6 ? t : 0), Math.abs(y) <= 1 ? y : y * k]);
+  const pts = [...p, ...p.slice(1, -1).reverse().map(([x, y]) => [x, -y])].map(([x, y]) => [cx + x, cy + y]);
+  return g.polygon(pts, pts.map((_, i) => (i === 0 ? 1 : 0.3)));
+}
 
 const set = {
   map: {
@@ -48,17 +63,30 @@ const set = {
     ends: 'out',
     plan: '主体：折成三折的地图（上下边沿折线起伏的一个闭合形）；细节：两条折痕。折痕从上沿通到下沿，分出三折，占三成多',
     weights: { [P]: 0.66, [D]: 0.34 },
-    draw(g) {
+    tint: ['map', 'panel'],
+    draw(g, ctx) {
       // three panels; each fold rises 2 on one side, so the top and bottom edges zigzag
       const top = [[3, 7], [9, 5], [15, 7], [21, 5]], bot = [[21, 17], [15, 19], [9, 17], [3, 19]];
+      // Hidden at rest: the right panel, which folds over the fold f2 onto the middle one, and a
+      // cut that takes the drawn right panel away while it is folded (in the fill the panel
+      // starts where the fold's hole ends and has a clear band round it).
+      const { h, s } = g, fill = ctx?.variant === 'fill', e = h + 0.6, x0 = fill ? 15 + s : 15;
+      const away = g.polygon([[15, 7 - e], [21 + e, 5 - e], [21 + e, 17 + e], [15, 19 + e]]);
+      const panel = g.polygon([[x0, 7 - (x0 - 15) / 3], [21, 5], [21, 17], [x0, 19 - (x0 - 15) / 3]], [0, 1.75, 1.75, 0]);
       return [
         shell(g.polygon([...top, ...bot], [1.75, 0.4, 0.4, 1.75, 1.75, 0.4, 0.4, 1.75]), { n: 'map', role: P }),
         line(g.seg(9, 5, 9, 17), { n: 'f1', role: D, on: 'map' }),
-        line(g.seg(15, 7, 15, 19), { n: 'f2', role: D, on: 'map' })
+        line(g.seg(15, 7, 15, 19), { n: 'f2', role: D, on: 'map' }),
+        line('M15 12', { n: 'away', role: D, ghost: true, cutD: away }),
+        shell(panel, { n: 'panel', role: P, ghost: true, ...(fill ? { occ: true } : {}) })
       ];
     },
-    // 打开地图: the folds gather, then the map opens out flat
-    fx: { t: 'keys', on: 'all', o: [12, 12], sx: [0.8, 1.04], ms: 380 }
+    // 折地图: the right panel folds over onto the middle one, narrowing as it stands up on the
+    // fold, and opens out flat again; the outline keeps its stroke width (GUIDE.md §5.1)
+    fx: [
+      { t: 'keys', on: ['away'], a: [1], ms: 640 },
+      { t: 'keys', on: ['panel'], o: [15, 12], gx: [-1, -1, 1.03], a: [1], ms: 640 }
+    ]
   },
   'map-pinned': {
     label: '地图标记', key: 'square',
@@ -222,8 +250,9 @@ const set = {
       const k = 3.4 / (yb - 14), y2 = yb + g.s, w = 3.4 + (y2 - yb) * k;
       return [tent, solid(g.polygon([[12, 14], [12 + w, y2], [12 - w, y2]], [h, 0, 0]), { n: 'door', role: D, on: 'tent' })];
     },
-    // 搭帐篷: the door flaps open wider and fall back
-    fx: { t: 'keys', on: ['door'], o: [12, 20], sx: [1.4, 0.95], ms: 320 }
+    // 搭帐篷: the door flaps open wider and fall back; the path is rewritten, so the stroke keeps
+    // its width
+    fx: { t: 'keys', on: ['door'], o: [12, 20], gx: [1.4, 0.95], ms: 320 }
   },
   anchor: {
     nudge: [0, -0.5],
@@ -311,8 +340,8 @@ Object.assign(set, {
     plan: '主体：圆环（半径 7）；辅助：上下左右四条短线，从圆环伸到参考圆',
     weights: { [P]: 0.63, [S]: 0.37 },
     draw(g) { return locator(g); },
-    // 定位: the ticks close in on the spot and spring back
-    fx: { t: 'keys', on: ['ticks'], o: [12, 12], s: [0.84, 1.04], ms: 320 }
+    // 定位: the crosshair's ticks turn a quarter round the ring, seeking, and land on themselves
+    fx: { t: 'rotate', on: ['ticks'], o: [12, 12], deg: 90 }
   },
   'locate-fixed': {
     label: '已定位', key: 'circle',
@@ -321,8 +350,8 @@ Object.assign(set, {
     draw(g) {
       return [...locator(g), solid(g.dot(12, 12, 1.3 - (g.s - 2) * 0.3), { n: 'dot', role: D, on: 'ring' })];
     },
-    // 已定位: the ticks close in and the dot lands on the spot
-    fx: [{ t: 'keys', on: ['ticks'], o: [12, 12], s: [0.84, 1.04], ms: 320 }, { t: 'keys', on: ['dot'], o: [12, 12], s: [1.5, 0.9], ms: 300 }]
+    // 已定位: the ticks turn a quarter round the ring and the dot lands on the spot
+    fx: [{ t: 'rotate', on: ['ticks'], o: [12, 12], deg: 90 }, { t: 'keys', on: ['dot'], o: [12, 12], s: [1.5, 0.9], ms: 300 }]
   },
   'location-arrow': {
     nudge: [-0.5, 0.5],
@@ -448,19 +477,23 @@ Object.assign(set, {
     anchor: 'base',
     label: '城堡', key: 'square',
     ends: 'out',
-    plan: '主体：城墙（顶上三个垛口，一个闭合形）；细节：拱形城门（在面性中从底边切开）',
-    weights: { [P]: 0.78, [D]: 0.22 },
+    plan: '主体：城墙（顶上三个垛口，一个闭合形）；辅助：中间垛口上的旗杆和三角旗；细节：拱形城门（在面性中从底边切开）',
+    weights: { [P]: 0.66, [S]: 0.14, [D]: 0.2 },
+    allow: { keyline: '旗杆顶的三角旗伸到 2，城墙仍贴合 3..21' },
     draw(g) {
-      const { h } = g, t = 3 + h, y = 7, b = 21 - h, l = 3 + h, r = 21 - h, c = 1.25;
+      const { h } = g, t = 8 + h, y = 11, b = 21 - h, l = 3 + h, r = 21 - h, c = 1.25;
       const pts = [[l, b], [l, t], [7, t], [7, y], [11, y], [11, t], [13, t], [13, y], [17, y], [17, t], [r, t], [r, b]];
       return [
         shell(g.polygon(pts, [1.5, c, c, 0, 0, c, c, 0, 0, c, c, 1.5]), { n: 'wall', role: P }),
-        line(`M9 ${n(b)}V16A3 3 0 0 1 15 16V${n(b)}`, { n: 'gate', role: D, on: 'wall' })
+        line(`M9 ${n(b)}V17.5A3 3 0 0 1 15 17.5V${n(b)}`, { n: 'gate', role: D, on: 'wall' }),
+        line(g.seg(12, t, 12, 2 + h), { n: 'pole', role: S }),
+        shell(g.polygon([[12, 2 + h], [19 - h, 4.5], [12, 7]], [0.5, 1.2, 0.5]), { n: 'flag', role: S })
       ];
     },
-    // 城门: the gate lowers and rises again
-    fx: { t: 'keys', on: ['gate'], o: [12, 21], sy: [0.75, 1.05], ms: 320 }
+    // The flag on the middle merlon flaps in the wind about the top of its pole.
+    fx: { t: 'wiggle', on: ['flag'], o: [12, 4.5], deg: 10, hz: 3 }
   },
+
   'suitcase-rolling': {
     anchor: 'base',
     label: '拉杆箱', key: 'portrait',
@@ -557,8 +590,8 @@ Object.assign(set, {
         line(g.seg(12, y - r, 12, 5) + g.span(10, 5, 14, 5), { n: 'knob', role: S })
       ];
     },
-    // 叮: the button is pressed and the dome rings
-    fx: [{ t: 'keys', on: ['knob'], y: [1.2, -0.2], ms: 220 }, { t: 'shake', on: ['dome', 'knob'], x: 0.5, ms: 420 }]
+    // 叮: the button is pressed (its stem shorter about its foot on the dome) and the dome rings
+    fx: [{ t: 'keys', on: ['knob'], o: [12, 8], gy: [0.65, 1.05], ms: 220 }, { t: 'shake', on: ['dome', 'knob'], x: 0.5, ms: 420 }]
   },
 
   campfire: {
@@ -589,8 +622,8 @@ Object.assign(set, {
       ];
     },
     allow: { keyline: '同“标记”，旗杆立在左侧 6 处，旗面向右展开', optical: '旗面向右收成尖角，分量偏在旗杆一侧，按旗杆和旗面的外框定位' },
-    // 集合: the pennant flutters
-    fx: { t: 'keys', on: ['cloth'], o: [5, 9], sx: [0.84, 1.05, 0.96] }
+    // 集合: the pennant swings about its pole; the path is rewritten, so the stroke keeps its width
+    fx: { t: 'keys', on: ['cloth'], o: [6, 9], gx: [0.84, 1.05, 0.96] }
   },
 
   'beach-umbrella': {
@@ -668,16 +701,41 @@ const spinIn = { t: 'rotate', on: ['badge'], deg: 90, oBadge: true }, drawIn = {
 const SLASH_OK = { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' };
 
 Object.assign(set, {
-  'map-pin-plus': { ...pinBadge('plus', '添加位置'), swap: 'map-pin', fx: spinIn },
-  'map-pin-minus': { ...pinBadge('minus', '移除位置'), swap: 'map-pin', fx: drawIn },
-  'map-pin-check': { ...pinBadge('check', '已到达'), fx: drawIn },
-  'map-pin-x': { ...pinBadge('x', '删除位置'), fx: spinIn },
-  'map-pin-off': { ...off(slash(mapPin, { label: '位置关闭' }), 'map-pin', { t: 'keys', on: ['pin', 'hole'], o: [12, 22], s: [0.86], ms: 240 }), allow: SLASH_OK },
-  'map-plus': { ...notched(badge(base('map'), 'plus', { label: '添加地图' })), swap: 'map', fx: spinIn },
-  'map-minus': { ...notched(badge(base('map'), 'minus', { label: '移除地图' })), swap: 'map', fx: drawIn },
+  'map-pin-plus': { ...tidy(pinBadge('plus', '添加位置')), swap: 'map-pin', fx: spinIn },
+  'map-pin-minus': { ...tidy(pinBadge('minus', '移除位置')), swap: 'map-pin', fx: drawIn },
+  'map-pin-check': { ...tidy(pinBadge('check', '已到达')), fx: drawIn },
+  'map-pin-x': { ...tidy(pinBadge('x', '删除位置')), fx: spinIn },
+  // the slash runs through the hole: in the line variants it is left out, as no real arc of it
+  // would be left at heavier weights
+  'map-pin-off': { ...off(slash(lineFix(mapPin, (L) => L.filter((l) => l.n !== 'hole')), { label: '位置关闭' }), 'map-pin', { t: 'keys', on: ['pin', 'hole'], o: [12, 22], s: [0.86], ms: 240 }), allow: SLASH_OK },
+  'map-plus': { ...tidy(notched(badge(base('map'), 'plus', { label: '添加地图' }))), swap: 'map', fx: spinIn },
+  'map-minus': { ...tidy(notched(badge(base('map'), 'minus', { label: '移除地图' }))), swap: 'map', fx: drawIn },
   'parking-off': { ...off(slash(base('parking'), { label: '停车场关闭' }), 'parking', { t: 'keys', on: ['p'], o: [12, 12], s: [0.85], ms: 240 }), allow: SLASH_OK },
   'navigation-off': { ...off(slash(base('navigation'), { label: '导航关闭' }), 'navigation', { t: 'keys', on: ['arrow'], y: [1], ms: 240 }), allow: SLASH_OK },
   'locate-off': { ...off(slash(base('locate'), { label: '定位关闭' }), 'locate', { t: 'keys', on: ['ticks'], o: [12, 12], s: [0.84], ms: 240 }), allow: SLASH_OK }
 });
+
+// --- Camping gear -----------------------------------------------------------------------------
+Object.assign(set, {});
+
+// --- Landmarks and sights ------------------------------------------------------------------
+// A wave by centre line from x0 along y: k arcs of width w, rising first, of depth a.
+function wave(x0, y, w, k, a = 0.6) {
+  const r = (w * w / 4 + a * a) / (2 * a);
+  let d = `M${n(x0)} ${n(y)}`;
+  for (let i = 0; i < k; i++) d += `A${n(r)} ${n(r)} 0 0 ${i % 2 ? 0 : 1} ${n(x0 + (i + 1) * w)} ${n(y)}`;
+  return d;
+}
+// A pagoda tier by centre line: a roof from yt flaring out to upswept tips at ym (top half-width
+// a, tips at b), and the storey's wall below it (half-width w) down to yb.
+function tier(g, yt, ym, yb, a, b, w) {
+  const P = [[12 - a, yt], [12 + a, yt], [12 + b, ym - 1.5], [12 + b - 1.5, ym], [12 + w, ym], [12 + w, yb], [12 - w, yb], [12 - w, ym], [12 - b + 1.5, ym], [12 - b, ym - 1.5]];
+  return g.polygon(P, [0.75, 0.75, 0.6, 0.5, 0, 0, 0, 0, 0.5, 0.6]);
+}
+
+Object.assign(set, {});
+
+// --- Airport, rides and the land --------------------------------------------------------------
+Object.assign(set, {});
 
 export default set;

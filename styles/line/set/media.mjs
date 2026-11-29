@@ -4,6 +4,8 @@
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
 import { slash, badge, enclose, circ, gapOf } from '../kit.mjs';
 import { off, notched } from '../variants.mjs';
+import { playMark, lineFix, ringSide, eraseUp } from './devices.mjs';
+import { tidy } from '../tidy.mjs';
 
 // Transport triangles share play's rounding (2.5 at every corner) and its proportion: the half
 // height is 0.615 of the length, as in play (9.6 / 15.6 on the centre line). A triangle is given
@@ -15,6 +17,16 @@ const mirror = (pts) => pts.map(([x, y]) => [24 - x, y]).reverse();
 // its points instead of blurring into a figure eight.
 const TRI_PAIR = 1.4;
 const tri = (g, pts, r = TRI_R) => g.polygon(pts, [r, r, r]);
+// The back triangle of a pair in the line variants: its two edges toward the tip lie behind the
+// front triangle, so it is drawn open, from corner to corner along its back side; the front
+// triangle's clear band does not leave a short end of an edge beyond either corner.
+// (the path is M, then a corner of two curves before each edge, the back side closing it)
+const backTri = (d) => { const q = d.split(/(?=[LCZ])/); return `M${q[6].slice(1)}${q[7]}${q[8]}L${q[0].slice(1)}${q[1]}${q[2]}`; };
+const pair = (g, a, b) => [
+  line(backTri(tri(g, a, TRI_PAIR)), { n: 't1', role: P, only: 'outline' }),
+  shell(tri(g, a, TRI_PAIR), { n: 't1', role: P, only: 'fill' }),
+  shell(tri(g, b, TRI_PAIR), { n: 't2', role: P, occ: true })
+];
 // Fast-forward: two triangles; the second, in front, overlaps the tip of the first.
 const ffTris = (g) => { const W = 12.27, A = 7.32; return [triRight(g, 3, W, A), triRight(g, 11, W, A)]; };
 // Skip: a triangle as large as play's beside a bar at the far edge, 2 clear of the tip.
@@ -25,6 +37,10 @@ const headRight = (g, x, y) => g.pl([[x - HEAD, y - HEAD], [x, y], [x - HEAD, y 
 const headLeft = (g, x, y) => g.pl([[x + HEAD, y - HEAD], [x, y], [x + HEAD, y + HEAD]]);
 // The sound waves of volume (icons.mjs): the first k of its three arcs, each where it is there.
 const waves = (g, k) => [3, 6.75, 10.5].slice(0, k).map((r, i) => line(g.arc(10.5, 12, r, -45, 45), { n: `w${i + 1}`, role: S, vc: i }));
+// The plus / minus of volume-plus and volume-minus, right of the first wave: its centre and half
+// length. The vertical stroke sits on a whole pixel; at heavy weights the mark gets a little
+// shorter, so it keeps its clear space from the wave and stays on the canvas.
+const volMark = (g) => [19, 12, 2 - Math.max(0, g.s - 2) * 0.5];
 // Screens share monitor's outer corner radius.
 const SCR = 3;
 // The screen of monitor open at its top-right corner (screen-share), with monitor's stand.
@@ -61,6 +77,88 @@ function rpl(pts, r) {
   const e = pts[pts.length - 1];
   return d + `L${n(e[0])} ${n(e[1])}`;
 }
+// An elliptical arc by its centre line, clockwise from a0 to a1 (degrees).
+const earc = (cx, cy, rx, ry, a0, a1) => {
+  const P = (a) => `${n(cx + rx * Math.cos((a * Math.PI) / 180))} ${n(cy + ry * Math.sin((a * Math.PI) / 180))}`;
+  return `M${P(a0)}A${n(rx)} ${n(ry)} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} ${a1 > a0 ? 1 : 0} ${P(a1)}`;
+};
+// A play triangle in the badge corner (as kit.mjs badge, in its 8 box, in a round notch),
+// outlined as play: playMark (devices.mjs).
+function playBadge(icon, label) {
+  return {
+    ...icon, label, base: icon.name, kind: 'badge', weights: null,
+    draw(g, ctx) {
+      const x = 18, y = 16;
+      return [...icon.draw(g, ctx), { ...playMark(g, x, y), n: 'badge', role: P, part: 'badge', cutD: circ(x, y, 4.4 + gapOf(g.s)), at: [x, y] }];
+    }
+  };
+}
+// Four-point sparkle about (cx, cy), outlined as sparkle (interface.mjs): its points reach R (outer
+// edge), k is the waist. The rounding of a point takes some length back, so the points are drawn
+// out until the rounded outline reaches R.
+function sparkleShell(g, cx, cy, R, k) {
+  const path = (Rv) => g.polygon(Array.from({ length: 8 }, (_, i) => {
+    const a = ((-90 + i * 45) * Math.PI) / 180, r = i % 2 ? R * k : Rv;
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  }), Array.from({ length: 8 }, (_, i) => (i % 2 ? 0.4 : 0.5)));
+  // the top of the outline: the path is lines and cubic curves, sampled
+  const top = (d) => {
+    const t = d.match(/[MLCZ]|-?[\d.]+/g); let i = 0, x = 0, y = 0, c = '', m = Infinity;
+    while (i < t.length) {
+      if (/[MLCZ]/.test(t[i])) c = t[i++];
+      if (c === 'Z') continue;
+      if (c === 'C') {
+        const q = [x, y, +t[i], +t[i + 1], +t[i + 2], +t[i + 3], +t[i + 4], +t[i + 5]]; i += 6;
+        for (let j = 0; j <= 20; j++) { const u = j / 20, v = 1 - u; m = Math.min(m, v ** 3 * q[1] + 3 * v * v * u * q[3] + 3 * v * u * u * q[5] + u ** 3 * q[7]); }
+        x = q[6]; y = q[7];
+      } else { x = +t[i]; y = +t[i + 1]; i += 2; m = Math.min(m, y); }
+    }
+    return m;
+  };
+  let Rv = R;
+  for (let j = 0; j < 8; j++) Rv += R - (cy - top(path(Rv)) + g.h);
+  return path(Rv);
+}
+// A four-point sparkle in the badge corner (as playBadge), outlined, a little larger than the 8 box
+// so its inside stays open at heavy weights; the notch grows with it.
+function sparkleBadge(icon, label) {
+  return {
+    ...icon, label, base: icon.name, kind: 'badge', weights: null,
+    draw(g, ctx) {
+      const x = 18, y = 16, R = 4.75;
+      return [...icon.draw(g, ctx), shell(sparkleShell(g, x, y, R, 0.4), { n: 'badge', role: P, part: 'badge', cutD: circ(x, y, R + 0.4 + gapOf(g.s)), at: [x, y] })];
+    }
+  };
+}
+// Step (frame by frame): a bar, then a triangle with skip's proportions 2 clear of it.
+const stepTri = (g) => { const W = 14, A = 8.42; return triRight(g, 8, W, A); };
+// The letters H and D, centre lines. In the outline the stems stand on whole pixels and the
+// letters narrow at heavy weights to keep clear of the frame. In the fill they are holes in the
+// frame: the counters between their strokes, the ink between the two letters and the frame left
+// beside them stay wider than the sliver limit (three quarters of a stroke) at every weight, and
+// the D's counter has round corners.
+function hdLetters(g, fill) {
+  const { s, h } = g, e = Math.max(0, s - 2);
+  if (!fill) {
+    const t = 8.5 + e, b = 24 - t, rx = 3 - e;
+    return g.seg(7, t, 7, b) + g.seg(11, t, 11, b) + g.seg(7, 12, 11, 12) + `M14 ${n(t)}H14.5A${n(rx)} ${n(12 - t)} 0 0 1 14.5 ${n(b)}H14Z`;
+  }
+  const c = Math.max(2, 0.75 * s + 0.1), gap = 0.75 * s + 0.1, Hh = 7, rx = s > 2 ? 2.5 : 3, rc = 0.8 * s;
+  const wH = c + 2 * s, wD = s + rc + rx, x0 = 12 - (wH + gap + wD) / 2;
+  const a = x0 + h, bb = a + c + s, d = bb + s + gap, t = 12 - Hh / 2, u = 12 + Hh / 2;
+  return g.seg(a, t, a, u) + g.seg(bb, t, bb, u) + g.seg(a, 12, bb, 12) + g.rr(d, t, rc + rx, Hh, [rc, rx, rx, rc]);
+}
+// The letter C as an elliptical arc open to the right, centre lines.
+const letterC = (cx, open = 50) => earc(cx, 12, 1.9, 2.75, open, 360 - open);
+// A point on an axis turned by deg about o: [u, v] along and across it (guitars, microphone).
+const tilt = (o, deg) => { const a = (deg * Math.PI) / 180, c = Math.cos(a), s0 = Math.sin(a); return ([u, v]) => [o[0] + u * c - v * s0, o[1] + u * s0 + v * c]; };
+const pt = ([x, y]) => `${n(x)} ${n(y)}`;
+// A guitar's neck (a line) and its headstock (solid, too small for an outline), from u0 to the
+// head at u 8.5..11.5 along the axis.
+const neck = (g, Pt, u0) => [
+  line(g.pl([Pt([u0, 0]), Pt([8.5, 0])]), { n: 'neck', role: S, part: 'neck' }),
+  solid(g.polygon([[8.5, -1.5], [11.5, -1.75], [11.5, 1.75], [8.5, 1.5]].map(Pt), [0.5, 0.75, 0.75, 0.5]), { n: 'head', role: S, part: 'neck' })
+];
 
 const icons = {
   images: {
@@ -189,7 +287,7 @@ const icons = {
     plan: '主体：两个向右的三角，后一个在前面，挡住前一个的尖（切出间隙）。圆角与播放相同',
     weights: { [P]: 1 },
     // the second triangle is in front: its clear band hides the tip of the first
-    draw(g) { const [a, b] = ffTris(g); return [shell(tri(g, a, TRI_PAIR), { n: 't1', role: P }), shell(tri(g, b, TRI_PAIR), { n: 't2', role: P, occ: true })]; },
+    draw(g) { const [a, b] = ffTris(g); return pair(g, a, b); },
     fx: { t: 'keys', on: [['t2'], ['t1']], by: true, x: [1.1], stagger: 70, ms: 360 }
   },
   rewind: {
@@ -197,7 +295,7 @@ const icons = {
     label: '快退', key: 'square', fit: 'x',
     plan: '同快进，方向向左',
     weights: { [P]: 1 },
-    draw(g) { const [a, b] = ffTris(g); return [shell(tri(g, mirror(a), TRI_PAIR), { n: 't1', role: P }), shell(tri(g, mirror(b), TRI_PAIR), { n: 't2', role: P, occ: true })]; },
+    draw(g) { const [a, b] = ffTris(g); return pair(g, mirror(a), mirror(b)); },
     fx: { t: 'keys', on: [['t2'], ['t1']], by: true, x: [-1.1], stagger: 70, ms: 360 }
   },
   'skip-forward': {
@@ -328,7 +426,9 @@ const icons = {
     plan: '主体：三个滑钮（圆环，高低错开）；辅助：三条竖向滑轨（被滑钮切开）。同调节，竖放',
     weights: { [P]: 0.55, [S]: 0.45 },
     draw(g) {
-      const K = [[5, 14], [12, 10], [19, 13]];
+      // the highest and the lowest knob move toward the middle as the stroke grows, so the ends of
+      // their tracks beyond the clear bands stay real lengths of line
+      const dy = Math.max(0, (g.s - 1.5) * 0.75), K = [[5, 14 - dy], [12, 10 + dy], [19, 13]];
       return [
         ...K.map(([x], i) => line(g.span(x, 2, x, 22), { n: `t${i}`, role: S })),
         ...K.map(([x, y], i) => shell(g.ring(x, y, 3), { n: `k${i}`, role: P, occ: true }))
@@ -424,10 +524,13 @@ const icons = {
       const { h, s } = g, t = 3 + h, b = 9 - h, X = [6.5, 11.5, 16.5];
       const board = shell(g.box(3, 7, 18, 14, [1.5, 1.5, 3.5, 3.5]), { n: 'board', role: P });
       if (ctx?.variant !== 'fill') {
+        // the clapper's lower edge is the board's top edge (centre line 7 + h) at every weight,
+        // and the stripes end on it
+        const e = 7 + h;
         return [
           board,
-          shell(g.box(3, 3, 18, 6, 1.5), { n: 'clapper', role: S }),
-          line(X.map((x) => g.seg(x, t, x + 2.5, b)).join(''), { n: 'stripes', role: D, on: 'clapper' })
+          shell(g.box(3, 3, 18, 4 + s, 1.5), { n: 'clapper', role: S }),
+          line(X.map((x) => g.seg(x, t, x + (2.5 * (e - t)) / (b - t), e)).join(''), { n: 'stripes', role: D, on: 'clapper' })
         ];
       }
       // Fill variant: the stripes cut the clapper into slanted pieces (the stripes' outer slope,
@@ -517,18 +620,28 @@ const icons = {
   'volume-plus': {
     allow: { optical: '扬声器位置与音量相同，切换时不跳动' },
     label: '音量加', key: 'landscape', fit: 'x',
-    plan: '主体：扬声器（与音量相同）；辅助：右侧的加号',
+    plan: '主体：扬声器（与音量相同）；辅助：最里面一道声波（位置与音量相同）和右侧的加号（两笔等长，交点居中）',
     weights: { [P]: 0.6, [S]: 0.4 },
-    draw(g) { return [shell(speaker(g), { n: 'speaker', role: P }), line(g.seg(18, 8, 18, 16) + g.seg(14, 12, 22 - g.h, 12), { n: 'mark', role: S })]; },
-    fx: { t: 'keys', on: ['mark'], o: [18, 12], s: [1.25], ms: 300 }
+    draw(g) {
+      const [x, y, a] = volMark(g);
+      return [shell(speaker(g), { n: 'speaker', role: P }), ...waves(g, 1), line(g.seg(x, y - a, x, y + a) + g.seg(x - a, y, x + a, y), { n: 'mark', role: S })];
+    },
+    // Louder: the plus is drawn on and the sound wave comes out of the speaker, swelling past
+    // its place before it settles.
+    fx: [{ t: 'draw', on: ['mark'] }, { t: 'from', on: ['w1'], o: [10.5, 12], gx: 0.3, gy: 0.3, a: 0, hz: 1.8, z: 0.45, delay: 120 }]
   },
   'volume-minus': {
     allow: { optical: '扬声器位置与音量相同，切换时不跳动' },
     label: '音量减', key: 'landscape', fit: 'x',
-    plan: '主体：扬声器（与音量相同）；辅助：右侧的减号',
-    weights: { [P]: 0.75, [S]: 0.25 },
-    draw(g) { return [shell(speaker(g), { n: 'speaker', role: P }), line(g.seg(14, 12, 22 - g.h, 12), { n: 'mark', role: S })]; },
-    fx: { t: 'keys', on: ['mark'], o: [18, 12], sx: [0.6], ms: 300 }
+    plan: '主体：扬声器（与音量相同）；辅助：最里面一道声波（位置与音量相同）和右侧的减号（与音量加的横笔相同）',
+    weights: { [P]: 0.68, [S]: 0.32 },
+    draw(g) {
+      const [x, y, a] = volMark(g);
+      return [shell(speaker(g), { n: 'speaker', role: P }), ...waves(g, 1), line(g.seg(x - a, y, x + a, y), { n: 'mark', role: S })];
+    },
+    // Quieter: the minus is drawn on and the sound wave shrinks back into the speaker and fades,
+    // then returns.
+    fx: [{ t: 'draw', on: ['mark'] }, { t: 'keys', on: ['w1'], o: [10.5, 12], gx: [0.3], gy: [0.3], a: [0], ms: 420 }]
   },
   'music-2': {
     label: '音符', key: 'portrait', fit: 'y',
@@ -672,6 +785,115 @@ const icons = {
     area: (g) => [{ n: 'screen', d: g.rr(2 + g.h, 3 + g.h, 20 - g.s, 13 - g.s, SCR - g.h) }],
     fx: { t: 'rotate', on: ['mark'], deg: 90, o: [18.75, 5.75] }
   },
+  'step-forward': {
+    nudge: [1, 0],
+    label: '下一帧', key: 'square',
+    light: [],
+    plan: '主体：向右的三角（与下一首同比例、同圆角，略小）；辅助：左侧竖条（离三角底边 2）。与下一首相反，竖条在三角前面',
+    weights: { [P]: 0.72, [S]: 0.28 },
+    allow: { keyline: '三角与下一首同比例，竖条与三角等高，上下不到方形参考线' },
+    // drawn 1 to the right: the triangle's point carries less weight than its base
+    draw(g) { const { h } = g; return [line(g.span(4 + h, 3.6, 4 + h, 20.4), { n: 'bar', role: S }), shell(tri(g, stepTri(g)), { n: 'tri', role: P })]; },
+    // The triangle steps forward one frame and springs back.
+    fx: { t: 'keys', on: ['tri'], x: [1.2], ms: 200 }
+  },
+  'step-back': {
+    nudge: [-1, 0],
+    label: '上一帧', key: 'square',
+    light: [],
+    plan: '同下一帧，方向向左',
+    weights: { [P]: 0.72, [S]: 0.28 },
+    allow: { keyline: '同下一帧' },
+    draw(g) { const { h } = g; return [line(g.span(20 - h, 3.6, 20 - h, 20.4), { n: 'bar', role: S }), shell(tri(g, mirror(stepTri(g))), { n: 'tri', role: P })]; },
+    // The triangle steps back one frame and springs back.
+    fx: { t: 'keys', on: ['tri'], x: [-1.2], ms: 200 }
+  },
+  hd: {
+    label: '高清', key: 'landscape',
+    light: ['h1', 'h2', 'h3', 'd'],
+    plan: '主体：框里的字母 HD（说明含义，同一线宽）；辅助：画框（与字幕相同）。容器加符号，字母是关键部件，墨少但层级最高',
+    weights: { [P]: 0.4, [S]: 0.6 },
+    draw(g, ctx) {
+      // each stroke of the letters is its own layer, in writing order: the H's left stem, its bar,
+      // its right stem, then the D
+      const [h1, h3, h2, d] = hdLetters(g, ctx?.variant === 'fill').split(/(?=M)/);
+      return [
+        shell(g.box(2, 4, 20, 16, 4), { n: 'frame', role: S }),
+        ...[['h1', h1], ['h2', h2], ['h3', h3], ['d', d]].map(([n0, p]) => line(p, { n: n0, role: P, on: 'frame', part: 'letters' }))
+      ];
+    },
+    // The letters are written in stroke by stroke.
+    fx: { t: 'draw', on: ['h1', 'h2', 'h3', 'd'], stagger: 170 }
+  },
+  'closed-caption': {
+    label: '隐藏字幕', key: 'landscape',
+    light: ['c1', 'c2'],
+    plan: '主体：框里的两个字母 C（椭圆弧，开口向右，说明含义）；辅助：画框（与字幕相同）。容器加符号，字母是关键部件，墨少但层级最高',
+    weights: { [P]: 0.3, [S]: 0.7 },
+    draw(g, ctx) {
+      // fill: the letters open wider at heavy weights, so the ink inside each C joins the frame
+      // through an opening wider than a stroke
+      const open = ctx?.variant === 'fill' ? 50 + Math.max(0, g.s - 2) * 20 : 50;
+      return [
+        shell(g.box(2, 4, 20, 16, 4), { n: 'frame', role: S }),
+        line(letterC(9.05, open), { n: 'c1', role: P, on: 'frame' }),
+        line(letterC(15.65, open), { n: 'c2', role: P, on: 'frame' })
+      ];
+    },
+    // The two letters are written in, one after the other.
+    fx: { t: 'draw', on: ['c1', 'c2'], stagger: 200 }
+  },
+
+  'image-upscale': {
+    label: '图片放大', key: 'square',
+    ends: 'in',
+    plan: '主体：左下角的小图片（画框和山）；辅助：指向右上角的箭头（箭头头部画成直角）',
+    weights: { [P]: 0.7, [S]: 0.3 },
+    light: ['arrow'],
+    draw(g) {
+      const { h } = g;
+      return [
+        shell(g.box(3, 9, 12, 12, 3), { n: 'frame', role: P }),
+        line(hill(g, { cx: 13, cy: 24, r: 8, bottom: 21, right: 15 }), { n: 'hill', role: P, on: 'frame' }),
+        line(g.seg(16.5, 7.5, 21 - h, 3 + h) + g.pl([[15, 3 + h], [21 - h, 3 + h], [21 - h, 9]]), { n: 'arrow', role: S })
+      ];
+    },
+    // Upscaling: the picture grows toward the corner the arrow points to, the arrow pushes out.
+    fx: [{ t: 'keys', on: ['frame', 'hill'], o: [3, 21], s: [1.14], ms: 420 }, { t: 'keys', on: ['arrow'], x: [0.6], y: [-0.6], ms: 420 }]
+  },
+  'switch-camera': {
+    label: '切换镜头', key: 'landscape',
+    plan: '主体：机身的轮廓（上下各断开一段，两半的端头各是一个箭头，首尾相追）；细节：镜头（圆环）',
+    weights: { [P]: 0.78, [D]: 0.22 },
+    light: ['lens'],
+    draw(g) {
+      // The halves are the same turned half round; at heavy weights their ends draw back a little
+      // so the breaks keep clear.
+      const { h, s } = g, c = 3 - h, t = 4 + h, b = 20 - h, l = 2 + h, r = 22 - h, k = 2.5, d = Math.max(0, s - 2) / 2, tip = 9.5 - d, end = 11 - d;
+      const half = `M${n(end)} ${n(b)}H${n(l + c)}A${n(c)} ${n(c)} 0 0 1 ${n(l)} ${n(b - c)}V${n(t + c)}A${n(c)} ${n(c)} 0 0 1 ${n(l + c)} ${n(t)}H${n(tip)}`;
+      const back = `M${n(24 - end)} ${n(t)}H${n(r - c)}A${n(c)} ${n(c)} 0 0 1 ${n(r)} ${n(t + c)}V${n(b - c)}A${n(c)} ${n(c)} 0 0 1 ${n(r - c)} ${n(b)}H${n(24 - tip)}`;
+      return [
+        line(half + g.pl([[tip - k, t - k], [tip, t], [tip - k, t + k]]), { n: 'front', role: P }),
+        line(back + g.pl([[24 - tip + k, b - k], [24 - tip, b], [24 - tip + k, b + k]]), { n: 'rear', role: P }),
+        line(g.ring(12, 12, 3.5), { n: 'lens', role: D })
+      ];
+    },
+    area: (g) => [{ n: 'front', d: g.rr(2 + g.h, 4 + g.h, 20 - g.s, 16 - g.s, 3 - g.h) }],
+    allow: { keyline: '两个箭头头部伸出机身上下沿' },
+    // Switching: the two arrows chase each other half way round and land on each other's places.
+    fx: { t: 'rotate', on: ['front', 'rear'], deg: 180, o: [12, 12] }
+  },
+  'rectangle-horizontal-play': {
+    label: '视频缩略图', key: 'landscape',
+    plan: '主体：横放的画框（与字幕的画框相同）；细节：中间的播放三角（线框，按重心居中，离画框内沿至少 1.5）',
+    weights: { [P]: 0.82, [D]: 0.18 },
+    draw(g) {
+      const A = 4.25, W = A / 0.615;
+      return [shell(g.box(2, 4, 20, 16, 4), { n: 'frame', role: P }), shell(tri(g, triRight(g, 12 - W / 3, W, A), 1.4), { n: 'tri', role: D, on: 'frame' })];
+    },
+    // It plays: the triangle nudges forward, as square-play.
+    fx: { t: 'keys', on: ['tri'], x: [0.9], ms: 420 }
+  },
 };
 
 // Copies of icons.mjs bases (play, pause, camera, image) for the rule-made variants below: the
@@ -720,16 +942,27 @@ export default {
   'circle-fast-forward': { ...enclose(named('fast-forward'), 'circle', { label: '快进（圆形）', k: 0.5 }), fx: { t: 'keys', on: [['t2'], ['t1']], by: true, x: [0.9], stagger: 70, ms: 360 } },
   'circle-rewind': { ...enclose(named('rewind'), 'circle', { label: '快退（圆形）', k: 0.5 }), fx: { t: 'keys', on: [['t2'], ['t1']], by: true, x: [-0.9], stagger: 70, ms: 360 } },
   'square-play': { ...enclose(named('play'), 'square', { label: '播放（方形）', k: 0.5 }), fx: { t: 'keys', on: ['tri'], x: [0.9], ms: 420 } },
-  'music-off': off({ ...slash(named('music'), { label: '音乐关闭' }), allow: { ...SLASH_CUT, keyline: '音乐整体左移 1，斜线仍按方形参考线画' } }, 'music', { t: 'keys', on: ['stems', 'h1', 'h2'], o: [11, 21], s: [0.9], ms: 240 }),
-  'headphones-off': off({ ...slash(named('headphones'), { label: '耳机关闭' }), allow: SLASH_CUT }, 'headphones', { t: 'keys', on: ['band', 'c1', 'c2'], o: [12, 14], s: [0.92], ms: 240 }),
-  'video-off': off({ ...slash(named('video'), { label: '关闭摄像' }), allow: { ...SLASH_CUT, clear: '镜头在斜线左下一侧，这一侧斜线按规则与物体相连，细字重下贴近镜头的一角' } }, 'video', { t: 'keys', on: ['lens'], o: [19, 12], s: [0.8], ms: 240 }),
+  // the slash crosses the second head near its middle: of the ring only the arcs the band leaves
+  // long enough are drawn
+  'music-off': off({ ...slash(lineFix(named('music'), (L, g) => L.flatMap((l) => { if (l.n !== 'h2') return [l]; const d = ringSide(g, 16.5, 15.5, 3.5, 2); return d ? [{ ...l, k: 'line', d }] : []; })), { label: '音乐关闭' }), allow: { ...SLASH_CUT, keyline: '音乐整体左移 1，斜线仍按方形参考线画' } }, 'music', { t: 'keys', on: ['stems', 'h1', 'h2'], o: [11, 21], s: [0.9], ms: 240 }),
+  // above the slash only the corner of the right cup's top is kept; a short end of its top edge
+  // beyond the band goes
+  'headphones-off': off({ ...slash(lineFix(named('headphones'), (L, g) => [...L, eraseUp(g, [15, 12.5, 19.7, 16.5])]), { label: '耳机关闭' }), allow: SLASH_CUT }, 'headphones', { t: 'keys', on: ['band', 'c1', 'c2'], o: [12, 14], s: [0.92], ms: 240 }),
+  // the body's top right corner is left alone above the slash's band: it goes
+  'video-off': off({ ...slash(lineFix(named('video'), (L, g) => [...L, eraseUp(g, [8, 3, 15.3, 12])]), { label: '关闭摄像' }), allow: { ...SLASH_CUT, clear: '镜头在斜线左下一侧，这一侧斜线按规则与物体相连，细字重下贴近镜头的一角' } }, 'video', { t: 'keys', on: ['lens'], o: [19, 12], s: [0.8], ms: 240 }),
   'square-pause': { ...enclose(named('pause'), 'square', { label: '暂停（方形）', k: 0.5 }), fx: { t: 'keys', on: ['p1', 'p2'], by: true, sy: [0.8], o: [12, 12], ms: 420 } },
-  'camera-off': off({ ...slash(named('camera'), { label: '关闭相机' }), allow: { ...SLASH_CUT, keyline: '顶部凸起高出横向参考线 1，给镜头留出位置' } }, 'camera', { t: 'keys', on: ['lens'], o: [12, 13], s: [0.55], ms: 260 }),
+  // the lens: only the arc below the slash is long enough to keep
+  'camera-off': off({ ...slash(lineFix(named('camera'), (L, g) => L.map((l) => (l.n === 'lens' ? { ...l, d: ringSide(g, 12, 13, 3.5 - (g.s - 2) * 0.5) } : l))), { label: '关闭相机' }), allow: { ...SLASH_CUT, keyline: '顶部凸起高出横向参考线 1，给镜头留出位置' } }, 'camera', { t: 'keys', on: ['lens'], o: [12, 13], s: [0.55], ms: 260 }),
   'image-off': off({ ...slash(named('image'), { label: '无图片' }), allow: SLASH_CUT }, 'image', { t: 'keys', on: ['sun'], y: [3.2], a: [0], ms: 300 }),
-  'image-plus': { ...notched(badge(named('image'), 'plus', { label: '添加图片' }), noHill), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
-  'image-minus': { ...notched(badge(named('image'), 'minus', { label: '移除图片' }), noHill), fx: { t: 'keys', on: ['badge'], o: [18, 16], sx: [0.6], ms: 300 } },
-  'image-check': { ...notched(badge(named('image'), 'check', { label: '已选图片' }), noHill), fx: { t: 'draw', on: ['badge'] } },
-  'image-up': { ...notched(arrowBadge(named('image'), true, '上传图片'), noHill), fx: { t: 'keys', on: ['badge'], y: [-1], ms: 300 } },
-  'image-down': { ...notched(arrowBadge(named('image'), false, '下载图片'), noHill), fx: { t: 'keys', on: ['badge'], y: [1], ms: 300 } },
-  'captions-off': off({ ...slash(named('subtitles'), { label: '关闭字幕' }), allow: SLASH_CUT }, 'subtitles', { t: 'keys', on: ['r1', 'r2'], a: [0.3], ms: 260 }),
+  'image-plus': { ...tidy(notched(badge(named('image'), 'plus', { label: '添加图片' }), noHill)), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
+  'image-minus': { ...tidy(notched(badge(named('image'), 'minus', { label: '移除图片' }), noHill)), fx: { t: 'draw', on: ['badge'] } },
+  'image-check': { ...tidy(notched(badge(named('image'), 'check', { label: '已选图片' }), noHill)), fx: { t: 'draw', on: ['badge'] } },
+  'image-up': { ...tidy(notched(arrowBadge(named('image'), true, '上传图片'), noHill)), fx: { t: 'keys', on: ['badge'], y: [-1], ms: 300 } },
+  'image-down': { ...tidy(notched(arrowBadge(named('image'), false, '下载图片'), noHill)), fx: { t: 'keys', on: ['badge'], y: [1], ms: 300 } },
+  // The edit is done: the sparkle twinkles in its corner.
+  'image-sparkles': { ...tidy(notched(sparkleBadge(named('image'), '智能修图'), noHill)), fx: { t: 'keys', on: ['badge'], o: [18, 16], s: [0.55, 1.15], r: [0, 45], ms: 460 } },
+  // The picture plays: the triangle nudges forward like a play button.
+  'image-play': { ...tidy(notched(playBadge(named('image'), '动图'), noHill)), fx: { t: 'keys', on: ['badge'], x: [0.8], ms: 300 } },
+  // the upper row's short right part lies under the slash: the row keeps its left part only
+  'captions-off': off({ ...slash(lineFix(named('subtitles'), (L, g) => L.map((l) => (l.n === 'r1' ? { ...l, d: g.span(6, 11, 11, 11) } : l))), { label: '关闭字幕' }), allow: SLASH_CUT }, 'subtitles', { t: 'keys', on: ['r1', 'r2'], a: [0.3], ms: 260 }),
 };

@@ -5,7 +5,11 @@ import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, 
 import { slash, enclose } from '../kit.mjs';
 import { off, offFill } from '../variants.mjs';
 import { corner, notch, MARK_FX, xform } from './communication.mjs';
+import { tidy, tidied } from '../tidy.mjs';
+import { flatten } from '../ends.mjs';
 import INTERFACE from './interface.mjs';
+import HOME from './home.mjs';
+import NATURE from './nature.mjs';
 
 const R2 = Math.SQRT1_2;
 const pt = (q) => `${n(q[0])} ${n(q[1])}`;
@@ -28,6 +32,9 @@ function keyParts(g, { o, R, dir, side, len, teeth, t = 2.25 }) {
 }
 
 // Corner brackets of a scan frame on the square key shape, arms reaching to `arm`.
+// The scan line of scan-face, scan-eye and scan-user: wider than the frame and parted from what
+// it passes by a clear band, so it reads as passing in front (GUIDE.md §5.1); hidden at rest.
+const beam = (g) => line(g.span(2, 12, 22, 12), { n: 'beam', role: S, gap: true, ghost: true });
 function brackets(g, arm = 8) {
   const { h } = g, c = 4.5 - h, e = 3 + h, f = 21 - h;
   return [
@@ -48,6 +55,8 @@ const shieldWith = (label, plan, weights, sign, fx, o = {}) => ({
 });
 const SHIELD = { label: '防护', key: 'portrait', draw: (g) => [shell(shieldPath(g), { n: 'shield', role: P })] };
 
+// Filled, the bar of a ban sign is ink across the round hole, not a knock-out of the shield.
+const banOn = (icon) => ({ ...icon, draw: (g, ctx) => icon.draw(g, ctx).map((l) => (l.n === 'bar' && ctx?.variant === 'fill' ? { ...l, on: undefined } : l)) });
 // A copy of icons.mjs's lock, the base of its variants here.
 const lockHole = (g) => line(g.seg(12, 14.6 + (g.s - 1.75) * 1.2, 12, 17.4 - (g.s - 1.75) * 0.9), { n: 'hole', role: D, on: 'body' });
 const LOCK = {
@@ -150,8 +159,10 @@ const SET = {
         line(g.seg(12, cy, 12, 17.5 - d), { n: 'slot', role: D, on: 'body', part: 'hole' })
       ];
     },
-    // 开锁: the key turns in the keyhole, then the shackle lifts and drops back
-    fx: [{ t: 'rotate', on: ['hole', 'slot'], deg: 90, o: [12, 15] }, { t: 'keys', on: ['shackle'], y: [0, -1.5], ms: 560 }]
+    // 上锁 (as lock): the shackle is lifted and snaps down onto the body; the keyhole stays still
+    fx: { t: 'keys', on: ['shackle'], y: [-1.8, 0], ms: 260 },
+    enter: { t: 'from', on: ['shackle'], y: -1.8, hz: 2.6, z: 0.8 },
+    swap: { icon: 'lock-keyhole-open', act: true }
   },
   fingerprint: {
     label: '指纹', key: 'square',
@@ -165,8 +176,9 @@ const SET = {
         line(g.seg(12, 12, 12, 20), { n: 'core', role: D })
       ];
     },
-    // 识别指纹: the ridges are traced from the centre out
-    fx: { t: 'draw', on: ['core', 'middle', 'outer'], stagger: 110 }
+    // 识别指纹 (as Touch ID): the inner ridges are read in again from the core outward, while the
+    // outer ridge stays, so the print never leaves the canvas
+    fx: { t: 'draw', on: ['core', 'middle'], stagger: 200 }
   },
   'scan-face': {
     label: '人脸识别', key: 'square',
@@ -177,12 +189,13 @@ const SET = {
       return [
         line(brackets(g), { n: 'frame', role: S }),
         solid(g.dot(9, 9.5, k) + g.dot(15, 9.5, k), { n: 'eyes', role: P }),
-        line(g.arc(12, 11, 4.25, 45, 135), { n: 'mouth', role: P })
+        line(g.arc(12, 11, 4.25, 45, 135), { n: 'mouth', role: P }),
+        beam(g)
       ];
     },
     light: ['eyes', 'mouth'],
-    // 识别: the frame closes in on the face and settles
-    fx: { t: 'keys', on: ['frame'], o: [12, 12], s: [0.86, 1.04], ms: 300 }
+    // 识别: the frame stays; the scan line runs up the face, wiping it, and back down (as scan-qr)
+    fx: { t: 'scan', axis: 'y', on: ['beam', ['eyes', 'mouth']], y0: 5, y1: 19 }
   },
   cctv: {
     nudge: [1, 1],
@@ -293,6 +306,12 @@ const SET = {
   'shield-plus': shieldWith('添加防护', '加号', { [P]: 0.2, [S]: 0.8 }, (g, k) => [line(g.seg(12, 11 - 3.5 * k, 12, 11 + 3.5 * k) + g.seg(12 - 3.5 * k, 11, 12 + 3.5 * k, 11), { n: 'plus' })], { t: 'rotate', on: ['plus'], deg: 90, o: [12, 11] }),
   'shield-minus': shieldWith('减少防护', '减号', { [P]: 0.12, [S]: 0.88 }, (g, k) => [line(g.seg(12 - 3.5 * k, 11, 12 + 3.5 * k, 11), { n: 'minus' })], { t: 'draw', on: ['minus'] }, { allow: { primary: '盾牌里的减号只有一笔，约占一成；层级仍是最高' } }),
   'shield-x': shieldWith('防护失败', '叉号', { [P]: 0.2, [S]: 0.8 }, (g, k) => [line(g.seg(12 - 2.6 * k, 11.5 - 2.6 * k, 12 + 2.6 * k, 11.5 + 2.6 * k) + g.seg(12 + 2.6 * k, 11.5 - 2.6 * k, 12 - 2.6 * k, 11.5 + 2.6 * k), { n: 'x' })], { t: 'rotate', on: ['x'], deg: 90, o: [12, 11.5] }),
+  // 疑问: the question mark tilts on its dot, as if puzzled, and rights itself (as circle-help)
+  'shield-question-mark': shieldWith('安全疑问', '问号（四分之三圆的钩和点，与帮助里的问号同形，缩小）', { [P]: 0.18, [S]: 0.82 }, (g) => {
+    const k = 0.85 - (g.s - 2) * 0.3, cy = 15.5, rh = 2 - 0.5 * Math.max(0, g.s - 2), hy = 6.5 + g.h + rh, end = cy - g.dr * k - g.clear - g.h;
+    return [line(g.arc(12, hy, rh, 195, 450) + (end > hy + rh ? `V${n(end)}` : ''), { n: 'hook' }), solid(g.dot(12, cy, k), { n: 'dot' })];
+  }, { t: 'wiggle', on: ['hook', 'dot'], o: [12, 16], deg: 12, hz: 2.4 }, { allow: { sliver: '盾牌里放不下更大的钩：粗字重面性中，问号的钩里留下一小块，是字形本身的内角' } }),
+  // 警告: the mark shakes, like every warning mark in the set
   'shield-alert': shieldWith('安全警告', '感叹号（竖和点）', { [P]: 0.14, [S]: 0.86 }, (g) => [line(g.span(12, 6.5, 12, 11.5), { n: 'bar' }), solid(g.dot(12, 14.75, 0.85 - (g.s - 2) * 0.3), { n: 'dot' })], { t: 'wiggle', on: ['bar', 'dot'], o: [12, 16], deg: 12, hz: 3 }, { allow: { primary: '盾牌里的感叹号只能这么大，约占一成半；层级仍是最高' } }),
   'shield-user': shieldWith('账户安全', '人像（头和肩，肩线两端接到盾牌两侧，像被盾牌裁切）', { [P]: 0.4, [S]: 0.6 }, (g, k, ctx) => {
     // the shoulders: an arc about (12, cy), from where it meets the shield's lower left arc (its
@@ -309,7 +328,7 @@ const SET = {
     // ink inside the shackle stays a stroke wide
     const { h } = g, fill = ctx?.variant === 'fill', w = fill ? Math.max(2, g.s) : 2, top = 6 + h - (fill ? Math.max(0, g.s - 2) * 2 : 0);
     return [line(arch(12 - w, 12 + w, top, 10 + h), { n: 'shackle' }), shell(g.box(11 - w, 10, 2 + 2 * w, 5, 1.5), { n: 'body' })];
-  }, { t: 'keys', on: ['shackle'], y: [-1.2, 0.3], ms: 260 }),
+  }, { t: 'keys', on: ['shackle'], y: [-1.2, 0], ms: 260 }),
   'shield-search': shieldWith('安全扫描', '放大镜', { [P]: 0.3, [S]: 0.7 }, (g, k) => {
     const c = [11.5, 10], R = 3 * k + 0.25, e = R * Math.SQRT1_2, end = 11.5 + 3 * k;
     return [shell(g.ring(...c, R), { n: 'lens' }), line(g.seg(c[0] + e - g.h * 0.3, c[1] + e - g.h * 0.3, end, end - 1.5), { n: 'handle' })];
@@ -326,24 +345,38 @@ const SET = {
         ...SET['lock-keyhole'].draw(g, ctx).filter((l) => l.n !== 'shackle')
       ];
     },
-    fx: { t: 'keys', on: ['shackle-open'], y: [0.9, -0.9], ms: 300 },
-    enter: { t: 'from', on: ['shackle-open'], y: 1.6, hz: 2.2, z: 0.42 },
+    fx: { t: 'keys', on: ['shackle-open'], o: [8, 11], gy: [0.8, 1.12], ms: 300 },
+    enter: { t: 'from', on: ['shackle-open'], o: [8, 11], gy: 0.7, hz: 2.2, z: 0.42 },
     swap: { icon: 'lock-keyhole', act: true }
   },
   vault: {
     label: '保险箱', key: 'square',
     plan: '主体：箱体（方形）；辅助：下面两只脚；细节：箱门上的转盘（圆环）',
     weights: { [P]: 0.7, [S]: 0.05, [D]: 0.25 },
-    draw(g) {
-      const { h } = g;
+    draw(g, ctx) {
+      const { h } = g, fill = ctx?.variant === 'fill', dial = g.ring(12, 11, 4.5 - Math.max(0, g.s - 2) * 0.5), box = g.box(3, 3, 18, 16, 3.5);
+      // the feet start on the box's bottom edge, on its centre line where the corner curves
+      let y = 0;
+      for (const P of flatten(box)) for (let k = 1; k < P.length; k++) {
+        const [a, b] = [P[k - 1], P[k]];
+        if (a[0] !== b[0] && (a[0] - 7) * (b[0] - 7) <= 0) y = Math.max(y, a[1] + ((b[1] - a[1]) * (7 - a[0])) / (b[0] - a[0]));
+      }
       return [
-        line(g.seg(7, 18, 7, 21 - h) + g.seg(17, 18, 17, 21 - h), { n: 'feet', role: S }),
-        shell(g.box(3, 3, 18, 16, 3.5), { n: 'box', role: P }),
-        shell(g.ring(12, 11, 4.5 - Math.max(0, g.s - 2) * 0.5), { n: 'dial', role: D, on: 'box' })
+        line(g.seg(7, y, 7, 21 - h) + g.seg(17, y, 17, 21 - h), { n: 'feet', role: S, part: 'safe' }),
+        shell(box, { n: 'box', role: P }),
+        shell(dial, { n: 'dial', role: D, on: 'box' }),
+        // the door that swings open on the left edge, hidden at rest; the box stays. In the fill a
+        // solid door with a clear band round it and its own dial hole
+        shell(g.box(3, 3, 18, 16, 3.5), { n: 'door', role: P, ghost: true, part: 'safe', ...(fill ? { occ: true } : {}) }),
+        ...(fill ? [shell(dial, { n: 'doorDial', role: D, on: 'door', ghost: true })] : [])
       ];
     },
-    // 开锁: the dial turns back and forth
-    fx: { t: 'wiggle', on: ['dial'], o: [12, 11], deg: 25, hz: 2 }
+    // 开保险箱: the door swings open on its left hinge and shuts, narrowing toward the hinge with
+    // the stroke at its width (GUIDE.md §5.1); the dial goes with it
+    fx: [
+      { t: 'keys', on: ['door', 'doorDial'], o: [4, 11], gx: [0.3, 0.3, 1.03], a: [1] },
+      { t: 'keys', on: ['dial'], o: [4, 11], gx: [0.3, 0.3, 1.03] }
+    ]
   },
   'brick-wall': {
     label: '防火墙', key: 'square',
@@ -379,11 +412,13 @@ const SET = {
       return [
         line(brackets(g), { n: 'frame', role: S }),
         shell(`M${12 - w} 12A${R} ${R} 0 0 1 ${12 + w} 12A${R} ${R} 0 0 1 ${12 - w} 12Z`, { n: 'eye', role: P }),
-        solid(g.dot(12, 12, 0.9 - (g.s - 2) * 0.4), { n: 'pupil', role: P, on: 'eye' })
+        solid(g.dot(12, 12, 0.9 - (g.s - 2) * 0.4), { n: 'pupil', role: P, on: 'eye' }),
+        beam(g)
       ];
     },
     light: ['eye', 'pupil'],
-    fx: { t: 'keys', on: ['frame'], o: [12, 12], s: [0.86, 1.04], ms: 300 }
+    // 识别: the frame stays; the scan line runs up the eye, wiping it, and back down (as scan-qr)
+    fx: { t: 'scan', axis: 'y', on: ['beam', ['eye', 'pupil']], y0: 5, y1: 19 }
   },
   'two-factor': {
     label: '双重验证', key: 'portrait', fit: 'y',
@@ -398,7 +433,7 @@ const SET = {
         shell(g.box(11 - w, 11, 2 + 2 * w, 5, 1.5), { n: 'lock', role: D, on: 'phone' })
       ];
     },
-    fx: { t: 'keys', on: ['shackle'], y: [-1.2, 0.3], ms: 260 },
+    fx: { t: 'keys', on: ['shackle'], y: [-1.2, 0], ms: 260 },
     allow: { keyline: '手机本身窄' }
   },
   'badge-alert': {
@@ -438,10 +473,11 @@ const SET = {
     weights: { [P]: 0.4, [S]: 0.6 },
     draw(g) {
       const k = 1 - (g.s - 2) * 0.3;
-      return [line(brackets(g), { n: 'frame', role: S }), shell(g.ring(12, 8.5, 2.75 * Math.min(k, 1) + 0.25), { n: 'head', role: P }), line(g.arc(12, 19, 5, 215 + Math.max(0, g.s - 2) * 12, 325 - Math.max(0, g.s - 2) * 12), { n: 'body', role: P })];
+      return [line(brackets(g), { n: 'frame', role: S }), shell(g.ring(12, 8.5, 2.75 * Math.min(k, 1) + 0.25), { n: 'head', role: P }), line(g.arc(12, 19, 5, 215 + Math.max(0, g.s - 2) * 12, 325 - Math.max(0, g.s - 2) * 12), { n: 'body', role: P }), beam(g)];
     },
     light: ['head', 'body'],
-    fx: { t: 'keys', on: ['frame'], o: [12, 12], s: [0.86, 1.04], ms: 300 }
+    // 识别: the frame stays; the scan line runs up the figure, wiping it, and back down (as scan-qr)
+    fx: { t: 'scan', axis: 'y', on: ['beam', ['head', 'body']], y0: 5, y1: 19 }
   },
   'key-card': {
     label: '门禁卡', key: 'landscape', fit: 'x',
@@ -465,7 +501,7 @@ const SET = {
     weights: { [P]: 0.45, [S]: 0.55 },
     draw(g) {
       const { h } = g, R = 4.5;
-      return [shell(g.ring(2.5 + R, 12, R), { n: 'bow', role: P }), line(g.seg(7 + R - h, 12, 22.5 - h, 12) + g.seg(18, 12, 18, 16) + g.seg(21.5 - h, 12, 21.5 - h, 15), { n: 'shaft', role: S })];
+      return [shell(g.ring(2.5 + R, 12, R), { n: 'bow', role: P }), line(g.seg(7 + R - h, 12, 22.5 - h, 12) + g.seg(18, 12, 18, 16) + g.seg(22.5 - h, 12, 22.5 - h, 15), { n: 'shaft', role: S })];
     },
     fx: { t: 'keys', on: 'all', x: [1.1, 0], ms: 360 },
     allow: { pixel: '钥匙整体右移 0.5，齿的竖线随之落在半像素上' }
@@ -477,15 +513,123 @@ const SET = {
   'shield-keyhole': shieldWith('安全锁孔', '锁孔（实心圆点和竖槽，与锁孔相同）', { [P]: 0.15, [S]: 0.85 }, (g) => {
     const d = g.s - 2, cy = 9.5 + d * 0.5;
     return [solid(g.dot(12, cy, 1.1 - d * 0.4), { n: 'hole', part: 'hole' }), line(g.seg(12, cy, 12, 14 - d), { n: 'slot', part: 'hole' })];
-  }, { t: 'rotate', on: ['hole', 'slot'], deg: 90, o: [12, 10] }, { allow: { primary: '盾牌里的锁孔墨少，约占一成半；层级仍是最高' } })
+  }, { t: 'keys', on: ['hole', 'slot'], o: [12, 10], r: [90, 90], ms: 420 }, { allow: { primary: '盾牌里的锁孔墨少，约占一成半；层级仍是最高' } })
 };
 
-export default {
+// A flame (nature.mjs's outer flame) and a shield drawn small for the brick wall's corner.
+// Both stay small and low in the corner, so the notch keeps clear of the wall's upper course.
+// The flame leans: its round foot about (x, y + 2.25) and its tip bent to the right, so small as it
+// is it reads as a flame and not as a drop.
+const FLAME_MARK = {
+  draw(g, x, y) {
+    const { h } = g, r = 3 - h, b = y + 2.25, t = [x + 1.6, y - 4.6 + h * 1.2];
+    return [shell(`M${n(x - r)} ${n(b)}C${n(x - r)} ${n(b - 3)} ${n(x - 1)} ${n(y - 2)} ${n(t[0])} ${n(t[1])}C${n(x + 2.4)} ${n(y - 1.5)} ${n(x + r)} ${n(b - 2.6)} ${n(x + r)} ${n(b)}A${n(r)} ${n(r)} 0 0 1 ${n(x - r)} ${n(b)}Z`)];
+  },
+  reach: () => 4.4, at: [17.5, 16]
+};
+const SHIELD_MARK = { draw: (g, x, y) => [shell(xform(shieldPath(geo(g.s / 0.375)), 0.375, x, y))], reach: () => 4.4, at: [18, 16.75] };
+// Filled, the brick wall's joints stop a stroke short of the corner's notch: run into it, they
+// would leave thin wedges of brick beside it (GUIDE.md §4.1).
+// brick-wall with a corner mark, line variants: where the mark's trim leaves the outline or a row
+// a little short of or past the joint or row it meets, it stops on that joint or row, in a clean
+// corner (as bricksClear does for the fill).
+const bricksJoin = (v) => ({
+  ...tidy(v),
+  draw(g, ctx) {
+    const L = tidy(v).draw(g, ctx);
+    if (ctx?.variant === 'fill') return L;
+    const b = 21 - g.h, near = g.s + g.h, num = '(-?[\\d.]+)';
+    const segOf = (l) => l.d.match(new RegExp(`^M${num} ${num}L${num} ${num}$`))?.slice(1).map(Number);
+    const named = (re) => L.filter((l) => re.test(l.n ?? '')).map(segOf).filter(Boolean);
+    const joints = named(/^j\d$/), rows = named(/^r\d$/);
+    return L.map((l) => {
+      if (/^r\d$/.test(l.n ?? '')) {
+        const q = segOf(l), j = q && joints.find(([jx, a, , c]) => (Math.abs(a - q[1]) < 0.01 || Math.abs(c - q[1]) < 0.01) && Math.abs(q[2] - jx) > 1e-3 && Math.abs(q[2] - jx) < near);
+        return j ? { ...l, d: g.seg(q[0], q[1], j[0], q[1]) } : l;
+      }
+      if (l.n !== 'wall' || l.k !== 'line') return l;
+      let d = l.d;
+      // its cut start on the bottom edge, its cut end on the right side
+      const m = d.match(new RegExp(`^M${num} ${num}`)), [x, y] = [+m[1], +m[2]];
+      const j = Math.abs(y - b) < 0.01 && joints.find(([jx, , , c]) => Math.abs(c - b) < 0.01 && x > jx && x - jx < near);
+      if (j) d = `M${n(j[0])} ${n(b)}` + d.slice(m[0].length);
+      const e = d.match(new RegExp(`${num} ${num}$`)), [ex, ey] = [+e[1], +e[2]];
+      const r = Math.abs(ex - b) < 0.01 && rows.find(([, ry, rx]) => Math.abs(rx - b) < 0.01 && ry > ey && ry - ey < near);
+      if (r) d += `L${n(b)} ${n(r[1])}`;
+      return { ...l, d };
+    });
+  }
+});
+const bricksClear = (L, g, { x, y, R }) => {
+  const D = R + g.s + g.h, seg = (l) => /^[rj]\d$/.test(l.n ?? '') && l.d.match(/^M(-?[\d.]+) (-?[\d.]+)L(-?[\d.]+) (-?[\d.]+)$/)?.slice(1).map(Number);
+  const cut = new Map();
+  for (const l of L) {
+    const q = seg(l);
+    if (!q || q[0] !== q[2]) continue;
+    const [x1, y1, , y2] = q;
+    if (Math.abs(x1 - x) >= D) continue;
+    // a joint that reaches the margin goes: cut short, it would hang free near a row's end
+    cut.set(l, y2 <= y - Math.sqrt(D * D - (x1 - x) ** 2) ? q : null);
+  }
+  const joints = L.filter((l) => seg(l) && seg(l)[0] === seg(l)[2] && cut.get(l) !== null).map((l) => cut.get(l) ?? seg(l));
+  for (const l of L) {
+    const q = seg(l);
+    if (!q || q[1] !== q[3]) continue;
+    const [x1, y1, x2] = q;
+    if (Math.abs(y1 - y) >= D) continue;
+    let xc = x - Math.sqrt(D * D - (y1 - y) ** 2);
+    // a row that would stop just short of (or past) a joint it meets stops at that joint, so the
+    // two holes meet in a clean corner
+    const at = joints.filter(([jx, a, , b]) => (Math.abs(a - y1) < 0.01 || Math.abs(b - y1) < 0.01) && jx > xc - g.s - g.h && jx < xc + 0.9).map((j) => j[0]);
+    if (at.length) xc = Math.max(...at);
+    cut.set(l, xc - x1 > g.s ? [x1, y1, Math.min(x2, xc), y1] : null);
+  }
+  return L.flatMap((l) => (!cut.has(l) ? [l] : cut.get(l) ? [{ ...l, d: g.seg(...cut.get(l)) }] : []));
+};
+// The door of home.mjs with a padlock at its corner. Filled, the ground line stops where the
+// notch would cut across its end at a shallow angle (GUIDE.md §4.1).
+const groundClear = (L, g, { x, y, R }) => {
+  const yb = 22 - g.h, xe = x - Math.sqrt(Math.max(0, R * R - (yb - g.h - y) ** 2)) - g.h - 0.1;
+  return L.map((l) => (l.n === 'ground' ? { ...l, d: g.seg(4 + g.h, yb, xe, yb), ends: 'keep' } : l));
+};
+// The right half of the shield's inside, a stroke in from its edge and half a stroke right of
+// the middle line: the hole of shield-half's fill.
+function shieldHalfHole(g) {
+  const { s, h } = g, x1 = 20 - s, y0 = 2 + s, c = Math.max(0.5, 4 - s), ys = 11.5, yt = 22 - s, xm = 12 + h;
+  const R = ((12 - (4 + s)) ** 2 + (yt - ys) ** 2) / (2 * (12 - (4 + s))), cx = x1 - R, y = ys + Math.sqrt(R * R - (xm - cx) ** 2);
+  return `M${n(xm)} ${n(y0)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 1 ${n(x1)} ${n(y0 + c)}V${ys}A${n(R)} ${n(R)} 0 0 1 ${n(xm)} ${n(y)}Z`;
+}
+
+Object.assign(SET, {
+  'shield-half': {
+    label: '半盾', key: 'portrait',
+    plan: '主体：中间从上到下的分界线（容器里的符号，墨少但层级最高）；辅助：盾牌（与防护同一外形）。面性中右半边镂空，左半边实心',
+    weights: { [P]: 0.26, [S]: 0.74 },
+    light: [], // one sign: the shaded half is the meaning, not an inner detail
+    draw(g, ctx) {
+      if (ctx?.variant === 'fill') return [shell(shieldPath(g), { n: 'shield', role: S }), solid(shieldHalfHole(g), { n: 'half', role: P, on: 'shield' })];
+      const { h } = g;
+      return [shell(shieldPath(g), { n: 'shield', role: S }), line(g.seg(12, 2 + h, 12, 22 - h), { n: 'half', role: P })];
+    },
+    // The dividing line is drawn down the shield.
+    fx: { t: 'draw', on: ['half'] }
+  },
+  'shield-ban': banOn(shieldWith('安全拦截', '禁止符号（圆环和斜线）', { [P]: 0.3, [S]: 0.7 }, (g, k, ctx) => {
+    // filled, the sign is a round hole crossed by a bar of ink that runs to its edge
+    const R = 4.25 * Math.min(k, 1), fill = ctx?.variant === 'fill', e = (fill ? R : R - g.h) * Math.SQRT1_2;
+    return [fill ? shell(g.circ(12, 11, R), { n: 'ring' }) : line(g.ring(12, 11, R), { n: 'ring' }), line(g.seg(12 - e, 11 - e, 12 + e, 11 + e), { n: 'bar' })];
+  }, { t: 'draw', on: ['bar'] }))
+});
+
+export default tidied({
   ...SET,
   'shield-off': off({ ...slash(SHIELD, { label: '防护关闭' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'shield', { t: 'keys', on: ['shield'], o: [12, 12], s: [0.88], ms: 240 }),
-  'lock-off': off({ ...offFill(slash(LOCK_PLAIN, { label: '取消锁定' })), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'lock', { t: 'keys', on: ['shackle'], y: [-1.5], ms: 260 }),
+  'lock-off': off({ ...offFill(slash(LOCK_PLAIN, { label: '取消锁定' })), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'lock', { t: 'keys', on: ['shackle'], y: [-1.5, 0], ms: 260 }),
   'password-check': { ...notch(corner(SET.password, 'check', { label: '密码已验证', drop: ['caret'] })), fx: MARK_FX.check },
-  'cctv-off': off({ ...offFill(slash(SET.cctv, { label: '监控关闭' })), allow: { keyline: '斜线按方框画，摄像头本身向右下移 1', sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'cctv', { t: 'keys', on: ['body', 'lens'], o: [11, 12.3], r: [12], ms: 260 }),
+  'cctv-off': off({ ...offFill(slash(SET.cctv, { label: '监控关闭' })), allow: { keyline: '斜线按方框画，摄像头本身向右下移 1', clear: '镜头下端伸进斜线的间隙，被间隙切齐，看到的留空与斜线的间隙相同', sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'cctv', { t: 'keys', on: ['body', 'lens'], o: [11, 12.3], r: [12], ms: 260 }),
   'key-square': { ...enclose(SET.key, 'square', { label: '密钥（方形）', k: 0.46 }), allow: { clear: '框内图标整体缩小，粗字重下钥匙杆离框较近（与收藏（方形）相同）' }, fx: { t: 'keys', on: ['bow', 'shaft'], x: [0.8, 0], y: [-0.8, 0], ms: 360 } },
-  passkey: { ...notch(corner(USER, keyMark(0.45), { label: '通行密钥' })), fx: { t: 'keys', on: ['badge'], x: [0.8, 0], y: [-0.8, 0], ms: 360 } }
-};
+  passkey: { ...notch(corner(USER, keyMark(0.45), { label: '通行密钥' })), fx: { t: 'keys', on: ['badge', 'badge1'], x: [0.8, 0], y: [-0.8, 0], ms: 360 } },
+  // A flame burns at the wall's corner, flickering upward.
+  'brick-wall-fire': { ...bricksJoin(notch(corner(SET['brick-wall'], FLAME_MARK, { label: '防火墙' }), bricksClear)), fx: { t: 'keys', on: ['badge'], o: [17.5, 21], sy: [1.12, 0.94, 1.06], sx: [0.94, 1.03], ms: 520 } },
+  // The shield at the wall's corner braces against a hit and springs back.
+  'brick-wall-shield': { ...bricksJoin(notch(corner(SET['brick-wall'], SHIELD_MARK, { label: '安全防火墙' }), bricksClear)), fx: { t: 'keys', on: ['badge'], oBadge: true, s: [0.85, 1.06], ms: 300 } }});

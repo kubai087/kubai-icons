@@ -162,7 +162,8 @@ function hump(back, label) {
       if (!back) { arc = g.arc(24 - cx, cy, r, 180 - a0, 180 - a1); hd = mirror(hd); }
       return [line(arc, { n: 'arc', role: P }), line(g.pl(hd), { n: 'head', role: S })];
     },
-    fx: { t: 'rotate', on: 'all', deg: back ? -30 : 30, o: [12, 15.15] },
+    // the hump swings the way its head points, about the arc's own centre, and springs home
+    fx: { t: 'keys', on: 'all', o: [back ? 12.5 : 11.5, 15.15], r: back ? [-28, 4] : [28, -4] },
     allow: { keyline: '圆弧与刷新同径 17.5，头部在弧端向下伸出' }
   };
 }
@@ -396,6 +397,45 @@ const solidHead = (icon) => ({
 });
 
 
+// --- Loops, rings in space, arrows at an axis ------------------------------------------------------
+// An iteration: a loop of 255° about (10.5, 10.5) that runs into a straight arrow along its
+// bottom to the right (counter-clockwise), or mirrored (clockwise, out to the left).
+function iteration(cw, label) {
+  const M = cw ? ([x, y]) => [24 - x, y] : (p) => p;
+  return {
+    label, key: 'square', light: [],
+    plan: `主体：一支箭头：${cw ? '顺' : '逆'}时针绕过一圈的圆弧和接着它的横段（一笔画成，圆弧 255°，横段沿圆的底边伸向${cw ? '左' : '右'}），以及头部（腿各 3）。头部和圆弧是同一支箭头，不分角色`,
+    weights: { [P]: 1 },
+    draw(g) {
+      const { h } = g, cx = 10.5, cy = 10.5, r = 7.5 - h, tip = [21 - h, cy + r], L = 3;
+      const at = (a) => [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)];
+      const [a, b] = [at(-15), tip].map(M), p = (q) => `${n(q[0])} ${n(q[1])}`;
+      // from the loop's open end round to its bottom, then straight along the bottom
+      const loop = `M${p(a)}A${n(r)} ${n(r)} 0 1 ${cw ? 1 : 0} ${p(M([cx, cy + r]))}L${p(b)}`;
+      return [line(loop, { n: 'loop', role: P }), line(g.pl(headPts(tip, [1, 0], L).map(M)), { n: 'head', role: P })];
+    },
+    // 迭代: the whole loop is pushed on round its centre the way the arrow runs, and settles back
+    fx: { t: 'keys', on: 'all', o: [cw ? 13.5 : 10.5, 10.5], r: [cw ? 16 : -16, cw ? -3 : 3], ms: 380 }
+  };
+}
+// Arrows on one horizontal line pointing at a vertical axis through the middle (to) or away from it
+// (from); the head of two arrows sharing the box (legs 4).
+function axisArrows(to, label) {
+  return {
+    label, key: 'live', fit: 'x',
+    plan: to ? '主体：左右两支箭头，指向中间；辅助：中间的竖线（轴），箭头尖离它 1.5' : '主体：左右两支箭头，从中间的竖线出发指向两端；辅助：中间的竖线（轴），箭尾离它 1.5',
+    weights: { [P]: 0.66, [S]: 0.34 },
+    draw(g) {
+      const { h } = g, far = 2 + h, near = 12 - h - g.clear - h;
+      const one = (sg) => { const F = [12 + sg * (12 - far), 12], N = [12 + sg * (12 - near), 12]; return to ? arrow(g, F, N, L2) : arrow(g, N, F, L2); };
+      return [line(g.span(12, 3, 12, 21), { n: 'axis', role: S }), line(one(-1), { n: 'a1', role: P }), line(one(1), { n: 'a2', role: P })];
+    },
+    // the arrows push in to the axis (to) or out from it (from) and spring back
+    fx: [{ t: 'keys', on: ['a1'], x: [to ? 0.9 : -0.9, 0] }, { t: 'keys', on: ['a2'], x: [to ? -0.9 : 0.9, 0] }]
+  };
+}
+
+
 export default {
   'arrow-up': straight('up', '向上箭头'),
   'arrow-down': straight('down', '向下箭头'),
@@ -529,10 +569,20 @@ export default {
     plan: '主体：十字和四个方向的箭头头部；四个头在角上相邻，头部只能用最短的一种（腿各 3）',
     weights: { [P]: 1 },
     draw(g) {
+      // one layer per arm (half shaft and head), so each can push out its own way
       const { h } = g, a = 2 + h, b = 22 - h, hd = (t, u) => g.pl(headPts(t, u, L4));
-      return [line(g.seg(12, a, 12, b) + g.seg(a, 12, b, 12) + hd([12, a], [0, -1]) + hd([12, b], [0, 1]) + hd([a, 12], [-1, 0]) + hd([b, 12], [1, 0]), { n: 'cross', role: P })];
+      return [
+        line(g.seg(12, 12, 12, a) + hd([12, a], [0, -1]), { n: 'up', role: P, part: 'cross' }),
+        line(g.seg(12, 12, 12, b) + hd([12, b], [0, 1]), { n: 'down', role: P, part: 'cross' }),
+        line(g.seg(12, 12, a, 12) + hd([a, 12], [-1, 0]), { n: 'left', role: P, part: 'cross' }),
+        line(g.seg(12, 12, b, 12) + hd([b, 12], [1, 0]), { n: 'right', role: P, part: 'cross' })
+      ];
     },
-    fx: { t: 'orbit', on: 'all', R: 0.9 }
+    // 移动: the four arms push out each its own way and spring back
+    fx: [
+      { t: 'keys', on: ['up'], y: [-1, 0.2] }, { t: 'keys', on: ['down'], y: [1, -0.2] },
+      { t: 'keys', on: ['left'], x: [-1, 0.2] }, { t: 'keys', on: ['right'], x: [1, -0.2] }
+    ]
   },
   import: {
     anchor: 'base',
@@ -624,5 +674,38 @@ export default {
   'square-chevron-up': encl(chevron('up', '向上折角'), 'chevron-up', 'square', '方形向上折角', 0.52, DIRS.up, ['chev']),
   'square-chevron-down': encl(chevron('down', '向下折角'), 'chevron-down', 'square', '方形向下折角', 0.52, DIRS.down, ['chev']),
   'square-chevron-left': encl(chevron('left', '向左折角'), 'chevron-left', 'square', '方形向左折角', 0.52, DIRS.left, ['chev']),
-  'square-chevron-right': encl(chevron('right', '向右折角'), 'chevron-right', 'square', '方形向右折角', 0.52, DIRS.right, ['chev'])
+  'square-chevron-right': encl(chevron('right', '向右折角'), 'chevron-right', 'square', '方形向右折角', 0.52, DIRS.right, ['chev']),
+  'iteration-cw': iteration(true, '顺时针迭代'),
+  'iteration-ccw': iteration(false, '逆时针迭代'),
+  'arrows-up-from-line': {
+    label: '向上发布', key: 'square',
+    light: ['a0', 'a1'],
+    plan: '主体：并排的两支向上箭头（两支并用，头部腿各 3）；辅助：箭尾下方的横线（与从底部向上的横线同位），与箭尾相距 4',
+    weights: { [P]: 0.7, [S]: 0.3 },
+    draw(g) {
+      const { h } = g, by = 21 - h, tail = by - 4, tip = 3 + h;
+      return [line(g.span(3, by, 21, by), { n: 'bar', role: S }), ...[7, 17].map((x, i) => line(arrow(g, [x, tail], [x, tip], L4), { n: `a${i}`, role: P }))];
+    },
+    // the arrows rise from the line one after the other and settle back
+    fx: { t: 'keys', on: [['a0'], ['a1']], by: true, stagger: 90, y: [-1.5, 0.25] }
+  },
+  'rotate-3d': {
+    label: '三维旋转', key: 'circle', nudge: [0, -1.2],
+    plan: '主体：横放的椭圆环（与圆同宽，高 10），右前方留口，口前是箭头头部，表示绕竖直轴向右转',
+    fit: 'x',
+    weights: { [P]: 1 },
+    draw(g) {
+      const { h } = g, rx = 10 - h, ry = 5 - h, T = 60;
+      const at = (t) => [12 + rx * Math.cos((t * Math.PI) / 180), 10.8 + ry * Math.sin((t * Math.PI) / 180)], p = (q) => `${n(q[0])} ${n(q[1])}`;
+      // the ring runs counter-clockwise (its front to the right) from 10° over the top and round
+      // the front to T, where the head points along it
+      const E = at(T), tr = unit(rx * Math.sin((T * Math.PI) / 180), -ry * Math.cos((T * Math.PI) / 180));
+      const ring = `M${p(at(10))}A${n(rx)} ${n(ry)} 0 1 0 ${p(E)}` + g.pl(headPts(E, tr, 3.5));
+      return [line(ring, { n: 'ring', role: P })];
+    },
+    // 三维旋转: the arrow is drawn round the ring once, the way a turn about the axis runs
+    fx: { t: 'draw', on: ['ring'] }
+  },
+  'arrows-to-axis-horizontal': axisArrows(true, '水平收拢'),
+  'arrows-from-axis-horizontal': axisArrows(false, '水平展开')
 };

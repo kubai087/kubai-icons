@@ -12,6 +12,7 @@ import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, 
 import { CATALOG } from './catalog.mjs';
 import { SETS } from './set/index.mjs';
 import { off, offFill, notched } from './variants.mjs';
+import { tidy } from './tidy.mjs';
 
 const DEG = Math.PI / 180;
 // The globe's meridians face the viewer at this longitude east and west: the width 4.6 they
@@ -48,15 +49,24 @@ const CORE = {
     weights: { [P]: 0.8, [D]: 0.2 },
     draw(g) {
       const { h } = g, top = 2 + h, ex = 22 - h, ey = top + (ex - 12), wl = 5 + h, wr = 19 - h, yb = 21 - h, dw = 3 - h;
+      const door = `M${n(12 - dw)} ${n(yb)}V${n(15.25 + dw)}A${n(dw)} ${n(dw)} 0 0 1 ${n(12 + dw)} ${n(15.25 + dw)}V${n(yb)}`;
       return [
         shell(g.polygon([[12, top], [ex, ey], [wr, ey], [wr, yb], [wl, yb], [wl, ey], [24 - ex, ey]], [1.6, 0.8, 0, 3.25 - h, 3.25 - h, 0, 0.8]), { n: 'house', role: P }),
-        line(`M${n(12 - dw)} ${n(yb)}V${n(15.25 + dw)}A${n(dw)} ${n(dw)} 0 0 1 ${n(12 + dw)} ${n(15.25 + dw)}V${n(yb)}`, { n: 'door', role: D, on: 'house', only: 'outline' }),
-        solid(`M10 22V17A2 2 0 0 1 14 17V22Z`, { n: 'door', role: D, on: 'house', only: 'fill' })
+        line(door, { n: 'door', role: D, on: 'house', only: 'outline' }),
+        solid(`M10 22V17A2 2 0 0 1 14 17V22Z`, { n: 'door', role: D, on: 'house', only: 'fill' }),
+        // hidden at rest: the dark inside of the doorway, and the door leaf in front of it, which
+        // swings open (the doorway's outline stays) and hides what it covers
+        solid(door + 'Z', { n: 'inside', role: D, ghost: true, only: 'outline' }),
+        line(door, { n: 'swing', role: D, ghost: true, cutD: door + 'Z', only: 'outline' })
       ];
     },
-    // 回到首页: the house settles and its door is drawn up from the ground (no 3D turns for line
-    // icons: a squashed door reads as a flat sheet turning)
-    fx: [{ t: 'bounce', on: ['house', 'door'], o: [12, 21], amp: 0.6 }, { t: 'draw', on: ['door'] }]
+    // 回到首页: the door swings open on its left edge, showing the dark inside, and closes; its
+    // width follows the turn and the stroke keeps its width (GUIDE.md §5.1). In the fill the door
+    // is a hole: it narrows to its hinge the same way.
+    fx: [
+      { t: 'keys', on: ['inside'], a: [1], ms: 490 },
+      { t: 'keys', on: ['swing'], o: [10, 18], gx: [0.3, 0.3, 1.03], a: [1], fill: { on: ['door'], a: null } }
+    ]
   },
   search: {
     label: '搜索', key: 'square',
@@ -138,7 +148,9 @@ const CORE = {
         line(g.seg(2 + s + 3.4, b + s + 2, 22 - s - 3.4, b + s + 2), { n: 'front', role: D, only: 'outline' })
       ];
     },
-    fx: { t: 'bounce', on: 'all', o: [12, 20] },
+    // 打开文件夹: the front panel tips open on its bottom edge (its top line drops) and swings
+    // back as the folder hops a little; the fill, without that line, only hops
+    fx: [{ t: 'keys', on: ['front'], o: [12, 19], gy: [0.5], ms: 300 }, { t: 'bounce', on: 'all', o: [12, 20], amp: 0.5 }],
     swap: 'folder-open'
   },
   'file-text': {
@@ -186,7 +198,10 @@ const CORE = {
       const ch = x1 - x0, R = (ch * ch / 4 + sag * sag) / (2 * sag), cy = y0 + sag - R, a0 = (Math.asin((y0 - cy) / R) * 180) / Math.PI;
       return [shell(g.box(2, 4, 20, 16, 4), { n: 'env', role: P }), line(g.arc(12, cy, R, a0, 180 - a0), { n: 'flap', role: D, on: 'env' })];
     },
-    fx: { t: 'draw', on: ['flap'] }
+    // 拆信: the flap turns up on its top edge, over above the envelope as it opens, and falls
+    // shut; its height follows the turn and the stroke keeps its width (GUIDE.md §5.1). In the
+    // fill the flap is a hole, so it only folds up to the top edge.
+    fx: { t: 'keys', on: ['flap'], o: [12, 5.9], gy: [-0.55], fill: { gy: [0.15] } }
   },
   send: {
     nudge: [-0.7, 0.7],
@@ -243,9 +258,9 @@ const CORE = {
         line(g.seg(12, 14.6 + (g.s - 1.75) * 1.2, 12, 17.4 - (g.s - 1.75) * 0.9), { n: 'hole', role: D, on: 'body' })
       ];
     },
-    // 上锁: the shackle is lifted and snaps down into the body
-    fx: { t: 'keys', on: ['shackle'], y: [-1.8, 0.45], ms: 260 },
-    enter: { t: 'from', on: ['shackle'], y: -1.8, hz: 2.6, z: 0.5 },
+    // 上锁: the shackle is lifted and snaps down onto the body, its feet stopping where they rest
+    fx: { t: 'keys', on: ['shackle'], y: [-1.8, 0], ms: 260 },
+    enter: { t: 'from', on: ['shackle'], y: -1.8, hz: 2.6, z: 0.8 },
     swap: { icon: 'lock-open', act: true }
   },
   'lock-open': {
@@ -261,9 +276,10 @@ const CORE = {
         line(g.seg(12, 14.6 + (g.s - 1.75) * 1.2, 12, 17.4 - (g.s - 1.75) * 0.9), { n: 'hole', role: D, on: 'body' })
       ];
     },
-    // 开锁: the shackle is pressed in, then springs up and out of the body
-    fx: { t: 'keys', on: ['shackle-open'], y: [0.9, -0.9], ms: 300 },
-    enter: { t: 'from', on: ['shackle-open'], y: 1.6, hz: 2.2, z: 0.42 },
+    // 开锁: the shackle is pressed down, then springs up out of the body; it stretches from its
+    // foot, which stays in the body
+    fx: { t: 'keys', on: ['shackle-open'], o: [8, 11], gy: [0.8, 1.12], ms: 300 },
+    enter: { t: 'from', on: ['shackle-open'], o: [8, 11], gy: 0.7, hz: 2.2, z: 0.42 },
     swap: { icon: 'lock', act: true }
   },
   eye: {
@@ -726,7 +742,8 @@ const CORE = {
     },
     // The globe turns by the gap between two meridians, so each cycle ends as it began. A meridian
     // fades as it reaches the rim; in the fill sooner, while its hole still keeps a rim.
-    fx: { t: 'turn', on: ['west', 'east', 'back'], at: [-GLOBE_LON, GLOBE_LON, -3 * GLOBE_LON], step: 2 * GLOBE_LON, ms: 900, o: [12, 12], edge: [66, 90], fill: { edge: [38, 54] } }
+    fx: { t: 'turn', on: ['west', 'east', 'back'], at: [-GLOBE_LON, GLOBE_LON, -3 * GLOBE_LON], step: 2 * GLOBE_LON, ms: 900, o: [12, 12], edge: [66, 90], fill: { edge: [38, 54] } },
+    allow: { poke: '经线转到球的边缘时与赤道的端点重合，是立体转动的一部分，不是穿出' }
   },
   'chart-bar': {
     anchor: 'base',
@@ -844,20 +861,31 @@ function clapperClear(v, k) {
   };
 }
 
+// eye-off, line variants: the iris keeps only its lower-left half, which runs into the slash;
+// the other half would leave a sliver of it beside the slash's clear band.
+const irisHalf = (v) => ({
+  ...v,
+  draw(g, ctx) {
+    const L = v.draw(g, ctx);
+    if (ctx?.variant === 'fill') return L;
+    return L.map((l) => (l.n === 'iris' ? { ...l, d: g.arc(12, 12, 12 - +l.d.match(/^M(-?[\d.]+)/)[1], 45, 225) } : l));
+  }
+});
+
 export const VARIANTS = named({
   // Turning something off: the slash draws on and the object itself reacts (enter is the
   // object's part alone, played while a switch draws the slash). Switching back on plays the
   // object's own motion once the slash is gone.
   // The rim's right end beyond the slash would be a stub cut off by the band: in fill it stops inside the band.
-  'bell-off': off({ ...offFill(slash(ICONS.bell, { label: '通知关闭' }), { trim: { rim: [0, { k: 1, c: 1 }] } }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'bell', { t: 'keys', on: ['body', 'rim', 'clapper'], o: [12, 3], r: [7, -3], ms: 300 }),
-  'eye-off': off({ ...slash(ICONS.eye, { label: '隐藏' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'eye', { t: 'keys', on: ['eye', 'iris'], o: [12, 12], sy: [0.2], ms: 260 }),
+  'bell-off': tidy(off({ ...offFill(slash(ICONS.bell, { label: '通知关闭' }), { trim: { rim: [0, { k: 1, c: 1 }] } }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'bell', { t: 'keys', on: ['body', 'rim', 'clapper'], o: [12, 3], r: [7, -3], ms: 300 })),
+  'eye-off': tidy(off({ ...slash(irisHalf(ICONS.eye), { label: '隐藏' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'eye', { t: 'keys', on: ['eye', 'iris'], o: [12, 12], sy: [0.2], ms: 260 })),
   'mic-off': off({ ...slash(ICONS.mic, { label: '静音' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'mic', { t: 'keys', on: ['head', 'stand', 'foot'], o: [12, 22], s: [0.88], ms: 240 }),
   'wifi-off': off({ ...slash(ICONS.wifi, { label: '网络断开' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'wifi', { t: 'keys', on: [['a3'], ['a2'], ['a1'], ['dot']], by: true, stagger: 70, a: [0.2], ms: 220 }),
   'speaker-off': off({ ...slash(ICONS.speaker, { label: '静音' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'volume', { t: 'keys', on: ['speaker'], o: [12, 12], s: [0.86], ms: 240 }),
-  'folder-plus': { ...notched(badge(ICONS.folder, 'plus', { label: '新建文件夹' })), swap: 'folder', fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
-  'user-check': { ...notched(badge(ICONS.user, 'check', { label: '已认证' })), fx: { t: 'draw', on: ['badge'] } },
-  'calendar-plus': { ...notched(badge(ICONS.calendar, 'plus', { label: '添加日程', drop: ['d2', 'd5'] }), calendarDots), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
-  'file-x': { ...notched(badge(ICONS['file-text'], 'x', { label: '删除文档', drop: ['l3'] }), firstLine), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
+  'folder-plus': { ...tidy(notched(badge(ICONS.folder, 'plus', { label: '新建文件夹' }))), swap: 'folder', fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
+  'user-check': { ...tidy(notched(badge(ICONS.user, 'check', { label: '已认证' }))), fx: { t: 'draw', on: ['badge'] } },
+  'calendar-plus': { ...tidy(notched(badge(ICONS.calendar, 'plus', { label: '添加日程', drop: ['d2', 'd5'] }), calendarDots)), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
+  'file-x': { ...tidy(notched(badge(ICONS['file-text'], 'x', { label: '删除文档', drop: ['l3'] }), firstLine)), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
   'heart-circle': { ...enclose(ICONS.heart, 'circle', { label: '喜欢（圆形）', k: 0.54 }), fx: { t: 'beat', on: ['heart'], o: [12, 12.4] } },
   'play-circle': { ...enclose(ICONS.play, 'circle', { label: '播放（圆形）', k: 0.5 }), fx: { t: 'keys', on: ['tri'], x: [0.9], ms: 420 } },
   'star-square': { ...enclose(ICONS.star, 'square', { label: '收藏（方形）', k: 0.56 }), swap: { icon: 'star-square', variant: 'fill', act: true }, fx: [{ t: 'rotate', on: ['star'], deg: 72, o: [12, 12.14] }, { t: 'keys', on: ['star'], o: [12, 12.14], s: [0.84, 1.08] }], enter: { t: 'from', on: ['star'], o: [12, 12.14], s: 0.55, r: -72, hz: 1.9, z: 0.5 }, allow: { clear: '框内图标整体缩小，粗字重下星角离框较近' } },

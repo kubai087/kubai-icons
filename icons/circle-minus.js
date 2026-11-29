@@ -1,4 +1,4 @@
-import { defineIcon, f, at } from '../packages/core/src/kit.js';
+import { defineIcon, f, at, bump, clamp01, scaleAt } from '../packages/core/src/kit.js';
 import { DISC, back, MARK } from './_interface.js';
 
 export default defineIcon({
@@ -6,13 +6,13 @@ export default defineIcon({
   zh: '移除',
   category: 'interface',
   tags: ['remove', 'subtract', 'minus', 'delete', '减少'],
-  // A round remove button whose bar spins half a turn and draws in from both ends on hover.
-  svg: (u) => `${back(u, DISC)}<path data-n="m" ${MARK}/>`,
-  target: (h) => ({ a: h ? 3.8 : 5.2, r: h ? 180 : 0 }),
+  // A round remove button; on hover the disc presses in a little and the level bar draws in
+  // from both ends and back out.
+  svg: (u) => `<g data-n="d">${back(u, DISC)}</g><path data-n="m" d="M10.3 12.5H20.7" ${MARK}/>`,
+  target: (h) => ({ o: h ? 1 : 0 }),
   draw(p, E) {
-    // Kept in the plain H form when level.
-    if (!p.r) return at(E.m, { d: `M${f(15.5 - p.a)} 12.5H${f(15.5 + p.a)}` });
-    const t = p.r * Math.PI / 180, x = p.a * Math.cos(t), y = p.a * Math.sin(t);
-    at(E.m, { d: `M${f(15.5 - x)} ${f(12.5 - y)}L${f(15.5 + x)} ${f(12.5 + y)}` });
+    const b = bump(clamp01(p.o)), a = 5.2 * (1 - 0.4 * b);
+    at(E.d, { transform: scaleAt(f(1 - 0.06 * b), 15.5, 12.5) });
+    at(E.m, { d: `M${f(15.5 - a)} 12.5H${f(15.5 + a)}` });
   }
 });

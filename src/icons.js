@@ -307,9 +307,9 @@ const ICONS = [
   {
     name: '回收站',
     allow: { leaves: 'the lid lifts clear of the bin on hover' },
+    // A bin whose lid lifts off and tips back on hover, ready to take what is thrown away.
     svg: (u) => `
       <g filter="${u.sh}"><path data-n="back" fill="${u.lo(18.6)}"/></g>
-      <g data-n="card" filter="${u.sh}"><path d="${rr(0, 0, 10.4, 7.6, CR)}" fill="${u.upS}"/><path d="${rr(0, 0, 10.4, 7.6, CR)}" ${OL}/><circle cx="3" cy="3" r="1.4" fill="#fff"/></g>
       <g filter="${u.hi}"><path data-n="front" fill="${u.up(17.4)}"/></g>
       <path data-n="frontO" ${OL}/>
       <path data-n="ribs" fill="none" stroke-width="1.6" stroke-linecap="round" data-t="stroke:#5393FF" stroke-opacity=".6"/>
@@ -318,7 +318,6 @@ const ICONS = [
       // The back's top is level with the front's, so it hides behind it even with the lid up.
     back: [[7.4, 6], [23.6, 6], [22.4, 23.4], [8.6, 23.4]],
       front: h ? [[6.6, 6], [24.4, 6], [22.6, 23.4], [8.4, 23.4]] : [[6.8, 6], [24.2, 6], [22.6, 23.4], [8.4, 23.4]],
-      card: h ? [10.3, 2.4, -8] : [10.3, 12, 0],
       lid: h ? [0, -5.8, -6] : [0, 0, 0]
     }),
     draw(p, E) {
@@ -327,7 +326,6 @@ const ICONS = [
       at(E.front, { d: fr }); at(E.frontO, { d: fr });
       const F = p.front, top = F[0][1] + 3.4;
       at(E.ribs, { d: [0.36, 0.64].map((k) => `M${f(F[0][0] + (F[1][0] - F[0][0]) * k)} ${f(top)}L${f(F[3][0] + (F[2][0] - F[3][0]) * k)} 20.2`).join('') });
-      at(E.card, { transform: `translate(${f(p.card[0])} ${f(p.card[1])}) rotate(${f(p.card[2])} 5.2 3.8)` });
       at(E.lid, { transform: `translate(${f(p.lid[0])} ${f(p.lid[1])}) rotate(${f(p.lid[2])} 15.5 5.3)` });
     }
   },
@@ -1035,18 +1033,22 @@ const ICONS = [
   },
   {
     name: '耳机',
-    // Headphones whose cups press in on hover.
+    // Headphones that bob to a beat on hover: twice the band flexes wider and the cups pump
+    // out and back, then they settle.
     svg: (u) => {
       const band = 'M4.4 14.4A11.1 11.1 0 0 1 26.6 14.4H24A8.5 8.5 0 0 0 7 14.4Z';
       const cup = rr(0, 0, 6.8, 10.6, 3);
-      return `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${band}" fill="${u.loS}"/></g></g><path d="${band}" ${OL}/>
+      return `<g data-n="bd"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${band}" fill="${u.loS}"/></g></g><path d="${band}" ${OL}/></g>
         <g data-n="l"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${cup}" fill="${u.upS}"/></g></g><path d="${cup}" ${OL}/></g>
         <g data-n="r"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${cup}" fill="${u.upS}"/></g></g><path d="${cup}" ${OL}/></g>`;
     },
-    target: (h) => ({ d: h ? 0.8 : 0 }),
+    target: (h) => ({ o: h ? 1 : 0 }),
     draw(p, E) {
-      at(E.l, { transform: `translate(${f(3.6 + p.d)} 12.6)` });
-      at(E.r, { transform: `translate(${f(20.6 - p.d)} 12.6)` });
+      const o = Math.max(0, Math.min(1, p.o));
+      const d = 2.2 * (1 - o) * Math.sin(2 * Math.PI * o) ** 2;
+      at(E.bd, { transform: `translate(15.5 14.4) scale(${f(1 + d / 11.1)} 1) translate(-15.5 -14.4)` });
+      at(E.l, { transform: `translate(${f(3.6 - d)} 12.6)` });
+      at(E.r, { transform: `translate(${f(20.6 + d)} 12.6)` });
     }
   },
   {

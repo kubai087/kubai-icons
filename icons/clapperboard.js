@@ -1,4 +1,4 @@
-import { defineIcon, KR, f, OL, DEEP, R, rp, rr, at } from '../packages/core/src/kit.js';
+import { defineIcon, KR, f, OL, DEEP, R, rp, rr, at, clamp01, wave } from '../packages/core/src/kit.js';
 
 const BAND = rp(R(4, 7.6, 23, 4.2), [KR, KR, 0, 0]);
 const STICK = rp(R(4, 3, 23, 3.6), [1.6, 1.6, 0.8, 0]);
@@ -10,7 +10,8 @@ export default defineIcon({
   category: 'media',
   tags: ['clapper', 'movie', 'film', 'scene', 'take', 'video', '电影'],
   variants: ['plus', 'check'],
-  // A film slate whose striped clapper swings open on its hinge on hover, ready to clap.
+  // A film slate whose striped clapper swings open on its hinge on hover, then snaps shut
+  // with a small rebound, as at the start of a take.
   svg: (u) => {
     const body = rr(4, 7.6, 23, 15, KR);
     return `<clipPath id="${u.id('b')}"><path d="${BAND}"/></clipPath><clipPath id="${u.id('s')}"><path d="${STICK}"/></clipPath>
@@ -21,9 +22,17 @@ export default defineIcon({
     <g filter="${u.sh}"><g filter="${u.hi}"><g data-n="st"><path d="${STICK}" fill="${u.upS}"/></g></g></g>
     <g data-n="sto"><path d="${stripes(3, 6.6, 2)}" clip-path="url(#${u.id('s')})" ${DEEP}/><path d="${STICK}" ${OL}/></g>`;
   },
-  target: (h) => ({ a: h ? -20 : 0 }),
+  target: (h) => ({ o: h ? 1 : 0 }),
   draw(p, E) {
-    const t = `rotate(${f(p.a)} 4 6.6)`;
+    // Opens to 20 degrees, holds a moment, claps shut fast and bounces once off the band.
+    const a = wave(clamp01(p.o), (t) => {
+      if (t < 0.36) return -20 * Math.sin(Math.PI / 2 * t / 0.36);
+      if (t < 0.46) return -20;
+      if (t < 0.6) return -20 * Math.cos(Math.PI / 2 * (t - 0.46) / 0.14);
+      const u = (t - 0.6) / 0.4;
+      return -5 * Math.sin(Math.PI * u) * (1 - u);
+    });
+    const t = `rotate(${f(a)} 4 6.6)`;
     at(E.st, { transform: t }); at(E.sto, { transform: t });
   }
 });

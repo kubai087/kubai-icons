@@ -4,9 +4,11 @@
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid, geo } from '../parts.mjs';
 import { badge, keyBox } from '../kit.mjs';
 import { notched } from '../variants.mjs';
+import { tidied } from '../tidy.mjs';
 
 // The page every file-* icon starts from: the outline of file-text (icons.mjs), 4..20 x 2..22.
-const page = (g) => shell(g.box(4, 2, 16, 20, 4), { n: 'page', role: P });
+// dx moves the page across (file-input and file-output leave room for their arrow on the left).
+const page = (g, dx = 0) => shell(g.box(4 + dx, 2, 16, 20, 4), { n: 'page', role: P });
 // A folder with its tab, as folder in icons.mjs, in the box x0..x1, y0..y1 (outer edges). max
 // caps the outer radius of the top-left, top-right and bottom-right corners (backCorner).
 function folderShape(g, x0, y0, x1, y1, max = Infinity) {
@@ -42,6 +44,10 @@ function cloudTop(g, circles, a0, a1) {
 // runs past its radius) it ends round and meets the band square. off: how far the front is set
 // from the back.
 const backCorner = (g, off, c = 3.25) => Math.min(c, 0.7 * (off - g.g));
+// In the line variants a sheet behind (file-stack, save-all), square from x to x + w on both axes,
+// shows as its left and top edges only (corner r), each ending in a round cap a clear space from
+// the sheet in front, so no cut leaves a stub of a corner.
+const backEdges = (g, x, w, r) => { const { h } = g; return `M${n(x + h)} ${n(x + w - h)}V${n(x + r)}A${n(r - h)} ${n(r - h)} 0 0 1 ${n(x + r)} ${n(x + h)}H${n(x + w - h)}`; };
 const set = {
   file: {
     label: '文档', key: 'portrait',
@@ -97,7 +103,8 @@ const set = {
         line(g.seg(a + 1, y1 + dy, a + 1 + (b - a - 1) * 0.6, y1 + dy), { n: 'l2', role: D, on: 'front' })
       ];
     },
-    fx: [{ t: 'keys', on: ['front', 'l1', 'l2'], x: [0.9], y: [0.9] }, { t: 'keys', on: ['back'], x: [-0.9], y: [-0.9] }]
+    fx: [{ t: 'keys', on: ['front', 'l1', 'l2'], x: [0.9], y: [0.9] }, { t: 'keys', on: ['back'], x: [-0.9], y: [-0.9] }],
+    allow: { poke: '后页的右边在前页后面，被前页挡住不画出来；字线画在前页上，不与它相交' }
   },
   archive: {
     label: '归档', key: 'square',
@@ -259,7 +266,7 @@ const set = {
       const y2 = 8 + (ctx?.variant === 'fill' ? Math.max(4, 2 * g.s) : 4);
       return [
         shell(g.box(6, 2, 14, 20, 3.5), { n: 'cover', role: P }),
-        line([7, 12, 17].map((y) => g.span(4, y, 8, y)).join(''), { n: 'rings', role: S }),
+        line([7, 12, 17].map((y) => g.seg(4 + g.h, y, 6 + g.h, y)).join(''), { n: 'rings', role: S }),
         line(g.seg(11, 8, 15, 8), { n: 'l1', role: D, on: 'cover' }),
         line(g.seg(11, y2, 13.2, y2), { n: 'l2', role: D, on: 'cover' })
       ];
@@ -388,14 +395,15 @@ const set = {
 // the fill variant the clip stands on the board with a clear band round it; from regular up it
 // is shorter there, so two lines still fit under it a stroke apart.
 const clipBottom = (g) => 8 - 2 * Math.max(0, g.s - 2);
-function board(g, ctx) {
-  const { h } = g, x0 = 4 + h, x1 = 20 - h, y0 = 4 + h, yb = 22 - h, c = 4 - h, cl = 8 + h, cr = 16 - h;
+// dx moves the board across (clipboard-copy leaves room for its arrow on the right).
+function board(g, ctx, dx = 0) {
+  const { h } = g, x0 = 4 + dx + h, x1 = 20 + dx - h, y0 = 4 + h, yb = 22 - h, c = 4 - h, cl = 8 + dx + h, cr = 16 + dx - h;
   const fill = ctx?.variant === 'fill';
   return [
     line(`M${n(cr)} ${n(y0)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 1 ${n(x1)} ${n(y0 + c)}V${n(yb - c)}A${n(c)} ${n(c)} 0 0 1 ${n(x1 - c)} ${n(yb)}H${n(x0 + c)}A${n(c)} ${n(c)} 0 0 1 ${n(x0)} ${n(yb - c)}V${n(y0 + c)}A${n(c)} ${n(c)} 0 0 1 ${n(x0 + c)} ${n(y0)}H${n(cl)}`, { n: 'board', role: P, only: 'outline' }),
-    shell(g.box(4, 4, 16, 18, 4), { n: 'board', role: P, only: 'fill' }),
-    fill ? shell(g.box(8, 2, 8, clipBottom(g) - 2, 2), { n: 'clip', role: S, cutD: clipCut(g, 8, 16, clipBottom(g)) })
-      : shell(g.box(8, 2, 8, 6, 2), { n: 'clip', role: S })
+    shell(g.box(4 + dx, 4, 16, 18, 4), { n: 'board', role: P, only: 'fill' }),
+    fill ? shell(g.box(8 + dx, 2, 8, clipBottom(g) - 2, 2), { n: 'clip', role: S, cutD: clipCut(g, 8 + dx, 16 + dx, clipBottom(g)) })
+      : shell(g.box(8 + dx, 2, 8, 6, 2), { n: 'clip', role: S })
   ];
 }
 // The clear band under a clip (fill), with straight sides up through the top. Its sides cross
@@ -403,7 +411,7 @@ function board(g, ctx) {
 // a round notch where they cross (centred on the crossing, read on a circle of radius 4 about
 // the corner) meets both edges square instead.
 function clipCut(g, x0, x1, yb) {
-  const w = g.g, xl = x0 - w, xr = x1 + w, yc = 8 - Math.sqrt(Math.max(0, 16 - (8 - xl) ** 2)), r = 0.5 * g.s;
+  const w = g.g, xl = x0 - w, xr = x1 + w, yc = 8 - Math.sqrt(Math.max(0, 16 - w ** 2)), r = 0.5 * g.s;
   return g.area(xl, 0, xr - xl, yb + w, [0, 0, 2 + w, 2 + w]) + g.circ(xl, yc, r) + g.circ(xr, yc, r);
 }
 
@@ -484,9 +492,11 @@ const more = {
       line(g.seg(12 - a, ym, 12 + a, ym), { n: 'minus', role: D, on: 'page' })
     ];
   }, 0.2, { t: 'draw', on: ['plus', 'minus'] }),
+  // the T is written stroke by stroke: its bar, then its stem
   'file-type': fileWith('字体文件', '字母 T（横和竖）', (g) => [
-    line(g.seg(8.5, 7, 15.5, 7) + g.seg(12, 7, 12, 15.5), { n: 'T', role: D, on: 'page' })
-  ], 0.2, { t: 'draw', on: ['T'] }),
+    line(g.seg(8.5, 7, 15.5, 7), { n: 'bar', role: D, on: 'page' }),
+    line(g.seg(12, 7, 12, 15.5), { n: 'stem', role: D, on: 'page' })
+  ], 0.2, { t: 'draw', on: ['bar', 'stem'], stagger: 170 }),
   'file-heart': fileWith('收藏的文件', '心形（挖空）', (g) => [
     shell(heart(g, { w: 8.5, top: 8, tip: 16.5, R: 2.5 }), { n: 'heart', role: D, on: 'page' })
   ], 0.22, { t: 'beat', on: ['heart'], o: [12, 12.5] }),
@@ -515,8 +525,10 @@ Object.assign(more, {
   ], 0.14, { t: 'keys', on: ['cursor'], a: [0.15, 1, 0.15], ms: 720 }),
   'file-pie-chart': fileWith('分析报告', '饼图（圆挖空，两条半径把右上的一块分出来）', (g) => [
     shell(g.ring(12, 12, 4.25), { n: 'pie', role: D, on: 'page' }),
-    line(g.seg(12, 8.75, 12, 12) + g.seg(12, 12, 15.25, 12), { n: 'slice', role: D, on: 'pie' })
-  ], 0.24, { t: 'rotate', on: ['slice'], deg: 90, o: [12, 12] }),
+    // one layer per radius, so the lower one can turn on its own
+    line(g.seg(12, 8.75, 12, 12), { n: 'r1', role: D, on: 'pie', part: 'slice' }),
+    line(g.seg(12, 12, 15.25, 12), { n: 'r2', role: D, on: 'pie', part: 'slice' })
+  ], 0.24, { t: 'keys', on: ['r2'], o: [12, 12], r: [60, 60], ms: 420 }), // the slice grows to a larger share and springs back
   contract: fileWith('合同', '一行条款和下方的一笔签名', (g) => [
     line(g.seg(8.5, 8, 15.5, 8), { n: 'l1', role: D, on: 'page' }),
     line(`M8.5 15C10.5 12 13.5 17.5 15.5 13.5`, { n: 'sign', role: D, on: 'page' })
@@ -529,7 +541,7 @@ Object.assign(more, {
       const { s, h } = g, a = 4 + s + 2 + h, b = 20 - s - 2 - h, sp = ctx?.variant === 'fill' ? Math.max(4, 2 * s) : 4;
       return [
         shell(g.box(4, 4, 16, 18, 3.5), { n: 'pad', role: P }),
-        line([8, 12, 16].map((x) => g.span(x, 2, x, 6)).join(''), { n: 'rings', role: S }),
+        line([8, 12, 16].map((x) => g.seg(x, 2 + h, x, 4 + h)).join(''), { n: 'rings', role: S }),
         line(g.seg(a, 11, b, 11), { n: 'l1', role: D, on: 'pad' }),
         line(g.seg(a, 11 + sp, a + (b - a) * 0.55, 11 + sp), { n: 'l2', role: D, on: 'pad' })
       ];
@@ -569,7 +581,7 @@ Object.assign(more, {
     fx: [{ t: 'keys', on: ['front', 'fold'], x: [1], y: [1] }, { t: 'keys', on: ['back'], x: [-0.9], y: [-0.9] }]
   },
   'clipboard-x': clipMark('清单未通过', '叉号', (g, x, y, k) => { const a = 2.6 * k; return g.seg(x - a, y - a, x + a, y + a) + g.seg(x + a, y - a, x - a, y + a); }, 2.6, 14.5, { t: 'rotate', on: ['mark'], deg: 90, oBadge: true }),
-  'clipboard-minus': clipMark('移除记录', '减号', (g, x, y, k) => g.seg(x - 3.2 * k, y, x + 3.2 * k, y), 0, 14, { t: 'keys', on: ['mark'], o: [12, 14], sx: [0.5], ms: 260 }),
+  'clipboard-minus': clipMark('移除记录', '减号', (g, x, y, k) => g.seg(x - 3.2 * k, y, x + 3.2 * k, y), 0, 14, { t: 'draw', on: ['mark'] }),
   'clipboard-plus': clipMark('添加记录', '加号', (g, x, y, k) => { const a = 3.2 * k; return g.seg(x - a, y, x + a, y) + g.seg(x, y - a, x, y + a); }, 3.2, 14, { t: 'rotate', on: ['mark'], deg: 90, oBadge: true })
 });
 
@@ -628,20 +640,438 @@ Object.assign(more, {
   }
 });
 
+// The notebook of notebook: its cover and the three rings across its left edge.
+const notebookCover = (g) => [
+  shell(g.box(6, 2, 14, 20, 3.5), { n: 'cover', role: P }),
+  line([7, 12, 17].map((y) => g.seg(4 + g.h, y, 6 + g.h, y)).join(''), { n: 'rings', role: S })
+];
+// A pencil at 45°, tip at bottom left, as pencil-line and square-pen (text.mjs): o is the tip, L
+// the length, W the width, tipL the length of the cone; the band sits back from the end.
+function pencilAt(g, o, L, W, tipL, back) {
+  const { h } = g, a = -Math.PI / 4, Pt = ([u, v]) => [o[0] + u * Math.cos(a) - v * Math.sin(a), o[1] + u * Math.sin(a) + v * Math.cos(a)];
+  const body = [[0, 0], [tipL, -W / 2 + h], [L - h * 1.4, -W / 2 + h], [L - h * 1.4, W / 2 - h], [tipL, W / 2 - h]].map(Pt);
+  return { body: g.polygon(body, [0.9, 0, 1.8, 1.8, 0]), band: g.pl([[L - back, -W / 2 + h], [L - back, W / 2 - h]].map(Pt)) };
+}
+// A floppy disk as save (devices.mjs) in the box x0..x0+w (square), with its cut corner at the
+// top right; c is the cut, r the outer corner radius, k the radius of the corners a front shape's
+// clear band runs into (fill).
+const disk = (g, x0, w, c, r, k = r) => {
+  const { h } = g, x1 = x0 + w;
+  return g.polygon([[x0 + h, x0 + h], [x1 - c, x0 + h], [x1 - h, x0 + c], [x1 - h, x1 - h], [x0 + h, x1 - h]], [r - h, 1.2, 1.2, Math.min(r, k) - h, Math.min(r, k) - h]);
+};
+// An arrow by its centre line from (x0, y) to its tip at x1, head legs L at 45°.
+const arrowX = (g, x0, x1, y, L = 3) => { const d = Math.sign(x1 - x0); return g.seg(x0, y, x1, y) + g.pl([[x1 - d * L, y - L], [x1, y], [x1 - d * L, y + L]]); };
+
+// An arrow from x0 out to the left edge of the live area at height y, pointing left (file-output,
+// folder-output). fill: the head is solid (as file-down) and smaller, so no wedge of the shape
+// behind is left between its legs; its clear band is a square notch, which meets the shape's
+// left edge square.
+function arrowOut(g, ctx, x0, y, left = 2) {
+  const x = left + g.h, fill = ctx?.variant === 'fill', L = fill ? 2.5 : 3, e = L + g.h + g.g / 2;
+  if (!fill) return [line(arrowX(g, x0, x, y, L), { n: 'arrow', role: P, gap: true })];
+  return [
+    line(g.seg(x0, y, x + L, y), { n: 'arrow', role: P, gap: true, part: 'arrow' }),
+    line(g.pl([[x + L, y - L], [x, y], [x + L, y + L]]), { n: 'head', role: P, part: 'arrow' }),
+    solid(g.polygon([[x + L, y - L], [x, y], [x + L, y + L]]), { n: 'tip', role: P, part: 'arrow', cutD: g.area(0, y - e, x + L + g.h + g.g, 2 * e, [0, 1, 1, 0]) })
+  ];
+}
+// The folder of folder (icons.mjs) without its front line, with a mark inside its body.
+const folderShell = (g, role = P) => shell(folderShape(g, 2, 4, 22, 20), { n: 'folder', role });
+const folderWith = (label, plan, mark, w, fx, more = {}) => ({
+  label, key: 'landscape',
+  plan: `主体：文件夹（与文件夹同形）；细节：${plan}`,
+  weights: { [P]: 1 - w, [D]: w },
+  draw(g, ctx) { return [folderShell(g), ...mark(g, ctx)]; },
+  fx, ...more
+});
+// The viewfinder of scan-qr (devices.mjs): four rounded corners of the square.
+function viewfinder(g) {
+  const { h } = g, c = 4.5 - h, a = 3 + h, b = 21 - h, e = 9, f = 15;
+  return `M${n(a)} ${e}V${n(a + c)}A${n(c)} ${n(c)} 0 0 1 ${n(a + c)} ${n(a)}H${e}` +
+    `M${f} ${n(a)}H${n(b - c)}A${n(c)} ${n(c)} 0 0 1 ${n(b)} ${n(a + c)}V${e}` +
+    `M${n(b)} ${f}V${n(b - c)}A${n(c)} ${n(c)} 0 0 1 ${n(b - c)} ${n(b)}H${f}` +
+    `M${e} ${n(b)}H${n(a + c)}A${n(c)} ${n(c)} 0 0 1 ${n(a)} ${n(b - c)}V${f}`;
+}
+
+Object.assign(more, {
+  'notebook-pen': {
+    label: '记笔记', key: 'portrait',
+    ends: 'out',
+    plan: '主体：笔记本（与笔记本相同：封面和左侧三个装订环）；辅助：斜放的笔（与编辑的铅笔同形，缩短，不画笔箍）。笔尖落在封面中间偏右，笔身挡住封面右上角，封面在笔两侧留出间隙后断开；笔尖离装订环一侧很远',
+    weights: { [P]: 0.6, [S]: 0.4 },
+    draw(g) {
+      const o = [11.5, 13.5], L = 11.5, W = 5.2, tipL = 4, p = pencilAt(g, o, L, W, tipL, 3.6);
+      // The clear band follows the pen's outline at the cone, so it stays clear of the rings side,
+      // and runs on past the pen's end, so the cover's corner is cut away whole and no piece of it
+      // is left beyond the pen.
+      const e = W / 2 + g.g, c = Math.SQRT1_2, Pt = ([u, v]) => [o[0] + (u + v) * c, o[1] + (v - u) * c];
+      const cut = g.polygon([[-g.g * 1.8, 0], [tipL, -e], [L + 10, -e], [L + 10, e], [tipL, e]].map(Pt));
+      return [...notebookCover(g), shell(p.body, { n: 'pencil', role: S, cutD: cut })];
+    },
+    light: ['pencil'],
+    // 记笔记: the pen writes small circles on the page
+    fx: { t: 'orbit', on: ['pencil'], R: 0.8, turns: 2 },
+    allow: {
+      sliver: '笔的间隙以 45° 切过封面的两边，切口两侧是斜角；不是夹出来的碎块'
+    }
+  },
+  'notebook-tabs': {
+    label: '分栏笔记本', key: 'portrait',
+    ends: 'out',
+    plan: '主体：笔记本（与笔记本相同）；辅助：封面右侧的分栏线（一条竖线）；细节：两条短横线，分出三个分栏标签（封面上只留三条线）',
+    weights: { [P]: 0.55, [S]: 0.3, [D]: 0.15 },
+    draw(g) {
+      const { h } = g;
+      return [
+        ...notebookCover(g),
+        line(g.seg(15, 2 + h, 15, 22 - h), { n: 'split', role: S, on: 'cover' }),
+        ...[9, 15].map((y, i) => line(g.seg(15, y, 20 - h, y), { n: `t${i}`, role: D, on: 'cover', vc: i }))
+      ];
+    },
+    // 翻到分栏: the tabs are picked one after another
+    fx: { t: 'variable', on: ['t0', 't1'], mode: 'iterative', step: 180 }
+  },
+  'notebook-text': {
+    label: '文字笔记本', key: 'portrait',
+    plan: '主体：笔记本（与笔记本相同）；细节：封面上三行字（末行短）',
+    weights: { [P]: 0.68, [S]: 0.14, [D]: 0.18 },
+    draw(g, ctx) {
+      // fill: the lines keep one stroke of cover between them
+      const d = ctx?.variant === 'fill' ? Math.max(4, 2 * g.s) : 4, y0 = 12 - d;
+      return [
+        ...notebookCover(g),
+        ...[0, 1, 2].map((i) => line(g.seg(11, y0 + d * i, i === 2 ? 13.5 : 15, y0 + d * i), { n: `l${i}`, role: D, on: 'cover' }))
+      ];
+    },
+    fx: { t: 'draw', on: ['l0', 'l1', 'l2'] }
+  },
+  'save-all': {
+    label: '全部保存', key: 'square',
+    ends: 'out',
+    plan: '主体：前面的软盘（与保存同形，缩小：切角和标签，不画滑盖）；辅助：后面的软盘（被挡住，线性中只画左边和上边，两端是圆头，离前面一张一个间距）；细节：前面软盘的标签',
+    weights: { [P]: 0.52, [S]: 0.32, [D]: 0.16 },
+    draw(g, ctx) {
+      // fill: the back disk is drawn without its cut corner (only a strip of it shows past the
+      // front one's clear band, and a slope there would end in a thin point)
+      const { h } = g, fill = ctx?.variant === 'fill', k = fill ? backCorner(g, 4) : 3.5;
+      // fill: the label's sides stay within the bottom corners' round, so no thin point of disk is left beside them
+      const xl = fill ? 10.5 + h : 12, xr = fill ? 17.5 - h : 17;
+      return [
+        fill ? shell(g.box(3, 3, 14, 14, [3.5, k, 3.5, k]), { n: 'back', role: S }) : line(backEdges(g, 3, 14, 3.5), { n: 'back', role: S }),
+        shell(disk(g, 7, 14, 3.5, 3.5), { n: 'front', role: P, occ: fill }),
+        line(`M${n(xl)} ${n(21 - h)}V16.5A0.5 0.5 0 0 1 ${n(xl + 0.5)} 16H${n(xr - 0.5)}A0.5 0.5 0 0 1 ${n(xr)} 16.5V${n(21 - h)}`, { n: 'label', role: D, on: 'front' })
+      ];
+    },
+    // 全部保存: the two disks spread apart and close up again
+    fx: [{ t: 'keys', on: ['front', 'label'], x: [0.9], y: [0.9] }, { t: 'keys', on: ['back'], x: [-0.9], y: [-0.9] }]
+  },
+  'file-stack': {
+    label: '文件堆', key: 'live',
+    plan: '主体：前面一页（右下，宽 12）；辅助：后面两页（依次向左上错开 4，比前页小，越往后越小一点，被挡住，线性中只画左边和上边，两端是圆头，离前面一页一个间距）。三页叠在一起已经说明是一堆文件，前页不画字线。与多个文件同一种叠放',
+    weights: { [P]: 0.56, [S]: 0.44 },
+    draw(g, ctx) {
+      const c = 3.25;
+      if (ctx?.variant === 'fill') {
+        const k = backCorner(g, 4);
+        return [
+          shell(g.box(2, 2, 8, 8, [2.75, k, 2.75, k]), { n: 'back', role: S }),
+          shell(g.box(6, 6, 9, 9, [3, k, 3, k]), { n: 'middle', role: S, occ: true }),
+          shell(g.box(10, 10, 12, 12, c), { n: 'front', role: P, occ: true })
+        ];
+      }
+      return [
+        line(backEdges(g, 2, 8, 2.75), { n: 'back', role: S }),
+        line(backEdges(g, 6, 9, 3), { n: 'middle', role: S }),
+        shell(g.box(10, 10, 12, 12, c), { n: 'front', role: P })
+      ];
+    },
+    // 文件堆: the sheets fan out from the stack and settle back
+    fx: [{ t: 'keys', on: ['front'], x: [0.9], y: [0.9] }, { t: 'keys', on: ['back'], x: [-0.9], y: [-0.9] }]
+  },
+  'file-music': fileWith('音乐文件', '一个八分音符（符头是圆环，与音乐的符头同一画法；符干和符尾连成一笔）。两个音符放不下两个圆环的符头，只画一个', (g, ctx) => {
+    // The head grows with the stroke so its ring stays open at heavy weights; the stem rises from
+    // its right side and the flag runs down to the right.
+    const { h } = g, r = Math.max(2.75, g.s + 0.45), cx = 7.5 + r, cy = 18.5 - r, x = cx + r - h, F = [16.5 - h, 8.5];
+    return [
+      shell(g.ring(cx, cy, r), { n: 'heads', role: D, on: 'page', part: 'note' }),
+      line(g.pl([[x, cy], [x, 6 + h], F]), { n: 'stems', role: D, on: 'page', part: 'note' }),
+      // fill: the page left in the narrow angle between the stem and the flag goes too, a solid flag
+      ...(ctx?.variant === 'fill' ? [solid(g.polygon([[x, 6 + h], F, [x, F[1] + 2]]), { n: 'stems', role: D, on: 'page', part: 'note', only: 'fill' })] : [])
+    ];
+  }, 0.3, { t: 'keys', on: ['heads', 'stems'], o: [12, 16], y: [-1.2, 0, -0.8], r: [-6, 0, -4] }),
+  'file-user': fileWith('个人档案', '一个人（与用户同形，缩小：圆环的头和圆角的肩）', (g, ctx) => {
+    // fill: head and shoulders move apart, so a stroke of page stays between their holes
+    const f = ctx?.variant === 'fill' ? Math.max(0, g.s - 1.75) : 0;
+    return [
+      shell(g.ring(12, 8.75 - f, 2.75), { n: 'head', role: D, on: 'page' }),
+      shell(g.box(8, 13 + f, 8, 5, [3.25, 3.25, 1.25, 1.25]), { n: 'body', role: D, on: 'page' })
+    ];
+  }, 0.3, { t: 'bounce', on: [['head'], ['body']], by: true, o: [12, 18], amp: 1 }),
+  'file-input': {
+    label: '导入文件', key: 'live', nudge: [-1, 0],
+    plan: '主体：从左边进来的箭头（说明动作，穿过纸页左边，切开间隙）；辅助：纸页（与文档同大，在箭头右边）。纸页重、箭头轻，整体左移 1',
+    weights: { [P]: 0.3, [S]: 0.7 },
+    draw(g) { return [{ ...page(g, 1), role: S }, line(arrowX(g, 1 + g.h, 14, 12), { n: 'arrow', role: P, gap: true })]; },
+    light: ['arrow'],
+    // 导入: the arrow pushes into the page and settles
+    fx: { t: 'keys', on: ['arrow'], x: [1.4, -0.2], ms: 300 }
+  },
+  'file-output': {
+    label: '导出文件', key: 'live', nudge: [-1, 0],
+    plan: '主体：向左出去的箭头（说明动作，穿过纸页左边，切开间隙）；辅助：纸页（与文档同大，在箭头右边）。纸页重、箭头轻，整体左移 1',
+    weights: { [P]: 0.3, [S]: 0.7 },
+    draw(g, ctx) { return [{ ...page(g, 1), role: S }, ...arrowOut(g, ctx, 14, 12, 1)]; },
+    light: ['arrow'],
+    // 导出: the arrow pushes out of the page to the left and settles
+    fx: { t: 'keys', on: ['arrow', 'head', 'tip'], x: [-1, 0.2], ms: 300 }
+  },
+  'file-symlink': fileWith('文件快捷方式', '快捷方式的折线箭头（从下方竖起，转弯指向右边；面性里箭头头部是实心的，不留夹角）', (g, ctx) => {
+    // fill: the stem stands further left and turns at a corner, so the page between it and the
+    // solid head stays a stroke wide
+    const fill = ctx?.variant === 'fill';
+    return [
+      line((fill ? 'M7.5 17V12H15.5' : 'M9 17V14.5A2.5 2.5 0 0 1 11.5 12H15.5') + g.pl([[13, 9.5], [15.5, 12], [13, 14.5]]), { n: 'arrow', role: D, on: 'page', part: 'arrow' }),
+      ...(fill ? [solid(g.polygon([[13 - g.h, 9.5 - g.h], [15.5, 12], [13 - g.h, 14.5 + g.h]]), { n: 'tip', role: D, on: 'page', part: 'arrow' })] : [])
+    ];
+  }, 0.22, { t: 'keys', on: ['arrow', 'tip'], x: [1.2, -0.2], ms: 300 }),
+  'file-scan': {
+    label: '扫描文件', key: 'live',
+    plan: '主体：纸页；辅助：横穿纸页的扫描光条（两端伸出纸页到 2..22，切开间隙）；细节：光条上下各一行字',
+    weights: { [P]: 0.6, [S]: 0.24, [D]: 0.16 },
+    draw(g, ctx) {
+      // fill: the lines move away from the bar, so the page between their holes and its clear
+      // band is a stroke wide
+      const y1 = ctx?.variant === 'fill' ? 12 - g.s - g.g - Math.max(1.5, 0.8 * g.s) : 7;
+      return [
+        page(g),
+        line(g.seg(8, y1, 16, y1), { n: 'l1', role: D, on: 'page' }),
+        line(g.seg(8, 24 - y1, 13.5, 24 - y1), { n: 'l2', role: D, on: 'page' }),
+        line(g.span(2, 12, 22, 12), { n: 'bar', role: S, gap: true }),
+        line(g.span(2, 12, 22, 12), { n: 'beam', role: S, gap: true, ghost: true })
+      ];
+    },
+    light: ['bar', 'beam'],
+    // 扫描: the light bar fades from its place; a bar sweeps up over the page in front of it,
+    // wiping the lines away, and back down drawing them again; the bar then fades back in
+    fx: [{ t: 'scan', axis: 'y', on: ['beam', ['l1', 'l2']], y0: 5, y1: 19 }, { t: 'keys', on: ['bar'], a: [0, 0, 0, 0, 0, 0], ms: 1080 }]
+  },
+  'folder-archive': folderWith('归档的文件夹', '中间横贯的分隔线（把夹子分成上下两层，面性里切开）和下层的把手槽，像归档箱', (g, ctx) => {
+    // fill: the slot drops so a stroke of folder stays between it and the split
+    // and the split below the round of the folder's top right corner
+    const fill = ctx?.variant === 'fill', ys = fill ? Math.max(11, 10.5 + g.h) : 11, y = fill ? Math.max(15, ys + 2 * g.s) : 15;
+    return [
+      line(g.seg(2 + g.h, ys, 22 - g.h, ys), { n: 'split', role: D, on: 'folder' }),
+      line(g.seg(10.5, y, 13.5, y), { n: 'slot', role: D, on: 'folder', ends: 'keep' })
+    ];
+  }, 0.3, { t: 'keys', on: ['slot'], y: [1, 0], ms: 300 }, { ends: 'out' }),
+  'folder-code': folderWith('代码文件夹', '一对尖括号（与代码文件相同，放在夹身里，随字重变矮）', (g) => {
+    const v = 2 - Math.max(0, g.s - 2), c = 13.5;
+    return [
+      line(g.pl([[10, c - v], [8, c], [10, c + v]]), { n: 'lt', role: D, on: 'folder' }),
+      line(g.pl([[14, c - v], [16, c], [14, c + v]]), { n: 'gt', role: D, on: 'folder' })
+    ];
+  }, 0.2, [{ t: 'keys', on: ['lt'], x: [-0.8, 0.2] }, { t: 'keys', on: ['gt'], x: [0.8, -0.2] }]),
+  'folder-git': folderWith('仓库文件夹', '一次提交（圆环节点和左右两段连线）', (g) => {
+    // the commit sits on a whole pixel, moving up half a pixel at the heaviest strokes to keep
+    // clear of the folder's bottom
+    const R = 2.5, cy = g.s > 2.25 ? 13.5 : 14;
+    return [
+      line(g.seg(7, cy, 12 - R + g.h, cy) + g.seg(12 + R - g.h, cy, 17, cy), { n: 'links', role: D, on: 'folder', part: 'commit' }),
+      shell(g.ring(12, cy, R), { n: 'node', role: D, on: 'folder', part: 'commit' })
+    ];
+  }, 0.22, [{ t: 'draw', on: ['links'] }, { t: 'keys', on: ['node'], o: [12, 14], s: [0.7, 1.1], ms: 300 }]),
+  'folder-user': folderWith('个人文件夹', '一个人（圆环的头，与用户的头同一画法；圆弧的肩，两端落在夹子底边上，头立在肩上。面性中头和肩分开）', (g, ctx) => {
+    // The head is a ring big enough to stay open at heavy weights; the folder has no room for a
+    // gap under it, so it stands on the shoulders' arc, the two strokes meeting.
+    const { h, s } = g, c = g.clear, rh = Math.max(2.5, s + 0.4), hy = 7 + s + c + rh, yb = 20 - h, deg = 180 / Math.PI;
+    const arc = (cy, R, a) => g.arc(12, cy, R, 270 - a[1], 270 - a[0]) + g.arc(12, cy, R, 270 + a[0], 270 + a[1]);
+    let body;
+    if (ctx?.variant === 'fill') {
+      // fill: the head's hole and the shoulders' hole keep a stroke of folder between them, so the
+      // arc shows only either side of the head; centred on the folder's bottom, it runs out steeply
+      const R = 5.5, cy = 20, M = rh + Math.max(c, 0.8 * s) + h, D0 = cy - hy;
+      body = arc(cy, R, [Math.acos(Math.min(1, (R * R + D0 * D0 - M * M) / (2 * R * D0))) * deg, Math.acos((cy - yb) / R) * deg]);
+    } else {
+      const R = 21 - (hy + rh - h);
+      body = arc(21, R, [0, Math.acos((21 - yb) / R) * deg]);
+    }
+    return [shell(g.ring(12, hy, rh), { n: 'head', role: D, on: 'folder' }), line(body, { n: 'body', role: D, on: 'folder', ends: 'out' })];
+  }, 0.3, { t: 'bounce', on: [['head'], ['body']], by: true, o: [12, 20], amp: 1 }),
+  'folder-kanban': folderWith('项目文件夹', '三条从上往下的竖条（看板的三列，长短不一，随字重缩短；面性里三列分开一点）', (g, ctx) => {
+    const { s, h } = g, t = 7 + s + g.clear + h, L = 20 - s - g.clear - h - t, dx = ctx?.variant === 'fill' ? Math.max(4, 1.75 * s) : 4;
+    return [12 - dx, 12, 12 + dx].map((x, i) => line(g.seg(x, t, x, t + [1, 0.4, 0.75][i] * L), { n: `c${i}`, role: D, on: 'folder' }));
+  }, 0.14, { t: 'keys', on: ['c0', 'c1', 'c2'], by: true, stagger: 90, o: [12, 11.5], gy: [0.2, 1], ms: 320 }),
+  'clipboard-list': {
+    label: '清单', key: 'portrait',
+    plan: '主体：夹板；辅助：顶部的夹子；细节：两行清单（行首实心圆点和一行字，与剪贴板列表的字线同位置）',
+    weights: { [P]: 0.62, [S]: 0.2, [D]: 0.18 },
+    draw(g, ctx) {
+      // fill: the rows keep one stroke of board below the clip's clear band and between them
+      const fill = ctx?.variant === 'fill', y1 = fill ? Math.max(12, clipBottom(g) + g.g + 1.5 * g.s) : 12, dy = fill ? Math.max(4, 2 * g.s) : 4, r = Math.min(1, 0.5 * g.s);
+      // fill: the lines start a stroke clear of the dots
+      const x0 = fill ? Math.max(12.25, 8.75 + r + 0.8 * g.s + g.h) : 12.25;
+      return [
+        ...board(g, ctx),
+        solid(g.circ(8.75, y1, r) + g.circ(8.75, y1 + dy, r), { n: 'dots', role: D, on: 'board' }),
+        line(g.seg(x0, y1, 15, y1) + g.seg(x0, y1 + dy, 13.5, y1 + dy), { n: 'lines', role: D, on: 'board' })
+      ];
+    },
+    // 列清单: the dots pop in and the lines are written after them
+    fx: [{ t: 'keys', on: ['dots'], o: [8.75, 14], s: [1.5, 1], ms: 240 }, { t: 'draw', on: ['lines'] }]
+  },
+  'clipboard-copy': {
+    label: '复制到剪贴板', key: 'portrait',
+    plan: '主体：从右边进来、指向左的箭头（说明动作，尾端在夹板右沿）；辅助：夹板和顶部的夹子。夹板右边在箭头处断开：上段停在箭头上方一个间距处，下段只留右下角的圆角，不留短头',
+    weights: { [P]: 0.24, [S]: 0.76 },
+    draw(g, ctx) {
+      const B = board(g, ctx).map((l) => ({ ...l, role: S }));
+      if (ctx?.variant !== 'fill') {
+        // The board's right side opens for the arrow: the upper part ends a clear space above the
+        // shaft, the lower part starts where the bottom-right corner meets the side.
+        const { h, s } = g, x0 = 4 + h, x1 = 20 - h, y0 = 4 + h, yb = 22 - h, c = 4 - h, cl = 8 + h, cr = 16 - h, y = 14, end = y - s - g.g;
+        const side = `M${n(cr)} ${n(y0)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 1 ${n(x1)} ${n(y0 + c)}V${n(end)}` +
+          `M${n(x1)} ${n(yb - c)}A${n(c)} ${n(c)} 0 0 1 ${n(x1 - c)} ${n(yb)}H${n(x0 + c)}A${n(c)} ${n(c)} 0 0 1 ${n(x0)} ${n(yb - c)}V${n(y0 + c)}A${n(c)} ${n(c)} 0 0 1 ${n(x0 + c)} ${n(y0)}H${n(cl)}`;
+        return [...B.map((l) => (l.n === 'board' && l.k === 'line' ? { ...l, d: side } : l)), line(arrowX(g, 20.4 - h, 11, y), { n: 'arrow', role: P })];
+      }
+      // fill: there is no room for clear bands between the clip's and the board's bottom, so the
+      // arrow is knocked out of the board, through its right edge; its head is smaller and solid
+      // (as file-down), so no wedge of board is left between its legs
+      const x = 11, y = 15.75, L = 2.5;
+      return [
+        ...B,
+        line(arrowX(g, 21, x, y, L), { n: 'arrow', role: P, on: 'board', part: 'arrow' }),
+        solid(g.polygon([[x + L + g.h, y - L], [x, y], [x + L + g.h, y + L]]), { n: 'tip', role: P, on: 'board', part: 'arrow' })
+      ];
+    },
+    light: ['arrow'],
+    // 复制: the arrow pushes into the board and settles
+    fx: { t: 'keys', on: ['arrow', 'tip'], x: [-1.4, 0.2], ms: 300 }
+  },
+  'calendar-fold': {
+    label: '折角日历', key: 'square',
+    plan: '主体：日历本和右下角折起的角（与便签的折角同形，是同一页纸）；细节：表头线和三个日期点（排成 L 形，让出折角，与添加日程的做法相同）',
+    weights: { [P]: 0.72, [D]: 0.28 },
+    draw(g, ctx) {
+      const { s, h } = g, c = 6, e = 21 - c, band = 8 - (s - 2) * 0.3, r = Math.min(g.dr * 0.7, 1.15), T = band + h, B = 21 - s, gap = (B - T - 4 * r) / 3, y1 = T + gap + r, y2 = B - gap - r;
+      const dots = [[8, y1], [12, y1], [8, y2]].map(([x, y], i) => solid(g.circ(x, y, r), { n: `d${i}`, role: D, on: 'cal', vc: i }));
+      const cal = shell(g.polygon([[3 + h, 3 + h], [21 - h, 3 + h], [21 - h, e], [e, 21 - h], [3 + h, 21 - h]], [4.5 - h, 4.5 - h, 0.9, 0.9, 4.5 - h]), { n: 'cal', role: P });
+      if (ctx?.variant === 'fill') {
+        // fill: the fold is cut out whole and drawn again inside it with its points rounded, as
+        // in sticky-note
+        const t = 36 + (Math.SQRT2 - 1) * h;
+        return [
+          cal,
+          solid(g.area(e - h, e - h, 24 - e + h, 24 - e + h, [2 + h, 0, 0, 0]), { n: 'fold', role: P, on: 'cal' }),
+          solid(g.polygon([[e + h, e + h], [e + h, t - e - h], [t - e - h, e + h]], [2 - h, 0.4 * s, 0.4 * s]), { n: 'flap', role: P }),
+          ...dots
+        ];
+      }
+      return [
+        cal,
+        line(`M${n(e)} ${n(21 - h)}V${n(e + 2)}A2 2 0 0 1 ${n(e + 2)} ${n(e)}H${n(21 - h)}`, { n: 'fold', role: P, on: 'cal' }),
+        line(g.seg(3 + s, band, 21 - s, band), { n: 'band', role: D, only: 'outline' }),
+        ...dots
+      ];
+    },
+    fx: { t: 'variable', on: ['d0', 'd1', 'd2'], mode: 'cumulative', step: 140 }
+  }});
+
+// A file whose mark is a whole pictogram (a package, a database): the mark is the symbol that says
+// what the file holds, the page its container (as file-input), so the mark is the primary and the
+// page the secondary; w is the mark's share, light names the mark's layers (GUIDE.md §4.2).
+const asSymbol = (icon, w, light) => ({
+  ...icon,
+  plan: icon.plan.replace(/^主体：纸页；细节：(.*)$/, '主体：$1（说明文件里是什么，容器加符号）；辅助：纸页'),
+  weights: { [P]: w, [S]: 1 - w },
+  light,
+  draw: (g, ctx) => icon.draw(g, ctx).map((l) => ({ ...l, role: l.n === 'page' ? S : P }))
+});
+// A small isometric package (package in commerce.mjs) inside a page: the hexagon outline and the
+// three edges meeting at the near corner, by centre line about (cx, cy) with corner radius R.
+function cubeLines(g, cx, cy, R) {
+  const V = [-90, -30, 30, 90, 150, 210].map((a) => [cx + R * Math.cos((a * Math.PI) / 180), cy + R * Math.sin((a * Math.PI) / 180)]);
+  return { hex: g.pl(V, true), y: g.pl([V[5], [cx, cy], V[1]]) + g.seg(cx, cy, V[3][0], V[3][1]) };
+}
+Object.assign(more, {
+  'file-box': asSymbol(fileWith('文件包', '一个小包裹（与包裹同形：六边形外框和三条在中心相交的棱；面性里六边形整块挖空，三条棱画回洞里，三个面不留细块）', (g, ctx) => {
+    if (ctx?.variant !== 'fill') {
+      const c = cubeLines(g, 12, 12, 4);
+      return [line(c.hex, { n: 'box', role: D, on: 'page', part: 'box' }), line(c.y, { n: 'edges', role: D, on: 'page', part: 'box' })];
+    }
+    const c = cubeLines(g, 12, 12, 4 + g.h / Math.cos(Math.PI / 6));
+    return [solid(c.hex, { n: 'box', role: D, on: 'page', part: 'box' }), line(c.y, { n: 'edges', role: D, on: 'box', part: 'box' })];
+  }, 0.3, { t: 'bounce', on: ['box', 'edges'], o: [12, 16.5], amp: 0.9 }, { allow: { pixel: '等轴的包裹：六边形的竖边按六边形的比例落在半像素上' } }), 0.34, ['box', 'edges']),
+  'file-database': asSymbol(fileWith('数据文件', '一个小数据库（圆柱：顶面椭圆、中间一道弧、两侧和底边；面性里圆柱整块挖空，顶面的下沿和中间的弧画回洞里）', (g, ctx) => {
+    const rx = 3, ry = 1.75, x0 = 12 - rx, x1 = 12 + rx, top = 8.5, mid = 12, bot = 15.5, e = (y, a = rx, b = ry) => `A${n(a)} ${n(b)} 0 0 0 ${n(x1 + a - rx)} ${n(y)}`;
+    if (ctx?.variant === 'fill') {
+      const a = rx + g.h, b = ry + g.h;
+      return [
+        solid(`M${n(x0 - g.h)} ${top}A${n(a)} ${n(b)} 0 0 1 ${n(x1 + g.h)} ${top}V${bot}` + `A${n(a)} ${n(b)} 0 0 1 ${n(x0 - g.h)} ${bot}Z`, { n: 'body', role: D, on: 'page', vc: 2 }),
+        line(`M${n(x0)} ${top}` + e(top), { n: 'top', role: D, on: 'body', vc: 0 }),
+        line(`M${n(x0)} ${mid}` + e(mid), { n: 'mid', role: D, on: 'body', vc: 1 })
+      ];
+    }
+    return [
+      line(`M${n(x0)} ${top}A${rx} ${ry} 0 1 1 ${n(x1)} ${top}A${rx} ${ry} 0 1 1 ${n(x0)} ${top}Z`, { n: 'top', role: D, on: 'page', vc: 0 }),
+      line(`M${n(x0)} ${mid}` + e(mid), { n: 'mid', role: D, on: 'page', vc: 1 }),
+      line(`M${n(x0)} ${top}V${bot}` + e(bot) + `V${top}`, { n: 'body', role: D, on: 'page', vc: 2 })
+    ];
+  }, 0.3, { t: 'variable', on: ['top', 'mid', 'body'], mode: 'cumulative', step: 140 }), 0.38, ['top', 'mid', 'body']),
+  'file-sliders': fileWith('文件设置', '两条滑轨（横线）和各自的滑块（短竖线，一左一右）', (g) => [
+    line(g.seg(8.5, 8, 15.5, 8) + g.seg(8.5, 16, 15.5, 16), { n: 'rails', role: D, on: 'page' }),
+    line(g.seg(10, 6.5, 10, 9.5), { n: 'k0', role: D, on: 'page' }),
+    line(g.seg(14, 14.5, 14, 17.5), { n: 'k1', role: D, on: 'page' })
+  ], 0.3, [{ t: 'keys', on: ['k0'], x: [3, 0], ms: 420 }, { t: 'keys', on: ['k1'], x: [-3, 0], ms: 420 }]),
+  'folder-bookmark': folderWith('收藏文件夹', '从夹身上沿垂下的一条书签带（线框，与书签同一画法：末端 V 形缺口，缺口顶点是尖的；宽 7，挂在上沿平直的一段，偏右；下端离夹身底边一个间距）', (g, ctx) => {
+    // Too short to stand clear of the folder top and bottom as a closed outline, the ribbon hangs
+    // from the straight part of the folder's top edge, right of the tab, which closes it.
+    const { h, s } = g, x0 = 12 + h, x1 = 19 - h, cx = 15.5, top = 7 + h, yb = 20 - s - g.clear - h, dep = 2;
+    if (ctx?.variant === 'fill') {
+      // fill: the ribbon is a hole, a stroke of folder left above it
+      const t = 7 + s;
+      return [solid(g.polygon([[12, t], [19, t], [19, yb + h], [cx, yb + h - dep], [12, yb + h]], [0.5, 0.5, 0.75, 0, 0.75]), { n: 'ribbon', role: D, on: 'folder' })];
+    }
+    return [line(`M${n(x0)} ${n(top)}V${n(yb - 0.6)}Q${n(x0)} ${n(yb)} ${n(x0 + 0.6)} ${n(yb - 0.3)}L${cx} ${n(yb - dep)}L${n(x1 - 0.6)} ${n(yb - 0.3)}Q${n(x1)} ${n(yb)} ${n(x1)} ${n(yb - 0.6)}V${n(top)}`, { n: 'ribbon', role: D, on: 'folder' })];
+  }, 0.26, { t: 'keys', on: ['ribbon'], o: [15.5, 8], sy: [0.55, 1.05], ms: 320 }), // the ribbon folds up to the folder's top edge (its centre line at 8) and drops again
+  'folder-network': {
+    label: '网络文件夹', key: 'live',
+    plan: '主体：上面的文件夹（与文件夹同形，矮一些）；辅助：下面的网络：实心的节点方块，和从文件夹底边垂下的短竖线、左右两段网线（一条线）',
+    weights: { [P]: 0.72, [S]: 0.28 },
+    draw(g) {
+      return [
+        shell(folderShape(g, 2, 2, 22, 15), { n: 'folder', role: P }),
+        line(g.seg(12, 15 - g.h, 12, 18) + g.span(8.5, 20, 2, 20) + g.span(15.5, 20, 22, 20), { n: 'wires', role: S }),
+        solid(g.area(10, 18, 4, 4, 1), { n: 'node', role: S })
+      ];
+    },
+    light: ['wires', 'node'],
+    // 联网: the node lights and the network runs out from it
+    fx: [{ t: 'keys', on: ['node'], o: [12, 20], s: [1.3, 1], ms: 260 }, { t: 'draw', on: ['wires'] }]
+  },
+  'folder-symlink': { ...markBadge(folderBase, '文件夹快捷方式', (g, x, y) => `M${n(x - 2)} ${n(y + 3)}V${n(y + 1)}A2 2 0 0 1 ${n(x)} ${n(y - 1)}H${n(x + 2.5)}` + g.pl([[x + 0.5, y - 3], [x + 2.5, y - 1], [x + 0.5, y + 1]])), fx: { t: 'keys', on: ['badge'], x: [0.8, -0.2], ms: 260 } },
+  // the T is written stroke by stroke (as file-type): its mark is split into the bar and the stem
+  'clipboard-type': ((v) => ({ ...v, draw: (g, ctx) => v.draw(g, ctx).flatMap((l) => (l.n === 'mark' ? l.d.split(/(?=M)/).map((d, i) => ({ ...l, d, n: i ? 'stem' : 'bar' })) : [l])) }))(
+    clipMark('剪贴板文字', '字母 T（横和竖，与字体文件相同）', (g, x, y, k) => { const a = 3.2 * k; return g.seg(x - a, y - a, x + a, y - a) + g.seg(x, y - a, x, y + a); }, 3.2, 14, { t: 'draw', on: ['bar', 'stem'], stagger: 170 }))
+});
+
 // Variants made by rule (GUIDE.md §4.4) of icons drawn in this file.
 const variants = {
-  'folder-minus': { ...notched(badge(folderBase, 'minus', { label: '移除文件夹' })), swap: 'folder', fx: { t: 'keys', on: ['badge'], sx: [0.5], oBadge: true, ms: 260 } },
+  'folder-minus': { ...notched(badge(folderBase, 'minus', { label: '移除文件夹' })), swap: 'folder', fx: { t: 'draw', on: ['badge'] } },
   'folder-check': { ...notched(badge(folderBase, 'check', { label: '文件夹已同步' })), fx: { t: 'draw', on: ['badge'] } },
   'folder-x': { ...notched(badge(folderBase, 'x', { label: '删除文件夹' })), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
   'folder-search': { ...markBadge(folderBase, '搜索文件夹', (g, x, y) => { const c = [x - 1, y - 1], r = 2.25 - g.h * 0.5, k = r / Math.SQRT2; return g.circ(c[0], c[1], r) + g.seg(c[0] + k, c[1] + k, x + 4 - g.h, y + 4 - g.h); }), fx: { t: 'orbit', on: ['badge'], R: 0.6 } },
   'folder-lock': { ...markBadge(folderBase, '加密文件夹', (g, x, y) => arch(x - 2, x + 2, y - 4 + g.h, y) + g.box(x - 3, y - 1, 6, 5, 1.25)), fx: { t: 'keys', on: ['badge'], y: [-0.8, 0.2], ms: 260 } },
   'folder-up': { ...markBadge(folderBase, '上传到文件夹', (g, x, y) => g.seg(x, y + 4 - g.h, x, y - 4 + g.h) + g.pl([[x - 3, y - 1 + g.h], [x, y - 4 + g.h], [x + 3, y - 1 + g.h]])), fx: { t: 'keys', on: ['badge'], y: [-0.8, 0.2], ms: 260 } },
+  'folder-input': { ...markBadge(folderBase, '导入文件夹', (g, x, y) => g.seg(x + 4 - g.h, y, x - 4 + g.h, y) + g.pl([[x - 1 + g.h, y - 3], [x - 4 + g.h, y], [x - 1 + g.h, y + 3]])), fx: { t: 'keys', on: ['badge'], x: [-0.8, 0.2], ms: 260 } },
+  'folder-output': { ...markBadge(folderBase, '导出文件夹', (g, x, y) => g.seg(x - 4 + g.h, y, x + 4 - g.h, y) + g.pl([[x + 1 - g.h, y - 3], [x + 4 - g.h, y], [x + 1 - g.h, y + 3]])), fx: { t: 'keys', on: ['badge'], x: [0.8, -0.2], ms: 260 } },
   'folder-down': { ...markBadge(folderBase, '下载到文件夹', (g, x, y) => g.seg(x, y - 4 + g.h, x, y + 4 - g.h) + g.pl([[x - 3, y + 1 - g.h], [x, y + 4 - g.h], [x + 3, y + 1 - g.h]])), fx: { t: 'keys', on: ['badge'], y: [0.8, -0.2], ms: 260 } },
-  // fill: the slot would come within a stroke of the notch, so the fill leaves it out
-  'archive-x': { ...notched(badge({ ...set.archive, name: 'archive' }, 'x', { label: '删除归档' }), (L) => L.filter((l) => l.n !== 'slot')), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
+  // the slot comes within the mark's clear band (the notch, in the fill), which would leave only
+  // a scrap of it, so it is left out
+  // the box's right side, under the lid and above the mark's clear band, is a scrap at every weight
+  'archive-x': { ...notched(badge({ ...set.archive, name: 'archive' }, 'x', { label: '删除归档', drop: ['slot'] })), tidy: { scrap: 4 }, fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
   'file-plus': { ...notched(badge(fileText, 'plus', { label: '新建文档', drop: ['l3'] }), firstLine), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
-  'file-minus': { ...notched(badge(fileText, 'minus', { label: '移除文档', drop: ['l3'] }), firstLine), fx: { t: 'keys', on: ['badge'], sx: [0.5], oBadge: true, ms: 260 } },
+  'file-minus': { ...notched(badge(fileText, 'minus', { label: '移除文档', drop: ['l3'] }), firstLine), fx: { t: 'draw', on: ['badge'] } },
   'file-check': { ...notched(badge(fileText, 'check', { label: '文档已完成', drop: ['l3'] }), firstLine), fx: { t: 'draw', on: ['badge'] } }
 };
 
-export default { ...set, ...more, ...variants };
+export default tidied({ ...set, ...more, ...variants });

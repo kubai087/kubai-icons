@@ -4,7 +4,8 @@
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
 import { enclose, slash } from '../kit.mjs';
 import { off } from '../variants.mjs';
-import { fitEnds } from '../ends.mjs';
+import { fitEnds, flatten } from '../ends.mjs';
+import { tidied } from '../tidy.mjs';
 
 const R2 = Math.SQRT1_2;
 const pt = (q) => `${n(q[0])} ${n(q[1])}`;
@@ -217,12 +218,13 @@ const set = {
     weights: { [P]: 0.78, [S]: 0.22 },
     draw(g) {
       return [
-        line('M6 4H5A1 1 0 0 0 4 5V8A4 4 0 0 0 12 8V5A1 1 0 0 0 11 4H10M8 12V15A5 5 0 0 0 18 15V12.5', { n: 'tube', role: P }),
+        line(`M6 4H5A1 1 0 0 0 4 5V8A4 4 0 0 0 12 8V5A1 1 0 0 0 11 4H10M8 12V15A5 5 0 0 0 18 15V${n(13.5 - g.h)}`, { n: 'tube', role: P }),
         shell(g.ring(18, 10.5, 3), { n: 'head', role: S })
       ];
     },
-    // 听诊: the chest piece beats like the heart it listens to
-    fx: { t: 'beat', on: ['head'], o: [18, 10.5], amp: 0.16 }
+    // 听诊: the chest piece beats like the heart it listens to, about the point where the tube
+    // meets it
+    fx: { t: 'beat', on: ['head'], o: [18, 12.5], amp: 0.16 }
   },
   syringe: {
     label: '注射器', key: 'live',
@@ -244,11 +246,13 @@ const set = {
         shell(g.rot(bc[0], bc[1], 11 - s, w - s, -45, 1.75 - h), { n: 'barrel', role: P }),
         line(g.pl([at(t0, -e0), at(t0, -e + 1.75)]) + g.pl([at(t1, -e0), at(t1, -e + 1.75)]), { n: 'ticks', role: D, on: 'barrel' }),
         line(g.pl([at(0), at(6)]) + g.pl([at(17, -5.5 + h), at(17, 5.5 - h)]), { n: 'needle', role: S }),
-        line(g.pl([at(17), at(22.6)]) + g.pl([at(22.6, -e), at(22.6, e)]), { n: 'plunger', role: S })
+        line(g.pl([at(17), at(22.6)]), { n: 'rod', role: S }),
+        line(g.pl([at(22.6, -e), at(22.6, e)]), { n: 'thumb', role: S })
       ];
     },
-    // 注射: the plunger is pushed in and springs back
-    fx: { t: 'keys', on: ['plunger'], x: [-1.5], y: [1.5], ms: 380 }
+    // 注射: the plunger is pushed in and springs back: the thumb rest moves in, and the rod, whose
+    // end stays at the finger grip, shortens with it
+    fx: [{ t: 'keys', on: ['thumb'], x: [-1.386], y: [1.386], ms: 380 }, { t: 'keys', on: ['rod'], o: [15.121, 8.879], gx: [0.65], gy: [0.65], ms: 380 }]
   },
   bandage: {
     label: '创可贴', key: 'live',
@@ -395,10 +399,11 @@ Object.assign(set, {
     plan: '主体：药膏管（左端压平、向右收窄）；辅助：右端的管盖（与管身隔开）；细节：左端的封口线（在面性中切开管身）',
     weights: { [P]: 0.66, [S]: 0.22, [D]: 0.12 },
     draw(g) {
-      const { h } = g;
+      const { h } = g, y = 6 + h + ((6 - 2 - h) * (8.5 - 6 - h)) / (15 - 2 - h);
       return [
         shell(g.polygon([[2 + h, 6 + h], [15, 8.5], [15, 15.5], [2 + h, 18 - h]], [0.75, 1, 1, 0.75]), { n: 'tube', role: P }),
-        line(g.seg(6, 7, 6, 17), { n: 'seam', role: D, on: 'tube' }),
+        // the seam ends on the tube's slanted edges
+        line(g.seg(6, y, 6, 24 - y), { n: 'seam', role: D, on: 'tube' }),
         shell(g.box(18, 9, 4, 6, 1.5), { n: 'cap', role: S })
       ];
     },
@@ -507,9 +512,18 @@ Object.assign(set, {
       // fill: the pleats move apart at the heavier weights, so the ink between them stays a stroke wide
       // and stop a stroke inside the edges
       const fill = ctx?.variant === 'fill', d = fill ? Math.max(0, g.s - 2) : 0, x0 = fill ? 6 + 1.5 * g.s : 6 + g.h, x1 = 24 - x0;
+      const mask = g.box(6, 5, 12, 14, 4);
+      // the loops (half ellipses out to x 3 and 21, drawn as cubics) end on the mask's rounded
+      // side, on its centre line
+      let xa = 12;
+      for (const P of flatten(mask)) for (let k = 1; k < P.length; k++) {
+        const [a, b] = [P[k - 1], P[k]];
+        if (a[1] !== b[1] && (a[1] - 9) * (b[1] - 9) <= 0) xa = Math.min(xa, a[0] + ((b[0] - a[0]) * (9 - a[1])) / (b[1] - a[1]));
+      }
+      const K = 0.5523, rx = xa - 3, loop = (x, k) => `M${n(x)} 9C${n(x - k * K * rx)} 9 ${n(x - k * rx)} ${n(12 - 3 * K)} ${n(x - k * rx)} 12C${n(x - k * rx)} ${n(12 + 3 * K)} ${n(x - k * K * rx)} 15 ${n(x)} 15`;
       return [
-        line('M7 9A4 3 0 0 0 7 15M17 9A4 3 0 0 1 17 15', { n: 'loops', role: S, part: 'mask' }),
-        shell(g.box(6, 5, 12, 14, 4), { n: 'mask', role: P, part: 'mask' }),
+        line(loop(xa, 1) + loop(24 - xa, -1), { n: 'loops', role: S, part: 'mask' }),
+        shell(mask, { n: 'mask', role: P, part: 'mask' }),
         line(g.seg(x0, 10 - d, x1, 10 - d) + g.seg(x0, 14 + d, x1, 14 + d), { n: 'pleats', role: D, on: 'mask', ends: 'keep' })
       ];
     },
@@ -667,7 +681,8 @@ Object.assign(set, {
     draw(g) {
       const { h } = g, at = (x0, y) => x0 + ((x0 < 12 ? 11 : 13) - x0) * (y - 3) / 13;
       return [
-        line(g.span(6.5, 3, 17.5, 3), { n: 'pad', role: S }),
+        // the pad runs a full stroke past the rails' outer edges
+        line(g.seg(8.5 - g.s, 3, 15.5 + g.s, 3), { n: 'pad', role: S }),
         line(`M8.5 3L11 16H13L15.5 3` + g.seg(12, 16, 12, 22 - h), { n: 'rails', role: P }),
         line(g.seg(at(8.5, 10), 10, at(15.5, 10), 10), { n: 'grip', role: D })
       ];
@@ -727,4 +742,21 @@ Object.assign(set, {
   'ear-off': { ...off(slash(base('ear'), { label: '听力障碍' }), 'ear', { t: 'keys', on: ['outer', 'fold'], o: [12, 20], s: [0.9], ms: 240 }), allow: { sliver: '斜线的间隙以 45° 切过线条，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }
 });
 
-export default set;
+// --- Care, medicines and harm (dental-chair ... cigarette) ------------------------------------
+
+// A disc of outer radius R about c, drawn in the fill variant as its two halves either side of a
+// score line at deg through its middle, a stroke apart (as pills' tablet): a cut across the disc
+// would meet its edge short of square and leave sharp tips (GUIDE.md §4.1).
+function halves(g, c, R, deg) {
+  const r = R - g.h, q = Math.sqrt(r * r - g.s * g.s), da = (Math.atan2(q, g.s) * 180) / Math.PI;
+  return [90, -90].map((side) => {
+    const P = Array.from({ length: 17 }, (_, i) => { const b = ((deg + side - da + (2 * da * i) / 16) * Math.PI) / 180; return [c[0] + r * Math.cos(b), c[1] + r * Math.sin(b)]; });
+    return g.polygon(P, 0);
+  }).join('');
+}
+// A smoke wisp by centre line: an S from (x, y0) up to (x, y1), swinging a to each side.
+const wisp = (x, y0, y1, a) => { const m = (y0 + y1) / 2, q = (y0 - y1) / 4; return `M${n(x)} ${n(y0)}C${n(x - a)} ${n(y0 - q)} ${n(x - a)} ${n(m + q * 0.5)} ${n(x)} ${n(m)}C${n(x + a)} ${n(m - q * 0.5)} ${n(x + a)} ${n(y1 + q)} ${n(x)} ${n(y1)}`; };
+
+Object.assign(set, {});
+
+export default tidied(set);

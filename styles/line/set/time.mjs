@@ -3,6 +3,7 @@
 // To draw: calendar-days calendar-week alarm-clock wristwatch history hourglass stopwatch timer metronome
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
 import { strap } from './devices.mjs';
+import { tidied } from '../tidy.mjs';
 import { slash, badge } from '../kit.mjs';
 import { off, offFill, notched, lessDisc } from '../variants.mjs';
 import { gapOf } from '../kit.mjs';
@@ -173,6 +174,30 @@ const TIME = {
     // 翻过来：玻璃和底板转半圈，沙子落下重新堆起
     fx: [{ t: 'rotate', on: ['glass', 'bars'], deg: 180, o: [12, 12] }, { t: 'keys', on: ['sand'], o: [12, 20], sy: [0.05, 0.05], ms: 700 }]
   },
+  'timer-reset': {
+    label: '计时重置', key: 'portrait',
+    plan: '主体：表盘（与秒表同大，逆时针的 300° 圆弧，左侧留口）；辅助：缺口上端的箭头头部（指向逆时针方向，表示拨回）和顶部按钮（横条和短杆）；细节：竖直向上的指针（归零）',
+    weights: { [P]: 0.66, [S]: 0.22, [D]: 0.12 },
+    draw(g) {
+      // the stopwatch's dial; the arc runs clockwise from the head round to the gap below it, so
+      // read counterclockwise it ends at the head, which points on into the gap
+      const { h, s } = g, cx = 12, cy = 14, R = 8, r = R - h, aH = 200, L = 2.75, k = Math.SQRT1_2;
+      const rad = (aH * Math.PI) / 180, E = [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+      // the way the arc travels at the head (counterclockwise), turned in by half the head's
+      // length so the head lines up with the curve, not with its tangent at the tip
+      const dir = rad - Math.PI / 2 + (L * k) / (2 * r), t = [Math.cos(dir), Math.sin(dir)], nrm = [-t[1], t[0]];
+      const arm = (q) => [E[0] - L * k * (t[0] + q * nrm[0]), E[1] - L * k * (t[1] + q * nrm[1])];
+      return [
+        line(g.span(9.5, 3, 14.5, 3) + g.seg(12, 3, 12, cy - R + h), { n: 'crown', role: S }),
+        line(g.arc(cx, cy, r, aH, aH + 300), { n: 'dial', role: P }),
+        line(g.pl([arm(1), E, arm(-1)]), { n: 'head', role: S }),
+        line(g.seg(cx, cy, cx, cy - (R - 2 * s - g.clear)), { n: 'hand', role: D })
+      ];
+    },
+    area: (g) => [{ n: 'dial', d: g.circ(12, 14, 8 - g.h) }],
+    // 重置: the hand is wound back a full turn and the dial with its arrow gives a push backward
+    fx: [{ t: 'rotate', on: ['hand'], deg: -360, o: [12, 14] }, { t: 'keys', on: ['dial', 'head'], o: [12, 14], r: [-20] }]
+  },
   stopwatch: {
     label: '秒表', key: 'portrait',
     plan: '主体：表盘；辅助：顶部按钮（横条和短杆）和右上的侧键；细节：一根秒针',
@@ -186,8 +211,9 @@ const TIME = {
         line(g.seg(12, cy, 12, cy - L), { n: 'hand', role: D, on: 'face' })
       ];
     },
-    // 按下按钮，秒针走一圈
-    fx: [{ t: 'keys', on: ['crown'], y: [0.9], ms: 180 }, { t: 'rotate', on: ['hand'], deg: 360, o: [12, 14] }]
+    // 按下按钮，秒针走一圈. The button's stem is pressed shorter about its foot on the face, so
+    // its end never pokes into the face.
+    fx: [{ t: 'keys', on: ['crown'], o: [12, 7], gy: [0.8], ms: 180 }, { t: 'rotate', on: ['hand'], deg: 360, o: [12, 14] }]
   },
   timer: {
     label: '计时器', key: 'circle',
@@ -338,22 +364,25 @@ const TIME = {
     },
     area: (g) => [{ n: 'face', d: g.circ(12, 12, 10 - g.h) }],
     fx: { t: 'keys', on: ['arrow'], y: [1.2, -0.3], ms: 260 }
-  },
+  }
 };
 
 // The alarm clock and the timer with their hands turned away from a corner badge or a slash.
 const mirrorX = (d) => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => `${n(24 - +x)} ${y}`);
 const turnHand = (icon, name) => ({ ...icon, draw: (g, ctx) => icon.draw(g, ctx).map((l) => (l.n === name ? { ...l, d: mirrorX(l.d) } : l)) });
 const ALARM = turnHand(TIME['alarm-clock'], 'hour');
+// Slash variants, line variants: the hands start at the centre, under the slash, and what the
+// slash would leave of them is a scrap, so the face is drawn without them.
+const handsOff = (icon, names) => ({ ...icon, draw: (g, ctx) => icon.draw(g, ctx).filter((l) => ctx?.variant === 'fill' || !names.includes(l.n)) });
 // fill: the hands move up and left, so the ink between their hub and the notch is a stroke wide
 const alarm = (mark, label) => notched(badge(ALARM, mark, { label }), (L) => L.map((l) => (l.n === 'min' || l.n === 'hour' ? { ...l, tf: 'translate(-1.5 -1.25)' } : l)));
 
-export default {
+export default tidied({
   ...TIME,
   'alarm-clock-plus': { ...alarm('plus', '添加闹钟'), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
   'alarm-clock-check': { ...alarm('check', '闹钟已设定'), fx: { t: 'draw', on: ['badge'] } },
   'alarm-clock-minus': { ...alarm('minus', '删除闹钟'), fx: { t: 'draw', on: ['badge'] } },
-  'alarm-clock-off': off({ ...offFill(slash(ALARM, { label: '闹钟关闭' })), allow: SLASHED }, 'alarm-clock', { t: 'keys', on: ['bells'], o: [12, 13], s: [0.9], ms: 240 }),
+  'alarm-clock-off': off({ ...offFill(slash(handsOff(ALARM, ['min', 'hour']), { label: '闹钟关闭' })), allow: { ...SLASHED, keyline: '左边的铃在斜线外只剩一小段，不画，左侧比关键形状窄' } }, 'alarm-clock', { t: 'keys', on: ['bells'], o: [12, 13], s: [0.9], ms: 240 }),
   timeline: {
     nudge: [1, 0],
     label: '时间线', key: 'square',
@@ -369,5 +398,40 @@ export default {
     },
     fx: { t: 'variable', on: ['p0', 'p1', 'p2'], mode: 'cumulative', step: 140 }
   },
-  'timer-off': off({ ...offFill(slash(turnHand(TIME.timer, 'hand'), { label: '计时关闭' })), allow: SLASHED }, 'timer', { t: 'keys', on: ['hand'], o: [12, 12], r: [-40], ms: 300 })
-};
+  'timer-off': off({ ...offFill(slash(handsOff(turnHand(TIME.timer, 'hand'), ['hand']), { label: '计时关闭' })), allow: SLASHED }, 'timer', { t: 'keys', on: ['hand'], o: [12, 12], r: [-40], ms: 300 }),
+  calendars: {
+    label: '多个日历', key: 'square',
+    plan: '主体：前面的日历（与日历同形，缩小：表头线和下面一行日程条，与周历相同；两个日期点并排会读成一张脸）；辅助：后面的日历（被挡住，只露出左边和上边，与复制同一种叠放）',
+    weights: { [P]: 0.66, [S]: 0.34 },
+    draw(g, ctx) {
+      const { s } = g, c = 3.25, fill = ctx?.variant === 'fill', e = fill ? Math.min(c, 5 - gapOf(s)) : c, band = 12 - (s - 2) * 0.3, y = (band + 21 - s) / 2 + 0.5 * g.h;
+      return [
+        shell(g.box(3, 3, 13, 13, [c, e, c, e]), { n: 'back', role: S }),
+        shell(g.box(8, 8, 13, 13, c), { n: 'front', role: P, occ: true }),
+        line(g.seg(8 + s, band, 21 - s, band), { n: 'band', role: P, only: 'outline' }),
+        line(g.seg(11.5, y, 17.5, y), { n: 'row', role: P, on: 'front' })
+      ];
+    },
+    light: ['row'],
+    // 多个日历: the two calendars spread apart, as copy, and settle
+    fx: [{ t: 'keys', on: ['front', 'band', 'row'], x: [1], y: [1] }, { t: 'keys', on: ['back'], x: [-0.9], y: [-0.9] }]
+  },
+  'clock-fading': {
+    label: '等待中', key: 'circle',
+    plan: '主体：表盘（右半圈是实线，左半圈断成三段，像在逐渐淡去）；细节：分针和时针（与时钟相同，时针指向四点）',
+    weights: { [P]: 0.8, [D]: 0.2 },
+    draw(g) {
+      const { s, h } = g, r = 10 - h, L = 10 - 1.5 * s - 2, H = 0.9 * L;
+      return [
+        line(g.arc(12, 12, r, -90, 90), { n: 'face', role: P }),
+        ...[116.25, 167.5, 218.75].map((a, i) => line(g.arc(12, 12, r, a, a + 25), { n: `f${i}`, role: P, vc: 2 - i })),
+        line(g.seg(12, 12, 12, 12 - L), { n: 'min', role: D }),
+        line(g.seg(12, 12, 12 + H * 0.866, 12 + H * 0.5), { n: 'hour', role: D })
+      ];
+    },
+    area: (g) => [{ n: 'face', d: g.circ(12, 12, 10 - g.h) }],
+    // 等待: the minute hand goes round while the broken half of the face fades in and out, one
+    // piece after another, as a spinner does
+    fx: [{ t: 'rotate', on: ['min'], deg: 360, o: [12, 12] }, { t: 'variable', on: ['f2', 'f1', 'f0'], mode: 'iterative', step: 140 }]
+  },
+});

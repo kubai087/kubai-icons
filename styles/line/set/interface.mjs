@@ -5,6 +5,7 @@ import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, 
 import { slash, badge, enclose } from '../kit.mjs';
 import { off, offFill, notched } from '../variants.mjs';
 import SHAPES, { ngon } from './shapes.mjs';
+import { tidied } from '../tidy.mjs';
 
 // The marks of the circled icons in icons.mjs (circle-check, circle-plus, circle-x), so the
 // standalone marks and the ones in boxes and lenses have the same shape.
@@ -173,6 +174,74 @@ const SLASHED = { sliver: '斜线的间隙以 45° 切过外形，切口两侧�
 // Marks in the bookmark's ribbon: centred above the notch, 1.5 clear of the sides.
 const RIB = 10;
 const ribbonK = (g) => 7 - g.s - g.h - g.clear;
+
+// The ticket of travel.mjs (rounded box, a half-round bite in each short side) and its
+// perforation, repeated here for its variants; set files cannot import one another's bases.
+function ticketPath(g, { x0 = 2, x1 = 22, y0 = 5, y1 = 19, c = 3.25, rn = 2.75 } = {}) {
+  const { h } = g, a = x0 + h, b = x1 - h, t = y0 + h, u = y1 - h, r = c - h, m = (y0 + y1) / 2;
+  return `M${n(a + r)} ${n(t)}H${n(b - r)}A${n(r)} ${n(r)} 0 0 1 ${n(b)} ${n(t + r)}V${n(m - rn)}A${n(rn)} ${n(rn)} 0 0 0 ${n(b)} ${n(m + rn)}V${n(u - r)}A${n(r)} ${n(r)} 0 0 1 ${n(b - r)} ${n(u)}H${n(a + r)}A${n(r)} ${n(r)} 0 0 1 ${n(a)} ${n(u - r)}V${n(m + rn)}A${n(rn)} ${n(rn)} 0 0 0 ${n(a)} ${n(m - rn)}V${n(t + r)}A${n(r)} ${n(r)} 0 0 1 ${n(a + r)} ${n(t)}Z`;
+}
+const perforation = (g, x, y0, y1) => { const t = y0 + g.h, u = y1 - g.h, m = (y0 + y1) / 2; return g.seg(x, t, x, t + 2) + g.seg(x, m - 0.5, x, m + 0.5) + g.seg(x, u - 2, x, u); };
+const perforationFill = (g, x, y0, y1) => {
+  const { s, h } = g, p = (y1 - y0 - 2 * s) / 3, a = y0 + p, b = a + s, c = b + p, d = c + s;
+  return g.seg(x, y0 - h, x, a - h) + g.seg(x, b + h, x, c - h) + g.seg(x, d + h, x, y1 + h);
+};
+const TICKET = {
+  name: 'ticket', label: '票', key: 'landscape', fit: 'x',
+  plan: '主体：票面（两侧半圆缺口）；细节：虚线撕口（三段短线）',
+  weights: { [P]: 0.88, [D]: 0.12 },
+  draw(g, ctx) { return [shell(ticketPath(g), { n: 'ticket', role: P }), line((ctx?.variant === 'fill' ? perforationFill : perforation)(g, 15, 5, 19), { n: 'perf', role: D, on: 'ticket' })]; }
+};
+// The lasso of tools.mjs: a loop open at the lower left, a knot and the rope's tail.
+function lassoParts(g, end = 118) {
+  const { h } = g, cx = 12, cy = 9.5, rx = 10 - h, ry = 7 - h, at = (deg) => [cx + rx * Math.cos((deg * Math.PI) / 180), cy + ry * Math.sin((deg * Math.PI) / 180)];
+  const p0 = at(152), p1 = at(end), k = [5.4, 15.6], R = 2.25;
+  return [
+    line(`M${g.pt(...p0)}A${n(rx)} ${n(ry)} 0 ${(end - 152 + 360) % 360 > 180 ? 1 : 0} 1 ${g.pt(...p1)}`, { n: 'loop', role: P, part: 'rope' }),
+    shell(g.ring(k[0], k[1], R), { n: 'knot', role: P, part: 'rope' }),
+    line(`M${k[0]} ${n(k[1] + R - h)}Q${k[0]} 20 ${n(k[0] + 2.6)} ${n(22 - h)}`, { n: 'tail', role: P, part: 'rope' })
+  ];
+}
+// In the fill an arrowhead knocked out of a shape leaves thin wedges of ink between its legs and
+// the shaft: the head is knocked out whole, as a triangle squared off half a stroke behind the
+// leg ends (as arrows.mjs does for its enclosed arrows).
+function headFill(g, [a, t, b], on) {
+  const u = [(a[0] + b[0]) / 2 - t[0], (a[1] + b[1]) / 2 - t[1]], l = Math.hypot(...u), k = g.h, bx = u[0] / l, by = u[1] / l;
+  return solid(g.pl([t, a, [a[0] + bx * k, a[1] + by * k], [b[0] + bx * k, b[1] + by * k], b], true), { n: 'head', role: P, on, only: 'fill' });
+}
+// The corners of a dashed rounded box (outer edge x, y, w, hh, corner c): four quarter arcs.
+function boxCorners(g, x, y, w, hh, c) {
+  const { h } = g, a = x + h, b = x + w - h, t = y + h, u = y + hh - h, r = n(c - h);
+  const q = (x0, y0, x1, y1) => `M${n(x0)} ${n(y0)}A${r} ${r} 0 0 1 ${n(x1)} ${n(y1)}`;
+  return q(a, t + r, a + r, t) + q(b - r, t, b, t + r) + q(b, u - r, b - r, u) + q(a + r, u, a, u - r);
+}
+// replace: the found text (a dashed box, top right) and the arrow that carries it down to the
+// left, into the box that replaces it; dx, dy move it with the rest of the drawing.
+function replaceArrow(g, dx = 0, dy = 0) {
+  const t = [7 + dx, 10.5 + dy], L = 3;
+  return { d: `M${10.5 + dx} ${4 + dy}H${10 + dx}A3 3 0 0 0 ${7 + dx} ${7 + dy}V${t[1]}` + g.pl([[t[0] - L, t[1] - L], t, [t[0] + L, t[1] - L]]), head: [[t[0] - L, t[1] - L], t, [t[0] + L, t[1] - L]] };
+}
+
+// The ampersand of Lucide on its 24 grid (lines, cubics and circular arcs), scaled by k about the
+// centre so its stroke keeps one width: the right arm, the bowl, the top loop and the leg.
+function ampersand(k, [dx, dy] = [0, 0]) {
+  const p = (x, y) => `${n(12 + dx + (x - 12) * k)} ${n(12 + dy + (y - 12) * k)}`;
+  return `M${p(17.5, 12)}C${p(17.5, 16.4)} ${p(13.9, 20)} ${p(9.5, 20)}A${n(4.5 * k)} ${n(4.5 * k)} 0 0 1 ${p(5, 15.5)}`
+    + `C${p(5, 9.5)} ${p(13, 11.5)} ${p(13, 7)}A${n(3 * k)} ${n(3 * k)} 0 1 0 ${p(7, 7)}C${p(7, 10)} ${p(9.5, 15.5)} ${p(19, 20)}`;
+}
+// The two points where circles [x, y, r] cross, the one on the upper right first.
+function crossings([x1, y1, r1], [x2, y2, r2]) {
+  const dx = x2 - x1, dy = y2 - y1, D = Math.hypot(dx, dy), a = (r1 * r1 - r2 * r2 + D * D) / (2 * D), hh = Math.sqrt(Math.max(r1 * r1 - a * a, 0));
+  const mx = x1 + (a * dx) / D, my = y1 + (a * dy) / D, P1 = [mx + (hh * dy) / D, my - (hh * dx) / D], P2 = [mx - (hh * dy) / D, my + (hh * dx) / D];
+  return P1[0] - P1[1] > P2[0] - P2[1] ? [P1, P2] : [P2, P1];
+}
+// One blade of a pinwheel: an S through the centre made of two half circles, from the rim at
+// angle deg to the opposite rim (radius R by centre line).
+function blade(g, deg, R) {
+  const a = (deg * Math.PI) / 180, u = [Math.cos(a), Math.sin(a)], r = n(R / 2);
+  const p = (k) => `${n(12 + k * R * u[0])} ${n(12 + k * R * u[1])}`;
+  return `M${p(1)}A${r} ${r} 0 0 1 ${p(0)}A${r} ${r} 0 0 0 ${p(-1)}`;
+}
 
 const SET = {
   check: {
@@ -380,7 +449,7 @@ const SET = {
     plan: '主体：减号（与添加的加号横线同长）；辅助：外圈',
     weights: { [P]: 0.17, [S]: 0.83 },
     draw(g) { const k = plusK(g); return [shell(g.ring(12, 12, 10), { n: 'ring', role: S }), line(g.seg(12 - k, 12, 12 + k, 12), { n: 'minus', role: P, on: 'ring' })]; },
-    fx: { t: 'draw', on: ['minus'] },
+    fx: { t: 'draw', on: ['minus'] }
   },
   'triangle-alert': {
     label: '警告', key: 'live', fit: 'x',
@@ -494,8 +563,8 @@ const SET = {
     plan: '主体：镜片里的加号；辅助：放大镜（与搜索同形）。加号离镜片 1.5，居中在镜片圆心 (10, 10)，落在整像素上',
     weights: { [P]: 0.2, [S]: 0.8 },
     draw(g) { const { c } = LENS, k = lensMark(g); return [...lens(g), line(g.seg(c, c - k, c, c + k) + g.seg(c - k, c, c + k, c), { n: 'plus', role: P, on: 'lens' })]; },
-    // 放大: the lens grows round its mark
-    fx: { t: 'keys', on: ['lens', 'plus'], o: [10, 10], s: [1.12, 0.98] },
+    // 放大: the whole magnifier grows, so the lens never grows into its handle
+    fx: { t: 'keys', on: 'all', o: [12, 12], s: [1.08, 0.99] },
     swap: 'zoom-out'
   },
   'zoom-out': {
@@ -560,7 +629,7 @@ const SET = {
       return [shell(H.d, { n: 'hand', role: P }), (H.solid ? solid : line)(H.slits, { n: 'slits', role: D, on: 'hand' })];
     },
     // 点按: the finger taps down and comes back
-    fx: { t: 'keys', on: 'all', o: [12, 22], s: [0.9], y: [0.4], ms: 200 },
+    fx: { t: 'keys', on: 'all', o: [12, 22], s: [0.9], y: [0.4], ms: 200 }
   },
   'mouse-pointer-click': {
     label: '点击', key: 'live',
@@ -686,6 +755,19 @@ const SET = {
     draw(g) { const k = plusK(g); return [shell(octagon(g), { n: 'oct', role: S }), line(g.seg(12 - k, 12, 12 + k, 12), { n: 'minus', role: P, on: 'oct' })]; },
     fx: { t: 'draw', on: ['minus'] }
   },
+  'octagon-pause': {
+    label: '暂停标志', key: 'circle',
+    plan: '主体：两根暂停竖条（线条，与圆形暂停的竖条同高，间隔 2）；辅助：八边形',
+    weights: { [P]: 0.22, [S]: 0.78 },
+    draw(g, ctx) {
+      // fill: the bars move apart so a stroke of octagon stays between their holes
+      const d = ctx?.variant === 'fill' ? Math.max(2, g.s) : 2;
+      return [shell(octagon(g), { n: 'oct', role: S }), line(g.seg(12 - d, 8.5, 12 - d, 15.5), { n: 'p1', role: P, on: 'oct' }), line(g.seg(12 + d, 8.5, 12 + d, 15.5), { n: 'p2', role: P, on: 'oct' })];
+    },
+    // 暂停: the two bars press down in turn, as circle-pause
+    fx: { t: 'keys', on: [['p1'], ['p2']], by: true, sy: [0.8], o: [12, 12], ms: 420 }
+  },
+
   'toggle-left': {
     label: '开关（关）', key: 'landscape', fit: 'x',
     plan: '主体：滑钮（圆环，在左表示关）；辅助：胶囊形外框。与切换开关同形，滑钮在左端',
@@ -975,7 +1057,242 @@ Object.assign(SET, {
   'flag-off': off({ ...slash(FLAG, { label: '取消标记' }), allow: { ...FLAG.allow, ...SLASHED } }, 'flag', { t: 'keys', on: ['cloth'], o: [5, 9], sx: [0.72], ms: 260 }),
   'star-off': off({ ...slash(STAR, { label: '取消收藏' }), allow: SLASHED }, 'star', { t: 'keys', on: ['star'], o: [12, 12.25], s: [0.86], ms: 240 }),
   'star-circle': { ...enclose(STAR, 'circle', { label: '收藏（圆形）', k: 0.56 }), swap: undefined, enter: undefined, fx: [{ t: 'rotate', on: ['star'], deg: 72, o: [12, 12.14] }, { t: 'keys', on: ['star'], o: [12, 12.14], s: [0.84, 1.08] }] },
-  'pin-off': off({ ...slash(SET.pin, { label: '取消固定' }), allow: SLASHED }, 'pin', { t: 'keys', on: ['head', 'needle'], y: [-1.2], ms: 260 }),
+  'pin-off': off({ ...slash(SET.pin, { label: '取消固定' }), allow: SLASHED }, 'pin', { t: 'keys', on: ['head', 'needle'], y: [-1.2], ms: 260 })
 });
 
-export default SET;
+// Signs and symbols.
+Object.assign(SET, {
+  asterisk: {
+    label: '星号', key: 'square', fit: 'y',
+    plan: '主体：星号（三条过中心的线，六个臂等长，相隔 60°），竖臂撑满方形参考线的高度',
+    weights: { [P]: 1 },
+    draw(g) {
+      const k = 9 - g.h, arm = (deg) => { const a = (deg * Math.PI) / 180, c = k * Math.cos(a), s0 = k * Math.sin(a); return g.seg(12 - c, 12 - s0, 12 + c, 12 + s0); };
+      return [line(arm(90) + arm(30) + arm(150), { n: 'star', role: P })];
+    },
+    // The asterisk spins a sixth of a turn and lands on itself.
+    fx: { t: 'rotate', on: 'all', deg: 60 }
+  },
+  'question-mark': {
+    label: '问号', key: 'portrait', fit: 'y',
+    nudge: [0, 0.5],
+    plan: '主体：问号（四分之三圆的钩、短竖和点，与帮助里的问号同形，放大到纵向参考线的高度）。钩在上、分量偏上，整体下移 0.5',
+    weights: { [P]: 1 },
+    draw(g) {
+      // the mark runs from the top of the hook at 2.5 down to its dot at 22.5
+      const { h } = g, rh = 4.5, hy = 2.5 + h + rh, r = n(g.dr * 1.15), cy = 22.5 - r, end = cy - r - g.clear - h - 0.5;
+      return [line(g.arc(12, hy, rh, 195, 450) + `V${n(end)}`, { n: 'hook', role: P }), solid(g.circ(12, cy, r), { n: 'dot', role: P })];
+    },
+    // The question mark tilts on its dot, as if puzzled, and rights itself.
+    fx: { t: 'wiggle', on: 'all', o: [12, 20], deg: 12, hz: 2.4 }
+  },
+  'exclamation-mark': {
+    label: '感叹号', key: 'portrait', fit: 'y',
+    plan: '主体：感叹号（竖和点，与提醒里的感叹号同形，放大到纵向参考线的高度）',
+    weights: { [P]: 1 },
+    draw(g) {
+      const r = n(g.dr * 1.15), cy = 22 - r, end = cy - r - g.clear - g.h - 0.5;
+      return [line(g.seg(12, 2 + g.h, 12, end), { n: 'stem', role: P }), solid(g.circ(12, cy, r), { n: 'dot', role: P })];
+    },
+    // The mark shakes for attention, as the alert signs do.
+    fx: { t: 'shake', on: 'all', x: 0.8 }
+  },
+  equal: {
+    label: '等号', key: 'square', fit: 'x',
+    plan: '主体：两条等长横线（与减号同长），相距 6',
+    weights: { [P]: 1 },
+    draw(g) { return [line(g.span(3, 9, 21, 9), { n: 'l0', role: P }), line(g.span(3, 15, 21, 15), { n: 'l1', role: P })]; },
+    // The two strokes are written one after the other.
+    fx: { t: 'draw', on: ['l0', 'l1'] }
+  },
+  'equal-not': {
+    label: '不等号', key: 'square',
+    light: [], // one sign
+    plan: '主体：等号（与等号同形）和从左下到右上穿过它的斜线',
+    weights: { [P]: 1 },
+    draw(g) {
+      return [line(g.span(3, 9, 21, 9), { n: 'l0', role: P }), line(g.span(3, 15, 21, 15), { n: 'l1', role: P }), line(g.span(7.5, 21, 16.5, 3), { n: 'bar', role: P })];
+    },
+    // The bar is struck through the equal sign.
+    fx: { t: 'draw', on: ['bar'] }
+  },
+  divide: {
+    label: '除号', key: 'square',
+    light: [], // one sign
+    plan: '主体：横线（与减号同长）和上下两个实心圆点（太小，画不出线框）',
+    weights: { [P]: 1 },
+    draw(g) {
+      const r = n(g.dr * 1.25);
+      return [line(g.span(3, 12, 21, 12), { n: 'bar', role: P }), solid(g.circ(12, 3 + r, r), { n: 'd0', role: P }), solid(g.circ(12, 21 - r, r), { n: 'd1', role: P })];
+    },
+    // The dots move apart from the line, the way a whole is divided, and come back.
+    fx: [{ t: 'keys', on: ['d0'], y: [-0.9, 0] }, { t: 'keys', on: ['d1'], y: [0.9, 0] }]
+  },
+  ampersand: {
+    label: '和号', key: 'portrait', fit: 'y',
+    nudge: [0.45, -0.35],
+    plan: '主体：& 符号，一笔写成（右臂、下方的碗、上方的小圈和右下的腿）。碗在左下，分量偏左下，整体向右上移',
+    weights: { [P]: 1 },
+    draw(g) { return [line(ampersand((20 - g.s) / 16, [0.45, -0.35]), { n: 'amp', role: P })]; },
+    // The sign is written in one stroke.
+    fx: { t: 'draw', on: ['amp'] }
+  },
+  contrast: {
+    label: '对比度', key: 'circle',
+    plan: '主体：右半边的半圆（一亮一暗各占一半，表示对比度）；辅助：外圈。半圆离外圈 1.5',
+    weights: { [P]: 0.32, [S]: 0.68 },
+    draw(g) {
+      const r = n(10 - g.s - g.clear - g.h);
+      return [shell(g.ring(12, 12, 10), { n: 'ring', role: S }), shell(`M12 ${n(12 - r)}A${r} ${r} 0 0 1 12 ${n(12 + r)}Z`, { n: 'half', role: P, on: 'ring' })];
+    },
+    // The light half turns a full turn about the centre, trading sides with the dark on the way.
+    fx: { t: 'rotate', on: ['half'], deg: 360, o: [12, 12] }
+  },
+  blend: {
+    label: '混合', key: 'live',
+    light: [],
+    plan: '主体：左上和右下两个相交的圆（直径 14，圆心相距 6√2），线性中两个圆都完整，相交处互相透出；面性中右下的圆在前，左上的圆只剩月牙，与它隔开一道间隙',
+    weights: { [P]: 1 },
+    draw(g, ctx) {
+      const b = shell(g.ring(15, 15, 7), { n: 'b', role: P });
+      if (ctx?.variant !== 'fill') return [shell(g.ring(9, 9, 7), { n: 'a', role: P }), b];
+      // fill: the back circle is the crescent left beside the front one's clear band; its tips are
+      // corners of its centre line, so the ink there keeps a stroke's width
+      const ra = 7 - g.h, rb = 7 + g.g + g.h, [p, q] = crossings([9, 9, ra], [15, 15, rb]);
+      return [shell(`M${n(p[0])} ${n(p[1])}A${n(ra)} ${n(ra)} 0 1 0 ${n(q[0])} ${n(q[1])}A${n(rb)} ${n(rb)} 0 0 1 ${n(p[0])} ${n(p[1])}Z`, { n: 'a', role: P }), b];
+    },
+    // The two colours flow into each other: the circles drift together and part again.
+    fx: [{ t: 'keys', on: ['a'], x: [1.1, 0], y: [1.1, 0] }, { t: 'keys', on: ['b'], x: [-1.1, 0], y: [-1.1, 0] }]
+  },
+  'loader-pinwheel': {
+    label: '风车加载', key: 'circle',
+    light: ['blades'],
+    plan: '主体：三片风车叶（三条过中心的 S 形，每条是两个半圆，相隔 60°）；辅助：外圈（线条，不是面）',
+    weights: { [P]: 0.76, [S]: 0.24 },
+    draw(g) {
+      const R = 10 - g.h;
+      return [line(g.ring(12, 12, 10), { n: 'ring', role: S }), line(blade(g, 0, R) + blade(g, 60, R) + blade(g, 120, R), { n: 'blades', role: P })];
+    },
+    // The pinwheel spins a full turn about its hub.
+    fx: { t: 'rotate', on: ['blades'], deg: 360, o: [12, 12] }
+  },
+  scaling: {
+    label: '缩放', key: 'square',
+    light: ['box', 'arrow'],
+    plan: '主体：左下的小方块（7，被缩放的对象）和从它右上角斜向伸到外框右上角的箭头；辅助：右上角开口的外框（箭头头部放在开口里）',
+    weights: { [P]: 0.42, [S]: 0.58 },
+    draw(g) {
+      const { h } = g, c = 4.5 - h, x0 = 3 + h, x1 = 21 - h, y0 = 3 + h, y1 = 21 - h, L = 4;
+      return [
+        line(`M12 ${n(y0)}H${n(x0 + c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0)} ${n(y0 + c)}V${n(y1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0 + c)} ${n(y1)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x1)} ${n(y1 - c)}V12`, { n: 'frame', role: S }),
+        shell(g.box(7, 10, 7, 7, 1.75), { n: 'box', role: P }),
+        line(g.seg(15.5, 8.5, x1, y0) + g.pl([[x1 - L, y0], [x1, y0], [x1, y0 + L]]), { n: 'arrow', role: P })
+      ];
+    },
+    area: (g) => [{ n: 'frame', d: g.box(3, 3, 18, 18, 4.5) }],
+    // The box grows from its far corner toward the arrow, the arrow pulls on toward the corner, and
+    // both settle: a box being scaled up. The box is reshaped, so its stroke keeps its width.
+    fx: [{ t: 'keys', on: ['box'], o: [7, 17], gx: [1.32, 0.98], gy: [1.32, 0.98], ms: 320 }, { t: 'keys', on: ['arrow'], x: [0.5, 0], y: [-0.5, 0], ms: 320 }]
+  }
+});
+
+// Objects and actions.
+Object.assign(SET, {
+  shortcut: {
+    label: '快捷方式', key: 'square',
+    plan: '主体：方框里从左下拐向右边的箭头（竖段、圆角、横段和头部一笔画成，与快捷方式角标相同）；辅助：方框。箭头离方框 1.5，随字重收拢',
+    weights: { [P]: 0.3, [S]: 0.7 },
+    draw(g, ctx) {
+      const { h, s } = g, end = 21 - s - g.clear - h, c = 11, r = 3, L = 3, hd = [[end - L, c - L], [end, c], [end - L, c + L]];
+      return [
+        shell(g.box(3, 3, 18, 18, 4.5), { n: 'box', role: S }),
+        line(`M8 ${n(end)}V${c + r}A${r} ${r} 0 0 1 ${8 + r} ${c}H${n(end)}` + g.pl(hd), { n: 'arrow', role: P, on: 'box' }),
+        ...(ctx?.variant === 'fill' ? [headFill(g, hd, 'box')] : [])
+      ];
+    },
+    // The arrow jumps the way it points, the way a shortcut takes you there, and springs back.
+    fx: { t: 'keys', on: ['arrow', 'head'], x: [1.1, -0.2] }
+  },
+  'lasso-select': {
+    label: '套索选择', key: 'live', fit: 'x',
+    light: ['pointer'],
+    plan: '主体：套索（与套索同形：绳圈、绳结和绳尾）；辅助：右下的指针（与指针同形，缩小），挡住绳圈的右下角。绳圈停在指针前，不留被切下的一小段',
+    weights: { [P]: 0.66, [S]: 0.34 },
+    draw(g) { return [...lassoParts(g, 14), shell(kite(g, [11.5, 11.5], 10), { n: 'pointer', role: S, occ: true })]; },
+    // The loop is drawn round the selection while the pointer drags along it.
+    fx: [{ t: 'draw', on: ['loop'] }, { t: 'keys', on: ['pointer'], x: [-0.8, 0.2], y: [-0.5, 0.1], ms: 380 }]
+  },
+  'mouse-pointer-ban': {
+    label: '禁止点击', key: 'live',
+    light: ['ring', 'bar'],
+    plan: '主体：指针（与指针同形，缩小，尖在左上角）；辅助：右下的禁止标志（圆环和斜杠），在指针尾部之外，与它隔开',
+    weights: { [P]: 0.56, [S]: 0.44 },
+    ends: 'in',
+    draw(g) {
+      const k = (5 - g.h) / Math.SQRT2;
+      return [
+        shell(kite(g, [1.05 + g.h, 1.05 + g.h], 16), { n: 'pointer', role: P }),
+        shell(g.ring(17, 17, 5), { n: 'ring', role: S, part: 'ban' }),
+        line(g.seg(17 - k, 17 - k, 17 + k, 17 + k), { n: 'bar', role: S, on: 'ring', part: 'ban' })
+      ];
+    },
+    // The pointer tries to click and the sign shakes it off.
+    fx: [{ t: 'keys', on: ['pointer'], x: [-0.8, 0.2], y: [-0.8, 0.2], ms: 220 }, { t: 'shake', on: ['ring', 'bar'], x: 0.7 }]
+  },
+  replace: {
+    label: '替换', key: 'square',
+    light: ['arrow'],
+    nudge: [1, 0],
+    plan: '主体：从虚线框左侧拐下来的箭头（横段、圆角、竖段和头部一笔画成）和它指向的左下方框（替换成的内容），两者一起说明替换；辅助：右上的虚线框（找到的内容，只画四个圆角，角与角之间留出空隙）。箭头和方框都在左侧，整体右移 1',
+    weights: { [P]: 0.7, [S]: 0.3 },
+    draw(g) {
+      return [
+        line(boxCorners(g, 14, 3, 8, 8, 2.5), { n: 'found', role: S }),
+        shell(g.box(4, 13, 8, 8, 2), { n: 'box', role: P }),
+        line(replaceArrow(g, 1, 0).d, { n: 'arrow', role: P })
+      ];
+    },
+    // The arrow carries the found text down, and the new box pops into its place.
+    fx: [{ t: 'draw', on: ['arrow'] }, { t: 'from', on: ['box'], o: [8, 17], s: 0.55, delay: 300 }]
+  },
+  'replace-all': {
+    label: '全部替换', key: 'square',
+    light: ['arrow'],
+    nudge: [0, -1],
+    plan: '主体：从虚线框左侧拐下来的箭头（与替换同形）和下方并排的两个方框（每一处都换掉）；辅助：右上的虚线框（找到的内容）。两个方框在下，整体上移 1',
+    weights: { [P]: 0.78, [S]: 0.22 },
+    draw(g) {
+      return [
+        line(boxCorners(g, 13, 2, 8, 8, 2.5), { n: 'found', role: S }),
+        shell(g.box(3, 12, 8, 8, 2), { n: 'b0', role: P }),
+        shell(g.box(13, 12, 8, 8, 2), { n: 'b1', role: P }),
+        line(replaceArrow(g, 0, -1).d, { n: 'arrow', role: P })
+      ];
+    },
+    // The arrow carries the found text down, and the new boxes pop in one after the other.
+    fx: [{ t: 'draw', on: ['arrow'] }, { t: 'from', on: [['b0'], ['b1']], by: true, stagger: 120, s: 0.55, o: [12, 16], delay: 300 }]
+  },
+  'pencil-sparkles': {
+    label: '智能书写',
+    key: 'live',
+    ends: 'out',
+    plan: '主体：斜放的铅笔（与编辑同形，短一些，笔尖在左下）；辅助：左上的四角星（与智能生成同形，只画一颗）；细节：笔尾一道箍',
+    weights: { [P]: 0.56, [S]: 0.35, [D]: 0.09 },
+    draw(g) {
+      const { h } = g, L = 22.4, W2 = 6.4, tipL = 5.2, a = -Math.PI / 4, o = [4.55 + h * 0.8, 22.3 - h * 0.8];
+      const Pt = ([u, v]) => [o[0] + u * Math.cos(a) - v * Math.sin(a), o[1] + u * Math.sin(a) + v * Math.cos(a)];
+      const body = [[0, 0], [tipL, -W2 / 2 + h], [L - h * 1.4, -W2 / 2 + h], [L - h * 1.4, W2 / 2 - h], [tipL, W2 / 2 - h]].map(Pt);
+      return [
+        shell(g.polygon(body, [0.9, 0, 1.8, 1.8, 0]), { n: 'pencil', role: P }),
+        line(g.pl([[L - 5.3, -W2 / 2 + h], [L - 5.3, W2 / 2 - h]].map(Pt)), { n: 'band', role: D, on: 'pencil' }),
+        shell(sparkle(g, 6.75, 6.75, 4.75), { n: 'spark', role: S })
+      ];
+    },
+    // The pencil writes and the sparkle twinkles.
+    fx: [{ t: 'orbit', on: ['pencil', 'band'], R: 0.8, turns: 2 }, { t: 'keys', on: ['spark'], o: [6.75, 6.75], s: [0.75, 1.08] }]
+  }});
+
+// Hands.
+Object.assign(SET, {});
+
+export default tidied(SET);

@@ -17,7 +17,7 @@ export default defineIcon({
   target: (h) => ({ o: h ? 1 : 0 }),
   draw(p, E) {
     const a = Math.min(1, p.o / 0.7), b = Math.max(0, (p.o - 0.3) / 0.7);
-    at(E.fh, { transform: `translate(0 ${f(-1.2 * a)})` });
-    at(E.bh, { transform: `translate(0 ${f(-1 * b)})` });
+    at(E.fh, { transform: `translate(0 ${f(-2 * a)})` });
+    at(E.bh, { transform: `translate(0 ${f(-1.6 * b)})` });
   }
 });

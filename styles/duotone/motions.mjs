@@ -9,11 +9,30 @@
 // dropping into an inbox. Moves are generous: 1.5–4 on the 16 grid, turns up to 30°.
 //
 // MOTION[name] = { say, moves, copy?, add?, ms? }; see motion.mjs for the keys.
-import { K, D, W, Bt, rr, circ, pill, L } from './kit.mjs';
+import { K, D, W, R, R3, M, Bt, rr, circ, pill, polygon, L } from './kit.mjs';
 import { ICONS } from './icons.mjs';
 
 const hidden = { rest: { a: 0 } };
 const same = (keys, pose) => Object.fromEntries(keys.map((k) => [k, pose]));
+// A path of absolute M and A commands moved by (dx, dy): a sparkle drawn for one icon, reused
+// elsewhere.
+const shift = (d, dx, dy) => d.replace(/([MA])([^MAZ]+)/g, (_, c, args) => {
+  const v = args.trim().split(/[\s,]+/).map(Number), p = (x, y) => `${+(x + dx).toFixed(3)} ${+(y + dy).toFixed(3)}`;
+  return c === 'M' ? `M${p(v[0], v[1])}` : `A${v.slice(0, 5).join(' ')} ${p(v[5], v[6])}`;
+});
+// A scan bar across a viewfinder's code, at its top; it sweeps down over the code.
+const SCAN_BAR = L(pill(5, 4.5, 6, 1), { gap: W });
+// The window of a layout icon (x, y, w, h, corner c), kept whole while a panel slides out
+// through its edge: a layer on top that draws nothing (its own clip is empty) but whose gap
+// whites out everything outside the window, from a hair (0.125) past its edge so the outline
+// itself is left alone. Anything that moves out of the window is cut off at its edge.
+const inWindow = (x, y, w, h, c) => {
+  const e = 0.125, [x0, y0, x1, y1] = [x - e, y - e, x + w + e, y + h + e];
+  // The hole runs the other way round from the square around it, so it stays empty.
+  const hole = polygon([[x0, y0], [x0, y1], [x1, y1], [x1, y0]], c + e);
+  return { layer: { d: `M-4 -4H20V20H-4Z${hole}`, clip: 'M0 0', gap: 0.01, part: 'window' } };
+};
+const WINDOW = inWindow(1, 2, 14, 12, R3);
 
 export const MOTION = {
   folder: { say: '从文件夹里抽出一张纸', moves: { 0: { y: [-5.5, -4.5] } } },
@@ -38,7 +57,7 @@ export const MOTION = {
     say: '天黑亮灯：窗户从下往上逐层亮起',
     moves: { 1: { a: [0.2, 1, 1, 1] }, 2: { a: [0.2, 0.2, 1, 1] }, 3: { a: [0.2, 0.2, 0.2, 1] } }
   },
-  'book-open': { say: '翻过一页', copy: [{ of: [1, 3] }], moves: same(['c0', 'c1'], { sx: [-0.9, -1] }) },
+  'book-open': { say: '翻过一页', copy: [{ of: [1, 3] }], moves: same(['c0', 'c1'], { sx: [-1, -1] }) },
   bell: { say: '绕顶钮摇响，摆几下停住', moves: { all: { r: [7, -6, 4, -2, 0], o: [8, 2] } } },
   trash: { say: '盖子绕左端掀开', moves: { 0: { y: [-0.25, -0.25], r: [-6, -6], o: [2, 4] } } },
   gift: { say: '盒盖连同蝴蝶结掀起', moves: same([0, 1, 2, 4], { y: [-1, -1], r: [-4, -4], o: [8, 7.75] }) },
@@ -157,7 +176,7 @@ export const MOTION = {
   receipt: { say: '账单送出来，最后一行打上', moves: { all: { y: [-0.75, 0] }, 2: { sx: [0, 1], o: [5, 10.125] } } },
   package: { say: '箱盖连同胶带弹起', moves: same([0, 2], { y: [-1, -1], r: [-3, -3], o: [8, 3.75] }) },
   store: { say: '遮阳篷被风吹得一鼓一收', moves: { 0: { sy: [1.35, 0.95, 1.05, 1], o: [8, 2] } } },
-  'lock-open': { say: '像挂在钥匙圈上一样转一圈', moves: { all: { sx: [-1, 1] } } },
+  'lock-open': { say: '锁梁弹起，绕左脚再转开一些', moves: { 0: { y: [-0.5, -0.25], r: [-8, -6], o: [4.75, 6.5] } } },
   menu: {
     say: '菜单展开：三条线从左往右依次伸出',
     moves: { 0: { w: [0, 1, 1, 1] }, 1: { w: [0, 0, 1, 1] }, 2: { w: [0, 0, 0, 1] } }
@@ -216,7 +235,7 @@ export const MOTION = {
     moves: { 0: { w: [0, 1, 1] }, 1: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [3.757, 3.757] } }
   },
   'log-in': { say: '箭头从外面伸进门里', moves: { 1: { sx: [0, 1], o: [2, 8] } } },
-  sidebar: { say: '侧栏收起后再展开', moves: { 1: { sx: [0.2, 1], o: [1, 8] } } },
+  sidebar: { say: '侧栏向左收进窗口边缘，页面跟着变宽，再拉出来', add: [WINDOW], moves: { 1: { x: [-3, 0, 0] } } },
   undo: {
     say: '箭杆从尾部画出，转回来后箭头弹出',
     moves: { 0: { w: [0, 1, 1] }, 1: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [5.5, 4.25] } }
@@ -255,10 +274,7 @@ export const MOTION = {
     say: '页面内容逐行显示出来',
     moves: { 2: { sx: [0, 1, 1], o: [3.25, 8.625] }, 3: { sx: [0, 0, 1], o: [3.25, 11.125] } }
   },
-  columns: {
-    say: '中间一栏变宽，两侧让开',
-    moves: { 0: { sx: 0.875, o: [1, 8] }, 1: { sx: 1.25, o: [8, 8] }, 2: { sx: 0.875, o: [15, 8] } }
-  },
+  columns: { say: '中间一栏左右挪动，两侧的栏跟着变宽变窄', moves: { 1: { x: [-1.5, 1.5, 0] } } },
   indent: { say: '中间一行向右推进一格', moves: { 2: { x: [0.75, 0] } } },
   outdent: { say: '中间一行向左退回一格', moves: { 2: { x: [-0.75, 0] } } },
   type: { say: '先写横，再写竖', moves: { 1: { w: [0, 1, 1] }, 2: { w: [0, 0, 1] } } },
@@ -274,24 +290,39 @@ export const MOTION = {
     say: '四个角向里收拢一下',
     moves: { 1: { x: [0.5, 0], y: [0.5, 0] }, 2: { x: [-0.5, 0], y: [0.5, 0] }, 3: { x: [-0.5, 0], y: [-0.5, 0] }, 4: { x: [0.5, 0], y: [-0.5, 0] } }
   },
-  hash: { say: '先写两竖，再写两横', moves: { 1: { w: [0, 1, 1] }, 2: { w: [0, 0, 1] } } },
-  notebook: { say: '在封面上写下名字', moves: { 1: { sx: [0, 1], o: [7.25, 5.625] } } },
+  // Each pair is rewritten while the other stays, so the mark never vanishes.
+  hash: { say: '先重写两竖，再重写两横，始终留着一半', moves: { 1: { w: [0, 1, 1] }, 2: { w: [1, 0, 1] } } },
+  notebook: {
+    // Behind the cover, a light page with lines of writing; a hidden copy of the cover cuts a
+    // gap of W round it from the page while it swings.
+    say: '封面绕左侧线圈翻开，露出写着字的内页，又合上',
+    add: [
+      { layer: L(rr(3.5, 1, 10.5, 14, M), Bt), at: 0 },
+      { layer: L(pill(8.5, 4.5, 4, D) + pill(8.5, 7, 4, D) + pill(8.5, 9.5, 2.5, D)), at: 1 },
+      { layer: { ...ICONS.notebook.layers[0], gap: W }, at: 2 }
+    ],
+    moves: {
+      ...same(['a0', 'a1'], { ...hidden, a: [1, 1, 1] }),
+      ...same([0, 1], { sx: [0.35, 0.35, 1], o: [3.5, 8] }),
+      a2: { ...hidden, a: [1, 1, 0], sx: [0.35, 0.35, 1], o: [3.5, 8] }
+    }
+  },
   'cloud-upload': { say: '箭头从云里往上长出来', moves: { 1: { sy: [0, 1], o: [8, 11.5] } } },
   'text-cursor': { say: '输入文字，光标随之右移', moves: { 1: { sx: 10 / 7, o: [3.25, 8] }, 2: { x: 1.5 } } },
   'text-size': { say: '小的 T 在底线上放大一号，再回到原样', moves: { 2: { s: [1.25, 1], o: [10.5, 11.25] } } },
-  'panel-bottom': { say: '底部面板升高，上面的页面让出位置', moves: { 0: { sy: 0.8, o: [8, 2] }, 1: { sy: 10 / 7, o: [8, 14] } } },
-  rows: {
-    say: '中间一行变高，上下两行让开',
-    moves: { 0: { sy: 0.85, o: [8, 2] }, 1: { sy: 1.3, o: [8, 8] }, 2: { sy: 0.85, o: [8, 14] } }
-  },
+  'panel-bottom': { say: '底部面板降到窗口底边下面，再升起来', add: [WINDOW], moves: { 1: { y: [2.5, 0, 0] } } },
+  rows: { say: '中间一行上下挪动，上下两行跟着变高变矮', moves: { 1: { y: [-1, 1, 0] } } },
   'layout-dashboard': {
-    say: '高低卡片互换位置',
-    moves: { 0: { sy: 4 / 7, o: [8, 2] }, 1: { sy: 7 / 4, o: [8, 14] }, 2: { sy: 7 / 4, o: [8, 2] }, 3: { sy: 4 / 7, o: [8, 14] } }
+    // Two cards at a time move out toward their own edge and slide back into place: first the
+    // two tall ones, then the two short ones.
+    say: '卡片两张一组，向外挪开再滑回原位',
+    moves: { 0: { y: [-1, 0, 0] }, 3: { y: [1, 0, 0] }, 1: { y: [0, 1, 0] }, 2: { y: [0, -1, 0] } }
   },
   kanban: {
-    // Back to rest at the end: held, the three lanes end up nearly equal and say nothing.
-    say: '一张卡片从第一列移到第二列，再移回来',
-    moves: { 1: { sy: [5.5 / 7.5, 5.5 / 7.5, 1], o: [8, 4.25] }, 2: { sy: [6 / 4, 6 / 4, 1], o: [8, 4.25] } }
+    // A new blue card rises into the second lane, one gap under its cards, and stays there.
+    say: '一张新卡片滑进第二列',
+    add: [{ layer: L(rr(6.75, 9.25, 2.5, 2.5, 1)) }],
+    moves: { a0: { ...hidden, a: [0, 1], y: [1, 0] } }
   },
   folders: { say: '两个文件夹错开', moves: { 0: { x: 0.5, y: -0.5 }, 1: { x: -0.5, y: 0.5 } } },
   notepad: {
@@ -351,7 +382,7 @@ export const MOTION = {
   terminal: { say: '光标闪烁，等待输入', moves: { 2: { a: [0, 1, 0, 1] } } },
   code: { say: '两个尖括号向两边张开再合上', moves: { 1: { x: [-0.5, 0] }, 2: { x: [0.5, 0] } } },
   brackets: { say: '两个方括号向两边张开再合上', moves: { 1: { x: [-0.5, 0] }, 2: { x: [0.5, 0] } } },
-  umbrella: { say: '伞面撑开', moves: { 0: { sy: [0.3, 1], o: [8, 8] } } },
+  umbrella: { say: '收拢的伞面向两边撑开', moves: { 0: { sx: [0.2, 1.06, 1], sy: [1.12, 1, 1], o: [8, 2] } } },
   'cloud-rain': {
     say: '雨滴依次落下',
     moves: { 1: { y: [-1.5, 0, 0, 0], a: [0, 1, 1, 1] }, 2: { y: [-1.5, -1.5, 0, 0], a: [0, 0, 1, 1] }, 3: { y: [-1.5, -1.5, -1.5, 0], a: [0, 0, 0, 1] } }
@@ -389,7 +420,12 @@ export const MOTION = {
   tag: { say: '吊牌绕着孔晃一晃', moves: { all: { r: [6, -4, 2, 0], o: [5.5, 8] } } },
   megaphone: { say: '喊话，喇叭口随声音振动', moves: { 1: { sy: [1.06, 1, 1.06, 1], o: [4, 8] }, 2: { x: [0.5, 0, 0.5, 0] } } },
   crown: { say: '戴上王冠', moves: { all: { y: [-1, 0.25, 0], r: [-6, 2, 0], o: [8, 14] } } },
-  gem: { say: '宝石转一圈', moves: { all: { sx: [-1, 1, 1], o: [8, 8] } } },
+  gem: {
+    // A glint (sparkles' small sparkle) on the upper right corner, a gap cut round it.
+    say: '宝石一闪：右上角亮起一颗星光，转过一格',
+    add: [{ layer: L(shift(ICONS.sparkles.layers[1].d, 1.5, -1.5), { gap: W }) }],
+    moves: { a0: { ...hidden, a: [1, 1, 1], s: [0.5, 1.15, 1], r: [0, 90, 90], o: [13.25, 2.75] } }
+  },
   plane: { say: '飞机向前飞走，再从下方飞回原位', moves: { all: { y: [-1, -1, 1, 0], a: [1, 0, 0, 1] } } },
   'flag-triangle': { say: '旗面迎风飘动', moves: { 1: { sx: [0.8, 1.06, 0.92, 1], sy: [1, 0.94, 1.04, 1], o: [4.5, 5.25] } } },
   'traffic-cone': { say: '锥桶被碰了一下，左右晃动', ms: 800, moves: { all: { r: [-8, 6, -3, 0], o: [8, 15] } } },
@@ -443,10 +479,15 @@ Object.assign(MOTION, {
 
 // Batch: home and tools
 Object.assign(MOTION, {
-  door: { say: '门推开，又关上', moves: { all: { sx: [0.5, 0.5, 1], o: [3, 8] } } },
+  door: {
+    // A blue doorway behind the panel shows while the door is open.
+    say: '门绕左侧门轴推开，露出门洞，又关上',
+    add: [{ layer: L(rr(3, 1, 10, 14, R)), at: 0 }],
+    moves: { a0: { ...hidden, a: [1, 1, 0] }, ...same([0, 1], { sx: [0.5, 0.5, 1], o: [3, 8] }) }
+  },
   bed: { say: '枕头拍一拍，压扁又鼓起来', moves: { 1: { sy: [0.6, 1.1, 1], o: [6.75, 6.75] } } },
   sofa: { say: '坐下去，坐垫一沉', moves: { 1: { sy: [0.82, 1], o: [8, 13.5] } } },
-  chair: { say: '椅子往后一翘，再落回地面', moves: { all: { r: [4, 0], o: [11.25, 15] } } },
+  chair: { say: '坐下去，椅面一沉，椅背跟着下沉', moves: { 1: { sy: [0.85, 1], o: [8, 15] }, 0: { y: [0.5, 0] } } },
   lamp: {
     say: '打开台灯，灯罩亮起来',
     add: [{ layer: L(ICONS.lamp.layers[0].d) }],
@@ -471,7 +512,7 @@ Object.assign(MOTION, {
 // Batch: home and tools (group 2)
 Object.assign(MOTION, {
   hammer: { say: '锤子抬起，敲下去', moves: { all: { r: [-6, 3, 0], o: [9.5, 14] } } },
-  wrench: { say: '扳手卡住螺母，拧一下', moves: { all: { r: [-8, 0], o: [12.6, 3.4] } } },
+  wrench: { say: '扳手卡住螺母，顺时针拧一下', moves: { all: { r: [8, 0], o: [12.6, 3.4] } } },
   screwdriver: { say: '螺丝刀一下下往里推', ms: 700, moves: { all: { x: [0.5, 0, 0.5, 0], y: [-0.5, 0, -0.5, 0] } } },
   ruler: {
     say: '刻度从左到右依次画出',
@@ -526,9 +567,12 @@ Object.assign(MOTION, {
 
 // Batch: home and tools (group 5)
 Object.assign(MOTION, {
-  barn: { say: '谷仓大门打开，又关上', moves: same([2, 3], { sx: [0.3, 0.3, 1], o: [8, 11] }) },
+  barn: {
+    say: '两扇谷仓门各绕外侧门轴打开，又关上',
+    moves: { ...same([2, 3], { sx: [0.3, 0.3, 1], o: [4.5, 11] }), ...same([4, 5], { sx: [0.3, 0.3, 1], o: [11.5, 11] }) }
+  },
   kettle: { say: '水开了，壶盖被顶起几下', ms: 800, moves: { 2: { y: [-0.75, 0, -0.5, 0] } } },
-  'office-chair': { say: '办公椅转一圈', moves: { all: { sx: [-1, 1, 1] } } },
+  'office-chair': { say: '椅背绕竖轴转一圈，椅面和底座不动', moves: { 0: { sx: [-1, 1, 1], o: [8, 4] } } },
   'standing-desk': { say: '桌面降下，又升回原位', moves: { 0: { y: [1.5, 1.5, 0] }, 1: { sy: [0.82, 0.82, 1], o: [8, 14] } } }
 });
 
@@ -585,7 +629,16 @@ Object.assign(MOTION, {
 Object.assign(MOTION, {
   volume: { say: '音量调大，声波一圈圈向外传出', moves: { 1: { w: [0, 1, 1, 1] }, 2: { w: [0, 0, 1, 1] }, 3: { w: [0, 0, 0, 1] } } },
   repeat: { say: '循环转过半圈', moves: { all: { r: 180, o: [8, 8] } } },
-  shuffle: { say: '两条路线上下交换', moves: { all: { sy: -1, o: [8, 8] } } },
+  shuffle: {
+    // Each head rides the end of its path as the path draws back and runs out again, turned to
+    // the 45° slope while on it and level again at the end.
+    say: '两条交叉的路线收回再伸出，箭头沿路线走到两端',
+    moves: {
+      ...same([0, 2], { w: [0.3, 0.9, 1] }),
+      1: { x: [-6.6, -1.094, 0], y: [-6, -0.494, 0], r: [45, 45, 0], o: [12.5, 12.2] },
+      3: { x: [-6.6, -1.094, 0], y: [6, 0.494, 0], r: [-45, -45, 0], o: [12.5, 3.8] }
+    }
+  },
   film: { say: '放映中，画面闪动', moves: { 1: { a: [0.3, 1, 0.3, 1] } } },
   clapperboard: { say: '打板：板条掀起再拍下', moves: { 1: { r: [-7, 0], o: [1, 5] } } },
   vinyl: { say: '唱片转一圈', moves: { 2: { r: 360, o: [8, 8] } } },
@@ -603,11 +656,23 @@ Object.assign(MOTION, {
   }
 });
 
-const closeIn = { 0: { s: 0.88, o: [8, 8] } };
+// The scan family: the corners close in a little while a scan bar sweeps down over the code.
+const scanDown = { 0: { s: 0.94, o: [8, 8] }, a0: { ...hidden, a: [1, 1, 0], y: [0, 6, 6] } };
 Object.assign(MOTION, {
-  'scan-barcode': { say: '取景框向中间收紧，对准条码', moves: closeIn },
-  'scan-qr': { say: '取景框向中间收紧，对准二维码', moves: closeIn },
-  'scan-text': { say: '文字逐行识别出来', moves: { 1: { sx: [0, 1, 1, 1], o: [5, 5.625] }, 2: { sx: [0, 0, 1, 1], o: [5, 8] }, 3: { sx: [0, 0, 0, 1], o: [5, 10.375] } } },
+  'scan-barcode': { say: '取景框微微收紧，扫描线从上往下扫过条码', add: [{ layer: SCAN_BAR }], moves: scanDown },
+  'scan-qr': { say: '取景框微微收紧，扫描线从上往下扫过二维码', add: [{ layer: SCAN_BAR }], moves: scanDown },
+  'scan-text': {
+    // Each line dims at first and lights again once the bar has passed it.
+    say: '扫描线从上往下扫过，文字随之逐行识别出来',
+    add: [{ layer: SCAN_BAR }],
+    moves: {
+      0: { s: 0.94, o: [8, 8] },
+      a0: { ...hidden, a: [1, 1, 1, 1, 0], y: [0, 2.25, 4.5, 6.75, 6.75] },
+      1: { a: [0.25, 1, 1, 1, 1] },
+      2: { a: [0.25, 0.25, 1, 1, 1] },
+      3: { a: [0.25, 0.25, 0.25, 1, 1] }
+    }
+  },
   remote: { say: '按下中间的按键', moves: { 1: { s: [0.8, 1], o: [8, 6] }, 2: { a: [0.3, 1] } } },
   'power-bank': { say: '电量灯从下往上逐个亮起', moves: { 2: { a: [0.15, 1, 1, 1] }, 3: { a: [0.15, 0.15, 1, 1] }, 4: { a: [0.15, 0.15, 0.15, 1] } } },
   nfc: { say: '感应信号由内向外发出', moves: { 2: { a: [0.15, 1, 1] }, 3: { a: [0.15, 0.15, 1] } } },
@@ -637,7 +702,10 @@ Object.assign(MOTION, {
   turntable: { say: '唱臂转到唱片上', moves: { 2: { r: -20, o: [12.625, 5.25] } } },
   'film-reel': { say: '胶卷盘转一圈', moves: { 1: { r: 360, o: [8, 8] } } },
   'projector-screen': { say: '拉下幕布', moves: { 1: { sy: 1.13, o: [8, 5] }, 2: { y: 0.75 } } },
-  'flip-phone': { say: '来电：手机振动，屏幕亮起', ms: 800, moves: { all: { r: [-6, 6, -4, 4, 0] }, 2: { a: [0.3, 1, 0.3, 1, 1] } } },
+  'flip-phone': {
+    say: '翻盖绕转轴合上再翻开，屏幕亮起',
+    moves: { 0: { sy: [0.15, 1.06, 1], o: [8, 7.5] }, 2: { sy: [0.15, 1.06, 1], a: [0.3, 0.3, 1], o: [8, 7.5] } }
+  },
   'vr-headset': { say: '转头向两边看看', moves: { ...same([1, 2], { x: [0.75, -0.75, 0] }) } },
   bot: { say: '眨眼，天线晃一晃', moves: { 0: { r: [10, -8, 4, 0], o: [8, 6] }, ...same([2, 3], { sy: [0.1, 1], o: [8, 9.5] }) } },
   drone: { say: '螺旋桨转起来，机身升起', moves: { all: { y: -0.75 }, ...same([0, 1, 2, 3], { a: [0.4, 1, 0.4, 1] }) } }
@@ -673,7 +741,21 @@ Object.assign(MOTION, {
   ship: { say: '船在浪里左右摇晃', moves: { all: turnAbout([-5, 4, -2, 0], [8, 13.5]) } },
   train: { say: '列车在轨道上左右轻晃，车灯闪一下', moves: { ...same([0, 1, 2], turnAbout([-2, 2, 0], [8, 13.5])), 2: { r: [-2, 2, 0], o: [8, 13.5], a: [0.2, 1, 1] } } },
   luggage: { say: '拉杆拉出，箱子斜过来准备拖走', moves: { all: turnAbout([-6, -5], [5.25, 14.25]), 0: { y: [-0.5, -0.5] } } },
-  passport: { say: '拿起来出示', moves: { all: { y: [-0.6, -0.5], r: [-6, -5] } } },
+  passport: {
+    // Behind the cover, the light data page with a blue photo and two lines; a hidden copy of
+    // the cover cuts a gap of W round it from the page while it swings.
+    say: '封面绕左侧书脊翻开，露出带照片的内页，又合上',
+    add: [
+      { layer: L(rr(2, 1, 12, 14, M), Bt), at: 0 },
+      { layer: L(rr(8.75, 3, 3.75, 4.5, 1) + pill(8.75, 9.5, 3.75, D) + pill(8.75, 11.75, 2.5, D)), at: 1 },
+      { layer: { ...ICONS.passport.layers[0], gap: W }, at: 2 }
+    ],
+    moves: {
+      ...same(['a0', 'a1'], { ...hidden, a: [1, 1, 1] }),
+      ...same([0, 1, 2], { sx: [0.4, 0.4, 1], o: [2, 8] }),
+      a2: { ...hidden, a: [1, 1, 0], sx: [0.4, 0.4, 1], o: [2, 8] }
+    }
+  },
   parking: { say: 'P 字一笔写出', moves: { 1: { w: [0, 1] } } },
   tent: { say: '门帘向两边掀开', moves: { 1: { sx: [1.4, 1.3], o: [8, 14] } } },
   anchor: { say: '锚绕顶环摆动，停住', moves: { all: turnAbout([9, -6, 3, 0], [8, 3]) } },
@@ -758,7 +840,12 @@ Object.assign(MOTION, {
 // Batch: transport, travel and sports (group 6)
 Object.assign(MOTION, {
   submarine: { say: '潜水艇下潜，又浮上来', moves: { all: { y: [1, -0.5, 0] } } },
-  'fire-hydrant': { say: '拧开顶部阀门', moves: { 0: { sx: [-1, 1], o: [8, 2.5] } } },
+  'fire-hydrant': {
+    // Two short blue jets, drawn out of the side outlets and falling away, once the cap has turned.
+    say: '顶部阀门左右拧动，两侧出水口喷出水来',
+    add: [{ layer: L('M1.5 8.75Q0.75 9 0.75 11.75M14.5 8.75Q15.25 9 15.25 11.75', { sw: D }) }],
+    moves: { 0: { r: [-8, 6, 0], o: [8, 3] }, a0: { rest: { w: 0 }, w: [0, 0, 1] } }
+  },
   'toy-robot': { say: '眨眨眼，天线晃一晃', moves: { 2: { sy: [0.15, 1], o: [8, 9.25] }, 0: { r: [-15, 10, 0], o: [8, 5] } } },
   'beach-umbrella': { say: '遮阳伞在风里轻轻晃动', moves: same([0, 1], turnAbout([-6, 4, -2, 0], [8, 8])) },
   'camper-van': { say: '向前开动又刹住，车身前后晃一下', moves: { all: { x: [1, -0.25, 0] }, ...same([0, 1, 2], turnAbout([-3, 1.5, 0], [8, 11.5])) } },
@@ -778,7 +865,12 @@ Object.assign(MOTION, {
 import * as kitFood from './kit.mjs';
 Object.assign(MOTION, {
   pill: { say: '胶囊两半拉开，再合上', moves: { 0: { x: [-0.5, 0], y: [0.5, 0] }, 1: { x: [0.5, 0], y: [-0.5, 0] } } },
-  pills: { say: '拧开瓶盖，盖子转着抬起', moves: { 0: { y: [-0.5, -0.75, -0.75], sx: [-1, 1, 1], o: [8, 2.5] } } },
+  pills: {
+    // As bottle: light grip ridges on the cap turn about its axis while it lifts.
+    say: '拧开瓶盖：盖子抬起，盖上的纹路转过去',
+    add: [{ layer: L('M6.25 1.75V3.25M8.5 1.75V3.25M10.5 1.75V3.25', { sw: 0.75, ...Bt }) }],
+    moves: { 0: { y: [-0.5, -0.75, -0.75] }, a0: { ...hidden, a: [1, 1, 0], y: [-0.5, -0.75, -0.75], sx: [-1, 1, 1], o: [8, 2.5] } }
+  },
   'first-aid': { say: '提起急救箱，绕提手晃一晃', moves: { all: { y: [-0.75, -0.75, -0.75, -0.75], r: [4, -3, 1.5, 0], o: [8, 2] } } },
   'hospital-cross': { say: '中间的十字先写竖，再写横', moves: { 1: { w: [0, 1, 1] }, 2: { w: [0, 0, 1] } } },
   bandage: { say: '创可贴落下，贴平', moves: { all: { y: [-0.75, 0.2, 0], r: [-10, 0, 0] } } },
@@ -795,7 +887,12 @@ Object.assign(MOTION, {
   wine: { say: '晃动酒杯，酒在杯中晃动', ms: 800, moves: { all: { r: [-7, 6, -3, 0], o: [8, 15] }, 1: { r: [6, -5, 2, 0], o: [8, 9] } } },
   beer: { say: '举杯碰一下', moves: { all: { y: [-0.75, -0.75, 0], r: [-8, 4, 0], o: [6.25, 14] } } },
   milk: { say: '倒牛奶：盒子向左倾斜，再立回来', moves: { all: { r: [-12, -12, 0], o: [8, 15] } } },
-  bottle: { say: '拧开瓶盖，盖子转着抬起', moves: { 0: { y: [-0.5, -0.75, -0.75], sx: [-1, 1, 1], o: [8, 2.25] } } },
+  bottle: {
+    // Light grip ridges on the cap turn about its axis (as globe's meridian) while it lifts.
+    say: '拧开瓶盖：盖子抬起，盖上的纹路转过去',
+    add: [{ layer: L('M7 1.75V2.75M9.5 1.75V2.75', { sw: 0.75, ...Bt }) }],
+    moves: { 0: { y: [-0.5, -0.75, -0.75] }, a0: { ...hidden, a: [1, 1, 0], y: [-0.5, -0.75, -0.75], sx: [-1, 1, 1], o: [8, 2.25] } }
+  },
   pizza: { say: '拿起一块披萨', moves: { all: { y: [-1, -0.75] } } },
   cake: { say: '烛火摇曳', ms: 800, moves: { 3: { sx: [0.75, 1.1, 0.9, 1], sy: [1.15, 0.9, 1.05, 1], o: [8, 4] } } },
   'ice-pop': { say: '冰棍摇一摇', ms: 800, moves: { all: { r: [6, -5, 3, 0], o: [8, 15] } } },
@@ -808,7 +905,7 @@ Object.assign(MOTION, {
   leaf: { say: '叶子随风摆动', ms: 800, moves: { all: { r: [-8, 6, -3, 0], o: [3, 13] } } },
   sprout: { say: '新芽长出来，两片叶子张开', moves: { 0: { sy: [0.5, 1], o: [8, 14] }, 1: { s: [0.5, 1], o: [8, 8.5] } } },
   mountain: { say: '山顶落下积雪', moves: { 1: { sy: [0.3, 1], o: [8, 1.2] } } },
-  planet: { say: '光环绕着行星转动', moves: { ...same([0, 2], { r: [-12, 0], o: [8, 8] }) } },
+  planet: { say: '光环绕着行星转动', moves: { 1: { r: [-12, 0], o: [8, 8] } } },
   waves: { say: '海浪一层层起伏', ms: 800, moves: { 0: { x: [0.5, -0.5, 0] }, 1: { x: [-0.5, 0.5, 0] }, 2: { x: [0.5, -0.5, 0] } } },
   flower: { say: '花瓣张开，花朵开放', moves: { 0: { s: [0.6, 1], o: [8, 8] } } },
   cactus: { say: '仙人掌长高', moves: same([0, 1, 2], { sy: [0.8, 1], o: [8, 11.5] }) },
@@ -840,7 +937,8 @@ Object.assign(MOTION, {
     moves: { all: { y: [-0.75, 0.25, 0] }, a0: { ...hidden, a: [0, 1, 1] } }
   },
   pi: { say: '先写横，再写两竖', moves: { 1: { w: [0, 1, 1] }, 2: { w: [0, 0, 1] } } },
-  sigma: { say: '求和符号一笔写出', moves: { 1: { w: [0, 1] } } }
+  // The stroke goes back only to its top bar, then writes out again, so the sign never vanishes.
+  sigma: { say: '求和符号留下上横，其余一笔重新写出', moves: { 1: { w: [0.25, 1] } } }
 });
 
 Object.assign(MOTION, {
@@ -873,7 +971,7 @@ Object.assign(MOTION, {
     moves: { 0: { w: [0, 1, 1, 1] }, 1: { w: [0, 0, 1, 1] }, 2: { w: [0, 0, 0, 1] }, 3: { y: [0.75, 0] } }
   },
   'list-checks': { say: '两项依次打上对勾', moves: { 0: { w: [0, 1, 1] }, 1: { w: [0, 0, 1] } } },
-  strikethrough: { say: '先写字母，再一笔划掉', moves: { 1: { w: [0, 1, 1] }, 2: { w: [0, 0, 1] } } },
+  strikethrough: { say: '先重写字母，再一笔划掉，始终留着一部分', moves: { 1: { w: [0, 1, 1] }, 2: { w: [1, 0, 1] } } },
   quote: {
     say: '两个引号先后出现',
     moves: { ...same([1, 2], { s: [0, 1, 1], o: [5.75, 9.25] }), ...same([3, 4], { s: [0, 0, 1], o: [10.25, 9.25] }) }
@@ -938,7 +1036,7 @@ Object.assign(MOTION, {
 
 // Group 4 of the same batch.
 Object.assign(MOTION, {
-  move: { say: '整体向几个方向各挪一下', moves: { all: { x: [0.75, -0.75, 0], y: [-0.75, 0.75, 0] } } },
+  move: { say: '四个箭头各自向外推出，再收回', moves: { 2: { y: [-0.75, 0] }, 3: { x: [0.75, 0] }, 4: { y: [0.75, 0] }, 5: { x: [-0.75, 0] } } },
   'contact-book': { say: '名片上的人抬头', moves: { 2: { y: [-1, -0.75] }, 3: { y: [-0.4, -0.3] } } },
   siren: { say: '警报响起，光线闪烁', ms: 800, moves: { 2: { a: [0.15, 1, 0.15, 1, 1] } } },
   braces: { say: '两个花括号向两边张开再合上', moves: { 1: { x: [-0.5, 0] }, 2: { x: [0.5, 0] } } },
@@ -957,10 +1055,19 @@ Object.assign(MOTION, {
 // Group 5 of the same batch.
 Object.assign(MOTION, {
   heatmap: { say: '热点依次亮起', moves: { 1: { a: [0.2, 1, 1, 1, 1] }, 2: { a: [0.2, 0.2, 1, 1, 1] }, 3: { a: [0.2, 0.2, 0.2, 1, 1] }, 4: { a: [0.2, 0.2, 0.2, 0.2, 1] } } },
-  pilcrow: { say: '先落下字腔，再写出两竖', moves: { 1: { a: [0, 1, 1] }, 2: { w: [0, 0, 1] } } },
-  cube: { say: '立方体绕竖轴转一圈', moves: { all: { sx: [-1, 1] } } },
+  pilcrow: { say: '先落下字腔，再写出两竖，始终留着一部分', moves: { 1: { a: [0, 1, 1] }, 2: { w: [1, 0, 1] } } },
+  cube: {
+    // Copies of the two side faces in each other's tone fade in over them: the blue face moves
+    // from the right to the left, as a quarter turn about the vertical axis would carry it.
+    say: '立方体微微抬起，绕竖轴转过四分之一圈：深色的面从右侧转到左侧，再落下',
+    add: [{ layer: { ...ICONS.cube.layers[2], tone: 'b' } }, { layer: { ...ICONS.cube.layers[1], tone: 'a' } }],
+    moves: { all: { y: [-0.75, -0.75, 0] }, ...same(['a0', 'a1'], { ...hidden, a: [0.5, 1, 1] }) }
+  },
   'git-fork': { say: '线从下面的节点长出，分成两路，末端的节点随后出现', moves: { 0: { w: [0, 1, 1] }, 2: { s: [0, 0, 1], o: [8, 3.5] } } },
-  landmark: { say: '立柱从左到右依次亮起', moves: { 1: { a: [0.3, 1] } } },
+  landmark: {
+    say: '立柱从左到右依次亮起',
+    moves: { 1: { a: [0.3, 1, 1, 1, 1] }, 2: { a: [0.3, 0.3, 1, 1, 1] }, 3: { a: [0.3, 0.3, 0.3, 1, 1] }, 4: { a: [0.3, 0.3, 0.3, 0.3, 1] } }
+  },
   angry: { say: '气得直摇头', ms: 700, moves: { all: { x: [-0.6, 0.6, -0.6, 0.6, 0] } } }
 });
 
@@ -986,4 +1093,562 @@ Object.assign(MOTION, {
   'cloud-moon': { say: '云飘开，月亮露出来', moves: { 0: { x: [0.5, 0.5], y: [-0.5, -0.5] }, 1: { x: [-0.75, -0.75] } } },
   'file-diff': { say: '先写加号，再写减号', moves: { 1: { w: [0, 1, 1] }, 2: { w: [0, 0, 1] } } },
   'git-pull-request': { say: '右边的线向上画出，转向主干，箭头随后弹出', moves: { 1: { w: [0, 1, 1] }, 2: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [8.5, 4] } } }
+});
+
+// Group D3 of the 2026-11 batch.
+Object.assign(MOTION, {
+  mails: { say: '后面那封信从信堆里往上抽出', moves: same([0, 1], { y: -1 }) },
+  'phone-call': {
+    say: '来电：听筒振动，声波由内向外闪出',
+    ms: 800,
+    moves: { 0: { r: [-8, 8, -6, 6, 0], o: [8, 8] }, 1: { a: [0.2, 1, 1, 1, 1] }, 2: { a: [0.2, 0.2, 1, 1, 1] } }
+  },
+  'video-call': { say: '对方凑近镜头', moves: same([2, 3], { s: 1.12, o: [6, 11.5] }) },
+  'at-sign': { say: '按笔画重写 @：先重写圆圈，再绕出外圈，始终留着一部分', moves: { 1: { w: [0, 1, 1] }, 2: { w: [1, 0, 1] } } },
+  'dial-pad': {
+    say: '依次按下三个键',
+    add: [
+      { layer: L(circ(4.25, 2.375, 1.375)) },
+      { layer: L(circ(8, 6.125, 1.375)) },
+      { layer: L(circ(11.75, 9.875, 1.375)) }
+    ],
+    moves: { a0: { ...hidden, a: [1, 0, 0, 0] }, a1: { ...hidden, a: [0, 1, 0, 0] }, a2: { ...hidden, a: [0, 0, 1, 0] } }
+  },
+  podcast: { say: '声音由内向外一圈圈传出', moves: { 1: { a: [0.2, 1, 1] }, 0: { a: [0.2, 0.2, 1] } } },
+  'radio-tower': { say: '塔顶的灯一闪，信号向两侧一圈圈发出', moves: { 1: { a: [0.3, 1, 1, 1] }, 2: { a: [0.15, 0.15, 1, 1] }, 3: { a: [0.15, 0.15, 0.15, 1] } } },
+  'mail-plus': { say: '加号转一圈，写一封新邮件', moves: spin('mail-plus') },
+  'mail-check': { say: '对勾重新打上，邮件已送达', moves: draw('mail-check') },
+  mailbox: { say: '小旗降下，再升起来：有信了', moves: { 2: { y: [2, 0] } } },
+  'inbox-arrow-down': { say: '箭头从上往下长进托盘', moves: { 2: { sy: [0, 1], o: [8, 3.25] } } },
+  'phone-off': { say: '斜线重新划过', moves: draw('phone-off') },
+  'message-square-plus': { say: '加号转一圈，新建一条消息', moves: spin('message-square-plus') },
+  'message-circle-heart': { say: '气泡里的心跳动', moves: { 1: { s: [1.18, 0.92, 1.1, 1.05], o: [8, 8] } } },
+  'send-horizontal': { say: '纸飞机向右飞走，再从左边飞回原位', moves: { all: { x: [1, 1, -1, 0], a: [1, 0, 0, 1] } } },
+  'bell-plus': { say: '加号转一圈，添加提醒', moves: spin('bell-plus') },
+  'megaphone-off': { say: '斜线重新划过', moves: draw('megaphone-off') },
+  sticker: { say: '翘起的角压平，又翘起来', moves: { 1: { s: [0, 1], o: [12, 12] } } },
+  vote: { say: '选票投进票箱，又抽出来一截', moves: same([0, 1], { y: [2.5, 0] }) },
+  forward: { say: '转发箭头向右推一下', moves: same([1, 2], { x: [0.75, 0] }) },
+  'share-2': {
+    // The two right nodes ride the ends of their links: in close to the left node, then out.
+    say: '右边两个点收拢到左边，再沿连线滑出，把两条线拉开',
+    moves: { ...same([0, 1], { w: [0.4, 1] }), 3: { x: [-5.4, 0], y: [2.7, 0] }, 4: { x: [-5.4, 0], y: [-2.7, 0] } }
+  },
+  'rotary-phone': { say: '拨号：转盘被拨过去，再转回原位', moves: { 2: { r: [150, 0], o: [8, 10] } } },
+  'users-round': { say: '后面的头像探出来', moves: same([0, 1], { x: [0.6, 0.5], y: [-0.6, -0.5] }) },
+  'user-group': { say: '后面两个人向两边让开', moves: { 0: { x: -0.75 }, 1: { x: 0.75 } } },
+  'phone-incoming': { say: '来电：箭头指向听筒推一下', moves: same([1, 2], { x: [-0.6, 0], y: [0.6, 0] }) },
+  'phone-outgoing': { say: '拨出：箭头离开听筒推一下', moves: same([1, 2], { x: [0.6, 0], y: [-0.6, 0] }) },
+  accessibility: { say: '举起双臂', moves: { 2: { r: 30, o: [8, 6.5] }, 3: { r: -30, o: [8, 6.5] } } },
+  'person-standing': { say: '举起一只手挥一挥', moves: { 3: { y: [-4, -4, -4, -4], r: [-10, 8, -5, 0], o: [12.25, 10.25] } } },
+  'user-minus': { say: '减号重新划过，移除用户', moves: draw('user-minus') },
+  contact: { say: '名片上的人抬头', moves: { 1: { y: [-0.75, -0.5] }, 2: { y: [-0.3, -0.2] } } },
+  glasses: { say: '眼镜被推了一下，晃一晃又戴正', moves: { all: { y: [-0.75, 0.25, 0], r: [-4, 2, 0], o: [8, 8] } } },
+  shirt: { say: '挂起来晃一晃', moves: { all: { r: [6, -4, 2, 0], o: [8, 2] } } },
+  balloon: { say: '气球飘起来，在绳子上晃动', moves: { all: { y: [-0.75, -0.5, -0.75], r: [-5, 3, -2], o: [8, 15] } } },
+  'party-popper': {
+    say: '砰的一声，彩屑从筒口飞散出来',
+    moves: { ...same([0, 1], { x: [-0.4, 0], y: [0.4, 0] }), 2: { s: [0, 1.12, 1], o: [8.5, 7.5] } }
+  },
+  // The scan family's bar: on fingerprint it sweeps the fingertip, which has no corners to close.
+  fingerprint: { say: '扫描线从上往下扫过指纹', add: [{ layer: SCAN_BAR }], moves: { a0: scanDown.a0 } },
+  'scan-face': { say: '取景框微微收紧，扫描线从上往下扫过人脸', add: [{ layer: SCAN_BAR }], moves: scanDown },
+  // The camera pans about the top of its arm; a record light on the body blinks as it turns.
+  cctv: {
+    say: '摄像头绕支架左右转动，录制灯闪烁',
+    add: [{ layer: L(circ(11.5, 4.75, 0.875)) }],
+    moves: { ...same([2, 3], { r: [6, -6, 0], o: [12, 7.5] }), a0: { ...hidden, a: [1, 0, 1, 0, 1], r: [6, -6, 0], o: [12, 7.5] } }
+  },
+  radar: { say: '扫描线绕中心转一圈', moves: same([2, 3], { r: 360, o: [8, 8] }) },
+  detective: { say: '抬一抬帽子打招呼', moves: same([0, 1], { y: [-1, -1, 0], r: [-8, -8, 0], o: [12, 8] }) },
+  'shield-alert': { say: '感叹号左右摇晃示警', ms: 800, moves: same([1, 2], { r: [-18, 14, -9, 5, 0], o: [8, 10.75] }) },
+  'shield-off': { say: '斜线重新划过', moves: draw('shield-off') },
+  'shield-plus': { say: '加号转一圈，添加防护', moves: spin('shield-plus') },
+  'shield-x': { say: '叉号转一圈，防护失败', moves: spin('shield-x') },
+  'shield-user': { say: '盾牌上的人抬头', moves: { 1: { y: [-0.75, -0.5] }, 2: { y: [-0.3, -0.2] } } },
+  'lock-keyhole-open': { say: '钥匙孔转一下，锁梁再弹高一点', moves: { 2: { r: [90, 0], o: [8, 10] }, 0: { y: [0, -0.75, -0.5] } } },
+  passkey: { say: '钥匙在锁里转一下', moves: same([2, 3], { sx: [1, 0.3, 1], o: [11.375, 8] }) },
+  vault: { say: '转动密码盘：拨过去，再拨回来，把手随后一扳', moves: { 1: { r: [120, -60, 0, 0], o: [6.75, 6.75] }, 2: { r: [0, 0, 0, 90, 0], o: [11.5, 6.75] } } },
+  'key-card': { say: '刷卡：卡片贴近一下，感应信号由内向外亮起', moves: { all: { y: [0.75, 0, 0] }, 2: { a: [0.2, 1, 1] }, 3: { a: [0.2, 0.2, 1] } } }
+});
+
+// Group D2 of the 2026-11 batch.
+Object.assign(MOTION, {
+  'file-plus': { say: '加号转一圈，新建一份', moves: spin('file-plus') },
+  'file-minus': { say: '减号重新划过', moves: draw('file-minus') },
+  'file-check': { say: '对勾重新打上', moves: draw('file-check') },
+  'file-x': { say: '叉号转一圈，删除', moves: spin('file-x') },
+  'file-down': { say: '箭头往下一按，又弹回', moves: { 2: { y: [1.25, 0] } } },
+  'file-up': { say: '箭头往上一顶，又落回', moves: { 2: { y: [-1.25, 0] } } },
+  'file-warning': { say: '感叹号左右摇晃示警', ms: 800, moves: same([2, 3], { r: [-18, 14, -9, 5, 0], o: [8, 12.75] }) },
+  'file-search': { say: '放大镜在页面上四处查看', moves: { 2: { x: [-0.75, 0.75, -0.4, 0], y: [0.5, -0.5, 0.3, 0] } } },
+  'file-lock': { say: '锁梁抬起，再扣下锁好', moves: { 2: { y: [-1, 0] } } },
+  'clipboard-x': { say: '叉号转一圈', moves: spin('clipboard-x') },
+  'clipboard-plus': { say: '加号转一圈，添加一条', moves: spin('clipboard-plus') },
+  'folder-check': { say: '对勾重新打上', moves: draw('folder-check') },
+  'folder-x': { say: '叉号转一圈，删除', moves: spin('folder-x') },
+  'folder-search': { say: '放大镜在文件夹上四处查看', moves: { 1: { x: [-0.75, 0.75, -0.4, 0], y: [0.5, -0.5, 0.3, 0] } } },
+  'folder-lock': { say: '锁梁抬起，再扣下锁好', moves: { 1: { y: [-1, 0] } } },
+  'cloud-download': { say: '箭头从云里往下长出来', moves: { 1: { sy: [0, 1], o: [8, 4.5] } } },
+  'cloud-check': { say: '对勾重新打上', moves: draw('cloud-check') },
+  files: { say: '后面一页像扑克牌一样展开', moves: { 0: { r: 8, o: [7, 11] } } },
+  contract: { say: '在合同上签下名字', moves: { 3: { w: [0, 1] } } },
+  certificate: { say: '印章下的两条丝带摆动', moves: { 3: { r: [10, -8, 4, 0], o: [11, 9.75] } } },
+  scroll: { say: '卷轴向下再展开一截', moves: { 0: { sy: 12 / 11, o: [8, 2.5] }, 3: { y: 1 } } },
+  'notebook-pen': { say: '笔尖在本子上来回书写', moves: { 2: { r: [-7, 5, -3, 1, 0], o: [6.22, 12.78] } } },
+  pen: { say: '笔尖抵住纸面，左右摆动着书写', moves: { all: { r: [-6, 5, -3, 0], o: [1.74, 14.26] } } },
+  'align-justify': { say: '每行向中间收拢，再撑满两端', moves: { 0: { sx: [0.6, 1, 1, 1, 1], o: [8, 3.5] }, 1: { sx: [1, 0.6, 1, 1, 1], o: [8, 6.5] }, 2: { sx: [1, 1, 0.6, 1, 1], o: [8, 9.5] }, 3: { sx: [1, 1, 1, 0.6, 1], o: [8, 12.5] } } },
+  'list-ordered': { say: '前两项交换位置，编号不动', moves: { 2: { y: 7 }, 3: { y: -7 } } },
+  'clipboard-paste': { say: '箭头往下一按，下面的一行铺开', moves: { 2: { y: [1, 0] }, 3: { sx: [0, 1], o: [8, 11.875] } } },
+  'heading-1': { say: '先重写 H，再重写 1，始终留着一部分', moves: { 1: { w: [0, 1, 1] }, 2: { w: [1, 0, 1] } } },
+  superscript: { say: '上标的 2 往下一沉，再弹高一格', moves: { 2: { y: [0.75, -0.75, -0.5] } } },
+  'spell-check': { say: '字母一跳改正，波浪线抖动后放平', moves: { 1: { y: [-1, 0, 0] }, 2: { sy: [-1, 0.5, 1], o: [8, 10.625] } } },
+  'remove-formatting': { say: '减号重新划过，清除格式', moves: draw('remove-formatting') },
+  signature: { say: '签名一笔写出，叉号改成对勾', moves: { 1: { a: [0, 0] }, 2: { w: [0, 1] }, a0: { ...hidden, a: [0, 1] } }, add: [{ layer: L('M3.5 6.5L4.5 7.5L6.25 5.25', { sw: D }) }] },
+  // One line at a time is taken back and written again, so the quote never goes blank.
+  'text-quote': { say: '引文逐行重新写出', moves: { 1: { w: [0, 1, 1, 1] }, 2: { w: [1, 0, 1, 1] }, 3: { w: [1, 1, 0, 1] } } },
+  'square-pen': { say: '笔尖来回书写', moves: { 1: { r: [-7, 5, -3, 1, 0], o: [7.35, 8.65] } } },
+  'list-todo': { say: '空框打上对勾，完成这一项', moves: { 1: { a: 0 }, a0: { rest: { a: 0, w: 0 }, a: 1, w: 1 } }, add: [{ layer: L('M1.75 11.25L3.75 13.25L7 10', { sw: K }) }] },
+  // One row at a time is taken back and listed again, so the contents never go blank.
+  'table-of-contents': {
+    say: '目录逐行重新列出',
+    moves: { 0: { w: [0, 1, 1, 1] }, 3: { a: [0, 1, 1, 1] }, 1: { w: [1, 0, 1, 1] }, 4: { a: [1, 0, 1, 1] }, 2: { w: [1, 1, 0, 1] }, 5: { a: [1, 1, 0, 1] } }
+  },
+  highlighter: { say: '笔头划过，涂出一道荧光', moves: { 0: { sx: [0, 1], o: [2, 13] }, 1: { x: [-1, 0] }, 2: { x: [-1, 0] } } },
+  'chart-scatter': { say: '散点向趋势线靠拢，又散开', moves: { 2: { y: [-2.2, 0] }, 3: { y: [1.9, 0] }, 4: { y: [-2.4, 0] } } },
+  // The bars drop back together, then grow again one after another; none ever goes empty.
+  'chart-column-increasing': {
+    say: '柱子一齐落下，再从左到右依次长高',
+    moves: { 0: { sy: [0.6, 1, 1, 1], o: [8, 14] }, 1: { sy: [0.6, 0.6, 1, 1], o: [8, 14] }, 2: { sy: [0.6, 0.6, 0.6, 1], o: [8, 14] } }
+  },
+  'chart-bar-horizontal': {
+    say: '条形一齐缩回，再从上到下依次伸长',
+    moves: { 0: { sx: [0.6, 1, 1, 1], o: [2, 8] }, 1: { sx: [0.6, 0.6, 1, 1], o: [2, 8] }, 2: { sx: [0.6, 0.6, 0.6, 1], o: [2, 8] } }
+  },
+  'chart-bar-stacked': {
+    say: '条形一齐缩回，再从上到下依次伸长',
+    moves: {
+      ...same([0, 1], { sx: [0.6, 1, 1, 1], o: [2, 8] }),
+      ...same([2, 3], { sx: [0.6, 0.6, 1, 1], o: [2, 8] }),
+      ...same([4, 5], { sx: [0.6, 0.6, 0.6, 1], o: [2, 8] })
+    }
+  }
+});
+
+// Group D1 of the 2026-11 batch.
+Object.assign(MOTION, {
+  'circle-ellipsis': {
+    say: '三个点从左往右依次点出来',
+    moves: { 1: { s: [0, 1, 1, 1], o: [5, 8] }, 2: { s: [0, 0, 1, 1], o: [8, 8] }, 3: { s: [0, 0, 0, 1], o: [11, 8] } }
+  },
+  'square-minus': { say: '一笔划出减号', moves: { 1: { w: [0, 1] } } },
+  'square-x': { say: '两笔划出叉号', moves: { 1: { w: [0, 1, 1] }, 2: { w: [0, 0, 1] } } },
+  'square-dot': { say: '圆点重新落进方框，选中', moves: { 1: { s: [0, 1], o: [8, 8] } } },
+  // The seal turns two scallops on; the star on its face stays upright.
+  badge: { say: '徽章转过两格，星星保持正立', moves: { 0: { r: 60, o: [8, 8] } } },
+  'badge-plus': { say: '加号转一圈，添加徽章', moves: spin('badge-plus') },
+  'octagon-alert': { say: '感叹号左右摇晃示警', ms: 800, moves: same([1, 2], { r: [-18, 14, -9, 5, 0], o: [8, 12.375] }) },
+  'octagon-x': { say: '两笔划出叉号', moves: { 1: { w: [0, 1, 1] }, 2: { w: [0, 0, 1] } } },
+  // The four ticks close in on the dot and open again, locking onto the target.
+  crosshair: {
+    say: '四个刻度向中间收紧，锁定目标',
+    moves: { 1: { y: [1, 0] }, 2: { x: [-1, 0] }, 3: { y: [-1, 0] }, 4: { x: [1, 0] }, 5: { s: [1, 0.6, 1], o: [8, 8] } }
+  },
+  sparkle: { say: '星光缩小后放大，转过一格', moves: { all: { s: [0.7, 1.06, 1], r: [0, 90, 90], o: [8, 8] } } },
+  'star-circle': { say: '星星转个身', moves: { 1: { sx: [-1, 1, 1], o: [8, 8.38] } } },
+  'heart-circle': { say: '心跳', moves: { 1: { s: [1.15, 0.92, 1.08, 1], o: [8, 8.25] } } },
+  delete: { say: '两笔划出叉号，删掉一个字', moves: { 1: { w: [0, 1, 1] }, 2: { w: [0, 0, 1] } } },
+  'sliders-vertical': { say: '两个滑块各自滑到另一头', moves: { 1: { y: -3 }, 2: { y: 3 } } },
+  'circle-arrow-up': { say: '箭头向上推一下', moves: { 1: { y: [-1, 0] } } },
+  'circle-arrow-down': { say: '箭头向下推一下', moves: { 1: { y: [1, 0] } } },
+  'circle-arrow-left': { say: '箭头向左推一下', moves: { 1: { x: [-1, 0] } } },
+  'circle-arrow-right': { say: '箭头向右推一下', moves: { 1: { x: [1, 0] } } },
+  'square-arrow-up-right': { say: '箭头向右上方推一下', moves: { 1: { x: [0.75, 0], y: [-0.75, 0] } } },
+  'circle-chevron-down': { say: '折角向下一点，展开', moves: { 1: { y: [1, 0] } } },
+  'circle-chevron-right': { say: '折角向右一点，进入下一级', moves: { 1: { x: [1, 0] } } },
+  // The arrows dart out to their corners, then settle a little further out than at rest.
+  expand: { say: '两个箭头向两角弹出，展开', moves: { 1: { x: [1, 0.5], y: [-1, -0.5] }, 2: { x: [-1, -0.5], y: [1, 0.5] } } },
+  'panel-left-close': { say: '侧栏向左收进窗口边缘，折角跟着向左一推，再拉出来', add: [WINDOW], moves: { 1: { x: [-3, 0, 0] }, 2: { x: [-0.75, 0, 0] } } },
+  'panel-right': { say: '右侧栏收进右边缘，再从右边滑出来', add: [WINDOW], moves: { 1: { x: [3, 0, 0] } } },
+  // The blue highlight steps round the four tiles clockwise and comes back to the first.
+  'layout-grid': {
+    say: '高亮沿四格顺时针走一圈，回到第一格',
+    add: ICONS['layout-grid'].layers[0].d.split(/(?=M)/).slice(1).map((d) => ({ layer: L(d) })),
+    moves: { 1: { a: [0, 0, 0, 1] }, a0: { ...hidden, a: [1, 0, 0, 0] }, a1: { ...hidden, a: [0, 1, 0, 0] }, a2: { ...hidden, a: [0, 0, 1, 0] } }
+  },
+  'layout-list': { say: '两行内容依次从右边滑回原位', moves: { 1: { x: [1.5, 0, 0], a: [0, 1, 1] }, 2: { x: [0, 1.5, 0], a: [1, 0, 1] } } },
+  'layout-template': {
+    // One block at a time moves out toward its own edge and slides back into place.
+    say: '页头和两块内容依次挪开，再滑回原位',
+    moves: { 0: { y: [-1, 0, 0, 0] }, 1: { x: [0, -1, 0, 0] }, 2: { x: [0, 0, 1, 0] } }
+  },
+  'app-windows': { say: '两个窗口错开', moves: { ...same([0, 1], { x: 0.5, y: -0.5 }), ...same([2, 3], { x: -0.5, y: 0.5 }) } },
+  'grid-3x3': { say: '先画两条竖线，再画两条横线', moves: { 1: { w: [0, 1, 1] }, 2: { w: [0, 0, 1] } } },
+  // The screen grows out to the corners, then settles back inside them.
+  fullscreen: { say: '四个角向外推开，画面铺满全屏', moves: { 0: { x: -0.75, y: -0.75 }, 1: { x: 0.75, y: -0.75 }, 2: { x: 0.75, y: 0.75 }, 3: { x: -0.75, y: 0.75 } } },
+  'split-view': { say: '中间的分隔线向右拖，再拖回原处', add: [WINDOW], moves: { 1: { x: [2, 0, 0] } } },
+  'bring-to-front': { say: '中间的一块抬起，再落回最上面', moves: { 1: { y: [-1, 0] } } },
+  // The head is pushed down the needle, covering its top, and stays pressed in a little.
+  pin: { say: '图钉按下去，钉身没入', moves: { 1: { x: [-1, -0.6], y: [1, 0.6] } } },
+  cursor: { say: '按下鼠标，指针向尖端一沉', moves: { all: { s: [0.86, 1], o: [2.2, 2.2] } } },
+  // The spark at the end of the fuse flares and flickers.
+  bomb: {
+    say: '引信点燃，火花闪动',
+    add: [{ layer: L(circ(13.25, 2.75, 1.25)) }],
+    moves: { a0: { ...hidden, a: [1, 1, 1, 1], s: [1.3, 0.7, 1.15, 1], o: [13.25, 2.75] } }
+  },
+  shortcut: { say: '箭杆从下面画出，转向右边，箭头弹出', moves: { 1: { w: [0, 1, 1] }, 2: { a: [0, 0, 1], s: [0.4, 0.4, 1], o: [11, 7.25] } } },
+  command: { say: '按下命令键', moves: { all: { s: [0.88, 1.04, 1] } } },
+  // As in the Dock under the pointer: the middle tile magnifies and its neighbours make room.
+  dock: { say: '程序坞滑到屏幕底边下面，再升上来', add: [WINDOW], moves: same([1, 2, 3, 4], { y: [3, 0, 0] }) },
+  'bookmark-plus': { say: '加号转一圈，添加书签', moves: spin('bookmark-plus') }
+});
+
+// Group D4 of the 2026-11 batch.
+Object.assign(MOTION, {
+  scanner: { say: '纸张被吸进去，扫描灯从左到右扫过', moves: { 0: { y: [1.25, 1.25] }, 2: { sx: [0, 0, 1], o: [4, 10] } } },
+  battery: {
+    say: '接上电，一格一格充满',
+    add: [{ layer: L(pill(3.75, 5, D, 6)) }, { layer: L(pill(6.25, 5, D, 6)) }, { layer: L(pill(8.75, 5, D, 6)) }],
+    moves: { a0: { ...hidden, a: [1, 1, 1] }, a1: { ...hidden, a: [0, 1, 1] }, a2: { ...hidden, a: [0, 0, 1] } }
+  },
+  'monitor-check': { say: '对勾重新打上，显示器已连接', moves: draw('monitor-check') },
+  'monitor-play': { say: '按下播放，三角向前一推', moves: { 2: { x: [1, 0] } } },
+  'smartphone-charging': { say: '闪电亮两下，开始充电', ms: 700, moves: { 1: { a: [0.2, 1, 0.2, 1] } } },
+  projector: {
+    say: '镜头向前伸出对焦，镜片亮起',
+    add: [{ layer: L(circ(10.5, 6, 1.75), Bt) }],
+    moves: { 2: { s: [1.1, 1.05], o: [10.5, 6] }, a0: { ...hidden, a: [0, 1], s: [1.1, 1.05], o: [10.5, 6] } }
+  },
+  charger: { say: '向上插进插座，闪电亮起', moves: { all: { y: [-0.75, 0, 0] }, 2: { a: [1, 0.2, 1] } } },
+  'wireless-charger': {
+    say: '一道光沿磁吸圈转一圈，闪电跳动',
+    add: [{ layer: L('M8 3A5 5 0 0 1 12.33 5.5', { sw: D, ...Bt }) }],
+    moves: { a0: { ...hidden, a: [1, 1, 0], r: 360, o: [8, 8] }, 2: { s: [1.15, 1, 1.15, 1], o: [8, 8] } }
+  },
+  'fitness-band': { say: '心形跳两下，测出心率', moves: { 2: { s: [1.2, 1, 1.2, 1], o: [8, 8] } } },
+  'hard-drive-download': { say: '箭头落进硬盘，指示灯闪烁', moves: { 0: { y: [0.75, 0, 0] }, 3: { a: [1, 0.2, 1] }, 4: { a: [1, 1, 0.2, 1] } } },
+  'monitor-smartphone': { say: '两台设备向两边分开', moves: { ...same([0, 1], { x: -0.5, y: -0.5 }), 2: { x: 0.5, y: 0.5 } } },
+  'wifi-off': { say: '斜线重新划过，网络断开', moves: draw('wifi-off') },
+  'action-camera': { say: '按下快门，屏幕闪烁开始录制', moves: { 0: { y: [0.5, 0, 0] }, 3: { a: [1, 0.2, 1, 0.2, 1] } } },
+  'brick-phone': {
+    say: '拉出天线，来电振动',
+    ms: 900,
+    moves: { 0: { y: [-0.75, -0.75, -0.75, -0.75, -0.75, -0.75] }, all: { r: [0, -6, 6, -4, 4, 0], o: [8, 15] } }
+  },
+  'graphics-card': { say: '两个风扇转起来', moves: { 1: { r: 180, o: [5, 6.5] }, 2: { r: 180, o: [11, 6.5] } } },
+  'handheld-console': { say: '握在手里左右摇动，推动摇杆', moves: { all: { r: [-6, 6, -3, 0] } } },
+  modem: {
+    say: '上下箭头依次推出，指示灯沿一排闪过',
+    moves: { 0: { y: [-0.5, 0, 0, 0, 0] }, 1: { y: [0, 0.5, 0, 0, 0] }, 3: { a: [0.2, 1, 1, 1, 1] }, 4: { a: [0.2, 0.2, 1, 1, 1] }, 5: { a: [0.2, 0.2, 0.2, 1, 1] }, 6: { a: [0.2, 0.2, 0.2, 0.2, 1] } }
+  },
+  'printer-3d': {
+    say: '喷头来回移动，零件一层层长高',
+    moves: { 1: { x: [-1.5, 1.5, -1.5, 0] }, 3: { sy: [0.2, 0.47, 0.73, 1], o: [8, 12.5] } }
+  },
+  stylus: {
+    say: '笔尖点一下，波纹从笔尖散开',
+    moves: { ...same([0, 1], { x: [-0.5, 0], y: [0.5, 0] }), 2: { s: [0.5, 1], a: [0, 1], o: [5.75, 10.25] } }
+  },
+  'drawing-tablet': { say: '在板上画出一道波浪', moves: { 2: { w: [0, 1] } } },
+  'play-pause': { say: '三角向前一推，两条竖杠随后落下', moves: { 1: { x: [0.75, 0, 0] }, ...same([2, 3], { sy: [1, 0, 1], o: [8, 8] }) } },
+  'repeat-1': { say: '循环箭头绕一整圈，1 立着不动', moves: same([0, 1, 2, 3], { r: 360, o: [8, 8] }) },
+  'volume-1': { say: '音量低，一圈声波向外传出', moves: { 1: { w: [0, 1] } } },
+  'volume-x': { say: '两笔划出叉号，静音', moves: { 1: { w: [0, 1, 1] }, 2: { w: [0, 0, 1] } } },
+  'music-2': { say: '音符随节拍上下跳两下', moves: { all: { y: [-1, 0, -1, 0], r: [4, 0, 4, 0], o: [5, 11] } } },
+  'video-library': { say: '从后面抽出一段视频', moves: { 0: { y: [-1, -0.75] } } },
+  'audio-waveform': {
+    say: '波形随声音依次跳动',
+    moves: Object.fromEntries([1, 2, 3, 4, 5].map((i) => [i, { sy: [1, 1, 1, 1, 1].map((v, k) => (k === i - 1 ? 0.5 : 1)), o: [8, 8] }]))
+  },
+  airplay: { say: '三角向上推进屏幕，开始投放', moves: { 1: { y: [-0.75, 0] } } },
+  'screen-share': { say: '箭头从屏幕底部向上长出，共享出去', moves: { 2: { sy: [0, 1], o: [8, 8.5] } } },
+  'square-play': { say: '按下播放，三角向前一推', moves: { all: { s: [0.88, 1.04, 1] }, 1: { x: [1.25, 0] } } },
+  'video-off': { say: '斜线重新划过，关闭摄像', moves: draw('video-off') },
+  'image-off': { say: '斜线重新划过，没有图片', moves: draw('image-off') },
+  'image-plus': { say: '加号转一圈，添加图片', moves: spin('image-plus') },
+  camcorder: {
+    say: '开始录制：镜头伸出，录制灯闪烁',
+    add: [{ layer: L(circ(4, 7.5, 1.125)) }],
+    moves: { 2: { x: [1, 0.75] }, a0: { ...hidden, a: [1, 0, 1] } }
+  },
+  guitar: { say: '扫一下弦，吉他靠着底部轻轻摇晃', moves: { all: { r: [-5, 4, -2, 0], o: [5.25, 14] }, 3: { s: [1.2, 1, 1.2, 1], o: [5.78, 10.22] } } },
+  earbuds: { say: '两只耳机向两边分开，各自歪一下', moves: { ...same([0, 2], { x: -0.5, r: -6, o: [4, 4] }), ...same([1, 3], { x: 0.5, r: 6, o: [12, 4] }) } },
+  'photo-frame': { say: '挂在钉子上左右摆动，再摆正', moves: { all: { r: [5, -4, 2, 0], o: [8, 2] } } },
+  'mic-vocal': { say: '举起话筒，朝嘴边一倾', moves: { all: { y: [-0.6, -0.5], r: [-8, -6], o: [3.5, 12.5] } } },
+});
+
+// Group D5 of the 2026-11 batch.
+Object.assign(MOTION, {
+  basket: {
+    say: '一件商品落进篮子里',
+    add: [{ layer: L(rr(5.25, 2.75, 5.5, 4.5, 1), { gap: W }), at: 1 }],
+    moves: { a0: { ...hidden, a: [1, 1, 1], y: [-2.5, 0.3, 0] } }
+  },
+  coins: { say: '两枚硬币立着先后转一圈', moves: { 0: { sx: [1, -1, 1, 1], o: [5.75, 6.75] }, ...same([1, 2], { sx: [-1, 1, 1, 1], o: [10.25, 9.25] }) } },
+  'piggy-bank': {
+    say: '一枚硬币从投币口投进去',
+    add: [{ layer: L(circ(6.25, 1.5, 1.5)), at: 0 }],
+    moves: { a0: { ...hidden, a: [1, 1, 0], y: [0, 2.5, 2.5] } }
+  },
+  invoice: {
+    say: '盖上一个圆形的“已付”章',
+    add: [{ layer: L(circ(5.25, 11.75, 1.75), { sw: D }) }],
+    moves: { a0: { ...hidden, a: [1, 1], s: [1.6, 1], o: [5.25, 11.75] } }
+  },
+  tags: {
+    say: '两个吊牌绕孔晃动，后面的慢半拍',
+    moves: { 0: { r: [0, 8, -6, 3, 0], o: [8.25, 6.25] }, ...same([1, 2], { r: [8, -6, 3, 0, 0], o: [5.25, 9.75] }) }
+  },
+  'badge-percent': { say: '徽章转过一格，斜线重新划过', moves: { 0: { r: 30 }, 2: { w: [0, 1] } } },
+  barcode: {
+    say: '扫描线从上往下扫过条码，再扫回来',
+    add: [{ layer: L('M2.5 5H13.5', { sw: K, gap: W }) }],
+    moves: { a0: { ...hidden, a: [1, 1, 1, 0], y: [0, 6, 2, 0] } }
+  },
+  'currency-dollar': { say: '硬币立着转一圈', moves: { all: { sx: [-1, 1, 1] } } },
+  'currency-yuan': { say: '硬币立着转一圈', moves: { all: { sx: [-1, 1, 1] } } },
+  banknotes: { say: '数钱：最上面一张纸币抽出来，又放回去', moves: same([1, 2, 3], { x: [-1, 0], y: [0.5, 0] }) },
+  percent: {
+    say: '斜线重新划过，两个圆点一缩一放',
+    moves: { 3: { w: [0, 1] }, 1: { s: [0.5, 1], o: [5.5, 5.5] }, 2: { s: [0.5, 1], o: [10.5, 10.5] } }
+  },
+  'qr-code': {
+    say: '三个定位块依次亮起',
+    moves: { 1: { a: [0.3, 1, 1, 1] }, 2: { a: [0.3, 0.3, 1, 1] }, 3: { a: [0.3, 0.3, 0.3, 1] } }
+  },
+  scale: {
+    say: '一边放上重物，横梁倾斜，晃一晃后停住',
+    moves: { 0: { r: [8, -4, 5], o: [8, 3] }, ...same([2, 3], { y: [-0.56, 0.28, -0.35] }), ...same([4, 5], { y: [0.56, -0.28, 0.35] }) }
+  },
+  handbag: { say: '包盖掀起，又盖回去', moves: { 2: { sy: [0.4, 1], o: [8, 6] } } },
+  'calendar-days': {
+    say: '今天的标记移到下一天',
+    add: [{ layer: L(circ(6.875, 9.25, 0.625)), at: 2 }],
+    moves: { 3: { x: 2.25 }, a0: { ...hidden, a: 1 } }
+  },
+  wristwatch: { say: '指针往前走：分针走一圈，时针走一格', moves: { 2: { r: 360, o: [8, 8] }, 3: { r: 30, o: [8, 8] } } },
+  stopwatch: { say: '按下表冠，指针扫过一圈', moves: { 0: { y: [0.5, 0, 0] }, 2: { r: [0, 360, 360], o: [8, 9] } } },
+  timer: { say: '按下表冠开始计时，剩余时间的扇形转过一圈', moves: { 0: { y: [0.5, 0, 0] }, 2: { r: [0, 360, 360], o: [8, 9] } } },
+  metronome: { say: '摆杆左右摆动打拍子，停回原处', ms: 900, moves: same([2, 3], { r: [-22, 0, -22, 0], o: [8, 11] }) },
+  'clock-check': { say: '对勾重新打上', moves: draw('clock-check') },
+  'alarm-clock-check': { say: '对勾重新打上', moves: draw('alarm-clock-check') },
+  'calendar-x': { say: '叉号转一圈，取消日程', moves: spin('calendar-x') },
+  'calendar-plus': { say: '加号转一圈，添加日程', moves: spin('calendar-plus') },
+  'calendar-clock': { say: '时钟的指针转一圈', moves: { 3: { r: 360, o: [10.75, 10.75] } } },
+  'calendar-range': { say: '日期范围从起始日拉到结束日', moves: { 2: { sx: [0, 1], o: [4, 11] } } },
+  'cloud-sun': { say: '云飘开，太阳露出来', moves: { ...same([0, 1], { x: [0.5, 0.5], y: [-0.5, -0.5] }), 2: { x: [-0.75, -0.75] } } },
+  thermometer: {
+    say: '温度升高，水银沿管子升上去',
+    add: [{ layer: L(pill(5.75, 2.75, 1.5, 4)), at: 2 }],
+    moves: { a0: { ...hidden, a: 1, sy: [0, 1], o: [6.5, 6.75] } }
+  },
+  zap: { say: '闪电重新劈下来，落地时压一下', moves: { all: { a: [0.35, 1, 1], y: [-0.75, 0.25, 0], sy: [1, 0.9, 1], o: [8, 15] } } },
+  snowflake: { say: '雪花转过六分之一圈', moves: { all: { r: 60 } } },
+  // One gust at a time is taken back and blown again, so the wind never goes blank.
+  wind: { say: '三股风从左到右依次吹过', moves: { 0: { w: [0, 1, 1, 1] }, 1: { w: [1, 0, 1, 1] }, 2: { w: [1, 1, 0, 1] } } },
+  tornado: { say: '龙卷风的尾巴左右甩动，又停住', moves: { 1: { x: [-1, 0.75, 0] }, 2: { x: [-1.5, 1, 0] } } },
+  'cloud-sun-rain': {
+    say: '太阳探出一点，雨滴依次落下',
+    moves: {
+      0: { x: [0.25, 0.25], y: [-0.25, -0.25] },
+      2: { y: [-1.5, 0, 0, 0], a: [0, 1, 1, 1] }, 3: { y: [-1.5, -1.5, 0, 0], a: [0, 0, 1, 1] }, 4: { y: [-1.5, -1.5, -1.5, 0], a: [0, 0, 0, 1] }
+    }
+  },
+  droplets: {
+    say: '两滴水先后落下，触底时压扁一下',
+    moves: { 0: { y: [-0.75, 0, 0, 0], sy: [1, 0.85, 1, 1], o: [11.5, 10] }, ...same([1, 2], { y: [0, 0, -0.75, 0], sy: [1, 1, 1, 0.88], o: [6.25, 14] }) }
+  },
+  snowman: { say: '雪人挥动一只手臂，帽子跳一下', moves: { 0: { y: [-1, 0, -0.5, 0], r: [-8, 0, 5, 0], o: [8, 4] }, 1: { r: [25, -10, 20, 0], o: [6.25, 9.75] } } },
+  flame: {
+    say: '火苗左右跳动，过一会儿又稳住',
+    ms: 800,
+    moves: { 0: { sx: [0.9, 1.08, 0.94, 1], sy: [1.08, 0.92, 1.05, 1], o: [8, 14.5] }, 1: { sx: [1.08, 0.9, 1.04, 1], sy: [0.88, 1.1, 0.95, 1], o: [8, 12.5] } }
+  },
+  cat: { say: '猫歪一下头，满意地眯起眼', moves: { all: { r: [-6, 3, 0], o: [8, 14] }, 1: { sy: 0.45, o: [8, 9.375] } } },
+  dog: { say: '狗歪着头，耳朵扇一下', moves: { all: { r: [-8, -6], o: [8, 14] }, 1: { sy: [0.8, 1.05, 1], o: [8, 2.5] } } },
+  fish: { say: '鱼摆动尾巴，身体跟着晃', ms: 800, moves: { 0: { r: [14, -10, 6, 0], o: [11, 8] }, ...same([1, 2], { r: [-4, 3, -1.5, 0], o: [6.75, 8] }) } },
+  butterfly: {
+    say: '蝴蝶扇两下翅膀，身体随之起伏',
+    moves: { 1: { sx: [0.3, 1, 0.3, 1], o: [6.25, 8] }, 2: { sx: [0.3, 1, 0.3, 1], o: [9.75, 8] }, 0: { y: [-0.5, 0, -0.5, 0] } }
+  },
+  'flower-tulip': { say: '郁金香在风中摇摆', ms: 800, moves: same([0, 1, 2], { r: [6, -4, 2, 0], o: [8, 14.25] }) },
+  clover: { say: '四片叶子绕中心转过四分之一圈', moves: { 1: { r: 90, o: [8, 8] } } },
+  trees: { say: '两棵树在风中先后摇摆', ms: 800, moves: { ...same([0, 1], { r: [4, -3, 1.5, 0], o: [4.5, 14] }), ...same([2, 3], { r: [0, 5, -4, 0], o: [11.5, 14] }) } },
+  rabbit: { say: '一只耳朵向外耷拉下来，另一只抖一下，再竖回去', moves: { 2: { r: [28, 20, 0], o: [10.25, 7] }, 1: { r: [0, -8, 0], o: [5.75, 7] } } },
+  'shopping-cart-plus': { say: '加号转一圈，加入购物车', moves: spin('shopping-cart-plus') },
+  'shopping-cart-check': { say: '对勾重新打上', moves: draw('shopping-cart-check') },
+  // The wings beat fast (folding level about their middle) while the bee bobs in the air.
+  bee: {
+    say: '翅膀快速扇动，蜜蜂悬停着上下浮动',
+    ms: 900,
+    moves: { all: { y: [-0.75, -0.25, -0.75, -0.25, -0.75, 0] }, 0: { sy: [0.4, 1, 0.4, 1, 0.4, 1], o: [8, 6.25] } }
+  }
+});
+Object.assign(MOTION, {
+  'timer-off': { say: '斜线重新划过', moves: draw('timer-off') }
+});
+
+// Group D6 of the 2026-11 batch.
+// rocket's exhaust flame: a circle (8, cy, rad) running down to a rounded point at (8, tip).
+const d6Exhaust = (cy, rad, tip, f) => {
+  const d = tip - cy, al = Math.asin(rad / d), b = Math.acos(rad / d), k = f / Math.tan(al), n3 = (v) => +v.toFixed(3);
+  const P = (s) => [8 + s * rad * Math.sin(b), cy + rad * Math.cos(b)];
+  const Q = (s) => { const [px, py] = P(s), l = Math.hypot(px - 8, py - tip); return [8 + ((px - 8) * k) / l, tip + ((py - tip) * k) / l]; };
+  const p = (pt) => `${n3(pt[0])} ${n3(pt[1])}`;
+  return `M${p(Q(1))}A${f} ${f} 0 0 1 ${p(Q(-1))}L${p(P(-1))}A${rad} ${rad} 0 1 1 ${p(P(1))}Z`;
+};
+Object.assign(MOTION, {
+  school: {
+    say: '时钟的指针走过三个小时，校门推开又关上',
+    moves: { 2: { r: 90, o: [8, 5.75] }, 4: { sx: [-0.6, -0.6, 1], o: [6.75, 12] } }
+  },
+  fan: { say: '扇叶转一圈', moves: { 2: { r: 360, o: [8, 6.75] } } },
+  socket: { say: '插孔上的安全门合上，再滑开', moves: { 2: { sy: [0.15, 1], o: [8, 8] } } },
+  shower: {
+    say: '打开淋浴，水流依次落下',
+    moves: { 2: { y: [-1.5, 0, 0, 0], a: [0, 1, 1, 1] }, 3: { y: [-1.5, -1.5, 0, 0], a: [0, 0, 1, 1] }, 4: { y: [-1.5, -1.5, -1.5, 0], a: [0, 0, 0, 1] } }
+  },
+  'door-open': { say: '门推开到底，又回到半开', moves: { 2: { sx: [0.45, 0.45, 1], o: [5.25, 9] } } },
+  garage: { say: '卷帘门卷起，又放下', moves: same([1, 2], { sy: [0.4, 0.4, 1], o: [8, 8] }) },
+  'desk-lamp': {
+    say: '灯头低下来，台灯亮起',
+    add: [{ layer: L(ICONS['desk-lamp'].layers[2].d) }],
+    moves: { 2: { r: 10, o: [9.25, 3.25] }, a0: { ...hidden, a: [1, 0.5, 1], r: 10, o: [9.25, 3.25] } }
+  },
+  'air-conditioner': {
+    say: '出风口依次吹出冷风',
+    moves: { 2: { y: [-1, 0, 0, 0], a: [0, 1, 1, 1] }, 3: { y: [-1, -1, 0, 0], a: [0, 0, 1, 1] }, 4: { y: [-1, -1, -1, 0], a: [0, 0, 0, 1] } }
+  },
+  armchair: { say: '靠背向后一仰，又直起来', moves: { 0: { sy: [0.75, 1], o: [8, 8.5] } } },
+  'bed-double': { say: '两个枕头拍一拍，压扁又鼓起来', moves: { 1: { sy: [0.6, 1.1, 1], o: [8, 7.25] } } },
+  toilet: { say: '马桶盖绕后端掀起，又放下', moves: { 1: { r: [-25, -25, 0], o: [7.75, 7.25] } } },
+  'coffee-machine': {
+    say: '按下按钮，咖啡流进杯子',
+    add: [{ layer: L(pill(9.5, 7, 1, 2)), at: 2 }],
+    moves: { 1: { a: [0.3, 1, 1] }, a0: { ...hidden, a: [0, 1, 0], sy: [0, 1, 1], o: [10, 7] } }
+  },
+  'hair-dryer': { say: '开机后机身向后一顶，嗡嗡振动', ms: 800, moves: { all: { x: [0.75, 0.25, 0.6, 0.2, 0] } } },
+  'smart-bulb': {
+    say: '信号从圆点向外依次发出',
+    moves: { 2: { a: [0.2, 1, 1, 1] }, 3: { a: [0.2, 0.2, 1, 1] }, 4: { a: [0.2, 0.2, 0.2, 1] } }
+  },
+  apple: { say: '苹果左右晃一晃，叶子跟着摆动', ms: 800, moves: { all: { r: [6, -4, 2, 0], o: [8, 14] }, 2: { r: [-15, 10, -5, 0], o: [9.25, 4] } } },
+  'glass-water': { say: '倒满水，水面升起', moves: { 1: { sy: [0.4, 1], o: [8, 15] } } },
+  donut: { say: '甜甜圈转一圈', moves: { all: { r: 360 } } },
+  carrot: { say: '胡萝卜缨随风摆动', ms: 800, moves: { 1: { r: [-8, 6, -3, 0], o: [8, 5] } } },
+  egg: {
+    say: '鸡蛋在蛋杯里晃了晃，蛋壳裂开一道缝',
+    add: [{ layer: L('M5.25 5.75L6.5 4.5L7.75 5.75L9 4.5L10.5 5.75', { sw: D }), at: 1 }],
+    moves: { 0: { r: [-8, 6, -3, 0], o: [8, 11] }, a0: { rest: { w: 0 }, w: [0, 0, 0, 1] } }
+  },
+  salad: { say: '拌一拌，菜叶和番茄跳起来', moves: { 0: { y: [-1, 0.25, 0] } } },
+  avocado: { say: '牛油果在圆底上晃了晃', ms: 800, moves: { all: { r: [-8, 6, -3, 0], o: [8, 15] } } },
+  grape: { say: '一串葡萄绕果梗晃一晃', ms: 800, moves: { all: { r: [6, -5, 2, 0], o: [8, 2.75] } } },
+  strawberry: { say: '草莓绕果梗晃一晃', ms: 800, moves: { all: { r: [6, -5, 2, 0], o: [8, 2] } } },
+  'map-pinned': { say: '图钉从地图上跳起，又落回原处', moves: { 1: { y: [-1, 0.25, 0] } } },
+  'boarding-pass': { say: '票根撕开，往下垂落', moves: { 1: { y: [1.25, 1], r: [6, 4], o: [12, 2.5] } } },
+  hotel: { say: '酒店的招牌亮起来', ms: 800, moves: { 1: { a: [0.3, 1, 0.3, 1] } } },
+  'map-pin-plus': { say: '加号转一圈，添加位置', moves: spin('map-pin-plus') },
+  'map-pin-check': { say: '对勾重新打上，已到达', moves: draw('map-pin-check') },
+  'location-arrow': { say: '箭头朝所指的方向推一下', moves: { 1: { x: [0.6, 0], y: [-0.6, 0] } } },
+  waypoints: {
+    // The stops stay put; each swells as the path reaches it.
+    say: '路线从起点重新画出，经过途经点，到达终点',
+    moves: { 0: { w: [0, 0.5, 1, 1] }, 2: { s: [1, 1.3, 1, 1], o: [8, 8] }, 3: { s: [1, 1, 1.25, 1], o: [12, 4] } }
+  },
+  directions: { say: '箭头转弯后向右推一下', moves: same([1, 2], { x: [0.75, 0] }) },
+  bridge: { say: '车驶过，桥面一沉又弹回', moves: { all: { sy: [0.94, 1.02, 1], o: [8, 14] } } },
+  tickets: { say: '后面一张票抽出来', moves: { 0: { y: [-1, -0.75] } } },
+  'concierge-bell': { say: '按下铃钮，铃身叮的一颤', ms: 700, moves: { 0: { y: [1, 0, 0, 0] }, 1: { x: [0, 0.3, -0.3, 0] } } },
+  campfire: { say: '篝火的火苗跳动', ms: 800, moves: same([2, 3], { sx: [0.85, 1.1, 0.9, 1], sy: [1.1, 0.9, 1.06, 1], o: [8, 9.5] }) },
+  motorcycle: { say: '后轮着地，前轮抬起，再落下', moves: { all: { r: [-8, -8, 0], o: [3.25, 13.5] } } },
+  scooter: { say: '滑板车向前滑出，略过头后停稳', moves: { all: { x: [0.75, -0.25, 0] } } },
+  'plane-takeoff': {
+    say: '飞机爬升飞走，再从左下方回到原位',
+    moves: same([0, 1], { x: [1, 1, -1, 0], y: [-0.6, -0.6, 0.6, 0], a: [1, 0, 0, 1] })
+  },
+  'plane-landing': { say: '飞机下降，在跑道上方拉平', moves: same([0, 1], { y: [0.75, 0.6], r: [-12, -10], o: [8, 7.25] }) },
+  rocket: {
+    say: '发动机点火，火箭升起',
+    add: [{ layer: L(d6Exhaust(14.5, 1, 16.2, 0.5)) }],
+    moves: { all: { y: [-0.6, -0.4] }, a0: { ...hidden, a: 1, sy: [1.25, 0.85, 1], o: [8, 13.5] } }
+  },
+  'bus-front': { say: '进站停稳，车身在弹簧上颠两下', moves: same([0, 1, 2], { y: [-0.6, 0.3, -0.2, 0] }) },
+  van: { say: '向前开动又刹住，车身前后晃一下', moves: { all: { x: [1, -0.25, 0] }, ...same([0, 1], turnAbout([-3, 1.5, 0], [8, 11.5])) } },
+  forklift: { say: '货叉沿门架升起', moves: { 3: { y: [-4, -3.5] } } },
+  'ship-wheel': { say: '舵轮转过两格', moves: { all: { r: 90 } } },
+  'car-key': { say: '按下按键，车门解锁', ms: 700, moves: { 1: { a: [0.3, 1, 0.3, 1] } } },
+  construction: { say: '路栏被碰了一下，左右晃动', ms: 800, moves: { all: { r: [4, -3, 1.5, 0], o: [8, 14] } } },
+  'gas-station': { say: '开始加油，屏幕上的数字跳动', ms: 700, moves: { 2: { a: [0.3, 1, 0.3, 1] } } }
+});
+
+// Group D7 of the 2026-11 batch.
+Object.assign(MOTION, {
+  scissors: { say: '两片刀刃绕轴心合拢，剪两下', moves: { ...same([0, 1], { r: [-14, 0, -14, 0], o: [8, 8] }), ...same([2, 3], { r: [14, 0, 14, 0], o: [8, 8] }) } },
+  'paint-bucket': { say: '提手晃起来，油漆顺着桶身往下流', moves: { 0: { sy: [0.45, 1.1, 0.8, 1], o: [8, 7] }, 3: { sy: [1, 1.25, 1.25], o: [8, 7.75] } } },
+  'pen-tool': { say: '笔尖压下去，两瓣张开', moves: { all: { y: [0.6, 0] }, 1: { r: [-5, 0], o: [8, 5] }, 2: { r: [5, 0], o: [8, 5] } } },
+  crop: { say: '两条裁切线向里收紧', moves: { 0: { x: 0.75, y: -0.75 }, 1: { x: -0.75, y: 0.75 } } },
+  magnet: { say: '磁铁猛地往上一吸，再落稳', moves: { all: { y: [-1, 0.3, 0] } } },
+  flashlight: {
+    say: '按下开关，灯头亮起来',
+    add: [{ layer: L(ICONS.flashlight.layers[2].d) }],
+    moves: { 1: { x: [0.35, 0], y: [-0.35, 0] }, a0: { ...hidden, a: [0, 1, 0.5, 1] } }
+  },
+  pipette: {
+    say: '捏一下吸头，颜色从尖端吸进管里',
+    add: [{ layer: L(ICONS.pipette.layers[0].d, { clip: 'M-1.55 11.18L3.05 6.59L9.41 12.95L4.82 17.55Z' }), at: 1 }],
+    moves: { 1: { s: [0.82, 1], o: [10.5, 5.5] }, a0: { rest: { a: 0, s: 0.1 }, a: [0, 1, 1], s: [0.1, 0.6, 1], o: [2.5, 13.5] } }
+  },
+  shovel: { say: '铲子插进土里，再往后一撬', moves: { all: { x: [-0.6, -0.6, 0], y: [0.6, 0.6, 0], r: [0, -8, 0], o: [3, 13] } } },
+  'spray-can': {
+    say: '按下喷头，漆雾一团团喷出来',
+    moves: { 1: { y: [0.5, 0.5, 0] }, 2: { x: [-1, 0], a: [0, 1], s: [0.5, 1], o: [10, 4.5] } }
+  },
+  'triangle-ruler': { say: '刻度一格格画出来', moves: Object.fromEntries([1, 2, 3].map((i) => [i, { sx: [0, 1, 1, 1].map((v, k) => (k < i ? 0 : 1)), o: [2, 8] }])) },
+  saw: { say: '锯子来回拉两下', ms: 800, moves: { all: { x: [-0.75, 0.75, -0.75, 0] } } },
+  variable: { say: '括号向两边张开，x 翻一面', moves: { 1: { sx: [1.2, 1], o: [8, 8] }, 2: { sx: [-1, 1], o: [8, 8] } } },
+  regex: { say: '星号转一下，匹配上', moves: { 2: { r: [60, 60], o: [10, 6.5] } } },
+  puzzle: { say: '右边一块拔出来，再按回去', moves: { 1: { x: [1, 1, -0.2, 0] } } },
+  network: { say: '四个节点连同连线向外伸展，再收回', moves: same([0, 1], { s: [1.08, 1.08, 1], o: [8, 8] }) },
+  'git-compare': {
+    // The two halves take turns, so one of them always shows.
+    say: '两条线先后重新画出，各自画完后箭头弹出',
+    moves: {
+      0: { w: [0, 1, 1, 1] }, 1: { a: [0, 0, 1, 1], s: [0.4, 0.4, 1, 1], o: [8.5, 4] },
+      2: { w: [1, 0, 1, 1] }, 3: { a: [1, 0, 0, 1], s: [1, 0.4, 0.4, 1], o: [7.5, 12] }
+    }
+  },
+  'database-plus': { say: '加号转一圈，添加一个', moves: spin('database-plus') },
+  binary: { say: '1 和 0 依次翻过来，像切换一位', moves: { 1: { sx: [-1, 1, 1], o: [5.5, 8] }, 2: { sx: [1, -1, 1], o: [9.875, 8] } } },
+  blocks: { say: '散落的一块落进空位，再弹回原处', moves: { 1: { x: [-1, -1, 0], y: [1, 1, 0] } } },
+  'circuit-board': { say: '电流沿线路走过，焊点亮起', moves: { 1: { w: [0, 1, 1] }, 2: { w: [0, 1, 1] }, 3: { a: [0.3, 0.3, 1] } } },
+  inspect: { say: '指针移到元素上，点一下', moves: { 1: { x: [-0.75, -0.75, 0], y: [-0.75, -0.75, 0], s: [1, 0.85, 1], o: [7.5, 7.5] } } },
+  orbit: { say: '卫星沿轨道走过三分之一圈', moves: { 2: { r: 120, o: [8, 8] } } },
+  'test-tubes': { say: '两支试管里的液面依次升起', moves: { 1: { y: [-1.5, 0, 0] }, 2: { y: [0, -1.5, 0] } } },
+  radiation: { say: '三片扇叶转过一格', moves: { 1: { r: 120, o: [8, 8] } } },
+  book: {
+    say: '封面翻开，又合上',
+    add: [{ layer: L(rr(5.5, 1, 8.5, 11.25, [1, 2, 0, 1]), Bt), at: 0 }, { layer: L(pill(7, 4.25, 5, D) + pill(7, 7, 3.5, D)), at: 1 }],
+    moves: { ...same([0, 1], { sx: [0.12, 0.12, 1], o: [2, 8] }), ...same(['a0', 'a1'], { rest: { a: 0 }, a: [1, 1, 0] }) }
+  },
+  'book-text': {
+    say: '封面上的两行字依次写出来',
+    moves: { 2: { sx: [0, 1, 1], o: [6.75, 4.875] }, 3: { sx: [0, 0, 1], o: [6.75, 7.625] } }
+  },
+  whiteboard: { say: '白板上的波浪线从左到右画出来', moves: { 1: { w: [0, 1] } } },
+  library: { say: '中间那本书从书架上抽出一截，再放回去', moves: { 1: { y: [-1.5, -1.5, 0] } } },
+  'book-stack': { say: '最上面一本被拿起来，再放回去', moves: same([0, 1], { y: [-0.75, -0.75, 0], r: [-6, -6, 0], o: [1.5, 5.333] }) },
+  'school-bell': { say: '握住把手摇铃，来回摆几下停住', moves: { all: { r: [9, -7, 4, -2, 0], o: [8, 2.5] } } },
+  abacus: { say: '每根杆上的一组珠子拨到另一边', moves: { 4: { x: [1.5, 1.5, 0] } } },
+  ambulance: { say: '向前开出，刹住时车身在弹簧上晃一下', moves: { all: { x: [1, -0.25, 0] }, ...same([0, 1, 2], turnAbout([-3, 1.5, 0], [8, 11.5])) } },
+  kettlebell: { say: '壶铃被提起来，再放下', moves: { all: { y: [-1, -1, 0] } } },
+  'american-football': { say: '绕长轴转一圈，鞋带转过来', moves: { 1: { sx: [-1, 1], sy: [-1, 1], o: [8, 8] } } },
+  bowling: { say: '球滚过去，瓶被撞得一歪', moves: { 1: { x: [1, 0], r: [90, 0], o: [6.5, 9.5] }, 0: { r: [0, 10, 0], o: [10.75, 14] } } },
+  'boxing-glove': { say: '出拳，向上方打一下', moves: { all: { x: [0.75, 0], y: [-1, 0] } } },
+  'chess-king': { say: '国王被拿起，移过一格再放下', moves: { all: { x: [0, 0.75, 0.75], y: [-0.75, -0.75, 0] } } },
+  stethoscope: { say: '拿起听头贴上去听', moves: { 2: { x: [-0.5, 0], y: [-0.75, 0] } } },
+  wheelchair: { say: '向前滚一段，又退回原处', moves: { all: { x: [1, 1, 0] } } },
+  'weight-scale': { say: '踩上去，秤面一沉，指针摆动后停在读数上', moves: { all: { sy: [0.92, 1], o: [8, 14] }, 2: { r: [-70, 30, -10, 0], o: [8, 6.75] } } },
+  'hospital-bed': { say: '枕头拍一拍，压扁又鼓起来', moves: { 1: { sy: [0.6, 1.1, 1], o: [6.75, 6.75] } } }
 });

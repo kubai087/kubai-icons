@@ -3,6 +3,8 @@
 // To draw: user-round users-round user-group id-badge hand thumbs-up thumbs-down smile frown meh accessibility baby person-standing person-walking crown
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid, geo } from '../parts.mjs';
 import { corner, notch, MARKS, MARK_FX, xform } from './communication.mjs';
+import { tidied } from '../tidy.mjs';
+import { flatten, inside } from '../ends.mjs';
 import { shieldPath } from './security.mjs';
 
 // The two points where circle (ax, ay, ar) meets circle (bx, by, br), left one first.
@@ -67,16 +69,15 @@ const userMark = (mark, label, fx) => ({ ...notch(corner(USER, mark, { label }))
 // Stick figures (accessibility, person-standing, person-walking): a solid head and one line.
 const headDot = (g, x, y, r) => solid(g.circ(x, y, n(r)), { n: 'head', role: S });
 
-// Thumbs: a solid cuff bar and the fist with its thumb, mirrored top to bottom for thumbs down.
-// The fist is heavy and the thumb light, so the drawing sits one pixel toward the thumb (nudge).
+// Thumbs: one outline, the sleeve's cuff at the left joined to the fist and its raised thumb, the
+// two told apart by a straight seam; mirrored top to bottom for thumbs down.
 function thumb(g, flip) {
-  const { s } = g, Y = (y) => (flip ? 25 - y : y - 1), w = n(4 + (s - 2) * 0.6);
-  const pts = [[11.5, 4], [15.5, 4], [15, 10], [20, 10], [20, 20], [10, 20], [10, 10]].map(([x, y]) => [x, Y(y)]);
-  const fist = g.polygon(pts, [2, 2, 0, 2.5 - g.h, 3 - g.h, 2 - g.h, 0.75]);
+  // the fist is heavy and the thumb light: the drawing sits one pixel toward the thumb (nudge)
+  const Y = (y) => (flip ? 25 - y : y - 1);
+  const pts = [[4, 10], [8, 10], [11.5, 3.5], [15, 4.75], [14.5, 10], [20, 10], [18.5, 20], [4, 20]].map(([x, y]) => [x, Y(y)]);
   return [
-    solid(g.area(3, flip ? 4 : 9, w, 11, w / 2), { n: 'cuff', role: S }),
-    shell(fist, { n: 'hand', role: P }),
-    line(g.seg(20, Y(15), 15.5, Y(15)), { n: 'finger', role: D, on: 'hand' })
+    shell(g.polygon(pts, [1, 1, 2, 1.5, 0.75, 2, 2, 1]), { n: 'hand', role: P }),
+    line(g.seg(8, Y(10), 8, Y(20)), { n: 'seam', role: D, on: 'hand' })
   ];
 }
 
@@ -200,20 +201,20 @@ const SET = {
   },
   'thumbs-up': {
     label: '点赞', key: 'square',
-    ends: 'out',
+    ends: 'in',
     nudge: [0, -1],
-    plan: '主体：握拳的手和竖起的拇指；辅助：袖口（实心短条，宽不到三个线宽）；细节：一条指缝。拳头重、拇指轻，整体上移 1',
-    weights: { [P]: 0.64, [S]: 0.28, [D]: 0.08 },
+    plan: '主体：一个轮廓：左边的袖口连着握拳的手和竖起的拇指；细节：袖口和手之间的一道分隔线',
+    weights: { [P]: 0.88, [D]: 0.12 },
     draw(g) { return thumb(g, false); },
     // 点赞: the hand pushes up and settles
     fx: { t: 'keys', on: 'all', o: [12, 20], y: [-1.4, 0.3], r: [-6, 2] }
   },
   'thumbs-down': {
     label: '点踩', key: 'square',
-    ends: 'out',
+    ends: 'in',
     nudge: [0, 1],
-    plan: '同点赞，上下翻转，拇指朝下，整体下移 1',
-    weights: { [P]: 0.64, [S]: 0.28, [D]: 0.08 },
+    plan: '同点赞，上下翻转，拇指朝下',
+    weights: { [P]: 0.88, [D]: 0.12 },
     draw(g) { return thumb(g, true); },
     fx: { t: 'keys', on: 'all', o: [12, 4], y: [1.4, -0.3], r: [6, -2] }
   },
@@ -352,10 +353,15 @@ const SET = {
       // and the head keeps a stroke clear of them.
       const { h, s } = g, d = s - 2, R = 3.5 - d * 0.5, r = 6, cy = 22, yb = 21 - h, a = (Math.asin((yb - cy) / r) * 180) / Math.PI, fill = ctx?.variant === 'fill';
       const hy = fill ? Math.min(10 + d * 0.25, cy - r - h - s - R) : 10 + d * 0.25;
+      // the shoulders end on the frame's centre line, which curves up into its bottom corners
+      const frame = g.box(3, 3, 18, 18, 4.25), F = flatten(frame), on = (t) => [12 + r * Math.cos(t), cy + r * Math.sin(t)];
+      let lo = 1.5 * Math.PI, hi = 2 * Math.PI + (a * Math.PI) / 180;
+      for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (inside(on(m), F)) lo = m; else hi = m; }
+      const e = ((lo * 180) / Math.PI) - 360;
       return [
-        shell(g.box(3, 3, 18, 18, 4.25), { n: 'frame', role: S }),
+        shell(frame, { n: 'frame', role: S }),
         shell(g.ring(12, hy, R), { n: 'head', role: P, on: 'frame' }),
-        fill ? shell(g.ring(12, cy, r + h), { n: 'body', role: P, on: 'frame' }) : line(g.arc(12, cy, r, 180 - a, 360 + a), { n: 'body', role: P, on: 'frame' })
+        fill ? shell(g.ring(12, cy, r + h), { n: 'body', role: P, on: 'frame' }) : line(g.arc(12, cy, r, 180 - e, 360 + e), { n: 'body', role: P, on: 'frame' })
       ];
     },
     fx: { t: 'bounce', on: ['head'], o: [12, 13], amp: 1.1 }
@@ -557,8 +563,35 @@ const SET = {
   }
 };
 
+// Gender symbols (venus-and-mars, non-binary, transgender): rings and marks as lines, one glyph,
+// drawn like mars and venus. An arrow's head on the corner tip t, arms L long along the grid.
+const cornerHead = (g, [x, y], sx, sy, L = 3.5) => g.pl([[x - sx * L, y], [x, y], [x, y - sy * L]]);
+// A point on a ring of outer radius R about c at deg (0 right, clockwise), on its centre line.
+const onRing = (g, c, R, deg) => [c[0] + (R - g.h) * Math.cos((deg * Math.PI) / 180), c[1] + (R - g.h) * Math.sin((deg * Math.PI) / 180)];
+
+Object.assign(SET, {
+  'hat-glasses': {
+    label: '无痕浏览', key: 'landscape',
+    light: [], // one disguise
+    plan: '主体：礼帽（圆顶的帽身和一条帽檐，帽檐撑满宽度）；辅助：圆框眼镜（两片圆环镜框和拱形鼻梁，比帽子轻）。与隐身侦探不同：圆顶帽、空心镜框',
+    weights: { [P]: 0.55, [S]: 0.45 },
+    draw(g) {
+      const { h } = g, by = 10, R = 3, gy = 20 - R;
+      return [
+        shell(g.box(5, 4, 14, by - 4 + h, [4.5, 4.5, 0, 0]), { n: 'crown', role: P }),
+        line(g.span(2, by, 22, by), { n: 'brim', role: P }),
+        shell(g.ring(7, gy, R), { n: 'l', role: S, part: 'glasses' }),
+        shell(g.ring(17, gy, R), { n: 'r', role: S, part: 'glasses' }),
+        line(g.arc(12, gy, 3, 180, 360), { n: 'bridge', role: S, part: 'glasses' })
+      ];
+    },
+    // Incognito: the hat is tipped and put back on.
+    fx: { t: 'keys', on: ['crown', 'brim'], o: [12, 10], y: [-1.5, 0.2], r: [-7, 0] }
+  }
+});
+
 const ROUND = { label: '头像', key: 'circle', draw: (...a) => SET['user-round'].draw(...a), allow: SET['user-round'].allow };
-export default {
+export default tidied({
   ...SET,
   'user-plus': userMark('plus', '添加用户'),
   'user-minus': userMark('minus', '移除用户'),
@@ -577,4 +610,4 @@ export default {
   'user-round-pen': { ...notch(corner(ROUND, PEN, { label: '编辑资料' })), allow: { ...SET['user-round'].allow, keyline: '笔斜放在右下角，笔尾伸出圆一点' }, fx: { t: 'orbit', on: ['badge'], R: 0.7 } },
   'user-round-lock': { ...notch(corner(ROUND, 'lock', { label: '账户锁定' })), fx: MARK_FX.lock },
   'user-round-cog': { ...notch(corner(ROUND, COG, { label: '账户设置' })), allow: { ...SET['user-round'].allow, keyline: '齿轮比加号大，伸出圆一点' }, fx: { t: 'rotate', on: ['badge'], deg: 45, oBadge: true } }
-};
+});

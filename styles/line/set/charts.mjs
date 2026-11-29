@@ -2,7 +2,8 @@
 // charts: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: chart-line chart-pie chart-area chart-column-stacked chart-donut chart-scatter chart-candlestick chart-funnel chart-gantt activity gauge trending-up trending-down presentation
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
-import { enclose } from '../kit.mjs';
+import { enclose, clearOf } from '../kit.mjs';
+import { tidied } from '../tidy.mjs';
 
 // The axis of the chart family, as in chart-bar: one line along the bottom, 3..21 at y 20.
 const axis = (g) => line(g.span(3, 21 - g.h, 21, 21 - g.h), { n: 'axis', role: S });
@@ -61,6 +62,8 @@ const bars = (g, cols, o = {}) => {
 };
 // A chart turned a quarter: the axis up the left and the bars running right, (x, y) to (24 - y, x).
 const turned = (l) => ({ ...l, d: l.d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => `${n(24 - +y)} ${x}`) });
+// The same, moved right by 1 (the axis and the long bars on the left side weigh it to the left).
+const turnedRight = (l) => ({ ...l, d: l.d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => `${n(25 - +y)} ${x}`) });
 // Both axes, as in the xyaxis charts of SF Symbols: up the left side and along the bottom.
 const axes = (g) => line(g.pl([[3 + g.h, 3 + g.h], [3 + g.h, 21 - g.h], [21 - g.h, 21 - g.h]]), { n: 'axis', role: S });
 // A data line with an arrowhead at its last point: the last leg runs at 45°, the head's two legs
@@ -242,7 +245,7 @@ const CHARTS = {
     },
     area: (g) => { const r = 10 - g.h, p = (d) => `${n(12 + r * Math.cos((d * Math.PI) / 180))} ${n(14 + r * Math.sin((d * Math.PI) / 180))}`; return [{ n: 'dial', d: `M${p(145)}A${n(r)} ${n(r)} 0 1 1 ${p(35)}Z` }]; },
     // 读数: the needle swings up the scale and settles back
-    fx: { t: 'keys', on: ['needle'], o: [12, 14], r: [70, 55, 0], ms: 640 }
+    fx: { t: 'keys', on: ['needle'], o: [12, 14], r: [70, 0], ms: 640 }
   },
   'trending-up': {
     nudge: [-1, 0],
@@ -268,14 +271,16 @@ const CHARTS = {
     plan: '主体：白板（顶部横杆和开口向上的板面，连成一体）；辅助：支架（两条腿）；细节：板上的折线',
     weights: { [P]: 0.6, [S]: 0.2, [D]: 0.2 },
     draw(g) {
-      const { h } = g, c = 3.5 - h;
+      // The bar runs a full stroke past the board's sides at every weight (the board's outer
+      // edge at 5 and 19), so it reads as a bar and not as a nub on the corner.
+      const { h, s } = g, c = 3.5 - h, e = Math.min(2 + h, 5 - s), a = 5 + s + clearOf(s) + h;
       return [
-        line(g.span(2, 3, 22, 3) + cup(4, 3, 20, 15, c), { n: 'board', role: P }),
+        line(g.seg(e, 3, 24 - e, 3) + cup(5 + h, 3, 19 - h, 15, c), { n: 'board', role: P }),
         line(g.pl([[8, 22 - h], [12, 15], [16, 22 - h]]), { n: 'stand', role: S }),
-        line(g.pl([[8, 11], [11, 8], [13, 10], [16, 7]]), { n: 'chart', role: D })
+        line(g.pl([[0, 11], [0.35, 8.5], [0.65, 10.5], [1, 7.5]].map(([u, y]) => [a + (24 - 2 * a) * u, y])), { n: 'chart', role: D })
       ];
     },
-    area: (g) => [{ n: 'board', d: g.rr(4, 3, 16, 12, [0, 0, 3.5 - g.h, 3.5 - g.h]) }],
+    area: (g) => [{ n: 'board', d: g.rr(5 + g.h, 3, 14 - g.s, 12, [0, 0, 3.5 - g.h, 3.5 - g.h]) }],
     fx: { t: 'draw', on: ['chart'] }
   },
   'chart-bar-horizontal': {
@@ -341,11 +346,14 @@ const CHARTS = {
   'chart-average': {
     anchor: 'base',
     label: '平均线', key: 'square',
-    plan: '主体：横贯的平均线（压在柱上，切开间隙）和三根柱（同统计）；辅助：横轴',
+    plan: '主体：横贯的平均线（压在柱上，切开间隙）和三根柱（同统计）；辅助：横轴。矮柱整根在线下；两根高柱被线切开，线上线下各留一截，粗字重下也不短于一截柱宽',
     weights: { [P]: 0.68, [S]: 0.32 },
     draw(g) {
-      return [axis(g), ...bars(g, [[7, 14], [12, 3], [17, 5]]), line(g.span(3, 11, 21, 11), { n: 'avg', role: P, gap: true })];
+      // the line sits high enough that the tall bars keep a real piece below it at every weight,
+      // and the bars rise far enough above it to keep one there too
+      return [axis(g), ...bars(g, [[7, 14], [12, 3], [17, 4]]), line(g.span(3, 10, 21, 10), { n: 'avg', role: P, gap: true })];
     },
+    tidy: { scrap: 2.5 },
     light: ['avg'],
     // 平均线从左画到右
     fx: { t: 'draw', on: ['avg'] }
@@ -587,7 +595,126 @@ const CHARTS = {
   }
 };
 
-export default {
+// A flow chart: one node at the start, a connector that forks to two nodes. Drawn left to right;
+// down (vertical) swaps x and y.
+function flow(g, down) {
+  const { h } = g, T = ([x, y]) => (down ? [y, x] : [x, y]), node = (x, y, nm) => {
+    const [a, b] = T([x, y]);
+    return shell(g.box(a, b, 6, 6, 1.75), { n: nm, role: P });
+  };
+  const path = (pts) => 'M' + pts.map((q) => T(q).map(n).join(' ')).join('L');
+  return [
+    line(path([[8 - h, 12], [11, 12]]), { n: 'trunk', role: S }),
+    line(path([[14 + h, 6], [11, 6], [11, 18], [14 + h, 18]]), { n: 'fork', role: S }),
+    node(2, 9, 'n0'), node(14, 3, 'n1'), node(14, 15, 'n2')
+  ];
+}
+Object.assign(CHARTS, {
+  'chart-bell-curve': {
+    anchor: 'base',
+    label: '正态分布', key: 'square',
+    plan: '主体：钟形曲线（一笔，两端贴近横轴，中间高起）；辅助：横轴（同折线图）',
+    weights: { [P]: 0.6, [S]: 0.4 },
+    draw(g) {
+      // the tails keep clear of the axis at every weight
+      const y = 21 - g.s - g.clear - g.h;
+      return [axis(g), line(`M4 ${n(y)}C8 ${n(y)} 9 4 12 4C15 4 16 ${n(y)} 20 ${n(y)}`, { n: 'line', role: P })];
+    },
+    light: ['line'],
+    fx: { t: 'draw', on: ['line'] }
+  },
+  'chart-quadrant': {
+    label: '四象限图', key: 'square',
+    plan: '主体：十字交叉的两条坐标轴（把方框分成四个象限，是四象限图之所以为四象限图的部分）；辅助：四个数据点（实心圆点，每个象限一个，比散点图的点大一些）',
+    weights: { [P]: 0.58, [S]: 0.42 },
+    draw(g) {
+      const pts = [[6.5, 7], [17, 5.5], [5.5, 17], [17.5, 18]];
+      return [
+        line(g.span(3, 12, 21, 12) + g.span(12, 3, 12, 21), { n: 'axes', role: P }),
+        ...pts.map(([x, y], i) => solid(g.dot(x, y, 1.25), { n: `p${i}`, role: S }))
+      ];
+    },
+    light: ['p0', 'p1', 'p2', 'p3'],
+    // 四象限: the points hop one after another, round the quadrants
+    fx: { t: 'keys', on: ['p0', 'p1', 'p3', 'p2'], by: true, y: [-1.4], stagger: 70, ms: 220 }
+  },
+  'chart-bar-increasing': {
+    nudge: [1, 0],
+    label: '递增条形图', key: 'square',
+    plan: '主体：三根横条，从上到下变长（直线端点，条尾表示数值）；辅助：左侧的竖轴。即递增柱状图转过四分之一圈。竖轴和条根都在左侧，整体右移 1 让重心居中',
+    weights: { [P]: 0.6, [S]: 0.4 },
+    draw(g) { return [axis(g), ...bars(g, [[7, 13], [12, 8], [17, 3]])].map(turnedRight); },
+    light: ['b0', 'b1', 'b2'],
+    fx: { t: 'keys', on: ['b0', 'b1', 'b2'], by: true, o: [6.5, 12], sx: [0.15, 1.06], stagger: 70 }
+  },
+  'chart-bar-decreasing': {
+    nudge: [1, 0],
+    label: '递减条形图', key: 'square',
+    plan: '主体：三根横条，从上到下变短（直线端点，条尾表示数值）；辅助：左侧的竖轴。即递减柱状图转过四分之一圈。竖轴和条根都在左侧，整体右移 1 让重心居中',
+    weights: { [P]: 0.6, [S]: 0.4 },
+    draw(g) { return [axis(g), ...bars(g, [[7, 3], [12, 8], [17, 13]])].map(turnedRight); },
+    light: ['b0', 'b1', 'b2'],
+    fx: { t: 'keys', on: ['b0', 'b1', 'b2'], by: true, o: [6.5, 12], sx: [0.15, 1.03], stagger: 70 }
+  },
+  'diagram-flow-horizontal': {
+    nudge: [-1, 0],
+    label: '横向流程图', key: 'square',
+    plan: '主体：三个节点（小圆角方框：左边一个起点，右边上下两个分支）；辅助：连线（从起点引出，分成上下两支接到两个节点）。分支的两个节点在右，整体左移 1 让重心居中',
+    weights: { [P]: 0.66, [S]: 0.34 },
+    draw(g) { return flow(g, false); },
+    light: ['trunk', 'fork'],
+    // 流程: the connector is drawn from the start node out to both branches, which then light up
+    fx: [{ t: 'draw', on: ['trunk', 'fork'], stagger: 200 }, { t: 'keys', on: [['n1'], ['n2']], by: true, stagger: 60, o: [17, 12], s: [1, 1, 1.12], ms: 520 }]
+  },
+  'diagram-flow-vertical': {
+    nudge: [0, -1],
+    label: '纵向流程图', key: 'square',
+    plan: '主体：三个节点（上面一个起点，下面左右两个分支）；辅助：连线（从起点引出，分成左右两支接到两个节点）。即横向流程图转过来，整体上移 1',
+    weights: { [P]: 0.66, [S]: 0.34 },
+    draw(g) { return flow(g, true); },
+    light: ['trunk', 'fork'],
+    fx: [{ t: 'draw', on: ['trunk', 'fork'], stagger: 200 }, { t: 'keys', on: [['n1'], ['n2']], by: true, stagger: 60, o: [12, 17], s: [1, 1, 1.12], ms: 520 }]
+  },
+  'diagram-sankey': {
+    label: '桑基图', key: 'square',
+    plan: '主体：三道流（曲线，从左边的节点流到右边两个节点，中间一道向下弯）；辅助：左边一根、右边两根节点竖条',
+    weights: { [P]: 0.72, [S]: 0.28 },
+    draw(g) {
+      const { h } = g;
+      return [
+        // the lower right node ends where the lowest flow ends, on its centre line
+        line(g.span(4, 3, 4, 21) + g.span(20, 3, 20, 10) + g.seg(20, 13 + h, 20, 20), { n: 'nodes', role: S }),
+        line('M4 6H20', { n: 'f0', role: P }),
+        line('M4 12C12 12 12 16 20 16', { n: 'f1', role: P }),
+        line('M4 18C12 18 12 20 20 20', { n: 'f2', role: P })
+      ];
+    },
+    light: ['f0', 'f1', 'f2'],
+    // 桑基图: the flows run from the left node to the right ones
+    fx: { t: 'draw', on: ['f0', 'f1', 'f2'], stagger: 100 }
+  },
+  'graph-hub': {
+    label: '关系图', key: 'live',
+    plan: '主体：中心节点（大圆环）和向四角伸出的四条连线（中心向外辐射，说明这是中心节点）；辅助：四角的四个节点（一组实心圆点，小到画不出圆环，随字重变大）',
+    weights: { [P]: 0.62, [S]: 0.38 },
+    draw(g) {
+      const { h } = g, R = 5, N = [[4, 4], [20, 4], [20, 20], [4, 20]];
+      // each link runs from the hub's outline into the middle of its node
+      const link = ([x, y]) => { const L = Math.hypot(x - 12, y - 12), ux = (x - 12) / L, uy = (y - 12) / L; return g.seg(12 + ux * (R - h), 12 + uy * (R - h), x, y); };
+      return [
+        line(N.map(link).join(''), { n: 'links', role: P }),
+        shell(g.ring(12, 12, R), { n: 'hub', role: P }),
+        ...N.map(([x, y], i) => solid(g.dot(x, y, 1.25), { n: `n${i}`, role: S }))
+      ];
+    },
+    light: [],
+    // 关系图: the hub beats (drawing in, so the links' ends stay in its stroke) and the nodes
+    // answer in turn round it
+    fx: [{ t: 'keys', on: ['hub'], o: [12, 12], s: [0.9, 1], ms: 260 }, { t: 'keys', on: [['n0'], ['n1'], ['n2'], ['n3']], by: true, stagger: 90, s: [1, 1.08, 1], ms: 420, o: [12, 12] }]
+  }
+});
+
+export default tidied({
   ...CHARTS,
   'square-activity': { ...enclose(CHARTS.activity, 'square', { label: '动态（方形）', k: 0.5 }), fx: { t: 'draw', on: ['pulse'] }, allow: { sliver: '心电折线尖角内侧的细处是折线本身的形状，不是镂空切出来的' } }
-};
+});

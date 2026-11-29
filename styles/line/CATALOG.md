@@ -1,38 +1,38 @@
-# 1285 个图标清单
+# 1438 个图标清单
 
 语义取自 Kubai Icons 已有的图标（名称、中文名、分类），以及 Lucide、Hugeicons 和 SF Symbols 中常用的功能图标，并对照 SF Symbols 中含义相同的符号（只作理解语义的参考，不照搬外形）。✓ 表示已经画好。
 
 | 分类 | 数量 | 已画 |
 | --- | --- | --- |
-| 界面 | 92 | 92 |
-| 箭头 | 93 | 93 |
-| 布局 | 60 | 60 |
-| 文字与编辑 | 70 | 70 |
-| 文件 | 55 | 55 |
-| 沟通 | 71 | 71 |
-| 人物 | 50 | 50 |
-| 安全 | 42 | 42 |
-| 设备 | 87 | 87 |
-| 媒体 | 70 | 70 |
-| 图表 | 39 | 39 |
-| 商业与金融 | 54 | 54 |
-| 时间 | 32 | 32 |
-| 天气 | 43 | 43 |
+| 界面 | 110 | 110 |
+| 箭头 | 99 | 99 |
+| 布局 | 77 | 77 |
+| 文字与编辑 | 78 | 78 |
+| 文件 | 83 | 83 |
+| 沟通 | 79 | 79 |
+| 人物 | 51 | 51 |
+| 安全 | 47 | 47 |
+| 设备 | 100 | 100 |
+| 媒体 | 79 | 79 |
+| 图表 | 47 | 47 |
+| 商业与金融 | 58 | 58 |
+| 时间 | 35 | 35 |
+| 天气 | 45 | 45 |
 | 自然 | 32 | 32 |
-| 家居 | 55 | 55 |
+| 家居 | 58 | 58 |
 | 饮食 | 29 | 29 |
 | 出行与地图 | 48 | 48 |
 | 交通 | 48 | 48 |
-| 工具 | 41 | 41 |
-| 开发 | 48 | 48 |
+| 工具 | 45 | 45 |
+| 开发 | 60 | 60 |
 | 科学 | 21 | 21 |
-| 教育 | 19 | 19 |
+| 教育 | 21 | 21 |
 | 健康 | 37 | 37 |
 | 运动与游戏 | 23 | 23 |
-| 形状 | 26 | 26 |
-| **合计** | **1285** | **1285** |
+| 形状 | 28 | 28 |
+| **合计** | **1438** | **1438** |
 
-## 界面（92）
+## 界面（110）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -128,8 +128,26 @@
 | eye-off | 隐藏 | `eye.slash` | ✓ |
 | heart-circle | 喜欢（圆形） | `heart.circle` | ✓ |
 | star-square | 收藏（方形） | `star.square` | ✓ |
+| octagon-pause | 暂停标志 | — | ✓ |
+| asterisk | 星号 | `asterisk` | ✓ |
+| question-mark | 问号 | `questionmark` | ✓ |
+| exclamation-mark | 感叹号 | `exclamationmark` | ✓ |
+| equal | 等号 | `equal` | ✓ |
+| equal-not | 不等号 | `notequal` | ✓ |
+| divide | 除号 | `divide` | ✓ |
+| ampersand | 和号 | — | ✓ |
+| contrast | 对比度 | `circle.lefthalf.filled` | ✓ |
+| blend | 混合 | — | ✓ |
+| loader-pinwheel | 风车加载 | — | ✓ |
+| scaling | 缩放 | — | ✓ |
+| shortcut | 快捷方式 | — | ✓ |
+| lasso-select | 套索选择 | `lasso` | ✓ |
+| mouse-pointer-ban | 禁止点击 | — | ✓ |
+| replace | 替换 | — | ✓ |
+| replace-all | 全部替换 | — | ✓ |
+| pencil-sparkles | 智能书写 | — | ✓ |
 
-## 箭头（93）
+## 箭头（99）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -226,8 +244,14 @@
 | square-chevron-down | 方形向下折角 | `chevron.down.square` | ✓ |
 | square-chevron-left | 方形向左折角 | `chevron.left.square` | ✓ |
 | square-chevron-right | 方形向右折角 | `chevron.right.square` | ✓ |
+| iteration-cw | 顺时针迭代 | — | ✓ |
+| iteration-ccw | 逆时针迭代 | — | ✓ |
+| arrows-up-from-line | 向上发布 | — | ✓ |
+| rotate-3d | 三维旋转 | `rotate.3d` | ✓ |
+| arrows-to-axis-horizontal | 水平收拢 | — | ✓ |
+| arrows-from-axis-horizontal | 水平展开 | — | ✓ |
 
-## 布局（60）
+## 布局（77）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -291,8 +315,25 @@
 | stretch-vertical | 纵向拉伸 | `rectangle.split.2x1` | ✓ |
 | bring-to-front | 移到最前 | `square.3.layers.3d.top.filled` | ✓ |
 | send-to-back | 移到最后 | `square.3.layers.3d.bottom.filled` | ✓ |
+| split-view | 分屏 | `rectangle.split.2x1` | ✓ |
+| tab-group | 标签组 | — | ✓ |
+| gap-horizontal | 水平间距 | — | ✓ |
+| gap-vertical | 垂直间距 | — | ✓ |
+| margin | 外边距 | — | ✓ |
+| separator-horizontal | 水平分隔 | — | ✓ |
+| separator-vertical | 垂直分隔 | — | ✓ |
+| gallery-vertical | 纵向画廊 | — | ✓ |
+| gallery-vertical-end | 纵向画廊末页 | — | ✓ |
+| gallery-horizontal-end | 横向画廊末页 | — | ✓ |
+| rectangle-ellipsis | 输入框 | `ellipsis.rectangle` | ✓ |
+| form | 表单 | — | ✓ |
+| sheet | 工作表 | `tablecells` | ✓ |
+| squares-unite | 合并形状 | — | ✓ |
+| squares-subtract | 减去形状 | — | ✓ |
+| squares-intersect | 相交形状 | — | ✓ |
+| squares-exclude | 排除形状 | — | ✓ |
 
-## 文字与编辑（70）
+## 文字与编辑（78）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -366,8 +407,16 @@
 | type-square | 文本框 | `character.textbox` | ✓ |
 | arrow-down-a-z | 按字母升序 | — | ✓ |
 | arrow-down-z-a | 按字母降序 | — | ✓ |
+| ligature | 连字 | — | ✓ |
+| line-squiggle | 波浪线 | `scribble` | ✓ |
+| line-style | 线型 | — | ✓ |
+| stroke-width | 线宽 | `lineweight` | ✓ |
+| section | 章节符 | — | ✓ |
+| type-outline | 空心字 | — | ✓ |
+| letters | 字母 | `character` | ✓ |
+| message-square-quote | 引用回复 | `quote.bubble` | ✓ |
 
-## 文件（55）
+## 文件（83）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -426,8 +475,36 @@
 | cloud-check | 已同步到云端 | `checkmark.icloud` | ✓ |
 | folder-plus | 新建文件夹 | `folder.badge.plus` | ✓ |
 | file-x | 删除文档 | `doc.badge.xmark` | ✓ |
+| notebook-pen | 记笔记 | `square.and.pencil` | ✓ |
+| notebook-tabs | 分栏笔记本 | — | ✓ |
+| notebook-text | 文字笔记本 | `note.text` | ✓ |
+| save-all | 全部保存 | — | ✓ |
+| file-stack | 文件堆 | `doc.on.doc` | ✓ |
+| file-music | 音乐文件 | `music.note` | ✓ |
+| file-user | 个人档案 | `person.text.rectangle` | ✓ |
+| file-input | 导入文件 | — | ✓ |
+| file-output | 导出文件 | — | ✓ |
+| file-symlink | 文件快捷方式 | — | ✓ |
+| file-scan | 扫描文件 | `doc.viewfinder` | ✓ |
+| folder-archive | 归档的文件夹 | `archivebox` | ✓ |
+| folder-code | 代码文件夹 | — | ✓ |
+| folder-git | 仓库文件夹 | — | ✓ |
+| folder-user | 个人文件夹 | `folder.badge.person.crop` | ✓ |
+| folder-kanban | 项目文件夹 | — | ✓ |
+| clipboard-list | 清单 | `list.clipboard` | ✓ |
+| clipboard-copy | 复制到剪贴板 | — | ✓ |
+| calendar-fold | 折角日历 | — | ✓ |
+| file-box | 文件包 | — | ✓ |
+| file-database | 数据文件 | — | ✓ |
+| file-sliders | 文件设置 | — | ✓ |
+| folder-bookmark | 收藏文件夹 | — | ✓ |
+| folder-network | 网络文件夹 | — | ✓ |
+| folder-symlink | 文件夹快捷方式 | — | ✓ |
+| clipboard-type | 剪贴板文字 | — | ✓ |
+| folder-input | 导入文件夹 | — | ✓ |
+| folder-output | 导出文件夹 | — | ✓ |
 
-## 沟通（71）
+## 沟通（79）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -502,8 +579,16 @@
 | message-square-lock | 加密消息 | — | ✓ |
 | bell-off | 通知关闭 | `bell.slash` | ✓ |
 | bell-circle | 通知（圆形） | `bell.circle` | ✓ |
+| message-square-reply | 回复消息 | — | ✓ |
+| message-square-code | 代码消息 | — | ✓ |
+| bot-message-square | 机器人消息 | — | ✓ |
+| phone-log | 通话记录 | — | ✓ |
+| contact-round | 联系人卡片 | `person.crop.rectangle` | ✓ |
+| message-square-diff | 变更消息 | — | ✓ |
+| message-square-share | 分享消息 | — | ✓ |
+| mail-question-mark | 邮件疑问 | — | ✓ |
 
-## 人物（50）
+## 人物（51）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -557,8 +642,9 @@
 | user-round-pen | 编辑资料 | — | ✓ |
 | user-round-lock | 账户锁定 | — | ✓ |
 | user-check | 已认证 | `person.badge.checkmark` | ✓ |
+| hat-glasses | 无痕浏览 | — | ✓ |
 
-## 安全（42）
+## 安全（47）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -604,8 +690,13 @@
 | shield-heart | 安心保障 | — | ✓ |
 | shield-keyhole | 安全锁孔 | — | ✓ |
 | password-check | 密码已验证 | — | ✓ |
+| shield-question-mark | 安全疑问 | — | ✓ |
+| shield-half | 半盾 | — | ✓ |
+| shield-ban | 安全拦截 | — | ✓ |
+| brick-wall-fire | 防火墙 | — | ✓ |
+| brick-wall-shield | 安全防火墙 | — | ✓ |
 
-## 设备（87）
+## 设备（100）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -696,8 +787,21 @@
 | printer-x | 打印失败 | — | ✓ |
 | unplug | 断开电源 | — | ✓ |
 | wifi-off | 网络断开 | `wifi.slash` | ✓ |
+| cable | 数据线 | `cable.connector` | ✓ |
+| memory-card | 微型存储卡 | `sdcard` | ✓ |
+| modem | 调制解调器 | — | ✓ |
+| server-rack | 服务器机柜 | `server.rack` | ✓ |
+| stylus | 触控笔 | `applepencil` | ✓ |
+| computer | 电脑主机 | `pc` | ✓ |
+| monitor-cloud | 云桌面 | — | ✓ |
+| server-nas | 网络存储 | — | ✓ |
+| monitor-pause | 暂停投屏 | — | ✓ |
+| monitor-stop | 停止投屏 | — | ✓ |
+| gamepad-directional | 方向键手柄 | — | ✓ |
+| plug-zap | 插头通电 | — | ✓ |
+| server-crash | 服务器故障 | — | ✓ |
 
-## 媒体（70）
+## 媒体（79）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -771,8 +875,17 @@
 | mic-off | 静音 | `mic.slash` | ✓ |
 | speaker-off | 静音 | `speaker.slash` | ✓ |
 | play-circle | 播放（圆形） | `play.circle` | ✓ |
+| step-forward | 下一帧 | `forward.frame` | ✓ |
+| step-back | 上一帧 | `backward.frame` | ✓ |
+| closed-caption | 隐藏字幕 | `captions.bubble` | ✓ |
+| hd | 高清 | — | ✓ |
+| image-upscale | 图片放大 | — | ✓ |
+| switch-camera | 切换镜头 | `arrow.triangle.2.circlepath.camera` | ✓ |
+| rectangle-horizontal-play | 视频缩略图 | — | ✓ |
+| image-sparkles | 智能修图 | — | ✓ |
+| image-play | 动图 | — | ✓ |
 
-## 图表（39）
+## 图表（47）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -815,8 +928,16 @@
 | target-arrow | 目标达成 | — | ✓ |
 | circle-gauge | 圆形仪表 | `gauge.with.dots.needle.50percent` | ✓ |
 | square-activity | 动态（方形） | `waveform.path.ecg.rectangle` | ✓ |
+| chart-bell-curve | 正态分布 | — | ✓ |
+| chart-quadrant | 四象限图 | — | ✓ |
+| chart-bar-increasing | 递增条形图 | `chart.bar.xaxis.ascending` | ✓ |
+| chart-bar-decreasing | 递减条形图 | `chart.bar.xaxis.descending` | ✓ |
+| diagram-flow-horizontal | 横向流程图 | — | ✓ |
+| diagram-flow-vertical | 纵向流程图 | — | ✓ |
+| diagram-sankey | 桑基图 | — | ✓ |
+| graph-hub | 关系图 | `point.3.connected.trianglepath.dotted` | ✓ |
 
-## 商业与金融（54）
+## 商业与金融（58）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -874,8 +995,12 @@
 | gift-bag | 礼品袋 | — | ✓ |
 | gem | 宝石 | — | ✓ |
 | scale | 天平 | — | ✓ |
+| wallet-cards | 卡包 | `wallet.pass` | ✓ |
+| ad | 广告 | — | ✓ |
+| briefcase-business | 商务公文包 | — | ✓ |
+| currency-lira | 里拉 | `turkishlirasign` | ✓ |
 
-## 时间（32）
+## 时间（35）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -911,8 +1036,11 @@
 | timer-off | 计时关闭 | — | ✓ |
 | timeline | 时间线 | — | ✓ |
 | calendar-plus | 添加日程 | `calendar.badge.plus` | ✓ |
+| calendars | 多个日历 | — | ✓ |
+| clock-fading | 等待中 | `clock.badge.questionmark` | ✓ |
+| timer-reset | 计时重置 | — | ✓ |
 
-## 天气（43）
+## 天气（45）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -959,6 +1087,8 @@
 | umbrella-off | 无需雨伞 | — | ✓ |
 | zap-off | 断电 | `bolt.slash` | ✓ |
 | snowman | 雪人 | — | ✓ |
+| cloud-backup | 云备份 | `icloud.and.arrow.up` | ✓ |
+| sun-medium | 中等日照 | `sun.min` | ✓ |
 
 ## 自然（32）
 
@@ -997,7 +1127,7 @@
 | owl | 猫头鹰 | — | ✓ |
 | solar-panel | 太阳能板 | — | ✓ |
 
-## 家居（55）
+## 家居（58）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1056,6 +1186,9 @@
 | mirror | 镜子 | — | ✓ |
 | toilet | 马桶 | `toilet` | ✓ |
 | faucet | 水龙头 | — | ✓ |
+| brush-cleaning | 清洁刷 | — | ✓ |
+| map-pin-house | 家庭地址 | — | ✓ |
+| broom-sparkles | 智能清理 | — | ✓ |
 
 ## 饮食（29）
 
@@ -1197,7 +1330,7 @@
 | traffic-cone | 路障 | — | ✓ |
 | construction | 施工路栏 | — | ✓ |
 
-## 工具（41）
+## 工具（45）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1242,8 +1375,12 @@
 | spline | 曲线 | `point.topleft.down.to.point.bottomright.curvepath` | ✓ |
 | tape-roll | 胶带 | — | ✓ |
 | flashlight-off | 手电筒关闭 | `flashlight.off.fill` | ✓ |
+| wand-sparkles | 魔法棒特效 | — | ✓ |
+| vector-square | 矢量方框 | — | ✓ |
+| vector-polygon | 矢量多边形 | — | ✓ |
+| spline-pointer | 曲线工具 | — | ✓ |
 
-## 开发（48）
+## 开发（60）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1295,6 +1432,18 @@
 | diff | 差异 | `plus.forwardslash.minus` | ✓ |
 | inspect | 检查元素 | `cursorarrow.square` | ✓ |
 | layers-plus | 添加图层 | `square.3.layers.3d` | ✓ |
+| sitemap | 站点地图 | — | ✓ |
+| git-graph | 提交图 | — | ✓ |
+| git-merge-conflict | 合并冲突 | — | ✓ |
+| logs | 日志 | — | ✓ |
+| lambda | Lambda | — | ✓ |
+| axis-3d | 三维坐标轴 | `move.3d` | ✓ |
+| scale-3d | 三维缩放 | `scale.3d` | ✓ |
+| search-code | 代码搜索 | — | ✓ |
+| bug-play | 调试运行 | `ladybug` | ✓ |
+| database-backup | 数据库备份 | `cylinder` | ✓ |
+| database-zap | 数据库加速 | `cylinder` | ✓ |
+| globe-code | 网页代码 | — | ✓ |
 
 ## 科学（21）
 
@@ -1322,7 +1471,7 @@
 | dna-off | DNA 关闭 | — | ✓ |
 | flask-off | 烧瓶关闭 | — | ✓ |
 
-## 教育（19）
+## 教育（21）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1345,6 +1494,8 @@
 | locker | 储物柜 | `cabinet` | ✓ |
 | pencil-cup | 笔筒 | `pencil.and.list.clipboard` | ✓ |
 | globe-stand | 地球仪 | `globe.desk` | ✓ |
+| book-open-text | 打开的书本文字 | — | ✓ |
+| book-a | 字典 | — | ✓ |
 
 ## 健康（37）
 
@@ -1416,7 +1567,7 @@
 | jump-rope | 跳绳 | `figure.jumprope` | ✓ |
 | running-shoe | 跑鞋 | `shoe` | ✓ |
 
-## 形状（26）
+## 形状（28）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1446,3 +1597,5 @@
 | pyramid | 棱锥 | `pyramid` | ✓ |
 | cross | 十字 | `cross` | ✓ |
 | circle-off | 圆形（关闭） | — | ✓ |
+| cuboid | 长方体 | — | ✓ |
+| dot | 圆点 | — | ✓ |

@@ -1,4 +1,4 @@
-import { defineIcon, f, OL, DEEP, circ, at } from '../packages/core/src/kit.js';
+import { defineIcon, f, OL, DEEP, circ, at, wave } from '../packages/core/src/kit.js';
 
 export default defineIcon({
   name: 'eye',
@@ -6,7 +6,7 @@ export default defineIcon({
   category: 'interface',
   tags: ['view', 'see', 'visible', 'watch', 'preview'],
   off: true,
-  // An eye that glances to the side on hover.
+  // An eye that looks left and right on hover, then back to the front.
   svg: (u) => {
     const eye = 'M3.6 12.5C7 6.6 11 4.2 15.5 4.2C20 4.2 24 6.6 27.4 12.5C24 18.4 20 20.8 15.5 20.8C11 20.8 7 18.4 3.6 12.5Z';
     return `<clipPath id="${u.id('eye')}"><path d="${eye}"/></clipPath>
@@ -15,6 +15,10 @@ export default defineIcon({
         <circle data-n="pup" ${DEEP}/></g></g>
       <path d="${eye}" ${OL}/>`;
   },
-  target: (h) => ({ x: h ? 2.6 : 0, pup: h ? 2.9 : 2.3 }),
-  draw(p, E) { at(E.iris, { transform: `translate(${f(15.5 + p.x)} 12.5)` }); at(E.pup, { r: f(p.pup) }); }
+  target: (h) => ({ o: h ? 1 : 0 }),
+  draw(p, E) {
+    // sin(pi t) sin(2 pi t): one look each way, ending still at the centre.
+    const x = wave(p.o, (t) => -2.8 * Math.sin(Math.PI * t) * Math.sin(2 * Math.PI * t));
+    at(E.iris, { transform: `translate(${f(15.5 + x)} 12.5)` }); at(E.pup, { r: 2.3 });
+  }
 });

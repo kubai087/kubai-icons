@@ -2,8 +2,10 @@
 // development: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: code terminal database bug git-branch git-commit git-merge git-pull-request git-fork braces brackets function variable regex cube layers puzzle component workflow network
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
-import { slash, badge, enclose } from '../kit.mjs';
+import { slash, badge, enclose, clearOf } from '../kit.mjs';
 import { off, offFill, notched } from '../variants.mjs';
+import { markBadge, clearNotch, playMark, boltMark, lineFix } from './devices.mjs';
+import { tidy } from '../tidy.mjs';
 
 // Git graphs are one family: every node is a ring of outer radius NODE on a centre whose x is
 // a whole number (6, 12 or 18), so the vertical lines through them sit on whole pixels; lines
@@ -54,6 +56,69 @@ function hexPts(g, a, flat) {
   const rc = (a - g.h) / Math.cos(Math.PI / 6), pts = [];
   for (let i = 0; i < 6; i++) { const t = ((i * 60 + (flat ? 0 : 30)) * Math.PI) / 180; pts.push([12 + rc * Math.cos(t), 12 + rc * Math.sin(t)]); }
   return pts;
+}
+
+// The globe of icons.mjs: a sphere with two meridians at longitudes ∓GLOBE_LON and an equator; a
+// third meridian waits behind the western rim and comes round when the globe turns (GUIDE.md §5.1).
+const DEG = Math.PI / 180, GLOBE_LON = +(Math.asin(4.6 / 9) / DEG).toFixed(2);
+function globeParts(g, ctx) {
+  const { h, s } = g, R = ctx?.variant === 'fill' ? 10 - 1.5 * s : 10 - h, W = 4.6 * Math.sqrt(R / (10 - h));
+  const half = (lon) => `M12 ${n(12 - R)}A${n(Math.abs(W * Math.sin(lon * DEG) / Math.sin(GLOBE_LON * DEG)))} ${n(R)} 0 0 ${lon > 0 ? 1 : 0} 12 ${n(12 + R)}`;
+  return [
+    shell(g.ring(12, 12, 10), { n: 'ring', role: P }),
+    line(half(-GLOBE_LON), { n: 'west', role: S, on: 'ring', part: 'meridian' }),
+    line(half(GLOBE_LON), { n: 'east', role: S, on: 'ring', part: 'meridian' }),
+    line(g.seg(2 + h, 12, 22 - h, 12), { n: 'equator', role: D, on: 'ring', ends: 'in' }),
+    line(half(-3 * GLOBE_LON), { n: 'back', role: S, on: 'ring', part: 'meridian', ghost: true })
+  ];
+}
+// globe-code, line variants: where the badge's cut leaves the east meridian a little past the
+// equator, it ends on the equator instead, with no short end below it. Where the cut leaves the rim
+// a little past the west meridian's foot or the equator's end, the rim ends on that junction; where
+// it takes the foot too, the rim starts from the meridian's cut end, so the two end together.
+const eastToEquator = (v) => ({
+  ...v,
+  draw(g, ctx) {
+    const L = v.draw(g, ctx);
+    if (ctx?.variant === 'fill') return L;
+    const west = L.find((l) => l.n === 'west'), foot = west && west.d.match(/(\S+) (\S+)$/).slice(1).map(Number);
+    return L.map((l) => {
+      if (l.n === 'ring' && l.k === 'line') {
+        const [, x0, y0] = l.d.match(/^M([\d.-]+)[ ,]([\d.-]+)/).map(Number), arcs = l.d.match(/A[^A]+/g), r = parseFloat(arcs[0].slice(1));
+        const deg = (x, y) => (Math.atan2(y - 12, x - 12) * 180) / Math.PI;
+        let start = `M${n(x0)} ${n(y0)}`;
+        if (deg(x0, y0) > 0 && deg(x0, y0) < 90) start = `M12 ${n(12 + r)}`;
+        else if (foot && Math.hypot(foot[0] - x0, foot[1] - y0) < g.h) start = `M${n(foot[0])} ${n(foot[1])}L${n(x0)} ${n(y0)}`;
+        const last = arcs.at(-1).trim().split(/[\s,]+/), [x1, y1] = last.slice(-2).map(Number);
+        if (deg(x1, y1) > 0 && deg(x1, y1) < 30) {
+          const prev = arcs.length > 1 ? arcs.at(-2).trim().split(/[\s,]+/).slice(-2).map(Number) : null;
+          if (prev && Math.hypot(prev[0] - 12 - r, prev[1] - 12) < 1e-3) arcs.pop();
+          else arcs[arcs.length - 1] = [...last.slice(0, -2), n(12 + r), 12].join(' ');
+        }
+        return { ...l, d: start + arcs.join('') };
+      }
+      const m = l.n === 'east' && l.d.match(/^(M\S+ \S+A(\S+) \S+ 0 0 1 )\S+ (\S+)$/);
+      return m && +m[3] > 12 && +m[3] < 13.5 ? { ...l, d: `${m[1]}${n(12 + +m[2])} 12` } : l;
+    });
+  }
+});
+const globeTurn = { t: 'turn', on: ['west', 'east', 'back'], at: [-GLOBE_LON, GLOBE_LON, -3 * GLOBE_LON], step: 2 * GLOBE_LON, ms: 900, o: [12, 12], edge: [66, 90], fill: { edge: [38, 54] } };
+
+// The left half of brain (health.mjs), moved right 1: three of its lobes, closed by the midline at x 13.
+function halfBrain(g) {
+  const C = [[9.75, 6.75], [7.75, 11.75], [9.25, 17]].map(([x, y]) => [x, y, 4.75 - g.h]);
+  const meet = ([x1, y1, r1], [x2, y2, r2]) => {
+    const dx = x2 - x1, dy = y2 - y1, d = Math.hypot(dx, dy), a = d / 2, hh = Math.sqrt(Math.max(r1 * r1 - a * a, 0)), px = x1 + dx / 2, py = y1 + dy / 2;
+    const p = [[px + (hh * dy) / d, py - (hh * dx) / d], [px - (hh * dy) / d, py + (hh * dx) / d]];
+    return p[0][0] < p[1][0] ? p[0] : p[1];
+  };
+  const onMid = ([x, y, r], k) => [13, y + k * Math.sqrt(Math.max(r * r - (13 - x) ** 2, 0))];
+  const T = onMid(C[0], -1), M1 = meet(C[0], C[1]), M2 = meet(C[1], C[2]), B = onMid(C[2], 1);
+  const pt = (q) => `${n(q[0])} ${n(q[1])}`, arc = ([x, y, r], from, to) => {
+    const a = (q) => Math.atan2(q[1] - y, q[0] - x), turn = ((((a(from) - a(to)) * 180) / Math.PI) + 360) % 360;
+    return `A${n(r)} ${n(r)} 0 ${turn > 180 ? 1 : 0} 0 ${pt(to)}`;
+  };
+  return { d: `M${pt(T)}${arc(C[0], T, M1)}${arc(C[1], M1, M2)}${arc(C[2], M2, B)}Z`, M1, M2 };
 }
 
 const SET = {
@@ -305,7 +370,11 @@ const SET = {
     ends: 'in',
     draw(g, ctx) {
       const pts = hexPts(g, 9, false), c = [12, 12], cube = shell(g.polygon(pts, 1.5), { n: 'cube', role: P });
-      const top = g.pl([pts[3], c, pts[5]]), front = g.seg(12, 12, pts[1][0], pts[1][1]);
+      // the edges end on the rounded corners' centre line (radius 1.5, half-angle 60°), not at the
+      // sharp vertices
+      const k = 1 - 1.5 * (2 / Math.sqrt(3) - 1) / Math.hypot(pts[1][0] - 12, pts[1][1] - 12);
+      const [p1, p3, p5] = [pts[1], pts[3], pts[5]].map(([x, y]) => [12 + (x - 12) * k, 12 + (y - 12) * k]);
+      const top = g.pl([p3, c, p5]), front = g.seg(12, 12, ...p1);
       // filled, the front edge is its own line, so all three ends can be moved
       if (ctx?.variant === 'fill') return [cube, line(top, { n: 'edges', role: D, on: 'cube' }), line(front, { n: 'edges1', role: D, on: 'cube' })];
       return [cube, line(top + front, { n: 'edges', role: D, on: 'cube' })];
@@ -508,8 +577,8 @@ const SET = {
     plan: '主体：右上的减号（删除）和左下的节点；辅助：主线和分出去的弧线（和新建分支一样停在下方）。整体向右上移 1',
     weights: { [P]: 0.4, [S]: 0.6 },
     draw(g) { return branchEnd(g, (x, y) => line(g.span(x - 3, y, x + 3, y), { n: 'mark', role: P })); },
-    // 删除: the minus is drawn away and back
-    fx: { t: 'keys', on: ['mark'], o: MARK_AT, sx: [0.2], ms: 260 }
+    // The minus is drawn on, like every minus mark.
+    fx: { t: 'draw', on: ['mark'] }
   },
   'git-commit-vertical': {
     label: '提交（竖向）', key: 'portrait', fit: 'y',
@@ -682,6 +751,131 @@ const SET = {
     // 选取: the pointer presses in toward its tip
     fx: { t: 'keys', on: ['arrow'], o: [12, 12], s: [0.86], ms: 200 }
   },
+  sitemap: {
+    label: '站点地图', key: 'live',
+    plan: '主体：上面的首页（宽 10，比子页面大，让上下的分量相当）和下面三个子页面（圆角方框，中间一页宽 6，两边宽 5）；辅助：把它们连起来的树状连线（一条横线带两侧的竖线，和从首页穿下来的中线）',
+    weights: { [P]: 0.7, [S]: 0.3 },
+    draw(g) {
+      const { h } = g, top = 17 + h;
+      return [
+        line(`M5 ${n(top)}V14A2 2 0 0 1 7 12H17A2 2 0 0 1 19 14V${n(top)}M12 ${n(9 - h)}V${n(top)}`, { n: 'tree', role: S, part: 'map' }),
+        shell(g.box(7, 2, 10, 7, 1.75), { n: 'root', role: P, part: 'map' }),
+        shell(g.box(2, 17, 5, 5, 1.5) + g.box(9, 17, 6, 5, 1.5) + g.box(17, 17, 5, 5, 1.5), { n: 'pages', role: P, part: 'map' })
+      ];
+    },
+    // The map is laid out: the links run down from the home page, then the pages below light up.
+    fx: [{ t: 'draw', on: ['tree'] }, { t: 'keys', on: ['pages'], a: [0.2, 1], ms: 360 }]
+  },
+  'git-graph': {
+    label: '提交图', key: 'square',
+    plan: '主体：三个节点（圆环，和其余 git 图标同样大）；辅助：左边连接两个节点的线、中间贯穿上下的主线，和从右上节点弯下汇入主线的分支',
+    weights: { [P]: 0.6, [S]: 0.4 },
+    draw(g) {
+      const r = rim(g);
+      return [
+        line(g.seg(6, 6 + r, 6, 18 - r) + g.seg(12, 3 + g.h, 12, 21 - g.h), { n: 'lines', role: S, part: 'graph' }),
+        line(`M18 ${n(6 + r)}C18 12 12 11.5 12 16.5`, { n: 'branch', role: S, part: 'graph' }),
+        shell(g.ring(6, 6, NODE) + g.ring(6, 18, NODE), { n: 'nodes', role: P, part: 'graph' }),
+        node(g, 18, 6, 'n3')
+      ];
+    },
+    // A branch is merged: it is drawn from its node down into the main line.
+    fx: [{ t: 'draw', on: ['branch'] }, { t: 'keys', on: ['n3'], o: [18, 6], s: [0.6, 1.1], ms: 320 }]
+  },
+  'git-merge-conflict': {
+    label: '合并冲突', key: 'square',
+    plan: '主体：左上的叉号（冲突）和右下的节点（圆环），叉号按方形参考线缩小到 6；辅助：从叉号右边折下到节点的合并线，和叉号下方的主线',
+    weights: { [P]: 0.55, [S]: 0.45 },
+    draw(g) {
+      const r = rim(g), k = 2.5 - g.h * 0.5;
+      return [
+        line(g.seg(6, 12.5, 6, 21 - g.h), { n: 'main', role: S }),
+        line(`M12 6H15A3 3 0 0 1 18 9V${n(18 - r)}`, { n: 'req', role: S, part: 'graph' }),
+        node(g, 18, 18, 'node'),
+        line(g.seg(6 - k, 6 - k, 6 + k, 6 + k) + g.seg(6 + k, 6 - k, 6 - k, 6 + k), { n: 'x', role: P })
+      ];
+    },
+    // A conflict: the merge line runs down to the node and the cross is written over the source.
+    fx: [{ t: 'draw', on: ['req'] }, { t: 'draw', on: ['x'] }]
+  },
+  logs: {
+    label: '日志', key: 'square',
+    plan: '主体：三行记录的正文（长线）；辅助：每行前面的时间和级别（两个实心点，六个点作为一组，比正文轻）',
+    weights: { [P]: 0.6, [S]: 0.4 },
+    draw(g) {
+      const ys = [4, 12, 20];
+      return [
+        solid(ys.map((y) => g.dot(4.5, y, 0.8) + g.dot(8.5, y, 0.8)).join(''), { n: 'marks', role: S }),
+        ...ys.map((y, i) => line(g.span(12, y, 21, y), { n: `l${i}`, role: P }))
+      ];
+    },
+    // New lines are written to the log, one after another.
+    fx: { t: 'draw', on: ['l0', 'l1', 'l2'], stagger: 140 }
+  },
+  lambda: {
+    label: 'Lambda', key: 'portrait',
+    light: [], // one letter
+    plan: '主体：字母 λ（从左上的钩向右下的长笔画，和从中间斜向左下的短腿）',
+    weights: { [P]: 1 },
+    draw(g) {
+      return [
+        line('M5 3H6.5Q8.7 3 9.6 5.1L15.4 18.9Q16.3 21 18.5 21H19', { n: 'stroke', role: P, part: 'l' }),
+        line(g.seg(12.1, 11, 6, 21), { n: 'leg', role: P, part: 'l' })
+      ];
+    },
+    // The letter is written: the long stroke first, then the leg.
+    fx: { t: 'draw', on: ['stroke', 'leg'], stagger: 220 }
+  },
+  'axis-3d': {
+    label: '三维坐标轴', key: 'square', nudge: [1, -1],
+    plan: '主体：竖轴和横轴（L 形，转角圆）；辅助：从原点斜向右上的纵深轴（三段虚线）。L 形的分量在左下，整体向右上移 1',
+    weights: { [P]: 0.8, [S]: 0.2 },
+    draw(g) {
+      return [
+        line('M5 3V17A2 2 0 0 0 7 19H21', { n: 'axes', role: P }),
+        ...[[9, 15], [12.8, 11.2], [16.6, 7.4]].map(([x, y], i) => line(g.seg(x, y, x + 1, y - 1), { n: `d${i}`, role: S }))
+      ];
+    },
+    // The axes are drawn out from the origin, then the depth axis comes forward dash by dash.
+    fx: [{ t: 'draw', on: ['axes'] }, { t: 'keys', on: [['d0'], ['d1'], ['d2']], by: true, stagger: 120, a: [0.15, 1], ms: 320 }]
+  },
+  'scale-3d': {
+    label: '三维缩放', key: 'live', nudge: [1, -1],
+    plan: '主体：L 形的两条轴和从原点斜出的一条轴；辅助：两条轴末端的拖动手柄（小圆环，比轴略轻）。L 形的分量在左下，整体向右上移 1',
+    weights: { [P]: 0.55, [S]: 0.45 },
+    draw(g) {
+      return [
+        line('M6 9.5V16A2 2 0 0 0 8 18H14.5M6.6 17.4L12 12', { n: 'axes', role: P }),
+        line(g.ring(6, 4, 2.75), { n: 'ha', role: S }),
+        line(g.ring(20, 18, 2.75), { n: 'hb', role: S })
+      ];
+    },
+    // Scaling: the two handles are pulled in toward the origin and the axes shorten with them.
+    fx: [
+      { t: 'keys', on: ['axes'], o: [6, 18], gx: [0.82], gy: [0.82], ms: 380 },
+      { t: 'keys', on: ['ha'], y: [1.53], ms: 380 },
+      { t: 'keys', on: ['hb'], x: [-1.53], ms: 380 }
+    ]
+  },
+  'search-code': {
+    label: '代码搜索', key: 'square',
+    light: ['code'],
+    plan: '主体：镜片里的一对尖括号 <>；辅助：放大镜（与搜索同形，镜片放大到半径 8，给括号留位置）。括号离镜片至少 1.5，两只之间也留出间距',
+    weights: { [P]: 0.2, [S]: 0.8 },
+    draw(g, ctx) {
+      // the brackets fit in the lens with clear space round them; the gap between them widens with
+      // the stroke (in the fill a stroke and a half, so the ink between them keeps its width)
+      const R = 8, c = 11, k = (R - g.h) / Math.SQRT2, m = R - g.s - g.clear - g.h;
+      const gap = Math.max(3.5, (ctx?.variant === 'fill' ? 1.75 : 1.5) * g.s + 0.5), w = m - gap / 2, a = Math.min(2.5, 0.72 * m);
+      return [
+        shell(g.ring(c, c, R), { n: 'lens', role: S }),
+        line(g.seg(c + k, c + k, 21 - g.h, 21 - g.h), { n: 'handle', role: S }),
+        line(g.pl([[c - gap / 2, c - a], [c - gap / 2 - w, c], [c - gap / 2, c + a]]) + g.pl([[c + gap / 2, c - a], [c + gap / 2 + w, c], [c + gap / 2, c + a]]), { n: 'code', role: P, on: 'lens' })
+      ];
+    },
+    // Searching, as search: the magnifier circles once.
+    fx: { t: 'orbit', on: 'all', R: 0.9 }
+  },
   //NEW
 };
 
@@ -713,17 +907,51 @@ function foldClear(L, g, { x, y, R }) {
   });
 }
 
+// globe-code, fill: the equator and the two meridians stop a stroke clear of the badge's notch, so
+// none of them leaves a wedge of ink against it.
+function globeClear(L, g, notch) {
+  const lim = notch.R + g.h + g.s + g.h;
+  return clearNotch(['equator'])(L, g, notch).map((l) => {
+    if (l.n !== 'west' && l.n !== 'east') return l;
+    const k = l.n === 'east' ? 1 : -1, [, w, R] = l.d.match(/A([\d.]+) ([\d.]+)/).map(Number), at = (t) => [12 + k * w * Math.sin(t), 12 - R * Math.cos(t)];
+    let t = Math.PI; while (t > 0 && Math.hypot(at(t)[0] - notch.x, at(t)[1] - notch.y) < lim) t -= 0.01;
+    const [x, y] = at(t);
+    return { ...l, d: `M12 ${n(12 - R)}A${n(w)} ${n(R)} 0 0 ${k > 0 ? 1 : 0} ${n(x)} ${n(y)}`, ends: 'keep' };
+  });
+}
+
 // Variants made by rule (kit.mjs) of the icons above.
 export default {
   ...SET,
-  'bug-off': off({ ...slash(SET.bug, { label: '调试关闭' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'bug', { t: 'keys', on: ['head', 'legs', 'body', 'seam'], o: [12, 14], s: [0.88], ms: 240 }),
-  'database-plus': { ...notched(badge(canPts,  'plus', { label: '添加数据库' }), noMid), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
-  'database-minus': { ...notched(badge(canPts,  'minus', { label: '移除数据库' }), noMid), fx: { t: 'keys', on: ['badge'], oBadge: true, sx: [0.2], ms: 260 } },
-  'database-check': { ...notched(badge(canPts,  'check', { label: '数据库已连接' }), noMid), fx: { t: 'draw', on: ['badge'] } },
-  'layers-plus': { ...notched(badge(SET.layers, 'plus', { label: '添加图层' }), foldClear), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
+  // the middle and lower legs on the right lie under the slash: only scraps of them would be
+  // left, so they are left out
+  'bug-off': off({ ...slash(lineFix(SET.bug, (L) => L.map((l) => (l.n === 'legs' ? { ...l, d: l.d.match(/M[^M]*/g).filter((_, i) => i !== 3 && i !== 5).join('') } : l))), { label: '调试关闭' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'bug', { t: 'keys', on: ['head', 'legs', 'body', 'seam'], o: [12, 14], s: [0.88], ms: 240 }),
+  'database-plus': { ...tidy(notched(badge(canPts,  'plus', { label: '添加数据库' }), noMid)), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
+  'database-minus': { ...tidy(notched(badge(canPts,  'minus', { label: '移除数据库' }), noMid)), fx: { t: 'draw', on: ['badge'] } },
+  'database-check': { ...tidy(notched(badge(canPts,  'check', { label: '数据库已连接' }), noMid)), fx: { t: 'draw', on: ['badge'] } },
+  'layers-plus': { ...tidy(notched(badge(SET.layers, 'plus', { label: '添加图层' }), foldClear)), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
   'webhook-off': off({ ...slash(SET.webhook, { label: '网络钩子关闭' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'webhook', { t: 'keys', on: ['h0', 'h1', 'h2'], o: [12, 12.8], s: [0.9], ms: 240 }),
-  'bot-off': off({ ...slash(SET.bot, { label: '机器人关闭' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'bot', { t: 'keys', on: ['eyes'], o: [12, 14], sy: [0.1], ms: 260 }),
-  'database-x': { ...notched(badge(canPts, 'x', { label: '删除数据库' }), noMid), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
-  'layers-minus': { ...notched(badge(SET.layers, 'minus', { label: '移除图层' }), foldClear), fx: { t: 'keys', on: ['badge'], oBadge: true, sx: [0.2], ms: 260 } },
+  // the right eye lies along the slash: only a sliver of it would show, so it is left out; the left
+  // eye starts lower as the stroke grows, so it keeps clear of the slash
+  'bot-off': off({ ...slash(lineFix(SET.bot, (L, g) => L.map((l) => (l.n === 'eyes' ? { ...l, d: g.seg(9, 13 + Math.max(0, Math.SQRT2 * (g.s + clearOf(g.s)) - 4 + 0.05), 9, 15) } : l))), { label: '机器人关闭' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'bot', { t: 'keys', on: ['eyes'], o: [12, 14], sy: [0.1], ms: 260 }),
+  'database-x': { ...tidy(notched(badge(canPts, 'x', { label: '删除数据库' }), noMid)), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
+  'layers-minus': { ...tidy(notched(badge(SET.layers, 'minus', { label: '移除图层' }), foldClear)), fx: { t: 'draw', on: ['badge'] } },
+  // A bug with a play mark: the program is run under the debugger.
+  'bug-play': { ...tidy(notched(markBadge(SET.bug, playMark, { label: '调试运行' }), clearNotch(['legs', 'seam']))), fx: { t: 'wiggle', on: ['head', 'legs', 'body', 'seam'], o: [12, 14], deg: 8, hz: 3.4 } },
+  // A database with a circling arrow: a backup is made.
+  'database-backup': { ...tidy(notched(markBadge(canPts, (g, x, y) => {
+    const r = 3 - g.h, a1 = 200, e = [x + r * Math.cos(a1 * Math.PI / 180), y + r * Math.sin(a1 * Math.PI / 180)], k = 1.6;
+    // the head points the way the arc travels (clockwise) into its tip, along the chord over its
+    // last 2 units (on so small an arc the tangent at the very tip turns too far), its two arms at
+    // 45° either side of that direction
+    const b0 = a1 * Math.PI / 180 - 2 / r, q = [x + r * Math.cos(b0), y + r * Math.sin(b0)], L = Math.hypot(e[0] - q[0], e[1] - q[1]);
+    const t = [(e[0] - q[0]) / L, (e[1] - q[1]) / L];
+    const arm = (q) => { const c = Math.cos(q), sn = Math.sin(q); return [e[0] - k * (t[0] * c - t[1] * sn), e[1] - k * (t[0] * sn + t[1] * c)]; };
+    return line(g.arc(x, y, r, -70, a1) + g.pl([arm(Math.PI / 4), e, arm(-Math.PI / 4)]));
+  }, { label: '数据库备份' }), noMid)), fx: { t: 'rotate', on: ['badge'], deg: 360, oBadge: true } },
+  // A database with a bolt: it is sped up.
+  'database-zap': { ...tidy(notched(markBadge(canPts, boltMark, { label: '数据库加速' }), noMid)), fx: { t: 'wiggle', on: ['badge'], oBadge: true, deg: 14, hz: 4 } },
+  // A globe with a code mark: the code of a web page. The globe turns as globe does.
+  'globe-code': { ...eastToEquator(tidy(notched(markBadge({ name: 'globe', key: 'circle', label: '地球', light: ['west', 'east', 'equator', 'back'], draw: globeParts }, (g, x, y) => line(g.pl([[x - 1.75, y - 2.25], [x - 3 - g.h * 0.3, y], [x - 1.75, y + 2.25]]) + g.pl([[x + 1.75, y - 2.25], [x + 3 + g.h * 0.3, y], [x + 1.75, y + 2.25]])), { label: '网页代码' }), globeClear))), fx: globeTurn, allow: { poke: '经线转到球的边缘时与赤道的端点重合，是立体转动的一部分，不是穿出' } },
   //VAR
 };

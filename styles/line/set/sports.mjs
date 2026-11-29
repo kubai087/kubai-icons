@@ -3,6 +3,9 @@
 // To draw: trophy medal target dumbbell dice soccer-ball basketball whistle
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
 
+// How far the basketball's middle seam is flattened at rest: opened out by this, it lies on the rim.
+const SPIN = 200;
+
 const set = {
   trophy: {
     anchor: 'base',
@@ -188,7 +191,9 @@ Object.assign(set, {
     plan: '主体：球（圆）；辅助：左右两条弧形缝线；细节：缝线上的针脚（短线；面性中不画，镂空放不下）',
     weights: { [P]: 0.59, [S]: 0.21, [D]: 0.2 },
     draw(g, ctx) {
-      const stitch = (sg) => [-4, 0, 4].map((dy) => { const y = 12 + dy, x = -1 + Math.sqrt(9.5 ** 2 - dy * dy), X = (v) => (sg < 0 ? v : 24 - v); return g.seg(X(x - 1.25), y, X(x + 1.25), y); }).join('');
+      // each stitch runs clearly past both sides of its seam, at every weight
+      const e = Math.max(1.25, g.h + 0.15);
+      const stitch = (sg) => [-4, 0, 4].map((dy) => { const y = 12 + dy, x = -1 + Math.sqrt(9.5 ** 2 - dy * dy), X = (v) => (sg < 0 ? v : 24 - v); return g.seg(X(x - e), y, X(x + e), y); }).join('');
       return [
         shell(g.ring(12, 12, 10), { n: 'ball', role: P }),
         ...ballSeams(g, ctx, [sideSeam(g, -1, 9.5, -1), sideSeam(g, -1, 9.5, 1)]),
@@ -273,17 +278,19 @@ Object.assign(set, {
   },
   'boxing-glove': {
     label: '拳击手套', key: 'portrait',
-    plan: '主体：拳套（上圆下方）；辅助：左侧的拇指（弧线）和下面的护腕（与拳套隔开）',
-    weights: { [P]: 0.6, [S]: 0.4 },
+    ends: 'out',
+    plan: '主体：拳套（一个轮廓：圆顶的拳头，左侧连着拇指，下沿的一道缝把拇指和拳头分开，缝在拇指顶下面结束）；辅助：下面的护腕（与拳套隔开）',
+    weights: { [P]: 0.65, [S]: 0.35 },
     draw(g) {
+      const { h } = g, top = Math.ceil(14 + h + g.clear);
       return [
-        line('M7 9A2 2 0 0 0 7 13', { n: 'thumb', role: S }),
-        shell(g.box(6, 2, 14, 13, [6, 6, 4, 3]), { n: 'fist', role: P }),
-        shell(g.box(8, 17, 10, 5, 1.5), { n: 'cuff', role: S })
+        shell(g.polygon([[8, 3], [19, 3], [19, 14], [5, 14], [5, 8], [8, 8]], [5, 5, 2.5, 1.5, 2, 0.5]), { n: 'fist', role: P }),
+        line(g.seg(8, 14, 8, 11), { n: 'seam', role: P, on: 'fist' }),
+        shell(g.box(8, top, 11, 22 - top, 1.5), { n: 'cuff', role: S })
       ];
     },
     // 出拳: a quick jab forward and back
-    fx: { t: 'keys', on: 'all', y: [-1.5, 0.4], s: [1.05, 1], o: [12, 12], ms: 260 }
+    fx: { t: 'keys', on: 'all', y: [-1, 0.4], s: [1.05, 1], o: [12, 12], ms: 260 }
   },
   'golf-flag': {
     anchor: 'base',
@@ -298,8 +305,8 @@ Object.assign(set, {
         shell(g.polygon([[11, 3 + h], [20 - h, 6.5], [11, 10]], [0.5, 1.2, 0.5]), { n: 'flag', role: P })
       ];
     },
-    // 进洞: the flag flutters
-    fx: { t: 'keys', on: ['flag'], o: [11, 6.5], sx: [0.84, 1.05, 0.96] }
+    // 进洞: the flag flutters about the pole, its path reshaped so the stroke keeps its width
+    fx: { t: 'keys', on: ['flag'], o: [11, 6.5], gx: [0.84, 1.05, 0.96] }
   },
   skateboard: {
     label: '滑板', key: 'landscape', fit: 'x',
@@ -353,14 +360,15 @@ Object.assign(set, {
   },
   dartboard: {
     label: '飞镖靶', key: 'live',
-    plan: '主体：靶面（圆环）；辅助：内圈和从右上插进靶心的飞镖（压在靶面前面，留出间隙）；细节：靶心（实心圆点，大半被飞镖挡住）',
+    plan: '主体：靶面（圆环）；辅助：内圈和从右上插进靶心的飞镖（压在靶面前面，留出间隙）；细节：靶心（实心圆点，大半被飞镖挡住；线性中飞镖的间隙只留下它的一小条，不画）',
     weights: { [P]: 0.58, [S]: 0.4, [D]: 0.02 },
     draw(g, ctx) {
       const { h } = g, c = [11, 13];
       return [
         (ctx?.variant === 'fill' ? line : shell)(g.ring(...c, 9), { n: 'board', role: P }),
         shell(g.ring(...c, 4.5), { n: 'inner', role: S }),
-        solid(g.dot(...c, 0.9), { n: 'eye', role: D }),
+        // the line variants: the dart's clear band would leave only a sliver of the eye
+        ...(ctx?.variant === 'fill' ? [solid(g.dot(...c, 0.9), { n: 'eye', role: D })] : []),
         line(g.seg(12, 12, 20, 4) + g.seg(20, 4, 20, 2 + h) + g.seg(20, 4, 22 - h, 4), { n: 'dart', role: S, gap: true })
       ];
     },
@@ -382,8 +390,9 @@ Object.assign(set, {
       ];
     },
     allow: { keyline: '两个手柄在两侧，比纵向参考线各宽出 1' },
-    // 跳绳: the rope swings over
-    fx: { t: 'keys', on: ['rope'], o: [12, 15], sy: [-0.6, 1], ms: 420 }
+    // 跳绳: the rope swings over the handles and back, its path reshaped about the handle line
+    // so the stroke keeps its width as it passes flat
+    fx: { t: 'keys', on: ['rope'], o: [12, 15], gy: [-0.6, 1], ms: 420 }
   },
   'running-shoe': {
     label: '跑鞋', key: 'landscape', fit: 'x',
@@ -402,5 +411,37 @@ Object.assign(set, {
     fx: { t: 'keys', on: 'all', o: [20, 19], r: [-10, 2], ms: 340 }
   }
 });
+
+// --- New icons ------------------------------------------------------------------------------
+
+const deg = (a) => (a * Math.PI) / 180;
+const p2 = (q) => `${n(q[0])} ${n(q[1])}`;
+/** A drop: a circle (outer radius R round c) and the two lines tangent to it from the tip t (centre line), as nature's. */
+function drop(g, c, R, t) {
+  const r = R - g.h, dx = c[0] - t[0], dy = c[1] - t[1], Dd = Math.hypot(dx, dy), phi = Math.atan2(-dy, -dx), b = Math.acos(r / Dd);
+  const at = (a) => [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)];
+  return `M${p2(t)}L${p2(at(phi + b))}A${n(r)} ${n(r)} 0 1 1 ${p2(at(phi - b))}Z`;
+}
+// A leaf or blade: two arcs between A and B bowing out by sag (centre line), as nature's.
+const lensBy = (A, B, sag) => {
+  const L = Math.hypot(B[0] - A[0], B[1] - A[1]), rho = (L * L / 4 + sag * sag) / (2 * sag);
+  return `M${p2(A)}A${n(rho)} ${n(rho)} 0 0 1 ${p2(B)}A${n(rho)} ${n(rho)} 0 0 1 ${p2(A)}Z`;
+};
+// Chess pieces share one stand: a body that flares from the neck (nl..nr at height yc) down to
+// a wide base, x 5..19 and y 18..22, as one closed outline by its centre line (from the neck's
+// right end round to its left end, so a piece can add its own top).
+const stand = (g, yc, nl = 10, nr = 14) => {
+  const { h } = g;
+  return [[nr, yc], [nr + 1.6, 18], [19 - h, 18], [19 - h, 22 - h], [5 + h, 22 - h], [5 + h, 18], [nl - 1.6, 18], [nl, yc]];
+};
+// A solid diamond (a playing card's suit) about (cx, cy), turned by rot degrees.
+const diamond = (g, cx, cy, w, hh, rot) => {
+  const a = deg(rot), P = [[0, -hh], [w, 0], [0, hh], [-w, 0]].map(([x, y]) => [cx + x * Math.cos(a) - y * Math.sin(a), cy + x * Math.sin(a) + y * Math.cos(a)]);
+  return g.polygon(P, [0.4, 0.3, 0.4, 0.3]);
+};
+
+Object.assign(set, {});
+
+
 
 export default set;

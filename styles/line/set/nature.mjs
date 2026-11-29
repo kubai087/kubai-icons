@@ -2,6 +2,7 @@
 // nature: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: leaf sprout tree tree-pine flower mountain flame waves planet paw cat dog bird fish butterfly
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
+import { hit } from './commerce.mjs';
 
 const p2 = (q) => `${n(q[0])} ${n(q[1])}`;
 const deg = (a) => (a * Math.PI) / 180;
@@ -69,20 +70,20 @@ function scallop(g, cx, cy, count, d, R, a0 = -90) {
 const PEAKS = (yb) => [[2.6, yb], [8.8, 3.3], [13, 11.2], [16.2, 7.3], [21.4, yb]];
 // x on the straight line from p to q at height y.
 const xAt = (p, q, y) => p[0] + ((q[0] - p[0]) * (y - p[1])) / (q[1] - p[1]);
-export default {
+const set = {
   leaf: {
     label: '叶子', key: 'square',
     ends: 'in',
     plan: '主体：叶片（方形的两个对角取大圆角，另两个角是叶尖和叶柄）；辅助：叶柄（斜线，伸出叶片）；细节：主脉（叶柄在叶片里的延长）',
     weights: { [P]: 0.72, [S]: 0.08, [D]: 0.2 },
     draw(g) {
-      // the stem and the vein are one straight line, split at the leaf's corner so the fill
-      // variant can knock the vein out of the blade
-      const { h } = g, c = 6 + h * 0.7;
+      // the stem and the vein are one straight line, split where it crosses the centre line of
+      // the leaf's corner, so the fill variant can knock the vein out of the blade
+      const { h } = g, blade = g.box(6, 3, 15, 15, [7, 1, 7, 1]), c = hit(blade, [14.5, 9.5], [3, 21]);
       return [
-        shell(g.box(6, 3, 15, 15, [7, 1, 7, 1]), { n: 'blade', role: P }),
-        line(g.seg(3 + h * 0.7, 21 - h * 0.7, c, 24 - c), { n: 'stem', role: S }),
-        line(g.seg(c, 24 - c, 14.5, 9.5), { n: 'vein', role: D, on: 'blade' })
+        shell(blade, { n: 'blade', role: P }),
+        line(g.seg(3 + h * 0.7, 21 - h * 0.7, ...c), { n: 'stem', role: S }),
+        line(g.seg(...c, 14.5, 9.5), { n: 'vein', role: D, on: 'blade' })
       ];
     },
     // 叶子: the leaf sways on its stem
@@ -198,6 +199,12 @@ export default {
     draw(g, ctx) {
       // a flat ring, so the planet shows above and below where it crosses
       const { h } = g, rx = 10.5 - h, ry = 3.5 - h * 0.5, rot = -18;
+      // A meridian, hidden at rest: drawn upright on the western limb and tilted with the ring's
+      // axis; it comes round the sphere as the planet turns (globe-stand)
+      const meridian = (g) => {
+        const r = 7.5 - g.h;
+        return line(`M12 ${n(12 - r)}A${n(r)} ${n(r)} 0 0 0 12 ${n(12 + r)}`, { n: 'meridian', role: S, on: 'planet', ghost: true, tf: `rotate(${rot} 12 12)` });
+      };
       if (ctx?.variant === 'fill') {
         // Fill (GUIDE.md §4.1): a dark ring with a clear band either side would take about six
         // units out of the planet and leave a sliver under it. Across the planet the front of the
@@ -207,17 +214,38 @@ export default {
         return [
           shell(g.ring(12, 12, 7.5), { n: 'planet', role: P }),
           ...ellipseOutside(12, 12, rx, ry, rot, 7.5 - h - 0.5 * g.s).map((d, i) => line(d, { n: i ? 'back' : 'ring-out', role: S, part: 'ring' })),
+          meridian(g),
           line(halfEllipse(12, 12, rx, ry, rot, 0), { n: 'front', role: S, part: 'ring', on: 'planet' })
         ];
       }
+      // Of the back of the ring only its two ends show beside the planet. An end shorter than a
+      // stroke and a half would read as a hook on the ring's tip: the back then starts behind the
+      // planet, and the front alone ends at the tip.
+      const a = deg(rot), at = (t) => [12 + rx * Math.cos(deg(t)) * Math.cos(a) - ry * Math.sin(deg(t)) * Math.sin(a), 12 + rx * Math.cos(deg(t)) * Math.sin(a) + ry * Math.sin(deg(t)) * Math.cos(a)];
+      // (the planet's clear band reaches 7.5 + g from its centre; a line ending behind it stops a
+      // little further in, so its round end does not show)
+      const r = (t) => Math.hypot(at(t)[0] - 12, at(t)[1] - 12);
+      const end = (t0, dir) => {
+        let k = 0, len = 0;
+        while (k < 90 && r(t0 + dir * k) > 7.5 + g.g) { len += Math.hypot(at(t0 + dir * (k + 1))[0] - at(t0 + dir * k)[0], at(t0 + dir * (k + 1))[1] - at(t0 + dir * k)[1]); k++; }
+        if (len >= 1.5 * g.s) return 0;
+        while (k < 90 && r(t0 + dir * k) > 7.5 + g.g - g.h - 0.25) k++;
+        return k;
+      };
+      const t0 = 180 + end(180, 1), t1 = 360 - end(360, -1);
+      const back = `M${p2(at(t0))}A${n(rx)} ${n(ry)} ${n(rot)} ${t1 - t0 > 180 ? 1 : 0} 1 ${p2(at(t1))}`;
       return [
-        line(halfEllipse(12, 12, rx, ry, rot, 180), { n: 'back', role: S, part: 'ring' }),
+        line(t0 === 180 && t1 === 360 ? halfEllipse(12, 12, rx, ry, rot, 180) : back, { n: 'back', role: S, part: 'ring' }),
         shell(g.ring(12, 12, 7.5), { n: 'planet', role: P, occ: true }),
+        meridian(g),
         line(halfEllipse(12, 12, rx, ry, rot, 0), { n: 'front', role: S, part: 'ring', gap: true })
       ];
     },
-    light: ['back', 'front'],
-    fx: { t: 'wiggle', on: 'all', o: [12, 12], deg: 9, hz: 1.8 }
+    light: ['back', 'front', 'meridian'],
+    // 自转: the sphere and its ring stay still; a meridian comes round from the western limb,
+    // crosses the face under the front of the ring and goes behind the eastern limb, so each cycle
+    // ends as it began (globe, GUIDE.md §5.1)
+    fx: { t: 'turn', on: ['meridian'], at: [-90], step: 180, ms: 1300, o: [12, 12], edge: [66, 90], fill: { edge: [38, 54] } }
   },
   paw: {
     allow: { optical: '掌垫在下、四个趾印分开排在上方，按掌垫定位' },
@@ -259,10 +287,13 @@ export default {
       // filled, the ears move apart by d at heavy weights, so a stroke of the head stays
       // between their clear bands, and they cut its lower corners less sharply
       const d = ctx?.variant === 'fill' ? Math.max(0, (3 * g.s - 6.5) / 2) : 0;
+      // outline: the ears' tips move apart as the stroke grows, so the head's top between their
+      // clear bands stays a real piece of it
+      const t = ctx?.variant === 'fill' ? d : Math.max(0, (g.s - 1.5) * 0.8);
       return [
         shell(g.box(5, 3, 14, 18, [5.5, 5.5, 6, 6]), { n: 'head', role: P }),
-        shell(drop(g, [5.3 - d, 12.6], 2.7, [8 - d, 4.4]), { n: 'ear1', role: P, occ: true }),
-        shell(drop(g, [18.7 + d, 12.6], 2.7, [16 + d, 4.4]), { n: 'ear2', role: P, occ: true }),
+        shell(drop(g, [5.3 - d, 12.6], 2.7, [8 - t, 4.4]), { n: 'ear1', role: P, occ: true }),
+        shell(drop(g, [18.7 + d, 12.6], 2.7, [16 + t, 4.4]), { n: 'ear2', role: P, occ: true }),
         // Filled, the face between the ears' clear bands is about 4.5 wide at eye height: eye holes
         // would run into the bands. The fill keeps the ears and the nose, which carry the dog.
         ...(ctx?.variant === 'fill' ? [] : [
@@ -324,8 +355,9 @@ export default {
       ];
     },
     light: [],
-    // 振翅: the wings beat
-    fx: { t: 'keys', on: ['w1', 'w2', 'w3', 'w4'], o: [12, 13], sx: [0.55, 1, 0.65, 1], ms: 560 }
+    // 振翅: the wings fold up toward the body and open again, twice, about the body's axis; their
+    // paths are reshaped, so the strokes keep their width (GUIDE.md §5.1)
+    fx: { t: 'keys', on: ['w1', 'w2', 'w3', 'w4'], o: [12, 13], gx: [0.3, 1, 0.5, 1], ms: 560 }
   },
   'flower-tulip': {
     anchor: 'base',
@@ -373,7 +405,7 @@ export default {
       ];
     },
     light: [],
-    // 四叶草: the clover turns a quarter of a turn on its stem
+    // 四叶草: the clover sways on its stem, swinging about the stem's end
     fx: { t: 'wiggle', on: 'all', o: [20, 20], deg: 8, hz: 2.2 }
   },
   cactus: {
@@ -426,8 +458,8 @@ export default {
         line(frond([7, 7], [5, 12.5]) + frond([17, 7], [19, 12.5]), { n: 'low', role: P })
       ];
     },
-    // 棕榈树: the fronds sway in the sea breeze
-    fx: [{ t: 'wiggle', on: ['top', 'low'], o: [12, 7], deg: 7, hz: 2 }, { t: 'wiggle', on: ['trunk'], o: [15, 22], deg: 2, hz: 2 }]
+    // 棕榈树: the fronds sway in the sea breeze about the trunk's top, which stays where they meet
+    fx: { t: 'wiggle', on: ['top', 'low'], o: [12, 7], deg: 7, hz: 2 }
   },
   trees: {
     anchor: 'base',
@@ -631,3 +663,34 @@ export default {
     fx: { t: 'draw', on: ['row', 'col1', 'col2'], stagger: 90 }
   }
 };
+
+// --- New icons ------------------------------------------------------------------------------
+
+// A solid drop of the given outer size (drop() is by centre line).
+const dropSolid = (c, R, t) => drop({ h: 0 }, c, R, t);
+// Small wave line by its centre line: arcs of width w, starting with a crest.
+function ripple(x0, y, w, count, a = 1.2) {
+  const rr = (w * w / 4 + a * a) / (2 * a);
+  let d = `M${n(x0)} ${n(y)}`;
+  for (let i = 0; i < count; i++) d += `A${n(rr)} ${n(rr)} 0 0 ${i % 2 ? 0 : 1} ${n(x0 + (i + 1) * w)} ${n(y)}`;
+  return d;
+}
+
+/**
+ * A bent tube by its centre line: the spine sp(t) for t from 0 to 1 and its outer half-width
+ * w(t), closed with round ends (a worm's body, a squirrel's tail).
+ */
+function tube(g, sp, w, N = 40) {
+  const nm = (t) => { const a = sp(Math.max(0, t - 0.002)), b = sp(Math.min(1, t + 0.002)), L = Math.hypot(b[0] - a[0], b[1] - a[1]); return [-(b[1] - a[1]) / L, (b[0] - a[0]) / L]; };
+  const side = (k) => Array.from({ length: N + 1 }, (_, i) => { const t = i / N, p = sp(t), q = nm(t), r = w(t) - g.h; return [p[0] + k * r * q[0], p[1] + k * r * q[1]]; });
+  // half a circle round the end at t, from the side k = from to the other
+  const cap = (t, from) => Array.from({ length: 9 }, (_, i) => {
+    const p = sp(t), q = nm(t), r = w(t) - g.h, a = (Math.PI * (i + 1)) / 10, c = Math.cos(a), s = Math.sin(a), f = from * (t ? 1 : -1);
+    return [p[0] + r * (from * q[0] * c + f * q[1] * s), p[1] + r * (from * q[1] * c - f * q[0] * s)];
+  });
+  return g.pl([...side(1), ...cap(1, 1), ...side(-1).reverse(), ...cap(0, -1)], true);
+}
+
+Object.assign(set, {});
+
+export default set;

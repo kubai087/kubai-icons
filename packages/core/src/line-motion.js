@@ -154,9 +154,14 @@ export const EFFECTS = {
         const home = key === 'a' && p.ghost ? 0 : rest, pts = [home, ...v], last = v[v.length - 1];
         if (t <= 0) { out[key] = home; continue; }
         if (t < go) {
-          // out to the first key, then key to key
-          const seg = go / v.length, j = Math.min(v.length - 1, Math.floor(t / seg)), u = (t - j * seg) / seg;
-          out[key] = pts[j] + (pts[j + 1] - pts[j]) * (j === 0 ? easeOut(u) : inOut(u));
+          // out to the first key, then key to key; keys that keep moving the same way are one
+          // stretch, so the motion runs through them and slows only where it turns or holds
+          const seg = go / v.length, way = (q) => Math.sign(pts[q + 1] - pts[q]);
+          let a = Math.min(v.length - 1, Math.floor(t / seg)), b = a + 1;
+          const d = way(a);
+          if (d) { while (a > 0 && way(a - 1) === d) a--; while (b < v.length && way(b) === d) b++; }
+          const u = (t - a * seg) / ((b - a) * seg);
+          out[key] = pts[a] + (pts[b] - pts[a]) * (a === 0 ? easeOut(u) : inOut(u));
         } else out[key] = key === 'a' ? last + (home - last) * easeOut((t - go) / (HOME * 600)) : rest + (last - rest) * settle((t - go) / 1000);
       }
       return out;

@@ -1,4 +1,4 @@
-import { defineIcon, rr, f } from '../packages/core/src/kit.js';
+import { defineIcon, rr, f, clamp01, wave } from '../packages/core/src/kit.js';
 import { rig, pose } from './_tools-dev.js';
 
 // Head ring and its open jaw, drawn level and turned to the diagonal.
@@ -11,10 +11,15 @@ export default defineIcon({
   zh: '扳手',
   category: 'tools',
   tags: ['spanner', 'repair', 'fix', 'maintenance', '维修'],
-  // An open-end wrench; on hover it turns about the nut held in its jaw.
+  // An open-end wrench; on hover it turns clockwise about the nut held in its jaw, tightening
+  // it, with a small overshoot and settle.
   svg: (u) => rig(u, 'w', [{ d: HANDLE, fill: u.loS }, { d: HEAD, fill: u.upS }]),
-  target: (h) => ({ a: h ? -24 : 0 }),
+  target: (h) => ({ o: h ? 1 : 0 }),
   draw(p, E) {
-    pose(E, 'w', 2, `rotate(-45 15.5 12.5) rotate(${f(p.a)} 24.4 12.5)`);
+    const a = wave(clamp01(p.o), (t) => {
+      const c = Math.min(1, t / 0.55), u = Math.max(0, (t - 0.35) / 0.65);
+      return 24 * c * c * (3 - 2 * c) + 5 * Math.sin(Math.PI * u) * (1 - u);
+    });
+    pose(E, 'w', 2, `rotate(-45 15.5 12.5) rotate(${f(a)} 24.4 12.5)`);
   }
 });

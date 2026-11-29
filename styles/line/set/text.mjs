@@ -4,6 +4,7 @@
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
 import { slash } from '../kit.mjs';
 import { off, offFill } from '../variants.mjs';
+import { tidied } from '../tidy.mjs';
 
 // Text-formatting icons (align, indent, ordered and checked lists) share one grid: four rows on
 // whole pixels, 5 apart; a long line fills the square (3..21) and a short one is 10 long. Lists
@@ -58,8 +59,8 @@ const set = {
         line(g.pl([Pt([-2.5, -dv]), Pt([-2.5, dv])]), { n: 'band', role: D, on: 'eraser' })
       ];
     },
-    // 擦: the eraser rubs back and forth along the paper
-    fx: { t: 'keys', on: ['eraser', 'band'], x: [-1.2, 1, -0.8, 0.5] }
+    // 擦: the eraser rocks back and forth on its corner, which stays on the paper's end
+    fx: { t: 'keys', on: ['eraser', 'band'], o: [8.064, 20.2], r: [-6, 5, -3, 1.5] }
   },
   highlighter: {
     anchor: 'base',
@@ -365,7 +366,7 @@ const DIGIT = {
   1: (g, dx = 0) => `M${15.5 + dx} 12.5L${18 + dx} 10V20`,
   2: (g, y0 = 10, y1 = 20) => g.arc(17.5, y0 + 2.5, 2.5, 180, 360) + `L15 ${y1}H20`,
   3: () => `M15.15 11.64A2.5 2.5 0 1 1 17.5 15A2.5 2.5 0 1 1 15.15 18.36`,
-  4: () => `M15 10V16H20M19 10V20`,
+  4: () => `M15 10V16H20M20 10V20`,
   5: () => `M20 10H15V14H17A3 3 0 0 1 17 20H15`,
   6: (g) => `M19.5 10A7.5 7.5 0 0 0 15 17.5` + g.circ(17.5, 17.5, 2.5)
 };
@@ -385,8 +386,8 @@ const letterA = (g, x0, x1, top, base, barY) => {
 // Lower-case a: a ring of outer radius R and its stem down the right side.
 const letterLowA = (g, cx, cy, R) => g.circ(cx, cy, R - g.h) + g.seg(cx + R - g.h, cy - R + g.h, cx + R - g.h, cy + R - g.h);
 // Pilcrow by centre line: a bowl of radius r hangs left of the stem x0 from the top bar; a second
-// stem at x1; both stems run from top down to bottom.
-const pilcrowPath = (g, x0, x1, top, bottom, r) => `M${n(x1 + 1)} ${n(top)}H${n(x0 - r)}A${n(r)} ${n(r)} 0 0 0 ${n(x0 - r)} ${n(top + 2 * r)}H${n(x0)}` + g.seg(x0, top, x0, bottom) + g.seg(x1, top, x1, bottom);
+// stem at x1, the bar ending on its top; both stems run from top down to bottom.
+const pilcrowPath = (g, x0, x1, top, bottom, r) => `M${n(x1)} ${n(top)}H${n(x0 - r)}A${n(r)} ${n(r)} 0 0 0 ${n(x0 - r)} ${n(top + 2 * r)}H${n(x0)}` + g.seg(x0, top, x0, bottom) + g.seg(x1, top, x1, bottom);
 const pilcrowArea = (x0, x1, top, r) => `M${n(x0)} ${n(top)}H${n(x0 - r)}A${n(r)} ${n(r)} 0 0 0 ${n(x0 - r)} ${n(top + 2 * r)}H${n(x0)}Z`;
 // Pilcrow with an arrow under it for the writing direction (dir 1 right, -1 left).
 // The fill variant fills the bowl, so no island of ink is left inside it.
@@ -788,7 +789,7 @@ Object.assign(more, {
     allow: { sliver: '铅笔的间隙以 45° 切过方框的两边，切口两侧是斜角；不是夹出来的碎块' }
   },
   'list-plus': listMark('添加到列表', '加号', (g) => g.span(13, 12, 21, 12) + g.span(17, 8, 17, 16), { t: 'rotate', on: ['mark'], deg: 90, o: [17, 12] }),
-  'list-minus': listMark('从列表移除', '减号', (g) => g.span(13, 12, 21, 12), { t: 'keys', on: ['mark'], o: [17, 12], sx: [0.5], ms: 260 }, 0.2, { optical: '减号只有一横，字线在左侧占多数' }),
+  'list-minus': listMark('从列表移除', '减号', (g) => g.span(13, 12, 21, 12), { t: 'draw', on: ['mark'] }, 0.2, { optical: '减号只有一横，字线在左侧占多数' }),
   'list-x': listMark('清空列表', '叉号', (g) => { const k = 3.4 - g.h; return g.seg(17 - k, 12 - k, 17 + k, 12 + k) + g.seg(17 + k, 12 - k, 17 - k, 12 + k); }, { t: 'rotate', on: ['mark'], deg: 90, o: [17, 12] }, 0.32, { keyline: '叉号是两条斜线，比加号小一圈，不顶到方框' }),
   'list-check': listMark('列表已完成', '对勾', (g) => g.pl([[13.5 + g.h, 12.3], [16, 14.8 - g.h / 2], [21 - g.h, 9.8 + g.h / 2]]), { t: 'draw', on: ['mark'] }, 0.24),
   'list-todo': {
@@ -812,7 +813,8 @@ Object.assign(more, {
     draw(g) {
       return [
         line(g.span(3, 4, 21, 4) + g.span(12, 12, 21, 12) + g.span(12, 20, 21, 20), { n: 'rows', role: P }),
-        line(`M5 4V10A2 2 0 0 0 7 12H9M5 10V18A2 2 0 0 0 7 20H9`, { n: 'tree', role: S })
+        // the trunk hangs from the parent row's left end
+        line(`M${n(3 + g.h)} 4V10A2 2 0 0 0 ${n(5 + g.h)} 12H9M${n(3 + g.h)} 10V18A2 2 0 0 0 ${n(5 + g.h)} 20H9`, { n: 'tree', role: S })
       ];
     },
     light: ['tree'],
@@ -870,19 +872,136 @@ Object.assign(more, {
     plan: '主体：框里的字母 T（容器加符号，墨少但层级最高）；辅助：方框',
     weights: { [P]: 0.24, [S]: 0.76 },
     draw(g) {
-      return [shell(g.box(3, 3, 18, 18, 4.5), { n: 'box', role: S }), line(g.seg(8, 8, 16, 8) + g.seg(12, 8, 12, 16), { n: 'T', role: P, on: 'box' })];
+      // the T's bar and stem are separate layers, written one after the other
+      return [shell(g.box(3, 3, 18, 18, 4.5), { n: 'box', role: S }), line(g.seg(8, 8, 16, 8), { n: 'bar', role: P, on: 'box', part: 'T' }), line(g.seg(12, 8, 12, 16), { n: 'stem', role: P, on: 'box', part: 'T' })];
     },
-    fx: { t: 'draw', on: ['T'] }
+    fx: { t: 'draw', on: ['bar', 'stem'], stagger: 170 }
   },
   'arrow-down-a-z': sortAZ(true, '按字母升序'),
   'arrow-down-z-a': sortAZ(false, '按字母降序')
+});
+
+// The speech bubble of message-square (communication.mjs), for a bubble with a mark in it.
+const bubble = (g) => shell(g.box(2, 4, 20, 16, [4.5, 4.5, 4.5, 1]), { n: 'bubble', role: P });
+// Upper-case Z by centre line: top bar, diagonal, base bar.
+const letterZ = (g, x0, x1, top, base) => g.pl([[x0, top], [x1, top], [x0, base], [x1, base]]);
+Object.assign(more, {
+  ligature: {
+    label: '连字', key: 'square', fit: 'y',
+    plan: '主体：fi 连字（f 的竖和顶部弯钩连成一笔，弯钩伸到 i 的上方代替 i 的点；f 的横、i 的竖和两个底部短横），与其他字母同一字高',
+    weights: { [P]: 1 },
+    draw(g) {
+      const [t, b] = CAP, r = 4, a = (-30 * Math.PI) / 180;
+      return [
+        line(`M8 ${b}V${t + r}A${r} ${r} 0 0 1 ${n(12 + r * Math.cos(a))} ${n(t + r + r * Math.sin(a))}` + g.seg(6, b, 10, b), { n: 'f', role: P }),
+        line(g.seg(5.5, 11, 10, 11), { n: 'bar', role: P }),
+        line(`M14.5 11H16V${b}` + g.seg(14, b, 18.5, b), { n: 'i', role: P })
+      ];
+    },
+    // 连字: the two letters are written stroke by stroke, f first, then its bar, then the i
+    fx: { t: 'draw', on: ['f', 'bar', 'i'], stagger: 120 },
+  },
+  'line-squiggle': {
+    label: '波浪线', key: 'square', fit: 'x',
+    plan: '主体：一条横向的波浪线（两个整波，起伏 ±2.5）',
+    weights: { [P]: 1 },
+    draw() { return [line('M4 12Q6 7 8 12T12 12T16 12T20 12', { n: 'wave', role: P })]; },
+    // 波浪线: the wavy line is drawn from left to right
+    fx: { t: 'draw', on: ['wave'] }
+  },
+  'line-style': {
+    nudge: [0, 1],
+    label: '线型', key: 'square',
+    plan: '主体：三种线型上下排开：实线、虚线（三段）、点线（五个与线同粗的圆点）。实线在上、点线墨少，三行整体下移 1 让重心居中',
+    weights: { [P]: 1 },
+    draw(g) {
+      const { h } = g;
+      return [
+        line(g.span(3, 5, 21, 5), { n: 'r0', role: P, vc: 0 }),
+        line(g.span(3, 13, 7, 13) + g.span(10, 13, 14, 13) + g.span(17, 13, 21, 13), { n: 'r1', role: P, vc: 1 }),
+        solid([4, 8, 12, 16, 20].map((x) => g.circ(x, 21, h)).join(''), { n: 'r2', role: P, vc: 2 })
+      ];
+    },
+    // 选线型: the three styles are picked one after another
+    fx: { t: 'variable', on: ['r0', 'r1', 'r2'], mode: 'iterative', step: 200 },
+  },
+  'stroke-width': {
+    label: '线宽', key: 'square',
+    plan: '主体：三条由细到粗的横线：最上一条是线宽，下面两条是 1.5 倍、2.5 倍线宽的实心长条（不到 3 个线宽，按第 2.3 节用实心）',
+    weights: { [P]: 1 },
+    draw(g) {
+      const { s } = g, m = 1.5 * s, k = 2.5 * s, gap = (18 - s - m - k) / 2, y1 = 3 + s + gap;
+      return [
+        line(g.span(3, 3 + g.h, 21, 3 + g.h), { n: 'w0', role: P }),
+        solid(g.area(3, y1, 18, m, m / 2), { n: 'w1', role: P }),
+        solid(g.area(3, 21 - k, 18, k, k / 2), { n: 'w2', role: P })
+      ];
+    },
+    // 线宽: each line is drawn again from the left edge, the thin one first
+    fx: { t: 'keys', on: ['w0', 'w1', 'w2'], by: true, stagger: 90, o: [3, 12], gx: [0.15, 1], ms: 360 }
+  },
+  section: {
+    label: '章节符', key: 'square', fit: 'y',
+    plan: '主体：章节符 §（上下两个 S 形，中间交叠成一个椭圆圈），与其他字母同一字高',
+    weights: { [P]: 1 },
+    draw() {
+      return [
+        line('M16 6.4A4 2.4 0 0 0 8 6.4C8 9.6 16 8.8 16 12A4 2.4 0 1 1 8 12', { n: 'upper', role: P }),
+        line('M8 17.6A4 2.4 0 0 0 16 17.6C16 14.4 8 15.2 8 12A4 2.4 0 1 1 16 12', { n: 'lower', role: P })
+      ];
+    },
+    // 章节符: the mark is written, the upper S and then the lower one
+    fx: { t: 'draw', on: ['upper', 'lower'], stagger: 200 },
+  },
+  'type-outline': {
+    nudge: [0, 1],
+    label: '空心字', key: 'square',
+    plan: '主体：空心的字母 T（横和竖连成一个闭合轮廓，与字体同一字高）。横在上、重心偏高，整体下移 1',
+    weights: { [P]: 1 },
+    draw(g) {
+      const { h } = g, y = 11 + h, xl = 8 + h, xr = 16 - h;
+      return [shell(g.polygon([[3 + h, 4 + h], [21 - h, 4 + h], [21 - h, y], [xr, y], [xr, 22 - h], [xl, 22 - h], [xl, y], [3 + h, y]],
+        [2 - h * 0.5, 2 - h * 0.5, 1.5 - h * 0.5, 0, 1.5 - h * 0.5, 1.5 - h * 0.5, 0, 1.5 - h * 0.5]), { n: 'T', role: P })];
+    },
+    // 空心字: the outline of the letter is traced round
+    fx: { t: 'draw', on: ['T'] },
+  },
+  letters: {
+    label: '字母', key: 'square', fit: 'x',
+    plan: '主体：大写 A 和 Z（字母表的首尾两个字母，同一字高和基线），表示字母',
+    weights: { [P]: 1 },
+    draw(g) {
+      return [
+        line(letterA(g, 4, 10, 5, 19, 15), { n: 'A', role: P }),
+        line(letterZ(g, 14, 20, 5, 19), { n: 'Z', role: P })
+      ];
+    },
+    // 字母: the letters hop one after the other
+    fx: { t: 'bounce', on: [['A'], ['Z']], by: true, o: [12, 20], amp: 1 }
+  },
+  'message-square-quote': {
+    label: '引用回复', key: 'landscape',
+    plan: '主体：对话框（与留言相同）；细节：框里的两个前引号（与引用同形，缩小：实心圆点和从左侧向上弯的尾巴）',
+    weights: { [P]: 0.78, [D]: 0.22 },
+    draw(g) {
+      // each mark is a small 6: a solid dot and a tail rising from its left side (quote, drawn small)
+      const r = 1.1 * g.dr, cy = 13.5, R = 4;
+      const mark = (cx, i) => [
+        solid(g.circ(cx, cy, r), { n: `d${i}`, role: D, on: 'bubble', part: `q${i}` }),
+        line(g.arc(cx - r + g.h + R, cy, R, 180, 238), { n: `t${i}`, role: D, on: 'bubble', part: `q${i}` })
+      ];
+      return [bubble(g), ...mark(8.75, 0), ...mark(15.25, 1)];
+    },
+    // 引用: the two quote marks hop in turn, as in quote
+    fx: { t: 'bounce', on: [['d0', 't0'], ['d1', 't1']], by: true, o: [12, 15.5], amp: 1 }
+  }
 });
 
 // Variants made by rule (GUIDE.md §4.4) of icons drawn in this file.
 const named = (k) => ({ ...(set[k] ?? more[k]), name: k });
 const SLASH_CUT = '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块';
 const variants = {
-  'pen-off': off({ ...offFill(slash(named('pen'), { label: '禁止编辑' })), allow: { ...set.pen.allow, sliver: SLASH_CUT } }, 'pen', { t: 'keys', on: ['barrel', 'nib', 'slit'], o: [12, 21], s: [0.88], ms: 240 }),
+  'pen-off': off({ ...offFill(slash(named('pen'), { label: '禁止编辑' })), allow: { ...set.pen.allow, sliver: SLASH_CUT } }, 'pen', { t: 'keys', on: ['barrel', 'nib', 'slit'], o: [12, 21], s: [0.88], ms: 240 })
 };
 
-export default { ...set, ...more, ...variants };
+export default tidied({ ...set, ...more, ...variants });

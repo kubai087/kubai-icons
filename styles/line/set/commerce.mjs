@@ -4,6 +4,24 @@
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
 import { clearOf, gapOf, slash, badge, enclose } from '../kit.mjs';
 import { off, offFill, notched } from '../variants.mjs';
+import { tidy } from '../tidy.mjs';
+import { flatten } from '../ends.mjs';
+
+/**
+ * Where a line from p toward q (and on past q) first meets the centre line of the path d: the
+ * end of a line placed on a rounded corner or a curved edge of the stroke it ends on.
+ */
+export function hit(d, p, q) {
+  const ux = q[0] - p[0], uy = q[1] - p[1];
+  let best = q, bt = Infinity;
+  for (const P of flatten(d)) for (let k = 1; k < P.length; k++) {
+    const [ax, ay] = P[k - 1], ex = P[k][0] - ax, ey = P[k][1] - ay, den = ux * ey - uy * ex;
+    if (Math.abs(den) < 1e-12) continue;
+    const t = ((ax - p[0]) * ey - (ay - p[1]) * ex) / den, v = ((ax - p[0]) * uy - (ay - p[1]) * ux) / den;
+    if (t > 1e-9 && v >= 0 && v <= 1 && t < bt) { bt = t; best = [p[0] + ux * t, p[1] + uy * t]; }
+  }
+  return best;
+}
 
 // A price tag whose outer square is x0..x0+S, y0..y0+S: square corner with the hole at the top
 // left, the body running down to the right (centre line of the outline).
@@ -120,6 +138,27 @@ function seal(g, R = 10) {
   return g.polygon(pts, pts.map((_, i) => (i % 2 ? 1.6 : 2)));
 }
 
+// The letters A and D of ad, centre lines, in the box of hd's letters H and D (media.mjs): the A
+// as wide as the H, its crossbar low so the counter stays open, the D as hd's. In the fill they
+// are knock-outs sized as hd's (the A a little wider below the heaviest weights), the A one solid
+// shape with a straight notch between its legs: a counter above the crossbar would leave a
+// scrap of ink between two knock-outs.
+function adLetters(g, fill) {
+  const { s, h } = g, e = Math.max(0, s - 2);
+  if (!fill) {
+    const t = 8.5 + e, b = 24 - t, rx = 3 - e, yc = Math.floor(b - Math.max(2, s));
+    const at = (y) => 2 * ((y - t) / (b - t));
+    return `M7 ${n(b)}L9 ${n(t)}L11 ${n(b)}M${n(9 - at(yc))} ${n(yc)}H${n(9 + at(yc))}` + `M14 ${n(t)}H14.5A${n(rx)} ${n(12 - t)} 0 0 1 14.5 ${n(b)}H14Z`;
+  }
+  const c = Math.max(2, 0.75 * s + 0.1), gap = 0.75 * s + 0.1, Hh = 7, rx = s > 2 ? 2.5 : 3, rc = 0.8 * s;
+  const ca = c + Math.max(0, 1 - 2 * e), wA = ca + 2 * s, wD = s + rc + rx, x0 = 12 - (wA + gap + wD) / 2;
+  const a = x0 + h, bb = a + ca + s, d = bb + s + gap, t = 12 - Hh / 2, u = 12 + Hh / 2;
+  // the A as one solid knock-out: outer edges half a stroke out from the centre lines, a notch
+  // of ink between the legs below where the crossbar would be, more than a stroke wide
+  const xl = a - h, xr = bb + h, top = t - h, bot = u + h, m = (xl + xr) / 2, wn = 0.8 * s + 0.2, yn = bot - 0.3 * (bot - top);
+  const A = g.polygon([[xl, bot], [m, top], [xr, bot], [m + wn / 2, bot], [m + wn / 2, yn], [m - wn / 2, yn], [m - wn / 2, bot]], [0.5, 0.8, 0.5, 0, 0, 0, 0]);
+  return { A, D: g.rr(d, t, rc + rx, Hh, [rc, rx, rx, rc]) };
+}
 // The shopping cart and the shopping bag of icons.mjs, as bases for the variants drawn here
 // (icons.mjs keeps the icons themselves).
 const CART = {
@@ -165,7 +204,23 @@ function inset(pts, h) {
     return [x1 + dx1 * t, y1 + dy1 * t];
   });
 }
-const SLASHED = { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' };
+// Any simple polygon given by its outer edge, moved in by h to its centre line: each edge moves
+// in along its normal (by the winding of the points) and meets its neighbours.
+function inward(pts, h) {
+  const N = pts.length, A = pts.reduce((a, p, i) => { const q = pts[(i + 1) % N]; return a + p[0] * q[1] - q[0] * p[1]; }, 0), k = A > 0 ? 1 : -1;
+  const E = pts.map((p, i) => {
+    const q = pts[(i + 1) % N], L = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    return [p[0] - ((q[1] - p[1]) / L) * k * h, p[1] + ((q[0] - p[0]) / L) * k * h, q[0] - p[0], q[1] - p[1]];
+  });
+  return E.map((e, i) => {
+    const [x1, y1, dx1, dy1] = E[(i - 1 + N) % N], [x2, y2, dx2, dy2] = e, den = dx1 * dy2 - dy1 * dx2;
+    if (Math.abs(den) < 1e-9) return [x2, y2];
+    const t = ((x2 - x1) * dy2 - (y2 - y1) * dx2) / den;
+    return [x1 + dx1 * t, y1 + dy1 * t];
+  });
+}
+
+const SLASHED = { sliver:'斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' };
 const plus = { t: 'rotate', on: ['badge'], deg: 90, oBadge: true }, drawBadge = { t: 'draw', on: ['badge'] };
 
 const COMMERCE = {
@@ -210,8 +265,9 @@ const COMMERCE = {
         solid(`M9 ${n(yb + g.s)}V${n(dy)}A3 3 0 0 1 15 ${n(dy)}V${n(yb + g.s)}Z`, { n: 'door', role: D, on: 'body', only: 'fill' })
       ];
     },
-    // 开门营业：遮阳篷向下展开再收回
-    fx: { t: 'keys', on: ['awning'], o: [12, 3], sy: [0.78, 1.06] }
+    // Open for business: the awning folds up about its top edge and lets down again; its height
+    // narrows with the fold while the stroke keeps its width (GUIDE.md §5.1).
+    fx: { t: 'keys', on: ['awning'], o: [12, 3], gy: [0.78, 1.06] }
   },
   package: {
     label: '包裹', key: 'square',
@@ -221,7 +277,9 @@ const COMMERCE = {
     draw(g, ctx) {
       const { h } = g, xl = 3 + h, xr = 21 - h, yt = 3.7, yb = 20.3, d = (yb - yt) / 4, cy = yt + 2 * d;
       const box = shell(g.polygon([[12, yt], [xr, yt + d], [xr, yb - d], [12, yb], [xl, yb - d], [xl, yt + d]], [1.4, 1.2, 1.2, 1.4, 1.2, 1.2]), { n: 'box', role: P });
-      if (ctx?.variant !== 'fill') return [box, line(g.pl([[xl, yt + d], [12, cy], [xr, yt + d]]) + g.seg(12, cy, 12, yb), { n: 'edges', role: S, on: 'box' })];
+      // outline: the edges end on the rounded corners' centre line, not at the sharp vertices
+      const [L, R, B] = [[xl, yt + d], [xr, yt + d], [12, yb]].map((q) => hit(box.d, [12, cy], q));
+      if (ctx?.variant !== 'fill') return [box, line(g.pl([L, [12, cy], R]) + g.seg(12, cy, ...B), { n: 'edges', role: S, on: 'box' })];
       // fill: the edges stop one stroke short of the corners (ends: 'in'; cut out through a
       // corner they would leave sharp slivers on both sides); the upright edge is a line of its
       // own so each of the three ends can move
@@ -320,12 +378,14 @@ const COMMERCE = {
     plan: '主体：猪身；辅助：鼻子、耳朵和两条腿；细节：投币口',
     weights: { [P]: 0.6, [S]: 0.3, [D]: 0.1 },
     draw(g) {
-      const { h } = g;
+      const { h } = g, body = g.box(3, 5, 15, 13, 5), x = 18 - h;
+      // the snout and the legs end on the body's centre line
+      const leg = (x) => g.seg(...hit(body, [x, 20 - h], [x, 12]), x, 20 - h);
       return [
         line(g.pl([[6.2, 7], [7.4, 3.6 + h], [10.6, 6.2]]), { n: 'ear', role: S }),
-        line(`M17 10H${n(22 - h)}V14H17`, { n: 'snout', role: S }),
-        line(g.seg(7, 16, 7, 20 - h) + g.seg(13, 16, 13, 20 - h), { n: 'legs', role: S }),
-        shell(g.box(3, 5, 15, 13, 5), { n: 'body', role: P }),
+        line(`M${n(x)} 10H${n(22 - h)}V14H${n(x)}`, { n: 'snout', role: S }),
+        line(leg(7) + leg(13), { n: 'legs', role: S }),
+        shell(body, { n: 'body', role: P }),
         line(g.seg(9, 10, 12, 10), { n: 'slot', role: D, on: 'body' })
       ];
     },
@@ -470,7 +530,8 @@ const COMMERCE = {
     draw(g) {
       const { h } = g;
       return [
-        line(g.pl([[6.5, 4.5 + h], [12, 12.5], [17.5, 4.5 + h]]) + g.seg(12, 12.5, 12, 20.5 - h), { n: 'y', role: P }),
+        // the stem starts on the upper bar's centre line, under the arms' meeting point
+        line(g.pl([[6.5, 4.5 + h], [12, 12.5], [17.5, 4.5 + h]]) + g.seg(12, 13, 12, 20.5 - h), { n: 'y', role: P }),
         line(g.seg(8, 13, 16, 13) + g.seg(8, 17, 16, 17), { n: 'bars', role: P })
       ];
     },
@@ -494,20 +555,22 @@ const COMMERCE = {
   },
   briefcase: {
     anchor: 'base',
-    label: '公文包', key: 'landscape',
+    label: '公文包', key: 'square',
     ends: 'out',
-    plan: '主体：箱体；辅助：提手；细节：中间一道接缝',
+    plan: '主体：箱体（18×14，高接近宽的八成，不压扁）；辅助：提手；细节：箱盖下沿的一道接缝',
     weights: { [P]: 0.64, [S]: 0.11, [D]: 0.25 },
     draw(g) {
       const { h } = g;
       return [
-        line(`M9 8V6.5A1.5 1.5 0 0 1 10.5 ${n(4 + h)}H13.5A1.5 1.5 0 0 1 15 6.5V8`, { n: 'handle', role: S }),
-        shell(g.box(2, 7, 20, 13, 3.5), { n: 'case', role: P }),
-        line(g.seg(2 + h, 13, 22 - h, 13), { n: 'seam', role: D, on: 'case' })
+        // the handle's legs end on the case's top centre line
+        line(`M9 ${n(7 + h)}V6A1.5 1.5 0 0 1 10.5 ${n(3 + h)}H13.5A1.5 1.5 0 0 1 15 6V${n(7 + h)}`, { n: 'handle', role: S }),
+        shell(g.box(3, 7, 18, 14, 3.5), { n: 'case', role: P }),
+        line(g.seg(3 + h, 13, 21 - h, 13), { n: 'seam', role: D, on: 'case' })
       ];
     },
-    fx: { t: 'wiggle', on: 'all', o: [12, 4], deg: 7, hz: 2.4 }
+    fx: { t: 'wiggle', on: 'all', o: [12, 3], deg: 7, hz: 2.4 }
   },
+
   landmark: {
     anchor: 'base',
     label: '银行', key: 'square',
@@ -517,12 +580,12 @@ const COMMERCE = {
       const { h } = g, yr = 9, yb = 21 - h;
       return [
         shell(g.polygon([[3.6 + h, yr], [12, 3 + h * 0.6], [20.4 - h, yr]], [0.9, 1.6, 0.9]), { n: 'roof', role: P }),
-        line([6, 10, 14, 18].map((x) => g.seg(x, yr, x, yb)).join(''), { n: 'cols', role: S }),
+        ...[6, 10, 14, 18].map((x, i) => line(g.seg(x, yb, x, yr), { n: `c${i}`, role: S })),
         line(g.span(3, yb, 21, yb), { n: 'base', role: P })
       ];
     },
-    // 柱子从底座立起来
-    fx: { t: 'keys', on: ['cols'], o: [12, 20], sy: [0.35, 1.04] }
+    // The building is one whole: it makes a small hop and lands back on its base.
+    fx: { t: 'bounce', on: 'all', o: [12, 22], amp: 1 }
   },
   percent: {
     label: '百分比', key: 'square',
@@ -603,10 +666,12 @@ const COMMERCE = {
     plan: '主体：字母 W 和两条横笔。字高 16，W 比其他字形宽',
     weights: { [P]: 1 },
     draw(g) {
-      const { h } = g;
+      // The bars run past the W's outer strokes: their ends sit a full stroke beyond the outer
+      // edge of the W's first stroke where the upper bar crosses it, at every weight.
+      const { h, s } = g, dy = 16 - g.s, k = Math.hypot(3.5, dy) / dy, x = 5 + (3.5 * (10 - 4 - h)) / dy - (h + s) * k;
       return [
         line(g.pl([[5, 4 + h], [8.5, 20 - h], [12, 8], [15.5, 20 - h], [19, 4 + h]]), { n: 'w', role: P }),
-        line(g.seg(4 + h, 10, 20 - h, 10) + g.seg(4 + h, 14, 20 - h, 14), { n: 'bars', role: P })
+        line(g.seg(x, 10, 24 - x, 10) + g.seg(x, 14, 24 - x, 14), { n: 'bars', role: P })
       ];
     },
     fx: { t: 'draw', on: ['w', 'bars'] },
@@ -741,7 +806,7 @@ const COMMERCE = {
         line(g.seg(x, 8.5, x, 13.5), { n: 'handle', role: D, on: 'body' })
       ];
     },
-    // 转动把手开门
+    // The handle turns a quarter to unlock the door and springs back.
     fx: { t: 'keys', on: ['handle'], o: [16, 11], r: [90, 80], ms: 420 }
   },
   'gift-card': {
@@ -787,12 +852,18 @@ const COMMERCE = {
     draw(g) {
       const { h } = g, pan = (x) => line(g.pl([[x - 3, 13], [x, 6], [x + 3, 13]]) + `M${n(x - 3)} 13A3 3 0 0 0 ${n(x + 3)} 13Z`, { n: `pan${x}`, role: S });
       return [
-        line(g.seg(6, 6, 18, 6) + g.seg(12, 6, 12, 21 - h) + g.span(7, 21 - h, 17, 21 - h), { n: 'stand', role: P }),
+        line(g.seg(12, 6, 12, 21 - h) + g.span(7, 21 - h, 17, 21 - h), { n: 'stand', role: P }),
+        line(g.seg(6, 6, 18, 6), { n: 'beam', role: P }),
         pan(6), pan(18)
       ];
     },
-    // 称重：两只秤盘一上一下，再回到平衡
-    fx: [{ t: 'keys', on: ['pan6'], y: [1.2, -0.4], ms: 420 }, { t: 'keys', on: ['pan18'], y: [-1.2, 0.4], ms: 420 }]
+    // Weighing: the beam tips about the top of the post and settles level; each pan stays upright
+    // and moves with the end it hangs from (6 · sin 7° ≈ 0.73), left down and right up.
+    fx: [
+      { t: 'keys', on: ['beam'], o: [12, 6], r: [-7, 3, 0], ms: 620 },
+      { t: 'keys', on: ['pan6'], y: [0.73, -0.31, 0], ms: 620 },
+      { t: 'keys', on: ['pan18'], y: [-0.73, 0.31, 0], ms: 620 }
+    ]
   }
 };
 
@@ -806,6 +877,23 @@ const card = (mark, label) => notched(badge(COMMERCE['credit-card'], mark, { lab
   const sy = y - R + 2.5 + g.h;
   return { ...l, d: g.seg(2 + g.h, sy, 22 - g.h, sy) };
 }));
+// The card with a badge, line variants: the badge's cut ends the card's right side a little past
+// the stripe, where it would show as a nub under the stripe's end; it ends on the stripe instead.
+const cardSide = (v) => ({
+  ...v,
+  draw(g, ctx) {
+    const L = v.draw(g, ctx), stripe = L.find((l) => l.n === 'stripe');
+    if (ctx?.variant === 'fill' || !stripe) return L;
+    const xr = 22 - g.h, [, , , sx, sy] = stripe.d.match(/M([\d.]+) ([\d.]+)L([\d.]+) ([\d.]+)/).map(Number);
+    return L.map((l) => {
+      if (l.n !== 'card' || Math.abs(sx - xr) > 1e-3) return l;
+      const m = l.d.match(/([\d.]+) ([\d.]+)$/);
+      if (!m || Math.abs(+m[1] - xr) > 1e-3 || +m[2] <= sy || +m[2] - sy > g.s) return l;
+      // the last segment runs down the right side: end it at the stripe's height
+      return { ...l, d: l.d.replace(/([\d.]+) ([\d.]+)$/, `${n(xr)} ${n(sy)}`) };
+    });
+  }
+});
 // The yuan inside a circle, fill: it keeps its lower bar, so no scrap of ink is left between the
 // bars and the arms.
 const yuan = { ...COMMERCE['currency-yuan'], draw: (g, ctx) => COMMERCE['currency-yuan'].draw(g, ctx).map((l) => (ctx?.variant === 'fill' && l.n === 'bars' ? { ...l, d: g.seg(8, 17, 16, 17) } : l)) };
@@ -813,18 +901,88 @@ const yuan = { ...COMMERCE['currency-yuan'], draw: (g, ctx) => COMMERCE['currenc
 // the fill keeps the heading line only (as file-x in icons.mjs).
 const invoice = (mark, label) => notched(badge(COMMERCE.invoice, mark, { label, drop: ['l3'] }), (L) => L.filter((l) => l.n !== 'l2'));
 
+// Clothing and accessories, then the shop counter, packing and money.
+const WEAR = {
+  ad: {
+    label: '广告', key: 'landscape',
+    light: ['a1', 'a2', 'd'],
+    plan: '主体：框里的字母 AD（说明含义，与高清的字母同高同宽）；辅助：画框（与高清、字幕相同）。容器加符号，字母是关键部件，墨少但层级最高',
+    weights: { [P]: 0.4, [S]: 0.6 },
+    draw(g, ctx) {
+      // each stroke of the letters is its own layer, in writing order: the A's legs, its bar, the
+      // D (the fill's A is one solid knock-out, so it has no separate bar)
+      const fill = ctx?.variant === 'fill';
+      const L = fill
+        ? ((F) => [solid(F.A, { n: 'a1', role: P, on: 'frame', part: 'letters' }), line(F.D, { n: 'd', role: P, on: 'frame', part: 'letters' })])(adLetters(g, true))
+        : adLetters(g, false).split(/(?=M)/).map((p, i) => line(p, { n: ['a1', 'a2', 'd'][i], role: P, on: 'frame', part: 'letters' }));
+      return [shell(g.box(2, 4, 20, 16, 4), { n: 'frame', role: S }), ...L];
+    },
+    // The letters are written in stroke by stroke (as hd).
+    fx: { t: 'draw', on: ['a1', 'a2', 'd'], stagger: 200 }
+  },
+  'wallet-cards': {
+    label: '卡包', key: 'square',
+    ends: 'out',
+    plan: '主体：卡包（方形的圆角方块，不压扁）；辅助：上部插着的卡片的上沿（一条横线）和卡位的口（中间下凹的横线），两条线都接到卡包两侧。两条横线贯穿整个宽度，墨量约占四成',
+    weights: { [P]: 0.6, [S]: 0.4 },
+    draw(g) {
+      const { h } = g, xl = 3 + h, xr = 21 - h;
+      return [
+        shell(g.box(3, 3, 18, 18, 3.5), { n: 'body', role: P }),
+        line(g.seg(xl, 8, xr, 8), { n: 'card', role: S, on: 'body' }),
+        // the pocket's mouth dips in the middle, where a thumb pulls a card out
+        line(`M${n(xl)} 13H8.5C10 13 10.5 15 12 15C13.5 15 14 13 15.5 13H${n(xr)}`, { n: 'pocket', role: S, on: 'body' })
+      ];
+    },
+    // A card is pulled up out of the pocket and slides back in.
+    fx: { t: 'keys', on: ['card'], y: [-2, 0.2], ms: 340 }
+  },
+  'briefcase-business': {
+    anchor: 'base',
+    label: '商务公文包', key: 'square',
+    ends: 'out',
+    plan: '主体：箱体和提手（同公文包，提手是箱子的一部分）；细节：接缝和接缝上的锁扣（线框的小圆角矩形，接缝从两侧连到锁扣上）',
+    weights: { [P]: 0.7, [D]: 0.3 },
+    draw(g, ctx) {
+      // The latch sits on the seam and grows a little with the stroke, so it stays open and clear
+      // of the case's top and bottom at every weight. In the line variants the seam runs from the
+      // case's sides to the latch's sides; in the fill it is cut through whole.
+      const { h, s } = g, H = 2.5 + 1.25 * s, y0 = 13.5 - H / 2;
+      const L = COMMERCE.briefcase.draw(g, ctx).map((l) => (l.n === 'seam' && ctx?.variant !== 'fill' ? { ...l, d: g.seg(3 + h, 13, 9 + h, 13) + g.seg(15 - h, 13, 21 - h, 13) } : l.n === 'handle' ? { ...l, role: P } : l));
+      return [...L, shell(g.box(9, y0, 6, H, 1.5), { n: 'latch', role: D, on: 'case' })];
+    },
+    // The case is carried by its handle and swings, as the briefcase does.
+    fx: { t: 'wiggle', on: 'all', o: [12, 3], deg: 7, hz: 2.4 }
+  },
+  'currency-lira': {
+    nudge: [1, -1],
+    label: '里拉', key: 'portrait', fit: 'y',
+    plan: '主体：竖笔（下端向右弯起成碗）和两条斜着穿过竖笔的短横（土耳其里拉 ₺）。与美元同一套字形：字高 16。分量在左下，整体向右上移 1',
+    weights: { [P]: 1 },
+    draw(g) {
+      return [
+        line('M10 3V19H11.5A6.5 6.5 0 0 0 18 12.5', { n: 'l', role: P }),
+        line(g.seg(6.5, 11, 14, 8) + g.seg(6.5, 15, 14, 12), { n: 'bars', role: P })
+      ];
+    },
+    // The sign is written on, the stem and bowl and then the two bars.
+    fx: { t: 'draw', on: ['l', 'bars'] },
+    allow: { keyline: '字高 16，与美元的 S 同高；字形本身窄，宽 12.5' }
+  }};
+
 export default {
   ...COMMERCE,
-  'shopping-cart-plus': { ...cart('plus', '加入购物车'), fx: plus },
-  'shopping-cart-minus': { ...cart('minus', '移出购物车'), fx: drawBadge },
-  'shopping-cart-check': { ...cart('check', '已加入购物车'), fx: drawBadge },
-  'shopping-bag-plus': { ...notched(badge(BAG, 'plus', { label: '加入购物袋' })), fx: plus },
-  'shopping-bag-check': { ...notched(badge(BAG, 'check', { label: '已购买' })), fx: drawBadge },
-  'invoice-check': { ...invoice('check', '已付款'), fx: drawBadge },
-  'invoice-x': { ...invoice('x', '作废发票'), fx: plus },
-  'credit-card-plus': { ...card('plus', '添加银行卡'), fx: plus },
-  'credit-card-check': { ...card('check', '支付成功'), fx: drawBadge },
-  'credit-card-x': { ...card('x', '支付失败'), fx: plus },
+  'shopping-cart-plus': { ...tidy(cart('plus', '加入购物车')), fx: plus },
+  'shopping-cart-minus': { ...tidy(cart('minus', '移出购物车')), fx: drawBadge },
+  'shopping-cart-check': { ...tidy(cart('check', '已加入购物车')), fx: drawBadge },
+  'shopping-bag-plus': { ...tidy(notched(badge(BAG, 'plus', { label: '加入购物袋' }))), fx: plus },
+  'shopping-bag-check': { ...tidy(notched(badge(BAG, 'check', { label: '已购买' }))), fx: drawBadge },
+  'invoice-check': { ...tidy(invoice('check', '已付款')), fx: drawBadge },
+  'invoice-x': { ...tidy(invoice('x', '作废发票')), fx: plus },
+  'credit-card-plus': { ...tidy(card('plus', '添加银行卡')), fx: plus },
+  'credit-card-check': { ...cardSide(tidy(card('check', '支付成功'))), fx: drawBadge },
+  'credit-card-x': { ...cardSide(tidy(card('x', '支付失败'))), fx: plus },
   'credit-card-off': off({ ...offFill(slash(noNumber, { label: '停用银行卡' })), allow: SLASHED }, 'credit-card', { t: 'keys', on: ['card', 'stripe'], o: [12, 12], s: [0.92], ms: 240 }),
-  'circle-yuan': { ...enclose(yuan, 'circle', { label: '人民币（圆形）', k: 0.63 }), allow: { sliver: '两条斜笔在中线相交，夹角内侧是字形本身的细处，不是镂空切出来的' }, fx: { t: 'draw', on: ['y', 'bars'] } }
+  'circle-yuan': { ...enclose(yuan, 'circle', { label: '人民币（圆形）', k: 0.63 }), allow: { sliver: '两条斜笔在中线相交，夹角内侧是字形本身的细处，不是镂空切出来的' }, fx: { t: 'draw', on: ['y', 'bars'] } },
+  ...WEAR
 };

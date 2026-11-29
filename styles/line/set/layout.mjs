@@ -2,6 +2,7 @@
 // layout: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: app-window kanban layout-dashboard columns rows grid sidebar panel-bottom list-view gallery-view
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
+import { tidied } from '../tidy.mjs';
 
 // One window frame for the whole family: the landscape key shape with the corner of image, mail
 // and inbox (4). Dividers sit on whole pixels at the same places in every icon:
@@ -170,12 +171,106 @@ function stack3(front, label) {
       const mid = front ? shell(g.box(8, 8, 8, 8, 2), { n: 'mid', role: P, occ: true }) : shell(g.box(7, 7, 10, 10, 2.5), { n: 'mid', role: S });
       return front ? [tl, br, mid] : [mid, tl, br];
     },
-    fx: front ? { t: 'keys', on: ['mid'], o: [12, 12], s: [1.12, 0.98] } : { t: 'keys', on: ['mid'], o: [12, 12], s: [0.8, 1.02] }
+    fx: front ? { t: 'keys', on: ['mid'], o: [12, 12], s: [1.12, 0.98] } : { t: 'keys', on: ['mid'], o: [12, 12], s: [0.8, 1.02] },
+    // send to back: the middle square shows only two small corners, each a piece of it on its own
+    ...(front ? {} : { tidy: { scrap: 0 } })
   };
 }
 
 
-export default {
+// --- Gaps, separators, galleries --------------------------------------------------------------------
+// Drawings made for one axis and turned to the other by swapping x and y.
+const SWAP = ([x, y]) => [y, x];
+const boxT = (g, T, x, y, w, hh, c) => { const [a, b] = [T([x, y]), T([x + w, y + hh])]; return g.box(Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]), c); };
+const spanT = (g, T, x1, y1, x2, y2) => { const [a, b] = [T([x1, y1]), T([x2, y2])]; return g.span(a[0], a[1], b[0], b[1]); };
+// gap: two edges (full-height lines) with the space between them marked by a line across it,
+// drawn for the horizontal gap and turned for the vertical one.
+function gapOf(vertical, label) {
+  const T = vertical ? SWAP : (p) => p, ax = vertical ? 'y' : 'x', g0 = vertical ? 'gy' : 'gx';
+  return {
+    label, key: 'square',
+    light: ['mark'],
+    plan: `主体：${vertical ? '上下两条横线' : '左右两条竖线'}（两个元素的边，与方块同长），相距 16；辅助：两者之间的${vertical ? '竖' : '横'}线，标出间距，离两边 1.5`,
+    weights: { [P]: 0.76, [S]: 0.24 },
+    draw(g) {
+      const e = 4 + g.h + g.clear;
+      return [line(spanT(g, T, 4, 3, 4, 21), { n: 'a', role: P }), line(spanT(g, T, 20, 3, 20, 21), { n: 'b', role: P }), line(spanT(g, T, e, 12, 24 - e, 12), { n: 'mark', role: S })];
+    },
+    // 间距: the bars move apart and the mark between them stretches with the space
+    fx: [{ t: 'keys', on: ['a'], [ax]: [-0.8, 0] }, { t: 'keys', on: ['b'], [ax]: [0.8, 0] }, { t: 'keys', on: ['mark'], o: [12, 12], [g0]: [1.45, 1] }]
+  };
+}
+// separator: a line across the middle with a chevron on each side pointing away from it.
+function separator(vertical, label) {
+  const T = vertical ? SWAP : (p) => p, ax = vertical ? 'x' : 'y';
+  return {
+    label, key: 'square',
+    light: ['line'],
+    plan: `主体：两侧各一个背向中线的折角（腿各 4，离线 2），说明把两边分开这个动作；辅助：中间的${vertical ? '竖' : '横'}线（分隔线，与方块同长）`,
+    weights: { [P]: 0.58, [S]: 0.42 },
+    draw(g) {
+      const { h } = g, L = 4, v = 3 + h;
+      const chev = (V, u) => { const [a, b, c] = [[V[0] - u[1] * 0 - L, V[1] - u[1] * L], V, [V[0] + L, V[1] - u[1] * L]].map(T); return g.pl([a, b, c]); };
+      return [line(spanT(g, T, 3, 12, 21, 12), { n: 'line', role: S }), line(chev([12, v], [0, -1]), { n: 'c1', role: P }), line(chev([12, 24 - v], [0, 1]), { n: 'c2', role: P })];
+    },
+    // 分隔: the two sides are pushed apart by the line and come back
+    fx: [{ t: 'keys', on: ['c1'], [ax]: [-1, 0] }, { t: 'keys', on: ['c2'], [ax]: [1, 0] }]
+  };
+}
+// gallery at its end: the last card, with the two before it stacked behind as shorter lines
+// (vertical: above it; horizontal: to its left).
+function galleryEnd(vertical, label) {
+  const T = vertical ? (p) => p : SWAP, ax = vertical ? 'y' : 'x';
+  return {
+    label, key: 'square',
+    nudge: vertical ? [0, -1] : [-1, 0],
+    plan: `主体：${vertical ? '下面' : '右边'}的卡片（18×10）；辅助：${vertical ? '上面' : '左边'}两条逐层变短的线（前面卡片的边，层层后退），间距 2。边线墨少，整体向边线一侧移 1，让重心居中`,
+    weights: { [P]: 0.66, [S]: 0.34 },
+    draw(g) {
+      return [line(spanT(g, T, 7, 3, 17, 3), { n: 'l0', role: S }), line(spanT(g, T, 5, 7, 19, 7), { n: 'l1', role: S }), shell(boxT(g, T, 3, 10, 18, 10, 3), { n: 'card', role: P })];
+    },
+    // the last card slides in at the end and the ones behind settle after it
+    fx: { t: 'from', on: [['card'], ['l1'], ['l0']], by: true, stagger: 70, [ax]: 2 }
+  };
+}
+// The corners and middles of a dashed square (shapes.mjs square-dashed): four corner arcs and a
+// short dash in the middle of each side.
+function dashedSquare(g) {
+  const { h } = g, a = 3 + h, b = 21 - h, c = 4.5 - h, m = Math.max(0.5, 12 - (a + c) - g.s - g.clear), R = n(c);
+  const corner = (x0, y0, x1, y1) => `M${n(x0)} ${n(y0)}A${R} ${R} 0 0 1 ${n(x1)} ${n(y1)}`;
+  return corner(a, a + c, a + c, a) + corner(b - c, a, b, a + c) + corner(b, b - c, b - c, b) + corner(a + c, b, a, b - c) +
+    g.seg(12 - m, a, 12 + m, a) + g.seg(b, 12 - m, b, 12 + m) + g.seg(12 - m, b, 12 + m, b) + g.seg(a, 12 - m, a, 12 + m);
+}
+
+
+// --- Sheets, panels, boolean shapes -------------------------------------------------------------
+// A rounded rectilinear polygon by its OUTER corners, clockwise: each edge moves in by half the
+// stroke along its inward normal, so convex and concave corners both keep their outer place.
+// Outer corner radii are given; the centre line takes them less half the stroke.
+function outline(g, pts, radii) {
+  const N = pts.length, h = g.h;
+  const inN = (a, b) => { const dx = Math.sign(b[0] - a[0]), dy = Math.sign(b[1] - a[1]); return [-dy, dx]; };
+  const cl = pts.map((p, i) => { const a = inN(pts[(i + N - 1) % N], p), b = inN(p, pts[(i + 1) % N]); return [p[0] + h * (a[0] + b[0]), p[1] + h * (a[1] + b[1])]; });
+  return g.polygon(cl, radii.map((r) => Math.max(r - h, 0)));
+}
+// Two squares 12 across (corner 3) overlapping by 6: A at 3..15, B at 9..21. The corners where
+// their edges cross are cut corners (1.5); the inner corners of a union are square.
+const SQ_A = [[3, 3], [15, 3], [15, 15], [3, 15]], SQ_B = [[9, 9], [21, 9], [21, 21], [9, 21]];
+// Corner brackets of a square's outline that is not part of the result (dashed in Figma and the
+// like): an L at each named corner, legs 4.25 by the ink along each side, rounded with the
+// square's corner.
+function brackets(g, corners) {
+  const { h } = g, c = 3 - h, K = 4.25 - 2 * h;
+  return corners.map(([x, y, sx, sy]) => {
+    const X = x + sx * h, Y = y + sy * h;
+    return `M${n(X)} ${n(Y + sy * K)}V${n(Y + sy * c)}A${n(c)} ${n(c)} 0 0 ${sx * sy > 0 ? 1 : 0} ${n(X + sx * c)} ${n(Y)}H${n(X + sx * K)}`;
+  }).join('');
+}
+const UNION = [[3, 3], [15, 3], [15, 9], [21, 9], [21, 21], [9, 21], [9, 15], [3, 15]];
+const BOOL = '两个 12 的方块错开 6 叠放（与 Figma 的布尔运算图标同法）';
+
+
+export default tidied({
   'app-window': {
     label: '应用窗口', key: 'landscape',
     ends: 'in',
@@ -282,26 +377,44 @@ export default {
   'panel-top-close': endPanel(9, -1, '收起顶部面板', false),
   'panel-bottom-open': endPanel(15, -1, '展开底部面板', true),
   'panel-bottom-close': endPanel(15, 1, '收起底部面板', false),
+  'tab-group': {
+    label: '标签组', key: 'landscape', ends: 'in',
+    plan: '主体：浏览器窗口外框；细节：上沿的一排标签：左边是当前标签，与下面的页面连通；右边两个标签下有一条横线把它们和页面隔开，中间一条竖线把两个标签分开',
+    weights: { [P]: 0.72, [D]: 0.28 },
+    draw(g) {
+      const { h } = g, y = 10, top = 4 + h;
+      return [
+        frame(g),
+        // the active tab's right side runs down to the tab bar, which runs on to the frame's right side
+        line(`M10 ${n(top)}V${y}H${n(22 - h)}`, { n: 'bar', role: D, on: 'frame' }),
+        line(g.seg(16, top, 16, y), { n: 'tab', role: D, on: 'frame' })
+      ];
+    },
+    // 标签组: a tab is dragged along the bar and drops back into place
+    fx: { t: 'keys', on: ['tab'], x: [2, 0], ms: 360 }
+  },
   'panels-left-bottom': {
     label: '左栏和底栏', key: 'landscape', ends: 'in',
     plan: '主体：窗口外框；细节：左侧边栏的竖线（x 9，通到底），右边区域的底部面板横线（y 15，从竖线到右边）',
     weights: { [P]: 0.76, [D]: 0.24 },
     draw(g) { return [frame(g), vt(g, 9, 'v'), hz(g, 15, 'h', 9)]; },
-    fx: [{ t: 'keys', on: ['v'], x: [-3, 0.3] }, { t: 'keys', on: ['h'], y: [2, -0.3] }]
+    // the bar the other line ends on comes back without overshooting, so that line's end never
+    // pokes past it
+    fx: [{ t: 'keys', on: ['v'], x: [-3, 0] }, { t: 'keys', on: ['h'], y: [2, -0.3] }]
   },
   'panels-right-bottom': {
     label: '右栏和底栏', key: 'landscape', ends: 'in',
     plan: '主体：窗口外框；细节：右侧边栏的竖线（x 15，通到底），左边区域的底部面板横线（y 15，从左边到竖线）',
     weights: { [P]: 0.76, [D]: 0.24 },
     draw(g) { return [frame(g), vt(g, 15, 'v'), hz(g, 15, 'h', undefined, 15)]; },
-    fx: [{ t: 'keys', on: ['v'], x: [3, -0.3] }, { t: 'keys', on: ['h'], y: [2, -0.3] }]
+    fx: [{ t: 'keys', on: ['v'], x: [3, 0] }, { t: 'keys', on: ['h'], y: [2, -0.3] }]
   },
   'panels-top-left': {
     label: '顶栏和左栏', key: 'landscape', ends: 'in',
     plan: '主体：窗口外框；细节：顶栏横线（y 9，通到两边），顶栏下方左侧边栏的竖线（x 9）',
     weights: { [P]: 0.76, [D]: 0.24 },
     draw(g) { return [frame(g), hz(g, 9, 'h'), vt(g, 9, 'v', 9)]; },
-    fx: [{ t: 'keys', on: ['h'], y: [-2, 0.3] }, { t: 'keys', on: ['v'], x: [-3, 0.3] }]
+    fx: [{ t: 'keys', on: ['h'], y: [-2, 0] }, { t: 'keys', on: ['v'], x: [-3, 0.3] }]
   },
   'layout-grid': tiles('宫格布局', '主体：四个圆角方块（各 8，间距 2），排成两行两列', [[3, 3, 11, 11], [13, 3, 21, 11], [3, 13, 11, 21], [13, 13, 21, 21]]),
   'layout-list': {
@@ -457,5 +570,129 @@ export default {
     fx: { t: 'from', on: ['a', 'b'], o: [12, 12], sy: 0.7 }
   },
   'bring-to-front': stack3(true, '移到最前'),
-  'send-to-back': stack3(false, '移到最后')
-};
+  'send-to-back': stack3(false, '移到最后'),
+  'split-view': {
+    label: '分屏', key: 'landscape', ends: 'in',
+    plan: '主体：左右并排的两个窗口（各 9×16，与窗口同高），相距 2；细节：每个窗口的标题栏横线（y 9，与应用窗口同位）',
+    weights: { [P]: 0.82, [D]: 0.18 },
+    draw(g) {
+      const { s } = g;
+      return [
+        shell(g.box(2, 4, 9, 16, 3), { n: 'left', role: P }), shell(g.box(13, 4, 9, 16, 3), { n: 'right', role: P }),
+        line(g.seg(2 + s, 9, 11 - s, 9), { n: 'barL', role: D, on: 'left' }), line(g.seg(13 + s, 9, 22 - s, 9), { n: 'barR', role: D, on: 'right' })
+      ];
+    },
+    // 分屏: the one page splits down the middle and the two halves spring apart into place
+    fx: [{ t: 'from', on: ['left', 'barL'], x: 1 }, { t: 'from', on: ['right', 'barR'], x: -1 }]
+  },
+  'gap-horizontal': gapOf(false, '水平间距'),
+  'gap-vertical': gapOf(true, '垂直间距'),
+  margin: {
+    label: '外边距', key: 'square',
+    plan: '主体：中间的方块（10×10），是元素本身；辅助：外圈的虚线方框（与虚线方框同形），表示元素外面留出的边距，与方块相距 2',
+    weights: { [P]: 0.41, [S]: 0.59 },
+    draw(g) { return [line(dashedSquare(g), { n: 'edge', role: S }), shell(g.box(7, 7, 10, 10, 2.5), { n: 'box', role: P })]; },
+    area: (g) => [{ n: 'edge', d: g.box(3, 3, 18, 18, 4.5) }],
+    // 外边距: the element draws in and the margin round it widens, then it settles back
+    fx: { t: 'keys', on: ['box'], o: [12, 12], gx: [0.7, 1.03], gy: [0.7, 1.03], ms: 320 }
+  },
+  'separator-horizontal': separator(false, '水平分隔'),
+  'separator-vertical': separator(true, '垂直分隔'),
+  'gallery-vertical': {
+    label: '纵向画廊', key: 'live', fit: 'y',
+    plan: '主体：中间的卡片（18×12）；辅助：上下两条横线（上下两张卡片的边，露出一点），与横向轮播同法',
+    weights: { [P]: 0.58, [S]: 0.42 },
+    draw(g) { return [line(g.span(3, 3, 21, 3), { n: 't', role: S }), line(g.span(3, 21, 21, 21), { n: 'b', role: S }), shell(g.box(3, 6, 18, 12, 3), { n: 'card', role: P })]; },
+    // the card swipes up and springs back
+    fx: { t: 'keys', on: ['card'], y: [-1.6, 0.3] }
+  },
+  'gallery-vertical-end': galleryEnd(true, '纵向画廊末页'),
+  'gallery-horizontal-end': galleryEnd(false, '横向画廊末页'),
+  'rectangle-ellipsis': {
+    label: '输入框', key: 'landscape', fit: 'x',
+    plan: '主体：横向的圆角矩形（与横向矩形同形）；细节：中间一排三个实心圆点（输入的内容，太小，画不出线框）',
+    weights: { [P]: 0.84, [D]: 0.16 },
+    draw(g, ctx) {
+      // fill: the dots are holes and keep most of a stroke of ink between them
+      // the outer dots keep 1.5 (1.25 at heavy weights) from the field's inside
+      const r = n(Math.min(g.dr, 5 - g.s - g.clear, ctx?.variant === 'fill' ? (5 - 0.9 * g.s) / 2 : Infinity));
+      return [shell(g.box(2, 5, 20, 14, 3.5), { n: 'field', role: P }), ...[7, 12, 17].map((x, i) => solid(g.circ(x, 12, r), { n: `d${i}`, role: D, on: 'field', vc: i }))];
+    },
+    // 输入: the dots light one after another, as characters are typed
+    fx: { t: 'variable', on: ['d0', 'd1', 'd2'], mode: 'iterative' }
+  },
+  form: {
+    label: '表单', key: 'square',
+    plan: '主体：上下两个输入框（18×6，相距 2）；辅助：右下的一段横线（提交按钮，长 10）',
+    weights: { [P]: 0.86, [S]: 0.14 },
+    draw(g) {
+      return [shell(g.box(3, 3, 18, 6, 1.5), { n: 'f0', role: P, vc: 0 }), shell(g.box(3, 11, 18, 6, 1.5), { n: 'f1', role: P, vc: 1 }), line(g.span(11, 20, 21, 20), { n: 'button', role: S, vc: 2 })];
+    },
+    // 填表: the focus moves from field to field and on to the button
+    fx: { t: 'variable', on: ['f0', 'f1', 'button'], mode: 'iterative', step: 200 }
+  },
+  sheet: {
+    label: '工作表', key: 'square', ends: 'in',
+    plan: '主体：方形外框（与九宫格同框）；细节：表头下沿的横线（y 9）和表头以下的一条竖线（x 9，行号列），与表格的十字分隔区分',
+    weights: { [P]: 0.7, [D]: 0.3 },
+    draw(g) {
+      const { s, h } = g, l = (d, nm) => line(d, { n: nm, role: D, on: 'frame' });
+      return [shell(g.box(3, 3, 18, 18, 4.25), { n: 'frame', role: P }), l(g.seg(3 + s, 9, 21 - s, 9), 'h1'), l(g.seg(9, 9, 9, 21 - s - h), 'v1')];
+    },
+    // 工作表: the header is ruled, then the column
+    fx: { t: 'draw', on: ['h1', 'v1'], stagger: 130 }
+  },
+  'squares-unite': {
+    label: '合并形状', key: 'square',
+    plan: `主体：${BOOL}合并后的外形（一个闭合形，两处凹角为直角）`,
+    weights: { [P]: 1 },
+    draw(g) { return [shell(outline(g, UNION, [3, 3, 0, 3, 3, 3, 0, 3]), { n: 'shape', role: P })]; },
+    // 合并: the outline of the joined shape is traced round
+    fx: { t: 'draw', on: ['shape'] }
+  },
+  'squares-subtract': {
+    nudge: [1, 1],
+    label: '减去形状', key: 'square',
+    plan: `主体：${BOOL}，左上的方块减去右下的方块后剩下的 L 形（一个闭合形）；辅助：被减去的方块其余部分，只画三个角（像虚线框）。L 在左上、分量偏左上，整体向右下移 1`,
+    weights: { [P]: 0.7, [S]: 0.3 },
+    draw(g) {
+      return [
+        shell(outline(g, [[4, 4], [16, 4], [16, 10], [10, 10], [10, 16], [4, 16]], [3, 3, 1.5, 0, 1.5, 3]), { n: 'shape', role: P }),
+        line(brackets(g, [[22, 10, -1, 1], [22, 22, -1, -1], [10, 22, 1, -1]]), { n: 'cut', role: S })
+      ];
+    },
+    // 减去: the square that is taken away moves off and comes back
+    fx: { t: 'keys', on: ['cut'], x: [1.1, 0], y: [1.1, 0] }
+  },
+  'squares-intersect': {
+    label: '相交形状', key: 'square',
+    plan: `主体：${BOOL}，两个方块的其余部分，各只画三个角（像虚线框），撑满方框；辅助：相交的部分（6×6，两角是原来方块的圆角，两角是交点的尖角）。相交的部分本身小，占不到四成，按辅助计；线性双色中两个方块用浅色，相交的部分保持深色`,
+    weights: { [P]: 0.7, [S]: 0.3 },
+    light: ['a', 'b'],
+    draw(g) {
+      return [
+        line(brackets(g, [[3, 3, 1, 1], [15, 3, -1, 1], [3, 15, 1, -1]]), { n: 'a', role: P }),
+        line(brackets(g, [[21, 9, -1, 1], [21, 21, -1, -1], [9, 21, 1, -1]]), { n: 'b', role: P }),
+        shell(outline(g, [[9, 9], [15, 9], [15, 15], [9, 15]], [3, 1.5, 3, 1.5]), { n: 'shape', role: S })
+      ];
+    },
+    // 相交: the two squares draw apart and back, leaving what they share
+    fx: [{ t: 'keys', on: ['a'], x: [-0.9, 0], y: [-0.9, 0] }, { t: 'keys', on: ['b'], x: [0.9, 0], y: [0.9, 0] }]
+  },
+  'squares-exclude': {
+    label: '排除形状', key: 'square',
+    light: [], // one shape
+    plan: `主体：${BOOL}合并后的外形（与合并形状同形），中间相交的部分挖空（线性中画出它的边，面性中镂空，两个 L 在凹角处分开）`,
+    weights: { [P]: 1 },
+    draw(g, ctx) {
+      const { h } = g, fill = ctx?.variant === 'fill';
+      return [
+        shell(outline(g, UNION, [3, 3, 0, 3, 3, 3, 0, 3]), { n: 'shape', role: P }),
+        fill ? solid(g.rr(9 - h, 9 - h, 6 + 2 * h, 6 + 2 * h, [3 + h, 0, 3 + h, 0]), { n: 'hole', role: P, on: 'shape' })
+          : line(g.polygon([[9 + h, 9 + h], [15 - h, 9 + h], [15 - h, 15 - h], [9 + h, 15 - h]], [3 - h, 0, 3 - h, 0]), { n: 'hole', role: P, on: 'shape' })
+      ];
+    },
+    // 排除: the shared part is cut out again
+    fx: { t: 'draw', on: ['hole'] }
+  }
+});

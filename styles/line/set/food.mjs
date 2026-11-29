@@ -48,6 +48,38 @@ function leafBy(A, B, sag) {
 const bowl = (g) => { const r = 10 - g.h, ry = 8.5 - g.h; return `M${n(12 - r)} 12H${n(12 + r)}A${n(r)} ${n(ry)} 0 0 1 ${n(12 - r)} 12Z`; };
 // Points turned by deg about (12, 12).
 const turnPts = (pts, deg) => { const a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); return pts.map(([x, y]) => [12 + (x - 12) * c - (y - 12) * s, 12 + (x - 12) * s + (y - 12) * c]); };
+const pp = (q) => `${n(q[0])} ${n(q[1])}`;
+/** Any absolute path (M L H V C Q A Z) turned by deg about c, then moved by dx, dy. */
+/**
+ * Two circles (outer radii R1, R2 round c1, c2) joined by the two lines tangent to both: a pear,
+ * a drumstick, a gourd (centre line). The small circle's arc runs over its far side, the big
+ * one's round the other.
+ */
+/** A smooth closed blob through rounded corners, its points moved in by the half stroke toward c. */
+const blob = (g, pts, radii, c = [12, 12]) => g.polygon(pts.map(([x, y]) => { const dx = x - c[0], dy = y - c[1], d = Math.hypot(dx, dy) || 1; return [x - (dx / d) * g.h, y - (dy / d) * g.h]; }), radii);
+/**
+ * A closed outline round (cx, cy) whose radius at each angle t (radians, 0 pointing right, turning
+ * clockwise) is r(t), turned by rot degrees: lemons, eggs, blobs with a bump. Drawn as a fine
+ * polyline (centre line).
+ */
+/** The radius of an ellipse (semi-axes a, b) at angle t. */
+/**
+ * A broccoli head: four florets on top (as a cloud) and three small round lobes underneath, so
+ * the head is bumpy all round (centre line).
+ */
+function florets(g, C = [[6.4, 10, 3.4], [9.8, 6.8, 3.8], [14.2, 6.8, 3.8], [17.6, 10, 3.4]], lobes = 3, sag = 1.3) {
+  // the end circles stand on the base line, which then runs back as `lobes` small arcs
+  const { h } = g, base = C[0][1] + C[0][2], yb = base - h, top = cloud(g, C, base).replace(/Z$/, '');
+  const x0 = C[0][0], x1 = C[C.length - 1][0], w = (x1 - x0) / lobes, rb = (w * w / 4 + sag * sag) / (2 * sag);
+  let d = top;
+  for (let i = 1; i <= lobes; i++) d += `A${n(rb)} ${n(rb)} 0 0 1 ${n(x1 - i * w)} ${n(yb)}`;
+  return d + 'Z';
+}
+/** Points along the line from p0 to p1 swaying to one side by amp in `waves` whole waves (centre line). */
+/** An ellipse round (cx, cy) with semi-axes rx, ry (centre line). */
+const ellipse = (cx, cy, rx, ry) => `M${n(cx - rx)} ${n(cy)}A${n(rx)} ${n(ry)} 0 1 1 ${n(cx + rx)} ${n(cy)}A${n(rx)} ${n(ry)} 0 1 1 ${n(cx - rx)} ${n(cy)}Z`;
+/** A bowl as soup's, its flat rim at y and its bottom at yb (outer edges), x 2..22. */
+/** A circle's arc by its centre line from point A to point B, clockwise (sweep 1) or not. */
 const F = {
   coffee: {
     anchor: 'base',
@@ -57,7 +89,7 @@ const F = {
     draw(g) {
       return [
         shell(g.box(4, 8, 12, 9, BODY_C), { n: 'cup', role: P }),
-        line(handle(15, 10, 16, 19), { n: 'handle', role: S }),
+        line(handle(16 - g.h, 10, 16, 19), { n: 'handle', role: S }),
         line(g.span(3, 20, 21, 20), { n: 'saucer', role: S }),
         line(g.span(8, 3, 8, 6.5), { n: 's1', role: D }),
         line(g.span(12, 3, 12, 6.5), { n: 's2', role: D })
@@ -73,7 +105,7 @@ const F = {
     plan: '主体：杯身（高）；辅助：把手（同咖啡杯的把手）',
     weights: { [P]: 0.76, [S]: 0.24 },
     draw(g) {
-      return [shell(g.box(3, 3, 13, 18, BODY_C), { n: 'cup', role: P }), line(handle(15, 7, 15), { n: 'handle', role: S })];
+      return [shell(g.box(3, 3, 13, 18, BODY_C), { n: 'cup', role: P }), line(handle(16 - g.h, 7, 15, 20), { n: 'handle', role: S })];
     },
     // 举杯: the mug tips as if lifted to drink
     fx: { t: 'keys', on: 'all', o: [9, 21], r: [-9, 2], y: [-0.8, 0], ms: 380 }
@@ -151,8 +183,10 @@ const F = {
       ];
     },
     light: ['wine'],
-    // 摇杯: the glass swirls about its foot
-    fx: [{ t: 'wiggle', on: ['bowl', 'wine', 'stem'], o: [12, 21], deg: 6, hz: 2.4 }, { t: 'keys', on: ['wine'], o: [12, 7], r: [-8, 6, -3], ms: 560 }]
+    // 摇杯: the glass swirls about its foot and the wine tilts in it. Both turns of the wine share
+    // one pivot, the foot, so its own tilt is a turn about the foot plus the shift that keeps the
+    // bowl's centre (12, 7) in place; it narrows a little as it tilts, so its ends stay in the wall.
+    fx: [{ t: 'wiggle', on: ['bowl', 'wine', 'stem'], o: [12, 21], deg: 6, hz: 2.4 }, { t: 'keys', on: ['wine'], o: [12, 21], r: [-8, 6, -3], x: [1.95, -1.46, 0.73], y: [-0.14, -0.08, -0.02], gx: [0.96, 0.97, 0.99], ms: 560 }]
   },
   beer: {
     anchor: 'base',
@@ -166,7 +200,7 @@ const F = {
       return [
         shell(g.box(3, 8, 13, 13, BODY_C), { n: 'glass', role: P }),
         shell(cloud(g, [[6.8, 7.4 + dy, 2.6], [10.5, 6.5 + dy, 3.5], [13.9, 7.6 + dy, 2.4]], base), { n: 'foam', role: S }),
-        line(handle(15, 13, 19), { n: 'handle', role: S })
+        line(handle(16 - g.h, 13, 19, 20), { n: 'handle', role: S })
       ];
     },
     // 干杯: the foam swells over the rim
@@ -228,12 +262,15 @@ const F = {
   },
   'utensils-crossed': {
     label: '餐厅', key: 'live',
-    plan: '主体：叉子（U 形的两根外齿、中间一齿和柄，斜向右上）；辅助：刀（刀身和刀柄，斜向左上，在叉子前面）。刀身是闭合形，比叉子墨多',
+    plan: '主体：叉子（U 形的两根外齿、中间一齿和柄，斜向右上；线性中 U 形的底在刀后面，外齿画成直线）；辅助：刀（刀身和刀柄，斜向左上，在叉子前面）。刀身是闭合形，比叉子墨多',
     weights: { [P]: 0.4, [S]: 0.6 },
-    draw(g) {
+    draw(g, ctx) {
       const { h } = g, top = 2 + h, yb = 22 - h;
+      // line variants: the U under the tines lies behind the knife, and only the ends of its curve
+      // would show beside the tines; the outer tines run straight on under the knife instead
+      const head = ctx?.variant === 'fill' ? `M8.5 ${n(top)}V7A3.5 3.5 0 0 0 15.5 7V${n(top)}` : `M8.5 ${n(top)}V10.5M15.5 ${n(top)}V10.5`;
       return [
-        line(turn(`M8.5 ${n(top)}V7A3.5 3.5 0 0 0 15.5 7V${n(top)}M12 ${n(top)}V${n(yb + 3.2)}`, 45, -0.7, 0), { n: 'fork', role: P }),
+        line(turn(`${head}M12 ${n(top)}V${n(yb + 3.2)}`, 45, -0.7, 0), { n: 'fork', role: P }),
         shell(turn(`M14 13V${n(top)}A4.5 4.5 0 0 0 9.5 ${n(top + 4.5)}V11A2 2 0 0 0 11.5 13Z`, -45, -0.7, 0), { n: 'blade', role: S, occ: true, part: 'knife' }),
         line(turn(`M14 13V${n(yb + 3.2)}`, -45, -0.7, 0), { n: 'handle', role: S, gap: true, part: 'knife' })
       ];
@@ -538,8 +575,7 @@ const F = {
     light: ['lettuce'],
     // 汉堡: the burger is squeezed
     fx: { t: 'keys', on: 'all', o: [12, 21], sy: [0.88, 1.04], ms: 380 }
-  }
-};
+  }};
 
 // Variants made by rule (kit.mjs), of the icons above.
 const base = (k) => ({ ...F[k], name: k });

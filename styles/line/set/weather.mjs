@@ -4,6 +4,7 @@
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
 import { slash } from '../kit.mjs';
 import { off } from '../variants.mjs';
+import { tidied } from '../tidy.mjs';
 
 // The cloud of the cloud icon (icons.mjs) by its outer circles: x 2..22, top 3.75, base 20.
 const CL = [[7.1, 14.9, 5.1], [12.6, 10.65, 6.9], [17.6, 15.6, 4.4]];
@@ -281,8 +282,9 @@ const W = {
         line(`M12 ${y}V${n(22 - h - 2)}A2 2 0 0 1 8 ${n(22 - h - 2)}`, { n: 'handle', role: S })
       ];
     },
-    // 撑伞: the canopy folds in and opens again
-    fx: { t: 'keys', on: ['canopy'], o: [12, 4], sx: [0.45, 1.05], sy: [1.1, 0.97], ms: 420 }
+    // 撑伞: the canopy folds in and opens again, its path rewritten so the stroke keeps its width;
+    // its flat edge stays where the handle meets it
+    fx: { t: 'keys', on: ['canopy'], o: [12, 13], gx: [0.45, 1.05], ms: 420 }
   },
   wind: {
     label: '风', key: 'square',
@@ -609,7 +611,7 @@ const W = {
     light: ['flake', 'tips', 'mercury'],
     // 低温: the mercury shrinks back into the bulb
     fx: [{ t: 'keys', on: ['mercury'], o: [17, 17], s: [0.6, 0.75], ms: 420 }, { t: 'rotate', on: ['flake', 'tips'], deg: 60, o: [7, 10] }],
-    allow: { optical: '温度计是主体，放在右侧；左侧的雪花是几条细线，很轻，按温度计和雪花的整体轮廓定位' }
+    allow: { optical: '温度计是主体，放在右侧；左侧的雪花是几条细线，很轻，按温度计和雪花的整体轮廓定位', poke: '雪花的枝和尖端作为一个整体旋转，彼此的位置不变；粗字重下尖端贴着枝，转动后的采样差异被当成了穿出' }
   },
   droplets: {
     label: '湿度', key: 'live',
@@ -646,6 +648,41 @@ const W = {
   }
 };
 
+Object.assign(W, {
+  'cloud-backup': {
+    label: '云备份', key: 'landscape', fit: 'x',
+    plan: '主体：云（与上传的云同样的圆，底边闭合）；细节：云里向上的箭头（收在云里，不穿出底边，与上传区分；面性里箭头头部是实心的，不留夹角）',
+    weights: { [P]: 0.8, [D]: 0.2 },
+    draw(g, ctx) {
+      // the arrow shrinks with the weight about its middle, keeping clear of the cloud's base
+      const C = [[7.1, 13.9, 5.1], [12.6, 9.65, 6.9], [17.6, 14.6, 4.4]], k = 1 - 0.6 * Math.max(g.s - 2, 0), L = 2.25;
+      const Pt = ([x, y]) => [12 + (x - 12) * k, 12 + (y - 12) * k], tip = Pt([12, 9]), a = Pt([12 - L, 9 + L]), b = Pt([12 + L, 9 + L]), foot = Pt([12, 14.5]);
+      return [
+        shell(cloud(g, C, 19), { n: 'cloud', role: P }),
+        line(g.seg(...foot, ...tip) + g.pl([a, tip, b]), { n: 'arrow', role: D, on: 'cloud', part: 'arrow' }),
+        ...(ctx?.variant === 'fill' ? [solid(g.polygon([[a[0], a[1] + g.h], tip, [b[0], b[1] + g.h]]), { n: 'tip', role: D, on: 'cloud', part: 'arrow' })] : [])
+      ];
+    },
+    // 备份: the arrow rises into the cloud and settles
+    fx: { t: 'keys', on: ['arrow', 'tip'], y: [-1.2, 0.3], ms: 300 }
+  },
+  'sun-medium': {
+    label: '中等日照', key: 'circle',
+    plan: '主体：日轮（比晴大一点）；辅助：四道正向的光芒（同晴）和四个斜向的圆点（比低亮度小一点），亮度在晴和低亮度之间',
+    weights: { [P]: 0.58, [S]: 0.42 },
+    draw(g) {
+      const r = g.dr * 0.75, R = 10 - r, L = [];
+      for (let i = 0; i < 8; i++) {
+        const a = i * 45, c = Math.cos((a * Math.PI) / 180), s0 = Math.sin((a * Math.PI) / 180);
+        L.push(i % 2 ? solid(g.circ(12 + R * c, 12 + R * s0, r), { n: `d${i}`, role: S, vc: i }) : line(g.span(12 + 7.3 * c, 12 + 7.3 * s0, 12 + 10 * c, 12 + 10 * s0), { n: `d${i}`, role: S, vc: i }));
+      }
+      return [shell(g.ring(12, 12, 5), { n: 'core', role: P }), ...L];
+    },
+    // 调亮: the rays and dots light up one after another round the sun
+    fx: { t: 'variable', on: ['d6', 'd7', 'd0', 'd1', 'd2', 'd3', 'd4', 'd5'], mode: 'cumulative', step: 70 }
+  }
+});
+
 // Variants made by rule (kit.mjs), of the icons above.
 const base = (k) => ({ ...W[k], name: k });
 const SLASH_SLIVER = { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' };
@@ -655,4 +692,4 @@ Object.assign(W, {
   'zap-off': off({ ...slash(base('zap'), { label: '断电' }), allow: SLASH_SLIVER }, 'zap', { t: 'keys', on: ['bolt'], a: [0.3], ms: 240 })
 });
 
-export default W;
+export default tidied(W);

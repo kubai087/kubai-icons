@@ -2,8 +2,10 @@
 // devices: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: tablet laptop desktop monitor tv watch keyboard mouse printer scanner server hard-drive cpu usb router bluetooth signal antenna nfc battery-medium battery-low battery-empty battery-charging plug save webcam game-console gamepad earbuds cast scan-qr
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
-import { slash, badge } from '../kit.mjs';
+import { slash, badge, keyBox, circ, gapOf } from '../kit.mjs';
 import { off, notched } from '../variants.mjs';
+import { tidy } from '../tidy.mjs';
+import { flatten, distance } from '../ends.mjs';
 
 // Every screen (laptop, desktop, monitor, tv, cast) has the same outer corner radius.
 const SCR = 3;
@@ -46,7 +48,7 @@ const phone = (g) => { const y = 2 + g.s + 2 + g.h; return [shell(g.box(5, 2, 14
 // A memory card by its outer edge: x 4..20, the top-right corner cut at 45° (as save's disk).
 const card = (g) => { const { h } = g; return g.polygon([[4 + h, 2 + h], [15, 2 + h], [20 - h, 7], [20 - h, 22 - h], [4 + h, 22 - h]], [3 - h, 1, 1, 3 - h, 3 - h]); };
 // The bolt of battery-charging, scaled by k about (cx, cy); a solid shape.
-const bolt = (g, cx, cy, k) => g.polygon([[13, 4], [7, 13], [10.5, 13], [9, 20], [15, 11], [11.5, 11]].map(([x, y]) => [cx + (x - 11) * k, cy + (y - 12) * k]), [0.8 * k, 0.8 * k, 0, 0.8 * k, 0.8 * k, 0]);
+export const bolt = (g, cx, cy, k) => g.polygon([[13, 4], [7, 13], [10.5, 13], [9, 20], [15, 11], [11.5, 11]].map(([x, y]) => [cx + (x - 11) * k, cy + (y - 12) * k]), [0.8 * k, 0.8 * k, 0, 0.8 * k, 0.8 * k, 0]);
 // A hard drive laid low (y 12..22), with the light and the read bar of hard-drive.
 const drive = (g) => [
   shell(g.box(2, 12, 20, 10, 3), { n: 'case', role: P }),
@@ -66,6 +68,111 @@ const monitorParts = (g) => [
   shell(g.box(2, 3, 20, 13, SCR), { n: 'screen', role: P }),
   line(g.seg(12, 16 - g.h, 12, 20) + g.span(7, 20, 17, 20), { n: 'stand', role: S })
 ];
+
+// A polygon given by its outer edge, moved in by d (half a stroke): its centre line. Each corner is
+// where the two moved edges meet, so slanted sides keep the same width as upright ones.
+function inset(pts, d) {
+  const N = pts.length, A = pts.reduce((a, p, i) => a + p[0] * pts[(i + 1) % N][1] - pts[(i + 1) % N][0] * p[1], 0), k = A > 0 ? 1 : -1;
+  const nrm = (p, q) => { const L = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(-k * (q[1] - p[1])) / L, (k * (q[0] - p[0])) / L]; };
+  return pts.map((p, i) => {
+    const a = nrm(pts[(i - 1 + N) % N], p), b = nrm(p, pts[(i + 1) % N]), c = 1 + a[0] * b[0] + a[1] * b[1];
+    return [p[0] + (d * (a[0] + b[0])) / c, p[1] + (d * (a[1] + b[1])) / c];
+  });
+}
+// A slim pen by its outer edge, from its tip T to the end E: a short cone, then a body w across
+// with a rounded end.
+function penShape(g, T, E, w, cone) {
+  const { h } = g, L = Math.hypot(E[0] - T[0], E[1] - T[1]), u = [(E[0] - T[0]) / L, (E[1] - T[1]) / L], v = [-u[1], u[0]], r = w / 2;
+  const at = (a, b) => [T[0] + u[0] * a + v[0] * b, T[1] + u[1] * a + v[1] * b];
+  const pts = inset([at(0, 0), at(cone, r), at(L, r), at(L, -r), at(cone, -r)], h);
+  return g.polygon(pts, [0.6, 0.6, r - h, r - h, 0.6]);
+}
+
+// A badge (kit.mjs) whose mark is drawn here: mark(g, x, y) draws it about the centre of the 8 box
+// in the bottom-right corner of the key shape, and it sits in the same round notch.
+export function markBadge(icon, mark, { label } = {}) {
+  return {
+    ...icon, label, base: icon.name, kind: 'badge', weights: null,
+    draw(g, ctx) {
+      const [, , x1, y1] = keyBox(icon.key), x = x1 - 4, y = y1 - 4;
+      return [...icon.draw(g, ctx), { ...mark(g, x, y), n: 'badge', role: 'primary', part: 'badge', cutD: circ(x, y, 4 + 0.4 + gapOf(g.s)), at: [x, y] }];
+    }
+  };
+}
+// Badge marks for markBadge, outlined as the full-size icons are. Their centre lines are fixed, so
+// a heavier stroke grows them outward and the inside stays open.
+// The play triangle (play's proportions) about the centre of its smallest enclosing circle, its
+// base on a whole pixel.
+export const playMark = (g, x, y) => shell(g.polygon([[x - 2, y - 3.3], [x + 3.4, y], [x - 2, y + 3.3]], [0.8, 0.8, 0.8]));
+// A bolt too small to stay open as zap's closed outline: an open zigzag, two slants joined by a
+// level bar.
+export const boltMark = (g, x, y) => line(g.pl([[x + 0.55, y - 3.3], [x - 1.65, y], [x + 1.65, y], [x - 0.55, y + 3.3]]));
+
+// A rounded box (g.box, every corner rounded) left open along one side, as a line from the corner
+// after that side round to the corner before it: for a box whose side lies wholly behind a part in
+// front, so no short end of the side is left between that part's clear band and a corner.
+const SIDES = { top: 3, right: 6, bottom: 9, left: 12 };
+export function openBox(d, side) {
+  // M, then a corner of two curves before each of the top, right, bottom and left (Z) sides
+  const q = d.split(/(?=[LCZ])/), at = (k) => q[k].slice(1).trim().split(/\s+/).slice(-2).join(' ');
+  const parts = [...q.slice(1, 12), `L${q[0].slice(1)}`, ...q.slice(1, 12)], i = SIDES[side] - 1;
+  return `M${side === 'left' ? q[0].slice(1) : at(SIDES[side])}${parts.slice(i + 1, i + 12).join('')}`;
+}
+
+// Slash variants (kit.mjs slash, GUIDE.md §4.4). The slash's clear band runs along x = y and
+// covers, measured across it (d = (x - y) / √2, up and right positive), from the slash's lower edge
+// to a clear space past its upper edge.
+const band = (s) => [-s / 2, s / 2 + gapOf(s)];
+/** The object of a slash variant changed in the line variants only: fix(L, g) returns its layers. */
+export const lineFix = (icon, fix) => ({ ...icon, draw: (g, ctx) => (ctx?.variant === 'fill' ? icon.draw(g, ctx) : fix(icon.draw(g, ctx), g, ctx)) });
+/**
+ * A ring (outer radius R) crossed by the slash, as the arcs the band leaves on its two sides; an arc
+ * shorter than min is left out, so no scrap of the ring is left beside the slash. The arcs end in
+ * the middle of the band, which cuts them clean. null when nothing is left.
+ */
+export function ringSide(g, cx, cy, R, min = 2.5) {
+  const r = R - g.h, d0 = (cx - cy) / Math.SQRT2, [lo, hi] = band(g.s), mid = (lo + hi) / 2;
+  const acos = (v) => Math.acos(Math.max(-1, Math.min(1, v))), deg = 180 / Math.PI;
+  // u: the angle from the direction up and right across the slash; θ = u - 45°
+  const up = 2 * r * acos((hi - d0) / r), down = 2 * r * (Math.PI - acos((lo - d0) / r)), m = acos((mid - d0) / r) * deg;
+  if ((up >= min && down >= min) || m <= 0 || m >= 180) return g.ring(cx, cy, R);
+  if (up >= min) return g.arc(cx, cy, r, -m - 45, m - 45);
+  if (down >= min) return g.arc(cx, cy, r, m - 45, 315 - m);
+  return null;
+}
+/**
+ * A layer that draws nothing and cuts what lies in the given box above and right of the slash's
+ * band out of the object (its cutD): a short leftover of the object there goes, its ends lying
+ * along the band's edge like the band's own cuts. (Its own edge lies inside the band, so the two
+ * cuts never share an edge.)
+ */
+export function eraseUp(g, [x0, y0, x1, y1]) {
+  const [lo, hi] = band(g.s), k = Math.SQRT2 * (lo + hi) / 2, inside = ([x, y]) => x - y >= k, pts = [];
+  const box = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+  box.forEach((p, i) => {
+    const q = box[(i + 1) % 4];
+    if (inside(p)) pts.push(p);
+    if (inside(p) !== inside(q)) { const t = (k - (p[0] - p[1])) / ((q[0] - q[1]) - (p[0] - p[1])); pts.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); }
+  });
+  return line('M12 12', { n: 'erase', role: P, part: 'erase', cutD: g.polygon(pts) });
+}
+
+// For notched (variants.mjs): in the fill, the straight lines named here stop a stroke short of the
+// badge's notch, or go when nothing of them is left, so no wedge of ink is left between a line's
+// hole and the notch. Each 'M x y L x y' piece of a line is trimmed from its end nearer the notch.
+// The lines in drop (a seam that would meet the notch at a shallow angle) are left out of the fill.
+export const clearNotch = (names, drop = []) => (L, g, { x, y, R }) => L.filter((l) => !drop.includes(l.n)).map((l) => {
+  if (!names.includes(l.n)) return l;
+  const lim = R + g.h + g.s + g.h, far = (p) => Math.hypot(p[0] - x, p[1] - y) >= lim, out = [];
+  for (const m of l.d.matchAll(/M(-?[\d.]+) (-?[\d.]+)L(-?[\d.]+) (-?[\d.]+)/g)) {
+    let a = [+m[1], +m[2]], b = [+m[3], +m[4]];
+    if (Math.hypot(a[0] - x, a[1] - y) < Math.hypot(b[0] - x, b[1] - y)) [a, b] = [b, a];
+    if (!far(a)) continue;
+    let t = 1; while (t > 0 && !far([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t])) t -= 0.01;
+    if (t > 0.05) out.push(g.seg(a[0], a[1], a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t));
+  }
+  return { ...l, d: out.join('') || 'M0 0', ...(out.length ? {} : { only: 'outline' }) };
+});
 
 const icons = {
   tablet: {
@@ -187,9 +294,13 @@ const icons = {
       // wedge
       const fill = ctx?.variant === 'fill', e = fill ? Math.max(0, g.s + g.g - 4) : 0, w = 4 - g.g + e;
       const cb = fill ? Math.min(3, h + (w - h) / 1.8) : 3;
+      // outline: the body's bottom edge lies wholly behind the sheet, so it is left out and the
+      // body is open there (nothing of it shows where a badge trims the sheet)
+      const body = g.box(3, 8, 18, 10, [3, 3, cb, cb]);
       return [
         line(`M${n(7 + h)} ${n(8 + h)}V${n(3 + h + 1)}A1 1 0 0 1 ${n(8 + h)} ${n(3 + h)}H${n(16 - h)}A1 1 0 0 1 ${n(17 - h)} ${n(3 + h + 1)}V${n(8 + h)}`, { n: 'paper', role: S }),
-        shell(g.box(3, 8, 18, 10, [3, 3, cb, cb]), { n: 'body', role: P }),
+        line(openBox(body, 'bottom'), { n: 'body', role: P, only: 'outline' }),
+        shell(body, { n: 'body', role: P, only: 'fill' }),
         shell(g.box(7 + e, 13, 10 - 2 * e, 8, [0, 0, 1.5, 1.5]), { n: 'sheet', role: S, occ: true })
       ];
     },
@@ -200,18 +311,21 @@ const icons = {
   scanner: {
     anchor: 'base',
     label: '扫描仪', key: 'landscape',
-    plan: '主体：机身；辅助：掀开的盖板（从左上角的铰链斜向右上）；细节：扫描灯条',
+    plan: '主体：机身；辅助：掀开的盖板（从左上角的铰链斜向右上）；细节：稿台上的一行文稿；扫描灯条只在动效中出现',
     weights: { [P]: 0.6, [S]: 0.25, [D]: 0.15 },
     draw(g) {
       const { h } = g;
       return [
         shell(g.box(2, 10, 20, 10, 3), { n: 'body', role: P }),
         line(g.seg(5, 10 + h, 21, 5), { n: 'lid', role: S }),
-        line(g.seg(7, 15, 17, 15), { n: 'light', role: D, on: 'body' })
+        line(g.seg(7, 15, 17, 15), { n: 'light', role: D, on: 'body' }),
+        // the lamp: upright inside the bed, hidden at rest
+        line(g.seg(12, 13, 12, 17), { n: 'lamp', role: D, ghost: true })
       ];
     },
-    // 盖板再掀起一点，灯条亮起扫过
-    fx: [{ t: 'keys', on: ['lid'], o: [5, 11], r: [-8] }, { t: 'draw', on: ['light'] }]
+    // The lamp travels across the bed under the still lid, wiping the line away, and comes back
+    // reading it in (GUIDE.md §5.1, scan along the bed).
+    fx: { t: 'scan', on: ['lamp', ['light']], x0: 5, x1: 19 }
   },
   server: {
     label: '服务器', key: 'square',
@@ -963,11 +1077,13 @@ const icons = {
         line(viewfinder(g), { n: 'frame', role: P }),
         line(g.seg(8, 8, 14, 8), { n: 't1', role: D }),
         line(g.seg(8, 12, 16, 12), { n: 't2', role: D }),
-        line(g.seg(8, 16, 12, 16), { n: 't3', role: D })
+        line(g.seg(8, 16, 12, 16), { n: 't3', role: D }),
+        line(g.span(2, 12, 22, 12), { n: 'beam', role: D, gap: true, ghost: true })
       ];
     },
     area: (g) => [{ n: 'frame', d: g.rr(3 + g.h, 3 + g.h, 18 - g.s, 18 - g.s, 4.5 - g.h) }],
-    fx: { t: 'draw', on: ['t1', 't2', 't3'], stagger: 120 }
+    // The beam sweeps up wiping the lines away, then back down reading them in (as scan).
+    fx: { t: 'scan', axis: 'y', on: ['beam', ['t1', 't2', 't3']], y0: 5, y1: 19 }
   },
   'signal-zero': {
     anchor: 'base', nudge: [-1, 0],
@@ -992,12 +1108,13 @@ const icons = {
   },
   'monitor-smartphone': {
     label: '电脑和手机', key: 'live',
-    plan: '主体：显示器（屏幕和支架，靠左）；辅助：右下方的手机（在前面，切开屏幕）',
+    plan: '主体：显示器（屏幕和支架，靠左）；辅助：右下方的手机（在前面，切开屏幕）。屏幕右边在手机后面，线性中不画，屏幕停在右上角的圆角',
     weights: { [P]: 0.55, [S]: 0.45 },
-    draw(g) {
-      const { h } = g;
+    draw(g, ctx) {
+      const { h } = g, screen = g.box(2, 2, 14, 13, 3);
       return [
-        shell(g.box(2, 2, 14, 13, 3), { n: 'screen', role: P }),
+        line(openBox(screen, 'right'), { n: 'screen', role: P, only: 'outline' }),
+        shell(screen, { n: 'screen', role: P, only: 'fill' }),
         line(g.seg(9, 15 - h, 9, 20) + g.span(5, 20, 13, 20), { n: 'stand', role: P }),
         shell(g.box(15, 8, 7, 14, 2.5), { n: 'phone', role: S, occ: true })
       ];
@@ -1079,10 +1196,209 @@ const icons = {
     // 通话: the grille lights in turn
     fx: { t: 'variable', on: ['g1', 'g2'], mode: 'iterative', step: 140 }
   },
+  cable: {
+    label: '数据线', key: 'portrait', fit: 'y',
+    plan: '主体：插头（外壳和朝上的金属头；金属头是线框，宽 6，两边连在外壳上沿）；辅助：从插头下方引出、向右弯去的线。竖放的插头本身窄，只要求上下撑满',
+    weights: { [P]: 0.7, [S]: 0.3 },
+    draw(g) {
+      const { h } = g;
+      return [
+        line(`M10 ${n(15 - h)}V17A4 4 0 0 0 14 21H19`, { n: 'cord', role: S }),
+        line(g.pl([[7 + h, 6 + h], [7 + h, 2 + h], [13 - h, 2 + h], [13 - h, 6 + h]]), { n: 'tip', role: P }),
+        shell(g.box(6, 6, 8, 9, 2), { n: 'plug', role: P })
+      ];
+    },
+    // The plug is pushed up into its port and springs back.
+    fx: { t: 'keys', on: ['plug', 'tip'], y: [-1.2, 0.2], ms: 320 }
+  },
+  'memory-card': {
+    label: '微型存储卡',
+    key: 'portrait',
+    plan: '主体：卡身（右侧上方收窄一级）；细节：上方两根触点',
+    weights: { [P]: 0.88, [D]: 0.12 },
+    draw(g, ctx) {
+      const { h, s } = g, y0 = 2 + s + g.clear + h, d = ctx?.variant === 'fill' ? Math.max(0, (1.8 * s - 4) / 2) : 0;
+      const pts = [[4, 2], [18, 2], [18, 8], [20, 10], [20, 22], [4, 22]];
+      return [
+        shell(g.polygon(inset(pts, h), [3 - h, 1, 0.8, 0.8, 3 - h, 3 - h]), { n: 'card', role: P }),
+        line(g.seg(9 - d, y0, 9 - d, y0 + 3) + g.seg(13 + d, y0, 13 + d, y0 + 3), { n: 'pins', role: D, on: 'card' })
+      ];
+    },
+    // Pushed into its spring slot, then it pops back out.
+    fx: { t: 'keys', on: 'all', y: [-1.4, 0.4], ms: 360 }
+  },
+  modem: {
+    anchor: 'base',
+    label: '调制解调器',
+    key: 'live',
+    plan: '主体：扁平的机身；辅助：上方一上一下两支箭头（数据收发）；细节：机身上一排指示灯（实心点，一组）',
+    weights: { [P]: 0.6, [S]: 0.32, [D]: 0.08 },
+    draw(g) {
+      const r = 1 - Math.max(0, g.s - 2) * 0.5;
+      return [
+        line(g.seg(8, 3, 8, 9.5) + g.pl([[6, 5], [8, 3], [10, 5]]), { n: 'up', role: S }),
+        line(g.seg(16, 3, 16, 9.5) + g.pl([[14, 7.5], [16, 9.5], [18, 7.5]]), { n: 'down', role: S }),
+        shell(g.box(2, 13, 20, 9, 3), { n: 'box', role: P }),
+        solid([0, 1, 2].map((i) => g.circ(12 + (i - 1) * 4, 17.5, r)).join(''), { n: 'lights', role: D, on: 'box' })
+      ];
+    },
+    // Data goes each way: the up arrow pushes out, then the down one, and the lights blink.
+    fx: [
+      { t: 'keys', on: ['up'], y: [-1.2, 0], ms: 440 },
+      { t: 'keys', on: ['down'], y: [0, 1.2], ms: 440 },
+      { t: 'keys', on: ['lights'], a: [1, 0.3, 1], ms: 440 }
+    ]
+  },
+
+
+
+
+  'server-rack': {
+    label: '服务器机柜',
+    key: 'portrait',
+    plan: '主体：竖长的机柜（下方两只脚）；细节：三台服务器的槽线',
+    weights: { [P]: 0.76, [D]: 0.24 },
+    draw(g, ctx) {
+      const { h, s } = g, sp = ctx?.variant === 'fill' ? Math.max(4, 2 * s) : 4;
+      return [
+        line(g.seg(7, 20 - h, 7, 21) + g.seg(17, 20 - h, 17, 21), { n: 'feet', role: P }),
+        shell(g.box(4, 2, 16, 18, 3), { n: 'rack', role: P }),
+        ...[11 - sp, 11, 11 + sp].map((y, i) => line(g.seg(9, y, 15, y), { n: `s${i}`, role: D, on: 'rack', vc: i }))
+      ];
+    },
+    // The three servers light in turn (as server's status lights).
+    fx: { t: 'variable', on: ['s0', 's1', 's2'], mode: 'iterative', step: 140 }
+  },
+  stylus: {
+    label: '触控笔', key: 'live',
+    plan: '主体：斜放的触控笔（细长的笔身，圆润的笔尖朝左下）；辅助：笔尖旁的一道触碰波纹（圆弧，绕笔尖约五分之一圈）',
+    weights: { [P]: 0.84, [S]: 0.16 },
+    draw(g) {
+      return [
+        shell(penShape(g, [6.3, 17.7], [20.9, 3.1], 5, 3.6), { n: 'pen', role: P }),
+        line(g.arc(6.3, 17.7, 3.5, 94, 176), { n: 'ripple', role: S }),
+        line(g.arc(6.3, 17.7, 5.25, 110, 160), { n: 'ripple2', role: S, ghost: true })
+      ];
+    },
+    light: ['ripple', 'ripple2'],
+    // The stylus taps the surface and a ripple spreads out from its nib.
+    fx: [
+      { t: 'keys', on: ['pen'], x: [-0.45, 0], y: [0.45, 0], ms: 260 },
+      { t: 'keys', on: ['ripple2'], ghost: true, a: [0, 1, 0], ms: 640 }
+    ]
+  },
+
+  computer: {
+    anchor: 'base',
+    label: '电脑主机', key: 'live',
+    plan: '主体：下方横放的主机；辅助：放在主机上的显示器（比主机窄）；细节：主机上的电源键（实心点）和光驱槽（一条横线）',
+    weights: { [P]: 0.54, [S]: 0.36, [D]: 0.1 },
+    draw(g) {
+      return [
+        shell(g.box(5, 2, 14, 8, 2.5), { n: 'screen', role: S }),
+        shell(g.box(2, 12, 20, 10, 3), { n: 'case', role: P }),
+        solid(g.circ(7, 17, 1 - Math.max(0, g.s - 2) * 0.5), { n: 'power', role: D, on: 'case' }),
+        line(g.seg(12, 17, 17, 17), { n: 'slot', role: D, on: 'case' })
+      ];
+    },
+    // The power button is pressed and the monitor above comes on.
+    fx: [{ t: 'keys', on: ['power'], o: [7, 17], s: [0.5], ms: 220 }, { t: 'keys', on: ['screen'], a: [1, 0.25, 1], ms: 620 }]
+  },
+  'monitor-cloud': {
+    anchor: 'base',
+    label: '云桌面', key: 'landscape', fit: 'x',
+    plan: '同显示器；细节：屏幕里的一朵云（三个圆，随字重收拢，离屏幕内沿至少 1.5）',
+    weights: { [P]: 0.6, [S]: 0.2, [D]: 0.2 },
+    draw(g) {
+      // at heavy strokes the cloud gets a little smaller, to keep its clear space in the screen
+      const d = Math.max(0, g.s - 2) * 0.5;
+      return [...monitorParts(g), shell(cloud(g, [[9.25 + d, 10, 2 - d], [12.5, 9.25 + d * 0.5, 2.75 - d], [15.5 - d, 10.25, 1.75 - d * 0.5]], 12 - d * 0.5), { n: 'cloud', role: D, on: 'screen' })];
+    },
+    // The desktop syncs from the cloud: the cloud drifts up and settles back.
+    fx: { t: 'keys', on: ['cloud'], y: [-0.7, 0.2], x: [0.4, 0], ms: 520 }
+  },
+  'server-nas': {
+    label: '网络存储', key: 'portrait', fit: 'y',
+    plan: '主体：竖放的机身；细节：上方两个硬盘仓（两条竖线）和下方两个指示灯（实心点）',
+    weights: { [P]: 0.7, [D]: 0.3 },
+    draw(g, ctx) {
+      // fill: at heavy strokes the two bays move apart, a stroke of ink between their holes
+      const { s } = g, r = 1 - Math.max(0, s - 2) * 0.5, b = ctx?.variant === 'fill' ? Math.max(2, s) : 2;
+      return [
+        shell(g.box(5, 2, 14, 20, 3.5), { n: 'body', role: P }),
+        line(g.seg(12 - b, 7, 12 - b, 13) + g.seg(12 + b, 7, 12 + b, 13), { n: 'bays', role: D, on: 'body' }),
+        solid(g.circ(10, 17.5, r), { n: 'd0', role: D, on: 'body', vc: 0 }),
+        solid(g.circ(14, 17.5, r), { n: 'd1', role: D, on: 'body', vc: 1 })
+      ];
+    },
+    // Reading and writing: the two drive lights blink in turn.
+    fx: { t: 'variable', on: ['d0', 'd1'], mode: 'iterative', step: 140 }
+  },
+  'monitor-pause': {
+    anchor: 'base',
+    label: '暂停投屏', key: 'landscape', fit: 'x',
+    plan: '同显示器；细节：屏幕中间的暂停符号（两根实心竖条，宽度不到三个线宽；离屏幕内沿至少 1.5）',
+    weights: { [P]: 0.7, [S]: 0.2, [D]: 0.1 },
+    draw(g) {
+      return [
+        ...monitorParts(g),
+        solid(g.area(9, 7, 2, 5, 0.75), { n: 'p1', role: D, on: 'screen' }),
+        solid(g.area(13, 7, 2, 5, 0.75), { n: 'p2', role: D, on: 'screen' })
+      ];
+    },
+    // The two bars press down one after the other, as circle-pause.
+    fx: { t: 'keys', on: ['p1', 'p2'], by: true, sy: [0.8], o: [12, 9.5], ms: 420 }
+  },
+  'monitor-stop': {
+    anchor: 'base',
+    label: '停止投屏', key: 'landscape', fit: 'x',
+    plan: '同显示器；细节：屏幕中间的停止方块（实心，离屏幕内沿至少 1.5）',
+    weights: { [P]: 0.7, [S]: 0.2, [D]: 0.1 },
+    draw(g) { return [...monitorParts(g), solid(g.area(10, 7, 4, 4, 1), { n: 'sq', role: D, on: 'screen' })]; },
+    // The square is pressed in and springs back, as circle-stop.
+    fx: { t: 'keys', on: ['sq'], o: [12, 9.5], s: [0.8], ms: 240 }
+  },
+  'gamepad-directional': {
+    label: '方向键手柄', key: 'circle',
+    light: [], // one object (GUIDE.md §4.2)
+    plan: '主体：十字排开的四个方向键（每个是一头尖向中心的五边形，彼此留出间距）。十字的四个角是空的，按圆的参考线铺满 2..22',
+    weights: { [P]: 1 },
+    draw(g) {
+      // the key above, by its outer edge; the others are it turned by quarter turns about the centre
+      const up = [[8.5, 2], [15.5, 2], [15.5, 7], [12, 10.5], [8.5, 7]], turn = ([x, y]) => [24 - y, x];
+      const keys = [up];
+      for (let i = 1; i < 4; i++) keys.push(keys[i - 1].map(turn));
+      return ['up', 'right', 'down', 'left'].map((k, i) => shell(g.polygon(inset(keys[i], g.h), [2, 2, 0.8, 1, 0.8]), { n: k, role: P }));
+    },
+    // The pad is played round: up, right, down and left are pressed in turn, each toward the centre.
+    fx: [
+      { t: 'keys', on: ['up'], y: [0.9, 0, 0, 0], ms: 720 },
+      { t: 'keys', on: ['right'], x: [0, -0.9, 0, 0], ms: 720 },
+      { t: 'keys', on: ['down'], y: [0, 0, -0.9, 0], ms: 720 },
+      { t: 'keys', on: ['left'], x: [0, 0, 0, 0.9], ms: 720 }
+    ]
+  },
+
 };
 
 // Variants made by rule (kit.mjs) of the icons above.
 const named = (k) => ({ ...icons[k], name: k });
+// The printer under a badge: in the line variants the sheet loses its corner under the mark. Its
+// left side stays whole, and its top and bottom edges each run right as far as they keep the
+// clear space of GUIDE.md §3.1 from the mark (the top edge, further from it, runs on further).
+const sheetClear = (v) => ({
+  ...v,
+  draw(g, ctx) {
+    const L = v.draw(g, ctx);
+    if (ctx?.variant === 'fill') return L;
+    const { h } = g, x0 = 7 + h, y0 = 13 + h, y1 = 21 - h, c = 1.5 - h, xr = 17 - h;
+    const ink = flatten(L.filter((l) => l.part === 'badge').map((l) => l.d).join('')), clear = g.s + gapOf(g.s) + 0.15;
+    const reach = (y) => { let x = x0 + c; while (x < xr && distance([x + 0.05, y], ink) >= clear) x += 0.05; return n(x); };
+    const xt = reach(y0), xb = reach(y1);
+    return L.map((l) => (l.n === 'sheet' ? { ...l, k: 'line', d: `M${xt} ${n(y0)}H${n(x0)}V${n(y1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0 + c)} ${n(y1)}H${xb}` } : l));
+  }
+});
+const PRINTER_B = named('printer');
 const SLASH_CUT = { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' };
 
 export default {
@@ -1091,9 +1407,17 @@ export default {
   'monitor-off': off({ ...slash(named('monitor'), { label: '显示器关闭' }), allow: SLASH_CUT }, 'monitor', { t: 'keys', on: ['screen'], o: [12, 9.5], sy: [0.86], ms: 240 }),
   // the wheel lies on the slash's path: the mouse is drawn without it
   'mouse-off': off({ ...slash({ ...named('mouse'), draw: (g, ctx) => icons.mouse.draw(g, ctx).filter((l) => l.n !== 'wheel') }, { label: '鼠标关闭' }), allow: SLASH_CUT }, 'mouse', { t: 'keys', on: ['body'], o: [12, 12], s: [0.9], ms: 240 }),
-  'printer-check': { ...notched(badge(named('printer'), 'check', { label: '打印完成' })), fx: { t: 'draw', on: ['badge'] } },
-  'tv-off': off({ ...slash(named('tv'), { label: '电视关闭' }), allow: SLASH_CUT }, 'tv', { t: 'keys', on: ['screen'], o: [12, 13.5], sy: [0.86], ms: 240 }),
-  'webcam-off': off({ ...slash(named('webcam'), { label: '摄像头关闭' }), allow: SLASH_CUT }, 'webcam', { t: 'keys', on: ['lens'], o: [12, 10], s: [0.55], ms: 260 }),
-  'printer-x': { ...notched(badge(named('printer'), 'x', { label: '打印失败' })), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
-  unplug: off({ ...slash(named('plug'), { label: '断开电源' }), allow: SLASH_CUT }, 'plug', { t: 'keys', on: ['prongs'], y: [1.5], ms: 260 }),
+  'printer-check': { ...tidy(notched(sheetClear(badge(PRINTER_B, 'check', { label: '打印完成' })))), fx: { t: 'draw', on: ['badge'] } },
+  // the antenna's left leg runs along the slash's band: only the right leg is drawn
+  'tv-off': off({ ...slash({ ...named('tv'), draw: (g, ctx) => icons.tv.draw(g, ctx).map((l) => (l.n === 'antenna' ? { ...l, d: g.seg(12, 7 + g.h, 16, 2 + g.h) } : l)) }, { label: '电视关闭' }), allow: SLASH_CUT }, 'tv', { t: 'keys', on: ['screen'], o: [12, 13.5], sy: [0.86], ms: 240 }),
+  // the slash crosses the lens near its middle: in the line variants the lens keeps one size, so
+  // the band leaves a real arc of it on either side at every weight
+  'webcam-off': off({ ...slash(lineFix(named('webcam'), (L, g) => L.map((l) => (l.n === 'lens' ? { ...l, d: g.ring(12, 10, 3 + g.h) } : l))), { label: '摄像头关闭' }), allow: SLASH_CUT }, 'webcam', { t: 'keys', on: ['lens'], o: [12, 10], s: [0.55], ms: 260 }),
+  'printer-x': { ...tidy(notched(sheetClear(badge(PRINTER_B, 'x', { label: '打印失败' })))), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
+  // only the top of the left prong would stand above the slash's band: it is left out
+  unplug: off({ ...slash({ ...named('plug'), draw: (g, ctx) => icons.plug.draw(g, ctx).map((l) => (l.n === 'prongs' ? { ...l, d: g.seg(15, 2 + g.h, 15, 8 + g.h) } : l)) }, { label: '断开电源' }), allow: SLASH_CUT }, 'plug', { t: 'keys', on: ['prongs'], y: [1.5], ms: 260 }),
+  // Power flows: the plug pushes into its socket and the bolt in the corner jitters.
+  'plug-zap': { ...tidy(notched(markBadge(named('plug'), boltMark, { label: '插头通电' }))), fx: [{ t: 'keys', on: ['prongs', 'body', 'cable'], y: [-1, 0.2], ms: 300 }, { t: 'wiggle', on: ['badge'], oBadge: true, deg: 14, hz: 4 }] },
+  // The server crashes: it jolts, and the bolt in the corner jitters.
+  'server-crash': { ...tidy(notched(markBadge(named('server'), boltMark, { label: '服务器故障' }), clearNotch(['slots'], ['shelf']))), fx: [{ t: 'shake', on: ['rack', 'shelf', 'd0', 'd1', 'slots'], x: 0.5, ms: 420 }, { t: 'wiggle', on: ['badge'], oBadge: true, deg: 14, hz: 4 }] },
 };

@@ -10,7 +10,7 @@ export const metadata = learnMeta(HREF, "zh");
 const FACTS: [string, string, string][] = [
   ["风格", "三种风格共用名称：线性、双色面性和分层彩色", "免费版：solid、regular 和品牌图标。Pro 版另有 light、thin、duotone 等风格"],
   ["动效", "每个图标有各自的悬停动效，表现自身含义：铃铛会摇动，文件夹会打开", "可开启的通用动画，例如 spin、beat、bounce 和 shake，可用于任何图标并循环播放"],
-  ["图标数量", "线性约 1,280 个，双色 502 个，分层 973 个（加上带角标和带斜线的版本共 3,078 个）", "免费版约 2,000 个，包括品牌图标；Pro 版数量多得多"],
+  ["图标数量", "线性约 1,440 个，双色 802 个，分层 973 个（加上带角标和带斜线的版本共 3,078 个）", "免费版约 2,000 个，包括品牌图标；Pro 版数量多得多"],
   ["尺寸", "size prop，单位为像素", "相对文字大小的尺寸，例如 lg 或 2x"],
   ["颜色", "一个主色，所有色调都由它派生", "一种颜色；duotone 图标可设置主色和辅色"],
   ["软件包", "React、Vue、原生 JavaScript、Web Component 和静态 SVG", "Web 字体加 CSS、SVG 加 JavaScript，以及 React、Vue 和 Angular 组件"],

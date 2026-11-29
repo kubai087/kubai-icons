@@ -3,6 +3,7 @@
 // To draw: circle square triangle hexagon pentagon octagon diamond infinity
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
 import { slash } from '../kit.mjs';
+import { tidied } from '../tidy.mjs';
 import { off } from '../variants.mjs';
 
 /**
@@ -20,6 +21,14 @@ export function ngon(g, k, Ro, cx, cy, a0, co) {
  * A convex polygon given by its OUTER corners, inset by half the stroke: the centre line, so each
  * straight edge keeps its outer position at every weight.
  */
+// The middle of polygon P's corner i rounded with radius r (smooth.mjs passes through it), where an
+// inner edge ending at that corner meets the rounded centre line.
+function tipOf(P, i, r) {
+  const V = P[i], A = P[(i + P.length - 1) % P.length], B = P[(i + 1) % P.length];
+  const unit = (q) => { const L = Math.hypot(q[0] - V[0], q[1] - V[1]); return [(q[0] - V[0]) / L, (q[1] - V[1]) / L]; };
+  const u = unit(A), w = unit(B), half = Math.acos(u[0] * w[0] + u[1] * w[1]) / 2, b = [u[0] + w[0], u[1] + w[1]], L = Math.hypot(...b), k = r / Math.sin(half) - r;
+  return [V[0] + (b[0] / L) * k, V[1] + (b[1] / L) * k];
+}
 function inset(g, pts) {
   const N = pts.length, cx = pts.reduce((a, p) => a + p[0], 0) / N, cy = pts.reduce((a, p) => a + p[1], 0) / N;
   const lines = pts.map((p, i) => {
@@ -219,7 +228,8 @@ const SET = {
     weights: { [P]: 0.7, [D]: 0.3 },
     draw(g, ctx) {
       const P0 = inset(g, [[12, 0.6], [22.6, 16], [12, 22], [1.4, 16]]), fill = ctx?.variant === 'fill';
-      const edge = fill ? g.seg(12, 2 + g.h + 2.5 * g.s, 12, 22 - g.h - 2.5 * g.s) : g.seg(12, 2 + g.h, 12, 22 - g.h);
+      // outlined, the edge runs between the rounded apex and front corner, on their centre line
+      const edge = fill ? g.seg(12, 2 + g.h + 2.5 * g.s, 12, 22 - g.h - 2.5 * g.s) : g.pl([tipOf(P0, 0, 1.2), tipOf(P0, 2, 2)]);
       return [shell(g.polygon(P0, [1.2, 1.4, 2, 1.4]), { n: 'shape', role: P }), line(edge, { n: 'edge', role: D, on: 'shape', ends: 'keep' })];
     },
     fx: { t: 'bounce', on: 'all', o: [12, 22], amp: 0.6 },
@@ -307,4 +317,38 @@ const SET = {
 // Variants made by rule (GUIDE.md §4.4).
 SET['circle-off'] = off({ ...slash(SET.circle, { label: '圆形（关闭）' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'circle', { t: 'keys', on: ['shape'], o: [12, 12], s: [0.88], ms: 240 });
 
-export default SET;
+// Solids, stars and more polygons.
+Object.assign(SET, {
+  cuboid: {
+    label: '长方体', key: 'landscape',
+    anchor: 'base', ends: 'in',
+    plan: '主体：长方体的外形（斜视：正面 14×10 的方块，上面和右侧面向右上后退 6）；辅助：从正面右上角出发的三条棱（向左、向右上、向下），分出三个面，是立体感的来源，不是印在面上的记号',
+    weights: { [P]: 0.62, [S]: 0.38 },
+    draw(g, ctx) {
+      // the outer corners are placed so the front face's top and right edges fall on whole pixels
+      const q = 0.414, P0 = inset(g, [[2, 10 - q], [8 - q, 4], [22, 4], [22, 14 + q], [16 + q, 20], [2, 20]]);
+      const c = [P0[4][0], P0[0][1]], box = shell(g.polygon(P0, [1.2, 1.2, 2, 1.2, 1.2, 2]), { n: 'box', role: P });
+      // fill: the back edge stops halfway to its square corner, where it would split the corner
+      // into two thin wedges
+      if (ctx?.variant === 'fill') {
+        const m = [c[0] + (P0[2][0] - c[0]) * 0.45, c[1] + (P0[2][1] - c[1]) * 0.45];
+        return [box, line(g.pl([P0[0], c, P0[4]]), { n: 'edges', role: S, on: 'box' }), line(g.seg(c[0], c[1], m[0], m[1]), { n: 'edges1', role: S, on: 'box', ends: 'keep' })];
+      }
+      // the edges end on the rounded corners' centre line, not at their sharp vertices
+      const [t0, t2, t4] = [tipOf(P0, 0, 1.2), tipOf(P0, 2, 2), tipOf(P0, 4, 1.2)];
+      return [box, line(g.pl([t0, c, t2]) + g.seg(c[0], c[1], t4[0], t4[1]), { n: 'edges', role: S, on: 'box' })];
+    },
+    // 放下: the box drops onto its base and settles
+    fx: { t: 'bounce', on: 'all', o: [12, 20], amp: 0.6 }
+  },
+  dot: {
+    label: '圆点', key: 'circle',
+    plan: '主体：中间一个实心圆点（直径 6，与单选的选中点同大，随字重变大）',
+    weights: { [P]: 1 },
+    draw(g) { return [solid(g.circ(12, 12, n(3 + (g.s - 2) * 0.5)), { n: 'dot', role: P })]; },
+    // 点: the dot shrinks and pops back
+    fx: { t: 'keys', on: ['dot'], o: [12, 12], s: [0.35, 1.15], ms: 300 },
+    allow: { keyline: '圆点本身小，直径 6' }
+  }});
+
+export default tidied(SET);
