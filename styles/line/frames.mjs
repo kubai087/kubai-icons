@@ -13,6 +13,9 @@ const base = only ? only.split(',') : Object.keys(ALL).filter((n) => ALL[n].fx);
 const jobs = [...base.map((n) => [n, ALL[n].fx, n]), ...base.filter((n) => ALL[n].enter).map((n) => [n, ALL[n].enter, `${n} · 切换到`])];
 const variant = new URLSearchParams(location.search).get('variant') || 'outline';
 const weight = new URLSearchParams(location.search).get('weight') || 'bold';
+// Results already measured on this page ({ reach, poke }): the strips are then only drawn and
+// labelled from them, which keeps a screenshot of a long page quick.
+const known = globalThis.FRAMES_KNOWN;
 let uid = 0;
 const report = [], pokes = [];
 // The open ends of stroked lines that, in this frame, reach more than POKE past a stroke of another
@@ -72,6 +75,7 @@ for (const [name, fx, title] of jobs) {
     row.appendChild(cell);
     const svg = cell.firstChild, m = attach(svg, fx);
     m.at(t);
+    if (known) continue;
     // poke: compared with the first frame, at rest
     // at rest, ends already close to the limit count too, so sampling noise in a turned or moved
     // frame is not taken for a new poke
@@ -92,6 +96,10 @@ for (const [name, fx, title] of jobs) {
         worst = Math.max(worst, -x + half, x + half - 24, -y + half, y + half - 24);
       }
     }
+  }
+  if (known) {
+    worst = (known.reach.find((r) => r.name === title) || { out: 0 }).out;
+    poke = (known.poke.find((r) => r.name === title) || { at: null }).at;
   }
   const tag = document.createElement('span');
   tag.className = worst > 0.02 ? 'bad' : 'ok';

@@ -244,7 +244,9 @@ framePages.forEach((list, i) => {
   // a frame pushes a line end through another stroke (GUIDE.md §3.1)
   for (const r of poke) { const n = r.name.split(' ')[0]; if (names.includes(n) && !(ALL[n].allow || {}).poke) find.push(`- \`${r.name}\` **poke**: 动效第 ${r.at} ms 有端点穿出别的笔画`); }
   const file = framePages.length > 1 ? `frames-${i + 1}.png` : 'frames.png';
-  screenshot(html, path.join(out, file), { width: 800, height: 24 + list.length * 55 * 1.4 });
+  // the screenshot draws the strips from these results instead of measuring again
+  const drawn = `<script>globalThis.FRAMES_KNOWN = ${JSON.stringify({ reach, poke })};</script>` + html;
+  screenshot(drawn, path.join(out, file), { width: 800, height: 24 + list.length * 55 * 1.4 });
 });
 
 fs.writeFileSync(path.join(out, 'findings.md'), `# Findings\n\n${find.length ? find.join('\n') : '无'}\n\n## 权重（预设 / 实测，%）\n\n| 图标 | 主体 | 辅助 | 细节 |\n| --- | --- | --- | --- |\n${weightsTable.join('\n')}\n`);
