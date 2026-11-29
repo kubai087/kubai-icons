@@ -1,5 +1,18 @@
 # kubai-icons-react
 
+## 0.18.0
+
+### Minor Changes
+
+- Add 153 line icons and 300 two-tone icons. The new line icons are interface icons, with files, interface, layout, development and devices growing most; the two-tone set grows across every category. See them on the [line](https://icons.kubai.design/icons/sets/line) and [two-tone](https://icons.kubai.design/icons/sets/duotone) set pages. Each takes the layered icon's name where one exists, so the styles switch by import path. ([#159](https://github.com/kubai087/kubai-icons/pull/159))
+
+### Patch Changes
+
+- Clean up how line icons are cut and joined. Badge variants now trim the strokes behind the mark by a clear space instead of cutting a round notch, so no curled ends are left (the filled variants keep the notch); cuts behind a part in front or a slash no longer leave scraps or short hooks; line ends that met another stroke no longer poke through it at light weights; and `thumbs-up`, `thumbs-down` and `boxing-glove` are each drawn as one whole hand or glove. Thinner, sparser lines in two-tone icons such as `move`, `hash` and `sigma` keep them clear at 16 px. ([#159](https://github.com/kubai087/kubai-icons/pull/159))
+- Rework the hover motion of about 110 icons so each acts out what its object really does. Doors, lids, covers and flaps now open on their hinges, planets and globes turn about their axis, layout panels slide in and out of the window, and every scan icon sweeps the same scan bar. Wrenches turn clockwise and side-view vehicles drive forward. Icons that used a generic bounce or pulse now make their own action, such as `trash` lifting its lid and `eye` glancing left and right. Badge variants in one family now move alike, and `undo` and `redo` no longer jump back on the last frame. Keyframes that keep moving the same way now run through without stopping, so motions such as `mail` opening and a two-tone ball rolling no longer stutter midway. ([#159](https://github.com/kubai087/kubai-icons/pull/159))
+- Updated dependencies:
+  - kubai-icons@0.18.0
+
 ## 0.17.0
 
 ### Patch Changes
