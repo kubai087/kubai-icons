@@ -970,4 +970,10 @@
 "cloud-sun-rain":["Sağanak","yağmur","güneş ve yağmur"],
 "cloud-moon-rain":["Gece sağanağı","yağmur","gece"],
 "windsock":["Rüzgar tulumu","rüzgar yönü","havaalanı"],
-"snowman":["Kardan adam","kış","kar"]}
+"snowman":["Kardan adam","kış","kar"],
+"air-conditioner":["Klima","klima cihazı","soğutma","serinlik"],
+"bed-double":["Çift kişilik yatak","yatak odası","otel","yatak"],
+"door-open":["Açık kapı","giriş","içeri gir","hoş geldiniz"],
+"garage":["Garaj","otopark","araba","park yeri"],
+"heater":["Isıtıcı","radyatör","kalorifer","ısınma"],
+"lamp-ceiling":["Tavan lambası","sarkıt lamba","ışık","aydınlatma"]}

@@ -5318,5 +5318,42 @@
 "Schneemann",
 "Winter",
 "Schnee"
+],
+"air-conditioner": [
+"Klimaanlage",
+"Kühlung",
+"Klima",
+"Split-Gerät"
+],
+"bed-double": [
+"Doppelbett",
+"Schlafzimmer",
+"Hotel",
+"Bett"
+],
+"door-open": [
+"Offene Tür",
+"Eingang",
+"eintreten",
+"Willkommen"
+],
+"garage": [
+"Garage",
+"Parkplatz",
+"Rolltor",
+"Auto"
+],
+"heater": [
+"Heizung",
+"Heizkörper",
+"Radiator",
+"Heizgerät",
+"Wärme"
+],
+"lamp-ceiling": [
+"Deckenlampe",
+"Hängelampe",
+"Licht",
+"Beleuchtung"
 ]
 }

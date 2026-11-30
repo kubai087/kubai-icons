@@ -5254,5 +5254,41 @@
 "Boneco de neve",
 "inverno",
 "neve"
+],
+"air-conditioner": [
+"Ar-condicionado",
+"climatização",
+"refrigeração",
+"ar"
+],
+"bed-double": [
+"Cama de casal",
+"quarto",
+"hotel",
+"cama"
+],
+"door-open": [
+"Porta aberta",
+"entrada",
+"entrar",
+"boas-vindas"
+],
+"garage": [
+"Garagem",
+"estacionamento",
+"carro",
+"portão"
+],
+"heater": [
+"Aquecedor",
+"radiador",
+"aquecimento",
+"calor"
+],
+"lamp-ceiling": [
+"Luminária pendente",
+"lustre",
+"luz",
+"iluminação"
 ]
 }

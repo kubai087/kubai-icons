@@ -970,4 +970,10 @@
 "cloud-sun-rain":["Hujan lokal","hujan","cerah berawan"],
 "cloud-moon-rain":["Hujan malam","hujan","malam"],
 "windsock":["Kantong angin","arah angin","bandara"],
-"snowman":["Manusia salju","musim dingin","salju"]}
+"snowman":["Manusia salju","musim dingin","salju"],
+"air-conditioner":["AC","pendingin ruangan","penyejuk udara","dingin"],
+"bed-double":["Ranjang ganda","kasur","kamar tidur","hotel"],
+"door-open":["Pintu terbuka","masuk","pintu masuk","selamat datang"],
+"garage":["Garasi","parkir","mobil","pintu garasi"],
+"heater":["Pemanas","pemanas ruangan","radiator","hangat"],
+"lamp-ceiling":["Lampu plafon gantung","lampu langit-langit","lampu gantung","penerangan"]}

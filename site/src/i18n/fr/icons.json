@@ -5756,5 +5756,41 @@
 "Bonhomme de neige",
 "hiver",
 "neige"
+],
+"air-conditioner": [
+"Climatiseur",
+"climatisation",
+"clim",
+"refroidissement"
+],
+"bed-double": [
+"Lit double",
+"chambre",
+"hôtel",
+"lit"
+],
+"door-open": [
+"Porte ouverte",
+"entrée",
+"entrer",
+"bienvenue"
+],
+"garage": [
+"Garage",
+"parking",
+"porte de garage",
+"voiture"
+],
+"heater": [
+"Radiateur",
+"chauffage",
+"chauffage d'appoint",
+"chaleur"
+],
+"lamp-ceiling": [
+"Plafonnier",
+"suspension",
+"lampe",
+"éclairage"
 ]
 }

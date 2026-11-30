@@ -971,5 +971,11 @@
 "cloud-sun-rain":["Mưa rào","mưa","nắng mưa"],
 "cloud-moon-rain":["Mưa rào ban đêm","mưa","đêm"],
 "windsock":["Ống gió","hướng gió","sân bay"],
-"snowman":["Người tuyết","mùa đông","tuyết"]
+"snowman":["Người tuyết","mùa đông","tuyết"],
+"air-conditioner":["Máy lạnh","điều hòa","làm mát","máy điều hòa"],
+"bed-double":["Giường đôi","phòng ngủ","khách sạn","giường"],
+"door-open":["Cửa mở","lối vào","đi vào","chào mừng"],
+"garage":["Nhà để xe","gara","đỗ xe","ô tô"],
+"heater":["Máy sưởi","lò sưởi","sưởi ấm","ấm áp"],
+"lamp-ceiling":["Đèn thả trần","đèn treo","ánh sáng","chiếu sáng"]
 }
