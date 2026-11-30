@@ -1,5 +1,13 @@
 # kubai-icons-react
 
+## 0.18.1
+
+### Patch Changes
+
+- Redraw video, phone, phone-call, school-bell, megaphone, plunger and whistle so each object reads as one piece instead of separate shapes stacked together, and move the badges of phone-plus, phone-x, phone-clock, phone-right and phone-lock to the upper right corner, clear of the mouthpiece. ([#162](https://github.com/kubai087/kubai-icons/pull/162))
+- Updated dependencies:
+  - kubai-icons@0.18.1
+
 ## 0.18.0
 
 ### Minor Changes
