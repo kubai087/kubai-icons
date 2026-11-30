@@ -1,5 +1,18 @@
 # kubai-icons-vue
 
+## 0.19.0
+
+### Minor Changes
+
+- Add six home icons to the layered style: `air-conditioner`, `bed-double`, `door-open`, `garage`, `heater` and `lamp-ceiling`, plus `air-conditioner-off`, `heater-off` and `lamp-ceiling-off`. ([#167](https://github.com/kubai087/kubai-icons/pull/167))
+  
+  The `bed` icon now sinks and springs back on hover, as if someone lay down, instead of sliding its blanket to the foot.
+
+### Patch Changes
+
+- Updated dependencies:
+  - kubai-icons@0.19.0
+
 ## 0.18.2
 
 ### Patch Changes
