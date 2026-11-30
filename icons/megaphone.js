@@ -15,11 +15,12 @@ export default defineIcon({
   off: true,
   // A megaphone with a grip; on hover it calls out and sound waves spread from its mouth.
   svg: (u) => {
-    const horn = rp([[7.6, 9.4], [18, 4], [18, 21], [7.6, 15.6]], [1, 1.4, 1.4, 1]);
-    const rear = rr(3.6, 8.2, 5.2, 8.6, 1.6), mouth = ellipse(18, 12.5, 2.4, 8.5);
+    const horn = rp([[7.2, 9.4], [18, 4], [18, 21], [7.2, 15.6]], [1.2, 1.4, 1.4, 1.2]);
+    const rear = rr(3.6, 9, 6, 7, 1.6), mouth = ellipse(18, 12.5, 2.4, 8.5);
+    // The mouthpiece sits behind the horn's narrow end, so the two read as one body.
     return `<path d="M11.8 16L13.2 21.6" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>
-      <g filter="${u.sh}"><g filter="${u.hi}"><path d="${horn}" fill="${u.loS}"/></g></g><path d="${horn}" ${OL}/>
       <g filter="${u.sh}"><g filter="${u.hi}"><path d="${rear}" fill="${u.upS}"/></g></g><path d="${rear}" ${OL}/>
+      <g filter="${u.sh}"><g filter="${u.hi}"><path d="${horn}" fill="${u.loS}"/></g></g><path d="${horn}" ${OL}/>
       <g filter="${u.hi}"><path d="${mouth}" fill="${u.upS}"/></g><path d="${mouth}" ${OL}/>
       <path data-n="w1" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>
       <path data-n="w2" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>`;

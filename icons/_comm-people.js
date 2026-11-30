@@ -3,18 +3,34 @@
 import { KR, f, R, rp, circ } from '../packages/core/src/kit.js';
 
 /**
- * A telephone handset drawn straight onto the canvas: centre (cx, cy), scale s, turned by
- * deg. In its own frame the handle arches up and the two cups hang below its ends; at
- * -135 degrees the earpiece is top left, the mouthpiece bottom right and the cups face
- * the upper right. Returns { handle, cups } path data.
+ * A telephone handset as one moulded piece, drawn straight onto the canvas: centre (cx, cy),
+ * s canvas units per unit of its 12 x 12 box, turned by deg. Upright, the handle is a quarter
+ * ring about the box's top right corner, bent round the lower left; the earpiece runs along
+ * the top edge and the mouthpiece down the right edge, each deeper than the handle, so the
+ * cups face the upper right. Returns the silhouette's path data.
  */
-export function handset(cx, cy, s, deg) {
+const HS = (() => {
+  const O = [6, -6], RO = 12, RI = 8.8, D = 3.6, EAR = -0.4, MOUTH = 0.4;
+  const at = (deg, r) => [O[0] + r * Math.cos(deg * Math.PI / 180), O[1] + r * Math.sin(deg * Math.PI / 180)];
+  const arc = (a0, a1, r, n) => Array.from({ length: n + 1 }, (_, i) => at(a0 + (a1 - a0) * i / n, r));
+  const deg = ([x, y]) => Math.atan2(y - O[1], x - O[0]) * 180 / Math.PI;
+  const onRing = (r, { x, y }) => (x !== undefined ? [x, O[1] + Math.sqrt(r * r - (x - O[0]) ** 2)] : [O[0] - Math.sqrt(r * r - (y - O[1]) ** 2), y]);
+  const yE = -6 + D, xM = 6 - D;
+  const ie = onRing(RI, { y: yE }), im = onRing(RI, { x: xM });
+  const inner = arc(deg(ie), deg(im), RI, 6).slice(1, -1);
+  const outer = arc(90, 180, RO, 12).slice(1, -1);
+  return {
+    pts: [[-6, -6], [EAR, -6], [EAR, yE], ie, ...inner, im, [xM, MOUTH], [6, MOUTH], [6, 6], ...outer],
+    r: ['K', 'K', 'J', 'J', ...inner.map(() => 0), 'J', 'J', 'K', 'K', ...outer.map(() => 0)]
+  };
+})();
+
+export function handset(cx, cy, s, deg = 0) {
   const a = deg * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
   const P = ([x, y]) => [cx + (x * ca - y * sa) * s, cy + (x * sa + y * ca) * s];
-  const q = (p) => { const [x, y] = P(p); return `${f(x)} ${f(y)}`; };
-  const handle = `M${q([-11, 1.4])}Q${q([0, -12.6])} ${q([11, 1.4])}L${q([6.2, 2.6])}Q${q([0, -2.4])} ${q([-6.2, 2.6])}Z`;
-  const cup = (x) => rp(R(x, -1.4, 8.8, 7).map(P), [1.8 * s, 1.8 * s, KR * s, KR * s]);
-  return { handle, cups: cup(-13.8) + cup(5) };
+  // Corner radii in canvas units: K the outer corners, J the corners where a piece steps in.
+  const R = { K: KR, J: 1.2 };
+  return rp(HS.pts.map(P), HS.r.map((r) => R[r] ?? r));
 }
 
 /**

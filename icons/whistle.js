@@ -1,18 +1,20 @@
-import { defineIcon, f, OL, DEEPS, R, rp, circ, rattle, at, clamp01 } from '../packages/core/src/kit.js';
+import { defineIcon, f, OL, DEEPS, circ, rattle, at, clamp01 } from '../packages/core/src/kit.js';
 
-const CHAMBER = circ(12.2, 13.4, 7.4), MOUTH = rp(R(11, 6, 16, 5.8), [1.6, 1.8, 1.8, 0]);
+// One body: the round chamber and the mouthpiece share a flat top, and the mouthpiece's
+// underside runs into the chamber through a small fillet.
+const BODY = 'M12.2 6H25.2Q27 6 27 7.8V10Q27 11.8 25.2 11.8H20.8Q19.4 11.8 19.56 12.6A7.4 7.4 0 1 1 12.2 6Z';
 
 export default defineIcon({
   name: 'whistle',
   zh: '口哨',
   category: 'sports',
   tags: ['referee', 'coach', 'blow', 'sport', 'signal', '裁判'],
+  allow: { oneLayer: 'a whistle is one moulded body with a round hole, drawn whole' },
   // A referee's whistle; on hover it is blown: it shakes and sound lines come out of the slot.
   svg: (u) => `<g data-n="g">
     <path d="${circ(5.6, 7.2, 2.6)}" fill="none" stroke-width="1.6" ${DEEPS}/>
-    <g filter="${u.sh}"><g filter="${u.hi}"><path d="${CHAMBER}" fill="${u.loS}"/></g></g><path d="${CHAMBER}" ${OL}/>
-    <circle cx="12.2" cy="14.6" r="2.6" fill="#fff" data-w="fill"/>
-    <g filter="${u.sh}"><g filter="${u.hi}"><path d="${MOUTH}" fill="${u.upS}"/></g></g><path d="${MOUTH}" ${OL}/></g>
+    <g filter="${u.sh}"><g filter="${u.hi}"><path d="${BODY}" fill="${u.loS}"/></g></g><path d="${BODY}" ${OL}/>
+    <circle cx="12.2" cy="14.6" r="2.6" fill="#fff" data-w="fill"/></g>
     <path data-n="s" d="M19.4 3.8L18.4 1.2M23 3.8V1M26.6 3.8L27.6 1.2" fill="none" stroke-width="1.6" stroke-linecap="round" ${DEEPS}/>`,
   target: (h) => ({ o: h ? 1 : 0 }),
   draw(p, E) {
