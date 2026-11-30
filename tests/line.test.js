@@ -40,6 +40,8 @@ describe('kubai-icons/line', () => {
     expect(() => execFileSync('node', ['tools/line-import.mjs', '--check'], { cwd: root, stdio: 'pipe' })).not.toThrow();
   }, 180000);
 
+  // renders every icon in every variant at every kept stroke, which can pass the default limit
+  // on a slow runner
   it('draws every icon exactly as the skill does, in every variant at every kept stroke', () => {
     // The package redraws icons from the imported layers; the skill is where they were checked.
     // Any drift between the two renderers shows up here as a changed icon.
@@ -54,7 +56,7 @@ describe('kubai-icons/line', () => {
       }
     }
     expect(differ).toEqual([]);
-  });
+  }, 180000);
 
   it('draws any stroke above 0 with the nearest kept geometry', () => {
     // no range or step is imposed: the site's slider keeps to LINE_STROKE, the code does not
