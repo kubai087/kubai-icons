@@ -282,5 +282,9 @@
  "Use in design tools": "Gunakan di alat desain",
  "shadcn/ui": "shadcn/ui",
  "{count} downloads": "{count} unduhan",
- "{count} in the last 7 days": "{count} dalam 7 hari terakhir"
+ "{count} in the last 7 days": "{count} dalam 7 hari terakhir",
+ "Free": "Gratis",
+ "The icons and packages are MIT licensed: free to use in personal and commercial projects. Credit is welcome but not required.": "Ikon dan paketnya berlisensi MIT: gratis dipakai di proyek pribadi maupun komersial. Atribusi dihargai, tetapi tidak wajib.",
+ "MIT license": "Lisensi MIT",
+ "Free for personal and commercial use": "Gratis untuk penggunaan pribadi dan komersial"
 }

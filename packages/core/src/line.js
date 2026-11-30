@@ -188,6 +188,6 @@ export function animateLine(svg, ic, { variant } = {}) {
     get hovered() { return on; },
     get active() { return false; },
     svg,
-    destroy() { m.hover(false); m.at(1e9); }
+    destroy() { m.hover(false); m.rest(); }
   };
 }

@@ -282,5 +282,9 @@
  "Use in design tools": "Utiliser dans les outils de design",
  "shadcn/ui": "shadcn/ui",
  "{count} downloads": "{count} téléchargements",
- "{count} in the last 7 days": "{count} ces 7 derniers jours"
+ "{count} in the last 7 days": "{count} ces 7 derniers jours",
+ "Free": "Gratuit",
+ "The icons and packages are MIT licensed: free to use in personal and commercial projects. Credit is welcome but not required.": "Les icônes et les paquets sont sous licence MIT : utilisables gratuitement dans des projets personnels et commerciaux. Une mention est appréciée mais pas obligatoire.",
+ "MIT license": "Licence MIT",
+ "Free for personal and commercial use": "Gratuit pour un usage personnel et commercial"
 }

@@ -381,6 +381,8 @@ export function attach(svg, fx) {
     },
     /** Paint the pose at t ms (for checks and video frames). */
     at(t) { if (t >= span && !loops) paint(0, true); else paint(t, false); },
+    /** Stop any motion and paint the rest pose; a looping motion has no end to jump to. */
+    rest: stop,
     get length() { return span; },
     get loops() { return loops; }
   };

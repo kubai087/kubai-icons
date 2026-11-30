@@ -282,5 +282,9 @@
  "Use in design tools": "在設計工具中使用",
  "shadcn/ui": "shadcn/ui",
  "{count} downloads": "累計下載 {count} 次",
- "{count} in the last 7 days": "近 7 天 {count} 次"
+ "{count} in the last 7 days": "近 7 天 {count} 次",
+ "Free": "免費",
+ "The icons and packages are MIT licensed: free to use in personal and commercial projects. Credit is welcome but not required.": "圖示和套件採用 MIT 授權，個人和商業專案都可以免費使用，非強制署名",
+ "MIT license": "MIT 授權",
+ "Free for personal and commercial use": "個人與商業用途皆可免費使用"
 }

@@ -12,7 +12,7 @@ import { NpmDownloads } from "@/components/npm-downloads";
 import { AgentGuide } from "@/components/agent-guide";
 import { Container } from "@/components/kit/layout";
 import { HeroWall } from "@/components/hero-wall";
-import { HeroBadge } from "@/components/hero-badge";
+import { HeroBadge, LicenseBadge, LicenseNote } from "@/components/hero-badge";
 import { StyleBand } from "@/components/style-band";
 import { HeroHeadline } from "@/components/hero-headline";
 import { FeatureCards } from "@/components/feature-cards";
@@ -42,7 +42,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <section className="grid gap-12 py-section lg:min-h-[calc(100svh-var(--header))] lg:grid-cols-[1.05fr_1fr] lg:items-center lg:pb-[calc(var(--section)+8svh)]">
         <div className="space-y-7">
           <div className="space-y-4">
-            <div className="rise-in"><HeroBadge count={iconCount() + duotoneCount() + lineCount()} /></div>
+            <div className="rise-in flex flex-wrap gap-2"><HeroBadge count={iconCount() + duotoneCount() + lineCount()} /><LicenseBadge className="max-sm:hidden" /></div>
             <HeroHeadline className="rise-in font-heading text-display font-semibold [--i:1]" />
             <p className="rise-in max-w-xl text-lead text-muted-foreground text-pretty [--i:2]">
               {pick(locale, "Hover or tap any icon to see it move. Open-source animated icons for React, Vue and plain JavaScript.", "开源图标库，每个图标都有专属动效")}
@@ -65,6 +65,8 @@ export function HomePage({ locale }: { locale: Locale }) {
           <div className="rise-in space-y-2.5 [--i:4]">
             <InstallTabs />
             <NpmDownloads className="text-control" />
+            {/* On a phone the licence moves here from beside the badge, to keep the top to one pill. */}
+            <LicenseNote className="text-control sm:hidden" />
           </div>
           <div className="rise-in flex flex-col gap-1 text-control [--i:5]">
             <span className="text-caption font-medium text-muted-foreground">{pick(locale, "Sponsors", "赞助")}</span>

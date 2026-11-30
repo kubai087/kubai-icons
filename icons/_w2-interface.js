@@ -16,7 +16,7 @@ export function ribbon(pts, w, round = false) {
     L.push([pts[i][0] + nx, pts[i][1] + ny]); Rt.push([pts[i][0] - nx, pts[i][1] - ny]);
   }
   const P = (p) => `${f(p[0])} ${f(p[1])}`;
-  const cap = (to) => (round ? `A${f(h)} ${f(h)} 0 0 1 ${P(to)}` : `L${P(to)}`);
+  const cap = (to) => (round ? `A${f(h)} ${f(h)} 0 0 0 ${P(to)}` : `L${P(to)}`);
   return `M${P(L[0])}` + L.slice(1).map((p) => `L${P(p)}`).join('') + cap(Rt[n - 1])
     + Rt.slice(0, -1).reverse().map((p) => `L${P(p)}`).join('') + cap(L[0]) + 'Z';
 }
