@@ -3,12 +3,13 @@
 //   packages/core/dist     kubai-icons: one ES module per icon, the runtime, the element
 //   packages/react/dist    kubai-icons-react: one component per icon
 //   packages/vue/dist      kubai-icons-vue: one component per icon
+//   packages/svelte/dist   kubai-icons-svelte: one Svelte component per icon
 //   packages/static        kubai-icons-static: standalone SVG files and metadata
 //   site/public/data       chunks the docs site loads
 // Each package also carries the two-tone style (icons-duotone/) under a duotone/ path, and the
 // line style (icons-line/) under a line/ path.
 //
-//   node tools/build.mjs [--only core,react,vue,static,site]
+//   node tools/build.mjs [--only core,react,vue,svelte,static,site]
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,7 +22,7 @@ import { lineStill } from '../packages/core/src/line.js';
 
 const args = process.argv.slice(2);
 const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
-const targets = new Set((opt('--only') || 'core,react,vue,static,site').split(','));
+const targets = new Set((opt('--only') || 'core,react,vue,svelte,static,site').split(','));
 const t0 = Date.now();
 
 // --lenient builds what it can and lists what it left out, for local work in progress.
@@ -212,6 +213,45 @@ for (const fw of ['react', 'vue']) {
   console.log(`kubai-icons-${fw} → packages/${fw}/dist (and duotone/, line/)`);
 }
 
+// ---------- kubai-icons-svelte ----------
+if (targets.has('svelte')) {
+  const pkg = path.join(root, 'packages/svelte');
+  const dist = path.join(pkg, 'dist');
+  clean(dist);
+  fs.cpSync(path.join(pkg, 'src'), dist, { recursive: true });
+  const dynamic = fs.readFileSync(path.join(pkg, 'dynamic.template.svelte'), 'utf8');
+  write(path.join(dist, 'icon-module.d.ts'), "import type { KubaiIconComponent } from './types.js';\ndeclare const icon: KubaiIconComponent;\nexport default icon;\n");
+  for (const [style, names] of [
+    ['', icons.map((ic) => ic.name)],
+    ['duotone', duo.map((x) => x.def.name)],
+    ['line', lineIcons.map((x) => x.def.name)]
+  ]) {
+    const dir = path.join(dist, style);
+    const up = style ? '..' : '.';
+    const core = style ? `kubai-icons/${style}` : 'kubai-icons';
+    const exports = [`export { default as KubaiIcon } from '${up}/create.svelte';`];
+    const types = [`export * from '${up}/types.js';`, `import type { KubaiIconComponent } from '${up}/types.js';`];
+    if (!style) {
+      const variants = "export { setVariant, VARIANTS } from 'kubai-icons/runtime';";
+      exports.push(variants);
+      types.push(variants);
+    }
+    for (const name of names) {
+      const component = pascal(name);
+      const file = `./icons/${name}.svelte`;
+      write(path.join(dir, file), `<script>\n  import KubaiIcon from '${style ? '../..' : '..'}/create.svelte';\n  import icon from '${core}/icons/${name}';\n  let { active = $bindable(), ...props } = $props();\n</script>\n<KubaiIcon {...props} bind:active {icon} />\n`);
+      exports.push(`export { default as ${component}, default as ${component}Icon } from '${file}';`);
+      types.push(`export declare const ${component}: KubaiIconComponent;\nexport { ${component} as ${component}Icon };`);
+    }
+    write(path.join(dir, 'index.js'), exports.join('\n') + '\n');
+    write(path.join(dir, 'index.d.ts'), types.join('\n') + '\n');
+    write(path.join(dir, 'dynamic.svelte'), dynamic.replace("'kubai-icons/dynamic'", `'${core}/dynamic'`).replace("'./create.svelte'", `'${up}/create.svelte'`));
+    write(path.join(dir, 'dynamic.d.ts'), `import type { Component } from 'svelte';\nimport type { IconName } from '${core}/dynamic';\nimport type { KubaiIconProps } from '${up}/types.js';\nexport declare const DynamicIcon: Component<KubaiIconProps & { name: IconName | (string & {}) }, {}, ''>;\n`);
+    write(path.join(dir, 'dynamic.js'), "export { default as DynamicIcon } from './dynamic.svelte';\n");
+  }
+  console.log('kubai-icons-svelte → packages/svelte/dist (and duotone/, line/)');
+}
+
 // ---------- kubai-icons-static ----------
 if (targets.has('static')) {
   const pkg = path.join(root, 'packages/static');
@@ -307,11 +347,11 @@ if (targets.has('site')) {
   for (const ic of icons) if (ic.base) badged.set(ic.base, [...(badged.get(ic.base) || []), ic.name.slice(ic.base.length + 1)]);
   const intro = `# Kubai Icons
 
-> ${icons.length.toLocaleString('en')} animated icons in one consistent style (${bases.length} objects, plus badged and slashed "off" versions), for React, Vue, plain JavaScript, web components and static SVG. MIT licensed. Current version: ${version}.
+> ${icons.length.toLocaleString('en')} animated icons in one consistent style (${bases.length} objects, plus badged and slashed "off" versions), for React, Vue, Svelte, plain JavaScript, web components and static SVG. MIT licensed. Current version: ${version}.
 
 Each icon moves like the object on hover: a folder opens, an envelope unseals, a lock springs open. Every color derives from one accent through CSS, so icons follow \`currentColor\`.
 
-Icon names are kebab-case (\`folder-plus\`). In the React, Vue and JavaScript packages each icon is exported in PascalCase (\`FolderPlus\`); React and Vue also export it with an \`Icon\` suffix (\`FolderPlusIcon\`). Only names in the icon list exist; do not guess others.
+Icon names are kebab-case (\`folder-plus\`). In the React, Vue, Svelte and JavaScript packages each icon is exported in PascalCase (\`FolderPlus\`); React, Vue and Svelte also export it with an \`Icon\` suffix (\`FolderPlusIcon\`). Only names in the icon list exist; do not guess others.
 `;
   const usage = `## Packages
 
@@ -319,6 +359,7 @@ Icon names are kebab-case (\`folder-plus\`). In the React, Vue and JavaScript pa
 | --- | --- |
 | \`kubai-icons-react\` | React 18+ and Next.js, server rendering included |
 | \`kubai-icons-vue\` | Vue 3 and Nuxt |
+| \`kubai-icons-svelte\` | Svelte 5.20+ and SvelteKit |
 | \`kubai-icons\` | Any page: a framework-free API and the \`<kubai-icon>\` web component |
 | \`kubai-icons-static\` | Standalone SVG files for \`<img>\`, design tools, native apps and CDNs |
 
@@ -351,6 +392,18 @@ import { Folder, BellOff } from "kubai-icons-vue";
 \`\`\`
 
 Props match React; \`active\` works with \`v-model:active\`. \`DynamicIcon\` from \`kubai-icons-vue/dynamic\` loads an icon by name.
+
+## Svelte
+
+\`\`\`svelte
+<script>
+  import { Folder } from "kubai-icons-svelte";
+</script>
+
+<Folder size={28} title="Files" />
+\`\`\`
+
+Use \`kubai-icons-svelte/dynamic\` to load a component by name. The two-tone and line styles use the \`/duotone\` and \`/line\` subpaths.
 
 ## JavaScript and the web component
 
@@ -405,6 +458,7 @@ New icons come out in new releases. Icons marked "since" a version need at least
 - [Overview](${SITE}/docs/): install, versioning and updating
 - [React](${SITE}/docs/react/)
 - [Vue](${SITE}/docs/vue/)
+- [Svelte](${SITE}/docs/svelte/)
 - [JavaScript and web component](${SITE}/docs/javascript/)
 - [Static SVG](${SITE}/docs/static/)
 - [Two-tone style](${SITE}/docs/guides/duotone/): the solid two-tone icons and how to switch to them
@@ -443,5 +497,5 @@ New icons come out in new releases. Icons marked "since" a version need at least
   fs.cpSync(path.join(root, 'assets', 'og.png'), path.join(pub, 'assets', 'og.png'));
   console.log(`site data → site/public/data, site/src/generated`);
 }
-for (const p of ['core', 'react', 'vue', 'static']) fs.cpSync(path.join(root, 'LICENSE-ICONS'), path.join(root, 'packages', p, 'LICENSE'));
+for (const p of ['core', 'react', 'vue', 'svelte', 'static']) fs.cpSync(path.join(root, 'LICENSE-ICONS'), path.join(root, 'packages', p, 'LICENSE'));
 console.log(`Done in ${((Date.now() - t0) / 1000).toFixed(1)}s, version ${version}`);

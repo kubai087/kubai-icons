@@ -14,7 +14,7 @@ const FACTS: [string, string, string][] = [
   ["Icons", "About 1,440 line, 802 two-tone and 973 layered (3,078 with badged and slashed versions)", "Several thousand in the free set; the paid Pro set has many more"],
   ["Variants", "Line: outline, line-duo, fill and solid-tint, all free", "Free: Stroke Rounded only. Pro adds more styles, such as solid, duotone and bulk"],
   ["Color", "One color; the light tone and fill tint are mixed from it", "One color; the two-color Pro styles take a primary and a secondary color"],
-  ["Packages", "React, Vue, plain JavaScript, a web component and static SVG", "React, React Native, Vue, Svelte and Angular, with the icon data in a separate package"],
+  ["Packages", "React, Vue, Svelte, plain JavaScript, a web component and static SVG", "React, React Native, Vue, Svelte and Angular, with the icon data in a separate package"],
   ["License", "MIT", "Free set MIT; Pro under Hugeicons' paid license"],
 ];
 
@@ -54,7 +54,7 @@ export default function Page() {
       <ul>
         <li>You need a very wide range of objects in one line style.</li>
         <li>You want several drawings of the same object to choose from: many names come in numbered versions, such as <code>Home01Icon</code> to <code>Home03Icon</code> and beyond.</li>
-        <li>You build for React Native, Svelte or Angular, where Hugeicons has a package and Kubai Icons does not. On the web, Kubai&apos;s web component works in Svelte and Angular too.</li>
+        <li>You build for React Native or Angular, where Hugeicons has a package and Kubai Icons does not. On the web, Kubai&apos;s web component works in Angular too.</li>
         <li>You have a Pro license and want solid, duotone or other styles from the same family.</li>
       </ul>
       <h2>When to choose Kubai Icons</h2>

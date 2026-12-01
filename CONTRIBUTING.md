@@ -104,7 +104,7 @@ For maintainers. How to version a change and write its release notes is in [docs
 
 ### Packages
 
-The four npm packages are versioned together with Changesets. Merging to `master` opens or updates a "Version packages" pull request; merging that pull request publishes to npm through `.github/workflows/release.yml`, using npm trusted publishing. The website deploys from `master` through `.github/workflows/deploy-pages.yml`.
+The npm packages are versioned together with Changesets. Merging to `master` opens or updates a "Version packages" pull request; merging that pull request publishes to npm through `.github/workflows/release.yml`, using npm trusted publishing. The website deploys from `master` through `.github/workflows/deploy-pages.yml`.
 
 ### The skill
 

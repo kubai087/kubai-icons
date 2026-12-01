@@ -9,6 +9,7 @@ import { Glide } from "./kit/glide";
 const PKGS = [
   { id: "react", label: "React", cmd: "npm i kubai-icons-react" },
   { id: "vue", label: "Vue", cmd: "npm i kubai-icons-vue" },
+  { id: "svelte", label: "Svelte", cmd: "npm i kubai-icons-svelte" },
   { id: "js", label: "JS", cmd: "npm i kubai-icons" },
   { id: "svg", label: "SVG", cmd: "npm i kubai-icons-static" },
 ];

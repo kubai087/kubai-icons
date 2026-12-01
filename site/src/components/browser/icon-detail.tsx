@@ -52,7 +52,7 @@ type Props = {
 
 const LANG_KEY = "kubai-icons:code";
 /** The package each code tab installs, for the update command shown on new icons. */
-const UPDATE_PACKAGE = { react: "kubai-icons-react", vue: "kubai-icons-vue", html: "kubai-icons", js: "kubai-icons" };
+const UPDATE_PACKAGE = { react: "kubai-icons-react", vue: "kubai-icons-vue", svelte: "kubai-icons-svelte", html: "kubai-icons", js: "kubai-icons" };
 
 /** How long a touch preview holds the hover pose, including the move there. */
 const PLAY_MS = 1100;
@@ -130,6 +130,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
       const v = lineVariant === "outline" ? "" : lineVariant;
       return {
         react: `import { ${P} } from "kubai-icons-react/line";\n\n<${P} size={32} color="${color}" strokeWidth={${stroke}}${v ? ` variant="${v}"` : ""}${mainBc ? ' badgeColor="semantic"' : ""} />`,
+        svelte: `<script>\nimport { ${P} } from "kubai-icons-svelte/line";\n</script>\n\n<${P} size={32} color="${color}" strokeWidth={${stroke}}${v ? ` variant="${v}"` : ""}${mainBc ? ' badgeColor="semantic"' : ""} />`,
         vue: `<script setup>\nimport { ${P} } from "kubai-icons-vue/line";\n</script>\n\n<template>\n  <${P} :size="32" color="${color}" :stroke-width="${stroke}"${v ? ` variant="${v}"` : ""}${mainBc ? ' badge-color="semantic"' : ""} />\n</template>`,
         html: `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" icon-style="line" size="32" color="${color}" stroke-width="${stroke}"${v ? ` variant="${v}"` : ""}${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
         js: `import { createIcon, ${P} } from "kubai-icons/line";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}", strokeWidth: ${stroke}${v ? `, variant: "${v}"` : ""}${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
@@ -138,6 +139,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
     // A two-tone icon has the same name and props, from the duotone path of each package.
     if (duo) return {
       react: `import { ${P} } from "kubai-icons-react/duotone";\n\n<${P} size={32} color="${color}"${mainBc ? ' badgeColor="semantic"' : ""} />`,
+      svelte: `<script>\nimport { ${P} } from "kubai-icons-svelte/duotone";\n</script>\n\n<${P} size={32} color="${color}"${mainBc ? ' badgeColor="semantic"' : ""} />`,
       vue: `<script setup>\nimport { ${P} } from "kubai-icons-vue/duotone";\n</script>\n\n<template>\n  <${P} :size="32" color="${color}"${mainBc ? ' badge-color="semantic"' : ""} />\n</template>`,
       html: `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" icon-style="duotone" size="32" color="${color}"${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
       js: `import { createIcon, ${P} } from "kubai-icons/duotone";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}"${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
@@ -145,6 +147,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
     const soft = (variant === "soft" ? ' variant="soft"' : "") + (mainBc ? ' badgeColor="semantic"' : "");
     return {
       react: `import { ${P} } from "kubai-icons-react";\n\n<${P} size={32} color="${color}"${soft} />`,
+      svelte: `<script>\nimport { ${P} } from "kubai-icons-svelte";\n</script>\n\n<${P} size={32} color="${color}"${soft} />`,
       vue: `<script setup>\nimport { ${P} } from "kubai-icons-vue";\n</script>\n\n<template>\n  <${P} :size="32" color="${color}"${soft} />\n</template>`,
       html: `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" size="32" color="${color}"${variant === "soft" ? ' variant="soft"' : ""}${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
       js: `import { createIcon, ${P} } from "kubai-icons";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}"${variant === "soft" ? ', variant: "soft"' : ""}${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
@@ -308,9 +311,10 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
     
         {snippets && (
           <Tabs value={lang} onValueChange={pickLang} className="min-w-0 gap-2">
-            <TabsList>
+            <TabsList className="max-w-full justify-start overflow-x-auto [scrollbar-width:none] [&>[role=tab]]:shrink-0">
               <TabsTrigger value="react">React</TabsTrigger>
               <TabsTrigger value="vue">Vue</TabsTrigger>
+              <TabsTrigger value="svelte">Svelte</TabsTrigger>
               <TabsTrigger value="html">HTML</TabsTrigger>
               <TabsTrigger value="js">JS</TabsTrigger>
             </TabsList>

@@ -14,7 +14,7 @@ const FACTS: [string, string, string][] = [
   ["Variants", "Line: outline, line-duo, fill and solid-tint. Two-tone: 16-grid solid. Layered: color and soft", "24px outline, 24px solid, 20px solid and 16px solid"],
   ["Color", "One accent color; light tones, fill tints and gradients are derived from it", "One color, through currentColor"],
   ["Sizing", "A size prop", "CSS classes on the SVG, such as size-6"],
-  ["Packages", "React, Vue, plain JavaScript, a web component and static SVG", "React and Vue, plus SVG and JSX to copy from the website"],
+  ["Packages", "React, Vue, Svelte, plain JavaScript, a web component and static SVG", "React and Vue, plus SVG and JSX to copy from the website"],
   ["License", "MIT", "MIT"],
 ];
 

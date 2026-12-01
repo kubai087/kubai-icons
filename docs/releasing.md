@@ -5,7 +5,7 @@ separately and their notes are written for different readers.
 
 | Release | Tag | Version source | Readers |
 | --- | --- | --- | --- |
-| npm packages (`kubai-icons`, `kubai-icons-react`, `kubai-icons-vue`, `kubai-icons-static`) | `<package>@<version>`, one per package | Changesets | Developers who install the packages |
+| npm packages (`kubai-icons`, `kubai-icons-react`, `kubai-icons-vue`, `kubai-icons-svelte`, `kubai-icons-static`) | `<package>@<version>`, one per package | Changesets | Developers who install the packages |
 | The skill (`kubai-icons`, `kubai-duotone`) | `v<version>` | `metadata.version` in `SKILL.md` | People who draw icons with the skill |
 
 ## Release notes, both kinds
@@ -25,14 +25,14 @@ separately and their notes are written for different readers.
 
 ## npm packages
 
-The four packages are versioned together. Merging to `master` opens or updates the
+The npm packages are versioned together. Merging to `master` opens or updates the
 "Version packages" pull request; merging that publishes to npm and creates one GitHub
 release per package from its `CHANGELOG.md` section.
 
 ### Changesets
 
 Every pull request that changes a published package adds a changeset (`npx changeset`)
-and selects all four packages.
+and selects every package in the fixed release group.
 
 Pick the bump by what users see:
 
@@ -51,6 +51,7 @@ Write the summary as one line in the form the changelog will show:
 "kubai-icons": minor
 "kubai-icons-react": minor
 "kubai-icons-vue": minor
+"kubai-icons-svelte": minor
 "kubai-icons-static": minor
 ---
 

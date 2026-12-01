@@ -13,7 +13,7 @@
   },
   "scripts": {
     "build": "node tools/build.mjs",
-    "build:packages": "node tools/build.mjs --only core,react,vue,static",
+    "build:packages": "node tools/build.mjs --only core,react,vue,svelte,static",
     "validate": "node tools/validate.mjs",
     "audit": "node tools/audit.mjs",
     "check": "node tools/check.mjs",
@@ -34,6 +34,8 @@
     "jsdom": "^31.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "svelte": "^5.59.2",
+    "svelte-v5-min": "npm:svelte@5.20.0",
     "vitest": "^5.1.0",
     "vue": "^3.5.22"
   }

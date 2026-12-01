@@ -14,7 +14,7 @@ const FACTS: [string, string, string][] = [
   ["Icons", "About 1,440 line, 802 two-tone and 973 layered (3,078 with badged and slashed versions)", "More than 5,000 outline icons, about 1,000 of them also filled"],
   ["Variants", "Line: outline, line-duo, fill and solid-tint, for every icon", "Outline, and a separate filled icon where one exists"],
   ["Color", "One color; the light tone and fill tint are mixed from it", "One color for the stroke or the fill"],
-  ["Packages", "React, Vue, plain JavaScript, a web component and static SVG", "React, Vue, Svelte, Solid, Preact, Angular, React Native, a webfont and SVG files"],
+  ["Packages", "React, Vue, Svelte, plain JavaScript, a web component and static SVG", "React, Vue, Svelte, Solid, Preact, Angular, React Native, a webfont and SVG files"],
   ["License", "MIT", "MIT"],
 ];
 
@@ -55,7 +55,7 @@ export default function Page() {
       <ul>
         <li>You need a very wide range of objects in one line style, including niche technical and business topics.</li>
         <li>You need brand logos: Tabler has several hundred <code>brand-</code> icons, and Kubai Icons has none.</li>
-        <li>You build for a framework that Kubai Icons has no package for, such as Svelte, Solid, Angular or React Native.</li>
+        <li>You build for a framework that Kubai Icons has no package for, such as Solid, Angular or React Native.</li>
         <li>You want an icon font, or the smallest possible markup: a Tabler icon is a few stroked paths with no runtime.</li>
       </ul>
       <h2>When to choose Kubai Icons</h2>

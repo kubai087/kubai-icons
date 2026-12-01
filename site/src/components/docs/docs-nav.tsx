@@ -16,6 +16,7 @@ export const DOCS = [
   { group: "Packages", zh: "软件包", items: [
     { href: "/docs/react/", label: "React", zh: "React" },
     { href: "/docs/vue/", label: "Vue", zh: "Vue" },
+    { href: "/docs/svelte/", label: "Svelte", zh: "Svelte" },
     { href: "/docs/javascript/", label: "JavaScript", zh: "JavaScript" },
     { href: "/docs/static/", label: "Static SVG", zh: "静态 SVG" },
   ] },

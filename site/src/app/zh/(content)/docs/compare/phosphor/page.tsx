@@ -13,7 +13,7 @@ const FACTS: [string, string, string][] = [
   ["图标数量", "线性约 1,440 个，双色 802 个，分层 973 个（加上带角标和带斜线的版本共 3,078 个）", "1,500 个以上，每个都有全部字重"],
   ["变体", "线性：粗细可调，并提供 outline、line-duo、fill 和 solid-tint。分层：color 和 soft", "thin、light、regular、bold、fill 和 duotone"],
   ["颜色", "一个主色，浅色、填充色和渐变都由它派生", "一种颜色；duotone 会加一层同色的浅色填充"],
-  ["软件包", "React、Vue、原生 JavaScript、Web Component 和静态 SVG", "React、Vue、用于网页的图标字体、SVG 文件，以及 Flutter、SwiftUI 等平台的库"],
+  ["软件包", "React、Vue、Svelte、原生 JavaScript、Web Component 和静态 SVG", "React、Vue、用于网页的图标字体、SVG 文件，以及 Flutter、SwiftUI 等平台的库"],
   ["许可证", "MIT", "MIT"],
 ];
 

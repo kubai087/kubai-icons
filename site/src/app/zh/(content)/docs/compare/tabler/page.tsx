@@ -14,7 +14,7 @@ const FACTS: [string, string, string][] = [
   ["图标数量", "线性约 1,440 个，双色 802 个，分层 973 个（加上带角标和带斜线的版本共 3,078 个）", "线性图标 5,000 个以上，其中约 1,000 个另有填充版本"],
   ["变体", "线性：outline、line-duo、fill 和 solid-tint，每个图标都有", "线性，以及部分图标单独提供的填充版本"],
   ["颜色", "一种颜色，浅色和填充色由它混合得到", "描边或填充使用一种颜色"],
-  ["软件包", "React、Vue、原生 JavaScript、Web Component 和静态 SVG", "React、Vue、Svelte、Solid、Preact、Angular、React Native、图标字体和 SVG 文件"],
+  ["软件包", "React、Vue、Svelte、原生 JavaScript、Web Component 和静态 SVG", "React、Vue、Svelte、Solid、Preact、Angular、React Native、图标字体和 SVG 文件"],
   ["许可证", "MIT", "MIT"],
 ];
 
@@ -55,7 +55,7 @@ export default function Page() {
       <ul>
         <li>需要在大量不同物件上保持同一种线性风格，包括细分的技术和业务领域。</li>
         <li>需要品牌图标：Tabler 有几百个 <code>brand-</code> 图标，Kubai Icons 没有品牌图标。</li>
-        <li>所用框架没有 Kubai Icons 的软件包，例如 Svelte、Solid、Angular 或 React Native。</li>
+        <li>所用框架没有 Kubai Icons 的软件包，例如 Solid、Angular 或 React Native。</li>
         <li>希望使用图标字体，或者希望每个图标的代码尽量少：Tabler 图标只有几条描边路径，不需要运行时。</li>
       </ul>
       <h2>适合选择 Kubai Icons 的情况</h2>

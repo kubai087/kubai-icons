@@ -14,7 +14,7 @@ const FACTS: [string, string, string][] = [
   ["图标数量", "线性约 1,440 个，双色 802 个，分层 973 个（加上带角标和带斜线的版本共 3,078 个）", "免费版有数千个；付费的 Pro 版数量多得多"],
   ["变体", "线性：outline、line-duo、fill 和 solid-tint，全部免费", "免费版只有 Stroke Rounded。Pro 版另有实心、双色、bulk 等风格"],
   ["颜色", "一种颜色，浅色和填充色由它混合得到", "一种颜色；Pro 版的双色风格可设置主色和辅色"],
-  ["软件包", "React、Vue、原生 JavaScript、Web Component 和静态 SVG", "React、React Native、Vue、Svelte 和 Angular，图标数据放在单独的软件包里"],
+  ["软件包", "React、Vue、Svelte、原生 JavaScript、Web Component 和静态 SVG", "React、React Native、Vue、Svelte 和 Angular，图标数据放在单独的软件包里"],
   ["许可证", "MIT", "免费版为 MIT；Pro 版使用 Hugeicons 的付费许可"],
 ];
 
@@ -54,7 +54,7 @@ export default function Page() {
       <ul>
         <li>需要在大量不同物件上保持同一种线性风格。</li>
         <li>希望同一物件有几种画法可选：很多名称带编号，例如 <code>Home01Icon</code>、<code>Home02Icon</code>、<code>Home03Icon</code> 等。</li>
-        <li>项目使用 React Native、Svelte 或 Angular，Hugeicons 有对应的软件包，Kubai Icons 没有。在网页端，Svelte 和 Angular 也可以使用 Kubai 的 Web Component。</li>
+        <li>项目使用 React Native 或 Angular，Hugeicons 有对应的软件包，Kubai Icons 没有。在网页端，Angular 也可以使用 Kubai 的 Web Component。</li>
         <li>已购买 Pro 版，需要同一套图标的实心、双色等其他风格。</li>
       </ul>
       <h2>适合选择 Kubai Icons 的情况</h2>
