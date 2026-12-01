@@ -44,6 +44,17 @@ export default function Page() {
           <h2>元数据</h2>
           <p><code>icons.json</code> 列出每个图标的分类和标签；对于带角标的图标，还列出基础图标和角标。<code>categories.json</code> 列出所有分类。</p>
         </div>
+      <div className="my-5 space-y-5">
+        <h2>Iconify</h2>
+        <p>线性图标和双色图标也收录在 <a href="https://iconify.design/">Iconify</a> 中，分别是 <a href="https://icon-sets.iconify.design/kubai-line/">kubai-line</a> 和 <a href="https://icon-sets.iconify.design/kubai-duotone/">kubai-duotone</a>。每次发布后，Iconify 会从这个软件包同步更新。Iconify 提供的是静态图标；需要悬停动效时，请使用<Link href="/zh/docs/">框架软件包</Link>。</p>
+      </div>
+      <Code lang="tsx" code={`import { Icon } from "@iconify/react";
+
+<Icon icon="kubai-line:folder" width={24} />
+<Icon icon="kubai-duotone:folder" width={24} />`} />
+      <div className="my-5 space-y-5">
+        <p>在构建时读取图标数据的工具，例如 UnoCSS、Tailwind CSS 的 Iconify 插件和 Astro Icon，使用 <code>@iconify-json/kubai-line</code> 和 <code>@iconify-json/kubai-duotone</code>。</p>
+      </div>
     </Prose>
   );
 }

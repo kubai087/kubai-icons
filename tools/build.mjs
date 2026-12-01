@@ -427,6 +427,8 @@ With no build step:
 
 Each file includes a margin for the drop shadow, so a 28px image matches a live icon at 24px. For another color: \`${SITE}/api/icon/folder.svg?color=EC4899\`.
 
+The line and two-tone icons are also on Iconify as \`kubai-line\` and \`kubai-duotone\` (for example \`kubai-line:folder\`, or \`@iconify-json/kubai-line\` for UnoCSS, Tailwind CSS and Astro Icon). Iconify icons are static, without the hover motion.
+
 ## Two-tone style
 
 ${duo.length} icons also come in a two-tone style: solid shapes on a 16 grid, a light body with accents in the brand colour, each with a hover motion. Import them from the \`duotone\` path of any package; names and props are the same, so switching style is one import:

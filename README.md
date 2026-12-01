@@ -165,6 +165,8 @@ High-density screens show every size sharply. On 1x screens, where one CSS pixel
 
 Find an icon and copy its code on the [website](https://icons.kubai.design/icons/). Guides for every package are in the [documentation](https://icons.kubai.design/docs/).
 
+Using Iconify? The line and two-tone icons are on Iconify as [`kubai-line`](https://icon-sets.iconify.design/kubai-line/) and [`kubai-duotone`](https://icon-sets.iconify.design/kubai-duotone/), updated after each release. They are static; the packages above add the motion.
+
 Building a native app in Go? [Kubai Icons for MyGo](https://kubai.yldm.ai/) is a community port for [MyGo](https://github.com/egoist/mygo), maintained by [yldm-tech](https://github.com/yldm-tech/mygo-kubai-icons) rather than this project.
 
 ## How an icon is built

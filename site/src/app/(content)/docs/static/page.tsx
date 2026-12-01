@@ -44,6 +44,17 @@ export default function Page() {
           <h2>Metadata</h2>
           <p><code>icons.json</code> lists every icon with its category and tags, and for badged icons, the base icon and the badge. <code>categories.json</code> lists the categories.</p>
         </div>
+      <div className="my-5 space-y-5">
+        <h2>Iconify</h2>
+        <p>The line and two-tone icons are also on <a href="https://iconify.design/">Iconify</a>, as <a href="https://icon-sets.iconify.design/kubai-line/">kubai-line</a> and <a href="https://icon-sets.iconify.design/kubai-duotone/">kubai-duotone</a>. Iconify updates them from this package after each release. Iconify icons are static; for hover motion, use one of the <Link href="/docs/">framework packages</Link>.</p>
+      </div>
+      <Code lang="tsx" code={`import { Icon } from "@iconify/react";
+
+<Icon icon="kubai-line:folder" width={24} />
+<Icon icon="kubai-duotone:folder" width={24} />`} />
+      <div className="my-5 space-y-5">
+        <p>Tools that read icon data at build time, such as UnoCSS, the Iconify plugin for Tailwind CSS and Astro Icon, use <code>@iconify-json/kubai-line</code> and <code>@iconify-json/kubai-duotone</code>.</p>
+      </div>
     </Prose>
   );
 }
