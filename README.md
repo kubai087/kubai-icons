@@ -322,6 +322,14 @@ Each icon is one module in [`icons/`](icons); [`docs/authoring.md`](docs/authori
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). Security issues go through [SECURITY.md](SECURITY.md).
 
+## Contributors
+
+Thanks to everyone who has contributed code:
+
+- [@smile-alive](https://github.com/smile-alive): the Svelte package, `kubai-icons-svelte` ([#172](https://github.com/kubai087/kubai-icons/pull/172))
+- [@douxc](https://github.com/douxc): the rotation center of two line icons ([#154](https://github.com/kubai087/kubai-icons/pull/154))
+- [@GptsApp](https://github.com/GptsApp): finding Chrome on Windows in the skill scripts ([#46](https://github.com/kubai087/kubai-icons/pull/46))
+
 ## License
 
 | Part | License | In short |

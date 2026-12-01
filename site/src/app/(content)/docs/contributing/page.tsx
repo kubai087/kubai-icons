@@ -34,6 +34,13 @@ npm run build:packages
 npm test`} />
       <div className="my-5 space-y-5">
           <p><code>tools/check.mjs</code> generates contact sheets, which are preview images that show your icon next to the existing icons listed with <code>--with</code>. Attach them to your pull request. CI renders the changed icons again and runs the tests, and a maintainer reviews how well the icon fits the set.</p>
+          <h2>Contributors</h2>
+          <p>Thanks to everyone who has contributed code:</p>
+          <ul>
+            <li><a href="https://github.com/smile-alive">@smile-alive</a>: the Svelte package (<a href="https://github.com/kubai087/kubai-icons/pull/172">#172</a>)</li>
+            <li><a href="https://github.com/douxc">@douxc</a>: the rotation center of two line icons (<a href="https://github.com/kubai087/kubai-icons/pull/154">#154</a>)</li>
+            <li><a href="https://github.com/GptsApp">@GptsApp</a>: finding Chrome on Windows in the skill scripts (<a href="https://github.com/kubai087/kubai-icons/pull/46">#46</a>)</li>
+          </ul>
           <h2>License</h2>
           <p>Contributed icons and package code are released under the MIT License. Changes to the website and the skill follow their own terms, listed on the <Link href="/license/">License</Link> page.</p>
         </div>

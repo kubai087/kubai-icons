@@ -49,7 +49,7 @@ export default function Page() {
         heading="Questions"
         items={[
           { q: "Is there a Figma plugin?", a: "No. Copy SVG from the icon browser and paste it into Figma, or import downloaded SVG files." },
-          { q: "Do exported files keep the animation?", a: "No. SVG and PNG exports show the icon's rest pose. The motion runs only in the React, Vue and JavaScript packages and the web component." },
+          { q: "Do exported files keep the animation?", a: "No. SVG and PNG exports show the icon's rest pose. The motion runs only in the React, Vue, Svelte and JavaScript packages and the web component." },
           { q: "Can I edit the icons and use them in commercial work?", a: "Yes. The icons are MIT licensed: you can use, change and redistribute them, commercially or not. Keep the copyright notice with the source files." },
           { q: "Why does a downloaded icon look smaller than the live one at the same size?", a: "Files include a margin for the drop shadow. A file shown at 28px matches a live icon at 24px." },
         ]}

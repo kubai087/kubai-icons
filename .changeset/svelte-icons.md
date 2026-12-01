@@ -6,4 +6,4 @@
 "kubai-icons-static": minor
 ---
 
-Add animated, tree-shakable icon components for Svelte 5.
+Add `kubai-icons-svelte`: animated, tree-shakable icon components for Svelte 5 and SvelteKit.

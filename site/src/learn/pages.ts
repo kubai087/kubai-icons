@@ -22,8 +22,8 @@ export const GUIDES: LearnPage[] = [
     zh: "由按钮触发动效",
     title: "Play an icon's animation when its button is hovered",
     zhTitle: "悬停按钮时播放图标动效",
-    description: "Start an icon's hover animation from a whole button, link, card or menu item, in React, Vue or plain JavaScript, with keyboard focus included.",
-    zhDescription: "在 React、Vue 或原生 JavaScript 中，让整个按钮、链接、卡片或菜单项触发图标的悬停动效，键盘焦点同样有效。",
+    description: "Start an icon's hover animation from a whole button, link, card or menu item, in React, Vue, Svelte or plain JavaScript, with keyboard focus included.",
+    zhDescription: "在 React、Vue、Svelte 或原生 JavaScript 中，让整个按钮、链接、卡片或菜单项触发图标的悬停动效，键盘焦点同样有效。",
   },
   {
     href: "/docs/guides/tailwind/",

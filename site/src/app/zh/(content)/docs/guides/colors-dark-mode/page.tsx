@@ -41,7 +41,7 @@ export default function Page() {
   <Folder />                  {/* soft */}
   <Folder variant="color" />  {/* color */}
 </body>`} />
-      <p>在 Vue 中，用 <code>:style</code> 绑定同一个对象。不使用框架时，调用 <code>setVariant</code>：</p>
+      <p>在 Vue 中，用 <code>:style</code> 绑定同一个对象。在 Svelte 中或不使用框架时，调用 <code>setVariant</code>：</p>
       <Code lang="js" code={`import { setVariant } from "kubai-icons/runtime";
 
 setVariant(document.documentElement, "soft");`} />
@@ -57,7 +57,7 @@ const dark = matchMedia("(prefers-color-scheme: dark)");
 const apply = () => setVariant(document.documentElement, dark.matches ? "soft" : "color");
 apply();
 dark.addEventListener("change", apply);`} />
-      <p>React 和 Vue 软件包也导出了 <code>setVariant</code>，在这两个框架中不需要另外导入。</p>
+      <p>React、Vue 和 Svelte 软件包也导出了 <code>setVariant</code>，在这些框架中不需要另外导入。</p>
       <h2>单独设置某个色调</h2>
       <p>需要更细的控制时，在图标或任意祖先元素上设置以下自定义属性。内部图形指图标上绘制的线条和符号。</p>
       <table>

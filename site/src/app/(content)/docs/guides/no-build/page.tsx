@@ -51,7 +51,7 @@ export default function Page() {
   Grown without pesticides
 </p>`} />
       <h2>Svelte & SvelteKit</h2>
-      <p>Add the script tag to <code>src/app.html</code> in SvelteKit, or to <code>index.html</code> in a Vite app. Svelte renders custom elements as they are, and attributes can be bound:</p>
+      <p>In a Svelte 5 app with a build step, use the <Link href="/docs/svelte/">Svelte package</Link> instead: it renders icons on the server and takes props. Without a build step, add the script tag to <code>src/app.html</code> in SvelteKit, or to <code>index.html</code> in a Vite app. Svelte renders custom elements as they are, and attributes can be bound:</p>
       <Code lang="svelte" code={`<script>
   let { icon = "folder" } = $props();
 </script>
@@ -98,7 +98,7 @@ export class ToolbarComponent {
         heading="Questions"
         items={[
           { q: "Which version does the CDN script load?", a: "A URL with `@0` loads the latest 0.x release, so new icons become available without changing the page. The CDN can take a while to switch to a new release. Pin an exact version, such as `kubai-icons@0.16.0`, to keep a page unchanged." },
-          { q: "Does the web component work with React or Vue?", a: "It does, but the `kubai-icons-react` and `kubai-icons-vue` packages are a better fit there: they render on the server and take props." },
+          { q: "Does the web component work with React, Vue or Svelte?", a: "It does, but the `kubai-icons-react`, `kubai-icons-vue` and `kubai-icons-svelte` packages are a better fit there: they render on the server and take props." },
           { q: "How do I find an icon's name?", a: "Open the icon browser and search by word or meaning. Each icon's panel shows its kebab-case name, such as `calendar-check`." },
           { q: "Is the motion accessible?", a: "Keyboard focus plays the motion as hover does, a tap plays it on touch screens, and `prefers-reduced-motion` skips the animation." },
         ]}

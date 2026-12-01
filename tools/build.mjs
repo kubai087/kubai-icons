@@ -436,7 +436,7 @@ import { Folder, BellOff } from "kubai-icons-react/duotone";
 <Folder size={24} color="#5A76F2" />
 \`\`\`
 
-Also \`kubai-icons-vue/duotone\`, \`kubai-icons/duotone\`, \`<kubai-icon name="folder" icon-style="duotone">\` and \`kubai-icons-static/svg-duotone/<name>.svg\` (or \`svg-duotone-mono/\`, in \`currentColor\`). The light tone is the primary at 40% over white; set \`--kd-b\` for another. Two-tone names: ${duo.map((x) => x.def.name).join(', ')}.
+Also \`kubai-icons-vue/duotone\`, \`kubai-icons-svelte/duotone\`, \`kubai-icons/duotone\`, \`<kubai-icon name="folder" icon-style="duotone">\` and \`kubai-icons-static/svg-duotone/<name>.svg\` (or \`svg-duotone-mono/\`, in \`currentColor\`). The light tone is the primary at 40% over white; set \`--kd-b\` for another. Two-tone names: ${duo.map((x) => x.def.name).join(', ')}.
 
 ## Line style
 
@@ -447,7 +447,7 @@ import { Lock, Camera } from "kubai-icons-react/line";
 <Lock size={24} strokeWidth={2} variant="line-duo" />
 \`\`\`
 
-Also \`kubai-icons-vue/line\`, \`kubai-icons/line\`, \`<kubai-icon name="lock" icon-style="line" stroke-width="2">\` and \`kubai-icons-static/svg-line/<name>.svg\`. Lines are currentColor; the light tone and the fill mix it toward \`--kl-bg\` (white), or set \`--kl-light\` and \`--kl-fill\`. Line names: ${lineIcons.map((x) => x.def.name).join(', ')}.
+Also \`kubai-icons-vue/line\`, \`kubai-icons-svelte/line\`, \`kubai-icons/line\`, \`<kubai-icon name="lock" icon-style="line" stroke-width="2">\` and \`kubai-icons-static/svg-line/<name>.svg\`. Lines are currentColor; the light tone and the fill mix it toward \`--kl-bg\` (white), or set \`--kl-light\` and \`--kl-fill\`. Line names: ${lineIcons.map((x) => x.def.name).join(', ')}.
 
 ## Updating
 

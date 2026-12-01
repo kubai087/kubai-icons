@@ -33,6 +33,13 @@ npm run build:packages
 npm test`} />
       <div className="my-5 space-y-5">
           <p><code>tools/check.mjs</code> 会生成对比图，也就是把你的图标和 <code>--with</code> 列出的现有图标并排展示的预览图。请将对比图附在 PR 中。CI 会重新渲染改动过的图标并运行测试，维护者则审核图标与整套图标是否协调。</p>
+          <h2>贡献者</h2>
+          <p>感谢所有贡献过代码的人：</p>
+          <ul>
+            <li><a href="https://github.com/smile-alive">@smile-alive</a>：Svelte 软件包（<a href="https://github.com/kubai087/kubai-icons/pull/172">#172</a>）</li>
+            <li><a href="https://github.com/douxc">@douxc</a>：两个线性图标的旋转中心（<a href="https://github.com/kubai087/kubai-icons/pull/154">#154</a>）</li>
+            <li><a href="https://github.com/GptsApp">@GptsApp</a>：Skill 脚本在 Windows 上查找 Chrome（<a href="https://github.com/kubai087/kubai-icons/pull/46">#46</a>）</li>
+          </ul>
           <h2>许可证</h2>
           <p>贡献的图标和软件包代码均以 MIT 许可证发布。对网站和 Skill 的改动遵循各自的条款，详见<Link href="/zh/license/">许可证</Link>页面。</p>
         </div>

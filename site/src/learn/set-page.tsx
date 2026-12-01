@@ -35,14 +35,14 @@ const INDEX: Record<SetStyle, IndexText> = {
   duotone: {
     title: "Two-tone icon sets",
     zhTitle: "双色图标合集",
-    description: "Animated two-tone icons picked for one kind of product, such as dashboards, online stores, chat apps and media players: solid shapes with a light body and accents in your brand color, for React, Vue and SVG.",
-    zhDescription: "按产品类型挑选的双色动态图标合集，例如仪表盘、网店、聊天应用和播放器：实心图形，浅色主体加品牌色点缀，提供 React、Vue 组件和 SVG。",
+    description: "Animated two-tone icons picked for one kind of product, such as dashboards, online stores, chat apps and media players: solid shapes with a light body and accents in your brand color, for React, Vue, Svelte and SVG.",
+    zhDescription: "按产品类型挑选的双色动态图标合集，例如仪表盘、网店、聊天应用和播放器：实心图形，浅色主体加品牌色点缀，提供 React、Vue、Svelte 组件和 SVG。",
   },
   line: {
     title: "Line icon sets",
     zhTitle: "线性图标合集",
-    description: "Animated line icons picked for one kind of product, such as dashboards, online stores, chat apps and media players: rounded strokes in the width and variant you choose, for React, Vue and SVG.",
-    zhDescription: "按产品类型挑选的线性动态图标合集，例如仪表盘、网店、聊天应用和播放器：圆角线条，粗细和变体可调，提供 React、Vue 组件和 SVG。",
+    description: "Animated line icons picked for one kind of product, such as dashboards, online stores, chat apps and media players: rounded strokes in the width and variant you choose, for React, Vue, Svelte and SVG.",
+    zhDescription: "按产品类型挑选的线性动态图标合集，例如仪表盘、网店、聊天应用和播放器：圆角线条，粗细和变体可调，提供 React、Vue、Svelte 组件和 SVG。",
   },
 };
 
@@ -181,7 +181,7 @@ export function SetPageBody({ id, locale, style = "layered" }: { id: string; loc
         </p>
         <CodeBlock code={code} lang="tsx" />
         <p className="max-w-3xl text-body text-muted-foreground">
-          {zh ? `Vue 从 kubai-icons-vue${pkg.path} 导入同名组件。其他框架的用法见` : `In Vue, import the same names from kubai-icons-vue${pkg.path}. For other frameworks, see `}
+          {zh ? `Vue 和 Svelte 分别从 kubai-icons-vue${pkg.path} 和 kubai-icons-svelte${pkg.path} 导入同名组件。其他框架的用法见` : `In Vue and Svelte, import the same names from kubai-icons-vue${pkg.path} and kubai-icons-svelte${pkg.path}. For other frameworks, see `}
           <Link href={localize(layered ? "/docs/" : `/docs/guides/${style}/`, locale)} className="text-foreground underline underline-offset-4">{zh ? "文档" : "the docs"}</Link>{zh ? "。" : "."}
         </p>
       </PageSection>

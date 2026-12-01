@@ -35,7 +35,7 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
-      <Title lead="Lucide is a large, community-run set of outline icons on a 24 grid. Kubai Icons comes in three styles that share names — line icons on the same 24 grid, solid two-tone icons and layered color icons — and gives every icon its own hover motion. Both are open source and work with React, Vue and plain SVG.">
+      <Title lead="Lucide is a large, community-run set of outline icons on a 24 grid. Kubai Icons comes in three styles that share names — line icons on the same 24 grid, solid two-tone icons and layered color icons — and gives every icon its own hover motion. Both are open source and work with React, Vue, Svelte and plain SVG.">
         {page.title}
       </Title>
       <h2>At a glance</h2>

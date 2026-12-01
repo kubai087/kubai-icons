@@ -41,7 +41,7 @@ export default function Page() {
   <Folder />                  {/* soft */}
   <Folder variant="color" />  {/* color */}
 </body>`} />
-      <p>In Vue, bind the same object with <code>:style</code>. Without a framework, call <code>setVariant</code>:</p>
+      <p>In Vue, bind the same object with <code>:style</code>. In Svelte or without a framework, call <code>setVariant</code>:</p>
       <Code lang="js" code={`import { setVariant } from "kubai-icons/runtime";
 
 setVariant(document.documentElement, "soft");`} />
@@ -57,7 +57,7 @@ const dark = matchMedia("(prefers-color-scheme: dark)");
 const apply = () => setVariant(document.documentElement, dark.matches ? "soft" : "color");
 apply();
 dark.addEventListener("change", apply);`} />
-      <p>The React and Vue packages export <code>setVariant</code> too, so you don&apos;t need a separate import there.</p>
+      <p>The React, Vue and Svelte packages export <code>setVariant</code> too, so you don&apos;t need a separate import there.</p>
       <h2>Individual tones</h2>
       <p>For finer control, set these custom properties on an icon or any ancestor. Marks are the lines and symbols drawn on an icon.</p>
       <table>

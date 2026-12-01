@@ -63,8 +63,8 @@ export function iconPageMeta(name: string, locale: Locale): Metadata {
     title: `${label} icon`,
     path,
     description: motion
-      ? `Animated ${label.toLowerCase()} icon. ${motion} Copy it for React, Vue or HTML, or download it as SVG or PNG.`
-      : `Animated ${label.toLowerCase()} icon${tags ? ` (${tags})` : ""} with hover motion. Copy it for React, Vue or HTML, or download it as SVG or PNG.`,
+      ? `Animated ${label.toLowerCase()} icon. ${motion} Copy it for React, Vue, Svelte or HTML, or download it as SVG or PNG.`
+      : `Animated ${label.toLowerCase()} icon${tags ? ` (${tags})` : ""} with hover motion. Copy it for React, Vue, Svelte or HTML, or download it as SVG or PNG.`,
   });
 }
 

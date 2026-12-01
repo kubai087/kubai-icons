@@ -36,6 +36,15 @@ import { Trash } from "kubai-icons-vue";
     Delete
   </button>
 </template>`} />
+      <p>In Svelte:</p>
+      <Code lang="svelte" code={`<script>
+  import { Trash } from "kubai-icons-svelte";
+</script>
+
+<button data-kubai-trigger class="btn">
+  <Trash size={18} trigger="parent" />
+  Delete
+</button>`} />
       <p>And with the web component:</p>
       <Code lang="html" code={`<a href="/settings" data-kubai-trigger>
   <kubai-icon name="settings" size="18" trigger="parent"></kubai-icon>
@@ -84,7 +93,7 @@ export function DropZone() {
       <ul>
         <li>Keyboard focus on the marked element plays the motion, as hover does. Focus left behind by a mouse click does not.</li>
         <li>On touch screens, a tap plays the motion forward and back.</li>
-        <li>Toggle icons, such as <code>Bookmark</code>, switch state when the marked element is clicked. Use <code>active</code> and <code>onActiveChange</code> (or <code>v-model:active</code> in Vue) to keep that state in your app.</li>
+        <li>Toggle icons, such as <code>Bookmark</code>, switch state when the marked element is clicked. Use <code>active</code> and <code>onActiveChange</code> (or <code>v-model:active</code> in Vue and <code>bind:active</code> in Svelte) to keep that state in your app.</li>
         <li>When <code>prefers-reduced-motion</code> is set, icons move straight to their end pose.</li>
       </ul>
       <Faq

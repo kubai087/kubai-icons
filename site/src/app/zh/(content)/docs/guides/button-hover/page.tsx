@@ -36,6 +36,15 @@ import { Trash } from "kubai-icons-vue";
     Delete
   </button>
 </template>`} />
+      <p>Svelte 中的写法：</p>
+      <Code lang="svelte" code={`<script>
+  import { Trash } from "kubai-icons-svelte";
+</script>
+
+<button data-kubai-trigger class="btn">
+  <Trash size={18} trigger="parent" />
+  Delete
+</button>`} />
       <p>使用 Web Component 时：</p>
       <Code lang="html" code={`<a href="/settings" data-kubai-trigger>
   <kubai-icon name="settings" size="18" trigger="parent"></kubai-icon>
@@ -84,7 +93,7 @@ export function DropZone() {
       <ul>
         <li>被标记的元素获得键盘焦点时，会像悬停一样播放动效。鼠标点击后留下的焦点不会触发。</li>
         <li>在触屏设备上，点按一次会正向播放动效，然后反向播放回到原状。</li>
-        <li>切换型图标（例如 <code>Bookmark</code>）在被标记的元素被点击时切换状态。可以用 <code>active</code> 和 <code>onActiveChange</code>（Vue 中用 <code>v-model:active</code>）在应用中保存这个状态。</li>
+        <li>切换型图标（例如 <code>Bookmark</code>）在被标记的元素被点击时切换状态。可以用 <code>active</code> 和 <code>onActiveChange</code>（Vue 中用 <code>v-model:active</code>，Svelte 中用 <code>bind:active</code>）在应用中保存这个状态。</li>
         <li>设置了 <code>prefers-reduced-motion</code> 时，图标直接切换到结束状态。</li>
       </ul>
       <Faq
