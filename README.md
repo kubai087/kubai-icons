@@ -154,6 +154,14 @@ No build step? One script tag loads any icon on demand:
 - **One accent, every color.** Gradients, outlines, marks and shadows derive from one color through CSS, so icons follow `currentColor` and recolor without script.
 - **Pay for what you use.** One side-effect-free ES module per icon, pre-rendered markup, server rendering, and a tiny runtime that only runs while an icon moves.
 
+### Sharp on 1x screens
+
+High-density screens show every size sharply. On 1x screens, where one CSS pixel is one device pixel, three choices keep edges crisp:
+
+- **Line icons at 24px.** They are drawn on a 24 grid, so at 24px with the default stroke width their straight strokes land on whole pixels. At 16 and 20px the strokes fall between pixels and look softer.
+- **Layered icons at 20px and up.** Icons with many small parts, such as dashed routes, lose their detail at 16px.
+- **No fractional transforms on the icon or its parents.** Layout (flexbox, grid, margins) is snapped to whole pixels, but transforms are not: `translate(-50%)` on an odd-sized box, `scale()`, or a transition that stops between pixels leaves the icon on a half pixel. A 24px line icon moved half a pixel this way loses about a third of its fully solid pixels. Center icons with flexbox, grid or margins instead.
+
 Find an icon and copy its code on the [website](https://icons.kubai.design/icons/). Guides for every package are in the [documentation](https://icons.kubai.design/docs/).
 
 Building a native app in Go? [Kubai Icons for MyGo](https://kubai.yldm.ai/) is a community port for [MyGo](https://github.com/egoist/mygo), maintained by [yldm-tech](https://github.com/yldm-tech/mygo-kubai-icons) rather than this project.
