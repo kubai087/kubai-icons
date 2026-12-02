@@ -104,6 +104,7 @@ export default defineConfig({
         </tbody>
       </table>
       <p>For the motion, install the package for your framework: <Link href="/docs/react/">React</Link>, <Link href="/docs/vue/">Vue</Link>, <Link href="/docs/svelte/">Svelte</Link> or <Link href="/docs/javascript/">JavaScript and the web component</Link>. The icon names stay the same, so moving from Iconify is a change of component. See also the <Link href="/docs/guides/line/">line style</Link> and the <Link href="/docs/guides/duotone/">two-tone style</Link>.</p>
+      <p>For iOS and macOS apps, the <Link href="/docs/swift/">Swift package</Link> draws all three styles natively in SwiftUI, with the same motion.</p>
       <Faq
         heading="Questions"
         items={[

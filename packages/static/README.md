@@ -19,6 +19,8 @@ Each file includes a margin for the drop shadow, so a 28px image matches a live 
 - `svg-line/`: the line style, 2px strokes in `currentColor`
 - `icons.json`, `duotone.json`, `line.json`, `categories.json`: metadata
 
+In Xcode, asset catalogs and `NSImage` draw SVG with Apple's built-in renderer, which renders masks at low resolution and leaves out drop shadows. Most `svg/` and `svg-soft/` files use masks, as do some line and two-tone files, so these look blurry at larger sizes. For SwiftUI apps, use the [Swift package](https://icons.kubai.design/docs/swift/) instead: it draws every icon natively, in all three styles, sharp at every size and with its motion.
+
 For any other color, request `https://icons.kubai.design/api/icon/folder.svg?color=EC4899`, or open an icon on the [website](https://icons.kubai.design/icons/) and download it in the color you pick.
 
 MIT License

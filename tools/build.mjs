@@ -9,7 +9,7 @@
 // Each package also carries the two-tone style (icons-duotone/) under a duotone/ path, and the
 // line style (icons-line/) under a line/ path.
 //
-//   node tools/build.mjs [--only core,react,vue,svelte,static,site]
+//   node tools/build.mjs [--only core,react,vue,svelte,static,swift,site]
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,10 +19,12 @@ import { validate } from './validate.mjs';
 import { renderInner, renderSVG } from '../packages/core/src/render.js';
 import { duoMarkup } from '../packages/core/src/duotone.js';
 import { lineStill } from '../packages/core/src/line.js';
+import { writeSwift } from './swift.mjs';
+import { swiftRuntime } from './swift-runtime.mjs';
 
 const args = process.argv.slice(2);
 const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
-const targets = new Set((opt('--only') || 'core,react,vue,svelte,static,site').split(','));
+const targets = new Set((opt('--only') || 'core,react,vue,svelte,static,swift,site').split(','));
 const t0 = Date.now();
 
 // --lenient builds what it can and lists what it left out, for local work in progress.
@@ -276,6 +278,15 @@ if (targets.has('static')) {
   console.log(`kubai-icons-static → packages/static (svg/, svg-soft/, svg-duotone/, svg-duotone-mono/, svg-line/)`);
 }
 
+// ---------- KubaiIcons (Swift) ----------
+// The Swift package draws every style natively; the layered icons' motion runs their own
+// definitions in JavaScriptCore (tools/swift-runtime.mjs).
+if (targets.has('swift')) {
+  const runtime = await swiftRuntime({ root, icons, badges });
+  const n = writeSwift({ root, layered: icons, meta, renderInner, runtime, duo, line: lineIcons, version });
+  console.log(`KubaiIcons (Swift) → packages/swift (${n.layered} layered, ${n.duotone} two-tone, ${n.line} line icons)`);
+}
+
 // ---------- site data ----------
 /** Enough for the default grid's opening screens on a large display. */
 const FIRST_SCREEN_ICONS = 144;
@@ -347,11 +358,13 @@ if (targets.has('site')) {
   for (const ic of icons) if (ic.base) badged.set(ic.base, [...(badged.get(ic.base) || []), ic.name.slice(ic.base.length + 1)]);
   const intro = `# Kubai Icons
 
-> ${icons.length.toLocaleString('en')} animated icons in one consistent style (${bases.length} objects, plus badged and slashed "off" versions), for React, Vue, Svelte, plain JavaScript, web components and static SVG. MIT licensed. Current version: ${version}.
+> ${icons.length.toLocaleString('en')} animated icons in one consistent style (${bases.length} objects, plus badged and slashed "off" versions), for React, Vue, Svelte, Solid, SwiftUI, plain JavaScript, web components and static SVG. MIT licensed. Current version: ${version}.
 
 Each icon moves like the object on hover: a folder opens, an envelope unseals, a lock springs open. Every color derives from one accent through CSS, so icons follow \`currentColor\`.
 
 Icon names are kebab-case (\`folder-plus\`). In the React, Vue, Svelte and JavaScript packages each icon is exported in PascalCase (\`FolderPlus\`); React, Vue and Svelte also export it with an \`Icon\` suffix (\`FolderPlusIcon\`). Only names in the icon list exist; do not guess others.
+
+Every icon, in all three styles, also comes as a Swift package for SwiftUI (iOS, macOS, visionOS, tvOS and watchOS), drawn and animated natively: https://github.com/kubai087/kubai-icons-swift.
 `;
   const usage = `## Packages
 
@@ -362,6 +375,7 @@ Icon names are kebab-case (\`folder-plus\`). In the React, Vue, Svelte and JavaS
 | \`kubai-icons-svelte\` | Svelte 5.20+ and SvelteKit |
 | \`kubai-icons\` | Any page: a framework-free API and the \`<kubai-icon>\` web component |
 | \`kubai-icons-static\` | Standalone SVG files for \`<img>\`, design tools, native apps and CDNs |
+| \`KubaiIcons\` (Swift) | SwiftUI on iOS, macOS, visionOS, tvOS and watchOS: all three styles, drawn and animated natively |
 
 ## React
 
@@ -429,6 +443,33 @@ Each file includes a margin for the drop shadow, so a 28px image matches a live 
 
 The line and two-tone icons are also on Iconify as \`kubai-line\` and \`kubai-duotone\` (for example \`kubai-line:folder\`, or \`@iconify-json/kubai-line\` for UnoCSS, Tailwind CSS and Astro Icon). In Tailwind CSS 4 with \`@iconify/tailwind4\` the class is \`icon-[kubai-line--folder]\`; UnoCSS's icons preset needs \`iconifyCollectionsNames: ['kubai-line', 'kubai-duotone']\` before \`i-kubai-line-folder\` works. Iconify icons are static, without the hover motion. Details, including the Iconify plugin for Figma: ${SITE}/docs/guides/iconify/
 
+Xcode asset catalogs and \`NSImage\` render SVG masks at low resolution and leave out drop shadows. Most layered files use masks, as do some line and two-tone files, so they look blurry in Xcode at larger sizes. For SwiftUI, use the Swift package below.
+
+## Swift
+
+In Xcode, choose File › Add Package Dependencies… and enter \`https://github.com/kubai087/kubai-icons-swift\`, or in \`Package.swift\`: \`.package(url: "https://github.com/kubai087/kubai-icons-swift", from: "${version}")\` with the product \`KubaiIcons\`. Versions follow the npm packages. Requires iOS 17, macOS 14, tvOS 17, watchOS 10 or visionOS 1.
+
+\`\`\`swift
+import KubaiIcons
+
+KubaiIcon(.folder)                                 // layered: plays while the pointer is over it
+KubaiIcon(.folderPlus, color: .green, variant: .soft, badge: .semantic)
+KubaiIcon(.bookmark, isOn: saved)                  // icons a tap toggles: the saved state
+
+KubaiDuotoneIcon(.folder)                          // plays while the pointer is over it
+KubaiDuotoneIcon(.bell, isActive: isOn)            // runs in while true, back when false
+KubaiDuotoneIcon(.bell, trigger: unreadCount)      // plays in and back once per change
+KubaiDuotoneIcon(.calendarCheck, size: 32, badge: .semantic)
+
+KubaiLineIcon(.bell)                               // plays once when the pointer arrives
+KubaiLineIcon(.wifi, isActive: searching)          // a looping motion repeats while true
+KubaiLineIcon(.bell, strokeWidth: 1.5, variant: .lineDuo, color: .indigo)
+\`\`\`
+
+Layered icons are \`KubaiIcon\` with \`KubaiIconName\` (badged and slashed ones included); two-tone icons are \`KubaiDuotoneIcon\` with \`KubaiDuotoneName\`; line icons are \`KubaiLineIcon\` with \`KubaiLineName\`. Names are the web names in camel case (\`alarm-clock\` is \`.alarmClock\`). Layered parameters: \`size\` (points, default 24), \`color\` (the accent every color derives from, default #5393FF), \`variant\` (\`.color\` or \`.soft\`), \`isOn\` (the on state of icons a tap toggles), \`badge\`, \`label\`. Two-tone parameters: \`size\` (points, default 24), \`color\`, \`light\`, \`badge\` (\`.primary\`, \`.semantic\` or \`.custom(Color)\`), \`label\` (for VoiceOver). Line parameters: \`size\`, \`strokeWidth\` (above 0, default 2), \`variant\` (\`.outline\`, \`.lineDuo\`, \`.fill\`, \`.solidTint\`), \`color\` (default \`.primary\`), \`background\` (what the light tone and fill mix toward), \`badge\`, \`label\`. A layered or two-tone icon holds its hover pose; a line motion plays once and returns to rest. Layered motion runs the web definition in JavaScriptCore, so on watchOS layered icons are drawn at rest.
+
+The package data for all three styles is about 1.7 MB compressed.
+
 ## Two-tone style
 
 ${duo.length} icons also come in a two-tone style: solid shapes on a 16 grid, a light body with accents in the brand colour, each with a hover motion. Import them from the \`duotone\` path of any package; names and props are the same, so switching style is one import:
@@ -438,7 +479,7 @@ import { Folder, BellOff } from "kubai-icons-react/duotone";
 <Folder size={24} color="#5A76F2" />
 \`\`\`
 
-Also \`kubai-icons-vue/duotone\`, \`kubai-icons-svelte/duotone\`, \`kubai-icons/duotone\`, \`<kubai-icon name="folder" icon-style="duotone">\` and \`kubai-icons-static/svg-duotone/<name>.svg\` (or \`svg-duotone-mono/\`, in \`currentColor\`). The light tone is the primary at 40% over white; set \`--kd-b\` for another. Two-tone names: ${duo.map((x) => x.def.name).join(', ')}.
+Also \`kubai-icons-vue/duotone\`, \`kubai-icons-svelte/duotone\`, \`kubai-icons/duotone\`, \`KubaiDuotoneIcon(.folder)\` in the Swift package, \`<kubai-icon name="folder" icon-style="duotone">\` and \`kubai-icons-static/svg-duotone/<name>.svg\` (or \`svg-duotone-mono/\`, in \`currentColor\`). The light tone is the primary at 40% over white; set \`--kd-b\` for another. Two-tone names: ${duo.map((x) => x.def.name).join(', ')}.
 
 ## Line style
 
@@ -449,7 +490,7 @@ import { Lock, Camera } from "kubai-icons-react/line";
 <Lock size={24} strokeWidth={2} variant="line-duo" />
 \`\`\`
 
-Also \`kubai-icons-vue/line\`, \`kubai-icons-svelte/line\`, \`kubai-icons/line\`, \`<kubai-icon name="lock" icon-style="line" stroke-width="2">\` and \`kubai-icons-static/svg-line/<name>.svg\`. Lines are currentColor; the light tone and the fill mix it toward \`--kl-bg\` (white), or set \`--kl-light\` and \`--kl-fill\`. Line names: ${lineIcons.map((x) => x.def.name).join(', ')}.
+Also \`kubai-icons-vue/line\`, \`kubai-icons-svelte/line\`, \`kubai-icons/line\`, \`KubaiLineIcon(.lock)\` in the Swift package, \`<kubai-icon name="lock" icon-style="line" stroke-width="2">\` and \`kubai-icons-static/svg-line/<name>.svg\`. Lines are currentColor; the light tone and the fill mix it toward \`--kl-bg\` (white), or set \`--kl-light\` and \`--kl-fill\`. Line names: ${lineIcons.map((x) => x.def.name).join(', ')}.
 
 ## Updating
 
@@ -463,6 +504,7 @@ New icons come out in new releases. Icons marked "since" a version need at least
 - [Svelte](${SITE}/docs/svelte/)
 - [JavaScript and web component](${SITE}/docs/javascript/)
 - [Static SVG](${SITE}/docs/static/)
+- [Swift](${SITE}/docs/swift/): all three styles in SwiftUI
 - [Two-tone style](${SITE}/docs/guides/duotone/): the solid two-tone icons and how to switch to them
 - [Line style](${SITE}/docs/guides/line/): the line icons, their stroke width and four variants
 - [Iconify](${SITE}/docs/guides/iconify/): the line and two-tone icons as the Iconify sets kubai-line and kubai-duotone, in Iconify components, Tailwind CSS, UnoCSS, the Iconify API and the Iconify plugin for Figma

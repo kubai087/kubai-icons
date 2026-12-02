@@ -315,6 +315,19 @@ export function matchedKeyword(ic: Searchable, query: string) {
 }
 
 export const pascal = (s: string) => s.replace(/(^|-)([a-z0-9])/g, (_, __, c: string) => c.toUpperCase());
+
+/** Words Swift reserves, which an enum case wraps in backticks. Kept in step with tools/swift.mjs. */
+const SWIFT_KEYWORDS = new Set(["associatedtype", "class", "deinit", "enum", "extension", "fileprivate", "func", "import", "init",
+  "inout", "internal", "let", "open", "operator", "private", "precedencegroup", "protocol", "public", "rethrows", "static",
+  "struct", "subscript", "typealias", "var", "break", "case", "catch", "continue", "default", "defer", "do", "else",
+  "fallthrough", "for", "guard", "if", "in", "repeat", "return", "throw", "switch", "where", "while", "Any", "as", "false",
+  "is", "nil", "self", "Self", "super", "throws", "true", "try", "some", "any", "Type", "Protocol"]);
+/** An icon's case in the Swift package's name enums: alarm-clock → alarmClock. */
+export function swiftCase(name: string) {
+  let id = name.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
+  if (/^[0-9]/.test(id)) id = "_" + id;
+  return SWIFT_KEYWORDS.has(id) ? `\`${id}\`` : id;
+}
 export const camel = (s: string) => s.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
 
 /** Splits an unspaced Chinese query into known keywords, longest first: 下载文件 becomes 下载 文件. */

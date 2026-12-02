@@ -43,6 +43,9 @@ export default function Page() {
           <p>在<Link href="/zh/icons/">图标库</Link>中，可以选择颜色和样式，将图标下载为 SVG 或 PNG。这些文件使用普通的十六进制颜色值，Figma 等设计工具可以正确读取。</p>
           <h2>元数据</h2>
           <p><code>icons.json</code> 列出每个图标的分类和标签；对于带角标的图标，还列出基础图标和角标。<code>categories.json</code> 列出所有分类。</p>
+          <h2>Xcode 与 Apple 平台</h2>
+          <p>Xcode 的 Asset Catalog 和 <code>NSImage</code> 使用 Apple 自带的渲染器绘制 SVG 文件，它会以低分辨率渲染蒙版（mask），并且不显示投影。大多数分层图标文件（包括柔和样式），以及部分线性和双色文件都用到了蒙版，因此在 Xcode 中放大后会显得模糊。</p>
+          <p>开发 SwiftUI 应用时，建议改用 <Link href="/zh/docs/swift/">Swift 软件包</Link>。它原生绘制全部三种风格的图标，在任何尺寸下都保持清晰，并带有动效。</p>
         </div>
       <div className="my-5 space-y-5">
         <h2>Iconify</h2>

@@ -36,6 +36,7 @@ import { Lock, Camera } from "kubai-icons-react/line";
         </tbody>
       </table>
       <p>大部分线性图标都有同名的分层图标，少数只在线性风格中提供。完整列表见 <code>kubai-icons/line/icons.json</code>，其中只有线性版的图标带有 <code>only: true</code>。</p>
+      <p>在 SwiftUI 中，<Link href="/zh/docs/swift/">Swift 软件包</Link>会原生绘制线性图标，线条粗细和变体与网页版相同：<code>KubaiLineIcon(.lock, strokeWidth: 1.5, variant: .lineDuo)</code>。</p>
       <h2>粗细</h2>
       <p><code>strokeWidth</code> 可取大于 0 的任意值，默认为 2；本站的图标库提供 0.25 到 3，初始为 1.75。建议与旁边文字的字重对应：细体用 1.5，常规用 2，中等用 2.25，粗体用 2.5。在 Vue 中写作 <code>:stroke-width</code>，在 Web Component 上写作 <code>stroke-width</code>。</p>
       <p>在 24 像素、粗细为 2 时，所有边缘都落在整像素上。外轮廓按外边缘定位，所以图标在任何粗细下都保持同样的尺寸，内部细节会随粗细调整位置以保持间距。1.5 到 2.5 之间的粗细逐个图标检查过，其他粗细按最接近的已校验粗细绘制。</p>

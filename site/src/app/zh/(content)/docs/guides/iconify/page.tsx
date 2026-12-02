@@ -104,6 +104,7 @@ export default defineConfig({
         </tbody>
       </table>
       <p>需要动效时，请安装对应框架的软件包：<Link href="/zh/docs/react/">React</Link>、<Link href="/zh/docs/vue/">Vue</Link>、<Link href="/zh/docs/svelte/">Svelte</Link> 或 <Link href="/zh/docs/javascript/">JavaScript 和 Web Component</Link>。图标名称不变，所以从 Iconify 迁移只需要更换组件。另请参阅<Link href="/zh/docs/guides/line/">线性风格</Link>和<Link href="/zh/docs/guides/duotone/">双色风格</Link>。</p>
+      <p>开发 iOS 和 macOS 应用时，可以使用 <Link href="/zh/docs/swift/">Swift 软件包</Link>，它在 SwiftUI 中原生绘制全部三种风格的图标，动效与网页版相同。</p>
       <Faq
         heading="常见问题"
         items={[

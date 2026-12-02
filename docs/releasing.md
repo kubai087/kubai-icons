@@ -1,12 +1,14 @@
 # Releasing
 
-Kubai Icons ships two kinds of release from this repository. They are versioned
-separately and their notes are written for different readers.
+Kubai Icons ships two kinds of release from this repository, plus the Swift package,
+which follows the npm packages. They are versioned separately and their notes are
+written for different readers.
 
 | Release | Tag | Version source | Readers |
 | --- | --- | --- | --- |
 | npm packages (`kubai-icons`, `kubai-icons-react`, `kubai-icons-vue`, `kubai-icons-svelte`, `kubai-icons-static`) | `<package>@<version>`, one per package | Changesets | Developers who install the packages |
 | The skill (`kubai-icons`, `kubai-duotone`) | `v<version>` | `metadata.version` in `SKILL.md` | People who draw icons with the skill |
+| The Swift package (`KubaiIcons`) | `<version>` in [kubai-icons-swift](https://github.com/kubai087/kubai-icons-swift) | The npm packages' version | Developers of Apple apps |
 
 ## Release notes, both kinds
 
@@ -86,6 +88,32 @@ Commit hashes are not included. Authors listed in `maintainers` in
 `.changeset/config.json` are not named; anyone else is thanked after the link:
 `([#62](…), thanks [@name](…))`. When a pull request has several authors, list them in
 the changeset with one `author: @name` line each, above the summary.
+
+## The Swift package
+
+SwiftPM installs packages from a git repository by its version tags, and this
+repository's `v<version>` tags belong to the skill, so the package is served from
+[kubai087/kubai-icons-swift](https://github.com/kubai087/kubai-icons-swift). Nothing is
+done there by hand.
+
+- **When.** The release workflow publishes it right after Changesets publishes to npm:
+  `tools/swift-publish.mjs` copies `packages/swift`, with the icon data the build wrote,
+  into that repository, commits it as `KubaiIcons <version>` and tags it `<version>`,
+  the same number as `kubai-icons` on npm. A version already tagged there is left alone.
+- **Access.** The workflow pushes with the deploy key in the `SWIFT_DEPLOY_KEY` secret,
+  which may write to that repository only. Without the secret the step is skipped with a
+  notice, and npm publishing goes on.
+- **A change to the Swift package alone** ships with the next npm release. To ship it
+  sooner, add a patch changeset for the npm group that says what changed for Swift users.
+- **Release notes.** The Swift package has none of its own; its README links back here,
+  and the npm changelogs cover the icons.
+- **Checking a release.** In a scratch Swift package, depend on
+  `.package(url: "https://github.com/kubai087/kubai-icons-swift", from: "<version>")` and
+  build it. `KubaiIcons.version` prints the version.
+- **Publishing again by hand,** if the workflow step failed: run `npm run build`, then
+  `SWIFT_DEPLOY_KEY="$(cat key)" node tools/swift-publish.mjs` with a key that can write
+  to the repository. `node tools/swift-publish.mjs --dry-run --into <dir>` writes the tree
+  without pushing.
 
 ## The skill
 

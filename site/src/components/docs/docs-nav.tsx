@@ -19,6 +19,7 @@ export const DOCS = [
     { href: "/docs/svelte/", label: "Svelte", zh: "Svelte" },
     { href: "/docs/javascript/", label: "JavaScript", zh: "JavaScript" },
     { href: "/docs/static/", label: "Static SVG", zh: "静态 SVG" },
+    { href: "/docs/swift/", label: "Swift", zh: "Swift" },
   ] },
   { group: "Guides", zh: "指南", items: [
     { href: "/docs/customize/", label: "Customization", zh: "自定义" },

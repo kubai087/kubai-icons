@@ -33,6 +33,7 @@ jobs:
       - run: npm run build
       - run: npm test
       - name: Version or publish
+        id: changesets
         uses: changesets/action@v2
         with:
           # Records the icons this release adds in icons/versions.json.
@@ -43,3 +44,10 @@ jobs:
         env:
           # The GitHub changelog generator reads this while versioning.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # The Swift package lives in its own repository, tagged with the same version (see
+      # tools/swift-publish.mjs). npm run build above wrote its generated files.
+      - name: Publish the Swift package
+        if: steps.changesets.outputs.published == 'true'
+        env:
+          SWIFT_DEPLOY_KEY: ${{ secrets.SWIFT_DEPLOY_KEY }}
+        run: node tools/swift-publish.mjs

@@ -58,8 +58,8 @@ export const GUIDES: LearnPage[] = [
     zh: "无需构建工具",
     title: "Animated icons without a build step",
     zhTitle: "无需构建工具使用动态图标",
-    description: "Add animated icons to plain HTML, WordPress, Svelte, Angular or Astro with one script tag and the <kubai-icon> web component.",
-    zhDescription: "用一个 script 标签和 <kubai-icon> Web Component，在纯 HTML、WordPress、Svelte、Angular 或 Astro 中使用动态图标。",
+    description: "Add animated icons to plain HTML, WordPress, Svelte, Solid, Angular or Astro with one script tag and the <kubai-icon> web component.",
+    zhDescription: "用一个 script 标签和 <kubai-icon> Web Component，在纯 HTML、WordPress、Svelte、Solid、Angular 或 Astro 中使用动态图标。",
   },
   {
     href: "/docs/guides/colors-dark-mode/",
