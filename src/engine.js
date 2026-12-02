@@ -166,15 +166,18 @@ function makeU(k) {
     sh: `url(#sh-${k})`, hi: `url(#hi-${k})`, id: (n) => `${n}-${k}`
   };
 }
+// The region both filters draw in, in the filtered group's own units, so strokes count too
+// (a percentage of the bounding box leaves them out and cut thick strokes off).
+const REGION = 'x="-22" y="-22" width="66" height="66" filterUnits="userSpaceOnUse"';
 const defs = (k, grads) => `<defs>${[...grads].map(([id, stops]) => stops.pure
   ? `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" data-pure="0" data-src="${stops.pure}"/><stop offset="1" data-pure="1" data-src="${stops.pure}"/></linearGradient>`
   : grad(id, stops)).join('')}
-  <filter id="sh-${k}" x="-40%" y="-40%" width="180%" height="190%" color-interpolation-filters="sRGB">
+  <filter id="sh-${k}" ${REGION} color-interpolation-filters="sRGB">
     <feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dy="2" result="o"/>
     <feColorMatrix in="o" type="matrix" data-sh values="0 0 0 0 0.54 0 0 0 0 0.71 0 0 0 0 1 0 0 0 0.21 0"/>
     <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
-  <filter id="hi-${k}" x="-10%" y="-10%" width="120%" height="130%" color-interpolation-filters="sRGB">
+  <filter id="hi-${k}" ${REGION} color-interpolation-filters="sRGB">
     <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="a"/>
     <feOffset in="a" dy="0.7"/><feGaussianBlur stdDeviation="0.35"/>
     <feComposite in2="a" operator="arithmetic" k2="-1" k3="1"/>

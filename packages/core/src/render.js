@@ -139,6 +139,12 @@ function paintAttr(el, attr, value, css) {
   el.setAttribute('style', (prev ? prev + ';' : '') + `${attr}:${value}`);
 }
 
+// The region both filters draw in, in the filtered group's own units. A percentage of the
+// group's bounding box leaves its stroke out, so a thick stroke on flat geometry got cut off.
+// Filtered parts reach from about -15 to 36 (a slash sits around the origin before it is
+// moved into place), and the shadow adds up to 8 more.
+const FILTER_REGION = 'x="-22" y="-22" width="66" height="66" filterUnits="userSpaceOnUse"';
+
 function defsMarkup(k, grads, P) {
   const stop = (o, color) => P.css ? `<stop offset="${o}" style="stop-color:${color}"/>` : `<stop offset="${o}" stop-color="${color}"/>`;
   const g = [...grads].map(([id, stops]) => {
@@ -152,9 +158,9 @@ function defsMarkup(k, grads, P) {
     + `<feFlood style="flood-color:${P.shadow}" flood-opacity="0.21"/><feComposite in2="o" operator="in"/>`
     + `<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>`;
   return g
-    + `<filter id="sh-${k}" x="-40%" y="-40%" width="180%" height="190%" color-interpolation-filters="sRGB">`
+    + `<filter id="sh-${k}" ${FILTER_REGION} color-interpolation-filters="sRGB">`
     + (P.css ? liveShadow : P.template ? '{s}' : portableShadow(P.shadow, 0.21)) + `</filter>`
-    + `<filter id="hi-${k}" x="-10%" y="-10%" width="120%" height="130%" color-interpolation-filters="sRGB">`
+    + `<filter id="hi-${k}" ${FILTER_REGION} color-interpolation-filters="sRGB">`
     + `<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="a"/>`
     + `<feOffset in="a" dy="0.7"/><feGaussianBlur stdDeviation="0.35"/>`
     + `<feComposite in2="a" operator="arithmetic" k2="-1" k3="1"/>`
