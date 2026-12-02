@@ -118,7 +118,7 @@
  "A variable icon font from Google Fonts and SVG files; community packages wrap them for frameworks": "Google Fonts のバリアブルアイコンフォントと SVG ファイル (フレームワーク向けにはコミュニティ製ラッパーパッケージを利用)",
  "A variant is inherited, like <0>color</0>. Set it on any element, and every icon inside follows unless it has its own <1>variant</1>. A closer setting always wins: the icon's own prop, then the nearest element, then the default <2>color</2>.": "バリエーションは <0>color</0> と同様に継承されます。任意の要素に設定すると、その中のすべてのアイコンが従います。ただし、アイコン自身に <1>variant</1> があればそちらが優先されます。より近い指定が常に優先され、順番は、アイコン自身のプロパティ、最も近い要素、デフォルトの <2>color</2> です。",
  "A visitor's icon collection and display preferences are stored only in that browser. A collection link holds the list in the URL fragment, which browsers do not send to the server, and analytics is set to leave it out.": "訪問者のアイコンコレクションと表示設定は、そのブラウザー内にのみ保存されます。コレクションのリンクには、一覧が URL のフラグメントとして含まれます。フラグメントはブラウザーからサーバーに送信されず、アクセス解析でも除外する設定になっています。",
- "About 1,440 line, 802 two-tone and 973 layered (3,078 with badged and slashed versions)": "線 約 1,440 個、2 色 802 個、レイヤー 973 個 (バッジ付き・斜線付きを含めて 3,078 個)",
+ "About 1,440 line, 802 two-tone and 979 layered (3,105 with badged and slashed versions)": "線 約 1,440 個、2 色 802 個、レイヤー 979 個 (バッジ付き・斜線付きを含めて 3,105 個)",
  "About 2,000 in the free set, including brand logos; Pro has many more": "無料セットにブランドロゴを含め約 2,000 個、Pro セットにはさらに多数収録",
  "Accent color and a separate light tone (<0>--kd-b</0>)": "アクセントカラーと個別の淡いトーン (<0>--kd-b</0>)",
  "Accessibility": "アクセシビリティ",

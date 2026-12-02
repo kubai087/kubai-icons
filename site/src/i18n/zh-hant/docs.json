@@ -118,7 +118,7 @@
  "A variable icon font from Google Fonts and SVG files; community packages wrap them for frameworks": "由 Google Fonts 提供可變圖示字型與 SVG 檔案；各前端框架則有社群封裝套件",
  "A variant is inherited, like <0>color</0>. Set it on any element, and every icon inside follows unless it has its own <1>variant</1>. A closer setting always wins: the icon's own prop, then the nearest element, then the default <2>color</2>.": "樣式會像 <0>color</0> 一樣繼承。可在任何元素上設定，其中的所有圖示都會套用，除非圖示本身有 <1>variant</1>。較近的設定優先：先是圖示自己的屬性，其次是最近的上層元素，最後才是預設的 <2>color</2>。",
  "A visitor's icon collection and display preferences are stored only in that browser. A collection link holds the list in the URL fragment, which browsers do not send to the server, and analytics is set to leave it out.": "訪客的圖示收藏和顯示偏好只儲存在該瀏覽器中。收藏連結將清單放在 URL 的片段中，瀏覽器不會將片段傳送到伺服器，且分析工具已設定為排除它。",
- "About 1,440 line, 802 two-tone and 973 layered (3,078 with badged and slashed versions)": "約 1,440 個線性、802 個雙色與 973 個分層圖示（含角標與斜線版本共 3,078 個）",
+ "About 1,440 line, 802 two-tone and 979 layered (3,105 with badged and slashed versions)": "約 1,440 個線性、802 個雙色與 979 個分層圖示（含角標與斜線版本共 3,105 個）",
  "About 2,000 in the free set, including brand logos; Pro has many more": "免費版約 2,000 個（含品牌標誌）；Pro 版收錄更多",
  "Accent color and a separate light tone (<0>--kd-b</0>)": "主色與單獨設定的淺色調（<0>--kd-b</0>）",
  "Accessibility": "無障礙",

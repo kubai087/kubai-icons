@@ -33,7 +33,7 @@ const WALL = [
 const HUES = ['#5393FF', '#EC4899', '#22C55E', '#F97316', '#8B5CF6'];
 const logo = fs.readFileSync(path.join(root, 'site/src/app/icon.svg'), 'utf8');
 
-// The size of the set across all three styles, rounded down to the hundred: "4,800+".
+// The size of the set across all three styles, rounded down to the hundred: "5,300+".
 const dist = path.join(root, 'packages/core/dist');
 const total = ['icons.json', 'duotone/icons.json', 'line/icons.json']
   .reduce((n, f) => n + JSON.parse(fs.readFileSync(path.join(dist, f), 'utf8')).length, 0);
