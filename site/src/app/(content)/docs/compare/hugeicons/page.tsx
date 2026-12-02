@@ -14,7 +14,7 @@ const FACTS: [string, string, string][] = [
   ["Icons", "About 1,440 line, 802 two-tone and 979 layered (3,105 with badged and slashed versions)", "Several thousand in the free set; the paid Pro set has many more"],
   ["Variants", "Line: outline, line-duo, fill and solid-tint, all free", "Free: Stroke Rounded only. Pro adds more styles, such as solid, duotone and bulk"],
   ["Color", "One color; the light tone and fill tint are mixed from it", "One color; the two-color Pro styles take a primary and a secondary color"],
-  ["Packages", "React, Vue, Svelte, plain JavaScript, a web component, static SVG and SwiftUI", "React, React Native, Vue, Svelte and Angular, with the icon data in a separate package"],
+  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG and SwiftUI", "React, React Native, Vue, Svelte and Angular, with the icon data in a separate package"],
   ["License", "MIT", "Free set MIT; Pro under Hugeicons' paid license"],
 ];
 

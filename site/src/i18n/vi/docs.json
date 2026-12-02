@@ -415,7 +415,7 @@
  "Inner and key parts in a light tone, under the lines in the full color.": "Phần bên trong và chi tiết chính mang sắc độ nhạt, nằm dưới các đường nét giữ nguyên màu đậm.",
  "Input & motion": "Đầu vào và chuyển động",
  "Install": "Cài đặt",
- "Install Kubai Icons, a library of layered SVG icons with hover motion, and use it in React, Vue, Svelte, SwiftUI, plain JavaScript or as static SVG.": "Cài đặt Kubai Icons, thư viện biểu tượng SVG nhiều lớp có chuyển động khi rê chuột, và dùng trong React, Vue, Svelte, SwiftUI, JavaScript thuần hoặc dưới dạng SVG tĩnh.",
+ "Install Kubai Icons, a library of layered SVG icons with hover motion, and use it in React, Vue, Svelte, Solid, SwiftUI, plain JavaScript or as static SVG.": "Cài đặt Kubai Icons, thư viện biểu tượng SVG nhiều lớp có chuyển động khi rê chuột, và dùng trong React, Vue, Svelte, Solid, SwiftUI, JavaScript thuần hoặc dưới dạng SVG tĩnh.",
  "Install animated icon components in a Vue 3 or Nuxt project, with props for color, size and hover control, and v-model for toggle icons.": "Cài đặt component biểu tượng động trong dự án Vue 3 hoặc Nuxt, với các prop chỉnh màu sắc, kích thước, điều khiển rê chuột và v-model cho biểu tượng bật/tắt.",
  "Install kubai-icons-react and use animated SVG icons as React components, with props for size, color, variant, badges and hover control.": "Cài kubai-icons-react và dùng biểu tượng SVG động như component React, với các prop cho kích thước, màu, kiểu, huy hiệu và điều khiển rê chuột.",
  "Install kubai-icons-solid and use animated SVG components in Solid 1.9+ and SolidStart.": "Cài đặt kubai-icons-solid và dùng các thành phần SVG có hiệu ứng động trong Solid 1.9+ và SolidStart.",
@@ -603,7 +603,7 @@
  "React, React Native, Vue, Svelte, Preact, Solid, Angular, Astro, plain JavaScript and static SVG": "React, React Native, Vue, Svelte, Preact, Solid, Angular, Astro, JavaScript thuần và SVG tĩnh",
  "React, Vue and Svelte": "React, Vue và Svelte",
  "React, Vue, Svelte, Solid, Preact, Angular, React Native, a webfont and SVG files": "React, Vue, Svelte, Solid, Preact, Angular, React Native, webfont và tệp SVG",
- "React, Vue, Svelte, plain JavaScript, a web component, static SVG and SwiftUI": "React, Vue, Svelte, JavaScript thuần, web component, SVG tĩnh và SwiftUI",
+ "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG and SwiftUI": "React, Vue, Svelte, Solid, JavaScript thuần, web component, SVG tĩnh và SwiftUI",
  "React, Vue, an icon font for the web, SVG files, and libraries for Flutter, SwiftUI and other platforms": "React, Vue, phông chữ biểu tượng cho web, tệp SVG và thư viện cho Flutter, SwiftUI cùng các nền tảng khác",
  "Ready-made sets for common products are in <0>Collections</0>.": "Các bộ biểu tượng dựng sẵn cho những loại sản phẩm phổ biến có tại mục <0>Bộ sưu tập</0>.",
  "Recolor animated icons from one accent color, switch to the soft variant for a page or theme, and adapt icons to dark mode.": "Đổi màu biểu tượng động chỉ từ một màu chủ đạo, chuyển sang kiểu dịu cho toàn trang hoặc giao diện, và thích ứng biểu tượng với chế độ tối.",
@@ -654,9 +654,8 @@
  "Stroke Sharp, Stroke Standard (Pro)": "Stroke Sharp, Stroke Standard (Pro)",
  "Stroke width": "Độ dày nét",
  "Style": "Phong cách",
- "Styles and import paths": "Kiểu biểu tượng và đường dẫn import",
- "Styles": "Kiểu",
  "Styles and import paths": "Kiểu và đường dẫn nhập",
+ "Styles": "Kiểu",
  "Submit an icon": "Gửi biểu tượng",
  "Svelte": "Svelte",
  "Svelte & SvelteKit": "Svelte và SvelteKit",
@@ -989,5 +988,5 @@
  "shadcn/ui components accept any SVG icon, so Kubai Icons drop in where the default icons go. One detail matters: shadcn/ui styles turn off pointer events on icons inside buttons and menu items, so the control itself has to start the motion.": "Các component shadcn/ui chấp nhận mọi biểu tượng SVG, nên Kubai Icons có thể thay thế trực tiếp vào vị trí của biểu tượng mặc định. Có một chi tiết cần lưu ý: CSS của shadcn/ui tắt sự kiện con trỏ trên biểu tượng bên trong nút bấm và mục menu, nên chính phần tử điều khiển phải đứng ra khởi động chuyển động.",
  "shadcn/ui components import their own icons from <0>lucide-react</0>. If a file uses both libraries and two names clash, import Kubai's icon with an alias:": "Các component shadcn/ui nhập biểu tượng riêng từ <0>lucide-react</0>. Nếu một tệp dùng cả hai thư viện và bị trùng tên, hãy nhập biểu tượng của Kubai kèm bí danh (alias):",
  "the feedback link or the author link opened.": "liên kết phản hồi hoặc liên kết tác giả được mở.",
- "There is no Solid package yet, so in Solid the icons come from this web component. It plays the same motion and takes the same attributes, but it differs from the React, Vue and Svelte packages in three ways: your app's state can't drive it (there are no <0>active</0> or <1>hover</1> props, and an icon a tap toggles keeps that state inside the element), it isn't rendered on the server, and it loads each icon the first time the page shows it.": "Hiện chưa có gói riêng cho Solid, nên trong Solid các biểu tượng được dùng qua web component này. Nó có cùng chuyển động và cùng thuộc tính, nhưng khác các gói React, Vue và Svelte ở ba điểm: trạng thái của ứng dụng không điều khiển được nó (không có prop <0>active</0> hay <1>hover</1>, và biểu tượng chuyển trạng thái khi chạm sẽ giữ trạng thái đó bên trong phần tử), nó không được kết xuất trên máy chủ, và mỗi biểu tượng chỉ được tải khi trang hiển thị nó lần đầu."
+ "For Solid 1.9 and later, use the <0>Solid package</0>, which renders on the server and takes props. Solid 2 has no package yet: there the icons come from this web component until the package moves to Solid 2. It plays the same motion and takes the same attributes, but your app's state can't drive it (there are no <1>active</1> or <2>hover</2> props, and an icon a tap toggles keeps that state inside the element), it isn't rendered on the server, and it loads each icon the first time the page shows it.": "Với Solid 1.9 trở lên, hãy dùng <0>gói Solid</0>, được kết xuất trên máy chủ và nhận prop. Solid 2 hiện chưa có gói: ở đó các biểu tượng được dùng qua web component này cho đến khi gói chuyển sang Solid 2. Nó có cùng chuyển động và cùng thuộc tính, nhưng trạng thái của ứng dụng không điều khiển được nó (không có prop <1>active</1> hay <2>hover</2>, và biểu tượng chuyển trạng thái khi chạm sẽ giữ trạng thái đó bên trong phần tử), nó không được kết xuất trên máy chủ, và mỗi biểu tượng chỉ được tải khi trang hiển thị nó lần đầu."
 }

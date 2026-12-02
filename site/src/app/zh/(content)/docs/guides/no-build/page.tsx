@@ -58,7 +58,7 @@ export default function Page() {
 
 <kubai-icon name={icon} size="24"></kubai-icon>`} />
       <h2 id="solid">Solid</h2>
-      <p>目前还没有 Solid 包，在 Solid 中使用图标要通过这个 Web Component。它的动效和属性与其他环境相同，但和 React、Vue、Svelte 包相比有三点不同：不能由应用的状态控制（没有 <code>active</code>、<code>hover</code> 属性，点按切换类图标的状态只保存在元素内部）；不会在服务端渲染；每个图标在页面第一次显示它时才加载。</p>
+      <p>Solid 1.9 及以上请使用 <Link href="/zh/docs/solid/">Solid 包</Link>，它支持服务端渲染，也能通过 props 控制。Solid 2 暂时还没有包，在包切换到 Solid 2 之前，请使用这个 Web Component。它的动效和属性与其他环境相同，但不能由应用的状态控制（没有 <code>active</code>、<code>hover</code> 属性，点按切换类图标的状态只保存在元素内部），不会在服务端渲染，每个图标在页面第一次显示它时才加载。</p>
       <p>把 script 标签加到 <code>index.html</code>。Solid 会按原样渲染自定义元素，<code>size=&quot;24&quot;</code> 这样的静态属性在各个版本中都能直接使用。把属性绑定到 signal 时，写法取决于 Solid 版本。Solid 1 中要写 <code>attr:name</code>：直接写 <code>{"name={...}"}</code> 会设置成 DOM property，元素不会读取它。Solid 2 默认设置 attribute，直接写 <code>{"name={...}"}</code> 即可。</p>
       <Code lang="tsx" code={`import { createSignal } from "solid-js";
 

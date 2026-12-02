@@ -14,7 +14,7 @@ const FACTS: [string, string, string][] = [
   ["变体", "线性：outline、line-duo、fill 和 solid-tint。双色：16 网格实心。分层：color 和 soft", "24px 线性、24px 实心、20px 实心和 16px 实心"],
   ["颜色", "一个主色，浅色、填充色和渐变都由它派生", "一种颜色，通过 currentColor 设置"],
   ["尺寸", "通过 size prop 设置", "通过 SVG 上的 CSS 类设置，例如 size-6"],
-  ["软件包", "React、Vue、Svelte、原生 JavaScript、Web Component、静态 SVG 和 SwiftUI", "React 和 Vue，也可以在官网复制 SVG 和 JSX"],
+  ["软件包", "React、Vue、Svelte、Solid、原生 JavaScript、Web Component、静态 SVG 和 SwiftUI", "React 和 Vue，也可以在官网复制 SVG 和 JSX"],
   ["许可证", "MIT", "MIT"],
 ];
 

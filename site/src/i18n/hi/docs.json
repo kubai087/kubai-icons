@@ -415,7 +415,7 @@
  "Inner and key parts in a light tone, under the lines in the full color.": "पूरे रंग की लाइनों के नीचे, अंदरूनी और मुख्य हिस्से हल्के शेड में।",
  "Input & motion": "इनपुट और मोशन",
  "Install": "इंस्टॉल करें",
- "Install Kubai Icons, a library of layered SVG icons with hover motion, and use it in React, Vue, Svelte, SwiftUI, plain JavaScript or as static SVG.": "Kubai Icons इंस्टॉल करें, जो होवर मोशन वाले परतदार SVG आइकन की लाइब्रेरी है, और उसे React, Vue, Svelte, SwiftUI, सादे JavaScript या स्टैटिक SVG के रूप में उपयोग करें।",
+ "Install Kubai Icons, a library of layered SVG icons with hover motion, and use it in React, Vue, Svelte, Solid, SwiftUI, plain JavaScript or as static SVG.": "Kubai Icons इंस्टॉल करें, जो होवर मोशन वाले परतदार SVG आइकन की लाइब्रेरी है, और उसे React, Vue, Svelte, Solid, SwiftUI, सादे JavaScript या स्टैटिक SVG के रूप में उपयोग करें।",
  "Install animated icon components in a Vue 3 or Nuxt project, with props for color, size and hover control, and v-model for toggle icons.": "Vue 3 या Nuxt प्रोजेक्ट में एनिमेटेड आइकन component इंस्टॉल करें, जिनमें रंग, आकार और होवर नियंत्रण के लिए props तथा टॉगल आइकन के लिए v-model है।",
  "Install kubai-icons-react and use animated SVG icons as React components, with props for size, color, variant, badges and hover control.": "kubai-icons-react इंस्टॉल करें और एनिमेटेड SVG आइकन को React component के रूप में उपयोग करें, जिनमें आकार, रंग, वेरिएंट, बैज और होवर नियंत्रण के लिए props हैं।",
  "Install kubai-icons-solid and use animated SVG components in Solid 1.9+ and SolidStart.": "kubai-icons-solid इंस्टॉल करें और Solid 1.9+ और SolidStart में ऐनिमेटेड SVG कंपोनेंट इस्तेमाल करें।",
@@ -603,7 +603,7 @@
  "React, React Native, Vue, Svelte, Preact, Solid, Angular, Astro, plain JavaScript and static SVG": "React, React Native, Vue, Svelte, Preact, Solid, Angular, Astro, सादा JavaScript और स्टैटिक SVG",
  "React, Vue and Svelte": "React, Vue और Svelte",
  "React, Vue, Svelte, Solid, Preact, Angular, React Native, a webfont and SVG files": "React, Vue, Svelte, Solid, Preact, Angular, React Native, एक webfont और SVG फ़ाइलें",
- "React, Vue, Svelte, plain JavaScript, a web component, static SVG and SwiftUI": "React, Vue, Svelte, सादा JavaScript, web component, स्टैटिक SVG और SwiftUI",
+ "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG and SwiftUI": "React, Vue, Svelte, Solid, सादा JavaScript, web component, स्टैटिक SVG और SwiftUI",
  "React, Vue, an icon font for the web, SVG files, and libraries for Flutter, SwiftUI and other platforms": "React, Vue, वेब के लिए आइकन फ़ॉन्ट, SVG फ़ाइलें, और Flutter, SwiftUI तथा अन्य प्लेटफ़ॉर्म के लिए लाइब्रेरियाँ",
  "Ready-made sets for common products are in <0>Collections</0>.": "आम प्रोडक्ट के लिए तैयार सेट <0>कलेक्शन</0> में उपलब्ध हैं।",
  "Recolor animated icons from one accent color, switch to the soft variant for a page or theme, and adapt icons to dark mode.": "एक ही एक्सेंट रंग से एनिमेटेड आइकन का रंग बदलें, किसी पेज या थीम के लिए सॉफ़्ट वेरिएंट पर स्विच करें, और आइकन को डार्क मोड के अनुरूप ढालें।",
@@ -654,9 +654,8 @@
  "Stroke Sharp, Stroke Standard (Pro)": "Stroke Sharp, Stroke Standard (Pro)",
  "Stroke width": "स्ट्रोक की मोटाई",
  "Style": "स्टाइल",
- "Styles and import paths": "शैलियाँ और इम्पोर्ट पाथ",
- "Styles": "स्टाइल",
  "Styles and import paths": "शैलियाँ और इम्पोर्ट पथ",
+ "Styles": "स्टाइल",
  "Submit an icon": "आइकन सबमिट करें",
  "Svelte": "Svelte",
  "Svelte & SvelteKit": "Svelte और SvelteKit",
@@ -989,5 +988,5 @@
  "shadcn/ui components accept any SVG icon, so Kubai Icons drop in where the default icons go. One detail matters: shadcn/ui styles turn off pointer events on icons inside buttons and menu items, so the control itself has to start the motion.": "shadcn/ui के component कोई भी SVG आइकन स्वीकार करते हैं, इसलिए डिफ़ॉल्ट आइकन की जगह Kubai Icons सीधे लग जाते हैं। एक बात ध्यान देने योग्य है: shadcn/ui के स्टाइल बटन और मेन्यू आइटम के अंदर के आइकन पर pointer events बंद कर देते हैं, इसलिए मोशन खुद कंट्रोल से शुरू कराना पड़ता है।",
  "shadcn/ui components import their own icons from <0>lucide-react</0>. If a file uses both libraries and two names clash, import Kubai's icon with an alias:": "shadcn/ui के component अपने आइकन <0>lucide-react</0> से इंपोर्ट करते हैं। अगर किसी फ़ाइल में दोनों लाइब्रेरियाँ उपयोग हों और दो नाम टकराएँ, तो Kubai के आइकन को alias के साथ इंपोर्ट करें:",
  "the feedback link or the author link opened.": "खोला गया फ़ीडबैक लिंक या रचयिता का लिंक।",
- "There is no Solid package yet, so in Solid the icons come from this web component. It plays the same motion and takes the same attributes, but it differs from the React, Vue and Svelte packages in three ways: your app's state can't drive it (there are no <0>active</0> or <1>hover</1> props, and an icon a tap toggles keeps that state inside the element), it isn't rendered on the server, and it loads each icon the first time the page shows it.": "अभी Solid के लिए कोई पैकेज नहीं है, इसलिए Solid में आइकन इसी वेब कंपोनेंट से आते हैं। इसमें वही मोशन और वही एट्रिब्यूट हैं, लेकिन यह React, Vue और Svelte पैकेजों से तीन बातों में अलग है: आपकी ऐप की स्टेट इसे नियंत्रित नहीं कर सकती (<0>active</0> या <1>hover</1> प्रॉप नहीं हैं, और टैप से बदलने वाला आइकन अपनी स्टेट एलिमेंट के अंदर ही रखता है), यह सर्वर पर रेंडर नहीं होता, और हर आइकन तभी लोड होता है जब पेज उसे पहली बार दिखाता है।"
+ "For Solid 1.9 and later, use the <0>Solid package</0>, which renders on the server and takes props. Solid 2 has no package yet: there the icons come from this web component until the package moves to Solid 2. It plays the same motion and takes the same attributes, but your app's state can't drive it (there are no <1>active</1> or <2>hover</2> props, and an icon a tap toggles keeps that state inside the element), it isn't rendered on the server, and it loads each icon the first time the page shows it.": "Solid 1.9 और उसके बाद के लिए <0>Solid पैकेज</0> इस्तेमाल करें, जो सर्वर पर रेंडर होता है और प्रॉप लेता है। Solid 2 के लिए अभी कोई पैकेज नहीं है: जब तक पैकेज Solid 2 पर नहीं आता, वहाँ आइकन इसी वेब कंपोनेंट से आते हैं। इसमें वही मोशन और वही एट्रिब्यूट हैं, लेकिन आपकी ऐप की स्टेट इसे नियंत्रित नहीं कर सकती (<1>active</1> या <2>hover</2> प्रॉप नहीं हैं, और टैप से बदलने वाला आइकन अपनी स्टेट एलिमेंट के अंदर ही रखता है), यह सर्वर पर रेंडर नहीं होता, और हर आइकन तभी लोड होता है जब पेज उसे पहली बार दिखाता है।"
 }

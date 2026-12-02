@@ -415,7 +415,7 @@
  "Inner and key parts in a light tone, under the lines in the full color.": "Éléments internes et clés dans une teinte claire, sous les traits de couleur pleine.",
  "Input & motion": "Entrée et animation",
  "Install": "Installation",
- "Install Kubai Icons, a library of layered SVG icons with hover motion, and use it in React, Vue, Svelte, SwiftUI, plain JavaScript or as static SVG.": "Installez Kubai Icons, une bibliothèque d’icônes SVG en couches avec animation au survol, et utilisez-la dans React, Vue, Svelte, SwiftUI, JavaScript pur ou en SVG statique.",
+ "Install Kubai Icons, a library of layered SVG icons with hover motion, and use it in React, Vue, Svelte, Solid, SwiftUI, plain JavaScript or as static SVG.": "Installez Kubai Icons, une bibliothèque d’icônes SVG en couches avec animation au survol, et utilisez-la dans React, Vue, Svelte, Solid, SwiftUI, JavaScript pur ou en SVG statique.",
  "Install animated icon components in a Vue 3 or Nuxt project, with props for color, size and hover control, and v-model for toggle icons.": "Installez des composants d’icônes animées dans un projet Vue 3 ou Nuxt, avec des props pour la couleur, la taille et le contrôle du survol, ainsi que v-model pour les icônes à bascule.",
  "Install kubai-icons-react and use animated SVG icons as React components, with props for size, color, variant, badges and hover control.": "Installez kubai-icons-react et utilisez des icônes SVG animées comme composants React, avec des props pour la taille, la couleur, la variante, les badges et le contrôle du survol.",
  "Install kubai-icons-solid and use animated SVG components in Solid 1.9+ and SolidStart.": "Installez kubai-icons-solid et utilisez des composants SVG animés dans Solid 1.9+ et SolidStart.",
@@ -603,7 +603,7 @@
  "React, React Native, Vue, Svelte, Preact, Solid, Angular, Astro, plain JavaScript and static SVG": "React, React Native, Vue, Svelte, Preact, Solid, Angular, Astro, JavaScript pur et SVG statique",
  "React, Vue and Svelte": "React, Vue et Svelte",
  "React, Vue, Svelte, Solid, Preact, Angular, React Native, a webfont and SVG files": "React, Vue, Svelte, Solid, Preact, Angular, React Native, une webfont et des fichiers SVG",
- "React, Vue, Svelte, plain JavaScript, a web component, static SVG and SwiftUI": "React, Vue, Svelte, JavaScript pur, un web component, du SVG statique et SwiftUI",
+ "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG and SwiftUI": "React, Vue, Svelte, Solid, JavaScript pur, un web component, du SVG statique et SwiftUI",
  "React, Vue, an icon font for the web, SVG files, and libraries for Flutter, SwiftUI and other platforms": "React, Vue, une police d’icônes pour le web, des fichiers SVG, ainsi que des bibliothèques pour Flutter, SwiftUI et d’autres plateformes",
  "Ready-made sets for common products are in <0>Collections</0>.": "Des sélections prêtes à l’emploi pour les produits courants sont disponibles dans <0>Collections</0>.",
  "Recolor animated icons from one accent color, switch to the soft variant for a page or theme, and adapt icons to dark mode.": "Recolorez les icônes animées à partir d’une seule couleur d’accent, passez à la variante douce pour une page ou un thème, et adaptez les icônes au mode sombre.",
@@ -654,9 +654,8 @@
  "Stroke Sharp, Stroke Standard (Pro)": "Stroke Sharp, Stroke Standard (Pro)",
  "Stroke width": "Épaisseur du trait",
  "Style": "Style",
- "Styles and import paths": "Styles et chemins d’importation",
- "Styles": "Styles",
  "Styles and import paths": "Styles et chemins d’import",
+ "Styles": "Styles",
  "Submit an icon": "Proposer une icône",
  "Svelte": "Svelte",
  "Svelte & SvelteKit": "Svelte et SvelteKit",
@@ -989,5 +988,5 @@
  "shadcn/ui components accept any SVG icon, so Kubai Icons drop in where the default icons go. One detail matters: shadcn/ui styles turn off pointer events on icons inside buttons and menu items, so the control itself has to start the motion.": "Les composants shadcn/ui acceptent n’importe quelle icône SVG : Kubai Icons s’intègre donc directement là où vont les icônes par défaut. Un détail compte toutefois : les styles shadcn/ui désactivent les événements de pointeur sur les icônes à l’intérieur des boutons et éléments de menu, si bien que c’est le contrôle lui-même qui doit lancer l’animation.",
  "shadcn/ui components import their own icons from <0>lucide-react</0>. If a file uses both libraries and two names clash, import Kubai's icon with an alias:": "Les composants shadcn/ui importent leurs propres icônes depuis <0>lucide-react</0>. Si un fichier utilise les deux bibliothèques et que deux noms entrent en conflit, importez l’icône Kubai avec un alias :",
  "the feedback link or the author link opened.": "le lien de retour ou le lien de l’auteur ouvert.",
- "There is no Solid package yet, so in Solid the icons come from this web component. It plays the same motion and takes the same attributes, but it differs from the React, Vue and Svelte packages in three ways: your app's state can't drive it (there are no <0>active</0> or <1>hover</1> props, and an icon a tap toggles keeps that state inside the element), it isn't rendered on the server, and it loads each icon the first time the page shows it.": "Il n’existe pas encore de paquet pour Solid : dans Solid, les icônes passent par ce web component. Il a la même animation et les mêmes attributs, mais diffère des paquets React, Vue et Svelte sur trois points : l’état de votre application ne peut pas le piloter (il n’y a pas de props <0>active</0> ni <1>hover</1>, et une icône qu’un toucher bascule garde cet état dans l’élément), il n’est pas rendu côté serveur, et il charge chaque icône la première fois que la page l’affiche."
+ "For Solid 1.9 and later, use the <0>Solid package</0>, which renders on the server and takes props. Solid 2 has no package yet: there the icons come from this web component until the package moves to Solid 2. It plays the same motion and takes the same attributes, but your app's state can't drive it (there are no <1>active</1> or <2>hover</2> props, and an icon a tap toggles keeps that state inside the element), it isn't rendered on the server, and it loads each icon the first time the page shows it.": "Pour Solid 1.9 et versions suivantes, utilisez le <0>paquet Solid</0>, rendu côté serveur et piloté par props. Solid 2 n’a pas encore de paquet : les icônes y passent par ce web component jusqu’à ce que le paquet passe à Solid 2. Il a la même animation et les mêmes attributs, mais l’état de votre application ne peut pas le piloter (il n’y a pas de props <1>active</1> ni <2>hover</2>, et une icône qu’un toucher bascule garde cet état dans l’élément), il n’est pas rendu côté serveur, et il charge chaque icône la première fois que la page l’affiche."
 }

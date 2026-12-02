@@ -5,4 +5,4 @@ contact_links:
     about: Search every icon before requesting one.
   - name: Documentation
     url: https://icons.kubai.design/docs/
-    about: Install and usage guides for React, Vue, Svelte, SwiftUI, JavaScript, the web component (Solid included) and static SVG.
+    about: Install and usage guides for React, Vue, Svelte, Solid, SwiftUI, JavaScript, the web component and static SVG.

@@ -415,7 +415,7 @@
  "Inner and key parts in a light tone, under the lines in the full color.": "內部與關鍵部件採用淺色調，墊在主色線條下方。",
  "Input & motion": "輸入與動態",
  "Install": "安裝",
- "Install Kubai Icons, a library of layered SVG icons with hover motion, and use it in React, Vue, Svelte, SwiftUI, plain JavaScript or as static SVG.": "安裝 Kubai Icons，這是一套懸停時有動態的分層 SVG 圖示庫，可用於 React、Vue、Svelte、SwiftUI、純 JavaScript 或作為靜態 SVG。",
+ "Install Kubai Icons, a library of layered SVG icons with hover motion, and use it in React, Vue, Svelte, Solid, SwiftUI, plain JavaScript or as static SVG.": "安裝 Kubai Icons，這是一套懸停時有動態的分層 SVG 圖示庫，可用於 React、Vue、Svelte、Solid、SwiftUI、純 JavaScript 或作為靜態 SVG。",
  "Install animated icon components in a Vue 3 or Nuxt project, with props for color, size and hover control, and v-model for toggle icons.": "在 Vue 3 或 Nuxt 專案中安裝動態圖示元件，透過屬性設定顏色、尺寸與懸停控制，並以 v-model 綁定切換型圖示。",
  "Install kubai-icons-react and use animated SVG icons as React components, with props for size, color, variant, badges and hover control.": "安裝 kubai-icons-react，將動態 SVG 圖示作為 React 元件使用，可透過屬性控制尺寸、顏色、樣式、角標和懸停。",
  "Install kubai-icons-solid and use animated SVG components in Solid 1.9+ and SolidStart.": "安裝 kubai-icons-solid，在 Solid 1.9+ 和 SolidStart 中使用帶動效的 SVG 元件。",
@@ -603,7 +603,7 @@
  "React, React Native, Vue, Svelte, Preact, Solid, Angular, Astro, plain JavaScript and static SVG": "React、React Native、Vue、Svelte、Preact、Solid、Angular、Astro、純 JavaScript 與靜態 SVG",
  "React, Vue and Svelte": "React、Vue 與 Svelte",
  "React, Vue, Svelte, Solid, Preact, Angular, React Native, a webfont and SVG files": "React、Vue、Svelte、Solid、Preact、Angular、React Native、網頁字型與 SVG 檔案",
- "React, Vue, Svelte, plain JavaScript, a web component, static SVG and SwiftUI": "React、Vue、Svelte、純 JavaScript、Web Component、靜態 SVG 和 SwiftUI",
+ "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG and SwiftUI": "React、Vue、Svelte、Solid、純 JavaScript、Web Component、靜態 SVG 和 SwiftUI",
  "React, Vue, an icon font for the web, SVG files, and libraries for Flutter, SwiftUI and other platforms": "React、Vue、網頁圖示字型、SVG 檔案，以及適用於 Flutter、SwiftUI 等平台的函式庫",
  "Ready-made sets for common products are in <0>Collections</0>.": "針對常見產品整理好的現成組合，請見<0>圖示合集</0>。",
  "Recolor animated icons from one accent color, switch to the soft variant for a page or theme, and adapt icons to dark mode.": "只需一個主色即可為動態圖示重新上色，為整個頁面或主題切換柔和樣式，並輕鬆適配深色模式。",
@@ -988,5 +988,5 @@
  "shadcn/ui components accept any SVG icon, so Kubai Icons drop in where the default icons go. One detail matters: shadcn/ui styles turn off pointer events on icons inside buttons and menu items, so the control itself has to start the motion.": "shadcn/ui 元件接受任何 SVG 圖示，因此預設放圖示的位置都能直接換成 Kubai Icons。只有一個細節需要留意：shadcn/ui 的樣式會關閉按鈕與選單項目內 SVG 的指標事件（pointer events），因此必須改由控制項本身來觸發動態。",
  "shadcn/ui components import their own icons from <0>lucide-react</0>. If a file uses both libraries and two names clash, import Kubai's icon with an alias:": "shadcn/ui 元件內部會從 <0>lucide-react</0> 匯入預設圖示。如果同一個檔案同時使用兩個圖示庫且名稱衝突，請以別名匯入 Kubai 圖示：",
  "the feedback link or the author link opened.": "開啟意見回饋連結或作者連結。",
- "There is no Solid package yet, so in Solid the icons come from this web component. It plays the same motion and takes the same attributes, but it differs from the React, Vue and Svelte packages in three ways: your app's state can't drive it (there are no <0>active</0> or <1>hover</1> props, and an icon a tap toggles keeps that state inside the element), it isn't rendered on the server, and it loads each icon the first time the page shows it.": "目前還沒有 Solid 套件，在 Solid 中使用圖示要透過這個 Web Component。它的動態效果和屬性與其他環境相同，但和 React、Vue、Svelte 套件相比有三點不同：不能由應用的狀態控制（沒有 <0>active</0>、<1>hover</1> 屬性，點按切換類圖示的狀態只保存在元素內部）；不會在伺服器端渲染；每個圖示在頁面第一次顯示它時才載入。"
+ "For Solid 1.9 and later, use the <0>Solid package</0>, which renders on the server and takes props. Solid 2 has no package yet: there the icons come from this web component until the package moves to Solid 2. It plays the same motion and takes the same attributes, but your app's state can't drive it (there are no <1>active</1> or <2>hover</2> props, and an icon a tap toggles keeps that state inside the element), it isn't rendered on the server, and it loads each icon the first time the page shows it.": "Solid 1.9 及以上請使用 <0>Solid 套件</0>，它支援伺服器端渲染，也能透過 props 控制。Solid 2 暫時還沒有套件，在套件切換到 Solid 2 之前，請使用這個 Web Component。它的動態效果和屬性與其他環境相同，但不能由應用的狀態控制（沒有 <1>active</1>、<2>hover</2> 屬性，點按切換類圖示的狀態只保存在元素內部），不會在伺服器端渲染，每個圖示在頁面第一次顯示它時才載入。"
 }

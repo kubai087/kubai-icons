@@ -9,7 +9,7 @@ import { browserSets } from "@/learn/style-sets";
 export const metadata: Metadata = pageMeta({
   title: "Search animated SVG icons",
   path: "/icons/",
-  description: "Search every Kubai icon by name, change its color and variant, and copy it for React, Vue, Svelte, SwiftUI or HTML, or download it as SVG or PNG.",
+  description: "Search every Kubai icon by name, change its color and variant, and copy it for React, Vue, Svelte, Solid, SwiftUI or HTML, or download it as SVG or PNG.",
 });
 
 export default function IconsPage() {
