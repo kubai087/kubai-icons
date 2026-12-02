@@ -122,11 +122,10 @@ Ask for "line", "outline" or "stroke" icons, icons in the manner of SF Symbols, 
 | [`kubai-icons-react`](packages/react) | React 18+ and Next.js, server rendering included |
 | [`kubai-icons-vue`](packages/vue) | Vue 3 and Nuxt |
 | [`kubai-icons-svelte`](packages/svelte) | Svelte 5.20+ and SvelteKit |
+| [`kubai-icons-solid`](packages/solid) | Solid 1.9+ and SolidStart |
 | [`kubai-icons`](packages/core) | Any page: a framework-free API and the `<kubai-icon>` web component |
 | [`kubai-icons-static`](packages/static) | Standalone SVG files for `<img>`, design tools, native apps and CDNs |
 | [`KubaiIcons`](packages/swift) (Swift Package) | SwiftUI on iOS, macOS, visionOS, tvOS and watchOS: every style, drawn and animated natively |
-
-Solid has no package yet. Use the `<kubai-icon>` web component from `kubai-icons` there; the [web component guide](https://icons.kubai.design/docs/guides/no-build/#solid) shows how, and what it can't do that a package can.
 
 ```bash
 npm i kubai-icons-react

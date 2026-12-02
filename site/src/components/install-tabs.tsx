@@ -12,14 +12,13 @@ import { Glide } from "./kit/glide";
 
 type Id = "react" | "vue" | "svelte" | "swift" | "solid" | "js" | "svg";
 
-/** Where the icons run, each with what to install and where its docs are. Solid has no
- * package of its own: it uses the web component from kubai-icons, and its docs say so. */
+/** Where the icons run, each with what to install and where its docs are. */
 const PKGS: { id: Id; label: string; cmd: string; shown?: string; docs: string }[] = [
   { id: "react", label: "React", cmd: "npm i kubai-icons-react", docs: "/docs/react/" },
   { id: "vue", label: "Vue", cmd: "npm i kubai-icons-vue", docs: "/docs/vue/" },
   { id: "svelte", label: "Svelte", cmd: "npm i kubai-icons-svelte", docs: "/docs/svelte/" },
   { id: "swift", label: "SwiftUI", cmd: SWIFT_REPO, shown: SWIFT_REPO.replace(/^https:\/\//, ""), docs: "/docs/swift/" },
-  { id: "solid", label: "Solid", cmd: "npm i kubai-icons", docs: "/docs/guides/no-build/#solid" },
+  { id: "solid", label: "Solid", cmd: "npm i kubai-icons-solid", docs: "/docs/solid/" },
   { id: "js", label: "JS", cmd: "npm i kubai-icons", docs: "/docs/javascript/" },
   { id: "svg", label: "SVG", cmd: "npm i kubai-icons-static", docs: "/docs/static/" },
 ];

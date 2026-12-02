@@ -52,7 +52,7 @@ type Props = {
 
 const LANG_KEY = "kubai-icons:code";
 /** The package each code tab installs, for the update command shown on new icons. */
-const UPDATE_PACKAGE = { react: "kubai-icons-react", vue: "kubai-icons-vue", svelte: "kubai-icons-svelte", html: "kubai-icons", js: "kubai-icons" };
+const UPDATE_PACKAGE = { react: "kubai-icons-react", vue: "kubai-icons-vue", svelte: "kubai-icons-svelte", solid: "kubai-icons-solid", html: "kubai-icons", js: "kubai-icons" };
 
 /** The Swift package's color argument for a hex color, left out when it is the style's default. */
 function swiftColor(color: string, defaultHex?: string) {
@@ -140,6 +140,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
         react: `import { ${P} } from "kubai-icons-react/line";\n\n<${P} size={32} color="${color}" strokeWidth={${stroke}}${v ? ` variant="${v}"` : ""}${mainBc ? ' badgeColor="semantic"' : ""} />`,
         svelte: `<script>\nimport { ${P} } from "kubai-icons-svelte/line";\n</script>\n\n<${P} size={32} color="${color}" strokeWidth={${stroke}}${v ? ` variant="${v}"` : ""}${mainBc ? ' badgeColor="semantic"' : ""} />`,
         vue: `<script setup>\nimport { ${P} } from "kubai-icons-vue/line";\n</script>\n\n<template>\n  <${P} :size="32" color="${color}" :stroke-width="${stroke}"${v ? ` variant="${v}"` : ""}${mainBc ? ' badge-color="semantic"' : ""} />\n</template>`,
+        solid: `import { ${P} } from "kubai-icons-solid/line";\n\n<${P} size={32} color="${color}" strokeWidth={${stroke}}${v ? ` variant="${v}"` : ""}${mainBc ? ' badgeColor="semantic"' : ""} />`,
         html: `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" icon-style="line" size="32" color="${color}" stroke-width="${stroke}"${v ? ` variant="${v}"` : ""}${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
         js: `import { createIcon, ${P} } from "kubai-icons/line";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}", strokeWidth: ${stroke}${v ? `, variant: "${v}"` : ""}${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
         // Swift leaves out its defaults: a stroke of 2 and the outline variant.
@@ -151,6 +152,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
       react: `import { ${P} } from "kubai-icons-react/duotone";\n\n<${P} size={32} color="${color}"${mainBc ? ' badgeColor="semantic"' : ""} />`,
       svelte: `<script>\nimport { ${P} } from "kubai-icons-svelte/duotone";\n</script>\n\n<${P} size={32} color="${color}"${mainBc ? ' badgeColor="semantic"' : ""} />`,
       vue: `<script setup>\nimport { ${P} } from "kubai-icons-vue/duotone";\n</script>\n\n<template>\n  <${P} :size="32" color="${color}"${mainBc ? ' badge-color="semantic"' : ""} />\n</template>`,
+      solid: `import { ${P} } from "kubai-icons-solid/duotone";\n\n<${P} size={32} color="${color}"${mainBc ? ' badgeColor="semantic"' : ""} />`,
       html: `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" icon-style="duotone" size="32" color="${color}"${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
       js: `import { createIcon, ${P} } from "kubai-icons/duotone";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}"${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
       swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiDuotoneIcon(.${swiftCase(meta.name)}, size: 32${swiftColor(color, "5A76F2")}${mainBc ? ", badge: .semantic" : ""})`,
@@ -160,6 +162,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
       react: `import { ${P} } from "kubai-icons-react";\n\n<${P} size={32} color="${color}"${soft} />`,
       svelte: `<script>\nimport { ${P} } from "kubai-icons-svelte";\n</script>\n\n<${P} size={32} color="${color}"${soft} />`,
       vue: `<script setup>\nimport { ${P} } from "kubai-icons-vue";\n</script>\n\n<template>\n  <${P} :size="32" color="${color}"${soft} />\n</template>`,
+      solid: `import { ${P} } from "kubai-icons-solid";\n\n<${P} size={32} color="${color}"${soft} />`,
       html: `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" size="32" color="${color}"${variant === "soft" ? ' variant="soft"' : ""}${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
       js: `import { createIcon, ${P} } from "kubai-icons";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}"${variant === "soft" ? ', variant: "soft"' : ""}${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
       swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiIcon(.${swiftCase(meta.name)}, size: 32${swiftColor(color, "5393FF")}${variant === "soft" ? ", variant: .soft" : ""}${mainBc ? ", badge: .semantic" : ""})`,
@@ -244,7 +247,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
           ))}
         </div>
       </div>
-    
+
       {/* A container, so the actions fit this column's width rather than the window's: one row
           from @md, and two to a row below 290px, where SVG, PNG and the two icons no longer fit. */}
       <div className="@container flex min-w-0 flex-col gap-6 p-panel">
@@ -298,7 +301,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
             <GithubIcon />
           </a>
         </div>
-    
+
         {variants.length > 0 && (
           <section className="space-y-3">
             <div className="flex items-center justify-between gap-2">
@@ -322,13 +325,14 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
             </div>
           </section>
         )}
-    
+
         {snippets && (
           <Tabs value={shownLang} onValueChange={pickLang} className="min-w-0 gap-2">
             <TabsList className="max-w-full justify-start overflow-x-auto [scrollbar-width:none] [&>[role=tab]]:shrink-0">
               <TabsTrigger value="react">React</TabsTrigger>
               <TabsTrigger value="vue">Vue</TabsTrigger>
               <TabsTrigger value="svelte">Svelte</TabsTrigger>
+              <TabsTrigger value="solid">Solid</TabsTrigger>
               <TabsTrigger value="html">HTML</TabsTrigger>
               <TabsTrigger value="js">JS</TabsTrigger>
               <TabsTrigger value="swift">Swift</TabsTrigger>

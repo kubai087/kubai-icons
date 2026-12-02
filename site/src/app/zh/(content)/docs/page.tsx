@@ -25,8 +25,8 @@ export default function Page() {
               <tr><td><code>kubai-icons-react</code></td><td>React 18+ 和 Next.js，支持服务端渲染</td><td><Link href="/zh/docs/react/">React 包</Link></td></tr>
               <tr><td><code>kubai-icons-vue</code></td><td>Vue 3.3+ 和 Nuxt</td><td><Link href="/zh/docs/vue/">Vue 包</Link></td></tr>
               <tr><td><code>kubai-icons-svelte</code></td><td>Svelte 5.20+ 和 SvelteKit</td><td><Link href="/zh/docs/svelte/">Svelte 包</Link></td></tr>
+              <tr><td><code>kubai-icons-solid</code></td><td>Solid 1.9+ 和 SolidStart</td><td><Link href="/zh/docs/solid/">Solid 包</Link></td></tr>
               <tr><td><code>kubai-icons</code></td><td>原生 JavaScript 和 <code>&lt;kubai-icon&gt;</code> Web Component</td><td><Link href="/zh/docs/javascript/">JavaScript 包</Link></td></tr>
-              <tr><td>Solid</td><td>目前还没有 Solid 包，请使用 <code>kubai-icons</code> 提供的 <code>&lt;kubai-icon&gt;</code> Web Component。</td><td><Link href="/zh/docs/guides/no-build/#solid">在 Solid 中使用 Web Component</Link></td></tr>
               <tr><td><code>kubai-icons-static</code></td><td>SVG 文件，用于 <code>&lt;img&gt;</code> 标签、设计工具和不使用 JavaScript 的页面</td><td><Link href="/zh/docs/static/">静态 SVG 包</Link></td></tr>
               <tr><td><code>KubaiIcons</code>（Swift）</td><td>iOS、macOS、visionOS、tvOS 和 watchOS 上的 SwiftUI，提供全部三种风格</td><td><Link href="/zh/docs/swift/">Swift 包</Link></td></tr>
             </tbody>
@@ -64,6 +64,7 @@ export default function App() {
       <Code lang="bash" code={`npm install kubai-icons-react@latest    # React
 npm install kubai-icons-vue@latest      # Vue
 npm install kubai-icons-svelte@latest   # Svelte
+npm install kubai-icons-solid@latest    # Solid
 npm install kubai-icons@latest          # JavaScript and the web component
 npm install kubai-icons-static@latest   # static SVG files`} />
       <div className="my-5 space-y-5">

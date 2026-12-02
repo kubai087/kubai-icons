@@ -6,7 +6,7 @@ written for different readers.
 
 | Release | Tag | Version source | Readers |
 | --- | --- | --- | --- |
-| npm packages (`kubai-icons`, `kubai-icons-react`, `kubai-icons-vue`, `kubai-icons-svelte`, `kubai-icons-static`) | `<package>@<version>`, one per package | Changesets | Developers who install the packages |
+| npm packages (`kubai-icons`, `kubai-icons-react`, `kubai-icons-vue`, `kubai-icons-svelte`, `kubai-icons-solid`, `kubai-icons-static`) | `<package>@<version>`, one per package | Changesets | Developers who install the packages |
 | The skill (`kubai-icons`, `kubai-duotone`) | `v<version>` | `metadata.version` in `SKILL.md` | People who draw icons with the skill |
 | The Swift package (`KubaiIcons`) | `<version>` in [kubai-icons-swift](https://github.com/kubai087/kubai-icons-swift) | The npm packages' version | Developers of Apple apps |
 
@@ -54,6 +54,7 @@ Write the summary as one line in the form the changelog will show:
 "kubai-icons-react": minor
 "kubai-icons-vue": minor
 "kubai-icons-svelte": minor
+"kubai-icons-solid": minor
 "kubai-icons-static": minor
 ---
 

@@ -14,6 +14,7 @@ import * as page13 from "@/app/(content)/docs/svelte/page";
 import * as page14 from "@/app/(content)/docs/swift/page";
 import * as page11 from "@/app/(content)/license/page";
 import * as page12 from "@/app/(content)/skill/page";
+import * as page15 from "@/app/(content)/docs/solid/page";
 import * as guide0 from "@/app/(content)/docs/guides/nextjs/page";
 import * as guide1 from "@/app/(content)/docs/guides/button-hover/page";
 import * as guide2 from "@/app/(content)/docs/guides/tailwind/page";
@@ -50,6 +51,7 @@ export const CONTENT_PAGES: Record<string, { default: (props?: { locale?: Locale
   "docs/vue": page10,
   "docs/svelte": page13,
   "docs/swift": page14,
+  "docs/solid": page15,
   "license": page11,
   "skill": page12,
   "docs/guides/nextjs": guide0,

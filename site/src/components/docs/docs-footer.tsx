@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { GithubIcon, XBrandIcon } from "@/components/kit/ui-icons";
 import { AuthorLink } from "@/components/author-link";
-import { useDocs } from "@/components/docs/docs-nav";
+import { docLabel, useDocs } from "@/components/docs/docs-nav";
 import { FeedbackLink } from "@/components/feedback-link";
 import { SkillPrompt } from "@/components/skill-prompt";
 import { buttonVariants } from "@/components/ui/button";
@@ -39,12 +39,12 @@ export function DocsFooter() {
       <nav aria-label={tr("Previous and next pages", "上一页和下一页")} className="grid grid-cols-2 gap-3 pt-3">
         <Link href={loc(previous.href)} className={pagerLink}>
           <span className="text-caption text-muted-foreground">{previous === HOME ? tr("Home", "首页") : tr("Previous", "上一页")}</span>
-          <span className="font-medium">{tr(previous.label, previous.zh)}</span>
+          <span className="font-medium">{docLabel(previous, tr)}</span>
         </Link>
         {next ? (
           <Link href={loc(next.href)} className={cn(pagerLink, "col-start-2 text-end")}>
             <span className="text-caption text-muted-foreground">{tr("Next", "下一页")}</span>
-            <span className="font-medium">{tr(next.label, next.zh)}</span>
+            <span className="font-medium">{docLabel(next, tr)}</span>
           </Link>
         ) : null}
       </nav>

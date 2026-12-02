@@ -25,8 +25,8 @@ export default function Page() {
               <tr><td><code>kubai-icons-react</code></td><td>React 18+ and Next.js, including server rendering</td><td><Link href="/docs/react/">React package</Link></td></tr>
               <tr><td><code>kubai-icons-vue</code></td><td>Vue 3.3+ and Nuxt</td><td><Link href="/docs/vue/">Vue package</Link></td></tr>
               <tr><td><code>kubai-icons-svelte</code></td><td>Svelte 5.20+ and SvelteKit</td><td><Link href="/docs/svelte/">Svelte package</Link></td></tr>
+              <tr><td><code>kubai-icons-solid</code></td><td>Solid 1.9+ and SolidStart</td><td><Link href="/docs/solid/">Solid package</Link></td></tr>
               <tr><td><code>kubai-icons</code></td><td>Plain JavaScript and the <code>&lt;kubai-icon&gt;</code> web component</td><td><Link href="/docs/javascript/">JavaScript package</Link></td></tr>
-              <tr><td>Solid</td><td>No package yet. Use the <code>&lt;kubai-icon&gt;</code> web component from <code>kubai-icons</code>.</td><td><Link href="/docs/guides/no-build/#solid">Web component in Solid</Link></td></tr>
               <tr><td><code>kubai-icons-static</code></td><td>SVG files for <code>&lt;img&gt;</code> tags, design tools and pages without JavaScript</td><td><Link href="/docs/static/">Static SVG package</Link></td></tr>
               <tr><td><code>KubaiIcons</code> (Swift)</td><td>SwiftUI on iOS, macOS, visionOS, tvOS and watchOS, in all three styles</td><td><Link href="/docs/swift/">Swift package</Link></td></tr>
             </tbody>
@@ -64,6 +64,7 @@ export default function App() {
       <Code lang="bash" code={`npm install kubai-icons-react@latest    # React
 npm install kubai-icons-vue@latest      # Vue
 npm install kubai-icons-svelte@latest   # Svelte
+npm install kubai-icons-solid@latest    # Solid
 npm install kubai-icons@latest          # JavaScript and the web component
 npm install kubai-icons-static@latest   # static SVG files`} />
       <div className="my-5 space-y-5">
