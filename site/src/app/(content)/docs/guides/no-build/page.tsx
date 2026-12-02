@@ -57,7 +57,8 @@ export default function Page() {
 </script>
 
 <kubai-icon name={icon} size="24"></kubai-icon>`} />
-      <h2>Solid</h2>
+      <h2 id="solid">Solid</h2>
+      <p>There is no Solid package yet, so in Solid the icons come from this web component. It plays the same motion and takes the same attributes, but it differs from the React, Vue and Svelte packages in three ways: your app's state can&apos;t drive it (there are no <code>active</code> or <code>hover</code> props, and an icon a tap toggles keeps that state inside the element), it isn&apos;t rendered on the server, and it loads each icon the first time the page shows it.</p>
       <p>Add the script tag to <code>index.html</code>. Solid renders custom elements as they are, and static attributes such as <code>size=&quot;24&quot;</code> work in any version. Binding an attribute to a signal depends on the version. In Solid 1, write <code>attr:name</code>: a plain <code>{"name={...}"}</code> sets a DOM property, which the element ignores. In Solid 2, attributes are the default, so write <code>{"name={...}"}</code>.</p>
       <Code lang="tsx" code={`import { createSignal } from "solid-js";
 

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Prose, Title, Code } from "@/components/docs/prose";
 import { REPO } from "@/lib/site";
 
-export const metadata = pageMeta({ title: "Introduction", path: "/docs/", description: "Install Kubai Icons, a library of layered SVG icons with hover motion, and use it in React, Vue, Svelte, Solid, SwiftUI, plain JavaScript or as static SVG." });
+export const metadata = pageMeta({ title: "Introduction", path: "/docs/", description: "Install Kubai Icons, a library of layered SVG icons with hover motion, and use it in React, Vue, Svelte, SwiftUI, plain JavaScript or as static SVG." });
 
 export default function Page() {
   return (
@@ -26,6 +26,7 @@ export default function Page() {
               <tr><td><code>kubai-icons-vue</code></td><td>Vue 3.3+ and Nuxt</td><td><Link href="/docs/vue/">Vue package</Link></td></tr>
               <tr><td><code>kubai-icons-svelte</code></td><td>Svelte 5.20+ and SvelteKit</td><td><Link href="/docs/svelte/">Svelte package</Link></td></tr>
               <tr><td><code>kubai-icons</code></td><td>Plain JavaScript and the <code>&lt;kubai-icon&gt;</code> web component</td><td><Link href="/docs/javascript/">JavaScript package</Link></td></tr>
+              <tr><td>Solid</td><td>No package yet. Use the <code>&lt;kubai-icon&gt;</code> web component from <code>kubai-icons</code>.</td><td><Link href="/docs/guides/no-build/#solid">Web component in Solid</Link></td></tr>
               <tr><td><code>kubai-icons-static</code></td><td>SVG files for <code>&lt;img&gt;</code> tags, design tools and pages without JavaScript</td><td><Link href="/docs/static/">Static SVG package</Link></td></tr>
               <tr><td><code>KubaiIcons</code> (Swift)</td><td>SwiftUI on iOS, macOS, visionOS, tvOS and watchOS, in all three styles</td><td><Link href="/docs/swift/">Swift package</Link></td></tr>
             </tbody>

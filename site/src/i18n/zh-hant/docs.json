@@ -409,7 +409,7 @@
  "Inner and key parts in a light tone, under the lines in the full color.": "內部與關鍵部件採用淺色調，墊在主色線條下方。",
  "Input & motion": "輸入與動態",
  "Install": "安裝",
- "Install Kubai Icons, a library of layered SVG icons with hover motion, and use it in React, Vue, Svelte, Solid, SwiftUI, plain JavaScript or as static SVG.": "安裝 Kubai Icons，這是一套懸停時有動態的分層 SVG 圖示庫，可用於 React、Vue、Svelte、Solid、SwiftUI、純 JavaScript 或作為靜態 SVG。",
+ "Install Kubai Icons, a library of layered SVG icons with hover motion, and use it in React, Vue, Svelte, SwiftUI, plain JavaScript or as static SVG.": "安裝 Kubai Icons，這是一套懸停時有動態的分層 SVG 圖示庫，可用於 React、Vue、Svelte、SwiftUI、純 JavaScript 或作為靜態 SVG。",
  "Install animated icon components in a Vue 3 or Nuxt project, with props for color, size and hover control, and v-model for toggle icons.": "在 Vue 3 或 Nuxt 專案中安裝動態圖示元件，透過屬性設定顏色、尺寸與懸停控制，並以 v-model 綁定切換型圖示。",
  "Install kubai-icons-react and use animated SVG icons as React components, with props for size, color, variant, badges and hover control.": "安裝 kubai-icons-react，將動態 SVG 圖示作為 React 元件使用，可透過屬性控制尺寸、顏色、樣式、角標和懸停。",
  "Install kubai-icons-svelte and use animated SVG icons as Svelte 5 components, with hover motion, color and badge options.": "安裝 kubai-icons-svelte，將動態 SVG 圖示作為 Svelte 5 元件使用，提供懸停動態、顏色和角標選項。",
@@ -977,5 +977,8 @@
  "set one color, or Mixed, and one variant for every saved icon;": "為所有收藏的圖示設定單一顏色（或「多色」）與統一的樣式；",
  "shadcn/ui components accept any SVG icon, so Kubai Icons drop in where the default icons go. One detail matters: shadcn/ui styles turn off pointer events on icons inside buttons and menu items, so the control itself has to start the motion.": "shadcn/ui 元件接受任何 SVG 圖示，因此預設放圖示的位置都能直接換成 Kubai Icons。只有一個細節需要留意：shadcn/ui 的樣式會關閉按鈕與選單項目內 SVG 的指標事件（pointer events），因此必須改由控制項本身來觸發動態。",
  "shadcn/ui components import their own icons from <0>lucide-react</0>. If a file uses both libraries and two names clash, import Kubai's icon with an alias:": "shadcn/ui 元件內部會從 <0>lucide-react</0> 匯入預設圖示。如果同一個檔案同時使用兩個圖示庫且名稱衝突，請以別名匯入 Kubai 圖示：",
- "the feedback link or the author link opened.": "開啟意見回饋連結或作者連結。"
+ "the feedback link or the author link opened.": "開啟意見回饋連結或作者連結。",
+ "<0>Web component in Solid</0>": "<0>在 Solid 中使用 Web Component</0>",
+ "No package yet. Use the <0><kubai-icon></0> web component from <1>kubai-icons</1>.": "目前還沒有 Solid 套件。請使用 <0><kubai-icon></0> Web Component，它由 <1>kubai-icons</1> 提供。",
+ "There is no Solid package yet, so in Solid the icons come from this web component. It plays the same motion and takes the same attributes, but it differs from the React, Vue and Svelte packages in three ways: your app's state can't drive it (there are no <0>active</0> or <1>hover</1> props, and an icon a tap toggles keeps that state inside the element), it isn't rendered on the server, and it loads each icon the first time the page shows it.": "目前還沒有 Solid 套件，在 Solid 中使用圖示要透過這個 Web Component。它的動態效果和屬性與其他環境相同，但和 React、Vue、Svelte 套件相比有三點不同：不能由應用的狀態控制（沒有 <0>active</0>、<1>hover</1> 屬性，點按切換類圖示的狀態只保存在元素內部）；不會在伺服器端渲染；每個圖示在頁面第一次顯示它時才載入。"
 }

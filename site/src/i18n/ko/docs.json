@@ -409,7 +409,7 @@
  "Inner and key parts in a light tone, under the lines in the full color.": "진한 색상의 선 아래에 내부와 핵심 부분을 밝은 색조로 표현합니다.",
  "Input & motion": "입력과 모션",
  "Install": "설치",
- "Install Kubai Icons, a library of layered SVG icons with hover motion, and use it in React, Vue, Svelte, Solid, SwiftUI, plain JavaScript or as static SVG.": "호버 모션이 있는 레이어드 SVG 아이콘 라이브러리인 Kubai Icons를 설치하고 React, Vue, Svelte, Solid, SwiftUI, 순수 JavaScript, 정적 SVG에서 사용하세요.",
+ "Install Kubai Icons, a library of layered SVG icons with hover motion, and use it in React, Vue, Svelte, SwiftUI, plain JavaScript or as static SVG.": "호버 모션이 있는 레이어드 SVG 아이콘 라이브러리인 Kubai Icons를 설치하고 React, Vue, Svelte, SwiftUI, 순수 JavaScript, 정적 SVG에서 사용하세요.",
  "Install animated icon components in a Vue 3 or Nuxt project, with props for color, size and hover control, and v-model for toggle icons.": "색상, 크기, 호버 제어용 prop과 토글 아이콘용 v-model을 지원하는 애니메이션 아이콘 컴포넌트를 Vue 3 또는 Nuxt 프로젝트에 설치합니다.",
  "Install kubai-icons-react and use animated SVG icons as React components, with props for size, color, variant, badges and hover control.": "kubai-icons-react를 설치하고 크기, 색상, 변형, 배지, 호버 제어용 prop이 있는 애니메이션 SVG 아이콘을 React 컴포넌트로 사용하세요.",
  "Install kubai-icons-svelte and use animated SVG icons as Svelte 5 components, with hover motion, color and badge options.": "kubai-icons-svelte를 설치하고 호버 모션, 색상, 배지 옵션이 있는 애니메이션 SVG 아이콘을 Svelte 5 컴포넌트로 사용하세요.",
@@ -977,5 +977,8 @@
  "set one color, or Mixed, and one variant for every saved icon;": "저장한 모든 아이콘에 단일 색상(또는 ‘혼합’)과 하나의 변형을 지정합니다.",
  "shadcn/ui components accept any SVG icon, so Kubai Icons drop in where the default icons go. One detail matters: shadcn/ui styles turn off pointer events on icons inside buttons and menu items, so the control itself has to start the motion.": "shadcn/ui 컴포넌트는 모든 SVG 아이콘을 받을 수 있으므로 기본 아이콘 자리에 Kubai Icons를 바로 넣을 수 있습니다. 다만 한 가지 주의할 점이 있습니다. shadcn/ui 스타일은 버튼과 메뉴 항목 안의 아이콘에서 포인터 이벤트를 끄므로 컨트롤 자체가 모션을 시작해야 합니다.",
  "shadcn/ui components import their own icons from <0>lucide-react</0>. If a file uses both libraries and two names clash, import Kubai's icon with an alias:": "shadcn/ui 컴포넌트는 자체 아이콘을 <0>lucide-react</0>에서 가져옵니다. 한 파일에서 두 라이브러리를 함께 쓸 때 이름이 겹치면 별칭(alias)을 붙여 Kubai 아이콘을 가져오세요.",
- "the feedback link or the author link opened.": "피드백 링크나 제작자 링크를 연 경우"
+ "the feedback link or the author link opened.": "피드백 링크나 제작자 링크를 연 경우",
+ "<0>Web component in Solid</0>": "<0>Solid에서 웹 컴포넌트 사용</0>",
+ "No package yet. Use the <0><kubai-icon></0> web component from <1>kubai-icons</1>.": "아직 패키지가 없습니다. <0><kubai-icon></0> 웹 컴포넌트를 사용하세요. <1>kubai-icons</1>에 들어 있습니다.",
+ "There is no Solid package yet, so in Solid the icons come from this web component. It plays the same motion and takes the same attributes, but it differs from the React, Vue and Svelte packages in three ways: your app's state can't drive it (there are no <0>active</0> or <1>hover</1> props, and an icon a tap toggles keeps that state inside the element), it isn't rendered on the server, and it loads each icon the first time the page shows it.": "아직 Solid용 패키지가 없으므로, Solid에서는 이 웹 컴포넌트로 아이콘을 사용합니다. 움직임과 속성은 같지만 React, Vue, Svelte 패키지와는 세 가지가 다릅니다. 앱의 상태로 제어할 수 없고(<0>active</0>나 <1>hover</1> props가 없으며, 탭으로 전환되는 아이콘은 그 상태를 요소 안에 보관합니다), 서버에서 렌더링되지 않으며, 각 아이콘은 페이지가 처음 표시할 때 불러옵니다."
 }
