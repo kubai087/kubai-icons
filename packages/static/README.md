@@ -1,6 +1,6 @@
 # kubai-icons-static
 
-[Kubai Icons](https://icons.kubai.design/) as standalone SVG files: every colour resolved, no script or stylesheet. For `<img>`, design tools, native apps and CDNs.
+[Kubai Icons](https://icons.kubai.design/) as standalone SVG files: every colour resolved, no script or stylesheet. For `<img>`, design tools and CDNs. For SwiftUI apps, use the [Swift package](https://icons.kubai.design/docs/swift/) instead.
 
 ```bash
 npm i kubai-icons-static

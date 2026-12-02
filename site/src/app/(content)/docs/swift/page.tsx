@@ -56,7 +56,7 @@ KubaiIcon(.folder, progress: 0.5)               // a still, halfway into its mot
         </tbody>
       </table>
       <p>The drop shadow reaches a little outside the frame, so leave some room around the icon.</p>
-      <p>The motion runs each icon&apos;s own web definition in JavaScriptCore, so it matches the web frame for frame. watchOS has no JavaScriptCore, so there layered icons are drawn at rest, without motion. Two-tone and line icons still move on watchOS.</p>
+      <p>Layered icons are drawn by SwiftUI, like the other styles. Their motion runs each icon&apos;s own web definition in JavaScriptCore, Apple&apos;s built-in script engine, so it matches the web frame for frame: JavaScriptCore works out the shapes for each frame, and SwiftUI draws them. It is not a web view: there is no page and no separate process, and it starts the first time an icon moves. watchOS has no JavaScriptCore, so there layered icons are drawn at rest, without motion. Two-tone and line icons still move on watchOS.</p>
       <h2>Two-tone icons</h2>
       <Code lang="swift" code={`import KubaiIcons
 
@@ -111,6 +111,24 @@ KubaiLineIcon(.globe, progress: 0.3)                       // a still, 30% into 
       <h2>Why not SVG files</h2>
       <p>Xcode asset catalogs and <code>NSImage</code> draw SVG files with Apple&apos;s built-in renderer, which renders masks at low resolution and leaves out drop shadows. Most layered and soft files use masks, as do some line and two-tone files, so in Xcode these look blurry at larger sizes.</p>
       <p>The Swift package draws each icon from its shapes, so it stays sharp at every size and keeps its motion.</p>
+      <h2>Why not a web view</h2>
+      <p>The web packages also work inside a <code>WKWebView</code>, but a web view runs a full browser engine in its own process and loads a page before the icon appears. That is a lot for an icon, and slow in lists. The Swift package draws the same icons with the same motion natively. Use the web packages only where the screen is already a web page, as in a hybrid app.</p>
+      <h2>UIKit and AppKit</h2>
+      <p>The icons are SwiftUI views. In UIKit, put one in a <code>UIHostingController</code>; in AppKit, in an <code>NSHostingView</code>:</p>
+      <Code lang="swift" code={`import KubaiIcons
+import SwiftUI
+
+// UIKit, in a view controller
+let host = UIHostingController(rootView: KubaiIcon(.folder, label: "Folder"))
+host.sizingOptions = .intrinsicContentSize
+host.view.backgroundColor = .clear
+addChild(host)
+view.addSubview(host.view)
+host.didMove(toParent: self)
+
+// AppKit
+let icon = NSHostingView(rootView: KubaiIcon(.folder, label: "Folder"))`} />
+      <p>To start the motion from UIKit code, keep the value you pass to <code>isActive</code> or <code>trigger</code> in an <code>@Observable</code> model that the view reads.</p>
       <h2>Updating</h2>
       <p>New icons come out in new releases. To update, choose <strong>File › Packages › Update to Latest Package Versions</strong> in Xcode.</p>
       <p>The package is published from <a href={`${REPO}/tree/master/packages/swift`}>packages/swift</a> in the main repository on each release. Report issues there.</p>

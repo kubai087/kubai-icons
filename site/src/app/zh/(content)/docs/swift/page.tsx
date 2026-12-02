@@ -56,7 +56,7 @@ KubaiIcon(.folder, progress: 0.5)               // a still, halfway into its mot
         </tbody>
       </table>
       <p>投影会稍微超出 frame，请在图标周围留出一点空间。</p>
-      <p>动效在 JavaScriptCore 中运行每个图标在网页上的定义，因此与网页版逐帧一致。watchOS 没有 JavaScriptCore，分层图标在 watchOS 上以静止状态绘制，没有动效；双色和线性图标在 watchOS 上仍有动效。</p>
+      <p>分层图标和其他风格一样由 SwiftUI 绘制。它的动效在 JavaScriptCore（Apple 自带的脚本引擎）中运行每个图标在网页上的定义，因此与网页版逐帧一致：JavaScriptCore 计算每一帧的图形，再由 SwiftUI 绘制。它不是 web view，没有网页，也不会单独启动进程，在图标第一次播放动效时才启动。watchOS 没有 JavaScriptCore，分层图标在 watchOS 上以静止状态绘制，没有动效；双色和线性图标在 watchOS 上仍有动效。</p>
       <h2>双色图标</h2>
       <Code lang="swift" code={`import KubaiIcons
 
@@ -111,6 +111,24 @@ KubaiLineIcon(.globe, progress: 0.3)                       // a still, 30% into 
       <h2>为什么不用 SVG 文件</h2>
       <p>Xcode 的 Asset Catalog 和 <code>NSImage</code> 使用 Apple 自带的渲染器绘制 SVG 文件，它会以低分辨率渲染蒙版（mask），并且不显示投影。大多数分层图标文件（包括柔和样式），以及部分线性和双色文件都用到了蒙版，因此在 Xcode 中放大后会显得模糊。</p>
       <p>Swift 软件包根据图形数据绘制每个图标，在任何尺寸下都保持清晰，并保留动效。</p>
+      <h2>为什么不用 web view</h2>
+      <p>网页的软件包也可以在 <code>WKWebView</code> 中使用，但 web view 会在单独的进程中运行完整的浏览器引擎，并且要先加载页面，图标才会显示。对一个图标来说开销太大，在列表中也会比较慢。Swift 软件包以原生方式绘制同样的图标和动效。只有当界面本来就是网页时（例如混合应用），才使用网页的软件包。</p>
+      <h2>UIKit 和 AppKit</h2>
+      <p>这些图标是 SwiftUI 视图。在 UIKit 中，把它放进 <code>UIHostingController</code>；在 AppKit 中，放进 <code>NSHostingView</code>：</p>
+      <Code lang="swift" code={`import KubaiIcons
+import SwiftUI
+
+// UIKit, in a view controller
+let host = UIHostingController(rootView: KubaiIcon(.folder, label: "Folder"))
+host.sizingOptions = .intrinsicContentSize
+host.view.backgroundColor = .clear
+addChild(host)
+view.addSubview(host.view)
+host.didMove(toParent: self)
+
+// AppKit
+let icon = NSHostingView(rootView: KubaiIcon(.folder, label: "Folder"))`} />
+      <p>要在 UIKit 代码中触发动效，把传给 <code>isActive</code> 或 <code>trigger</code> 的值放在视图读取的 <code>@Observable</code> 模型中。</p>
       <h2>更新</h2>
       <p>新图标随新版本发布。要更新，请在 Xcode 中选择 <strong>File › Packages › Update to Latest Package Versions</strong>。</p>
       <p>每次发布时，软件包都会从主仓库的 <a href={`${REPO}/tree/master/packages/swift`}>packages/swift</a> 发布出来。问题请提交到主仓库。</p>

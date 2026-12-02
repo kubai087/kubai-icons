@@ -124,7 +124,7 @@ Ask for "line", "outline" or "stroke" icons, icons in the manner of SF Symbols, 
 | [`kubai-icons-svelte`](packages/svelte) | Svelte 5.20+ and SvelteKit |
 | [`kubai-icons-solid`](packages/solid) | Solid 1.9+ and SolidStart |
 | [`kubai-icons`](packages/core) | Any page: a framework-free API and the `<kubai-icon>` web component |
-| [`kubai-icons-static`](packages/static) | Standalone SVG files for `<img>`, design tools, native apps and CDNs |
+| [`kubai-icons-static`](packages/static) | Standalone SVG files for `<img>`, design tools and CDNs (for Apple apps, use the Swift package below) |
 | [`KubaiIcons`](packages/swift) (Swift Package) | SwiftUI on iOS, macOS, visionOS, tvOS and watchOS: every style, drawn and animated natively |
 
 ```bash

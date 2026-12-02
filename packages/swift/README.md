@@ -40,7 +40,7 @@ KubaiIcon(.folder, progress: 0.5)                          // held halfway into 
 
 Parameters: `size` (default 24; the drop shadow reaches a little outside the frame), `color` (the accent every colour in the icon is derived from, default `.kubaiBlue`, #5393FF), `variant` (`.color` or `.soft`), `isOn` (for the icons a tap toggles; without it a tap toggles them), `badge`, `label`.
 
-The motion runs each icon's own definition from the web in JavaScriptCore, so it is the same to the frame. watchOS has no JavaScriptCore: there, layered icons are drawn at rest.
+Layered icons are drawn by SwiftUI too. Their motion runs each icon's own definition from the web in JavaScriptCore, Apple's built-in script engine, so it is the same to the frame: JavaScriptCore works out each frame's shapes and SwiftUI draws them. It is not a web view (no page, no separate process) and starts the first time an icon moves. watchOS has no JavaScriptCore: there, layered icons are drawn at rest.
 
 ## Two-tone
 
@@ -74,6 +74,28 @@ Parameters: `size`, `strokeWidth` (any width above 0, default 2), `variant` (`.o
 Names are the icon names on the website in camel case (`alarm-clock` is `.alarmClock`), so a misspelt name fails to compile. `KubaiIconName(rawValue:)`, `KubaiDuotoneName(rawValue:)` and `KubaiLineName(rawValue:)` look one up by its web name, and `allCases` lists them all, each with its `category` and `tags`.
 
 Without a `label` an icon is decorative and hidden from VoiceOver. The motion follows Reduce Motion. On iPhone there is no pointer, so use `isActive` or `trigger`.
+
+## UIKit and AppKit
+
+The icons are SwiftUI views. In UIKit, put one in a `UIHostingController`; in AppKit, in an `NSHostingView`:
+
+```swift
+import KubaiIcons
+import SwiftUI
+
+// UIKit, in a view controller
+let host = UIHostingController(rootView: KubaiIcon(.folder, label: "Folder"))
+host.sizingOptions = .intrinsicContentSize
+host.view.backgroundColor = .clear
+addChild(host)
+view.addSubview(host.view)
+host.didMove(toParent: self)
+
+// AppKit
+let icon = NSHostingView(rootView: KubaiIcon(.folder, label: "Folder"))
+```
+
+To start the motion from UIKit code, keep the value you pass to `isActive` or `trigger` in an `@Observable` model that the view reads. There is no need for a `WKWebView`: the package draws the same icons and motion natively.
 
 Requires iOS 17, macOS 14, tvOS 17, watchOS 10 or visionOS 1. The icon data is compressed in the package (about 1.7 MB for all three styles) and read once, the first time an icon of that style is drawn.
 
