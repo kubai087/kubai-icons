@@ -57,6 +57,36 @@ export default function Page() {
 </script>
 
 <kubai-icon name={icon} size="24"></kubai-icon>`} />
+      <h2>Solid</h2>
+      <p>Add the script tag to <code>index.html</code>. Solid renders custom elements as they are, and static attributes such as <code>size=&quot;24&quot;</code> work in any version. Binding an attribute to a signal depends on the version. In Solid 1, write <code>attr:name</code>: a plain <code>{"name={...}"}</code> sets a DOM property, which the element ignores. In Solid 2, attributes are the default, so write <code>{"name={...}"}</code>.</p>
+      <Code lang="tsx" code={`import { createSignal } from "solid-js";
+
+const [icon, setIcon] = createSignal("inbox");
+
+// Solid 1
+<kubai-icon attr:name={icon()} size="24"></kubai-icon>
+
+// Solid 2
+<kubai-icon name={icon()} size="24"></kubai-icon>`} />
+      <p>With TypeScript, declare the element once, for example in <code>src/kubai-icon.d.ts</code>. For Solid 2, write <code>@solidjs/web</code> instead of <code>solid-js</code> in both places and leave out the <code>attr:name</code> line.</p>
+      <Code lang="ts" code={`import "solid-js";
+
+declare module "solid-js" {
+  namespace JSX {
+    interface IntrinsicElements {
+      "kubai-icon": JSX.HTMLAttributes<HTMLElement> & {
+        name?: string;
+        size?: number | string;
+        color?: string;
+        variant?: "color" | "soft";
+        "badge-color"?: string;
+        trigger?: "hover" | "parent" | "none";
+        label?: string;
+        "attr:name"?: string;
+      };
+    }
+  }
+}`} />
       <h2>Angular</h2>
       <p>Add the script tag to <code>src/index.html</code>. Angular rejects unknown elements unless the component allows them, so add <code>CUSTOM_ELEMENTS_SCHEMA</code>:</p>
       <Code lang="ts" code={`import { Component, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";

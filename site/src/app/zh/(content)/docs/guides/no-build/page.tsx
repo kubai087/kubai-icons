@@ -57,6 +57,36 @@ export default function Page() {
 </script>
 
 <kubai-icon name={icon} size="24"></kubai-icon>`} />
+      <h2>Solid</h2>
+      <p>把 script 标签加到 <code>index.html</code>。Solid 会按原样渲染自定义元素，<code>size=&quot;24&quot;</code> 这样的静态属性在各个版本中都能直接使用。把属性绑定到 signal 时，写法取决于 Solid 版本。Solid 1 中要写 <code>attr:name</code>：直接写 <code>{"name={...}"}</code> 会设置成 DOM property，元素不会读取它。Solid 2 默认设置 attribute，直接写 <code>{"name={...}"}</code> 即可。</p>
+      <Code lang="tsx" code={`import { createSignal } from "solid-js";
+
+const [icon, setIcon] = createSignal("inbox");
+
+// Solid 1
+<kubai-icon attr:name={icon()} size="24"></kubai-icon>
+
+// Solid 2
+<kubai-icon name={icon()} size="24"></kubai-icon>`} />
+      <p>使用 TypeScript 时，需要声明一次这个元素，比如写在 <code>src/kubai-icon.d.ts</code> 中。Solid 2 项目要把两处 <code>solid-js</code> 改成 <code>@solidjs/web</code>，并去掉 <code>attr:name</code> 那一行。</p>
+      <Code lang="ts" code={`import "solid-js";
+
+declare module "solid-js" {
+  namespace JSX {
+    interface IntrinsicElements {
+      "kubai-icon": JSX.HTMLAttributes<HTMLElement> & {
+        name?: string;
+        size?: number | string;
+        color?: string;
+        variant?: "color" | "soft";
+        "badge-color"?: string;
+        trigger?: "hover" | "parent" | "none";
+        label?: string;
+        "attr:name"?: string;
+      };
+    }
+  }
+}`} />
       <h2>Angular</h2>
       <p>把 script 标签加到 <code>src/index.html</code>。Angular 默认不接受未知元素，需要在组件中加入 <code>CUSTOM_ELEMENTS_SCHEMA</code>：</p>
       <Code lang="ts" code={`import { Component, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
