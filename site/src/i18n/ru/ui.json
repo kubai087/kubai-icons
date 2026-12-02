@@ -289,12 +289,5 @@
  "{count} open-source animated {lower} icons for React, Vue, Svelte, SwiftUI and plain JavaScript, each with its own hover motion and available as static SVG.": "Категория «{name}»: {count} иконок с открытым кодом для React, Vue, Svelte, SwiftUI и чистого JavaScript, у каждой своя анимация при наведении, есть и статичный SVG.",
  "Add Kubai Icons to this project:\n1. Install the package for its framework: kubai-icons-react for React or Next.js, kubai-icons-vue for Vue or Nuxt, kubai-icons-svelte for Svelte or SvelteKit, the Swift package at {swift} for SwiftUI, kubai-icons for anything else.\n2. Find icons by name and tags in {site}/data/index.json. Usage is at {site}/docs/.\n3. Replace the icons in the navigation and main actions with Kubai Icons of the same meaning. Keep their sizes and colors, and change no other code.\n4. Run the project's build, then tell me which icons changed. List any with no good match instead of forcing one.": "Добавь Kubai Icons в этот проект:\n1. Установи пакет для используемого фреймворка: kubai-icons-react для React или Next.js, kubai-icons-vue для Vue или Nuxt, kubai-icons-svelte для Svelte или SvelteKit, Swift-пакет {swift} для SwiftUI, kubai-icons для всех остальных случаев.\n2. Ищи иконки по названию и тегам в {site}/data/index.json. Описание использования: {site}/docs/.\n3. Замени иконки в навигации и основных действиях на иконки Kubai Icons с тем же смыслом. Сохрани их размеры и цвета, другой код не меняй.\n4. Запусти сборку проекта и сообщи, какие иконки изменились. Если для какой-то нет подходящей замены, укажи это в списке, не подбирай неточные варианты.",
  "Open-source icons, each with a motion of its own. Hover or tap any icon to see it move.": "Иконки с открытым кодом, у каждой своя анимация. Наведите курсор или коснитесь любой иконки, чтобы увидеть её в движении.",
- "Open-source icons, each with a motion of its own.": "Иконки с открытым кодом, у каждой своя анимация.",
- "Components for React 18+ and Next.js.": "Компоненты для React 18+ и Next.js.",
- "Components for Vue 3 and Nuxt.": "Компоненты для Vue 3 и Nuxt.",
- "Components for Svelte 5.20+ and SvelteKit.": "Компоненты для Svelte 5.20+ и SvelteKit.",
- "In Xcode: File › Add Package Dependencies.": "В Xcode: File › Add Package Dependencies.",
- "No Solid package yet: use the <kubai-icon> web component.": "Пакета для Solid пока нет: используйте веб-компонент <kubai-icon>.",
- "Any page: the API and the <kubai-icon> web component.": "Любая страница: API и веб-компонент <kubai-icon>.",
- "SVG files for <img>, design tools and CDNs.": "SVG-файлы для <img>, инструментов дизайна и CDN."
+ "Open-source icons, each with a motion of its own.": "Иконки с открытым кодом, у каждой своя анимация."
 }

@@ -40,7 +40,8 @@ export function HomePage({ locale }: { locale: Locale }) {
         ]}
       />
       <section className="grid gap-12 py-section lg:min-h-[calc(100svh-var(--header))] lg:grid-cols-[1.05fr_1fr] lg:items-center lg:pb-[calc(var(--section)+8svh)]">
-        <div className="space-y-7">
+        {/* min-w-0: a long install line (the Swift package URL) truncates instead of widening the column. */}
+        <div className="min-w-0 space-y-7">
           <div className="space-y-4">
             <div className="rise-in flex flex-wrap gap-2"><HeroBadge count={iconCount() + duotoneCount() + lineCount()} /><LicenseBadge className="max-sm:hidden" /></div>
             <HeroHeadline className="rise-in font-heading text-display font-semibold [--i:1]" />

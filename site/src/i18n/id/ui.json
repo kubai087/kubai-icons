@@ -289,12 +289,5 @@
  "{count} open-source animated {lower} icons for React, Vue, Svelte, SwiftUI and plain JavaScript, each with its own hover motion and available as static SVG.": "{count} ikon animasi sumber terbuka kategori {name} untuk React, Vue, Svelte, SwiftUI, dan JavaScript murni, masing-masing dengan gerakan hover sendiri dan tersedia sebagai SVG statis.",
  "Add Kubai Icons to this project:\n1. Install the package for its framework: kubai-icons-react for React or Next.js, kubai-icons-vue for Vue or Nuxt, kubai-icons-svelte for Svelte or SvelteKit, the Swift package at {swift} for SwiftUI, kubai-icons for anything else.\n2. Find icons by name and tags in {site}/data/index.json. Usage is at {site}/docs/.\n3. Replace the icons in the navigation and main actions with Kubai Icons of the same meaning. Keep their sizes and colors, and change no other code.\n4. Run the project's build, then tell me which icons changed. List any with no good match instead of forcing one.": "Tambahkan Kubai Icons ke proyek ini:\n1. Pasang paket sesuai framework-nya: kubai-icons-react untuk React atau Next.js, kubai-icons-vue untuk Vue atau Nuxt, kubai-icons-svelte untuk Svelte atau SvelteKit, paket Swift di {swift} untuk SwiftUI, kubai-icons untuk yang lain.\n2. Cari ikon berdasarkan nama dan tag di {site}/data/index.json. Cara penggunaan ada di {site}/docs/.\n3. Ganti ikon pada navigasi dan aksi utama dengan Kubai Icons yang bermakna sama. Pertahankan ukuran dan warnanya, dan jangan ubah kode lain.\n4. Jalankan build proyek, lalu beri tahu saya ikon mana yang berubah. Daftarkan ikon yang tidak punya padanan yang cocok, jangan dipaksakan.",
  "Open-source icons, each with a motion of its own. Hover or tap any icon to see it move.": "Ikon sumber terbuka, masing-masing dengan gerakannya sendiri. Arahkan kursor atau ketuk ikon mana pun untuk melihatnya bergerak.",
- "Open-source icons, each with a motion of its own.": "Ikon sumber terbuka, masing-masing dengan gerakannya sendiri.",
- "Components for React 18+ and Next.js.": "Komponen untuk React 18+ dan Next.js.",
- "Components for Vue 3 and Nuxt.": "Komponen untuk Vue 3 dan Nuxt.",
- "Components for Svelte 5.20+ and SvelteKit.": "Komponen untuk Svelte 5.20+ dan SvelteKit.",
- "In Xcode: File › Add Package Dependencies.": "Di Xcode: File › Add Package Dependencies.",
- "No Solid package yet: use the <kubai-icon> web component.": "Belum ada paket Solid: gunakan web component <kubai-icon>.",
- "Any page: the API and the <kubai-icon> web component.": "Halaman apa pun: API dan web component <kubai-icon>.",
- "SVG files for <img>, design tools and CDNs.": "File SVG untuk <img>, alat desain, dan CDN."
+ "Open-source icons, each with a motion of its own.": "Ikon sumber terbuka, masing-masing dengan gerakannya sendiri."
 }

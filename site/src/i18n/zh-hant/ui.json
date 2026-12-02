@@ -289,12 +289,5 @@
  "{count} open-source animated {lower} icons for React, Vue, Svelte, SwiftUI and plain JavaScript, each with its own hover motion and available as static SVG.": "「{name}」分類共有 {count} 個開源圖示，提供 React、Vue、Svelte、SwiftUI 元件、Web Component 和靜態 SVG，每個圖示都有各自的懸停動態",
  "Add Kubai Icons to this project:\n1. Install the package for its framework: kubai-icons-react for React or Next.js, kubai-icons-vue for Vue or Nuxt, kubai-icons-svelte for Svelte or SvelteKit, the Swift package at {swift} for SwiftUI, kubai-icons for anything else.\n2. Find icons by name and tags in {site}/data/index.json. Usage is at {site}/docs/.\n3. Replace the icons in the navigation and main actions with Kubai Icons of the same meaning. Keep their sizes and colors, and change no other code.\n4. Run the project's build, then tell me which icons changed. List any with no good match instead of forcing one.": "請將 Kubai Icons 加入這個專案：\n1. 依專案使用的框架安裝對應的套件：React 或 Next.js 使用 kubai-icons-react，Vue 或 Nuxt 使用 kubai-icons-vue，Svelte 或 SvelteKit 使用 kubai-icons-svelte，SwiftUI 使用 Swift 套件 {swift}，其他情況使用 kubai-icons。\n2. 在 {site}/data/index.json 中依名稱和標籤尋找圖示，用法請見 {site}/docs/。\n3. 將導覽列和主要操作中的圖示，換成意義相同的 Kubai Icons，保留原有的尺寸和顏色，不要更動其他程式碼。\n4. 執行專案的建置，然後告訴我換了哪些圖示。沒有合適對應的圖示請列出來，不要勉強替換。",
  "Open-source icons, each with a motion of its own. Hover or tap any icon to see it move.": "開源圖示庫，每個圖示都有專屬動態效果。懸停或點按任意圖示即可查看。",
- "Open-source icons, each with a motion of its own.": "開源圖示庫，每個圖示都有專屬動態效果。",
- "Components for React 18+ and Next.js.": "React 18+ 與 Next.js 元件。",
- "Components for Vue 3 and Nuxt.": "Vue 3 與 Nuxt 元件。",
- "Components for Svelte 5.20+ and SvelteKit.": "Svelte 5.20+ 與 SvelteKit 元件。",
- "In Xcode: File › Add Package Dependencies.": "在 Xcode 中選擇 File › Add Package Dependencies。",
- "No Solid package yet: use the <kubai-icon> web component.": "尚無 Solid 套件，請使用 <kubai-icon> Web Component。",
- "Any page: the API and the <kubai-icon> web component.": "任意頁面：API 與 <kubai-icon> Web Component。",
- "SVG files for <img>, design tools and CDNs.": "用於 <img>、設計工具和 CDN 的 SVG 檔案。"
+ "Open-source icons, each with a motion of its own.": "開源圖示庫，每個圖示都有專屬動態效果。"
 }
