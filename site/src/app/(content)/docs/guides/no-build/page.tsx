@@ -129,7 +129,7 @@ export class ToolbarComponent {
         heading="Questions"
         items={[
           { q: "Which version does the CDN script load?", a: "A URL with `@0` loads the latest 0.x release, so new icons become available without changing the page. The CDN can take a while to switch to a new release. Pin an exact version, such as `kubai-icons@0.16.0`, to keep a page unchanged." },
-          { q: "Does the web component work with React, Vue or Svelte?", a: "It does, but the `kubai-icons-react`, `kubai-icons-vue` and `kubai-icons-svelte` packages are a better fit there: they render on the server and take props." },
+          { q: "Does the web component work with React, Vue, Svelte or Solid?", a: "It does, but the `kubai-icons-react`, `kubai-icons-vue`, `kubai-icons-svelte` and `kubai-icons-solid` packages are a better fit there: they render on the server and take props." },
           { q: "How do I find an icon's name?", a: "Open the icon browser and search by word or meaning. Each icon's panel shows its kebab-case name, such as `calendar-check`." },
           { q: "Is the motion accessible?", a: "Keyboard focus plays the motion as hover does, a tap plays it on touch screens, and `prefers-reduced-motion` skips the animation." },
         ]}

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Prose, Title, Code } from "@/components/docs/prose";
 import { REPO } from "@/lib/site";
 
-export const metadata = pageMeta({ title: "简介", path: "/zh/docs/", description: "安装 Kubai Icons 分层 SVG 图标库，并在 React、Vue、Svelte 和原生 JavaScript 中使用；也可直接使用静态 SVG。" });
+export const metadata = pageMeta({ title: "简介", path: "/zh/docs/", description: "安装 Kubai Icons 分层 SVG 图标库，并在 React、Vue、Svelte、Solid、SwiftUI 和原生 JavaScript 中使用；也可直接使用静态 SVG。" });
 
 export default function Page() {
   return (
@@ -49,7 +49,7 @@ export default function App() {
       <div className="my-5 space-y-5">
           <h2>图标名称</h2>
           <p>
-            图标名称采用英文 kebab-case 格式：<code>folder</code>、<code>cloud-rain</code>、<code>arrow-up-right</code>。JavaScript、React、Vue 和 Svelte 包以 PascalCase 形式导出，例如 <code>CloudRain</code>；React、Vue 和 Svelte 还会同时导出 <code>CloudRainIcon</code>。静态文件保留 kebab-case 名称。<Link href="/zh/icons/">图标库</Link>可以按名称和标签搜索。
+            图标名称采用英文 kebab-case 格式：<code>folder</code>、<code>cloud-rain</code>、<code>arrow-up-right</code>。JavaScript、React、Vue、Svelte 和 Solid 包以 PascalCase 形式导出，例如 <code>CloudRain</code>；React、Vue、Svelte 和 Solid 还会同时导出 <code>CloudRainIcon</code>。静态文件保留 kebab-case 名称。<Link href="/zh/icons/">图标库</Link>可以按名称和标签搜索。
           </p>
           <p>
             许多基础图标还提供带角标的版本，例如 <code>folder-plus</code>、<code>user-check</code> 和 <code>calendar-clock</code>。表示可关闭功能的图标另有带斜线的版本，例如 <code>bell-off</code>。

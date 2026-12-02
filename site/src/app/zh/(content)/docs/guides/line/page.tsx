@@ -30,6 +30,7 @@ import { Lock, Camera } from "kubai-icons-react/line";
           <tr><td>React</td><td><code>kubai-icons-react/line</code></td></tr>
           <tr><td>Vue</td><td><code>kubai-icons-vue/line</code></td></tr>
           <tr><td>Svelte</td><td><code>kubai-icons-svelte/line</code></td></tr>
+          <tr><td>Solid</td><td><code>kubai-icons-solid/line</code></td></tr>
           <tr><td>JavaScript</td><td><code>kubai-icons/line</code></td></tr>
           <tr><td>Web Component</td><td><code>&lt;kubai-icon name=&quot;lock&quot; icon-style=&quot;line&quot; stroke-width=&quot;2&quot;&gt;</code></td></tr>
           <tr><td>静态 SVG</td><td><code>kubai-icons-static/svg-line/lock.svg</code></td></tr>

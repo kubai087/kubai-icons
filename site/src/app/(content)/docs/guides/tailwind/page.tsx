@@ -13,7 +13,7 @@ export default function Page() {
       <Title lead="Kubai Icons need no Tailwind plugin or configuration. Every tone of an icon is calculated from one accent color, which defaults to currentColor, so the utility classes you already use for text also color the icons.">
         {page.title}
       </Title>
-      <p>The examples use React. In Vue and Svelte, write <code>class</code> instead of <code>className</code>; with the web component, put the classes on <code>&lt;kubai-icon&gt;</code> or a parent.</p>
+      <p>The examples use React. In Vue, Svelte and Solid, write <code>class</code> instead of <code>className</code>; with the web component, put the classes on <code>&lt;kubai-icon&gt;</code> or a parent.</p>
       <h2>Color</h2>
       <p>Set a text color class on the icon, or on any element around it:</p>
       <Code lang="tsx" code={`import { Leaf, Bell } from "kubai-icons-react";

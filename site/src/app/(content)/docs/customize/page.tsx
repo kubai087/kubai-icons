@@ -50,7 +50,7 @@ export default function Page() {
   <Folder />                  {/* soft */}
   <Folder variant="color" />  {/* color */}
 </body>`} />
-          <p>The same object works in Vue with <code>:style</code>. In Svelte or without a framework, call <code>setVariant</code>:</p>
+          <p>The same object works in Vue with <code>:style</code> and in Solid with <code>style</code>. In Svelte or without a framework, call <code>setVariant</code>:</p>
           <Code lang="js" code={`import { setVariant } from "kubai-icons/runtime";
 
 setVariant(document.documentElement, "soft");`} />

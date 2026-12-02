@@ -49,7 +49,7 @@ export default function App() {
       <div className="my-5 space-y-5">
           <h2>Icon names</h2>
           <p>
-            Icon names are English and kebab-case: <code>folder</code>, <code>cloud-rain</code>, <code>arrow-up-right</code>. The JavaScript, React, Vue and Svelte packages export them in PascalCase, such as <code>CloudRain</code>. React, Vue and Svelte also export <code>CloudRainIcon</code>. Static files keep the kebab-case name. The <Link href="/icons/">icon browser</Link> searches names and tags.
+            Icon names are English and kebab-case: <code>folder</code>, <code>cloud-rain</code>, <code>arrow-up-right</code>. The JavaScript, React, Vue, Svelte and Solid packages export them in PascalCase, such as <code>CloudRain</code>. React, Vue, Svelte and Solid also export <code>CloudRainIcon</code>. Static files keep the kebab-case name. The <Link href="/icons/">icon browser</Link> searches names and tags.
           </p>
           <p>
             Many base icons also come as badged icons, such as <code>folder-plus</code>, <code>user-check</code> and <code>calendar-clock</code>. Icons for things that can be switched off also come as slashed icons, such as <code>bell-off</code>.

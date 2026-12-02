@@ -45,6 +45,17 @@ import { Trash } from "kubai-icons-vue";
   <Trash size={18} trigger="parent" />
   Delete
 </button>`} />
+      <p>In Solid:</p>
+      <Code lang="tsx" code={`import { Trash } from "kubai-icons-solid";
+
+export function DeleteButton() {
+  return (
+    <button data-kubai-trigger class="btn">
+      <Trash size={18} trigger="parent" />
+      Delete
+    </button>
+  );
+}`} />
       <p>And with the web component:</p>
       <Code lang="html" code={`<a href="/settings" data-kubai-trigger>
   <kubai-icon name="settings" size="18" trigger="parent"></kubai-icon>

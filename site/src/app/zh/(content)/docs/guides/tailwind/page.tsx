@@ -13,7 +13,7 @@ export default function Page() {
       <Title lead="Kubai Icons 不需要 Tailwind 插件，也不需要额外配置。图标的所有色调都由一个主色计算得出，主色默认是 currentColor，所以平时给文字用的工具类也能直接给图标设置颜色。">
         {page.zhTitle}
       </Title>
-      <p>下面的示例使用 React。在 Vue 和 Svelte 中把 <code>className</code> 换成 <code>class</code>；使用 Web Component 时，把类名加在 <code>&lt;kubai-icon&gt;</code> 或它的父元素上。</p>
+      <p>下面的示例使用 React。在 Vue、Svelte 和 Solid 中把 <code>className</code> 换成 <code>class</code>；使用 Web Component 时，把类名加在 <code>&lt;kubai-icon&gt;</code> 或它的父元素上。</p>
       <h2>颜色</h2>
       <p>在图标上，或在包住它的任意元素上，设置文字颜色类：</p>
       <Code lang="tsx" code={`import { Leaf, Bell } from "kubai-icons-react";

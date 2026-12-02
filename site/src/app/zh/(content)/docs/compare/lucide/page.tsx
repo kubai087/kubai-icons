@@ -35,7 +35,7 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
-      <Title lead="Lucide 是一套由社区维护的大型 24 网格线性图标库。Kubai Icons 提供名称共用的三种风格——同样基于 24 网格的线性图标、双色面性图标和分层彩色图标——每个图标都有各自的悬停动效。两者都开源，都可以在 React、Vue、Svelte 和纯 SVG 中使用。">
+      <Title lead="Lucide 是一套由社区维护的大型 24 网格线性图标库。Kubai Icons 提供名称共用的三种风格——同样基于 24 网格的线性图标、双色面性图标和分层彩色图标——每个图标都有各自的悬停动效。两者都开源，都可以在 React、Vue、Svelte、Solid 和纯 SVG 中使用。">
         {page.zhTitle}
       </Title>
       <h2>概览</h2>
