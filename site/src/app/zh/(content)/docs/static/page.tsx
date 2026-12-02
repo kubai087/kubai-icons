@@ -54,6 +54,7 @@ export default function Page() {
 <Icon icon="kubai-duotone:folder" width={24} />`} />
       <div className="my-5 space-y-5">
         <p>在构建时读取图标数据的工具，例如 UnoCSS、Tailwind CSS 的 Iconify 插件和 Astro Icon，使用 <code>@iconify-json/kubai-line</code> 和 <code>@iconify-json/kubai-duotone</code>。</p>
+        <p>这些工具、Iconify API 和 Iconify 的 Figma 插件的具体用法见 <Link href="/zh/docs/guides/iconify/">Iconify 指南</Link>。</p>
       </div>
     </Prose>
   );

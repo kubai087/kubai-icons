@@ -80,6 +80,15 @@ export const GUIDES: LearnPage[] = [
     zhDescription: "把 Kubai Icons 复制或下载为任意颜色的 SVG 或 PNG，用于 Figma、Sketch、Keynote 和原生应用，也可以把一组图标打包为 ZIP。",
   },
   {
+    href: "/docs/guides/iconify/",
+    label: "Use with Iconify",
+    zh: "通过 Iconify 使用",
+    title: "Line & two-tone icons on Iconify",
+    zhTitle: "通过 Iconify 使用线性和双色图标",
+    description: "Use the line and two-tone icons through Iconify: the kubai-line and kubai-duotone sets in the Iconify components, Tailwind CSS, UnoCSS, the Iconify API and the Iconify plugin for Figma.",
+    zhDescription: "通过 Iconify 使用线性和双色图标：在 Iconify 组件、Tailwind CSS、UnoCSS、Iconify API 和 Iconify 的 Figma 插件中使用 kubai-line 和 kubai-duotone 图标集。",
+  },
+  {
     href: "/docs/guides/duotone/",
     label: "Switch style (layered / two-tone / line)",
     zh: "切换风格（分层/双色/线性）",

@@ -32,6 +32,8 @@ export default function Page() {
         <li>click <strong>Copy link</strong> to open the same collection on another device or share it with a teammate.</li>
       </ul>
       <p>Ready-made sets for common products are in <Link href="/icons/sets/">Collections</Link>.</p>
+      <h2>Line and two-tone icons from Iconify</h2>
+      <p>The line and two-tone icons are also in the Iconify plugin for Figma, as <strong>Kubai Line</strong> and <strong>Kubai Two-tone</strong>. The plugin imports them as vectors in one color you pick. The <Link href="/docs/guides/iconify/">Iconify guide</Link> shows how to install it and find the sets.</p>
       <h2>Any color by URL</h2>
       <p>Every icon is also available as an SVG at a stable address, in any accent color. This suits tools that import images from a URL, and agents that can&apos;t install packages:</p>
       <Code lang="text" code={`https://icons.kubai.design/api/icon/folder.svg?color=EC4899&variant=soft&size=512`} />
@@ -48,7 +50,7 @@ export default function Page() {
       <Faq
         heading="Questions"
         items={[
-          { q: "Is there a Figma plugin?", a: "No. Copy SVG from the icon browser and paste it into Figma, or import downloaded SVG files." },
+          { q: "Is there a Figma plugin?", a: "Not from Kubai Icons. The line and two-tone icons are in the Iconify plugin for Figma. For layered icons, copy SVG from the icon browser and paste it into Figma, or import downloaded SVG files." },
           { q: "Do exported files keep the animation?", a: "No. SVG and PNG exports show the icon's rest pose. The motion runs only in the React, Vue, Svelte and JavaScript packages and the web component." },
           { q: "Can I edit the icons and use them in commercial work?", a: "Yes. The icons are MIT licensed: you can use, change and redistribute them, commercially or not. Keep the copyright notice with the source files." },
           { q: "Why does a downloaded icon look smaller than the live one at the same size?", a: "Files include a margin for the drop shadow. A file shown at 28px matches a live icon at 24px." },

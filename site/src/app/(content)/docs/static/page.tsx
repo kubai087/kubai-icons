@@ -54,6 +54,7 @@ export default function Page() {
 <Icon icon="kubai-duotone:folder" width={24} />`} />
       <div className="my-5 space-y-5">
         <p>Tools that read icon data at build time, such as UnoCSS, the Iconify plugin for Tailwind CSS and Astro Icon, use <code>@iconify-json/kubai-line</code> and <code>@iconify-json/kubai-duotone</code>.</p>
+        <p>The <Link href="/docs/guides/iconify/">Iconify guide</Link> shows how to set up each of these, and covers the Iconify API and the Iconify plugin for Figma.</p>
       </div>
     </Prose>
   );
