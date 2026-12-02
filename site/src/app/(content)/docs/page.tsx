@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Prose, Title, Code } from "@/components/docs/prose";
 import { REPO } from "@/lib/site";
 
-export const metadata = pageMeta({ title: "Introduction", path: "/docs/", description: "Install Kubai Icons, a library of layered SVG icons with hover motion, and use it in React, Vue, Svelte, plain JavaScript or as static SVG." });
+export const metadata = pageMeta({ title: "Introduction", path: "/docs/", description: "Install Kubai Icons, a library of layered SVG icons with hover motion, and use it in React, Vue, Svelte, Solid, SwiftUI, plain JavaScript or as static SVG." });
 
 export default function Page() {
   return (

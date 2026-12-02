@@ -56,15 +56,15 @@ export function iconPageMeta(name: string, locale: Locale): Metadata {
   const path = localize(`/icons/${name}/`, locale);
   const motion = motionOf(name, locale);
   if (locale === "zh") {
-    return pageMeta({ title: `${label}图标`, path, description: `开源的动态图标“${label}”（${name}）。${motion ?? "带悬停动效。"}提供 React、Vue 组件和 Web Component，也可下载为 SVG 或 PNG。` });
+    return pageMeta({ title: `${label}图标`, path, description: `开源的动态图标“${label}”（${name}）。${motion ?? "带悬停动效。"}提供 React、Vue、Svelte、SwiftUI 组件和 Web Component，也可下载为 SVG 或 PNG。` });
   }
   const tags = meta.tags.slice(0, 3).join(", ");
   return pageMeta({
     title: `${label} icon`,
     path,
     description: motion
-      ? `Animated ${label.toLowerCase()} icon. ${motion} Copy it for React, Vue, Svelte or HTML, or download it as SVG or PNG.`
-      : `Animated ${label.toLowerCase()} icon${tags ? ` (${tags})` : ""} with hover motion. Copy it for React, Vue, Svelte or HTML, or download it as SVG or PNG.`,
+      ? `Animated ${label.toLowerCase()} icon. ${motion} Copy it for React, Vue, Svelte, SwiftUI or HTML, or download it as SVG or PNG.`
+      : `Animated ${label.toLowerCase()} icon${tags ? ` (${tags})` : ""} with hover motion. Copy it for React, Vue, Svelte, SwiftUI or HTML, or download it as SVG or PNG.`,
   });
 }
 

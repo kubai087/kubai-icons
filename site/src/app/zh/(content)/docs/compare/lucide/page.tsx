@@ -13,7 +13,7 @@ const FACTS: [string, string, string][] = [
   ["图标数量", "线性约 1,440 个，双色 802 个，分层 973 个（加上带角标和带斜线的版本共 3,078 个）", "1,600 个以上"],
   ["变体", "线性：outline、line-duo、fill 和 solid-tint，粗细可取大于 0 的任意值。分层：color 和 soft，另有带角标版本", "一种样式，描边粗细可调"],
   ["颜色", "一个主色，浅色、填充色和渐变都由它派生", "描边使用一种颜色"],
-  ["软件包", "React、Vue、Svelte、原生 JavaScript、Web Component 和静态 SVG", "React、React Native、Vue、Svelte、Preact、Solid、Angular、Astro、原生 JavaScript 和静态 SVG"],
+  ["软件包", "React、Vue、Svelte、原生 JavaScript、Web Component、静态 SVG 和 SwiftUI", "React、React Native、Vue、Svelte、Preact、Solid、Angular、Astro、原生 JavaScript 和静态 SVG"],
   ["许可证", "MIT", "ISC"],
 ];
 

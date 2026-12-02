@@ -14,7 +14,7 @@ const FACTS: [string, string, string][] = [
   ["图标数量", "线性约 1,440 个，双色 802 个，分层 973 个（加上带角标和带斜线的版本共 3,078 个）", "线性图标 5,000 个以上，其中约 1,000 个另有填充版本"],
   ["变体", "线性：outline、line-duo、fill 和 solid-tint，每个图标都有", "线性，以及部分图标单独提供的填充版本"],
   ["颜色", "一种颜色，浅色和填充色由它混合得到", "描边或填充使用一种颜色"],
-  ["软件包", "React、Vue、Svelte、原生 JavaScript、Web Component 和静态 SVG", "React、Vue、Svelte、Solid、Preact、Angular、React Native、图标字体和 SVG 文件"],
+  ["软件包", "React、Vue、Svelte、原生 JavaScript、Web Component、静态 SVG 和 SwiftUI", "React、Vue、Svelte、Solid、Preact、Angular、React Native、图标字体和 SVG 文件"],
   ["许可证", "MIT", "MIT"],
 ];
 
