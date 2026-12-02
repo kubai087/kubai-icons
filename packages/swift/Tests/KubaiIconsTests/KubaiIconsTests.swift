@@ -134,7 +134,7 @@ final class MotionParityTests: XCTestCase {
                         var pairs: [(Double, Double, String)] = []
                         if let tr = attrs["transform"] {
                             let js = numbers(tr) // x+ox y+oy r sx sy -ox -oy
-                            let sw = [g(.x) + move.origin.x, g(.y) + move.origin.y, g(.r), g(.s) * g(.sx), g(.s) * g(.sy)]
+                            let sw: [Double] = [g(.x) + Double(move.origin.x), g(.y) + Double(move.origin.y), g(.r), g(.s) * g(.sx), g(.s) * g(.sy)]
                             for (i, label) in ["x", "y", "r", "sx", "sy"].enumerated() { pairs.append((js[i], sw[i], label)) }
                         }
                         if let o = attrs["opacity"] { pairs.append((Double(o)!, min(1, max(0, g(.a))), "a")) }
@@ -194,8 +194,8 @@ final class LineMotionParityTests: XCTestCase {
                         var pairs: [(Double, Double, String)] = []
                         if let tr = attrs["transform"] {
                             let js = numbers(tr) // x+ox y+oy r sx sy -ox -oy
-                            let ox = q.o?.x ?? 12, oy = q.o?.y ?? 12, k = q.s ?? 1
-                            let sw = [(q.x ?? 0) + ox, (q.y ?? 0) + oy, q.r ?? 0, k * (q.sx ?? 1), k * (q.sy ?? 1), -ox, -oy]
+                            let ox = Double(q.o?.x ?? 12), oy = Double(q.o?.y ?? 12), k = q.s ?? 1
+                            let sw: [Double] = [(q.x ?? 0) + ox, (q.y ?? 0) + oy, q.r ?? 0, k * (q.sx ?? 1), k * (q.sy ?? 1), -ox, -oy]
                             for (i, label) in ["x", "y", "r", "sx", "sy", "ox", "oy"].enumerated() { pairs.append((js[i], sw[i], label)) }
                         }
                         let swiftOpacity = q.a != nil || ghosts.contains(key) ? min(1, max(0, q.a ?? 0)) : nil
