@@ -329,6 +329,9 @@ export function attach(svg, fx) {
         for (const n of grp) pose[n] = mergePose(pose[n] || {}, { ...q, o: p.o });
       });
     }
+    // Each reshaped path takes the bend of its nearest bent part, so a part bent inside a moving
+    // 'all' keeps its own shape; it is written once a frame, after every part has had its say.
+    const bend = new Map();
     for (const n of names) {
       const q = pose[n] || {};
       for (const el of nodes[n]) {
@@ -340,19 +343,24 @@ export function attach(svg, fx) {
           el.setAttribute('stroke-opacity', q.w < 0.01 ? 0 : 1);
         } else { el.removeAttribute('stroke-dasharray'); el.removeAttribute('stroke-opacity'); }
         const gx = q.gx ?? 1, gy = q.gy ?? 1, bent = Math.abs(gx - 1) > 1e-6 || Math.abs(gy - 1) > 1e-6;
-        if (bent || rest.size) {
+        if (bent) {
           for (const p of pathsOf(el)) {
-            if (!bent && !rest.has(p)) continue;
-            if (!rest.has(p)) rest.set(p, p.getAttribute('d'));
-            const [ox, oy] = q.o || [12, 12];
-            const d = bent ? scalePath(rest.get(p), gx, gy, ox, oy) : rest.get(p);
-            if (p.getAttribute('d') !== d) p.setAttribute('d', d);
+            let k = 0;
+            for (let e = p; e && e !== el; e = e.parentNode) k++;
+            const b = bend.get(p);
+            if (!b || k < b.k) bend.set(p, { k, gx, gy, o: q.o || [12, 12] });
           }
         }
         if (q.clip != null || q.clipY != null) el.setAttribute('clip-path', `url(#${clipTo(q.clip, q.clipY)})`);
         else el.removeAttribute('clip-path');
       }
     }
+    for (const [p, b] of bend) {
+      if (!rest.has(p)) rest.set(p, p.getAttribute('d'));
+      const d = scalePath(rest.get(p), b.gx, b.gy, b.o[0], b.o[1]);
+      if (p.getAttribute('d') !== d) p.setAttribute('d', d);
+    }
+    for (const [p, d] of rest) if (!bend.has(p) && p.getAttribute('d') !== d) p.setAttribute('d', d);
   }
 
   let frame = 0, t0 = 0, running = false, hovered = false;
