@@ -119,7 +119,8 @@ public struct KubaiIcon: View {
         if box.key != key || box.instance == nil {
             box.instance?.release()
             let i = LayeredInstance(icon: icon, colors: colors, active: on)
-            if case .controlled(true) = mode { i.hover(true, at: 0, reduceMotion: true) }
+            // Made again (new colours) while active: start where it was.
+            if active { i.hover(true, at: 0, reduceMotion: true) }
             box.key = key
             box.instance = i
         }
@@ -143,13 +144,18 @@ public struct KubaiIcon: View {
                 Color.clear.frame(width: size, height: size)
                     .overlay(canvas.frame(width: size * 36 / 31, height: size * 36 / 31).allowsHitTesting(false))
             } else {
-                canvas.aspectRatio(1, contentMode: .fit)
+                // Fills the frame as a sized icon would; the shadow reaches outside it.
+                Color.clear.aspectRatio(1, contentMode: .fit)
+                    .overlay(GeometryReader { g in
+                        let side = min(g.size.width, g.size.height) * 36 / 31
+                        canvas.frame(width: side, height: side).position(x: g.size.width / 2, y: g.size.height / 2)
+                    }.allowsHitTesting(false))
             }
         }
         .contentShape(Rectangle())
         .modifier(IconAccessibility(label: label))
         .modifier(PointerHover { h in if case .hover = mode { hovered = h } })
-        .onTapGesture { if icon?.tap == true && isOn == nil { tapped.toggle() } }
+        .modifier(TapToggle(enabled: icon?.tap == true && isOn == nil) { tapped.toggle() })
         .onChange(of: active) { _, on in
             box.instance?.hover(on, at: Self.now(), reduceMotion: reduceMotion)
             run += 1
@@ -162,9 +168,9 @@ public struct KubaiIcon: View {
             guard case .trigger = new, old != new else { return }
             box.instance?.hover(true, at: Self.now(), reduceMotion: reduceMotion)
             run += 1
-            // Hold for the length of the motion in, then go back.
+            // Hold as a touch tap does on the web (the motion in, then 240ms), then go back.
             Task { @MainActor in
-                try? await Task.sleep(for: .milliseconds(460))
+                try? await Task.sleep(for: .milliseconds(700))
                 box.instance?.hover(false, at: Self.now(), reduceMotion: reduceMotion)
                 run += 1
             }
@@ -181,6 +187,16 @@ public struct KubaiIcon: View {
                 animating = false
             }
         }
+    }
+}
+
+/// A tap that toggles an icon's state, attached only where it is used, so an icon inside a
+/// Button leaves the button's taps alone.
+private struct TapToggle: ViewModifier {
+    let enabled: Bool
+    let action: () -> Void
+    func body(content: Content) -> some View {
+        if enabled { content.onTapGesture(perform: action) } else { content }
     }
 }
 
