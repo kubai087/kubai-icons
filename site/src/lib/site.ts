@@ -1,6 +1,8 @@
 import { pick, type Locale } from "./i18n";
 
 export const REPO = "https://github.com/kubai087/kubai-icons";
+/** The repository the Swift package is published to, which Xcode and SwiftPM install from. */
+export const SWIFT_REPO = "https://github.com/kubai087/kubai-icons-swift";
 /** The icons the home page's Modules demo can import. */
 export const MODULE_DEMO = ["folder", "bell", "lock", "mail"];
 export const AUTHOR = { name: "Kubai087", x: "https://x.com/kubai087" } as const;
@@ -90,16 +92,16 @@ export const productPrompt = (locale: Locale = "en") =>
   pick(
     locale,
     `Add Kubai Icons to this project:
-1. Install the package for its framework: kubai-icons-react for React or Next.js, kubai-icons-vue for Vue or Nuxt, kubai-icons-svelte for Svelte or SvelteKit, kubai-icons for anything else.
+1. Install the package for its framework: kubai-icons-react for React or Next.js, kubai-icons-vue for Vue or Nuxt, kubai-icons-svelte for Svelte or SvelteKit, the Swift package at {swift} for SwiftUI, kubai-icons for anything else.
 2. Find icons by name and tags in {site}/data/index.json. Usage is at {site}/docs/.
 3. Replace the icons in the navigation and main actions with Kubai Icons of the same meaning. Keep their sizes and colors, and change no other code.
 4. Run the project's build, then tell me which icons changed. List any with no good match instead of forcing one.`,
     `把 Kubai Icons 接入这个项目：
-1. 根据项目的框架安装对应的包：React 或 Next.js 用 kubai-icons-react，Vue 或 Nuxt 用 kubai-icons-vue，Svelte 或 SvelteKit 用 kubai-icons-svelte，其他情况用 kubai-icons。
+1. 根据项目的框架安装对应的包：React 或 Next.js 用 kubai-icons-react，Vue 或 Nuxt 用 kubai-icons-vue，Svelte 或 SvelteKit 用 kubai-icons-svelte，SwiftUI 用 Swift 软件包 {swift}，其他情况用 kubai-icons。
 2. 在 {site}/data/index.json 中按名称和标签查找图标，用法参考 {site}/docs/。
 3. 把导航和主要按钮上的图标换成含义相同的 Kubai Icons，保持原有的尺寸和颜色，不改动其他代码。
 4. 运行项目的构建，然后告诉我换了哪些图标。没有合适的就列出来，不要勉强替换。`,
-    { site: SITE_URL, repo: REPO },
+    { site: SITE_URL, repo: REPO, swift: SWIFT_REPO },
   );
 /** A prompt that has an agent choose icon files for a slide deck or a document. */
 export const slidesPrompt = (locale: Locale = "en") =>

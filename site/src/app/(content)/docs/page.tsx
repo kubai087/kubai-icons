@@ -27,6 +27,7 @@ export default function Page() {
               <tr><td><code>kubai-icons-svelte</code></td><td>Svelte 5.20+ and SvelteKit</td><td><Link href="/docs/svelte/">Svelte package</Link></td></tr>
               <tr><td><code>kubai-icons</code></td><td>Plain JavaScript and the <code>&lt;kubai-icon&gt;</code> web component</td><td><Link href="/docs/javascript/">JavaScript package</Link></td></tr>
               <tr><td><code>kubai-icons-static</code></td><td>SVG files for <code>&lt;img&gt;</code> tags, design tools and pages without JavaScript</td><td><Link href="/docs/static/">Static SVG package</Link></td></tr>
+              <tr><td><code>KubaiIcons</code> (Swift)</td><td>SwiftUI on iOS, macOS, visionOS, tvOS and watchOS, in all three styles</td><td><Link href="/docs/swift/">Swift package</Link></td></tr>
             </tbody>
           </table>
           <h2>Quick start</h2>
@@ -65,6 +66,9 @@ npm install kubai-icons-svelte@latest   # Svelte
 npm install kubai-icons@latest          # JavaScript and the web component
 npm install kubai-icons-static@latest   # static SVG files`} />
       <div className="my-5 space-y-5">
+          <p>
+            For the Swift package, choose <strong>File › Packages › Update to Latest Package Versions</strong> in Xcode.
+          </p>
           <p>
             CDN links that use <code>@0</code>, such as <code>kubai-icons@0</code>, load the latest 0.x release, so they get new icons without any change. The CDN can take a while to switch to a new release.
           </p>

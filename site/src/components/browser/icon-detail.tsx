@@ -14,7 +14,7 @@ import { Segmented } from "@/components/kit/segmented";
 import { Glide } from "@/components/kit/glide";
 import { quietLink, tile } from "@/components/kit/styles";
 import { toggleSaved, useSaved } from "@/lib/collection";
-import { FACETS, loadKeywords, localBadgeName, pascal, type IconMeta, type Category, type Keywords } from "@/lib/icons";
+import { FACETS, loadKeywords, localBadgeName, pascal, swiftCase, type IconMeta, type Category, type Keywords } from "@/lib/icons";
 import { download, resolvedSvg, svgToPng } from "@/lib/export";
 import { track } from "@/lib/analytics";
 import { burst } from "@/lib/ceremony";
@@ -53,6 +53,14 @@ type Props = {
 const LANG_KEY = "kubai-icons:code";
 /** The package each code tab installs, for the update command shown on new icons. */
 const UPDATE_PACKAGE = { react: "kubai-icons-react", vue: "kubai-icons-vue", svelte: "kubai-icons-svelte", html: "kubai-icons", js: "kubai-icons" };
+
+/** The Swift package's color argument for a hex color, left out when it is the style's default. */
+function swiftColor(color: string, defaultHex?: string) {
+  const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(color);
+  if (!m || (defaultHex && color.replace("#", "").toUpperCase() === defaultHex)) return "";
+  const [r, g, b] = m.slice(1).map((h) => Number((parseInt(h, 16) / 255).toFixed(3)));
+  return `, color: Color(red: ${r}, green: ${g}, blue: ${b})`;
+}
 
 /** How long a touch preview holds the hover pose, including the move there. */
 const PLAY_MS = 1100;
@@ -124,7 +132,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
   const facets = locale === "en" ? FACETS : [{ key: "local" as const, label: languageOf(locale).name, zh: languageOf(locale).name }, ...FACETS];
   const duo = meta.style === "duotone", line = meta.style === "line";
   const { variant: lineVariant, s: stroke } = useLineSettings();
-  const snippets = useMemo(() => {
+  const snippets = useMemo((): Record<string, string> => {
     // A line icon also takes the stroke width and variant chosen in the browser.
     if (line) {
       const v = lineVariant === "outline" ? "" : lineVariant;
@@ -134,6 +142,8 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
         vue: `<script setup>\nimport { ${P} } from "kubai-icons-vue/line";\n</script>\n\n<template>\n  <${P} :size="32" color="${color}" :stroke-width="${stroke}"${v ? ` variant="${v}"` : ""}${mainBc ? ' badge-color="semantic"' : ""} />\n</template>`,
         html: `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" icon-style="line" size="32" color="${color}" stroke-width="${stroke}"${v ? ` variant="${v}"` : ""}${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
         js: `import { createIcon, ${P} } from "kubai-icons/line";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}", strokeWidth: ${stroke}${v ? `, variant: "${v}"` : ""}${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
+        // Swift leaves out its defaults: a stroke of 2 and the outline variant.
+        swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiLineIcon(.${swiftCase(meta.name)}, size: 32${stroke !== 2 ? `, strokeWidth: ${stroke}` : ""}${v ? `, variant: .${swiftCase(v)}` : ""}${swiftColor(color)}${mainBc ? ", badge: .semantic" : ""})`,
       };
     }
     // A two-tone icon has the same name and props, from the duotone path of each package.
@@ -143,6 +153,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
       vue: `<script setup>\nimport { ${P} } from "kubai-icons-vue/duotone";\n</script>\n\n<template>\n  <${P} :size="32" color="${color}"${mainBc ? ' badge-color="semantic"' : ""} />\n</template>`,
       html: `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" icon-style="duotone" size="32" color="${color}"${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
       js: `import { createIcon, ${P} } from "kubai-icons/duotone";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}"${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
+      swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiDuotoneIcon(.${swiftCase(meta.name)}, size: 32${swiftColor(color, "5A76F2")}${mainBc ? ", badge: .semantic" : ""})`,
     };
     const soft = (variant === "soft" ? ' variant="soft"' : "") + (mainBc ? ' badgeColor="semantic"' : "");
     return {
@@ -151,8 +162,11 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
       vue: `<script setup>\nimport { ${P} } from "kubai-icons-vue";\n</script>\n\n<template>\n  <${P} :size="32" color="${color}"${soft} />\n</template>`,
       html: `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" size="32" color="${color}"${variant === "soft" ? ' variant="soft"' : ""}${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
       js: `import { createIcon, ${P} } from "kubai-icons";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}"${variant === "soft" ? ', variant: "soft"' : ""}${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
+      swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiIcon(.${swiftCase(meta.name)}, size: 32${swiftColor(color, "5393FF")}${variant === "soft" ? ", variant: .soft" : ""}${mainBc ? ", badge: .semantic" : ""})`,
     };
   }, [meta, P, color, variant, mainBc, duo, line, lineVariant, stroke]);
+  // A saved tab with no snippet (an unknown or retired value) shows React instead.
+  const shownLang = lang in snippets ? lang : "react";
   const source = duo ? `${REPO}/blob/master/icons-duotone/${meta.name}.json` : line ? `${REPO}/blob/master/icons-line/${meta.name}.json` : `${REPO}/blob/master/icons/${meta.base ?? meta.name}.js`;
 
   // A line file is drawn at 24 px, the grid its strokes sit on.
@@ -310,20 +324,21 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
         )}
     
         {snippets && (
-          <Tabs value={lang} onValueChange={pickLang} className="min-w-0 gap-2">
+          <Tabs value={shownLang} onValueChange={pickLang} className="min-w-0 gap-2">
             <TabsList className="max-w-full justify-start overflow-x-auto [scrollbar-width:none] [&>[role=tab]]:shrink-0">
               <TabsTrigger value="react">React</TabsTrigger>
               <TabsTrigger value="vue">Vue</TabsTrigger>
               <TabsTrigger value="svelte">Svelte</TabsTrigger>
               <TabsTrigger value="html">HTML</TabsTrigger>
               <TabsTrigger value="js">JS</TabsTrigger>
+              <TabsTrigger value="swift">Swift</TabsTrigger>
             </TabsList>
             {/* Every snippet reserves its space, so the panel keeps its height across tabs. */}
             <div className="grid">
-              {(Object.keys(snippets) as (keyof typeof snippets)[]).map((k) => (
+              {Object.keys(snippets).map((k) => (
                 <CodeBlock key={k} code={snippets[k]} className="invisible [grid-area:1/1]" />
               ))}
-              {(Object.keys(snippets) as (keyof typeof snippets)[]).map((k) => (
+              {Object.keys(snippets).map((k) => (
                 <TabsContent key={k} value={k} className="[grid-area:1/1]">
                   <CodeBlock code={snippets[k]} className="h-full" onCopy={() => { track("icon_copy", { icon: meta.name, format: k }); }} />
                 </TabsContent>
@@ -340,7 +355,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
                 ? tr("Added in v{version}. Projects on an earlier version need to update first.", "v{version} 新增，已安装旧版本的项目需要先更新。", { version: meta.since })
                 : tr("Coming in the next release. It can’t be installed from npm yet.", "将在下个版本发布，暂时还不能从 npm 安装。")}
             </p>
-            {meta.since && <CodeBlock code={`npm i ${UPDATE_PACKAGE[lang as keyof typeof UPDATE_PACKAGE] ?? "kubai-icons"}@latest`} onCopy={() => track("install_copy", { icon: meta.name, via: "update" })} />}
+            {meta.since && shownLang !== "swift" && <CodeBlock code={`npm i ${UPDATE_PACKAGE[shownLang as keyof typeof UPDATE_PACKAGE] ?? "kubai-icons"}@latest`} onCopy={() => track("install_copy", { icon: meta.name, via: "update" })} />}
           </section>
         )}
 

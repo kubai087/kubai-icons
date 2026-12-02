@@ -45,11 +45,12 @@ export default function Page() {
       <p>For a full local copy, for example to build an asset library or bundle icons into a native app, install the static package:</p>
       <Code lang="bash" code="npm install kubai-icons-static" />
       <p><code>svg/</code> holds every icon in the default blue (<code>#5393FF</code>) and <code>svg-soft/</code> every icon in the soft variant. <code>icons.json</code> lists each icon&apos;s category and tags. Each file includes a margin for the drop shadow, so to match an animated icon shown at 24px, place the file at 28px.</p>
+      <p>Xcode draws many of these files blurry at larger sizes. For iOS and macOS apps, use the <Link href="/docs/swift/">Swift package</Link>, which draws the icons natively in all three styles.</p>
       <Faq
         heading="Questions"
         items={[
           { q: "Is there a Figma plugin?", a: "No. Copy SVG from the icon browser and paste it into Figma, or import downloaded SVG files." },
-          { q: "Do exported files keep the animation?", a: "No. SVG and PNG exports show the icon's rest pose. The motion runs only in the React, Vue, Svelte and JavaScript packages and the web component." },
+          { q: "Do exported files keep the animation?", a: "No. SVG and PNG exports show the icon's rest pose. The motion runs only in the React, Vue, Svelte, JavaScript and Swift packages and the web component." },
           { q: "Can I edit the icons and use them in commercial work?", a: "Yes. The icons are MIT licensed: you can use, change and redistribute them, commercially or not. Keep the copyright notice with the source files." },
           { q: "Why does a downloaded icon look smaller than the live one at the same size?", a: "Files include a margin for the drop shadow. A file shown at 28px matches a live icon at 24px." },
         ]}
