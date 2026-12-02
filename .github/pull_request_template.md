@@ -15,6 +15,7 @@
 - [ ] `npm run validate` and `npm test` pass
 - [ ] A changeset is added (`npx changeset`) for anything that changes a published package
 - [ ] Docs updated where an option or a step changed
+- [ ] For `packages/swift`: its tests pass with the motion reference (see CONTRIBUTING.md)
 
 For library icons:
 

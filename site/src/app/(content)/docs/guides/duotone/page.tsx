@@ -38,6 +38,7 @@ import { Folder, BellOff } from "kubai-icons-react/line";
         </tbody>
       </table>
       <p>The static files are in <code>kubai-icons-static</code>. The two-tone and line sets are smaller than the layered one. Most of their icons have a layered icon of the same name; a few exist only in one style. The full lists are in <code>kubai-icons/duotone/icons.json</code> and <code>kubai-icons/line/icons.json</code>, where those few carry <code>only: true</code>. Line icons also take a stroke width and four variants: see the <Link href="/docs/guides/line/">line style</Link>.</p>
+      <p>In SwiftUI, the <Link href="/docs/swift/">Swift package</Link> draws the two-tone icons natively. Names are the same in camel case, such as <code>KubaiDuotoneIcon(.folderPlus)</code>.</p>
       <h2>Colors</h2>
       <p>The accent follows <code>color</code>, or <code>currentColor</code> when no color is given. The light tone is the accent mixed at 40% with white. To choose it yourself, for example on a dark background, set <code>--kd-b</code>:</p>
       <Code lang="css" code={`.sidebar .kubai-duotone { --kd-b: #2B3566; }`} />

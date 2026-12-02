@@ -43,6 +43,9 @@ export default function Page() {
           <p>In the <Link href="/icons/">icon browser</Link>, you can download an icon as SVG or PNG in a chosen color and variant. These files use plain hex colors, which design tools such as Figma read correctly.</p>
           <h2>Metadata</h2>
           <p><code>icons.json</code> lists every icon with its category and tags, and for badged icons, the base icon and the badge. <code>categories.json</code> lists the categories.</p>
+          <h2>Xcode and Apple platforms</h2>
+          <p>Xcode asset catalogs and <code>NSImage</code> draw SVG files with Apple&apos;s built-in renderer, which renders masks at low resolution and leaves out drop shadows. Most layered and soft files use masks, as do some line and two-tone files, so in Xcode these look blurry at larger sizes.</p>
+          <p>For SwiftUI apps, use the <Link href="/docs/swift/">Swift package</Link> instead. It draws every icon natively in all three styles, sharp at every size and with its motion.</p>
         </div>
       <div className="my-5 space-y-5">
         <h2>Iconify</h2>

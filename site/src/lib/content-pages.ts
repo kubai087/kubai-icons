@@ -11,6 +11,7 @@ import * as page8 from "@/app/(content)/docs/react/page";
 import * as page9 from "@/app/(content)/docs/static/page";
 import * as page10 from "@/app/(content)/docs/vue/page";
 import * as page13 from "@/app/(content)/docs/svelte/page";
+import * as page14 from "@/app/(content)/docs/swift/page";
 import * as page11 from "@/app/(content)/license/page";
 import * as page12 from "@/app/(content)/skill/page";
 import * as guide0 from "@/app/(content)/docs/guides/nextjs/page";
@@ -47,6 +48,7 @@ export const CONTENT_PAGES: Record<string, { default: (props?: { locale?: Locale
   "docs/static": page9,
   "docs/vue": page10,
   "docs/svelte": page13,
+  "docs/swift": page14,
   "license": page11,
   "skill": page12,
   "docs/guides/nextjs": guide0,

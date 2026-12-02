@@ -38,6 +38,7 @@ import { Folder, BellOff } from "kubai-icons-react/line";
         </tbody>
       </table>
       <p>静态文件在 <code>kubai-icons-static</code> 中。双色和线性图标的数量少于分层图标，大部分有同名的分层图标，少数只有其中一种风格。完整列表见 <code>kubai-icons/duotone/icons.json</code> 和 <code>kubai-icons/line/icons.json</code>，只有一种风格的图标标有 <code>only: true</code>。线性图标还可以调整粗细，有四种变体，见<Link href="/zh/docs/guides/line/">线性风格</Link>。</p>
+      <p>在 SwiftUI 中，<Link href="/zh/docs/swift/">Swift 软件包</Link>会原生绘制双色图标。名称相同，改为驼峰写法，例如 <code>KubaiDuotoneIcon(.folderPlus)</code>。</p>
       <h2>颜色</h2>
       <p>主色取 <code>color</code>，未设置时取 <code>currentColor</code>。浅色由主色以 40% 与白色混合得到。如需自行指定浅色（例如在深色背景上），设置 <code>--kd-b</code>：</p>
       <Code lang="css" code={`.sidebar .kubai-duotone { --kd-b: #2B3566; }`} />

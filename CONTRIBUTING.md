@@ -27,6 +27,18 @@ Rules for library pull requests:
 6. **Show it.** Attach `sheet.png`, `frames.png`, `sizes.png` and `variants.png` from `tools/check.mjs`. CI renders the icons you touched again and uploads the sheets.
 7. **Add a changeset** (`npx changeset`) for any change to a published package: a new icon is a minor change, a redraw a patch, a rename or removal a major one.
 
+### The Swift package
+
+`packages/swift` draws the same icons natively in SwiftUI. Its icon data comes from the build, and its tests replay the web runtime's motion frame by frame, so a change to an icon or to the motion code can break them. CI runs them on macOS. To run them yourself you need Xcode and Chrome:
+
+```bash
+node tools/build.mjs --only swift                  # the package's icon data and name enums
+node tools/swift-reference.mjs                     # the web motion, in packages/swift/.build
+cd packages/swift && KUBAI_MOTION_REFERENCE=$PWD/.build swift test
+```
+
+Open `packages/swift/Package.swift` in Xcode to try the icons in its previews.
+
 Request an icon you need with the icon request form instead of a pull request if you don't plan to draw it. If you already have an icon but don't want to open a pull request, use the [submission page](https://icons.kubai.design/icons/submit/).
 
 ## The skill
@@ -89,6 +101,8 @@ node scripts/check.mjs                          # skill changes; must print `No 
 node styles/duotone/check.mjs                   # two-tone style changes; findings.md must list no findings
 node styles/line/check.mjs                      # line style changes; findings.md must list no findings
 ```
+
+For a change to `packages/swift`, also run its tests (see [The Swift package](#the-swift-package)).
 
 CI runs both, builds every package and the website, and renders contact sheets. Fill in the checklist in the pull request template.
 

@@ -35,14 +35,14 @@ const INDEX: Record<SetStyle, IndexText> = {
   duotone: {
     title: "Two-tone icon sets",
     zhTitle: "双色图标合集",
-    description: "Animated two-tone icons picked for one kind of product, such as dashboards, online stores, chat apps and media players: solid shapes with a light body and accents in your brand color, for React, Vue, Svelte and SVG.",
-    zhDescription: "按产品类型挑选的双色动态图标合集，例如仪表盘、网店、聊天应用和播放器：实心图形，浅色主体加品牌色点缀，提供 React、Vue、Svelte 组件和 SVG。",
+    description: "Animated two-tone icons picked for one kind of product, such as dashboards, online stores, chat apps and media players: solid shapes with a light body and accents in your brand color, for React, Vue, Svelte, SwiftUI and SVG.",
+    zhDescription: "按产品类型挑选的双色动态图标合集，例如仪表盘、网店、聊天应用和播放器：实心图形，浅色主体加品牌色点缀，提供 React、Vue、Svelte、SwiftUI 组件和 SVG。",
   },
   line: {
     title: "Line icon sets",
     zhTitle: "线性图标合集",
-    description: "Animated line icons picked for one kind of product, such as dashboards, online stores, chat apps and media players: rounded strokes in the width and variant you choose, for React, Vue, Svelte and SVG.",
-    zhDescription: "按产品类型挑选的线性动态图标合集，例如仪表盘、网店、聊天应用和播放器：圆角线条，粗细和变体可调，提供 React、Vue、Svelte 组件和 SVG。",
+    description: "Animated line icons picked for one kind of product, such as dashboards, online stores, chat apps and media players: rounded strokes in the width and variant you choose, for React, Vue, Svelte, SwiftUI and SVG.",
+    zhDescription: "按产品类型挑选的线性动态图标合集，例如仪表盘、网店、聊天应用和播放器：圆角线条，粗细和变体可调，提供 React、Vue、Svelte、SwiftUI 组件和 SVG。",
   },
 };
 

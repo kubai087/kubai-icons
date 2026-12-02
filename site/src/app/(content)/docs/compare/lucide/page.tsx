@@ -13,7 +13,7 @@ const FACTS: [string, string, string][] = [
   ["Icons", "About 1,440 line, 802 two-tone and 973 layered (3,078 with badged and slashed versions)", "More than 1,600"],
   ["Variants", "Line: outline, line-duo, fill and solid-tint, with any stroke width above 0. Layered: color and soft, plus badged versions", "One style, with adjustable stroke width"],
   ["Color", "One accent color; light tones, fill tints and gradients are derived from it", "One color for the stroke"],
-  ["Packages", "React, Vue, Svelte, plain JavaScript, a web component and static SVG", "React, React Native, Vue, Svelte, Preact, Solid, Angular, Astro, plain JavaScript and static SVG"],
+  ["Packages", "React, Vue, Svelte, plain JavaScript, a web component, static SVG and SwiftUI", "React, React Native, Vue, Svelte, Preact, Solid, Angular, Astro, plain JavaScript and static SVG"],
   ["License", "MIT", "ISC"],
 ];
 
