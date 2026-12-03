@@ -23,7 +23,7 @@ jobs:
       # Submissions posted with the GitHub CLI by people outside the repository carry no label.
       - name: Label the submission
         run: gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-label 'icon submission'
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-node@v6
