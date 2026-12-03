@@ -71,7 +71,7 @@ jobs:
         run: node tools/friend-preview.mjs --all
       - name: Use the share images the check fetched
         if: github.event_name == 'schedule' && github.event.schedule != '41 20 * * *'
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: friends
           path: site/public/friends
