@@ -21,6 +21,7 @@ export default function Page() {
       <p>The <code>&lt;kubai-icon&gt;</code> web component takes its accessible name from the <code>label</code> attribute.</p>
       <h2>Input & motion</h2>
       <ul className="my-5">
+          <li>Motion is a hint, not the message: every icon has to make sense standing still, so nothing depends on seeing it move.</li>
           <li>When <code>prefers-reduced-motion</code> is set, icons move directly to the end pose without animating.</li>
           <li>With <code>trigger=&quot;parent&quot;</code>, keyboard focus plays the motion as hover does. Focus left behind by a mouse click does not.</li>
           <li>On touch screens, a tap plays the motion forward and back. Toggle icons switch state instead.</li>

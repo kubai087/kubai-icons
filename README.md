@@ -342,6 +342,8 @@ Thanks to everyone who has contributed code:
 | The skill | [Kubai Icons License](LICENSE) | Source-available. See below. |
 | Website (`site/`, `tools/`, `tests/`, `docs/`) | [All rights reserved](LICENSE-SITE) | You may read the source and run it to prepare a contribution, but not copy or host it. |
 
+**Credit is welcome, never required.** If Kubai Icons is part of your product, or your own icon set took ideas from it, a link to [icons.kubai.design](https://icons.kubai.design/) is appreciated. A line like `Icons by Kubai Icons (icons.kubai.design)` is enough.
+
 Under the Kubai Icons License:
 
 - **Your icons are yours.** Icons you make with the skill belong to you, for any use including commercial, with no credit required.

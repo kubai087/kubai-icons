@@ -46,6 +46,7 @@ export default function Page() {
 
 setVariant(document.documentElement, "soft");`} />
       <h2>深色模式</h2>
+      <p>深色模式不需要另一套图标：同一个图标在两种主题下都能用。</p>
       <p>主色跟随文字颜色，所以主题切换时，图标会随文字颜色一起变化。如果希望每个主题使用特定的主色，可以把它放在 CSS 变量中：</p>
       <Code lang="css" code={`:root { --icon-accent: #2563EB; }
 .dark { --icon-accent: #60A5FA; }`} />

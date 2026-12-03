@@ -46,6 +46,7 @@ export default function Page() {
 
 setVariant(document.documentElement, "soft");`} />
       <h2>Dark mode</h2>
+      <p>Dark mode needs no second set of icons: the same icon works in both themes.</p>
       <p>Because the accent follows the text color, icons already change with your theme&apos;s text. When you want a specific accent in each theme, keep it in a CSS variable:</p>
       <Code lang="css" code={`:root { --icon-accent: #2563EB; }
 .dark { --icon-accent: #60A5FA; }`} />

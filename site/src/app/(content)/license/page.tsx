@@ -16,6 +16,8 @@ export default function Page() {
           <h2>Skill</h2>
           <p>The skill is source-available under the <a href={`${REPO}/blob/master/LICENSE`}>Kubai Icons License</a>. It may be installed and run, including for commercial work. Icons drawn with it belong to their author.</p>
           <p>The license that applies to each file is listed in <a href={`${REPO}/blob/master/LICENSING.md`}>LICENSING.md</a>.</p>
+          <h2>Credit</h2>
+          <p>Credit is welcome but never required. If Kubai Icons is part of your product, or your own icon set took ideas from it, a link to <a href="https://icons.kubai.design/">icons.kubai.design</a> is appreciated. A line like “Icons by Kubai Icons” is enough.</p>
           <h2>Trademarks</h2>
           <p>The Kubai and Lumno names and logos are not covered by any of these licenses.</p>
         </div>

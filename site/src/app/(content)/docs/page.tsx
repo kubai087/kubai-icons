@@ -46,6 +46,7 @@ export default function App() {
     </>
   );
 }`} />
+      <p>Icons you never import never reach your users: a page loads only the icons it uses.</p>
       <div className="my-5 space-y-5">
           <h2>Icon names</h2>
           <p>

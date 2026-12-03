@@ -17,6 +17,8 @@ export default function Page() {
           <h2>Skill</h2>
           <p>Skill 依据 <a href={`${REPO}/blob/master/LICENSE`}>Kubai Icons 许可证</a>以源码可见的方式提供。可安装和运行，包括用于商业用途。使用 Skill 绘制的图标归其作者所有。</p>
           <p>各文件适用的许可证列于 <a href={`${REPO}/blob/master/LICENSING.md`}>LICENSING.md</a>。</p>
+          <h2>署名</h2>
+          <p>欢迎署名，但从不强制。如果你的产品用到了 Kubai Icons，或者你自己的图标集参考了它的思路，欢迎附上 <a href="https://icons.kubai.design/zh/">icons.kubai.design</a> 的链接。写一句“图标来自 Kubai Icons”就够了。</p>
           <h2>商标</h2>
           <p>Kubai 和 Lumno 的名称及徽标不在上述任何许可证的涵盖范围内。</p>
         </div>

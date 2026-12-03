@@ -46,6 +46,7 @@ export default function App() {
     </>
   );
 }`} />
+      <p>没有导入的图标，不会出现在用户下载的代码里：页面用到哪些图标，就只加载哪些。</p>
       <div className="my-5 space-y-5">
           <h2>图标名称</h2>
           <p>
