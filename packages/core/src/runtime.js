@@ -44,11 +44,9 @@ export function animate(svg, icon, { state = {}, variant } = {}) {
   }
   let on = false, s = { ...state }, frame = 0, stopped = false;
   let cur = icon.target(false, s);
-  // While it moves, the icon gets its own compositing layer, so each frame repaints only
-  // this icon and not every icon painted next to it. The layer is dropped once it settles.
-  const style = svg.style;
-  const will = style ? style.willChange : '';
-  const lift = (up) => { if (style) style.willChange = up ? 'transform' : will; };
+  // The icon stays on the page's own layer, without will-change. Safari 26 draws an SVG with
+  // filters a fraction of a pixel off on a layer of its own, so lifting the icon for the
+  // motion and dropping the layer after it made its shadow and highlight jump twice.
 
   const paint = (phase) => {
     globalThis[PHASE] = phase;
@@ -69,9 +67,8 @@ export function animate(svg, icon, { state = {}, variant } = {}) {
   const go = (instant) => {
     const to = icon.target(on, s);
     caf(frame);
-    if (instant || reduced()) { cur = to; paint(); lift(false); return; }
+    if (instant || reduced()) { cur = to; paint(); return; }
     const from = cur, t0 = now();
-    lift(true);
     const tick = (t) => {
       if (stopped) return;
       // A frame's timestamp can be a little earlier than t0, which is read when hover changes.
@@ -79,7 +76,7 @@ export function animate(svg, icon, { state = {}, variant } = {}) {
       const e = EASE(k);
       cur = interp(from, to, e);
       paint({ out: !on, e });
-      if (k < 1) frame = raf(tick); else lift(false);
+      if (k < 1) frame = raf(tick);
     };
     frame = raf(tick);
   };
@@ -92,7 +89,7 @@ export function animate(svg, icon, { state = {}, variant } = {}) {
     get hovered() { return on; },
     get active() { return Boolean(s.active); },
     svg,
-    destroy() { stopped = true; caf(frame); lift(false); }
+    destroy() { stopped = true; caf(frame); }
   };
 }
 
