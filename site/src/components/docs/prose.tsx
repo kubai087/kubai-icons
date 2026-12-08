@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { CodeBlock } from "@/components/code-block";
+import { highlight } from "@/lib/highlight";
 
 export function Prose({ children }: { children: ReactNode }) {
   return (
@@ -16,4 +17,7 @@ export function Title({ children, lead }: { children: ReactNode; lead?: ReactNod
     </header>
   );
 }
-export const Code = ({ code, lang }: { code: string; lang?: string }) => <CodeBlock code={code} lang={lang} />;
+/** A code sample, highlighted while the page is built. */
+export async function Code({ code, lang }: { code: string; lang?: string }) {
+  return <CodeBlock code={code} lang={lang} html={await highlight(code, lang)} />;
+}

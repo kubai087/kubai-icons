@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { BookmarkIcon, SearchIcon } from "@/components/kit/ui-icons";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { CodeBlock } from "@/components/code-block";
+import { Code } from "@/components/docs/prose";
 import { JsonLd } from "@/components/json-ld";
 import { IconLinks } from "@/components/browser/icon-links";
 import { LineLookControls } from "@/components/browser/line-look";
@@ -179,7 +179,7 @@ export function SetPageBody({ id, locale, style = "layered" }: { id: string; loc
         <p className="max-w-3xl text-body text-foreground/90">
           {zh ? "每个图标都是独立的组件，按名称导入即可，未导入的图标不会进入打包结果。以 React 为例：" : "Each icon is its own component. Import the ones you need by name; icons you don't import stay out of the bundle. In React:"}
         </p>
-        <CodeBlock code={code} lang="tsx" />
+        <Code code={code} lang="tsx" />
         <p className="max-w-3xl text-body text-muted-foreground">
           {zh ? `Vue 和 Svelte 分别从 kubai-icons-vue${pkg.path} 和 kubai-icons-svelte${pkg.path} 导入同名组件。其他框架的用法见` : `In Vue and Svelte, import the same names from kubai-icons-vue${pkg.path} and kubai-icons-svelte${pkg.path}. For other frameworks, see `}
           <Link href={localize(layered ? "/docs/" : `/docs/guides/${style}/`, locale)} className="text-foreground underline underline-offset-4">{zh ? "文档" : "the docs"}</Link>{zh ? "。" : "."}

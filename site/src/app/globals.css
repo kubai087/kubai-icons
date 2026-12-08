@@ -211,6 +211,37 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* Code sample colours, one per token kind (see src/lib/highlight.ts). Hues stay muted next to
+   the site's neutral greys; the dark set is lighter so each kind keeps its contrast. */
+:root {
+  --code-comment: oklch(0.556 0 0);
+  --code-punct: oklch(0.5 0 0);
+  --code-keyword: oklch(0.52 0.19 350);
+  --code-string: oklch(0.5 0.12 155);
+  --code-constant: oklch(0.55 0.15 55);
+  --code-function: oklch(0.5 0.19 295);
+  --code-tag: oklch(0.5 0.17 258);
+  --code-attr: oklch(0.52 0.13 220);
+}
+.dark {
+  --code-comment: oklch(0.6 0 0);
+  --code-punct: oklch(0.66 0 0);
+  --code-keyword: oklch(0.76 0.13 350);
+  --code-string: oklch(0.8 0.12 155);
+  --code-constant: oklch(0.8 0.12 65);
+  --code-function: oklch(0.78 0.12 295);
+  --code-tag: oklch(0.76 0.12 258);
+  --code-attr: oklch(0.8 0.09 220);
+}
+.tk-comment { color: var(--code-comment); font-style: italic; }
+.tk-punct { color: var(--code-punct); }
+.tk-keyword { color: var(--code-keyword); }
+.tk-string { color: var(--code-string); }
+.tk-constant { color: var(--code-constant); }
+.tk-function { color: var(--code-function); }
+.tk-tag { color: var(--code-tag); }
+.tk-attr { color: var(--code-attr); }
+
 /* The keyboard focus indicator. An outline follows each control's own corners. */
 :root {
   --focus: color-mix(in oklab, var(--foreground) 55%, transparent);
