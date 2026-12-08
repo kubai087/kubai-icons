@@ -1,5 +1,13 @@
 # kubai-icons-react
 
+## 0.23.1
+
+### Patch Changes
+
+- Republish `kubai-icons-react`. Version 0.23.0 did not reach npm, so this release ships the same code as 0.23.0. ([#225](https://github.com/kubai087/kubai-icons/pull/225))
+- Updated dependencies:
+  - kubai-icons@0.23.1
+
 ## 0.23.0
 
 ### Minor Changes
