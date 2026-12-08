@@ -1011,5 +1011,11 @@
     "makeup-brush",
     "pump-bottle",
     "stone-stack"
+  ],
+  "0.23.0": [
+    "file-pdf",
+    "flashcards",
+    "ruby-text",
+    "text-split"
   ]
 }
