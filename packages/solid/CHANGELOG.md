@@ -1,5 +1,20 @@
 # kubai-icons-solid
 
+## 0.22.0
+
+### Minor Changes
+
+- Add six beauty and salon icons to the layered style: `barber-pole`, `cream-jar`, `hair-clipper`, `makeup-brush`, `pump-bottle` and `stone-stack`. ([#206](https://github.com/kubai087/kubai-icons/pull/206))
+  
+  Add six two-tone icons: `cream-jar`, `lipstick`, `mirror`, `nail-polish`, `perfume` and `ring-light`.
+  
+  Add six line icons: `comb`, `hair-dryer`, `lipstick`, `nail-polish`, `perfume` and `ring-light`.
+
+### Patch Changes
+
+- Updated dependencies:
+  - kubai-icons@0.22.0
+
 ## 0.21.1
 
 ### Patch Changes

@@ -1003,5 +1003,13 @@
     "garage",
     "heater",
     "lamp-ceiling"
+  ],
+  "0.22.0": [
+    "barber-pole",
+    "cream-jar",
+    "hair-clipper",
+    "makeup-brush",
+    "pump-bottle",
+    "stone-stack"
   ]
 }
