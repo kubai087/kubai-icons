@@ -40,7 +40,12 @@ jobs:
     name: Contact sheets
     runs-on: ubuntu-latest
     steps:
+      # A pull request checks out its merge commit; its first parent is the base it was merged
+      # onto, so diffing against it shows only the pull request's own changes, even after the
+      # base branch moves on.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -52,8 +57,7 @@ jobs:
       - name: Render the icons changed in this pull request
         if: github.event_name == 'pull_request'
         run: |
-          git fetch --depth=1 origin ${{ github.base_ref }}
-          names=$(git diff --name-only FETCH_HEAD -- icons badges | sed -n 's#^icons/\([a-z0-9-]*\)\.js$#\1*#p' | paste -sd, -)
+          names=$(git diff --name-only HEAD^1 -- icons badges | sed -n 's#^icons/\([a-z0-9-]*\)\.js$#\1*#p' | paste -sd, -)
           if [ -n "$names" ]; then node tools/check.mjs --only "$names" --with folder,mail,download; else echo "No icon changed."; fi
       - uses: actions/upload-artifact@v7
         if: always()
@@ -63,10 +67,11 @@ jobs:
           if-no-files-found: ignore
 
   # Which of the skill's self-checks a change needs: the gallery (src/, scripts/, index.html),
-  # the two-tone style (styles/duotone/) or the line style. A pull request is compared with its
-  # base, a push to master with the commit it follows, so a merge doesn't rerun what its pull
-  # request already checked. A change to this workflow or to the dependencies runs everything,
-  # and so does a push whose previous commit can't be fetched.
+  # the two-tone style (styles/duotone/) or the line style. A pull request is compared with the
+  # base its merge commit was built on (the merge commit's first parent), a push to master with
+  # the commit it follows, so a merge doesn't rerun what its pull request already checked. A
+  # change to this workflow or to the dependencies runs everything, and so does a push whose
+  # previous commit can't be fetched.
   #
   # The line check takes about 25 minutes for the whole set, so it runs in shards, and only as far
   # as needed: a change to the line engine (anything in styles/line/ but the icon sets and the
@@ -85,10 +90,11 @@ jobs:
       swift: ${{ steps.diff.outputs.swift }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
       - id: diff
         env:
           EVENT: ${{ github.event_name }}
-          BASE: ${{ github.base_ref }}
           BEFORE: ${{ github.event.before }}
           SHARDS: 6
         run: |
@@ -99,13 +105,14 @@ jobs:
             exit 0
           }
           if [ "$EVENT" = pull_request ]; then
-            git fetch --depth=1 origin "$BASE" || everything
+            base=HEAD^1
           elif [ "$EVENT" = push ] && [ -n "$BEFORE" ] && [ "$BEFORE" != 0000000000000000000000000000000000000000 ]; then
             git fetch --depth=1 origin "$BEFORE" || everything
+            base=FETCH_HEAD
           else
             everything
           fi
-          files=$(git diff --name-only FETCH_HEAD)
+          files=$(git diff --name-only "$base")
           has() { if printf '%s\n' "$files" | grep -qE "$1"; then echo true; else echo false; fi; }
           [ "$(has '^(\.github/workflows/ci\.yml|package\.json|package-lock\.json)$')" = true ] && everything
           gallery=$(has '^(src/|scripts/|index\.html$)')
@@ -114,7 +121,7 @@ jobs:
           [ "$gallery$duotone" != falsefalse ] && skill=true
           # the line engine: styles/line/ apart from the icon sets and the Markdown docs
           engine=$(printf '%s\n' "$files" | grep -E '^styles/line/' | grep -vE '^styles/line/(set/|.*\.md$)' || true)
-          names=$(git diff --name-only --diff-filter=d FETCH_HEAD -- icons-line | sed -n 's#^icons-line/\([a-z0-9-]*\)\.json$#\1#p' | paste -sd, -)
+          names=$(git diff --name-only --diff-filter=d "$base" -- icons-line | sed -n 's#^icons-line/\([a-z0-9-]*\)\.json$#\1#p' | paste -sd, -)
           if [ -n "$engine" ]; then
             out line=all line_names= "line_shards=[$(seq 0 $((SHARDS - 1)) | paste -sd, -)]"
           elif [ -n "$names" ]; then
