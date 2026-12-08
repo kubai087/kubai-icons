@@ -231,7 +231,7 @@ node scripts/export.mjs --only 文件夹,日历 --palette 薄荷 --out icons/
 
 <br />
 
-Everything for this style is in [`styles/duotone/`](styles/duotone): the rules, the geometry kit, 808 examples with their hover motion (44 of them variants with a badge: plus, minus, check, x, sparkle or an off slash), a self-check and an export script. Names are in English. [`CHANGELOG.md`](styles/duotone/CHANGELOG.md) records each change and the problem behind it.
+Everything for this style is in [`styles/duotone/`](styles/duotone): the rules, the geometry kit, 808 examples with their hover motion (48 of them variants with a badge: plus, minus, check, x, sparkle or an off slash), a self-check and an export script. Names are in English. [`CHANGELOG.md`](styles/duotone/CHANGELOG.md) records each change and the problem behind it.
 
 It is also a skill of its own, `kubai-duotone`. To install only this style, download `kubai-duotone-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.1.0) and unzip it into your skills folder:
 
@@ -268,6 +268,7 @@ With the whole repository installed as `kubai-icons`, you don't need it: that sk
 
 ```bash
 node styles/line/check.mjs --only lock --out check-out/lock    # sheets and findings.md
+node styles/line/check.mjs --changed                           # only the icons changed since they last passed
 node styles/line/export.mjs --only lock,camera --stroke 1.5 --out icons/
 node styles/line/export.mjs --variant line-duo --color #0EA5E9 --out icons/   # the light tone follows the colour
 ```
@@ -318,7 +319,7 @@ npm run audit        # scores every icon against the rules, in check-out/audit
 npm run site:dev     # the website
 ```
 
-Each icon is one module in [`icons/`](icons); [`docs/authoring.md`](docs/authoring.md) explains the format, and [`docs/review.md`](docs/review.md) how icons are reviewed. The website is a static Next.js export in [`site/`](site).
+Each icon is one module in [`icons/`](icons); [`docs/authoring.md`](docs/authoring.md) explains the format, and [`docs/review.md`](docs/review.md) how icons are reviewed. The website is a static Next.js export in [`site/`](site). The Swift package in [`packages/swift`](packages/swift) has its own tests, which need Xcode; [CONTRIBUTING.md](CONTRIBUTING.md#the-swift-package) shows how to run them.
 
 </details>
 
@@ -335,7 +336,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT
 
 Thanks to everyone who has contributed code:
 
-- [@smile-alive](https://github.com/smile-alive): the Svelte package, `kubai-icons-svelte` ([#172](https://github.com/kubai087/kubai-icons/pull/172))
+- [@Innei](https://github.com/Innei): `trigger="auto"`, which plays an icon from the button or link around it ([#211](https://github.com/kubai087/kubai-icons/pull/211))
+- [@smile-alive](https://github.com/smile-alive): the Svelte and Solid packages, `kubai-icons-svelte` and `kubai-icons-solid` ([#172](https://github.com/kubai087/kubai-icons/pull/172), [#170](https://github.com/kubai087/kubai-icons/pull/170))
 - [@douxc](https://github.com/douxc): the rotation center of two line icons ([#154](https://github.com/kubai087/kubai-icons/pull/154))
 - [@GptsApp](https://github.com/GptsApp): finding Chrome on Windows in the skill scripts ([#46](https://github.com/kubai087/kubai-icons/pull/46))
 
