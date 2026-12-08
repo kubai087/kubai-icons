@@ -976,4 +976,10 @@
 "door-open":["Açık kapı","giriş","içeri gir","hoş geldiniz"],
 "garage":["Garaj","otopark","araba","park yeri"],
 "heater":["Isıtıcı","radyatör","kalorifer","ısınma"],
-"lamp-ceiling":["Tavan lambası","sarkıt lamba","ışık","aydınlatma"]}
+"lamp-ceiling":["Tavan lambası","sarkıt lamba","ışık","aydınlatma"],
+"cream-jar":["Krem kavanozu","yüz kremi","nemlendirici","cilt bakımı"],
+"pump-bottle":["Pompalı şişe","şampuan","losyon","sıvı sabun"],
+"barber-pole":["Berber direği","berber","kuaför","saç kesimi"],
+"makeup-brush":["Makyaj fırçası","makyaj","allık","pudra"],
+"hair-clipper":["Saç kesme makinesi","tıraş makinesi","düzeltici","berber"],
+"stone-stack":["Üst üste taşlar","spa","denge","rahatlama"]}

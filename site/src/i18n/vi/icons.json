@@ -977,5 +977,11 @@
 "door-open":["Cửa mở","lối vào","đi vào","chào mừng"],
 "garage":["Nhà để xe","gara","đỗ xe","ô tô"],
 "heater":["Máy sưởi","lò sưởi","sưởi ấm","ấm áp"],
-"lamp-ceiling":["Đèn thả trần","đèn treo","ánh sáng","chiếu sáng"]
+"lamp-ceiling":["Đèn thả trần","đèn treo","ánh sáng","chiếu sáng"],
+"cream-jar":["Hũ kem","kem dưỡng da","dưỡng ẩm","chăm sóc da"],
+"pump-bottle":["Chai vòi nhấn","dầu gội","sữa dưỡng","nước rửa tay"],
+"barber-pole":["Cột đèn tiệm cắt tóc","tiệm cắt tóc","thợ cắt tóc","salon tóc"],
+"makeup-brush":["Cọ trang điểm","trang điểm","má hồng","phấn phủ"],
+"hair-clipper":["Tông đơ","cắt tóc","máy tỉa","thợ cắt tóc"],
+"stone-stack":["Đá xếp chồng","spa","cân bằng","thư giãn"]
 }

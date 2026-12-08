@@ -5792,5 +5792,41 @@
 "suspension",
 "lampe",
 "éclairage"
+],
+"cream-jar": [
+"Pot de crème",
+"crème visage",
+"soin de la peau",
+"hydratant"
+],
+"pump-bottle": [
+"Flacon pompe",
+"shampooing",
+"lotion",
+"savon liquide"
+],
+"barber-pole": [
+"Enseigne de barbier",
+"barbier",
+"salon de coiffure",
+"coiffeur"
+],
+"makeup-brush": [
+"Pinceau de maquillage",
+"maquillage",
+"blush",
+"poudre"
+],
+"hair-clipper": [
+"Tondeuse à cheveux",
+"tondeuse",
+"coupe de cheveux",
+"barbier"
+],
+"stone-stack": [
+"Galets empilés",
+"spa",
+"bien-être",
+"équilibre"
 ]
 }

@@ -1105,4 +1105,47 @@ const MORE = {
 };
 Object.assign(H, MORE);
 
+// Salon and beauty (美业): the tools a salon's service tabs show.
+const BEAUTY = {
+  'hair-dryer': {
+    nudge: [0, 1],
+    label: '吹风机', key: 'square',
+    plan: '主体：机头（左边的圆和向右伸出的长风筒，一个闭合形）；辅助：从圆的下方伸下来的握把（稍偏向风筒一侧）。风筒要长，短了读作钥匙。机头在上偏重，整体下移 1',
+    weights: { [P]: 0.72, [S]: 0.28 },
+    light: [], // one object (GUIDE.md §4.2)
+    draw(g) {
+      // The head: a circle with the barrel running right from it; the two meet in sharp inner
+      // corners. The handle's sides end on the circle's centre line at every weight.
+      const { h } = g, cx = 8.5, cy = 9.5, r = 5.5 - h, yt = 6 + h, yb = 13 - h, xr = 21 - h, c = 1.5 - h;
+      const xAt = (y) => cx + Math.sqrt(r * r - (y - cy) ** 2), yAt = (x) => cy + Math.sqrt(r * r - (x - cx) ** 2);
+      const head = `M${n(xAt(yt))} ${n(yt)}H${n(xr - c)}A${n(c)} ${n(c)} 0 0 1 ${n(xr)} ${n(yt + c)}V${n(yb - c)}A${n(c)} ${n(c)} 0 0 1 ${n(xr - c)} ${n(yb)}H${n(xAt(yb))}A${n(r)} ${n(r)} 0 1 1 ${n(xAt(yt))} ${n(yt)}Z`;
+      const x0 = 6 + h, x1 = 12 - h, hb = 22 - h, hc = 2 - h;
+      return [
+        line(`M${n(x0)} ${n(yAt(x0))}V${n(hb - hc)}A${n(hc)} ${n(hc)} 0 0 0 ${n(x0 + hc)} ${n(hb)}H${n(x1 - hc)}A${n(hc)} ${n(hc)} 0 0 0 ${n(x1)} ${n(hb - hc)}V${n(yAt(x1))}`, { n: 'handle', role: S, only: 'outline' }),
+        shell(g.rr(x0, cy, x1 - x0, hb - cy, [0, 0, hc, hc]), { n: 'handle', role: S, only: 'fill' }),
+        shell(head, { n: 'head', role: P })
+      ];
+    },
+    // 吹风: the dryer runs and hums in the hand
+    fx: { t: 'shake', on: 'all', x: 0.5, ms: 560 }
+  },
+  comb: {
+    label: '梳子', key: 'square', fit: 'x',
+    light: [], // one object (GUIDE.md §4.2)
+    plan: '主体：梳齿（五根竖线，两端的齿接着梳背的两侧）；辅助：梳背（横放的圆角长条，下面两个角是直角）',
+    weights: { [P]: 0.6, [S]: 0.4 },
+    draw(g) {
+      // the end teeth run on down the back's sides; the three between sit 4 apart
+      const { h } = g, y0 = 5, y1 = 11, yb = 19 - h;
+      return [
+        shell(g.box(3, y0, 18, y1 - y0, [2, 2, 0, 0]), { n: 'back', role: S }),
+        line([3 + h, 8, 12, 16, 21 - h].map((x) => g.seg(x, y1 - h, x, yb)).join(''), { n: 'teeth', role: P })
+      ];
+    },
+    // 梳头: the comb is drawn along its length and back
+    fx: { t: 'keys', on: 'all', x: [1.5, -1.5, 0], ms: 640 }
+  }
+};
+Object.assign(H, BEAUTY);
+
 export default H;

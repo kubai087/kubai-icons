@@ -968,6 +968,60 @@ const WEAR = {
     // The sign is written on, the stem and bowl and then the two bars.
     fx: { t: 'draw', on: ['l', 'bars'] },
     allow: { keyline: '字高 16，与美元的 S 同高；字形本身窄，宽 12.5' }
+  },
+  // Beauty (美业): the products a salon's service tabs show.
+  lipstick: {
+    anchor: 'base',
+    label: '口红', key: 'portrait', fit: 'y',
+    plan: '主体：管身（下部的圆角方块）；辅助：斜顶的膏体（下端藏在管身后面，悬停时升起）',
+    weights: { [P]: 0.6, [S]: 0.4 },
+    draw(g) {
+      // the slanted face ends in a short flat top, so the tip keeps its height at every weight
+      const { h } = g;
+      return [
+        shell(g.polygon(inset([[8, 8.5], [13.5, 2], [16, 2], [16, 21], [8, 21]], h), [0.8, 0.8, 1.25, 0, 0]), { n: 'bullet', role: S }),
+        shell(g.box(6, 13, 12, 9, 3), { n: 'tube', role: P, occ: true })
+      ];
+    },
+    // 旋出口红: the bullet rises out of the tube and sinks back
+    fx: { t: 'keys', on: ['bullet'], y: [-1.6, -1.6], ms: 520 }
+  },
+  'nail-polish': {
+    anchor: 'base',
+    label: '指甲油', key: 'portrait', fit: 'y',
+    plan: '主体：瓶身（矮而宽的圆角方块）；辅助：瓶盖（细高的圆角长条，与瓶身隔开）和只在悬停时露出的刷杆',
+    weights: { [P]: 0.6, [S]: 0.4 },
+    light: ['cap', 'brush'],
+    draw(g) {
+      const { h } = g;
+      return [
+        // the brush hangs from the cap's lower edge into the bottle, hidden at rest
+        line(g.seg(12, 11 - h, 12, 18), { n: 'brush', role: S, ghost: true }),
+        shell(g.box(5, 13, 14, 9, 3), { n: 'bottle', role: P, occ: true }),
+        shell(g.box(9, 2, 6, 9, 1.75), { n: 'cap', role: S })
+      ];
+    },
+    // 打开: the cap lifts off with its brush and goes back on
+    fx: [{ t: 'keys', on: ['cap', 'brush'], y: [-1.75, -1.75], ms: 560 }, { t: 'keys', on: ['brush'], ghost: true, a: [1, 1], ms: 560 }]
+  },
+  perfume: {
+    anchor: 'base',
+    label: '香水', key: 'portrait',
+    plan: '主体：瓶身（宽的圆角方块）；辅助：瓶颈和瓶顶的喷头（喷头右边伸出短喷嘴，瓶颈连着瓶身和喷头）。静止时没有水雾，与喷漆区分开；悬停时喷头按下，水雾从喷嘴散出',
+    weights: { [P]: 0.72, [S]: 0.28 },
+    light: ['mist'],
+    draw(g) {
+      const { h } = g;
+      return [
+        line(g.seg(12, 6 - h, 12, 10 + h), { n: 'neck', role: S }),
+        line(g.seg(15 - h, 4, 16.5, 4), { n: 'nozzle', role: S }),
+        shell(g.box(8, 2, 7, 4, 1.5), { n: 'head', role: S }),
+        shell(g.box(4, 10, 16, 12, 3.5), { n: 'bottle', role: P }),
+        solid(g.dot(20.5, 2.2, 0.8) + g.dot(21, 5.8, 0.8), { n: 'mist', role: S, ghost: true })
+      ];
+    },
+    // 喷香水: the head is pressed and the mist comes out of the nozzle
+    fx: [{ t: 'keys', on: ['head', 'nozzle'], y: [0.5, 0], ms: 300 }, { t: 'keys', on: ['mist'], ghost: true, a: [1, 1], ms: 420 }]
   }};
 
 export default {

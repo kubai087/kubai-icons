@@ -1652,3 +1652,34 @@ Object.assign(MOTION, {
   'weight-scale': { say: '踩上去，秤面一沉，指针摆动后停在读数上', moves: { all: { sy: [0.92, 1], o: [8, 14] }, 2: { r: [-70, 30, -10, 0], o: [8, 6.75] } } },
   'hospital-bed': { say: '枕头拍一拍，压扁又鼓起来', moves: { 1: { sy: [0.6, 1.1, 1], o: [6.75, 6.75] } } }
 });
+
+// Batch: beauty and salon
+Object.assign(MOTION, {
+  lipstick: { say: '膏体缩回管里，再旋出来', moves: { 0: { y: [1.75, 0] } } },
+  'nail-polish': {
+    // The brush on the cap's stem shows in the widened gap as the cap lifts.
+    say: '盖子连着刷子提起来',
+    add: [{ layer: L(rr(7.375, 7, D, 2.5, 0.5)), at: 0 }],
+    moves: { 0: { y: [-1, -1] }, a0: { ...hidden, a: [1, 1], y: [-1, -1] } }
+  },
+  perfume: {
+    say: '按下喷头，香雾从喷嘴散出',
+    add: [{ layer: L(circ(13, 1, 0.75) + circ(14.75, 2.5, 0.75) + circ(13, 4, 0.75)) }],
+    moves: { 0: { y: [0.5, 0] }, a0: { ...hidden, x: [-1, 0], a: [0, 1], s: [0.5, 1], o: [11.5, 2.5] } }
+  },
+  mirror: {
+    say: '镜面转过去再转回来，高光随之滑过',
+    moves: { 0: { sx: [0.6, 1], o: [8, 6] }, 1: { sx: [0.6, 1], x: [2, 0], o: [8, 6] } }
+  },
+  'ring-light': {
+    say: '打开补光灯，灯环亮起来',
+    add: [{ layer: L(ICONS['ring-light'].layers[0].d, { sw: 2.25 }) }],
+    moves: { a0: { ...hidden, a: [1, 0.5, 1] } }
+  },
+  'cream-jar': {
+    // As bottle: light grip ridges on the lid turn about its axis while it lifts.
+    say: '拧开盖子：盖子抬起，盖上的纹路转过去',
+    add: [{ layer: L('M4.5 4V5M7 4V5M9.5 4V5', { sw: 0.75, ...Bt }) }],
+    moves: { 0: { y: [-0.75, -1.25, -1.25] }, a0: { ...hidden, a: [1, 1, 0], y: [-0.75, -1.25, -1.25], sx: [-1, 1, 1], o: [8, 4.5] } }
+  }
+});

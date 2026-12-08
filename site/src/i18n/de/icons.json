@@ -5355,5 +5355,41 @@
 "Hängelampe",
 "Licht",
 "Beleuchtung"
+],
+"cream-jar": [
+"Cremetiegel",
+"Gesichtscreme",
+"Hautpflege",
+"Feuchtigkeitscreme"
+],
+"pump-bottle": [
+"Pumpflasche",
+"Shampoo",
+"Lotion",
+"Flüssigseife"
+],
+"barber-pole": [
+"Barbierstange",
+"Friseur",
+"Barbershop",
+"Friseursalon"
+],
+"makeup-brush": [
+"Make-up-Pinsel",
+"Puderpinsel",
+"Rouge",
+"Make-up"
+],
+"hair-clipper": [
+"Haarschneidemaschine",
+"Haarschneider",
+"Trimmer",
+"Friseur"
+],
+"stone-stack": [
+"Steinturm",
+"Spa",
+"Wellness",
+"Balance"
 ]
 }

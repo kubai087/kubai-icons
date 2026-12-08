@@ -1378,7 +1378,31 @@ const icons = {
       { t: 'keys', on: ['left'], x: [0, 0, 0, 0.9], ms: 720 }
     ]
   },
-
+  'ring-light': {
+    anchor: 'base',
+    label: '补光灯', key: 'portrait', fit: 'y',
+    plan: '主体：环形灯（圆环）；辅助：灯杆和三脚架（与落地灯相同）；细节：环中间夹着的手机（实心的圆角竖条，与摄像头的镜头区分开）。面性中圆环挖出中间的孔，手机留在孔里。悬停时灯亮起，四周出现光线。圆环要大到能夹住手机，主体占三分之二',
+    weights: { [P]: 0.66, [S]: 0.17, [D]: 0.17 },
+    light: ['stand', 'phone', 'rays'],
+    draw(g) {
+      const { h, s } = g, cy = 10, R = 8;
+      // six short rays round the ring, left out straight above and below
+      const rays = [0, 45, 135, 180, 225, 315].map((a) => {
+        const c = Math.cos((a * Math.PI) / 180), sn = Math.sin((a * Math.PI) / 180);
+        return g.span(12 + 9.5 * c, cy + 9.5 * sn, 12 + 10.5 * c, cy + 10.5 * sn);
+      }).join('');
+      return [
+        line(g.seg(12, cy + R - h, 12, 19) + g.pl([[8, 22 - h], [12, 19], [16, 22 - h]]), { n: 'stand', role: S }),
+        shell(g.ring(12, cy, R), { n: 'ring', role: P }),
+        // fill: the ring keeps a band one and a bit strokes wide, and the phone sits in the hole
+        shell(g.ring(12, cy, R - 1.25 * s), { n: 'hole', role: D, on: 'ring', only: 'fill' }),
+        solid(g.rr(10, 7, 4, 6, 1.5), { n: 'phone', role: D }),
+        line(rays, { n: 'rays', role: D, ghost: true })
+      ];
+    },
+    // 开灯: the ring swells a little as it comes on, and light shines out round it
+    fx: [{ t: 'keys', on: ['rays'], ghost: true, a: [1, 1, 1], ms: 460 }, { t: 'keys', on: ['ring', 'hole', 'phone'], o: [12, 18], s: [1.05, 1], ms: 320 }]
+  }
 };
 
 // Variants made by rule (kit.mjs) of the icons above.

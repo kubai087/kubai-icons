@@ -5290,5 +5290,41 @@
 "lustre",
 "luz",
 "iluminação"
+],
+"cream-jar": [
+"Pote de creme",
+"creme facial",
+"hidratante",
+"cuidados com a pele"
+],
+"pump-bottle": [
+"Frasco com válvula",
+"xampu",
+"loção",
+"sabonete líquido"
+],
+"barber-pole": [
+"Poste de barbeiro",
+"barbearia",
+"barbeiro",
+"salão"
+],
+"makeup-brush": [
+"Pincel de maquiagem",
+"maquiagem",
+"blush",
+"pó"
+],
+"hair-clipper": [
+"Máquina de cortar cabelo",
+"cortador de cabelo",
+"aparador",
+"barbeiro"
+],
+"stone-stack": [
+"Pedras empilhadas",
+"spa",
+"bem-estar",
+"equilíbrio"
 ]
 }

@@ -976,4 +976,10 @@
 "door-open":["Porta aperta","ingresso","entrare","benvenuto"],
 "garage":["Garage","box auto","parcheggio","auto"],
 "heater":["Stufa","termosifone","radiatore","riscaldamento"],
-"lamp-ceiling":["Lampada a sospensione","lampadario","luce","illuminazione"]}
+"lamp-ceiling":["Lampada a sospensione","lampadario","luce","illuminazione"],
+"cream-jar":["Vasetto di crema","crema viso","idratante","cura della pelle"],
+"pump-bottle":["Flacone con dosatore","shampoo","lozione","sapone liquido"],
+"barber-pole":["Insegna del barbiere","barbiere","barbieria","parrucchiere"],
+"makeup-brush":["Pennello da trucco","trucco","fard","cipria"],
+"hair-clipper":["Tagliacapelli","macchinetta per capelli","regolabarba","barbiere"],
+"stone-stack":["Pietre impilate","spa","benessere","equilibrio"]}

@@ -9256,3 +9256,70 @@ Object.assign(ICONS, {
     ]
   }
 });
+
+// Batch: beauty and salon
+const PERFUME_BOTTLE = body(3, 7, 10, 8, M, [{ x: 6.5, w: 3, h: 2, c: 0.5 }]);
+const LIP_BULLET = polygon([[5.5, 4], [10.5, 0.6], [10.5, 7.5], [5.5, 7.5]], [1, 0.5, S, S]);
+// A stand under a round head (mirror, ring light): a short blue stem on a blue foot, one gap
+// below the head.
+const VANITY_STAND = body(4.5, 13.5, 7, 1.5, 0.5, [{ x: 7.25, w: 1.5, h: 1.5, c: 0 }]);
+Object.assign(ICONS, {
+  lipstick: {
+    label: '口红',
+    key: 'tall',
+    layers: [
+      // A blue bullet cut on a slant (the one slope: a flat-topped bullet reads as a crayon or a
+      // glue stick), one gap above a light tube with a narrower collar on top.
+      L(LIP_BULLET),
+      L(body(3, 10, 10, 5, r, [{ x: 4.5, w: 7, h: 1.5, c: S }]), { ...Bt, gap: W })
+    ]
+  },
+  'nail-polish': {
+    label: '指甲油',
+    key: 'tall',
+    layers: [
+      // A tall slim blue cap one gap above a light, short, wide bottle.
+      L(rr(6, 1, 4, 6.5, [r, r, S, S])),
+      L(rr(3, 8.5, 10, 6.5, M), Bt)
+    ]
+  },
+  perfume: {
+    label: '香水',
+    key: 'tall',
+    layers: [
+      // A blue spray head with a short nozzle facing right, one gap above a light square bottle
+      // with a short neck; the scent fills its lower part (the bottle clipped in blue).
+      L(rr(5.75, 1, 4.5, 3, 0.75) + rr(10.25, 1.75, 1.25, 1.5, [0, 0.5, 0.5, 0])),
+      L(PERFUME_BOTTLE, Bt),
+      L(PERFUME_BOTTLE, { clip: rr(0, 11, 16, 5) })
+    ]
+  },
+  mirror: {
+    label: '镜子',
+    key: 'tall',
+    layers: [
+      // A light round glass with a blue glint arc in its upper left, on a blue stand.
+      L(circ(8, 6, 5), Bt),
+      L('M5 6A3 3 0 0 1 8 3', { sw: D }),
+      L(VANITY_STAND)
+    ]
+  },
+  'ring-light': {
+    label: '补光灯',
+    key: 'tall',
+    layers: [
+      // A light ring (a band 2.25 wide round an open middle) on a blue stand.
+      L(circ(8, 6, 3.875), { sw: 2.25, ...Bt }),
+      L(VANITY_STAND)
+    ]
+  },
+  'cream-jar': {
+    label: '面霜',
+    key: 'wide',
+    layers: [
+      // A short wide jar: a blue screw lid one gap above a light jar a little narrower than it.
+      L(rr(1, 2.5, 14, 4, r)),
+      L(rr(2, 7.5, 12, 6, [S, S, M, M]), Bt)
+    ]
+  }
+});
