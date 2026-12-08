@@ -345,9 +345,9 @@ Thanks to everyone who has contributed code:
 
 | Part | License | In short |
 | --- | --- | --- |
-| Icons (`icons/`, `badges/`) and the icon packages | [MIT](LICENSE-ICONS) | Use, change and redistribute them in any project, commercial or not. |
+| Icons (`icons/`, `badges/`) and the icon packages | [MIT](licenses/LICENSE-ICONS) | Use, change and redistribute them in any project, commercial or not. |
 | The skill | [Kubai Icons License](LICENSE) | Source-available. See below. |
-| Website (`site/`, `tools/`, `tests/`, `docs/`) | [All rights reserved](LICENSE-SITE) | You may read the source and run it to prepare a contribution, but not copy or host it. |
+| Website (`site/`, `tools/`, `tests/`, `docs/`) | [All rights reserved](licenses/LICENSE-SITE) | You may read the source and run it to prepare a contribution, but not copy or host it. |
 
 Under the Kubai Icons License:
 

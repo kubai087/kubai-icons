@@ -587,5 +587,5 @@ New icons come out in new releases. Icons marked "since" a version need at least
   fs.cpSync(path.join(root, 'assets', 'og.png'), path.join(pub, 'assets', 'og.png'));
   console.log(`site data → site/public/data, site/src/generated`);
 }
-for (const p of ['core', 'react', 'vue', 'svelte', 'solid', 'static']) fs.cpSync(path.join(root, 'LICENSE-ICONS'), path.join(root, 'packages', p, 'LICENSE'));
+for (const p of ['core', 'react', 'vue', 'svelte', 'solid', 'static']) fs.cpSync(path.join(root, 'licenses', 'LICENSE-ICONS'), path.join(root, 'packages', p, 'LICENSE'));
 console.log(`Done in ${((Date.now() - t0) / 1000).toFixed(1)}s, version ${version}`);

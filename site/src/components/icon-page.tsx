@@ -95,7 +95,7 @@ export function IconPageBody({ name, locale }: { name: string; locale: Locale })
           encodingFormat: "image/svg+xml",
           creditText: SITE_NAME,
           creator: { "@type": "Person", name: "Kubai087", url: "https://github.com/kubai087" },
-          license: `${REPO}/blob/master/LICENSE-ICONS`,
+          license: `${REPO}/blob/master/licenses/LICENSE-ICONS`,
           acquireLicensePage: absolute(localize("/license/", locale)),
         }}
       />

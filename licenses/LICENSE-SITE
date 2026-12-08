@@ -14,9 +14,10 @@ Kubai087.
 
 This notice does not cover:
 
-- the icons and the packages kubai-icons, kubai-icons-react, kubai-icons-vue and
-  kubai-icons-static, which are under the MIT License in LICENSE-ICONS, including
-  where they appear on the Website;
+- the icons and the packages kubai-icons, kubai-icons-react, kubai-icons-vue,
+  kubai-icons-svelte, kubai-icons-solid, kubai-icons-static and the Swift package
+  KubaiIcons, which are under the MIT License in LICENSE-ICONS, including where
+  they appear on the Website;
 - third-party dependencies, which remain under their own licences.
 
 By submitting a contribution to the Website, you grant Kubai087 a perpetual,
