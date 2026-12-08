@@ -5326,5 +5326,29 @@
 "spa",
 "bem-estar",
 "equilíbrio"
+],
+"file-pdf": [
+"Documento PDF",
+"PDF",
+"arquivo PDF",
+"documento"
+],
+"ruby-text": [
+"Anotação de leitura",
+"furigana",
+"pinyin",
+"pronúncia"
+],
+"flashcards": [
+"Cartões de estudo",
+"flashcards",
+"revisão",
+"vocabulário"
+],
+"text-split": [
+"Dividir texto",
+"quebrar linhas",
+"frases",
+"legendas"
 ]
 }

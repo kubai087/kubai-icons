@@ -982,4 +982,8 @@
 "barber-pole":["Tiang tukang cukur","barbershop","pangkas rambut","salon"],
 "makeup-brush":["Kuas rias","makeup","perona pipi","bedak"],
 "hair-clipper":["Alat cukur rambut","clipper","pangkas rambut","trimmer"],
-"stone-stack":["Tumpukan batu","spa","keseimbangan","relaksasi"]}
+"stone-stack":["Tumpukan batu","spa","keseimbangan","relaksasi"],
+"file-pdf":["Dokumen PDF","PDF","berkas PDF","dokumen"],
+"ruby-text":["Anotasi bacaan","furigana","pinyin","pelafalan"],
+"flashcards":["Kartu hafalan","flashcard","mengulang","kosakata"],
+"text-split":["Pisah teks","pecah baris","kalimat","subtitel"]}

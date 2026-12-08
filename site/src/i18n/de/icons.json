@@ -5391,5 +5391,29 @@
 "Spa",
 "Wellness",
 "Balance"
+],
+"file-pdf": [
+"PDF-Dokument",
+"PDF",
+"PDF-Datei",
+"Dokument"
+],
+"ruby-text": [
+"Aussprachehilfe",
+"Furigana",
+"Pinyin",
+"Lautschrift"
+],
+"flashcards": [
+"Lernkarten",
+"Karteikarten",
+"wiederholen",
+"Vokabeln"
+],
+"text-split": [
+"Text aufteilen",
+"Zeilen umbrechen",
+"Sätze",
+"Untertitel"
 ]
 }

@@ -982,4 +982,8 @@
 "barber-pole":["Insegna del barbiere","barbiere","barbieria","parrucchiere"],
 "makeup-brush":["Pennello da trucco","trucco","fard","cipria"],
 "hair-clipper":["Tagliacapelli","macchinetta per capelli","regolabarba","barbiere"],
-"stone-stack":["Pietre impilate","spa","benessere","equilibrio"]}
+"stone-stack":["Pietre impilate","spa","benessere","equilibrio"],
+"file-pdf":["Documento PDF","PDF","file PDF","documento"],
+"ruby-text":["Annotazione di lettura","furigana","pinyin","pronuncia"],
+"flashcards":["Flashcard","schede di studio","ripasso","vocabolario"],
+"text-split":["Dividi testo","spezza righe","frasi","sottotitoli"]}

@@ -983,5 +983,9 @@
 "barber-pole":["Cột đèn tiệm cắt tóc","tiệm cắt tóc","thợ cắt tóc","salon tóc"],
 "makeup-brush":["Cọ trang điểm","trang điểm","má hồng","phấn phủ"],
 "hair-clipper":["Tông đơ","cắt tóc","máy tỉa","thợ cắt tóc"],
-"stone-stack":["Đá xếp chồng","spa","cân bằng","thư giãn"]
+"stone-stack":["Đá xếp chồng","spa","cân bằng","thư giãn"],
+"file-pdf":["Tài liệu PDF","PDF","tệp PDF","tài liệu"],
+"ruby-text":["Chú âm","furigana","pinyin","phát âm"],
+"flashcards":["Thẻ ghi nhớ","flashcard","ôn tập","từ vựng"],
+"text-split":["Tách văn bản","ngắt dòng","câu","phụ đề"]
 }

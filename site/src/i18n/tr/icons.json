@@ -982,4 +982,8 @@
 "barber-pole":["Berber direği","berber","kuaför","saç kesimi"],
 "makeup-brush":["Makyaj fırçası","makyaj","allık","pudra"],
 "hair-clipper":["Saç kesme makinesi","tıraş makinesi","düzeltici","berber"],
-"stone-stack":["Üst üste taşlar","spa","denge","rahatlama"]}
+"stone-stack":["Üst üste taşlar","spa","denge","rahatlama"],
+"file-pdf":["PDF belgesi","PDF","PDF dosyası","belge"],
+"ruby-text":["Okunuş notu","furigana","pinyin","telaffuz"],
+"flashcards":["Çalışma kartları","bilgi kartları","tekrar","kelime"],
+"text-split":["Metni böl","satırlara ayır","cümleler","altyazı"]}

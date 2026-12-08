@@ -982,4 +982,8 @@
 "barber-pole":["Poste de barbero","barbería","peluquería","barbero"],
 "makeup-brush":["Brocha de maquillaje","maquillaje","colorete","polvos"],
 "hair-clipper":["Cortapelo","máquina de cortar pelo","recortadora","barbería"],
-"stone-stack":["Piedras apiladas","spa","bienestar","equilibrio"]}
+"stone-stack":["Piedras apiladas","spa","bienestar","equilibrio"],
+"file-pdf":["Documento PDF","PDF","archivo PDF","documento"],
+"ruby-text":["Anotación de lectura","furigana","pinyin","pronunciación"],
+"flashcards":["Tarjetas de estudio","fichas","repaso","vocabulario"],
+"text-split":["Dividir texto","partir líneas","frases","subtítulos"]}
