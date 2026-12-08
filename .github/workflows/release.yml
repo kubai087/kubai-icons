@@ -32,6 +32,13 @@ jobs:
       - run: npm run validate
       - run: npm run build
       - run: npm test
+      # The release commit is authored by the maintainer rather than github-actions[bot].
+      # Merge the "Version packages" pull request with "Rebase and merge" so master keeps
+      # this author; a squash merge can credit the bot that opened the PR instead.
+      - name: Set the release commit author
+        run: |
+          git config user.name 'Kubai087'
+          git config user.email '68949228+kubai087@users.noreply.github.com'
       - name: Version or publish
         id: changesets
         uses: changesets/action@v2
@@ -41,6 +48,8 @@ jobs:
           publish-script: npm run release
           pr-title: "chore(release): version packages"
           commit-message: "chore(release): version packages"
+          # Commits with the git user set above; the default GitHub API push credits the token's owner.
+          push-with-git-cli: true
         env:
           # The GitHub changelog generator reads this while versioning.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
