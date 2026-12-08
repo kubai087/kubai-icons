@@ -64,11 +64,12 @@ export const IconTile = memo(function IconTile({ meta, size, raster, color, vari
         ) : (
           <span className="block rounded-control bg-muted-foreground/10" style={{ width: size * 0.8, height: size * 0.8 }} />
         )}
-        <span className="absolute inset-x-2 bottom-2 truncate text-center text-caption text-muted-foreground opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+        {/* With a search hit, the hit and the name share one spot: they swap at once (no fade) on hover or focus, so the two never overlap. */}
+        <span className={cn("absolute inset-x-2 bottom-2 truncate text-center text-caption text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100", !hit && "transition-opacity duration-200")}>
           {local ?? meta.name}
         </span>
         {meta.new && !seen && <span className="pointer-events-none absolute top-1.5 start-1.5 rounded-pill bg-brand px-1.5 text-[10px] leading-4 font-semibold text-white">{tr("New", "新")}</span>}
-        {hit && <span className="absolute inset-x-2 bottom-2 truncate text-center text-caption text-muted-foreground transition-opacity group-hover:opacity-0">{hit}</span>}
+        {hit && <span className="absolute inset-x-2 bottom-2 truncate text-center text-caption text-muted-foreground group-hover:opacity-0 group-focus-visible:opacity-0">{hit}</span>}
       </button>
       {meta.style ? null : selecting ? (
         <span aria-hidden className="pointer-events-none absolute top-2 end-2">
