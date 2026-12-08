@@ -9,5 +9,6 @@
   { "slug": "dmthefounder", "name": "DMtheFounder", "site": "https://dmthefounder.com/" },
   { "slug": "astrafoundry", "name": "AstraFoundry", "site": "https://astrafoundry.si/" },
   { "slug": "karl-coding", "name": "Karl Coding", "site": "https://www.leekarl.com/" },
-  { "slug": "topinspo", "name": "Topinspo", "site": "https://topinspo.design/skills" }
+  { "slug": "topinspo", "name": "Topinspo", "site": "https://topinspo.design/skills" },
+  { "slug": "simpleglyphs", "name": "Simple Glyphs", "site": "https://simpleglyphs.com/" }
 ]
