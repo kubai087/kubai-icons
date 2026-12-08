@@ -27,20 +27,20 @@
     "release": "npm run build:packages && changeset publish"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.16",
-    "@babel/parser": "^8.1.0",
-    "@changesets/changelog-github": "^1.0.1",
-    "@changesets/cli": "^3.0.3",
+    "@babel/core": "^7.29.17",
+    "@babel/parser": "^8.1.5",
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.1.0",
     "babel-preset-solid": "1.9.19",
     "esbuild": "^0.28.2",
-    "jsdom": "^31.0.0",
+    "jsdom": "^31.0.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "solid-js": "1.9.20",
     "solid-js-min": "npm:solid-js@1.9.0",
-    "svelte": "^5.59.2",
+    "svelte": "^5.60.2",
     "svelte-v5-min": "npm:svelte@5.20.0",
-    "vitest": "^5.1.0",
-    "vue": "^3.5.22"
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47"
   }
 }
