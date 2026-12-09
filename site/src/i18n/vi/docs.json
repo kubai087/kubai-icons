@@ -61,7 +61,7 @@
  "<0>color</0>; both follow the text color by default": "<0>color</0>; mặc định cả hai đều đi theo màu chữ",
  "<0>createIcon</0> returns an <1><svg></1> element that you can add to the page:": "<0>createIcon</0> trả về một phần tử <1><svg></1> mà bạn có thể thêm vào trang:",
  "<0>download=1</0>: makes the browser download the file.": "<0>download=1</0>: khiến trình duyệt tải tệp xuống.",
- "<0>hover</0>, <1>parent</1> or <2>none</2>. See below.": "<0>hover</0>, <1>parent</1> hoặc <2>none</2>. Xem bên dưới.",
+ "<0>hover</0>, <1>parent</1>, <2>auto</2> or <3>none</3>. See below.": "<0>hover</0>, <1>parent</1>, <2>auto</2> hoặc <3>none</3>. Xem bên dưới.",
  "<0>icons.json</0> lists every icon with its category and tags, and for badged icons, the base icon and the badge. <1>categories.json</1> lists the categories.": "<0>icons.json</0> liệt kê mọi biểu tượng cùng danh mục và thẻ, và với biểu tượng có huy hiệu thì kèm biểu tượng gốc và huy hiệu. <1>categories.json</1> liệt kê các danh mục.",
  "<0>isActive</0> runs a layered or two-tone motion in while it is true and back when it turns false, for toggles and selected tabs. A line icon plays each time it turns true, and a looping one repeats until it turns false.": "<0>isActive</0> chạy chuyển động nhiều lớp hoặc hai màu khi giá trị là true và trở lại khi chuyển thành false, dùng cho công tắc và tab đang chọn. Biểu tượng nét chạy mỗi lần giá trị chuyển thành true, còn chuyển động lặp sẽ lặp lại cho đến khi giá trị thành false.",
  "<0>kubai-duotone</0>": "<0>kubai-duotone</0>",

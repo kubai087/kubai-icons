@@ -61,7 +61,7 @@
  "<0>color</0>; both follow the text color by default": "<0>color</0> (どちらもデフォルトで文字色に追従)",
  "<0>createIcon</0> returns an <1><svg></1> element that you can add to the page:": "<0>createIcon</0> は、ページに追加できる <1><svg></1> 要素を返します。",
  "<0>download=1</0>: makes the browser download the file.": "<0>download=1</0>: ブラウザーでファイルをダウンロードさせます。",
- "<0>hover</0>, <1>parent</1> or <2>none</2>. See below.": "<0>hover</0>、<1>parent</1>、または <2>none</2>。下記を参照してください。",
+ "<0>hover</0>, <1>parent</1>, <2>auto</2> or <3>none</3>. See below.": "<0>hover</0>、<1>parent</1>、<2>auto</2>、または <3>none</3>。下記を参照してください。",
  "<0>icons.json</0> lists every icon with its category and tags, and for badged icons, the base icon and the badge. <1>categories.json</1> lists the categories.": "<0>icons.json</0> には、すべてのアイコンのカテゴリとタグが載っています。バッジ付きアイコンについては、ベースのアイコンとバッジも載っています。<1>categories.json</1> はカテゴリの一覧です。",
  "<0>isActive</0> runs a layered or two-tone motion in while it is true and back when it turns false, for toggles and selected tabs. A line icon plays each time it turns true, and a looping one repeats until it turns false.": "<0>isActive</0> は、レイヤーと 2 色のアイコンでは true の間モーションを進め、false になると元に戻します。トグルや選択中のタブに使います。線アイコンでは true になるたびに再生し、ループするモーションは false になるまで繰り返します。",
  "<0>kubai-duotone</0>": "<0>kubai-duotone</0>",

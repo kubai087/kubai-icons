@@ -61,7 +61,7 @@
  "<0>color</0>; both follow the text color by default": "<0>color</0>; दोनों डिफ़ॉल्ट रूप से टेक्स्ट रंग का पालन करते हैं",
  "<0>createIcon</0> returns an <1><svg></1> element that you can add to the page:": "<0>createIcon</0> एक <1><svg></1> एलिमेंट लौटाता है जिसे आप पेज में जोड़ सकते हैं:",
  "<0>download=1</0>: makes the browser download the file.": "<0>download=1</0>: ब्राउज़र फ़ाइल को डाउनलोड कर लेता है।",
- "<0>hover</0>, <1>parent</1> or <2>none</2>. See below.": "<0>hover</0>, <1>parent</1> या <2>none</2>। नीचे देखें।",
+ "<0>hover</0>, <1>parent</1>, <2>auto</2> or <3>none</3>. See below.": "<0>hover</0>, <1>parent</1>, <2>auto</2> या <3>none</3>। नीचे देखें।",
  "<0>icons.json</0> lists every icon with its category and tags, and for badged icons, the base icon and the badge. <1>categories.json</1> lists the categories.": "<0>icons.json</0> हर आइकन को उसकी श्रेणी और टैग के साथ सूचीबद्ध करता है, और बैज वाले आइकन के लिए बेस आइकन और बैज भी बताता है। <1>categories.json</1> में श्रेणियों की सूची है।",
  "<0>isActive</0> runs a layered or two-tone motion in while it is true and back when it turns false, for toggles and selected tabs. A line icon plays each time it turns true, and a looping one repeats until it turns false.": "<0>isActive</0> मान true रहने तक परतदार या दो रंग वाले आइकन का मोशन आगे चलाता है और false होने पर वापस ले जाता है; टॉगल और चुने गए टैब के लिए। लाइन आइकन हर बार मान true होने पर चलता है, और लूप वाला मोशन false होने तक दोहराता रहता है।",
  "<0>kubai-duotone</0>": "<0>kubai-duotone</0>",

@@ -42,6 +42,7 @@ export function SettingsLink() {
     </Link>
   );
 }`} />
+      <p>To skip the marker, set <code>trigger=&quot;auto&quot;</code>: the icon plays from the closest button, link, tab, menu item or switch around it. See <Link href="/docs/guides/button-hover/#auto">Play from a button</Link> for the icons it leaves still.</p>
       <h2>Icons chosen at runtime</h2>
       <p>When the icon name comes from data, such as a CMS or a database, use <code>DynamicIcon</code>. It loads each icon as a separate chunk the first time it is shown. It renders an empty placeholder on the server, so prefer named imports for icons that are always on the page.</p>
       <Code lang="tsx" code={`"use client";

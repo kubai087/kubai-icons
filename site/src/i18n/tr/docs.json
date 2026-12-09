@@ -61,7 +61,7 @@
  "<0>color</0>; both follow the text color by default": "<0>color</0>; her ikisi de varsayılan olarak metin rengini izler",
  "<0>createIcon</0> returns an <1><svg></1> element that you can add to the page:": "<0>createIcon</0>, sayfaya ekleyebileceğiniz bir <1><svg></1> öğesi döndürür:",
  "<0>download=1</0>: makes the browser download the file.": "<0>download=1</0>: tarayıcının dosyayı indirmesini sağlar.",
- "<0>hover</0>, <1>parent</1> or <2>none</2>. See below.": "<0>hover</0>, <1>parent</1> veya <2>none</2>. Aşağıya bakın.",
+ "<0>hover</0>, <1>parent</1>, <2>auto</2> or <3>none</3>. See below.": "<0>hover</0>, <1>parent</1>, <2>auto</2> veya <3>none</3>. Aşağıya bakın.",
  "<0>icons.json</0> lists every icon with its category and tags, and for badged icons, the base icon and the badge. <1>categories.json</1> lists the categories.": "<0>icons.json</0> her simgeyi kategorisi ve etiketleriyle listeler; rozetli simgeler için temel simgeyi ve rozeti de gösterir. <1>categories.json</1> kategorileri listeler.",
  "<0>isActive</0> runs a layered or two-tone motion in while it is true and back when it turns false, for toggles and selected tabs. A line icon plays each time it turns true, and a looping one repeats until it turns false.": "<0>isActive</0>, katmanlı veya çift renkli bir hareketi değer true olduğu sürece oynatır ve false olduğunda geri alır; anahtarlar ve seçili sekmeler için uygundur. Çizgi simgesi değer her true olduğunda oynar; döngülü olan ise değer false olana kadar tekrar eder.",
  "<0>kubai-duotone</0>": "<0>kubai-duotone</0>",

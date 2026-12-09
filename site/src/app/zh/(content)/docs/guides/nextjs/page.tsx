@@ -42,6 +42,7 @@ export function SettingsLink() {
     </Link>
   );
 }`} />
+      <p>不想加标记时，可以设置 <code>trigger=&quot;auto&quot;</code>：图标会从外层最近的按钮、链接、tab、菜单项或开关触发。哪些图标会保持静止，见<Link href="/zh/docs/guides/button-hover/#auto">由按钮触发动效</Link>。</p>
       <h2>运行时决定的图标</h2>
       <p>图标名称来自数据（例如 CMS 或数据库）时，使用 <code>DynamicIcon</code>。它在首次显示某个图标时单独加载该图标的代码块。它在服务端只渲染一个空占位，所以始终显示在页面上的图标仍建议按名称导入。</p>
       <Code lang="tsx" code={`"use client";

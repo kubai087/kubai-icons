@@ -61,7 +61,7 @@
  "<0>color</0>; both follow the text color by default": "<0>color</0> ; les deux suivent la couleur du texte par défaut",
  "<0>createIcon</0> returns an <1><svg></1> element that you can add to the page:": "<0>createIcon</0> renvoie un élément <1><svg></1> que vous pouvez ajouter à la page :",
  "<0>download=1</0>: makes the browser download the file.": "<0>download=1</0> : le navigateur télécharge le fichier.",
- "<0>hover</0>, <1>parent</1> or <2>none</2>. See below.": "<0>hover</0>, <1>parent</1> ou <2>none</2>. Voir ci-dessous.",
+ "<0>hover</0>, <1>parent</1>, <2>auto</2> or <3>none</3>. See below.": "<0>hover</0>, <1>parent</1>, <2>auto</2> ou <3>none</3>. Voir ci-dessous.",
  "<0>icons.json</0> lists every icon with its category and tags, and for badged icons, the base icon and the badge. <1>categories.json</1> lists the categories.": "<0>icons.json</0> liste chaque icône avec sa catégorie et ses étiquettes, et, pour les icônes à badge, l’icône de base et le badge. <1>categories.json</1> liste les catégories.",
  "<0>isActive</0> runs a layered or two-tone motion in while it is true and back when it turns false, for toggles and selected tabs. A line icon plays each time it turns true, and a looping one repeats until it turns false.": "<0>isActive</0> joue une animation en couches ou bicolore tant que la valeur est true et la ramène quand elle passe à false, pour les interrupteurs et les onglets sélectionnés. Une icône trait joue à chaque passage à true, et une animation en boucle se répète jusqu’au passage à false.",
  "<0>kubai-duotone</0>": "<0>kubai-duotone</0>",

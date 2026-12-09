@@ -49,6 +49,7 @@ import { Settings } from "kubai-icons-vue";
     Settings
   </NuxtLink>
 </template>`} />
+      <p>To skip the marker, set <code>trigger=&quot;auto&quot;</code>: the icon plays from the closest button, link, tab, menu item or switch around it. See <Link href="/docs/guides/button-hover/#auto">Play from a button</Link> for the icons it leaves still.</p>
       <p>More patterns are in <Link href="/docs/guides/button-hover/">Play an icon&apos;s animation when its button is hovered</Link>.</p>
       <h2>Toggle icons with v-model</h2>
       <p>Toggle icons, such as <code>Bookmark</code>, switch between two states when clicked or tapped. Bind the state with <code>v-model:active</code>:</p>

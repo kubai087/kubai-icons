@@ -61,7 +61,7 @@
  "<0>color</0>; both follow the text color by default": "<0>color</0>; ambos siguen el color del texto de forma predeterminada",
  "<0>createIcon</0> returns an <1><svg></1> element that you can add to the page:": "<0>createIcon</0> devuelve un elemento <1><svg></1> que puedes añadir a la página:",
  "<0>download=1</0>: makes the browser download the file.": "<0>download=1</0>: hace que el navegador descargue el archivo.",
- "<0>hover</0>, <1>parent</1> or <2>none</2>. See below.": "<0>hover</0>, <1>parent</1> o <2>none</2>. Véase más abajo.",
+ "<0>hover</0>, <1>parent</1>, <2>auto</2> or <3>none</3>. See below.": "<0>hover</0>, <1>parent</1>, <2>auto</2> o <3>none</3>. Véase más abajo.",
  "<0>icons.json</0> lists every icon with its category and tags, and for badged icons, the base icon and the badge. <1>categories.json</1> lists the categories.": "<0>icons.json</0> enumera todos los iconos con su categoría y etiquetas y, en los iconos con insignia, el icono base y la insignia. <1>categories.json</1> enumera las categorías.",
  "<0>isActive</0> runs a layered or two-tone motion in while it is true and back when it turns false, for toggles and selected tabs. A line icon plays each time it turns true, and a looping one repeats until it turns false.": "<0>isActive</0> reproduce un movimiento en capas o bicolor mientras vale true y lo devuelve cuando pasa a false, para interruptores y pestañas seleccionadas. Un icono de línea se reproduce cada vez que pasa a true, y uno en bucle se repite hasta que pasa a false.",
  "<0>kubai-duotone</0>": "<0>kubai-duotone</0>",

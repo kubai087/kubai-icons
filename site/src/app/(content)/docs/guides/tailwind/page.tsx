@@ -50,6 +50,7 @@ export default function Page() {
   Launch
 </a>`} />
       <p>Here the class changes the color on hover and the trigger plays the motion, so both happen together. More patterns are in <Link href="/docs/guides/button-hover/">Play an icon&apos;s animation when its button is hovered</Link>.</p>
+      <p>To skip the marker, set <code>trigger=&quot;auto&quot;</code>: the icon plays from the closest button, link, tab, menu item or switch around it. See <Link href="/docs/guides/button-hover/#auto">Play from a button</Link> for the icons it leaves still.</p>
       <h2>Static SVG files</h2>
       <p>Files from <code>kubai-icons-static</code> have their colors written in, so text color classes don&apos;t change them. Size them like any image. Each file has a margin for the drop shadow, so a 28px image matches a live icon at 24px:</p>
       <Code lang="html" code={`<img src="https://cdn.jsdelivr.net/npm/kubai-icons-static@0/svg/folder.svg" class="size-7" alt="" />`} />

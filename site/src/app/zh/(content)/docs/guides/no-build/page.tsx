@@ -31,7 +31,7 @@ export default function Page() {
           <tr><td><code>color</code></td><td>currentColor</td><td>主色，所有色调都由它计算得出。</td></tr>
           <tr><td><code>variant</code></td><td>color</td><td><code>soft</code> 使用更浅的填充色和更深的轮廓。</td></tr>
           <tr><td><code>badge-color</code></td><td>深灰色</td><td>角标圆底的颜色，也可以设为 <code>semantic</code>。</td></tr>
-          <tr><td><code>trigger</code></td><td>hover</td><td><code>hover</code>、<code>parent</code> 或 <code>none</code>，见下文。</td></tr>
+          <tr><td><code>trigger</code></td><td>hover</td><td><code>hover</code>、<code>parent</code>、<code>auto</code> 或 <code>none</code>，见下文。</td></tr>
           <tr><td><code>label</code></td><td>无</td><td>无障碍名称。不设置时，屏幕阅读器会跳过这个图标。</td></tr>
         </tbody>
       </table>
@@ -42,6 +42,7 @@ export default function Page() {
   <kubai-icon name="download" size="18" trigger="parent"></kubai-icon>
   Downloads
 </a>`} />
+      <p>不想加标记时，可以设置 <code>trigger=&quot;auto&quot;</code>：图标会从外层最近的按钮、链接、tab、菜单项或开关触发。哪些图标会保持静止，见<Link href="/zh/docs/guides/button-hover/#auto">由按钮触发动效</Link>。</p>
       <h2>WordPress 和其他 CMS</h2>
       <p>在 WordPress 区块编辑器中添加一个“自定义 HTML”区块，把 script 标签和图标粘贴进去。如果很多页面都会用到图标，可以通过主题或在 head 中插入代码的插件，把 script 标签在站点头部添加一次，区块中只写 <code>&lt;kubai-icon&gt;</code> 元素。支持自定义 HTML 的其他 CMS 和建站工具也可以用同样的方法。</p>
       <Code lang="html" code={`${SCRIPT}

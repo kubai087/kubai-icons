@@ -50,6 +50,7 @@ export default function Page() {
   Launch
 </a>`} />
       <p>这里类名负责在悬停时改变颜色，触发器负责播放动效，两者会同时发生。更多写法见<Link href="/zh/docs/guides/button-hover/">悬停按钮时播放图标动效</Link>。</p>
+      <p>不想加标记时，可以设置 <code>trigger=&quot;auto&quot;</code>：图标会从外层最近的按钮、链接、tab、菜单项或开关触发。哪些图标会保持静止，见<Link href="/zh/docs/guides/button-hover/#auto">由按钮触发动效</Link>。</p>
       <h2>静态 SVG 文件</h2>
       <p><code>kubai-icons-static</code> 中的文件已经写入了颜色，文字颜色类不会改变它们。像普通图片一样设置尺寸即可。每个文件都为投影留出了边距，所以 28px 的图片与 24px 的动态图标大小一致：</p>
       <Code lang="html" code={`<img src="https://cdn.jsdelivr.net/npm/kubai-icons-static@0/svg/folder.svg" class="size-7" alt="" />`} />

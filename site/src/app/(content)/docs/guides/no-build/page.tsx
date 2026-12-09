@@ -31,7 +31,7 @@ export default function Page() {
           <tr><td><code>color</code></td><td>currentColor</td><td>The accent color that every tone is calculated from.</td></tr>
           <tr><td><code>variant</code></td><td>color</td><td><code>soft</code> uses lighter fills and darker outlines.</td></tr>
           <tr><td><code>badge-color</code></td><td>dark gray</td><td>Color of the badge disc, or <code>semantic</code>.</td></tr>
-          <tr><td><code>trigger</code></td><td>hover</td><td><code>hover</code>, <code>parent</code> or <code>none</code>. See below.</td></tr>
+          <tr><td><code>trigger</code></td><td>hover</td><td><code>hover</code>, <code>parent</code>, <code>auto</code> or <code>none</code>. See below.</td></tr>
           <tr><td><code>label</code></td><td>None</td><td>Accessible name. Without it, screen readers skip the icon.</td></tr>
         </tbody>
       </table>
@@ -42,6 +42,7 @@ export default function Page() {
   <kubai-icon name="download" size="18" trigger="parent"></kubai-icon>
   Downloads
 </a>`} />
+      <p>To skip the marker, set <code>trigger=&quot;auto&quot;</code>: the icon plays from the closest button, link, tab, menu item or switch around it. See <Link href="/docs/guides/button-hover/#auto">Play from a button</Link> for the icons it leaves still.</p>
       <h2>WordPress & other CMSs</h2>
       <p>In the WordPress block editor, add a <strong>Custom HTML</strong> block and paste the script tag and the icons into it. If you use icons on many pages, add the script tag once to the site&apos;s header instead, through your theme or a plugin that inserts code into the head, and use only the <code>&lt;kubai-icon&gt;</code> elements in your blocks. The same approach works in any CMS or site builder that accepts custom HTML.</p>
       <Code lang="html" code={`${SCRIPT}

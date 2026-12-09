@@ -61,7 +61,7 @@
  "<0>color</0>; both follow the text color by default": "<0>color</0>؛ وكلاهما يتبع لون النص افتراضيًا",
  "<0>createIcon</0> returns an <1><svg></1> element that you can add to the page:": "<0>createIcon</0> تعيد عنصر <1><svg></1> يمكنك إضافته إلى الصفحة:",
  "<0>download=1</0>: makes the browser download the file.": "<0>download=1</0>: يجعل المتصفح ينزّل الملف.",
- "<0>hover</0>, <1>parent</1> or <2>none</2>. See below.": "<0>hover</0> أو <1>parent</1> أو <2>none</2>. انظر أدناه.",
+ "<0>hover</0>, <1>parent</1>, <2>auto</2> or <3>none</3>. See below.": "<0>hover</0> أو <1>parent</1> أو <2>auto</2> أو <3>none</3>. انظر أدناه.",
  "<0>icons.json</0> lists every icon with its category and tags, and for badged icons, the base icon and the badge. <1>categories.json</1> lists the categories.": "<0>icons.json</0> يسرد كل أيقونة مع فئتها ووسومها، وللأيقونات ذات الشارة الأيقونة الأساسية والشارة. <1>categories.json</1> يسرد الفئات.",
  "<0>isActive</0> runs a layered or two-tone motion in while it is true and back when it turns false, for toggles and selected tabs. A line icon plays each time it turns true, and a looping one repeats until it turns false.": "<0>isActive</0> يشغّل حركة الأيقونة متعددة الطبقات أو ثنائية اللون ما دامت قيمته true ويعيدها عندما تصبح false، وهو مناسب لمفاتيح التبديل وعلامات التبويب المحددة. أما الأيقونة الخطية فتتحرك في كل مرة تصبح فيها القيمة true، وتتكرر الحركة الدائرية حتى تصبح false.",
  "<0>kubai-duotone</0>": "<0>kubai-duotone</0>",

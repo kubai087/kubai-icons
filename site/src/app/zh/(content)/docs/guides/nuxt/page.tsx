@@ -49,6 +49,7 @@ import { Settings } from "kubai-icons-vue";
     Settings
   </NuxtLink>
 </template>`} />
+      <p>不想加标记时，可以设置 <code>trigger=&quot;auto&quot;</code>：图标会从外层最近的按钮、链接、tab、菜单项或开关触发。哪些图标会保持静止，见<Link href="/zh/docs/guides/button-hover/#auto">由按钮触发动效</Link>。</p>
       <p>更多写法见<Link href="/zh/docs/guides/button-hover/">悬停按钮时播放图标动效</Link>。</p>
       <h2>用 v-model 绑定切换型图标</h2>
       <p>切换型图标（例如 <code>Bookmark</code>）在点击或点按时切换两种状态。用 <code>v-model:active</code> 绑定这个状态：</p>

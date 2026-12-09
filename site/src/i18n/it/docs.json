@@ -61,7 +61,7 @@
  "<0>color</0>; both follow the text color by default": "<0>color</0>; entrambe seguono il colore del testo per impostazione predefinita",
  "<0>createIcon</0> returns an <1><svg></1> element that you can add to the page:": "<0>createIcon</0> restituisce un elemento <1><svg></1> che puoi aggiungere alla pagina:",
  "<0>download=1</0>: makes the browser download the file.": "<0>download=1</0>: fa scaricare il file al browser.",
- "<0>hover</0>, <1>parent</1> or <2>none</2>. See below.": "<0>hover</0>, <1>parent</1> oppure <2>none</2>. Vedi sotto.",
+ "<0>hover</0>, <1>parent</1>, <2>auto</2> or <3>none</3>. See below.": "<0>hover</0>, <1>parent</1>, <2>auto</2> oppure <3>none</3>. Vedi sotto.",
  "<0>icons.json</0> lists every icon with its category and tags, and for badged icons, the base icon and the badge. <1>categories.json</1> lists the categories.": "<0>icons.json</0> elenca ogni icona con la sua categoria e i suoi tag e, per le icone con badge, l'icona di base e il badge. <1>categories.json</1> elenca le categorie.",
  "<0>isActive</0> runs a layered or two-tone motion in while it is true and back when it turns false, for toggles and selected tabs. A line icon plays each time it turns true, and a looping one repeats until it turns false.": "<0>isActive</0> esegue un'animazione a livelli o bicolore finché è true e la riporta indietro quando diventa false, per interruttori e schede selezionate. Un'icona lineare si anima ogni volta che diventa true, e una in loop si ripete finché non diventa false.",
  "<0>kubai-duotone</0>": "<0>kubai-duotone</0>",

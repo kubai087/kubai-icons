@@ -61,7 +61,7 @@
  "<0>color</0>; both follow the text color by default": "<0>color</0>(둘 다 기본으로 텍스트 색상을 따름)",
  "<0>createIcon</0> returns an <1><svg></1> element that you can add to the page:": "<0>createIcon</0>은 페이지에 추가할 수 있는 <1><svg></1> 요소를 반환합니다.",
  "<0>download=1</0>: makes the browser download the file.": "<0>download=1</0>: 브라우저가 파일을 다운로드하게 합니다.",
- "<0>hover</0>, <1>parent</1> or <2>none</2>. See below.": "<0>hover</0>, <1>parent</1>, <2>none</2> 중 하나입니다. 아래 설명을 참고하세요.",
+ "<0>hover</0>, <1>parent</1>, <2>auto</2> or <3>none</3>. See below.": "<0>hover</0>, <1>parent</1>, <2>auto</2>, <3>none</3> 중 하나입니다. 아래 설명을 참고하세요.",
  "<0>icons.json</0> lists every icon with its category and tags, and for badged icons, the base icon and the badge. <1>categories.json</1> lists the categories.": "<0>icons.json</0>에는 모든 아이콘의 카테고리와 태그가 있고, 배지가 있는 아이콘은 기본 아이콘과 배지도 함께 있습니다. <1>categories.json</1>에는 카테고리 목록이 있습니다.",
  "<0>isActive</0> runs a layered or two-tone motion in while it is true and back when it turns false, for toggles and selected tabs. A line icon plays each time it turns true, and a looping one repeats until it turns false.": "<0>isActive</0>는 레이어드와 투톤 아이콘에서는 값이 true인 동안 모션을 진행하고 false가 되면 되돌립니다. 토글이나 선택된 탭에 사용합니다. 라인 아이콘은 값이 true가 될 때마다 재생하며, 반복 모션은 false가 될 때까지 반복합니다.",
  "<0>kubai-duotone</0>": "<0>kubai-duotone</0>",
