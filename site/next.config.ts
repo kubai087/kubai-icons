@@ -16,7 +16,13 @@ export default async function config(): Promise<NextConfig> {
     basePath,
     trailingSlash: true,
     images: { unoptimized: true },
-    env: { NEXT_PUBLIC_BASE_PATH: basePath, NEXT_PUBLIC_GITHUB_STARS: String(stars ?? ""), NEXT_PUBLIC_NPM_DOWNLOADS: `${total},${week}` },
+    env: {
+      NEXT_PUBLIC_BASE_PATH: basePath,
+      NEXT_PUBLIC_GITHUB_STARS: String(stars ?? ""),
+      // When the count above was read, so the page can tell whether a visitor's saved count is older.
+      NEXT_PUBLIC_GITHUB_STARS_AT: stars === null ? "" : String(Date.now()),
+      NEXT_PUBLIC_NPM_DOWNLOADS: `${total},${week}`,
+    },
     turbopack: {
       rules: {
         "*.css": {

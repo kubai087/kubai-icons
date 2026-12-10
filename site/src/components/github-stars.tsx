@@ -7,19 +7,33 @@ import { REPO, fetchStars } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { useTr } from "@/lib/use-locale";
 
-const KEY = "kubai-github-stars";
+/** v2: the first key stamped a failed request as a new reading, so its counts cannot be trusted. */
+const KEY = "kubai-github-stars-v2";
+const OLD_KEY = "kubai-github-stars";
 /** How long a reading is reused. GitHub allows each visitor 60 unauthenticated requests an hour. */
 const FRESH = 5 * 60 * 1000;
 /** The count at build time, so the first paint already has a number. */
 const AT_BUILD = Number(process.env.NEXT_PUBLIC_GITHUB_STARS) || null;
+/** When AT_BUILD was read; 0 when the build could not read it. */
+const BUILT_AT = Number(process.env.NEXT_PUBLIC_GITHUB_STARS_AT) || 0;
 
-type Reading = { stars: number | null; at: number };
+/** `at` is when `stars` was read from GitHub; `tried` is the last request, which may have failed. */
+type Reading = { stars: number | null; at: number; tried: number };
 
 function load(): Reading | null {
-  try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; }
+  try {
+    const reading = JSON.parse(localStorage.getItem(KEY) || "null");
+    return reading && typeof reading.tried === "number" ? reading : null;
+  } catch {
+    return null;
+  }
 }
 function save(reading: Reading) {
   try { localStorage.setItem(KEY, JSON.stringify(reading)); } catch { /* ignore */ }
+}
+/** A saved count, unless the one built into the page was read after it. */
+function savedStars(reading: Reading | null): number | null {
+  return reading && reading.stars !== null && reading.at >= BUILT_AT ? reading.stars : null;
 }
 
 /** A link to the repository showing its current star count. */
@@ -29,20 +43,23 @@ export function GitHubStars({ className }: { className?: string }) {
 
   // A saved count is shown before the first paint of the app, so it never visibly swaps.
   useLayoutEffect(() => {
-    const saved = load();
-    if (saved?.stars != null) setStars(saved.stars);
+    try { localStorage.removeItem(OLD_KEY); } catch { /* ignore */ }
+    const saved = savedStars(load());
+    if (saved !== null) setStars(saved);
   }, []);
 
   useEffect(() => {
     let live = true;
     const refresh = async () => {
       const saved = load();
-      if (document.hidden || (saved && Date.now() - saved.at < FRESH)) return;
+      if (document.hidden || (saved && Date.now() - saved.tried < FRESH)) return;
       // Stamped before asking, so other tabs wait and a failed request is not repeated at once.
-      save({ stars: saved?.stars ?? null, at: Date.now() });
+      // Only `tried` moves: a failure leaves the count as old as it was.
+      save({ stars: saved?.stars ?? null, at: saved?.at ?? 0, tried: Date.now() });
       const next = await fetchStars();
       if (next === null) return;
-      save({ stars: next, at: Date.now() });
+      const now = Date.now();
+      save({ stars: next, at: now, tried: now });
       if (live) setStars(next);
     };
     refresh();
