@@ -6,7 +6,7 @@ export declare function lineIconMarkup(icon: KubaiIconData, options?: { strokeWi
 export declare function lineStill(line: NonNullable<KubaiIconData['line']>, options?: { s?: number; variant?: string; color?: string; size?: number; id?: string; badge?: string }): string;
 export declare const LINE_VARIANTS: KubaiLineVariant[];
 export declare const LINE_STROKE: { min: number; max: number; step: number; regular: number };
-/** The element whose hover and focus play the motion for a trigger, or null for none. 'auto': the closest button, link, tab, menu item, switch or [data-kubai-trigger]; null outside one, inside [data-kubai-still], and for state glyphs (check, circle, dot, chevron-*, chevrons-*, loader*). */
+/** The element whose hover and focus play the motion for a trigger, or null for none. 'auto': the closest button, link, tab, menu item, switch, listbox option or [data-kubai-trigger]; null outside one, inside [data-kubai-still], and for state glyphs (check, circle, dot, chevron-*, chevrons-*, loader*). */
 export declare function triggerHost(el: Element, icon: Pick<KubaiIconData, 'name'>, trigger?: KubaiTrigger): Element | null;
 export declare function bindTrigger(target: Element, controller: KubaiController, icon: Pick<KubaiIconData, 'tap'>, onToggle?: (active: boolean) => void): () => void;
 export declare function badgeStyle(icon: Pick<KubaiIconData, 'tone'>, badgeColor?: string): Record<string, string>;

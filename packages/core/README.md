@@ -28,6 +28,6 @@ From a CDN, with no build step:
 | `kubai-icons/icons.json` | Names, categories and tags |
 | `kubai-icons/duotone`, `kubai-icons/line` | The two-tone and line styles, with the same paths below them (`/icons/<name>`, `/dynamic`, `/icons.json`) |
 
-Options: `size`, `color` (defaults to currentColor), `variant` (`'color'` or `'soft'`), `badgeColor` (any colour or `'semantic'`; badges are black and white by default), `title`, `trigger` (`'hover'`, `'parent'`, `'auto'` or `'none'`; `'auto'` plays from the closest button, link, tab, menu item, switch or `[data-kubai-trigger]` and leaves state glyphs and icons inside `[data-kubai-still]` still, see `triggerHost`). Line icons also take `strokeWidth` (any width above 0, default 2) and `variant` (`'outline'`, `'line-duo'`, `'fill'` or `'solid-tint'`); on the web component, `icon-style="line"` and `stroke-width`.
+Options: `size`, `color` (defaults to currentColor), `variant` (`'color'` or `'soft'`), `badgeColor` (any colour or `'semantic'`; badges are black and white by default), `title`, `trigger` (`'hover'`, `'parent'`, `'auto'` or `'none'`; `'auto'` plays from the closest button, link, tab, menu item, switch, listbox option or `[data-kubai-trigger]` and leaves state glyphs and icons inside `[data-kubai-still]` still, see `triggerHost`). Line icons also take `strokeWidth` (any width above 0, default 2) and `variant` (`'outline'`, `'line-duo'`, `'fill'` or `'solid-tint'`); on the web component, `icon-style="line"` and `stroke-width`.
 
 [Documentation](https://icons.kubai.design/docs/javascript/) · MIT License

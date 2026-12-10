@@ -16,7 +16,7 @@ export declare function lineStill(line: NonNullable<KubaiIconData["line"]>, opti
 export declare const LINE_VARIANTS: KubaiLineVariant[];
 /** The stroke widths the line style is drawn for (0.25 to 3 in steps of 0.25) and the regular one; any width above 0 is drawn. */
 export declare const LINE_STROKE: { min: number; max: number; step: number; regular: number };
-/** The element whose hover and focus play the motion for a trigger, or null for none. 'auto': the closest button, link, tab, menu item, switch or [data-kubai-trigger]; null outside one, inside [data-kubai-still], and for state glyphs (check, circle, dot, chevron-*, chevrons-*, loader*). */
+/** The element whose hover and focus play the motion for a trigger, or null for none. 'auto': the closest button, link, tab, menu item, switch, listbox option or [data-kubai-trigger]; null outside one, inside [data-kubai-still], and for state glyphs (check, circle, dot, chevron-*, chevrons-*, loader*). */
 export declare function triggerHost(el: Element, icon: Pick<KubaiIconData, 'name'>, trigger?: KubaiTrigger): Element | null;
 export declare function bindTrigger(target: Element, controller: KubaiController, icon: Pick<KubaiIconData, 'tap'>, onToggle?: (active: boolean) => void): () => void;
 /** Creates an animated <svg> element. */
