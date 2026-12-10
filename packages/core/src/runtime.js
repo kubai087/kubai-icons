@@ -95,7 +95,8 @@ export function animate(svg, icon, { state = {}, variant } = {}) {
 
 const CARRIERS = [
   '[data-kubai-trigger]', 'button', 'a[href]', '[role="button"]', '[role="link"]', '[role="tab"]',
-  '[role="menuitem"]', '[role="menuitemradio"]', '[role="menuitemcheckbox"]', '[role="switch"]'
+  '[role="menuitem"]', '[role="menuitemradio"]', '[role="menuitemcheckbox"]', '[role="switch"]',
+  '[role="option"]'
 ].join(', ');
 // Glyphs that show a state rather than an object: a selection mark, a disclosure arrow, a spinner.
 const STATE_GLYPH = /^(check|circle|dot|chevrons?-[a-z-]+|loader(-[a-z-]+)?)$/;
@@ -103,8 +104,8 @@ const STATE_GLYPH = /^(check|circle|dot|chevrons?-[a-z-]+|loader(-[a-z-]+)?)$/;
 /**
  * The element whose hover and focus play an icon's motion, or null for none.
  * 'hover': the icon itself. 'parent': the closest [data-kubai-trigger], else the parent element.
- * 'auto': the closest interactive element (button, link, tab, menu item, switch or
- * [data-kubai-trigger]); null when there is none, inside [data-kubai-still], and for state
+ * 'auto': the closest interactive element (button, link, tab, menu item, switch, listbox option
+ * or [data-kubai-trigger]); null when there is none, inside [data-kubai-still], and for state
  * glyphs (check, circle, dot, chevron-*, chevrons-*, loader*). 'none': null.
  */
 export function triggerHost(el, icon, trigger = 'hover') {
@@ -140,6 +141,7 @@ export function bindTrigger(target, ctl, icon, onToggle) {
   };
   const blur = () => { if (!focused) return; focused = false; count = Math.max(0, count - 1); if (!count) ctl.hover(false); };
   const click = (e) => {
+    if (target !== ctl.svg && disabled(target)) return;
     if (icon.tap) {
       const active = !ctl.active;
       if (onToggle) onToggle(active); else ctl.state({ active });

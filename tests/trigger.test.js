@@ -63,7 +63,7 @@ describe('triggerHost', () => {
   });
 });
 
-describe('bindTrigger on a disabled parent', () => {
+describe('bindTrigger', () => {
   it.each([
     ['<button id="h" disabled></button>', false],
     ['<div id="h" role="button" aria-disabled="true"></div>', false],
@@ -78,6 +78,33 @@ describe('bindTrigger on a disabled parent', () => {
     host.dispatchEvent(new PointerEvent('pointerenter'));
     expect(ctl.hovered).toBe(plays);
     ctl.destroy();
+  });
+
+  it.each([
+    ['pointerenter', 'mouse', false, true],
+    ['pointerenter', 'mouse', true, false],
+    ['click', 'touch', true, false]
+  ])('%s (%s) on an option with aria-disabled="%s" plays: %s', (type, pointerType, disabled, plays) => {
+    const { byId } = page(`
+      <div role="listbox">
+        <div id="option" role="option" aria-disabled="${disabled}"><span id="icon"></span> Open</div>
+      </div>
+    `);
+    const option = byId('option');
+    const svg = createIcon(folder, { trigger: 'none' });
+    byId('icon').append(svg);
+
+    const host = triggerHost(svg, folder, 'auto');
+    expect(host).toBe(option);
+
+    const controller = animate(svg, folder);
+    const unbind = bindTrigger(host, controller, folder);
+    option.dispatchEvent(new PointerEvent(type, { pointerType }));
+    expect(controller.hovered).toBe(plays);
+    option.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse' }));
+    expect(controller.hovered).toBe(false);
+    unbind();
+    controller.destroy();
   });
 });
 

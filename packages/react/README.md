@@ -20,7 +20,7 @@ import { Folder, CalendarCheck, Bookmark } from 'kubai-icons-react';
 <a href="/files"><span><Folder size={18} trigger="auto" /></span> Files</a>
 ```
 
-`trigger`: `'hover'` (default, the icon itself), `'parent'` (the closest `[data-kubai-trigger]`, else the parent element), `'auto'` or `'none'`. With `'auto'` the motion plays from the closest button, link, tab, menu item, switch or `[data-kubai-trigger]`; icons outside one, inside `[data-kubai-still]` (put it on a list whose rows shouldn't all move) and state glyphs (check, circle, dot, chevrons, loaders) stay still. A disabled parent doesn't play the motion.
+`trigger`: `'hover'` (default, the icon itself), `'parent'` (the closest `[data-kubai-trigger]`, else the parent element), `'auto'` or `'none'`. With `'auto'` the motion plays from the closest button, link, tab, menu item, switch, listbox option or `[data-kubai-trigger]`; icons outside one, inside `[data-kubai-still]` (put it on a list whose rows shouldn't all move) and state glyphs (check, circle, dot, chevrons, loaders) stay still. A disabled parent doesn't play the motion.
 
 Props: `size`, `color`, `variant`, `badgeColor`, `trigger`, `hover`, `active` / `defaultActive` / `onActiveChange`, `title`, plus any SVG prop. `DynamicIcon` from `kubai-icons-react/dynamic` loads an icon by name.
 
