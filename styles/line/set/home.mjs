@@ -1148,4 +1148,31 @@ const BEAUTY = {
 };
 Object.assign(H, BEAUTY);
 
+// Security and privacy: the keypad lock on a front door.
+Object.assign(H, {
+  'smart-lock': {
+    nudge: [-1, 0],
+    label: '智能门锁', key: 'portrait',
+    plan: '主体：竖放的锁面板；辅助：从圆形锁座向左伸出的把手（压在面板左边上，切开面板）；细节：面板上部 2×2 的按键。按键只能是小圆点，墨量约占半成；面板偏右，整体左移 1',
+    weights: { [P]: 0.68, [S]: 0.26, [D]: 0.06 },
+    draw(g, ctx) {
+      // filled, the clear band round the handle is wider than the stroke: the keys move up and
+      // the handle sits a little higher with a smaller rose, so a stroke of ink stays between the
+      // band and the keys and the band stays clear of the plate's lower corner
+      const { h } = g, d = Math.max(0, g.s - 2), fill = ctx?.variant === 'fill', r = 0.75;
+      const ky = fill ? [5.5, 8.5] : [6.5, 9.5], y = fill ? 14.5 : 15, R = fill ? 1.75 - d * 0.25 : 2.25 - d * 0.5;
+      const keys = [[11.5, ky[0]], [14.5, ky[0]], [11.5, ky[1]], [14.5, ky[1]]];
+      return [
+        shell(g.box(7, 2, 12, 20, 4), { n: 'plate', role: P }),
+        ...keys.map(([x, yy], i) => solid(g.circ(x + (x < 13 ? d * 0.25 : -d * 0.25), yy + d * 0.25, r), { n: `k${i}`, role: D, on: 'plate' })),
+        line(g.seg(3 + h, y, 13, y), { n: 'lever', role: S, gap: true, part: 'handle' }),
+        shell(g.ring(13, y, R), { n: 'rose', role: S, gap: true, part: 'handle' })
+      ];
+    },
+    light: ['k0', 'k1', 'k2', 'k3'],
+    // 开门: the code is keyed in, then the handle is pressed down and held a moment
+    fx: [{ t: 'keys', on: ['k0'], a: [0.2, 1, 1, 1, 1], ms: 1000 }, { t: 'keys', on: ['k3'], a: [1, 0.2, 1, 1, 1], ms: 1000 }, { t: 'keys', on: ['k1'], a: [1, 1, 0.2, 1, 1], ms: 1000 }, { t: 'keys', on: ['lever'], o: [13, 15], r: [0, 0, 0, -20, -20], ms: 1000 }]
+  }
+});
+
 export default H;

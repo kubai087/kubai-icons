@@ -5415,5 +5415,41 @@
 "Zeilen umbrechen",
 "Sätze",
 "Untertitel"
+],
+"vault": [
+"Tresorraum",
+"Banktresor",
+"Tresortür",
+"Sicherheit"
+],
+"passkey": [
+"Passkey",
+"Zugangsschlüssel",
+"passwortlos",
+"Anmeldung"
+],
+"key-card": [
+"Schlüsselkarte",
+"Zutrittskarte",
+"Hotelkarte",
+"NFC"
+],
+"shield-user": [
+"Kontoschutz",
+"Kontosicherheit",
+"Identitätsschutz",
+"Benutzer"
+],
+"security-key": [
+"Sicherheitsschlüssel",
+"Hardware-Schlüssel",
+"2FA",
+"FIDO"
+],
+"combination-lock": [
+"Zahlenschloss",
+"Kombinationsschloss",
+"Vorhängeschloss",
+"Code"
 ]
 }

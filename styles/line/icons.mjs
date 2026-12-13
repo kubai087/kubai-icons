@@ -258,9 +258,9 @@ const CORE = {
         line(g.seg(12, 14.6 + (g.s - 1.75) * 1.2, 12, 17.4 - (g.s - 1.75) * 0.9), { n: 'hole', role: D, on: 'body' })
       ];
     },
-    // 上锁: the shackle is lifted and snaps down onto the body, its feet stopping where they rest
-    fx: { t: 'keys', on: ['shackle'], y: [-1.8, 0], ms: 260 },
-    enter: { t: 'from', on: ['shackle'], y: -1.8, hz: 2.6, z: 0.8 },
+    // 上锁: the shackle swings open on its right leg, which stays in the body, and snaps shut
+    fx: { t: 'keys', on: ['shackle'], o: [16, 11], r: [14, 0], ms: 300 },
+    enter: { t: 'from', on: ['shackle'], o: [16, 11], r: 14, hz: 2.6, z: 0.8 },
     swap: { icon: 'lock-open', act: true }
   },
   'lock-open': {

@@ -5852,5 +5852,41 @@
 "couper les lignes",
 "phrases",
 "sous-titres"
+],
+"vault": [
+"Chambre forte",
+"coffre-fort",
+"banque",
+"porte blindée"
+],
+"passkey": [
+"Clé d'accès",
+"passkey",
+"sans mot de passe",
+"connexion"
+],
+"key-card": [
+"Carte d'accès",
+"badge",
+"carte-clé",
+"NFC"
+],
+"shield-user": [
+"Sécurité du compte",
+"protection d'identité",
+"utilisateur",
+"bouclier"
+],
+"security-key": [
+"Clé de sécurité",
+"clé matérielle",
+"2FA",
+"FIDO"
+],
+"combination-lock": [
+"Cadenas à code",
+"cadenas",
+"combinaison",
+"code"
 ]
 }

@@ -986,4 +986,10 @@
 "file-pdf":["PDF belgesi","PDF","PDF dosyası","belge"],
 "ruby-text":["Okunuş notu","furigana","pinyin","telaffuz"],
 "flashcards":["Çalışma kartları","bilgi kartları","tekrar","kelime"],
-"text-split":["Metni böl","satırlara ayır","cümleler","altyazı"]}
+"text-split":["Metni böl","satırlara ayır","cümleler","altyazı"],
+"vault":["Kasa dairesi","kasa","banka","güvenlik"],
+"passkey":["Geçiş anahtarı","passkey","şifresiz giriş","oturum aç"],
+"key-card":["Giriş kartı","anahtar kart","NFC","otel kartı"],
+"shield-user":["Hesap güvenliği","kimlik koruması","kullanıcı","kalkan"],
+"security-key":["Güvenlik anahtarı","donanım anahtarı","2FA","FIDO"],
+"combination-lock":["Şifreli kilit","asma kilit","kod","kombinasyon"]}

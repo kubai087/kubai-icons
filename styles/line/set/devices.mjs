@@ -1425,6 +1425,44 @@ const sheetClear = (v) => ({
 const PRINTER_B = named('printer');
 const SLASH_CUT = { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' };
 
+// Security and privacy: the office shredder and the tracker on a key ring.
+Object.assign(icons, {
+  'paper-shredder': {
+    label: '碎纸机', key: 'square',
+    plan: '主体：机身（横放的圆角矩形）；辅助：从上面的进纸口伸出的纸（开口的线，两脚接到机身顶边）；细节：从下面出来的四条纸条，长短交替',
+    weights: { [P]: 0.44, [S]: 0.24, [D]: 0.32 },
+    draw(g) {
+      const { h } = g, top = 9, bot = 16, c = 2 - h, x0 = 7 + h, x1 = 17 - h;
+      return [
+        line(`M${n(x0)} ${n(top + h)}V${n(3 + h + c)}A${n(c)} ${n(c)} 0 0 1 ${n(x0 + c)} ${n(3 + h)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 1 ${n(x1)} ${n(3 + h + c)}V${n(top + h)}`, { n: 'page', role: S }),
+        shell(g.box(3, top, 18, bot - top, 3), { n: 'body', role: P }),
+        ...[6, 10, 14, 18].map((x, i) => line(g.seg(x, bot - h, x, (i % 2 ? 21 : 19.5) - h), { n: `s${i}`, role: D }))
+      ];
+    },
+    light: ['s0', 's1', 's2', 's3'],
+    // 粉碎: the strips come out of the slot one after another
+    fx: { t: 'draw', on: ['s0', 's1', 's2', 's3'], stagger: 70 }
+  },
+  'item-tracker': {
+    label: '防丢器', key: 'circle', fit: 'y', anchor: 'base',
+    plan: '主体：圆形防丢器；辅助：上面挂着的钥匙圈（小圆环，下沿与防丢器相连）；细节：中间的小圆',
+    weights: { [P]: 0.62, [S]: 0.2, [D]: 0.18 },
+    draw(g) {
+      const k = 1 - Math.max(0, g.s - 2) * 0.3;
+      return [
+        // the ring's centre line meets the tag's at the top, so the two read as one piece
+        shell(g.ring(12, 4.25 + 2 * g.h, 2.75), { n: 'loop', role: S }),
+        shell(g.ring(12, 14.5, 7.5), { n: 'tag', role: P }),
+        shell(g.ring(12, 14.5, 2.75 * k), { n: 'dot', role: D, on: 'tag' })
+      ];
+    },
+    light: ['dot'],
+    // 响铃找物: the tag swings on its ring
+    fx: { t: 'wiggle', on: ['tag', 'dot'], o: [12, 7], deg: 12 },
+    allow: { keyline: '防丢器挂在钥匙圈下，圆本身比方框窄' }
+  }
+});
+
 export default {
   ...icons,
   'bluetooth-off': off({ ...slash(named('bluetooth'), { label: '蓝牙关闭' }), allow: SLASH_CUT }, 'bluetooth', { t: 'keys', on: ['rune'], o: [12, 12], s: [0.88], ms: 240 }),

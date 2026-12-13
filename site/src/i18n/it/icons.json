@@ -986,4 +986,10 @@
 "file-pdf":["Documento PDF","PDF","file PDF","documento"],
 "ruby-text":["Annotazione di lettura","furigana","pinyin","pronuncia"],
 "flashcards":["Flashcard","schede di studio","ripasso","vocabolario"],
-"text-split":["Dividi testo","spezza righe","frasi","sottotitoli"]}
+"text-split":["Dividi testo","spezza righe","frasi","sottotitoli"],
+"vault":["Caveau","camera blindata","banca","cassaforte"],
+"passkey":["Passkey","chiave di accesso","senza password","accesso"],
+"key-card":["Tessera d'accesso","badge","carta chiave","NFC"],
+"shield-user":["Sicurezza dell'account","protezione identità","utente","scudo"],
+"security-key":["Chiave di sicurezza","chiave hardware","2FA","FIDO"],
+"combination-lock":["Lucchetto a combinazione","lucchetto","codice","combinazione"]}

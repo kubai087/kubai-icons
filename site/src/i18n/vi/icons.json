@@ -987,5 +987,11 @@
 "file-pdf":["Tài liệu PDF","PDF","tệp PDF","tài liệu"],
 "ruby-text":["Chú âm","furigana","pinyin","phát âm"],
 "flashcards":["Thẻ ghi nhớ","flashcard","ôn tập","từ vựng"],
-"text-split":["Tách văn bản","ngắt dòng","câu","phụ đề"]
+"text-split":["Tách văn bản","ngắt dòng","câu","phụ đề"],
+"vault":["Kho tiền","két sắt","ngân hàng","hầm"],
+"passkey":["Mã khóa truy cập","passkey","không mật khẩu","đăng nhập"],
+"key-card":["Thẻ ra vào","thẻ từ","NFC","thẻ khách sạn"],
+"shield-user":["Bảo mật tài khoản","bảo vệ danh tính","người dùng","khiên"],
+"security-key":["Khóa bảo mật","khóa phần cứng","2FA","FIDO"],
+"combination-lock":["Khóa số","ổ khóa","mã số","khóa mật mã"]
 }

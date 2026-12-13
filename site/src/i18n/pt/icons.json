@@ -5350,5 +5350,41 @@
 "quebrar linhas",
 "frases",
 "legendas"
+],
+"vault": [
+"Casa-forte",
+"cofre",
+"banco",
+"caixa-forte"
+],
+"passkey": [
+"Chave de acesso",
+"passkey",
+"sem senha",
+"entrar"
+],
+"key-card": [
+"Cartão de acesso",
+"cartão-chave",
+"NFC",
+"crachá"
+],
+"shield-user": [
+"Segurança da conta",
+"proteção de identidade",
+"usuário",
+"escudo"
+],
+"security-key": [
+"Chave de segurança",
+"chave física",
+"2FA",
+"FIDO"
+],
+"combination-lock": [
+"Cadeado de segredo",
+"cadeado",
+"código",
+"combinação"
 ]
 }

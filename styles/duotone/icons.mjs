@@ -9323,3 +9323,82 @@ Object.assign(ICONS, {
     ]
   }
 });
+
+// Batch: security and privacy
+// The seams of brick-wall: two between its three courses, one joint in the top and bottom
+// courses and two in the middle one, so the bricks are laid in a stagger. Its corners are
+// those of a tall body (M), so the bricks keep square shoulders.
+const WALL = rr(1, 2, 14, 12, M);
+const WALL_SEAMS = 'M0 5.833H16M0 10.167H16M8 0V5.833M8 10.167V16M4.5 5.833V10.167M11.5 5.833V10.167';
+Object.assign(ICONS, {
+  'brick-wall': {
+    label: '防火墙',
+    key: 'landscape',
+    layers: [
+      // A wall of three courses cut apart by white seams, the joints staggered; the top and
+      // bottom courses light, the middle one blue.
+      L(WALL, { ...Bt, clip: rr(0, 0, 16, 5.833) + rr(0, 10.167, 16, 5.833), cut: [C(WALL_SEAMS, W)] }),
+      L(WALL, { clip: rr(0, 6.333, 16, 3.333), cut: [C(WALL_SEAMS, W)] })
+    ]
+  },
+  'key-round': {
+    label: '密钥',
+    key: 'portrait',
+    layers: [
+      // key's blue shaft and teeth turned to 45°, head top right and teeth to the lower right, as
+      // the layered key-round; the slant is what tells it from key, which lies flat. A solid light
+      // round head cuts a gap of W round itself and carries a blue dot at its centre.
+      L(polygon([[7.923, 5.248], [1.77, 11.401], [5.359, 14.99], [6.384, 13.965], [4.505, 12.085], [5.188, 11.401], [7.068, 13.281], [8.094, 12.255], [6.214, 10.376], [9.632, 6.957]], [0, 1, 0.5, 0.5, 0, 0, 0.5, 0.5, 0, 0])),
+      L(circ(10.486, 4.394, 3.384), { ...Bt, gap: W }),
+      L(circ(10.486, 4.394, 1.25))
+    ]
+  },
+  locker: {
+    label: '储物柜',
+    key: 'tall',
+    layers: [
+      // A tall light locker door with three short blue vent slats near the top, a gap of 1 apart
+      // and centred, and a blue latch on its right side lower down.
+      L(rr(3, 1, 10, 14, M), Bt),
+      L('M6.625 3.625H9.375M6.625 5.875H9.375M6.625 8.125H9.375', { sw: D }),
+      L(pill(9.5, 10, 1.5, 3))
+    ]
+  },
+  'smart-lock': {
+    label: '智能门锁',
+    key: 'portrait',
+    layers: [
+      // A tall light door plate with a 2×2 blue keypad near its top and, in front of it, a blue
+      // lever handle on a round rose at the plate's centre line, reaching out to the left.
+      L(rr(6, 1, 8, 14, M), Bt),
+      L(circ(9, 4, 0.75)),
+      L(circ(11, 4, 0.75)),
+      L(circ(9, 6, 0.75)),
+      L(circ(11, 6, 0.75)),
+      L(pill(2, 10, 8, 2) + circ(10, 11, 2), { gap: W })
+    ]
+  },
+  'security-key': {
+    label: '安全密钥',
+    key: 'flat',
+    layers: [
+      // A light key body with a key-ring hole cut near its left end and a blue round touch pad
+      // in the middle, the same distance from the top, bottom and right; one gap to the right a
+      // short blue USB plug.
+      L(rr(1, 4, 11, 8, M), { ...Bt, cut: [C(circ(3.125, 8, 0.875))] }),
+      L(circ(8, 8, 2.25)),
+      L(rr(13, 5.75, 2, 4.5, [0, 0.75, 0.75, 0]))
+    ]
+  },
+  'combination-lock': {
+    label: '密码锁',
+    key: 'portrait',
+    layers: [
+      // lock's shackle and body with a blue combination dial in place of the slot: a disc with
+      // a white spindle hole and a white index notch at its top, as vault's dial.
+      L('M4.75 7V5a3.25 3.25 0 0 1 6.5 0V7', { sw: K }),
+      L(rr(2, 6.5, 12, 8.5, M), { ...Bt, gap: W }),
+      L(circ(8, 10.75, 2.5), { cut: [C(circ(8, 10.75, 0.875) + rr(7.5, 8.25, 1, 1.5, 0))] })
+    ]
+  }
+});

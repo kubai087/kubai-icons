@@ -986,4 +986,10 @@
 "file-pdf":["Dokumen PDF","PDF","berkas PDF","dokumen"],
 "ruby-text":["Anotasi bacaan","furigana","pinyin","pelafalan"],
 "flashcards":["Kartu hafalan","flashcard","mengulang","kosakata"],
-"text-split":["Pisah teks","pecah baris","kalimat","subtitel"]}
+"text-split":["Pisah teks","pecah baris","kalimat","subtitel"],
+"vault":["Ruang besi","brankas","bank","vault"],
+"passkey":["Kunci sandi","passkey","tanpa sandi","masuk"],
+"key-card":["Kartu akses","kartu kunci","NFC","kartu hotel"],
+"shield-user":["Keamanan akun","perlindungan identitas","pengguna","perisai"],
+"security-key":["Kunci keamanan","kunci perangkat keras","2FA","FIDO"],
+"combination-lock":["Gembok kombinasi","gembok","kode","kunci"]}

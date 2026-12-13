@@ -476,7 +476,7 @@ const more = {
     line(arch(10, 14, 7, 10 + g.h), { n: 'shackle', role: D, on: 'page', part: 'lock' }),
     ...(ctx?.variant === 'fill' ? [solid(arch(10, 14, 7, 10 + g.h) + 'Z', { n: 'inside', role: D, on: 'page', part: 'lock' })] : []),
     shell(g.box(8, 10, 8, 6, 1.75), { n: 'body', role: D, on: 'page', part: 'lock' })
-  ], 0.26, { t: 'keys', on: ['shackle', 'inside'], y: [-1.2, 0.3], ms: 260 }),
+  ], 0.26, { t: 'keys', on: ['shackle', 'inside'], o: [14, 11], r: [20, 0], ms: 300 }),
   'file-down': fileWith('下载文件', '向下的箭头（面性里箭头头部是实心的，不留夹角）', (g, ctx) => [
     line(g.seg(12, 7, 12, 16.5) + g.pl([[8.5, 13], [12, 16.5], [15.5, 13]]), { n: 'arrow', role: D, on: 'page', part: 'arrow' }),
     ...(ctx?.variant === 'fill' ? [solid(g.polygon([[8.5, 13 - g.h], [12, 16.5], [15.5, 13 - g.h]]), { n: 'tip', role: D, on: 'page', part: 'arrow' })] : [])

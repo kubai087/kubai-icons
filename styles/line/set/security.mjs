@@ -159,9 +159,9 @@ const SET = {
         line(g.seg(12, cy, 12, 17.5 - d), { n: 'slot', role: D, on: 'body', part: 'hole' })
       ];
     },
-    // 上锁 (as lock): the shackle is lifted and snaps down onto the body; the keyhole stays still
-    fx: { t: 'keys', on: ['shackle'], y: [-1.8, 0], ms: 260 },
-    enter: { t: 'from', on: ['shackle'], y: -1.8, hz: 2.6, z: 0.8 },
+    // 上锁 (as lock): the shackle swings open on its right leg and snaps shut; the keyhole stays still
+    fx: { t: 'keys', on: ['shackle'], o: [16, 11], r: [14, 0], ms: 300 },
+    enter: { t: 'from', on: ['shackle'], o: [16, 11], r: 14, hz: 2.6, z: 0.8 },
     swap: { icon: 'lock-keyhole-open', act: true }
   },
   fingerprint: {
@@ -328,7 +328,7 @@ const SET = {
     // ink inside the shackle stays a stroke wide
     const { h } = g, fill = ctx?.variant === 'fill', w = fill ? Math.max(2, g.s) : 2, top = 6 + h - (fill ? Math.max(0, g.s - 2) * 2 : 0);
     return [line(arch(12 - w, 12 + w, top, 10 + h), { n: 'shackle' }), shell(g.box(11 - w, 10, 2 + 2 * w, 5, 1.5), { n: 'body' })];
-  }, { t: 'keys', on: ['shackle'], y: [-1.2, 0], ms: 260 }),
+  }, { t: 'keys', on: ['shackle'], o: [14, 11], r: [20, 0], ms: 300 }),
   'shield-search': shieldWith('安全扫描', '放大镜', { [P]: 0.3, [S]: 0.7 }, (g, k) => {
     const c = [11.5, 10], R = 3 * k + 0.25, e = R * Math.SQRT1_2, end = 11.5 + 3 * k;
     return [shell(g.ring(...c, R), { n: 'lens' }), line(g.seg(c[0] + e - g.h * 0.3, c[1] + e - g.h * 0.3, end, end - 1.5), { n: 'handle' })];
@@ -433,7 +433,8 @@ const SET = {
         shell(g.box(11 - w, 11, 2 + 2 * w, 5, 1.5), { n: 'lock', role: D, on: 'phone' })
       ];
     },
-    fx: { t: 'keys', on: ['shackle'], y: [-1.2, 0], ms: 260 },
+    // the shackle swings open on its right leg and snaps shut, as lock's
+    fx: { t: 'keys', on: ['shackle'], o: [14, 12], r: [20, 0], ms: 300 },
     allow: { keyline: '手机本身窄' }
   },
   'badge-alert': {
@@ -621,10 +622,66 @@ Object.assign(SET, {
   }, { t: 'draw', on: ['bar'] }))
 });
 
+// Security and privacy: a dial padlock, a hardware key and a fingerprint scan.
+Object.assign(SET, {
+  'combination-lock': {
+    anchor: 'base',
+    label: '密码锁', key: 'portrait',
+    plan: '主体：锁体（比锁定高一些，放得下转盘）；辅助：锁梁；细节：锁体上的转盘（圆环）和指向上方的刻线',
+    weights: { [P]: 0.55, [S]: 0.22, [D]: 0.23 },
+    draw(g) {
+      const { h } = g, R = 3.5 - Math.max(0, g.s - 2) * 0.5;
+      return [
+        line(arch(7 + h, 17 - h, 2 + h, 8 + h), { n: 'shackle', role: S }),
+        shell(g.box(4, 8, 16, 14, 4), { n: 'body', role: P }),
+        shell(g.ring(12, 15, R), { n: 'dial', role: D, on: 'body' }),
+        line(g.seg(12, 15, 12, 15 - R + h), { n: 'tick', role: D, on: 'body' })
+      ];
+    },
+    light: ['dial', 'tick'],
+    // 开锁: the shackle swings open on its right leg, which stays in the body while the left leg
+    // comes out; it stays open a moment and swings back. The dial stays still.
+    fx: { t: 'keys', on: ['shackle'], o: [16, 9], r: [14, 14], ms: 500 }
+  },
+  'security-key': {
+    label: '安全密钥', key: 'landscape', fit: 'x',
+    plan: '主体：横放的钥匙机身；辅助：右边伸出的长 USB 插头（开口的线，两脚接到机身右边，长度约为机身的一半，高度为机身的三分之二，中间留出明显的空心）；细节：机身中间的大触摸圆点。插头长，不读作电池的正极；圆点让它和 U 盘区分开',
+    weights: { [P]: 0.6, [S]: 0.24, [D]: 0.16 },
+    draw(g) {
+      const { h } = g, d = Math.max(0, g.s - 2), xe = 15 - h, y0 = 8 + h, y1 = 16 - h, xr = 22 - h, c = Math.max(0, 2 - h);
+      return [
+        line(`M${n(xe)} ${n(y0)}H${n(xr - c)}A${n(c)} ${n(c)} 0 0 1 ${n(xr)} ${n(y0 + c)}V${n(y1 - c)}A${n(c)} ${n(c)} 0 0 1 ${n(xr - c)} ${n(y1)}H${n(xe)}`, { n: 'plug', role: S, only: 'outline' }),
+        shell(g.box(13.5, 8, 9.5, 8, [0, 2, 2, 0]), { n: 'plug', role: S, only: 'fill' }),
+        shell(g.box(2, 6, 13, 12, 3.5), { n: 'body', role: P }),
+        solid(g.circ(8.5, 12, 2.5 - d * 0.5), { n: 'pad', role: D, on: 'body' })
+      ];
+    },
+    light: ['pad'],
+    // 插入验证: the key is pushed into the port, and its touch pad pulses
+    fx: [{ t: 'keys', on: 'all', x: [1.2, 0], ms: 300 }, { t: 'beat', on: ['pad'], o: [8.5, 12], amp: 0.3 }]
+  },
+  'scan-fingerprint': {
+    label: '指纹扫描', key: 'square',
+    plan: '主体：指纹（指纹的中间两道：拱形纹线和中心短纹，两脚长短不一）；辅助：四角的取景框（与人脸识别相同）',
+    weights: { [P]: 0.46, [S]: 0.54 },
+    draw(g) {
+      return [
+        line(brackets(g), { n: 'frame', role: S }),
+        line('M8 16V12A4 4 0 0 1 16 12V14.5', { n: 'ridge', role: P }),
+        line(g.seg(12, 12, 12, 17), { n: 'core', role: P }),
+        beam(g)
+      ];
+    },
+    light: ['ridge', 'core'],
+    // 识别: the frame stays; the scan line runs up the print, wiping it, and back down (as scan-face)
+    fx: { t: 'scan', axis: 'y', on: ['beam', ['ridge', 'core']], y0: 5, y1: 19 }
+  }
+});
+
 export default tidied({
   ...SET,
   'shield-off': off({ ...slash(SHIELD, { label: '防护关闭' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'shield', { t: 'keys', on: ['shield'], o: [12, 12], s: [0.88], ms: 240 }),
-  'lock-off': off({ ...offFill(slash(LOCK_PLAIN, { label: '取消锁定' })), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'lock', { t: 'keys', on: ['shackle'], y: [-1.5, 0], ms: 260 }),
+  'lock-off': off({ ...offFill(slash(LOCK_PLAIN, { label: '取消锁定' })), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'lock', { t: 'keys', on: ['shackle'], o: [16, 11], r: [12, 0], ms: 300 }),
   'password-check': { ...notch(corner(SET.password, 'check', { label: '密码已验证', drop: ['caret'] })), fx: MARK_FX.check },
   'cctv-off': off({ ...offFill(slash(SET.cctv, { label: '监控关闭' })), allow: { keyline: '斜线按方框画，摄像头本身向右下移 1', clear: '镜头下端伸进斜线的间隙，被间隙切齐，看到的留空与斜线的间隙相同', sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'cctv', { t: 'keys', on: ['body', 'lens'], o: [11, 12.3], r: [12], ms: 260 }),
   'key-square': { ...enclose(SET.key, 'square', { label: '密钥（方形）', k: 0.46 }), allow: { clear: '框内图标整体缩小，粗字重下钥匙杆离框较近（与收藏（方形）相同）' }, fx: { t: 'keys', on: ['bow', 'shaft'], x: [0.8, 0], y: [-0.8, 0], ms: 360 } },

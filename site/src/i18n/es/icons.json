@@ -986,4 +986,10 @@
 "file-pdf":["Documento PDF","PDF","archivo PDF","documento"],
 "ruby-text":["Anotación de lectura","furigana","pinyin","pronunciación"],
 "flashcards":["Tarjetas de estudio","fichas","repaso","vocabulario"],
-"text-split":["Dividir texto","partir líneas","frases","subtítulos"]}
+"text-split":["Dividir texto","partir líneas","frases","subtítulos"],
+"vault":["Cámara acorazada","bóveda","banco","caja fuerte"],
+"passkey":["Llave de acceso","passkey","sin contraseña","iniciar sesión"],
+"key-card":["Tarjeta de acceso","tarjeta llave","NFC","hotel"],
+"shield-user":["Seguridad de la cuenta","protección de identidad","usuario","escudo"],
+"security-key":["Llave de seguridad","llave física","2FA","FIDO"],
+"combination-lock":["Candado de combinación","candado","código","cerradura"]}
