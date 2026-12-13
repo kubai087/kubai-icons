@@ -1017,5 +1017,13 @@
     "flashcards",
     "ruby-text",
     "text-split"
+  ],
+  "0.24.0": [
+    "combination-lock",
+    "key-card",
+    "passkey",
+    "security-key",
+    "shield-user",
+    "vault"
   ]
 }
