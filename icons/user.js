@@ -6,7 +6,8 @@ export default defineIcon({
   category: 'people',
   tags: ['person', 'account', 'profile', 'avatar'],
   variants: ['plus', 'minus', 'check', 'x', 'lock', 'search', 'cog', 'star', 'heart', 'clock', 'alert', 'sync', 'sparkle', 'bolt'],
-  // An avatar in a round frame; on hover the person looks up.
+  // An avatar in a round frame; on hover the person lifts, the head only a little more than
+  // the shoulders, so it never comes away from them.
   svg: (u) => {
     const disc = circ(15.5, 12.5, 11.5);
     return `<clipPath id="${u.id('av')}"><path d="${disc}"/></clipPath>
@@ -17,9 +18,9 @@ export default defineIcon({
       <circle data-n="head" cx="15.5" cy="10.4" r="4.4" fill="#fff"/>
       <path d="${disc}" ${OL}/>`;
   },
-  target: (h) => ({ lift: h ? -2.1 : 0 }),
+  target: (h) => ({ lift: h ? -1.2 : 0 }),
   draw(p, E) {
     at(E.head, { cy: f(10.4 + p.lift) });
-    at(E.body, { transform: `translate(0 ${f(p.lift * 0.4)})` });
+    at(E.body, { transform: `translate(0 ${f(p.lift * 0.75)})` });
   }
 });

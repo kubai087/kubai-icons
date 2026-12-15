@@ -1,18 +1,21 @@
-import { defineIcon, f, rr, rp, at } from '../packages/core/src/kit.js';
-import { back, front } from './_interface.js';
+import { defineIcon, f, at } from '../packages/core/src/kit.js';
+import { hand, piece, seams } from './_hands.js';
 
-// Curled fingers, index to little: left edge and resting top.
-const KNUCKLES = [[8.8, 5.6], [12.8, 4.6], [16.8, 5], [20.8, 6.4]];
+// Three wide curled fingers over the palm (one outline, see _hands.js); `dn` draws them down.
+const grab = (dn) => hand({ xs: [10.4, 15.2, 20, 24.8], tops: [4.8 + 0.8 * dn, 2.6 + dn, 4.4 + 1.2 * dn], b: 24, R: 7.2, Rh: 9, cx: 15.8, tip: [6.2, 13], rt: 1.8, j: 16.2, slit: 13.4 + 0.6 * dn });
 
 export default defineIcon({
   name: 'hand-grab',
   zh: '抓取',
   category: 'interface',
   tags: ['grab', 'drag', 'pan', 'fist', 'hold', 'move', 'grabbing', '拖拽', '抓手'],
-  // A hand closed round something, fingers curled over the palm; on hover it grips tighter, the knuckles drawing down.
-  svg: (u) => `${KNUCKLES.map((_, i) => `<g data-n="k${i}">${back(u, rr(0, 0, 4, 10, 2))}</g>`).join('')}
-    ${back(u, rp([[3.8, 13.6], [7.2, 11.4], [10.6, 16.6], [7.8, 19.2]], [1.7, 1.7, 1.2, 1.2]))}
-    ${front(u, rp([[7.4, 11.6], [26.2, 11.6], [26.2, 17.8], [21.4, 23.6], [11.6, 23.6], [7.4, 18.4]], [2, 2, 3, 1.6, 1.6, 3]))}`,
-  target: (h) => ({ y: h ? 2 : 0 }),
-  draw(p, E) { KNUCKLES.forEach(([x, y], i) => at(E['k' + i], { transform: `translate(${x} ${f(y + p.y * (0.7 + 0.15 * i))})` })); }
+  // A hand closed round something, the curled fingers in one outline with the palm; on hover it
+  // grips tighter, the knuckles drawing down.
+  svg: (u) => { const H = grab(0); return `<clipPath id="${u.id('h')}"><path data-n="c" d="${H.d}"/></clipPath>${piece(u, H.d, u.upS, 'g')}${seams(H.seams, u.id('h'), 's')}`; },
+  target: (h) => ({ y: h ? 1.6 : 0 }),
+  draw(p, E) {
+    const H = grab(p.y);
+    for (const k of ['g', 'gO', 'c']) at(E[k], { d: H.d });
+    at(E.s, { d: H.seams });
+  }
 });

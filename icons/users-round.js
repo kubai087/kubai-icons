@@ -17,12 +17,13 @@ export default defineIcon({
   category: 'people',
   tags: ['users', 'avatars', 'members', 'people', 'team', 'friends', 'contacts', '多人'],
   variants: ['plus', 'minus', 'check', 'x', 'lock', 'search', 'cog', 'star', 'heart', 'sync'],
-  // Two round avatars, one in front of the other; on hover both look up, the one behind a beat later.
+  // Two round avatars, one in front of the other; on hover both people lift, the one behind a
+  // beat later, each head only a little more than its shoulders so it stays on them.
   svg: (u) => `${avatar(u, 'b', 20, 8.6, 7.4)}${avatar(u, 'f', 12.6, 14.8, 9.2)}`,
   target: (h) => ({ o: h ? 1 : 0 }),
   draw(p, E) {
     const a = Math.min(1, p.o / 0.7), b = Math.max(0, (p.o - 0.3) / 0.7);
-    at(E.fh, { transform: `translate(0 ${f(-2 * a)})` }); at(E.fb, { transform: `translate(0 ${f(-0.8 * a)})` });
-    at(E.bh, { transform: `translate(0 ${f(-1.6 * b)})` }); at(E.bb, { transform: `translate(0 ${f(-0.6 * b)})` });
+    at(E.fh, { transform: `translate(0 ${f(-1.2 * a)})` }); at(E.fb, { transform: `translate(0 ${f(-0.9 * a)})` });
+    at(E.bh, { transform: `translate(0 ${f(-1 * b)})` }); at(E.bb, { transform: `translate(0 ${f(-0.75 * b)})` });
   }
 });

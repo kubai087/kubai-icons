@@ -9,7 +9,8 @@ export default defineIcon({
   category: 'people',
   tags: ['people', 'group', 'team', 'members', 'friends', 'contacts', '团队'],
   variants: ['plus', 'minus', 'check', 'x', 'lock', 'search', 'cog', 'star', 'heart', 'clock', 'sync', 'alert', 'info', 'right'],
-  // Two people, one behind the other; on hover both look up, the one behind a beat later.
+  // Two people, one behind the other; on hover both lift, the one behind a beat later, each
+  // head only a little more than its body so it stays on the shoulders.
   svg: (u) => `<g data-n="b"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${BACK.body}" fill="${u.loS}"/></g></g><path d="${BACK.body}" ${OL}/>
       <g data-n="bh"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${BACK.head}" fill="${u.loS}"/></g></g><path d="${BACK.head}" ${OL}/></g></g>
     <g data-n="fr"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${FRONT.body}" fill="${u.upS}"/></g></g><path d="${FRONT.body}" ${OL}/>
@@ -17,7 +18,7 @@ export default defineIcon({
   target: (h) => ({ o: h ? 1 : 0 }),
   draw(p, E) {
     const a = Math.min(1, p.o / 0.7), b = Math.max(0, (p.o - 0.3) / 0.7);
-    at(E.fh, { transform: `translate(0 ${f(-2 * a)})` });
-    at(E.bh, { transform: `translate(0 ${f(-1.6 * b)})` });
+    at(E.fr, { transform: `translate(0 ${f(-0.9 * a)})` }); at(E.fh, { transform: `translate(0 ${f(-0.3 * a)})` });
+    at(E.b, { transform: `translate(0 ${f(-0.75 * b)})` }); at(E.bh, { transform: `translate(0 ${f(-0.25 * b)})` });
   }
 });

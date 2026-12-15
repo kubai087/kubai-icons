@@ -19,10 +19,10 @@ export default defineIcon({
       <path data-n="bd" d="${rp(R(10.9, 14.6, 9.2, 3.8), [3.4, 3.4, 0.8, 0.8])}" ${DEEP}/>
     </g>`;
   },
-  target: (h) => ({ o: h ? 1 : 0, l: h ? -1.2 : 0 }),
+  target: (h) => ({ o: h ? 1 : 0, l: h ? -1 : 0 }),
   draw(p, E) {
     at(E.g, { transform: `translate(0 ${f(-0.8 * bump(clamp01(p.o)))})` });
     at(E.hd, { transform: `translate(0 ${f(p.l)})` });
-    at(E.bd, { transform: `translate(0 ${f(p.l * 0.3)})` });
+    at(E.bd, { transform: `translate(0 ${f(p.l * 0.75)})` });
   }
 });

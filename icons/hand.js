@@ -1,22 +1,18 @@
-import { defineIcon, f, OL, R, rp, rr, clamp01, rattle, at } from '../packages/core/src/kit.js';
+import { defineIcon, f, clamp01, rattle, at } from '../packages/core/src/kit.js';
+import { hand, piece, seams } from './_hands.js';
 
-// Index to little finger: left edge, top.
-const FINGERS = [[10.3, 3.6], [13.9, 1.2], [17.5, 2.2], [21.1, 4.8]];
+// One outline: four fingers side by side, the middle one longest, a round palm and the thumb
+// leaning out from the first finger's root (see _hands.js).
+const H = hand({ xs: [10.4, 14, 17.6, 21.2, 24.8], tops: [4.2, 1.6, 2.6, 5.2], b: 24, R: 7.2, Rh: 9, cx: 15.8, tip: [6.2, 12.4], rt: 1.8, j: 15.6, slit: 13.4 });
 
 export default defineIcon({
   name: 'hand',
   zh: '举手',
   category: 'people',
   tags: ['raise hand', 'wave', 'hello', 'stop', 'palm', 'hi', '挥手'],
-  // A raised open hand; on hover it waves from the wrist and comes to rest upright.
-  svg: (u) => {
-    const thumb = rp([[4.4, 11.8], [7.2, 9.8], [12.8, 16.4], [10.4, 19.2]], [1.7, 1.7, 1.2, 1.2]);
-    const palm = rp(R(10.3, 12, 14.4, 12), [1.6, 1.6, 5.6, 5.6]);
-    const fingers = FINGERS.map(([x, y]) => { const d = rr(x, y, 3.6, 15 - y, 1.8); return `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${d}" fill="${u.loS}"/></g></g><path d="${d}" ${OL}/>`; }).join('');
-    return `<g data-n="f"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${thumb}" fill="${u.loS}"/></g></g><path d="${thumb}" ${OL}/>
-      ${fingers}
-      <g filter="${u.sh}"><g filter="${u.hi}"><path d="${palm}" fill="${u.upS}"/></g></g><path d="${palm}" ${OL}/></g>`;
-  },
+  // A raised open hand in one piece, the fingers told apart by seams; on hover it waves from the
+  // wrist and comes to rest upright.
+  svg: (u) => `<g data-n="f"><clipPath id="${u.id('h')}"><path d="${H.d}"/></clipPath>${piece(u, H.d, u.upS)}${seams(H.seams, u.id('h'))}</g>`,
   target: (h) => ({ o: h ? 1 : 0 }),
   draw(p, E) { at(E.f, { transform: `rotate(${f(rattle(clamp01(p.o), 14, 3))} 17.2 24)` }); }
 });

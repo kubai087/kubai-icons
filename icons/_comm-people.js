@@ -50,17 +50,18 @@ export function person(cx, top, r, w, h) {
 export const FACE = circ(15.5, 12.5, 11.5);
 
 /**
- * A thumb raised from a fist with a cuff on its left; `down` mirrors it top to bottom.
- * Returns { cuff, hand, seams } path data.
+ * A fist with its thumb up and a cuff on its left, in one outline; `down` mirrors it top to
+ * bottom. Returns { hand, cuff, seams }: the outline, the cuff's area (to paint it apart) and
+ * the seams (the cuff's edge and two finger creases), which the icon clips to the outline.
  */
 export function thumb(down) {
   const y = (v) => (down ? 25 - v : v);
   const pts = (list) => (down ? list.map(([a, b]) => [a, y(b)]).reverse() : list);
   const rad = (list) => (down ? [...list].reverse() : list);
-  const cuff = rp(pts(R(4, 11.2, 4.8, 12.6)), 1.4);
-  const handPts = [[9.6, 23.8], [9.6, 11.4], [12.6, 9.6], [13.6, 3.6], [17.6, 2.8], [17.6, 9.2], [24, 9.2], [26, 11.6], [24.6, 23.8]];
-  const hand = rp(pts(handPts), rad([KR, 1.2, 2, 2.4, 2.2, 1.2, 2, 2.4, KR]));
-  // The finger seams run out to the hand's edge, where the icon clips them.
-  const seams = `M18.6 ${f(y(14.6))}H28M18.6 ${f(y(19))}H28`;
-  return { cuff, hand, seams };
+  // The thumb is as wide as a finger and rounded at its tip; the fist leans in a little below.
+  const handPts = [[5.4, 9.8], [10.6, 9.8], [14.8, 2.2], [19.2, 3.6], [18.6, 9.8], [25.6, 9.8], [23.8, 22.6], [5.4, 22.6]];
+  const hand = rp(pts(handPts), rad([1.2, 1.2, 2.6, 2, 1, 2.6, 2.6, 1.2]));
+  const cuff = rp(R(0, -5, 10.6, 35), 0);
+  const seams = `M10.6 0V30M19.4 ${f(y(14.2))}H28M19.4 ${f(y(18.4))}H28`;
+  return { hand, cuff, seams };
 }

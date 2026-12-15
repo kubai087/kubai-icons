@@ -6,7 +6,8 @@ export default defineIcon({
   category: 'people',
   tags: ['avatar', 'profile', 'account', 'person', 'member', '个人资料'],
   variants: ['plus', 'minus', 'check', 'x', 'lock', 'search', 'cog', 'star', 'heart', 'clock', 'sync', 'alert', 'info', 'sparkle'],
-  // A head-and-shoulders portrait on a square card; on hover the person looks up.
+  // A head-and-shoulders portrait on a square card; on hover the person lifts, the head only a
+  // little more than the shoulders, so it never comes away from them.
   svg: (u) => {
     const card = rr(5.2, 2.2, 20.6, 20.6, KR);
     return `<clipPath id="${u.id('cd')}"><path d="${card}"/></clipPath>
@@ -15,9 +16,9 @@ export default defineIcon({
       <path data-n="head" d="${circ(15.5, 9.4, 4.2)}" fill="#fff"/>
       <path d="${card}" ${OL}/>`;
   },
-  target: (h) => ({ lift: h ? -2 : 0 }),
+  target: (h) => ({ lift: h ? -1.2 : 0 }),
   draw(p, E) {
     at(E.head, { transform: `translate(0 ${f(p.lift)})` });
-    at(E.body, { transform: `translate(0 ${f(p.lift * 0.4)})` });
+    at(E.body, { transform: `translate(0 ${f(p.lift * 0.75)})` });
   }
 });
