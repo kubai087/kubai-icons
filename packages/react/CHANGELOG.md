@@ -1,5 +1,13 @@
 # kubai-icons-react
 
+## 0.24.1
+
+### Patch Changes
+
+- Redraw the line icons `hand`, `hand-grab`, `hand-tap` and `pointer` with a round palm: the heel now curves into the thumb, which leans out from the first finger, and the raised hand has longer fingers. ([#233](https://github.com/kubai087/kubai-icons/pull/233))
+- Updated dependencies:
+  - kubai-icons@0.24.1
+
 ## 0.24.0
 
 ### Minor Changes
