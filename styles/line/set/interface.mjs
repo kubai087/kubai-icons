@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // interface: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: check x plus minus filter sort star-half sparkles pin link-2 unlink paperclip circle-alert circle-help circle-minus triangle-alert ban checkbox toggle menu more-horizontal more-vertical maximize minimize zoom-in zoom-out loader command option cursor pointer mouse-pointer-click hand-grab
-import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
+import { n, P, S, D, heelThumb, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
 import { slash, badge, enclose } from '../kit.mjs';
 import { off, offFill, notched } from '../variants.mjs';
 import SHAPES, { ngon } from './shapes.mjs';
@@ -75,28 +75,32 @@ function kite(g, T, L) {
   return g.polygon(pts, [1.1, 1.1, 0.4, 1.1]);
 }
 // A hand seen from the back, as one closed outline: fingers side by side (x edges xs, each
-// topped by a half circle, its top at the outer y of tops), the thumb at 45° to the upper left,
-// the palm with a round heel. Between two fingers the outline has no gap: a short slit line
-// (a detail) runs down from the lower finger top.
+// topped by a half circle, its top at the outer y of tops), and below them a round palm: as in
+// most hand icons (Tabler, Phosphor, Lucide) a wide heel runs on into the thumb, which leans up
+// and out from the first finger's root to the left margin (people.mjs hand draws the same).
+// Between two fingers the outline has no gap: a short slit line (a detail) runs down from the
+// lower finger top.
 // fill: the ink between the two slits (a finger) stays one stroke wide. At heavy strokes the slits
 // get narrower than a stroke (round-ended slots, same length), as gaps between fingers.
-function hand(g, xs, tops, slit, fill = false) {
-  const { h } = g, rt = 1.75, T = [2 + h + rt, 11.25], b = 22 - h, xr = xs[xs.length - 1];
-  const tan = (Q, side) => {
-    const dx = Q[0] - T[0], dy = Q[1] - T[1], L = Math.hypot(dx, dy), phi = Math.atan2(dy, dx), al = Math.acos(rt / L);
-    return [T[0] + rt * Math.cos(phi + side * al), T[1] + rt * Math.sin(phi + side * al)];
-  };
-  const p = (q) => `${n(q[0])} ${n(q[1])}`, J = [xs[0], 12], H = [xs[0], 18];
+// o: the palm's lower right radius R, the heel (radius Rh, centre x Cx), where the thumb's tip
+// (height Ty) and its root on the first finger (J) are. A hand with a curled fist (pointer,
+// hand-tap) has a smaller heel set further left, so (as in Tabler) the thumb's lower edge drops
+// steeply (about 55°) into a round, deep palm instead of cutting its corner off at 45°.
+function hand(g, xs, tops, slit, fill = false, { R = 7, Rh = 7.5, Cx = 12.5, Ty = 11.5, J = 14 } = {}) {
+  const { h } = g, rt = 1.5, b = 22 - h, xr = xs[xs.length - 1];
+  const ht = heelThumb([Cx, b - Rh], Rh, [2 + h + rt, Ty], rt, [xs[0], J], 0.75);
   const ys = tops.map((t, i) => t + h + (xs[i + 1] - xs[i]) / 2);
-  let d = `M${p(J)}`;
+  let d = `M${n(ht.start[0])} ${n(ht.start[1])}`;
   ys.forEach((y, i) => { const r = n((xs[i + 1] - xs[i]) / 2); d += `V${n(y)}A${r} ${r} 0 0 1 ${n(xs[i + 1])} ${n(y)}`; });
-  d += `V14A7 7 0 0 1 ${n(xr - 7)} ${n(b)}H12A4 4 0 0 1 ${p(H)}L${p(tan(H, 1))}A${rt} ${rt} 0 0 1 ${p(tan(J, -1))}Z`;
+  d += `V${n(b - R)}A${R} ${R} 0 0 1 ${n(xr - R)} ${n(b)}H${n(Cx)}${ht.d}Z`;
   const w = fill ? Math.min(g.s, xs[2] - xs[1] - g.s) : g.s;
   const slits = ys.slice(1).map((y, i) => (w < g.s
     ? g.area(xs[i + 1] - w / 2, Math.max(y, ys[i]) - h, w, slit - Math.max(y, ys[i]) + g.s, w / 2)
     : g.seg(xs[i + 1], Math.max(y, ys[i]), xs[i + 1], slit)));
   return { d, slits: slits.join(''), solid: w < g.s };
 }
+// The palm and thumb of pointer and hand-tap (see hand).
+const FIST = { R: 6, Rh: 6, Cx: 12, Ty: 11, J: 14 };
 // The two halves of the link (icons.mjs link) in local coordinates, mapped by f.
 function linkHalves(g, f, { len = 20, ht = 10, ex = null } = {}) {
   const { h } = g, y0 = -ht / 2 + h, y1 = ht / 2 - h, r = (y1 - y0) / 2, lx = -len / 2 + h + r, e = ex ?? 10.25 - 12 - (g.s - 2) * 0.5;
@@ -622,10 +626,10 @@ const SET = {
   },
   pointer: {
     label: '手型', key: 'live', fit: 'y',
-    plan: '主体：手（竖起的食指、两个弯着的手指、拇指和手掌，一个闭合形）；细节：手指之间的两道短线',
-    weights: { [P]: 0.9, [D]: 0.1 },
+    plan: '主体：手（竖起的食指、三个蜷起的手指、拇指和手掌，一个闭合形，手指都是 3 宽，蜷起的指节从左到右依次降低）；细节：手指之间的三道短线',
+    weights: { [P]: 0.84, [D]: 0.16 },
     draw(g, ctx) {
-      const H = hand(g, [8, 12, 16, 20], [2, 9, 10], 15.5, ctx?.variant === 'fill');
+      const H = hand(g, [8, 11, 14, 17, 20], [2, 7.5, 8.5, 9.5], 13.5, ctx?.variant === 'fill', FIST);
       return [shell(H.d, { n: 'hand', role: P }), (H.solid ? solid : line)(H.slits, { n: 'slits', role: D, on: 'hand' })];
     },
     // 点按: the finger taps down and comes back
@@ -918,17 +922,19 @@ const SET = {
   },
   'hand-tap': {
     label: '轻点', key: 'live', fit: 'y',
-    plan: '主体：竖起食指的手（与手型同形，食指矮一点）；辅助：指尖上方的一道弧，表示点按；细节：手指之间的两道短线',
-    weights: { [P]: 0.74, [S]: 0.14, [D]: 0.12 },
+    plan: '主体：竖起食指的手（与手型同形，食指矮一点）；辅助：指尖上方的一道弧，与指尖同心，表示点按；细节：手指之间的三道短线',
+    weights: { [P]: 0.72, [S]: 0.16, [D]: 0.12 },
     draw(g, ctx) {
-      const H = hand(g, [8, 12, 16, 20], [6, 9.5, 10.5], 15.5, ctx?.variant === 'fill'), r = 2.5 + g.s + g.clear;
+      // the ripple keeps its gap to the fingertip and its top on the top margin
+      const r = 2 + g.s + g.clear, cy = 2 + g.h + r;
+      const H = hand(g, [8, 11, 14, 17, 20], [cy - g.h - 1.5, 9.5, 10.5, 11.5], 14.5, ctx?.variant === 'fill', FIST);
       return [
         shell(H.d, { n: 'hand', role: P }), (H.solid ? solid : line)(H.slits, { n: 'slits', role: D, on: 'hand' }),
-        line(g.arc(10, 8 + g.h, r, 215, 325), { n: 'ripple', role: S })
+        line(g.arc(9.5, cy, r, 215, 325), { n: 'ripple', role: S })
       ];
     },
     // 轻点: the finger taps down and the ripple spreads
-    fx: [{ t: 'keys', on: ['hand', 'slits'], o: [12, 22], s: [0.92], y: [0.4], ms: 200 }, { t: 'keys', on: ['ripple'], o: [10, 9], s: [0.8, 1.12], a: [0.4, 1], ms: 320 }]
+    fx: [{ t: 'keys', on: ['hand', 'slits'], o: [12, 22], s: [0.92], y: [0.4], ms: 200 }, { t: 'keys', on: ['ripple'], o: [9.5, 8.5], s: [0.8, 1.12], a: [0.4, 1], ms: 320 }]
   },
   'bookmark-plus': {
     label: '添加书签', key: 'portrait', fit: 'y',

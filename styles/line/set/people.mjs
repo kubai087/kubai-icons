@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // people: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: user-round users-round user-group id-badge hand thumbs-up thumbs-down smile frown meh accessibility baby person-standing person-walking crown
-import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid, geo } from '../parts.mjs';
+import { n, P, S, D, heelThumb, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid, geo } from '../parts.mjs';
 import { corner, notch, MARKS, MARK_FX, xform } from './communication.mjs';
 import { tidied } from '../tidy.mjs';
 import { flatten, inside } from '../ends.mjs';
@@ -178,16 +178,19 @@ const SET = {
     fx: { t: 'draw', on: ['l1', 'l2'] }
   },
   hand: {
-    label: '举手', key: 'square',
+    label: '举手', key: 'live', fit: 'y',
     light: [], // one object (GUIDE.md §4.2)
-    plan: '主体：手掌轮廓（四指是并排的拱形，拇指斜向左上）；细节：指缝线（从指根画到较短手指的指尖，三条较长，约占四分之一）',
+    plan: '主体：手掌轮廓（四指是并排的拱形，掌根圆，拇指从食指根部斜向左上伸出）；细节：指缝线（从指根画到较短手指的指尖，三条较长，约占四分之一）',
     weights: { [P]: 0.75, [D]: 0.25 },
     draw(g, ctx) {
-      // fingers 3 wide on whole pixels (x 8..20); the thumb is a capsule at 45° from the wrist
-      const K = 12, t = [5, 4, 5, 7], b = 20, k = Math.SQRT1_2;
-      const E1 = [11 - 9.28 * k, b - 9.28 * k], E2 = [E1[0] + 3 * k, E1[1] - 3 * k], J = E2[1] + (8 - E2[0]);
+      // Fingers 3 wide on whole pixels (x 8..20), long: the middle one reaches the top margin.
+      // As in most hand icons (Tabler, Phosphor, Lucide) the palm is round below: a wide heel
+      // (radius 7.5) runs on into the thumb, which leans up and out from the first finger's root
+      // and reaches the left margin; the hand stands on the bottom margin.
+      const { h } = g, K = 12, t = [3.75, 2, 2.75, 4.75].map((v) => v + h), b = 22 - h, R = 6, Rh = 7.5, Cx = 12.5;
+      const ht = heelThumb([Cx, b - Rh], Rh, [3.5 + h, 11.5], 1.5, [8, 14], 0.75);
       const p = (q) => `${n(q[0])} ${n(q[1])}`;
-      const hand = `M8 ${n(J)}V${t[0] + 1.5}A1.5 1.5 0 0 1 11 ${t[0] + 1.5}V${t[1] + 1.5}A1.5 1.5 0 0 1 14 ${t[1] + 1.5}V${t[2] + 1.5}A1.5 1.5 0 0 1 17 ${t[2] + 1.5}V${t[3] + 1.5}A1.5 1.5 0 0 1 20 ${t[3] + 1.5}V14A6 6 0 0 1 14 ${b}H11L${p(E1)}A1.5 1.5 0 0 1 ${p(E2)}Z`;
+      const hand = `M${p(ht.start)}V${t[0] + 1.5}A1.5 1.5 0 0 1 11 ${t[0] + 1.5}V${t[1] + 1.5}A1.5 1.5 0 0 1 14 ${t[1] + 1.5}V${t[2] + 1.5}A1.5 1.5 0 0 1 17 ${t[2] + 1.5}V${t[3] + 1.5}A1.5 1.5 0 0 1 20 ${t[3] + 1.5}V${b - R}A${R} ${R} 0 0 1 ${20 - R} ${b}H${n(Cx)}${ht.d}Z`;
       return [
         shell(hand, { n: 'hand', role: P }),
         // Fill variant: a finger between two gaps keeps 3 - w of ink, so from the regular weight up

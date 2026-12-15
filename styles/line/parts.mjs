@@ -8,6 +8,45 @@ export { geo, shell, line, solid } from './kit.mjs';
 export const n = (v) => +(+v).toFixed(3);
 export const P = 'primary', S = 'secondary', D = 'detail';
 
+// A circular fillet of radius R at corner Q of the path A → Q → B (centre line): the points where
+// it leaves the edge from A and joins the edge to B, and the SVG arc between them. The arc is
+// tangent to both edges, so the outline turns without a kink (a hand's thumb into its palm).
+export function fillet(A, Q, B, R) {
+  const u = [A[0] - Q[0], A[1] - Q[1]], v = [B[0] - Q[0], B[1] - Q[1]], lu = Math.hypot(...u), lv = Math.hypot(...v);
+  const ua = [u[0] / lu, u[1] / lu], va = [v[0] / lv, v[1] / lv];
+  const half = Math.acos(Math.max(-1, Math.min(1, ua[0] * va[0] + ua[1] * va[1]))) / 2, t = R / Math.tan(half);
+  const p0 = [Q[0] + ua[0] * t, Q[1] + ua[1] * t], p1 = [Q[0] + va[0] * t, Q[1] + va[1] * t];
+  const sweep = -ua[0] * va[1] + ua[1] * va[0] > 0 ? 1 : 0; // a right turn (clockwise on screen) sweeps 1
+  return { p0, p1, arc: `A${n(R)} ${n(R)} 0 0 ${sweep} ${n(p1[0])} ${n(p1[1])}` };
+}
+
+// The line tangent to two circles (centre lines, clockwise outline), both circles on its inner
+// side: [point on the first, point on the second]. A radius of 0 is a point.
+export function tangent(C1, r1, C2, r2) {
+  const D = [C2[0] - C1[0], C2[1] - C1[1]], L = Math.hypot(...D), u = [D[0] / L, D[1] / L], th = Math.acos((r1 - r2) / L);
+  for (const s of [1, -1]) {
+    const c = Math.cos(s * th), sn = Math.sin(s * th), nv = [u[0] * c - u[1] * sn, u[0] * sn + u[1] * c];
+    if (-nv[1] * D[0] + nv[0] * D[1] > 0) return [[C1[0] + r1 * nv[0], C1[1] + r1 * nv[1]], [C2[0] + r2 * nv[0], C2[1] + r2 * nv[1]]];
+  }
+}
+
+// The lower left of a hand seen from the back (people hand, interface hand-grab and others): the
+// palm's round heel (circle C, radius R, entered at its lowest point) runs on a tangent into the
+// thumb (tip circle T, radius rt), and the thumb's upper edge into the first finger at J, which
+// goes up from there, with a small fillet. Returns the path from the heel's lowest point and the
+// point the outline starts at on the finger.
+export function heelThumb(C, R, T, rt, J, f = 0.75) {
+  const p = (q) => `${n(q[0])} ${n(q[1])}`;
+  const [h1, t1] = tangent(C, R, T, rt), [t2] = tangent(T, rt, J, 0);
+  const up = fillet(t2, J, [J[0], J[1] - 10], f);
+  // the tip arc turns clockwise from t1 to t2; past half a turn it needs the large-arc flag
+  const ang = (q) => Math.atan2(q[1] - T[1], q[0] - T[0]), turn = (ang(t2) - ang(t1) + 4 * Math.PI) % (2 * Math.PI);
+  return {
+    start: up.p1,
+    d: `A${n(R)} ${n(R)} 0 0 1 ${p(h1)}L${p(t1)}A${n(rt)} ${n(rt)} 0 ${turn > Math.PI ? 1 : 0} 1 ${p(t2)}L${p(up.p0)}${up.arc}`
+  };
+}
+
 // Open rounded "U" by centre line: down the left, along the bottom, up the right.
 export const cup = (x0, y0, x1, y1, c) => `M${n(x0)} ${n(y0)}V${n(y1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0 + c)} ${n(y1)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x1)} ${n(y1 - c)}V${n(y0)}`;
 // Upside-down U by centre line: up the left, over the top, down the right (shackle, handle).
