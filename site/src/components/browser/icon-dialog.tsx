@@ -1,5 +1,6 @@
 "use client";
-import { useRef, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
+import { cn } from "@/lib/utils";
 import { Drawer } from "@base-ui/react/drawer";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -47,6 +48,11 @@ export function IconDialog({ meta: current, related: currentRelated, onClose, ..
   const content = useRef<HTMLDivElement>(null);
   const open = Boolean(current);
   const phone = usePhone();
+  // Once the content scrolls, the close button gets a backing so the colour chip passing under
+  // it stays readable. At the top it sits on the preview band with none.
+  const [scrolled, setScrolled] = useState(false);
+  // The next drawer opens at the top.
+  if (!open && scrolled) setScrolled(false);
   const closeLabel = useTr()("Close", "关闭");
   const onOpenChange = (o: boolean) => { if (!o) onClose(); };
 
@@ -62,14 +68,13 @@ export function IconDialog({ meta: current, related: currentRelated, onClose, ..
               className={`relative -mb-12 flex max-h-[calc(100dvh-2.5rem+3rem)] w-full flex-col rounded-t-panel bg-popover pb-12 text-control text-popover-foreground ring-1 ring-foreground/10 outline-none [transform:translateY(var(--drawer-swipe-movement-y))] transition-transform duration-300 ${EASE} data-ending-style:duration-[calc(var(--drawer-swipe-strength)*300ms)] data-ending-style:[transform:translateY(calc(100%-3rem+2px))] data-starting-style:[transform:translateY(calc(100%-3rem+2px))] data-swiping:select-none`}
             >
               <span aria-hidden className="pointer-events-none absolute inset-x-0 top-2 z-10 mx-auto h-1 w-9 rounded-pill bg-foreground/20" />
-              {/* A backing, so the colour chip scrolling under it stays readable. */}
-              <Drawer.Close render={<Button variant="ghost" size="icon-sm" className="absolute top-3 end-3 z-10 size-8 bg-popover/90 backdrop-blur-sm" />}>
+              <Drawer.Close render={<Button variant="ghost" size="icon-sm" className={cn("absolute top-3 end-3 z-10 size-8", scrolled && "bg-popover/90 backdrop-blur-sm")} />}>
                 <XIcon />
                 <span className="sr-only">{closeLabel}</span>
               </Drawer.Close>
               {/* Only the content scrolls, so the handle and the close button stay in reach. A swipe
                   down closes the drawer once the content is scrolled to the top. */}
-              <div ref={content} tabIndex={-1} className="min-h-0 overflow-y-auto overscroll-contain rounded-t-[inherit] pb-[env(safe-area-inset-bottom)] outline-none">
+              <div ref={content} tabIndex={-1} onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 0)} className="min-h-0 overflow-y-auto overscroll-contain rounded-t-[inherit] pb-[env(safe-area-inset-bottom)] outline-none">
                 {meta && <IconDetail meta={meta} related={related} title={Drawer.Title} description={Drawer.Description} footer={meta.style ? undefined : <IconPageLink meta={meta} />} {...rest} />}
               </div>
             </Drawer.Popup>
