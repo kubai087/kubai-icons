@@ -1,5 +1,16 @@
 # kubai-icons-react
 
+## 0.26.0
+
+### Minor Changes
+
+- Add the line and two-tone icons, with their hover motion, to the Go modules for MyGo and NSGo, in the new `line` and `duotone` packages next to the layered `kubai` package. Line icons come at a stroke width of 2, outline or fill. In NSGo, which draws no masks, their cutouts are clip paths, so they work on any background. The npm packages are unchanged. ([#246](https://github.com/kubai087/kubai-icons/pull/246))
+
+### Patch Changes
+
+- Updated dependencies:
+  - kubai-icons@0.26.0
+
 ## 0.25.0
 
 ### Minor Changes
