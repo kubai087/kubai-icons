@@ -1,5 +1,16 @@
 # kubai-icons
 
+## 0.27.0
+
+### Minor Changes
+
+- Add six communication icons to the layered style, each a white mark on a round tile: `circle-send` (a paper plane that flies off and glides back in), `circle-phone` (a handset that rattles as its sound arcs spread), `circle-video` (a camera whose hood opens wider), `circle-mail` (an envelope whose flap pops open), `circle-chat` (two speech bubbles, the second line typed out on hover) and `circle-mic` (a microphone whose capsule swells). ([#248](https://github.com/kubai087/kubai-icons/pull/248))
+
+### Patch Changes
+
+- Redraw `combination-lock` in all three styles with three code dots in place of the dial, which read as a power button at small sizes. On hover the dots are keyed in one after another, then the shackle swings open. The two-tone `key-round` is shorter and stouter, and the layered `key` and `key-round` shafts end at the head's outline instead of drawing their own outline across the head. ([#248](https://github.com/kubai087/kubai-icons/pull/248))
+- The layered icons in the MyGo and NSGo modules now draw the inner highlight along the top edge of bodies, as a band of white cut to the shape, and cast the drop shadow from the parts that cast it on the web rather than from the whole icon, so each part's shadow falls on the parts below it and corner badges cast none. The npm packages themselves are unchanged. ([#248](https://github.com/kubai087/kubai-icons/pull/248))
+
 ## 0.26.0
 
 ### Minor Changes

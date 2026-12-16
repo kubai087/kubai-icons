@@ -1025,5 +1025,13 @@
     "security-key",
     "shield-user",
     "vault"
+  ],
+  "0.27.0": [
+    "circle-chat",
+    "circle-mail",
+    "circle-mic",
+    "circle-phone",
+    "circle-send",
+    "circle-video"
   ]
 }
