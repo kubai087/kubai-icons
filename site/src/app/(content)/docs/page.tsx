@@ -29,8 +29,8 @@ export default function Page() {
               <tr><td><code>kubai-icons</code></td><td>Plain JavaScript and the <code>&lt;kubai-icon&gt;</code> web component</td><td><Link href="/docs/javascript/">JavaScript package</Link></td></tr>
               <tr><td><code>kubai-icons-static</code></td><td>SVG files for <code>&lt;img&gt;</code> tags, design tools and pages without JavaScript</td><td><Link href="/docs/static/">Static SVG package</Link></td></tr>
               <tr><td><code>KubaiIcons</code> (Swift)</td><td>SwiftUI on iOS, macOS, visionOS, tvOS and watchOS, in all three styles</td><td><Link href="/docs/swift/">Swift package</Link></td></tr>
-              <tr><td><code>packages/mygo</code> (Go)</td><td>MyGo native UI, with the layered icons</td><td><Link href="/docs/mygo/">MyGo package</Link></td></tr>
-              <tr><td><code>packages/nsgo</code> (Go)</td><td>NSGo native UI on desktop, mobile and the web, with the layered icons</td><td><Link href="/docs/nsgo/">NSGo package</Link></td></tr>
+              <tr><td><code>packages/mygo</code> (Go)</td><td>MyGo native UI, in all three styles</td><td><Link href="/docs/mygo/">MyGo package</Link></td></tr>
+              <tr><td><code>packages/nsgo</code> (Go)</td><td>NSGo native UI on desktop, mobile and the web, in all three styles</td><td><Link href="/docs/nsgo/">NSGo package</Link></td></tr>
             </tbody>
           </table>
           <h2>Quick start</h2>

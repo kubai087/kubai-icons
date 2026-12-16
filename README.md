@@ -25,7 +25,7 @@
 | Part | What you get |
 | --- | --- |
 | **Agent skill** | The rules, engine and self-check that draw every icon in one hand. Give Claude Code, Codex or another coding agent a product, and it draws the icons that product needs. |
-| **Icon library** | 5,300+ icons in three styles: over 1,500 objects, plus badged and slashed "off" versions. For React, Vue, Svelte, Solid, SwiftUI, plain JavaScript, web components and static SVG, and the layered icons for Go (MyGo and NSGo). MIT licensed. |
+| **Icon library** | 5,300+ icons in three styles: over 1,500 objects, plus badged and slashed "off" versions. For React, Vue, Svelte, Solid, SwiftUI, Go (MyGo and NSGo), plain JavaScript, web components and static SVG. MIT licensed. |
 | **Website** | [icons.kubai.design](https://icons.kubai.design/), in 16 languages. Search every icon by name, shape or meaning, recolor it, copy its code or a prompt for your agent, download it as SVG or PNG, and save a collection as a ZIP. |
 
 ## Install the skill
@@ -126,8 +126,8 @@ Ask for "line", "outline" or "stroke" icons, icons in the manner of SF Symbols, 
 | [`kubai-icons`](packages/core) | Any page: a framework-free API and the `<kubai-icon>` web component |
 | [`kubai-icons-static`](packages/static) | Standalone SVG files for `<img>`, design tools and CDNs (for Apple apps, use the Swift package below) |
 | [`KubaiIcons`](packages/swift) (Swift Package) | SwiftUI on iOS, macOS, visionOS, tvOS and watchOS: every style, drawn and animated natively |
-| [Kubai Icons for MyGo](packages/mygo) (Go module, by [@houko](https://github.com/houko)) | [MyGo](https://github.com/egoist/mygo) native UI: the layered icons and their hover motion, drawn by MyGo with no web view |
-| [Kubai Icons for NSGo](packages/nsgo) (Go module) | [NSGo](https://github.com/nsgo-dev/nsgo) native UI on desktop, mobile and the web: the layered icons and their hover motion, drawn by the platform with no web view |
+| [Kubai Icons for MyGo](packages/mygo) (Go module, by [@houko](https://github.com/houko)) | [MyGo](https://github.com/egoist/mygo) native UI: every style and its hover motion, drawn by MyGo with no web view |
+| [Kubai Icons for NSGo](packages/nsgo) (Go module) | [NSGo](https://github.com/nsgo-dev/nsgo) native UI on desktop, mobile and the web: every style and its hover motion, drawn by the platform with no web view |
 
 ```bash
 npm i kubai-icons-react
@@ -176,7 +176,7 @@ Find an icon and copy its code on the [website](https://icons.kubai.design/icons
 
 Using Iconify? The line and two-tone icons are on Iconify as [`kubai-line`](https://icon-sets.iconify.design/kubai-line/) and [`kubai-duotone`](https://icon-sets.iconify.design/kubai-duotone/), updated after each release, and in Iconify's plugin for Figma. They are static; the packages above add the motion. The [Iconify guide](https://icons.kubai.design/docs/guides/iconify/) covers the components, Tailwind CSS, UnoCSS, the Iconify API and the Figma plugin.
 
-Building a native app in Go? [Kubai Icons for MyGo](packages/mygo) and [Kubai Icons for NSGo](packages/nsgo) are Go modules with the layered icons and their hover motion, drawn natively. The MyGo port was written by [@houko](https://github.com/houko), and the NSGo package is built on its generator.
+Building a native app in Go? [Kubai Icons for MyGo](packages/mygo) and [Kubai Icons for NSGo](packages/nsgo) are Go modules with the layered, two-tone and line icons and their hover motion, drawn natively. The MyGo port was written by [@houko](https://github.com/houko), and the NSGo package is built on its generator; [@Peek-A-Booo](https://github.com/Peek-A-Booo) added the two-tone and line icons to both.
 
 ## How an icon is built
 
@@ -341,6 +341,7 @@ Special thanks to [@houko](https://github.com/houko) (小莫) for [Kubai Icons f
 Thanks to everyone who has contributed code:
 
 - [@houko](https://github.com/houko): Kubai Icons for MyGo, the Go port for MyGo native UI, whose generator also builds the NSGo package ([packages/mygo](packages/mygo))
+- [@Peek-A-Booo](https://github.com/Peek-A-Booo): the two-tone and line icons for MyGo and NSGo, with the library's motion code ported to Go ([#243](https://github.com/kubai087/kubai-icons/pull/243))
 - [@Innei](https://github.com/Innei): `trigger="auto"`, which plays an icon from the button or link around it ([#211](https://github.com/kubai087/kubai-icons/pull/211))
 - [@smile-alive](https://github.com/smile-alive): the Svelte and Solid packages, `kubai-icons-svelte` and `kubai-icons-solid` ([#172](https://github.com/kubai087/kubai-icons/pull/172), [#170](https://github.com/kubai087/kubai-icons/pull/170))
 - [@douxc](https://github.com/douxc): the rotation center of two line icons ([#154](https://github.com/kubai087/kubai-icons/pull/154))

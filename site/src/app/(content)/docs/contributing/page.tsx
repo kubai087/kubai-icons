@@ -39,6 +39,7 @@ npm test`} />
           <p>Thanks to everyone who has contributed code:</p>
           <ul>
             <li><a href="https://github.com/houko">@houko</a>: Kubai Icons for MyGo, the Go port for MyGo native UI, whose generator also builds the NSGo package (<a href="https://github.com/kubai087/kubai-icons/tree/master/packages/mygo">packages/mygo</a>)</li>
+            <li><a href="https://github.com/Peek-A-Booo">@Peek-A-Booo</a>: the two-tone and line icons for MyGo and NSGo, with the library&apos;s motion code ported to Go (<a href="https://github.com/kubai087/kubai-icons/pull/243">#243</a>)</li>
             <li><a href="https://github.com/smile-alive">@smile-alive</a>: the Svelte package (<a href="https://github.com/kubai087/kubai-icons/pull/172">#172</a>)</li>
             <li><a href="https://github.com/douxc">@douxc</a>: the rotation center of two line icons (<a href="https://github.com/kubai087/kubai-icons/pull/154">#154</a>)</li>
             <li><a href="https://github.com/GptsApp">@GptsApp</a>: finding Chrome on Windows in the skill scripts (<a href="https://github.com/kubai087/kubai-icons/pull/46">#46</a>)</li>

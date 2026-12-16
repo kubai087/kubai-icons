@@ -3,17 +3,17 @@ import Link from "next/link";
 import { Prose, Title, Code } from "@/components/docs/prose";
 import { REPO } from "@/lib/site";
 
-export const metadata = pageMeta({ title: "NSGo 动态图标", path: "/zh/docs/nsgo/", description: "添加 Kubai Icons 的 Go 模块，在桌面端、移动端和网页上的 NSGo 应用中原生绘制分层图标和悬停动效，不使用 Web View。" });
+export const metadata = pageMeta({ title: "NSGo 动态图标", path: "/zh/docs/nsgo/", description: "添加 Kubai Icons 的 Go 模块，在桌面端、移动端和网页上的 NSGo 应用中原生绘制分层、双色和线性图标及其悬停动效，不使用 Web View。" });
 
 export default function Page() {
   return (
     <Prose>
-      <Title lead={<>Kubai Icons for NSGo 是用于 <a href="https://github.com/nsgo-dev/nsgo">NSGo</a> 原生界面的 Go 模块。分层图标经 NSGo 由系统绘制，悬停动效与网页版相同，NSGo 支持的平台都能使用。它不使用 Web View。</>}>NSGo</Title>
-      <p>它的生成器和运行时的核心部分与 <Link href="/zh/docs/mygo/">MyGo 软件包</Link>共用，后者由 <a href="https://github.com/houko">@houko</a>（小莫）开发。</p>
+      <Title lead={<>Kubai Icons for NSGo 是用于 <a href="https://github.com/nsgo-dev/nsgo">NSGo</a> 原生界面的 Go 模块。分层、双色和线性图标经 NSGo 由系统绘制，悬停动效与网页版相同，NSGo 支持的平台都能使用。它不使用 Web View。</>}>NSGo</Title>
+      <p>它的生成器和运行时的核心部分与 <Link href="/zh/docs/mygo/">MyGo 软件包</Link>共用，后者由 <a href="https://github.com/houko">@houko</a>（小莫）开发。双色和线性包由 <a href="https://github.com/Peek-A-Booo">@Peek-A-Booo</a>（Ethan） 开发。</p>
       <h2>安装</h2>
       <Code lang="bash" code="go get github.com/kubai087/kubai-icons/packages/nsgo/kubai@latest" />
       <p>需要 Go 1.27.5 和 NSGo v0.6.0 或更高版本。版本号与 npm 软件包一致，同一版本对应同一次 Kubai Icons 发布中的图标。</p>
-      <p>模块包含<Link href="/zh/docs/customize/">分层图标</Link>的彩色和柔和两种变体，不包含双色和线性图标。</p>
+      <p>模块包含全部三种风格，各在一个包里：<code>kubai</code> 是<Link href="/zh/docs/customize/">分层图标</Link>的彩色和柔和两种变体，<code>duotone</code> 是<Link href="/zh/docs/guides/duotone/">双色图标</Link>，<code>line</code> 是<Link href="/zh/docs/guides/line/">线性图标</Link>。一次 <code>go get</code> 即可添加整个模块。</p>
       <h2>用法</h2>
       <p>每个图标是一个函数，返回 <code>*kubai.Icon</code>。<code>View</code> 返回一个节点，显示图标，指针悬停时播放动效：</p>
       <Code lang="go" code={`import (
@@ -48,8 +48,33 @@ func sidebarRow(cx *core.Scope) core.Node {
       </table>
       <p>动效时长 460 ms，曲线与网页版相同，按屏幕刷新逐帧推进。开启减少动态效果后，图标直接切换到各个状态，不播放动画。</p>
       <p>画布、菜单图标、托盘图标这类只接受 SVG、不接受视图的地方，用 <code>Icon.SVG(options, hovered)</code> 取得静止状态或悬停结束状态的 <code>*core.SVG</code>（不含投影）。</p>
+      <h2>双色和线性图标</h2>
+      <p><code>duotone</code> 和 <code>line</code> 两个包的用法与 <code>kubai</code> 相同：每个图标是一个与网站上同名的函数，<code>View</code> 在指针悬停时播放动效。每个包有自己的 <code>Options</code>：</p>
+      <Code lang="go" code={`import (
+	"github.com/kubai087/kubai-icons/packages/nsgo/duotone"
+	"github.com/kubai087/kubai-icons/packages/nsgo/line"
+)
+
+duotone.Folder().View(duotone.Options{Size: 24})
+line.Folder().View(line.Options{Size: 24})
+line.Folder().View(line.Options{Size: 24, Fill: true})`} />
+      <table>
+        <thead><tr><th>字段</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>Size</code></td><td>宽高，单位为点，默认 24。</td></tr>
+          <tr><td><code>Color</code></td><td>双色：主色，默认 #5A76F2。线性：描边颜色，默认黑色。</td></tr>
+          <tr><td><code>Light</code></td><td>双色：浅色主体的颜色。不设置时由 <code>Color</code> 调出，与网页版相同。</td></tr>
+          <tr><td><code>Fill</code></td><td>线性：使用填充变体，而不是描边变体。</td></tr>
+          <tr><td><code>Hovered</code></td><td>动效跟随的函数：返回 true 时，图标按悬停状态播放。</td></tr>
+          <tr><td><code>Still</code></td><td>无论指针如何，图标都保持静止。<code>Hovered</code> 仍然可以让它动。</td></tr>
+          <tr><td><code>Label</code></td><td>无障碍标签。</td></tr>
+          <tr><td><code>TestID</code></td><td>给图标的视图命名，供 <code>nsgotest</code> 使用。</td></tr>
+        </tbody>
+      </table>
+      <p>双色图标保持悬停姿态，直到指针离开。线性动效播放一次后回到静止状态；循环动效（例如 Wi-Fi 信号格）在指针停留时重复，并在一个周期结束时停下。开启「减少动态效果」后，图标不播放动画。</p>
+      <p>线性图标的描边宽度为 2，提供描边和填充两种变体。其他描边宽度以及 line-duo、solid-tint 变体目前只有网页版提供。<code>Icon.SVG(options, false)</code> 返回静止状态的 <code>*core.SVG</code>。</p>
       <h2>文件大小</h2>
-      <p>没有用到的图标不会进入可执行文件。一个基础图标和它带角标、斜杠的版本共用一块压缩数据，第一次显示其中任意一个时才解码。<code>all</code> 包按名称列出全部图标，适合图库和选择器；导入它会把所有图标都打包进可执行文件。</p>
+      <p>没有用到的图标不会进入可执行文件。一个基础图标和它带角标、斜杠的版本共用一块压缩数据，第一次显示其中任意一个时才解码。<code>all</code> 包按名称列出全部分层图标，适合图库和选择器；导入它会把所有分层图标都打包进可执行文件。双色和线性图标同样只打包用到的。</p>
       <h2>图库</h2>
       <p>图库示例展示全部图标，运行方式：</p>
       <Code lang="bash" code="go run github.com/kubai087/kubai-icons/packages/nsgo/examples/gallery@latest" />
@@ -57,13 +82,15 @@ func sidebarRow(cx *core.Scope) core.Node {
       <h2>与网页版的差异</h2>
       <p>NSGo 的 SVG 渲染器不支持遮罩和滤镜，因此：</p>
       <ul>
-        <li>图标里的遮罩（描边只保留外侧一半，以及角标周围的空隙）在生成软件包时转换成裁剪路径。逐像素对比，9,468 个用到遮罩的状态中有 9,464 个与网页版一致。有两个图标不同：<code>ufo</code> 的光束在末端直接截止，不再渐隐；<code>shuffle</code> 的两支箭头交叉处没有空隙。</li>
-        <li>投影是图标视图上的滤镜，偏移、模糊和不透明度与网页版相同，取自整个图标的轮廓。</li>
+        <li>分层图标里的遮罩（描边只保留外侧一半，以及角标周围的空隙）在生成软件包时转换成裁剪路径。逐像素对比，9,468 个用到遮罩的状态中有 9,464 个与网页版一致。有两个图标不同：<code>ufo</code> 的光束在末端直接截止，不再渐隐；<code>shuffle</code> 的两支箭头交叉处没有空隙。</li>
+        <li>双色和线性图标里的镂空（例如一条描边从另一条上方穿过时留出的空隙）改用每帧计算的裁剪路径，在任何背景上都会露出图标后面的内容。镂空渐显或渐隐时最多分三级透明度，所以少数图标在运动过程中与网页版略有差别。</li>
+        <li>分层图标的投影是图标视图上的滤镜，偏移、模糊和不透明度与网页版相同，取自整个图标的轮廓。</li>
         <li>图形顶边那道很淡的高光省略了。</li>
       </ul>
       <p>图标里的文字保留为文字，由系统的文字引擎绘制。</p>
       <h2>实现原理</h2>
-      <p>Go 版图标由本仓库中的图标生成。生成器用本库自己的代码，沿动效在关键帧处绘制每个图标；关键帧的位置保证相邻两帧之间按直线插值时，与实际动效的误差不超过 0.04 个画布单位。运行时，软件包在关键帧之间插值，把每一帧交给界面框架的 SVG 渲染器绘制。</p>
+      <p>Go 版图标由本仓库中的图标生成。分层图标由生成器用本库自己的代码，沿动效在关键帧处绘制；关键帧的位置保证相邻两帧之间按直线插值时，与实际动效的误差不超过 0.04 个画布单位。运行时，软件包在关键帧之间插值，把每一帧交给界面框架的 SVG 渲染器绘制。</p>
+      <p>双色和线性两个包保存每个图标的图形和本库定义的动效，运行时用 Go 版的动效代码计算每一帧，所以弹簧、循环和依次开始的部件都与网页版一致。测试会把它们的姿态与本库自己的结果逐一比较。</p>
       <h2>更新</h2>
       <p>新图标会随新版本发布。更新时，再次对模块运行带 <code>@latest</code> 的 <code>go get</code>。</p>
       <p>模块位于主仓库的 <a href={`${REPO}/tree/master/packages/nsgo`}>packages/nsgo</a>，每次发布时打标签。问题请在那里反馈。</p>

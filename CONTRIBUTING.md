@@ -49,7 +49,7 @@ node packages/go/generate.mjs                      # both packages; --target myg
 (cd packages/nsgo && go test ./...)
 ```
 
-For Line and Duotone, edit the shared motion code in `packages/go/flat` and the generator in `packages/go/flat.mjs`. The generated copies live in each module’s `internal/flat` alongside its hand-written `view.go`. Go CI records the web motion once and compares both modules against it. To run the same Line and Duotone checks locally, use the Swift reference generator with Chrome installed:
+For the line and two-tone icons, edit the shared motion code in `packages/go/flat` and the generator in `packages/go/flat.mjs`. NSGo draws no masks, so for it the generator turns each mask shape into a cut that `packages/go/flat/cut.go` draws as clip paths on every frame. The generated copies live in each module’s `internal/flat` alongside its hand-written `view.go`. Go CI records the web motion once and compares both modules against it. To run the same line and two-tone checks locally, use the Swift reference generator with Chrome installed:
 
 ```bash
 export KUBAI_MOTION_REFERENCE="$(mktemp -d)"

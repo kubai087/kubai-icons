@@ -56,16 +56,22 @@ const UPDATE_PACKAGE = { react: "kubai-icons-react", vue: "kubai-icons-vue", sve
 
 /** The Swift package's color argument for a hex color, left out when it is the style's default. */
 /**
- * A layered icon's code in a Go package, MyGo or NSGo, which have no other style. MyGo's
- * view takes the window's context, NSGo's returns a node. The default color is left out.
+ * An icon's code in a Go package, MyGo or NSGo, from the package of its style. MyGo's view
+ * takes the window's context, NSGo's returns a node.
  */
-function goSnippet(pkg: "mygo" | "nsgo", name: string, color: string, soft: boolean, semantic: boolean) {
-  const hex = color.replace("#", "").toUpperCase();
-  const custom = /^[0-9A-F]{6}$/.test(hex) && hex !== "5393FF";
-  const tint = custom ? (pkg === "mygo" ? `, Color: ui.Hex("#${hex}")` : `, Color: core.RGB(0x${hex})`) : "";
-  const opts = `kubai.Options{Size: 32${tint}${soft ? ", Variant: kubai.Soft" : ""}${semantic ? ", SemanticBadge: true" : ""}}`;
-  return `import "github.com/kubai087/kubai-icons/packages/${pkg}/kubai"\n\nkubai.${goName(name)}().View(${pkg === "mygo" ? "c, " : ""}${opts})`;
+function goSnippet(pkg: "mygo" | "nsgo", style: "kubai" | "duotone" | "line", name: string, fields: string[]) {
+  return `import "github.com/kubai087/kubai-icons/packages/${pkg}/${style}"\n\n${style}.${goName(name)}().View(${pkg === "mygo" ? "c, " : ""}${style}.Options{${["Size: 32", ...fields].join(", ")}})`;
 }
+
+/** A Go package's color field for a hex color, left out when it is the style's default. */
+function goColor(pkg: "mygo" | "nsgo", color: string, defaultHex: string) {
+  const hex = color.replace("#", "").toUpperCase();
+  if (!/^[0-9A-F]{6}$/.test(hex) || hex === defaultHex) return [];
+  return [`Color: ${pkg === "mygo" ? `ui.Hex("#${hex}")` : `core.RGB(0x${hex})`}`];
+}
+
+/** Both Go packages' code for one icon. */
+const goSnippets = (code: (pkg: "mygo" | "nsgo") => string) => ({ mygo: code("mygo"), nsgo: code("nsgo") });
 
 function swiftColor(color: string, defaultHex?: string) {
   const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(color);
@@ -157,6 +163,8 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
         js: `import { createIcon, ${P} } from "kubai-icons/line";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}", strokeWidth: ${stroke}${v ? `, variant: "${v}"` : ""}${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
         // Swift leaves out its defaults: a stroke of 2 and the outline variant.
         swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiLineIcon(.${swiftCase(meta.name)}, size: 32${stroke !== 2 ? `, strokeWidth: ${stroke}` : ""}${v ? `, variant: .${swiftCase(v)}` : ""}${swiftColor(color)}${mainBc ? ", badge: .semantic" : ""})`,
+        // Go draws a stroke of 2, outline or fill; other settings get a note.
+        ...goSnippets((pkg) => (stroke !== 2 || (v && v !== "fill") ? "// Go packages draw line icons at a stroke width of 2, outline or fill.\n" : "") + goSnippet(pkg, "line", meta.name, [...goColor(pkg, color, "000000"), ...(v === "fill" ? ["Fill: true"] : [])])),
       };
     }
     // A two-tone icon has the same name and props, from the duotone path of each package.
@@ -168,6 +176,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
       html: `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" icon-style="duotone" size="32" color="${color}"${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
       js: `import { createIcon, ${P} } from "kubai-icons/duotone";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}"${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
       swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiDuotoneIcon(.${swiftCase(meta.name)}, size: 32${swiftColor(color, "5A76F2")}${mainBc ? ", badge: .semantic" : ""})`,
+      ...goSnippets((pkg) => goSnippet(pkg, "duotone", meta.name, goColor(pkg, color, "5A76F2"))),
     };
     const soft = (variant === "soft" ? ' variant="soft"' : "") + (mainBc ? ' badgeColor="semantic"' : "");
     return {
@@ -178,8 +187,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
       html: `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" size="32" color="${color}"${variant === "soft" ? ' variant="soft"' : ""}${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
       js: `import { createIcon, ${P} } from "kubai-icons";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}"${variant === "soft" ? ', variant: "soft"' : ""}${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
       swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiIcon(.${swiftCase(meta.name)}, size: 32${swiftColor(color, "5393FF")}${variant === "soft" ? ", variant: .soft" : ""}${mainBc ? ", badge: .semantic" : ""})`,
-      mygo: goSnippet("mygo", meta.name, color, variant === "soft", !!mainBc),
-      nsgo: goSnippet("nsgo", meta.name, color, variant === "soft", !!mainBc),
+      ...goSnippets((pkg) => goSnippet(pkg, "kubai", meta.name, [...goColor(pkg, color, "5393FF"), ...(variant === "soft" ? ["Variant: kubai.Soft"] : []), ...(mainBc ? ["SemanticBadge: true"] : [])])),
     };
   }, [meta, P, color, variant, mainBc, duo, line, lineVariant, stroke]);
   // A saved tab with no snippet (an unknown or retired value) shows React instead.

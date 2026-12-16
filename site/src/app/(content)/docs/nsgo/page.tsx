@@ -3,17 +3,17 @@ import Link from "next/link";
 import { Prose, Title, Code } from "@/components/docs/prose";
 import { REPO } from "@/lib/site";
 
-export const metadata = pageMeta({ title: "Animated icons for NSGo", path: "/docs/nsgo/", description: "Add the Kubai Icons Go module to draw the layered icons and their hover motion natively in an NSGo app on desktop, mobile and the web, with no web view." });
+export const metadata = pageMeta({ title: "Animated icons for NSGo", path: "/docs/nsgo/", description: "Add the Kubai Icons Go module to draw the layered, two-tone and line icons and their hover motion natively in an NSGo app on desktop, mobile and the web, with no web view." });
 
 export default function Page() {
   return (
     <Prose>
-      <Title lead={<>Kubai Icons for NSGo is a Go module for <a href="https://github.com/nsgo-dev/nsgo">NSGo</a> native UI. The platform draws the layered icons through NSGo, each with the same hover motion as on the web, on every target NSGo builds for. It uses no web view.</>}>NSGo</Title>
-      <p>It shares its generator and the core of its runtime with the <Link href="/docs/mygo/">MyGo package</Link>, written by <a href="https://github.com/houko">@houko</a> (小莫).</p>
+      <Title lead={<>Kubai Icons for NSGo is a Go module for <a href="https://github.com/nsgo-dev/nsgo">NSGo</a> native UI. The platform draws the layered, two-tone and line icons through NSGo, each with the same hover motion as on the web, on every target NSGo builds for. It uses no web view.</>}>NSGo</Title>
+      <p>It shares its generator and the core of its runtime with the <Link href="/docs/mygo/">MyGo package</Link>, written by <a href="https://github.com/houko">@houko</a> (小莫). The two-tone and line packages were written by <a href="https://github.com/Peek-A-Booo">@Peek-A-Booo</a> (Ethan).</p>
       <h2>Install</h2>
       <Code lang="bash" code="go get github.com/kubai087/kubai-icons/packages/nsgo/kubai@latest" />
       <p>It requires Go 1.27.5 and NSGo v0.6.0 or later. Versions follow the npm packages, so each version holds the icons of the same Kubai Icons release.</p>
-      <p>The module includes the <Link href="/docs/customize/">layered icons</Link>, in the color and soft variants. Two-tone and line icons are not included.</p>
+      <p>The module holds all three styles, each in its own package: the <Link href="/docs/customize/">layered icons</Link> in <code>kubai</code>, in the color and soft variants; the <Link href="/docs/guides/duotone/">two-tone icons</Link> in <code>duotone</code>; and the <Link href="/docs/guides/line/">line icons</Link> in <code>line</code>. One <code>go get</code> adds the whole module.</p>
       <h2>Use</h2>
       <p>Each icon is a function that returns a <code>*kubai.Icon</code>. <code>View</code> returns a node that shows the icon and plays its motion while the pointer is over it:</p>
       <Code lang="go" code={`import (
@@ -48,8 +48,33 @@ func sidebarRow(cx *core.Scope) core.Node {
       </table>
       <p>The motion takes 460 ms, on the same curve as on the web, and steps on the display&apos;s frames. When reduced motion is turned on, an icon jumps to each pose without animating.</p>
       <p>Where a canvas, menu or tray icon takes an SVG instead of a view, <code>Icon.SVG(options, hovered)</code> returns a <code>*core.SVG</code> of the rest pose or the end of the hover, without the shadow.</p>
+      <h2>Two-tone and line icons</h2>
+      <p>The <code>duotone</code> and <code>line</code> packages work like <code>kubai</code>: each icon is a function with the same name as on the website, and <code>View</code> plays its motion while the pointer is over it. Each package has its own <code>Options</code>:</p>
+      <Code lang="go" code={`import (
+	"github.com/kubai087/kubai-icons/packages/nsgo/duotone"
+	"github.com/kubai087/kubai-icons/packages/nsgo/line"
+)
+
+duotone.Folder().View(duotone.Options{Size: 24})
+line.Folder().View(line.Options{Size: 24})
+line.Folder().View(line.Options{Size: 24, Fill: true})`} />
+      <table>
+        <thead><tr><th>Field</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>Size</code></td><td>Width and height in points, 24 by default.</td></tr>
+          <tr><td><code>Color</code></td><td>Two-tone: the accent color, #5A76F2 by default. Line: the stroke color, black by default.</td></tr>
+          <tr><td><code>Light</code></td><td>Two-tone: the color of the light body. Without one, it is mixed from <code>Color</code>, as on the web.</td></tr>
+          <tr><td><code>Fill</code></td><td>Line: the fill variant instead of the outline.</td></tr>
+          <tr><td><code>Hovered</code></td><td>A function the motion follows: while it returns true, the icon plays as if the pointer were over it.</td></tr>
+          <tr><td><code>Still</code></td><td>Keeps the icon at rest whatever the pointer does. <code>Hovered</code> still moves it.</td></tr>
+          <tr><td><code>Label</code></td><td>The accessibility label.</td></tr>
+          <tr><td><code>TestID</code></td><td>Names the icon&apos;s view for <code>nsgotest</code>.</td></tr>
+        </tbody>
+      </table>
+      <p>A two-tone icon holds its hover pose until the pointer leaves. A line motion plays once and returns to rest; looping ones, such as the Wi-Fi bars, repeat while the pointer stays and stop at the end of a cycle. When reduced motion is turned on, icons don&apos;t animate.</p>
+      <p>Line icons come at a stroke width of 2, in the outline and fill variants. Other stroke widths and the line-duo and solid-tint variants are web only for now. <code>Icon.SVG(options, false)</code> returns an icon at rest as a <code>*core.SVG</code>.</p>
       <h2>Binary size</h2>
-      <p>Icons you don&apos;t use are left out of the executable. A base icon and its badged and slashed icons share one block of compressed data, which is decoded the first time one of them is shown. The <code>all</code> package lists every icon by name, for galleries and pickers; importing it keeps every icon in the executable.</p>
+      <p>Icons you don&apos;t use are left out of the executable. A base icon and its badged and slashed icons share one block of compressed data, which is decoded the first time one of them is shown. The <code>all</code> package lists every layered icon by name, for galleries and pickers; importing it keeps every layered icon in the executable. Two-tone and line icons are left out in the same way.</p>
       <h2>Gallery</h2>
       <p>The gallery example shows every icon. Run it with:</p>
       <Code lang="bash" code="go run github.com/kubai087/kubai-icons/packages/nsgo/examples/gallery@latest" />
@@ -57,13 +82,15 @@ func sidebarRow(cx *core.Scope) core.Node {
       <h2>Differences from the web</h2>
       <p>NSGo&apos;s SVG renderer draws no masks and no filters, so:</p>
       <ul>
-        <li>The masks that cut an outline&apos;s stroke and the gap around a corner badge are turned into clip paths when the package is generated. Compared pixel by pixel, 9,464 of the 9,468 poses that use masks look the same as on the web. Two icons differ: the beam of <code>ufo</code> ends at a hard edge instead of fading out, and the two arrows of <code>shuffle</code> cross without a gap.</li>
-        <li>The drop shadow is a filter on the icon&apos;s view, at the same offset, blur and opacity as on the web, so it falls from the whole icon&apos;s outline.</li>
+        <li>In the layered icons, the masks that cut an outline&apos;s stroke and the gap around a corner badge are turned into clip paths when the package is generated. Compared pixel by pixel, 9,464 of the 9,468 poses that use masks look the same as on the web. Two icons differ: the beam of <code>ufo</code> ends at a hard edge instead of fading out, and the two arrows of <code>shuffle</code> cross without a gap.</li>
+        <li>In the two-tone and line icons, the cutouts, such as the gap where one stroke crosses another, are clip paths worked out for each frame, so they show whatever is behind the icon on any background. A cutout that fades in or out does so in up to three steps of opacity, so a few icons differ a little from the web while they move.</li>
+        <li>The layered icons&apos; drop shadow is a filter on the icon&apos;s view, at the same offset, blur and opacity as on the web, so it falls from the whole icon&apos;s outline.</li>
         <li>The faint highlight along the top edge of shapes is left out.</li>
       </ul>
       <p>Text in icons stays text, drawn by the platform&apos;s text engine.</p>
       <h2>How it works</h2>
-      <p>The Go icons are generated from the icons in this repository. The generator draws each icon with the library&apos;s own code at keyframes along its motion, placed so that a straight line between two keyframes stays within 0.04 canvas units of the real motion. At run time, the package moves between the keyframes and hands each frame to the toolkit&apos;s SVG renderer.</p>
+      <p>The Go icons are generated from the icons in this repository. For the layered icons, the generator draws each icon with the library&apos;s own code at keyframes along its motion, placed so that a straight line between two keyframes stays within 0.04 canvas units of the real motion. At run time, the package moves between the keyframes and hands each frame to the toolkit&apos;s SVG renderer.</p>
+      <p>The two-tone and line packages hold each icon&apos;s shapes and its motion as the library defines them, and work out each frame at run time with a Go version of the library&apos;s motion code, so springs, loops and parts that start one after another move as on the web. A test compares their poses with the library&apos;s own.</p>
       <h2>Updating</h2>
       <p>New icons come out in new releases. To update, run <code>go get</code> on the module with <code>@latest</code> again.</p>
       <p>The module is in <a href={`${REPO}/tree/master/packages/nsgo`}>packages/nsgo</a> in the main repository and is tagged on each release. Report issues there.</p>

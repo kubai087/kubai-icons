@@ -29,8 +29,8 @@ export default function Page() {
               <tr><td><code>kubai-icons</code></td><td>原生 JavaScript 和 <code>&lt;kubai-icon&gt;</code> Web Component</td><td><Link href="/zh/docs/javascript/">JavaScript 包</Link></td></tr>
               <tr><td><code>kubai-icons-static</code></td><td>SVG 文件，用于 <code>&lt;img&gt;</code> 标签、设计工具和不使用 JavaScript 的页面</td><td><Link href="/zh/docs/static/">静态 SVG 包</Link></td></tr>
               <tr><td><code>KubaiIcons</code>（Swift）</td><td>iOS、macOS、visionOS、tvOS 和 watchOS 上的 SwiftUI，提供全部三种风格</td><td><Link href="/zh/docs/swift/">Swift 包</Link></td></tr>
-              <tr><td><code>packages/mygo</code>（Go）</td><td>MyGo 原生界面，提供分层图标</td><td><Link href="/zh/docs/mygo/">MyGo 包</Link></td></tr>
-              <tr><td><code>packages/nsgo</code>（Go）</td><td>桌面端、移动端和网页上的 NSGo 原生界面，提供分层图标</td><td><Link href="/zh/docs/nsgo/">NSGo 包</Link></td></tr>
+              <tr><td><code>packages/mygo</code>（Go）</td><td>MyGo 原生界面，提供全部三种风格</td><td><Link href="/zh/docs/mygo/">MyGo 包</Link></td></tr>
+              <tr><td><code>packages/nsgo</code>（Go）</td><td>桌面端、移动端和网页上的 NSGo 原生界面，提供全部三种风格</td><td><Link href="/zh/docs/nsgo/">NSGo 包</Link></td></tr>
             </tbody>
           </table>
           <h2>快速上手</h2>

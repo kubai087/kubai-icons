@@ -7,4 +7,4 @@
 "kubai-icons-static": minor
 ---
 
-Add animated Line (outline and fill) and Duotone icons to the MyGo and NSGo modules. Import the new `line` and `duotone` subpackages alongside the existing layered icons. The npm packages are unchanged.
+Add the line and two-tone icons, with their hover motion, to the Go modules for MyGo and NSGo, in the new `line` and `duotone` packages next to the layered `kubai` package. Line icons come at a stroke width of 2, outline or fill. In NSGo, which draws no masks, their cutouts are clip paths, so they work on any background. The npm packages are unchanged.

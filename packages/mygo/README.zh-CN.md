@@ -7,28 +7,11 @@
 
 [English](README.md) · 简体中文
 
-把 [Kubai Icons](https://icons.kubai.design/) 的 3,100 多个分层图标搬到 [MyGo](https://github.com/egoist/mygo) 原生 UI，悬停时和网页版一样动起来：文件夹打开，信封拆开，日历翻到第二天。全部由 MyGo 自己绘制，不用 WebView。
+把 [Kubai Icons](https://icons.kubai.design/) 全部三种风格的图标（3,100 多个分层图标、1,450 个线性图标和 814 个双色图标）带到 [MyGo](https://github.com/egoist/mygo) 原生 UI，悬停时和网页版一样动起来：文件夹打开，信封拆开，日历翻到第二天。全部由 MyGo 自己绘制，不用 WebView。
 
 ![MyGo 绘制的图标在播放悬停动画](assets/motion.gif)
 
 由 [@houko](https://github.com/houko)（小莫）开发，原仓库是 [yldm-tech/mygo-kubai-icons](https://github.com/yldm-tech/mygo-kubai-icons)，是图标的第一个 Go 移植，现已并入 Kubai Icons 主仓库，和 [Kubai Icons for NSGo](../nsgo) 放在一起。见[致谢](#致谢)。
-
-## 线性与双色图标
-
-```go
-import (
-    "github.com/kubai087/kubai-icons/packages/mygo/line"
-    "github.com/kubai087/kubai-icons/packages/mygo/duotone"
-)
-```
-
-```go
-outline := line.Camera().View(c, line.Options{Size: 24})
-filled := line.Camera().View(c, line.Options{Size: 24, Fill: true})
-twoTone := duotone.Camera().View(c, duotone.Options{Size: 24})
-```
-
-两个子包都支持悬停动画。线性图标支持常规线宽（2）的描边和填充两种样式。用 `Color` 设置主色，双色图标的浅色默认由主色生成，也可以用 `Light` 指定。用 `Still: true` 关闭自动悬停，或用 `SVG(options, false)` 获取静态图标。
 
 ## 安装
 
@@ -80,6 +63,23 @@ func sidebar(c *ui.Context) {
 
 没用到的图标不会进入可执行文件。一个基础图标和它的组合版共用一块压缩数据，中位数 1.2 KB，最大不到 16 KB，第一次显示其中任意一个时才解码。`all` 包按名称列出全部图标，适合图库和选择器；导入它会保留所有图标，实测让测试程序增大了 3.3 MB。
 
+## 线性和双色图标
+
+`line` 和 `duotone` 两个包分别提供 1,450 个线性图标和 814 个双色图标，用法与 `kubai` 相同：每个图标是一个与网站上同名的函数，`View` 在悬停时播放动效。
+
+```go
+import (
+    "github.com/kubai087/kubai-icons/packages/mygo/duotone"
+    "github.com/kubai087/kubai-icons/packages/mygo/line"
+)
+
+outline := line.Camera().View(c, line.Options{Size: 24})
+filled := line.Camera().View(c, line.Options{Size: 24, Fill: true})
+twoTone := duotone.Camera().View(c, duotone.Options{Size: 24})
+```
+
+线性图标的描边宽度为 2，提供描边和填充两种变体。`Color` 设置线性图标的描边颜色（默认黑色）或双色图标的主色（默认 #5A76F2）；双色图标的浅色主体默认由主色调出，也可以用 `Light` 指定。`Still: true` 关闭悬停动效，`SVG(options, false)` 返回静止状态的图标。双色图标保持悬停姿态，直到指针离开；线性动效播放一次，循环动效在指针停留时重复。
+
 ## 图库
 
 在本机运行原生版图库示例：
@@ -98,6 +98,8 @@ go run github.com/kubai087/kubai-icons/packages/mygo/examples/gallery@latest
 
 运行时，`View` 在绘制时按上游的曲线（460 ms，`cubic-bezier(.22, 1, .36, 1)`）推进进度，分 64 级，动画进行中只请求重绘（`Painter.AnimationFrame`）：图标播放时不会每帧重建整个视图，窗口里内容再多也一样；同一段动画再次播放时还能复用之前画好的位图。然后对槽位插值，用移植过来的上游配色推导算出颜色，再交给 MyGo 的 SVG 渲染器绘制。缓存未命中的一帧，生成加解析约 0.08 ms。
 
+线性和双色两个包由 [`packages/go/flat.mjs`](../go/flat.mjs) 用另一种方式生成：保存每个图标的图形和本库定义的动效，运行时用移植到 Go 的动效代码（[`packages/go/flat`](../go/flat)）计算每一帧，所以弹簧、循环和依次开始的部件都与网页版一致。测试会在多个时间点把它们的姿态与本库自己的结果比较。
+
 ## 与上游的差异
 
 MyGo 的 SVG 渲染器不画滤镜，也不画文字，因此：
@@ -114,7 +116,9 @@ MyGo 的 SVG 渲染器不画滤镜，也不画文字，因此：
 | 路径 | 内容 |
 |---|---|
 | `kubai/` | 用户导入的包：运行时（`kubai.go`、`shadow.go`，以及从 [`packages/go/shared`](../go/shared) 复制来的 `data_gen.go` 和 `color_gen.go`，NSGo 包也使用这部分）和生成的图标（`icons_gen.go`）。 |
-| `all/` | 按名称列出全部图标，供图库和选择器使用。 |
+| `all/` | 按名称列出全部分层图标，供图库和选择器使用。 |
+| `line/`、`duotone/` | 线性和双色图标（`icons_gen.go`）。 |
+| `internal/flat/` | 它们的运行时，从 [`packages/go/flat`](../go/flat) 复制而来，旁边是 MyGo 的视图代码（`view.go`）。 |
 | `examples/gallery/` | 原生图库示例。 |
 | `gen/glyphs/` | 生成字形表 [`packages/go/glyphs.json`](../go/glyphs.json)。 |
 | `internal/compare/` | 把本移植和上游并排渲染对比的脚本，以及生成动画 GIF 的脚本。 |
@@ -143,6 +147,8 @@ node packages/go/generate.mjs --target mygo
 ## 致谢
 
 Kubai Icons for MyGo 由 [@houko](https://github.com/houko)（小莫，[@suzukaze_haduki](https://x.com/suzukaze_haduki)）开发：用本库自己的代码沿动效逐个关键帧渲染图标的生成器、运行时、投影、字形表和图库都出自他手。并入之前的提交历史保留在本仓库里。可以在 GitHub 上[赞助 houko](https://github.com/sponsors/houko)。
+
+线性和双色两个包由 [@Peek-A-Booo](https://github.com/Peek-A-Booo)（Ethan）开发，他把本库的动效代码移植到了 Go（[#243](https://github.com/kubai087/kubai-icons/pull/243)）。
 
 ## 友情链接
 

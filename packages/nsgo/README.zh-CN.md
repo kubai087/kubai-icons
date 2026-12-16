@@ -5,28 +5,9 @@
 
 [English](README.md) · 简体中文
 
-[Kubai Icons](https://icons.kubai.design/) 的 3,100 多个分层图标，用于 [NSGo](https://github.com/nsgo-dev/nsgo) 原生界面。悬停时的动效和网页版一致：文件夹打开，信封拆开，日历翻到第二天。图标经 NSGo 由系统绘制，不用 WebView，NSGo 支持的平台都能使用。
+[Kubai Icons](https://icons.kubai.design/) 全部三种风格的图标（3,100 多个分层图标、1,450 个线性图标和 814 个双色图标），用于 [NSGo](https://github.com/nsgo-dev/nsgo) 原生界面。悬停时的动效和网页版一致：文件夹打开，信封拆开，日历翻到第二天。图标经 NSGo 由系统绘制，不用 WebView，NSGo 支持的平台都能使用。
 
-生成器和运行时的核心部分与 [Kubai Icons for MyGo](../mygo) 共用，后者由 [@houko](https://github.com/houko) 开发。
-
-## 线性与双色图标
-
-```go
-import (
-    "github.com/kubai087/kubai-icons/packages/nsgo/line"
-    "github.com/kubai087/kubai-icons/packages/nsgo/duotone"
-)
-```
-
-```go
-outline := line.Camera().View(line.Options{Size: 24})
-filled := line.Camera().View(line.Options{Size: 24, Fill: true})
-twoTone := duotone.Camera().View(duotone.Options{Size: 24})
-```
-
-两个子包都支持悬停动画。线性图标支持常规线宽（2）的描边和填充两种样式。用 `Color` 设置主色，双色图标的浅色默认由主色生成，也可以用 `Light` 指定。用 `Still: true` 关闭自动悬停，或用 `SVG(options, false)` 获取静态图标。
-
-NSGo 不支持 SVG 遮罩，镂空部分改用裁剪路径绘制，在任何背景上都会露出图标后面的内容。
+生成器和运行时的核心部分与 [Kubai Icons for MyGo](../mygo) 共用，后者由 [@houko](https://github.com/houko) 开发。线性和双色两个包由 [@Peek-A-Booo](https://github.com/Peek-A-Booo)（Ethan）开发，他把本库的动效代码移植到了 Go（[#243](https://github.com/kubai087/kubai-icons/pull/243)）。
 
 ## 安装
 
@@ -75,6 +56,23 @@ func sidebarRow(cx *core.Scope) core.Node {
 
 没用到的图标不会进入可执行文件。一个基础图标和它的组合版共用一块压缩数据，第一次显示其中任意一个时才解码。`all` 包按名称列出全部图标，适合图库和选择器；导入它会保留所有图标。
 
+## 线性和双色图标
+
+`line` 和 `duotone` 两个包分别提供 1,450 个线性图标和 814 个双色图标，用法与 `kubai` 相同：每个图标是一个与网站上同名的函数，`View` 在悬停时播放动效。
+
+```go
+import (
+    "github.com/kubai087/kubai-icons/packages/nsgo/duotone"
+    "github.com/kubai087/kubai-icons/packages/nsgo/line"
+)
+
+outline := line.Camera().View(line.Options{Size: 24})
+filled := line.Camera().View(line.Options{Size: 24, Fill: true})
+twoTone := duotone.Camera().View(duotone.Options{Size: 24})
+```
+
+线性图标的描边宽度为 2，提供描边和填充两种变体。`Color` 设置线性图标的描边颜色（默认黑色）或双色图标的主色（默认 #5A76F2）；双色图标的浅色主体默认由主色调出，也可以用 `Light` 指定。`Still: true` 关闭悬停动效，`SVG(options, false)` 返回静止状态的图标。双色图标保持悬停姿态，直到指针离开；线性动效播放一次，循环动效在指针停留时重复。
+
 ## 图库
 
 ```sh
@@ -87,12 +85,15 @@ go run github.com/kubai087/kubai-icons/packages/nsgo/examples/gallery@latest
 
 图标数据由 [`packages/go/generate.mjs`](../go/generate.mjs) 生成：用本库自己的代码沿动效在关键帧处渲染每个图标，关键帧的位置保证帧间线性插值与实际动效的误差不超过 0.04 个画布单位，结果存成带数字槽位的模板。运行时，视图按本库的曲线（460 ms，`cubic-bezier(.22, 1, .36, 1)`）分 64 级推进进度，对槽位插值，算出颜色，再通过 `SVGView` 交给 NSGo 的 SVG 渲染器。
 
+线性和双色两个包由 [`packages/go/flat.mjs`](../go/flat.mjs) 用另一种方式生成：保存每个图标的图形和本库定义的动效，运行时用移植到 Go 的动效代码（[`packages/go/flat`](../go/flat)）计算每一帧，所以弹簧、循环和依次开始的部件都与网页版一致。测试会在多个时间点把它们的姿态与本库自己的结果比较。
+
 ## 与网页版的差异
 
 NSGo 的 SVG 渲染器不支持遮罩和滤镜，因此：
 
-- 图标里用到的遮罩（描边只保留外侧一半，以及角标周围的空隙）由生成器转换成裁剪路径（[`packages/go/masks.mjs`](../go/masks.mjs)）。逐像素对比，9,468 个带遮罩的姿态里有 9,464 个完全一致。有两个图标不同：UFO 的光束在末端直接截止，不再渐隐；`shuffle` 的两支箭头交叉处没有空隙。
-- 投影是图标视图上的 drop-shadow 滤镜，偏移、模糊和不透明度与本库一致，取自整个图标的轮廓。
+- 分层图标里用到的遮罩（描边只保留外侧一半，以及角标周围的空隙）由生成器转换成裁剪路径（[`packages/go/masks.mjs`](../go/masks.mjs)）。逐像素对比，9,468 个带遮罩的姿态里有 9,464 个完全一致。有两个图标不同：UFO 的光束在末端直接截止，不再渐隐；`shuffle` 的两支箭头交叉处没有空隙。
+- 线性和双色图标里的镂空（例如一条描边从另一条上方穿过时留出的空隙）改用 [`cut.go`](../go/flat/cut.go) 每帧计算的裁剪路径，在任何背景上都会露出图标后面的内容。镂空渐显或渐隐时最多分三级透明度，所以少数图标在运动过程中与网页版略有差别。
+- 分层图标的投影是图标视图上的 drop-shadow 滤镜，偏移、模糊和不透明度与本库一致，取自整个图标的轮廓。
 - 图形顶边那道很淡的内高光省略了。
 
 图标里的文字保留为文字，由系统的文字引擎绘制。
