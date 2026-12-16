@@ -35,10 +35,10 @@ npm test`} />
       <div className="my-5 space-y-5">
           <p><code>tools/check.mjs</code> generates contact sheets, which are preview images that show your icon next to the existing icons listed with <code>--with</code>. Attach them to your pull request. CI renders the changed icons again and runs the tests, and a maintainer reviews how well the icon fits the set.</p>
           <h2>Contributors</h2>
-          <p>Special thanks to <a href="https://github.com/houko">@houko</a> (小莫) for <a href="https://github.com/yldm-tech/mygo-kubai-icons">Kubai Icons for MyGo</a>, the first port of the icons to Go. Its generator renders every icon with this library&apos;s own code at keyframes along its motion, so that a Go app draws the icons and their hover motion natively.</p>
+          <p>Special thanks to <a href="https://github.com/houko">@houko</a> (小莫) for <a href="https://github.com/kubai087/kubai-icons/tree/master/packages/mygo">Kubai Icons for MyGo</a>, the first port of the icons to Go. Its generator renders every icon with this library&apos;s own code at keyframes along its motion, so that a Go app draws the icons and their hover motion natively.</p>
           <p>Thanks to everyone who has contributed code:</p>
           <ul>
-            <li><a href="https://github.com/houko">@houko</a>: Kubai Icons for MyGo, the Go port for MyGo native UI (<a href="https://github.com/yldm-tech/mygo-kubai-icons">yldm-tech/mygo-kubai-icons</a>)</li>
+            <li><a href="https://github.com/houko">@houko</a>: Kubai Icons for MyGo, the Go port for MyGo native UI, whose generator also builds the NSGo package (<a href="https://github.com/kubai087/kubai-icons/tree/master/packages/mygo">packages/mygo</a>)</li>
             <li><a href="https://github.com/smile-alive">@smile-alive</a>: the Svelte package (<a href="https://github.com/kubai087/kubai-icons/pull/172">#172</a>)</li>
             <li><a href="https://github.com/douxc">@douxc</a>: the rotation center of two line icons (<a href="https://github.com/kubai087/kubai-icons/pull/154">#154</a>)</li>
             <li><a href="https://github.com/GptsApp">@GptsApp</a>: finding Chrome on Windows in the skill scripts (<a href="https://github.com/kubai087/kubai-icons/pull/46">#46</a>)</li>
