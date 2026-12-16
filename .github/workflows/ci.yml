@@ -134,7 +134,7 @@ jobs:
           # the Swift package: its source, the two-tone icons and motion it draws, its tools
           out "swift=$(has '^(packages/swift/|icons/|badges/|icons-duotone/|icons-line/|packages/core/src/|tools/swift|tools/build\.mjs$|tools/registry\.mjs$)')"
           # the Go packages: their generator and runtime, their source, and the icons they are generated from
-          out "go=$(has '^(packages/go/|packages/mygo/|packages/nsgo/|icons/|icons-line/|icons-duotone/|badges/|packages/core/src/)')"
+          out "go=$(has '^(packages/go/|packages/mygo/|packages/nsgo/|icons/|icons-line/|icons-duotone/|badges/|packages/core/src/|tools/(swift-reference|registry|chrome)\.mjs$)')"
 
   skill:
     name: Skill self-check
@@ -259,19 +259,25 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+          cache: npm
+      - run: npm ci
       - uses: actions/setup-go@v7
         with:
           go-version-file: packages/nsgo/go.mod
           cache-dependency-path: packages/*/go.sum
       - name: Generate the Go packages from the icons
         run: node packages/go/generate.mjs
+      - name: Record Line and Duotone motion for both Go modules
+        run: node tools/swift-reference.mjs "$RUNNER_TEMP/go-motion" --skip-layered
       - name: gofmt
         run: test -z "$(gofmt -l packages/go packages/mygo packages/nsgo)" || (gofmt -l packages/go packages/mygo packages/nsgo && exit 1)
       - name: Test the MyGo package
         working-directory: packages/mygo
+        env:
+          KUBAI_MOTION_REFERENCE: ${{ runner.temp }}/go-motion
         run: |
           go vet ./...
-          go test ./...
+          go test -count=1 ./...
       - name: The MyGo gallery builds for the browser
         working-directory: packages/mygo
         run: GOOS=js GOARCH=wasm CGO_ENABLED=0 go build -o /dev/null ./examples/gallery
@@ -280,9 +286,11 @@ jobs:
         run: go run ./gen/glyphs | diff -u ../go/glyphs.json -
       - name: Test the NSGo package
         working-directory: packages/nsgo
+        env:
+          KUBAI_MOTION_REFERENCE: ${{ runner.temp }}/go-motion
         run: |
           go vet ./...
-          go test ./...
+          go test -count=1 ./...
 
   # The status check required by the branch rule. A job skipped after a failed dependency
   # counts as passing, so this one always runs and reads the results itself. The skill, line,
