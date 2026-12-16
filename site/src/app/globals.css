@@ -247,6 +247,15 @@
   --focus: color-mix(in oklab, var(--foreground) 55%, transparent);
 }
 
+/* After a click or tap, a modifier key on its own doesn't bring the ring up (see PointerMode).
+   Text fields keep theirs, as a clicked field still needs to show where typing goes. Outside any
+   layer, so it also covers the focus utilities below. */
+[data-pointer] :focus-visible:not(input, textarea, select, [contenteditable]),
+[data-pointer] .focus-area:focus-visible::after,
+[data-pointer] .focus-area:has(:focus-visible:not(input, textarea, select, [contenteditable]))::after {
+  outline: none;
+}
+
 /* For controls inside a scrolling list, which would cut off anything drawn outside them. */
 @utility focus-inset {
   &:focus-visible {

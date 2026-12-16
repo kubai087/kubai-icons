@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { AnalyticsScript } from "@/components/analytics-script";
 import { NavProgress } from "@/components/nav-progress";
+import { PointerMode } from "@/components/pointer-mode";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { HOME_DESCRIPTION } from "@/lib/seo";
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Toaster position="bottom-center" offset={{ bottom: 84 }} mobileOffset={{ bottom: 84 }} />
           </TooltipProvider>
         </ThemeProvider>
+        <PointerMode />
         <AnalyticsScript />
       </body>
     </html>
