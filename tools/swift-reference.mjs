@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The web runtime's motion, frame by frame, for the Swift package's parity tests.
+// The web runtime's motion, frame by frame, for the Swift and Go parity tests.
 // Two-tone: each icon is rendered with duoMarkup() and played by the real controller
 // (animateDuotone) under a fake clock, in three scenarios. Line: each icon is rendered with
 // lineMarkup() in the outline and fill variants and posed by the real engine (attach().at(t))
@@ -7,6 +7,7 @@
 // packages/swift/Tests/KubaiIconsTests replay the same in Swift and check each value.
 //
 //   node tools/swift-reference.mjs [dir]           (default packages/swift/.build)
+//   node tools/swift-reference.mjs <dir> --skip-layered  (Go: Line and Duotone only)
 //   KUBAI_MOTION_REFERENCE=<dir> swift test        (in packages/swift)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -167,6 +168,9 @@ for (const def of lineDefs) {
 const lineOut = path.join(outDir, 'line-motion-reference.json');
 fs.writeFileSync(lineOut, JSON.stringify(lineRef));
 console.log(`${Object.keys(lineRef).length} line icons' motion → ${path.relative(process.cwd(), lineOut)} (${Math.round(fs.statSync(lineOut).size / 1024)} KB)`);
+
+// Go compares only Line and Duotone. Avoid recording the much larger Layered catalog.
+if (process.argv[3] === '--skip-layered') process.exit(0);
 
 // ---------- Layered ----------
 // The real controller (runtime.js animate()) on the markup the package ships, under the fake
