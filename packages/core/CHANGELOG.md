@@ -1,5 +1,11 @@
 # kubai-icons
 
+## 0.25.0
+
+### Minor Changes
+
+- Add Go modules for two native UI frameworks: Kubai Icons for MyGo (`github.com/kubai087/kubai-icons/packages/mygo`), the port by @houko now maintained in this repository, and Kubai Icons for NSGo (`github.com/kubai087/kubai-icons/packages/nsgo`). Both draw the layered icons and their hover motion natively, and are released with these packages at the same version. The npm packages themselves are unchanged. ([#240](https://github.com/kubai087/kubai-icons/pull/240))
+
 ## 0.24.2
 
 ### Patch Changes
