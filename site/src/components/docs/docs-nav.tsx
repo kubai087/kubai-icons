@@ -21,6 +21,8 @@ export const DOCS = [
     { href: "/docs/javascript/", label: "JavaScript", zh: "JavaScript" },
     { href: "/docs/static/", label: "Static SVG", zh: "静态 SVG" },
     { href: "/docs/swift/", label: "Swift", zh: "Swift" },
+    { href: "/docs/mygo/", label: "MyGo", zh: "MyGo" },
+    { href: "/docs/nsgo/", label: "NSGo", zh: "NSGo" },
   ] },
   { group: "Guides", zh: "指南", items: [
     { href: "/docs/customize/", label: "Customization", zh: "自定义" },

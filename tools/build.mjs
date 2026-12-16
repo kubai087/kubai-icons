@@ -550,6 +550,8 @@ New icons come out in new releases. Icons marked "since" a version need at least
 - [JavaScript and web component](${SITE}/docs/javascript/)
 - [Static SVG](${SITE}/docs/static/)
 - [Swift](${SITE}/docs/swift/): all three styles in SwiftUI
+- [MyGo](${SITE}/docs/mygo/): the layered icons in MyGo native UI, a Go module by @houko
+- [NSGo](${SITE}/docs/nsgo/): the layered icons in NSGo native UI, a Go module
 - [Two-tone style](${SITE}/docs/guides/duotone/): the solid two-tone icons and how to switch to them
 - [Line style](${SITE}/docs/guides/line/): the line icons, their stroke width and four variants
 - [Iconify](${SITE}/docs/guides/iconify/): the line and two-tone icons as the Iconify sets kubai-line and kubai-duotone, in Iconify components, Tailwind CSS, UnoCSS, the Iconify API and the Iconify plugin for Figma

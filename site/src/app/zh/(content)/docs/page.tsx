@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Prose, Title, Code } from "@/components/docs/prose";
 import { REPO } from "@/lib/site";
 
-export const metadata = pageMeta({ title: "简介", path: "/zh/docs/", description: "安装 Kubai Icons 分层 SVG 图标库，并在 React、Vue、Svelte、Solid、SwiftUI 和原生 JavaScript 中使用；也可直接使用静态 SVG。" });
+export const metadata = pageMeta({ title: "简介", path: "/zh/docs/", description: "安装 Kubai Icons 分层 SVG 图标库，并在 React、Vue、Svelte、Solid、SwiftUI、Go 和原生 JavaScript 中使用；也可直接使用静态 SVG。" });
 
 export default function Page() {
   return (
@@ -29,6 +29,8 @@ export default function Page() {
               <tr><td><code>kubai-icons</code></td><td>原生 JavaScript 和 <code>&lt;kubai-icon&gt;</code> Web Component</td><td><Link href="/zh/docs/javascript/">JavaScript 包</Link></td></tr>
               <tr><td><code>kubai-icons-static</code></td><td>SVG 文件，用于 <code>&lt;img&gt;</code> 标签、设计工具和不使用 JavaScript 的页面</td><td><Link href="/zh/docs/static/">静态 SVG 包</Link></td></tr>
               <tr><td><code>KubaiIcons</code>（Swift）</td><td>iOS、macOS、visionOS、tvOS 和 watchOS 上的 SwiftUI，提供全部三种风格</td><td><Link href="/zh/docs/swift/">Swift 包</Link></td></tr>
+              <tr><td><code>packages/mygo</code>（Go）</td><td>MyGo 原生界面，提供分层图标</td><td><Link href="/zh/docs/mygo/">MyGo 包</Link></td></tr>
+              <tr><td><code>packages/nsgo</code>（Go）</td><td>桌面端、移动端和网页上的 NSGo 原生界面，提供分层图标</td><td><Link href="/zh/docs/nsgo/">NSGo 包</Link></td></tr>
             </tbody>
           </table>
           <h2>快速上手</h2>
@@ -71,6 +73,9 @@ npm install kubai-icons-static@latest   # static SVG files`} />
       <div className="my-5 space-y-5">
           <p>
             Swift 软件包在 Xcode 中选择 <strong>File › Packages › Update to Latest Package Versions</strong> 更新。
+          </p>
+          <p>
+            Go 软件包再次对模块运行带 <code>@latest</code> 的 <code>go get</code> 即可更新。
           </p>
           <p>
             使用 <code>@0</code> 的 CDN 链接（例如 <code>kubai-icons@0</code>）会加载最新的 0.x 版本，不用改代码就能用上新图标。新版本发布后，CDN 可能需要一段时间才会切换过去。
