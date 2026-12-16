@@ -9,7 +9,7 @@ This repository holds three things under three licences.
 - `icons/` and `badges/`: every icon and badge definition;
 - `icons-duotone/`: the two-tone icons, imported from the skill's style as plain layer data;
 - `icons-line/`: the line icons, imported from the skill's line style as plain layer data;
-- `packages/`: `kubai-icons`, `kubai-icons-react`, `kubai-icons-vue`, `kubai-icons-svelte`, `kubai-icons-solid`, `kubai-icons-static` and the Swift package `KubaiIcons` (`packages/swift`), including their built and generated files.
+- `packages/`: `kubai-icons`, `kubai-icons-react`, `kubai-icons-vue`, `kubai-icons-svelte`, `kubai-icons-solid`, `kubai-icons-static`, the Swift package `KubaiIcons` (`packages/swift`), and the Go packages Kubai Icons for MyGo (`packages/mygo`) and Kubai Icons for NSGo (`packages/nsgo`) with their generator and shared code (`packages/go`), including their built and generated files. The Go packages and `packages/go` also carry the notice of yldm-tech, under whose MIT licence the MyGo port was first published.
 
 Use, change and redistribute these freely, in commercial work or not. Keep the copyright notice with the source; credit in the products you ship is welcome but not required.
 

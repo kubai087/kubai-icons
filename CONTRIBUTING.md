@@ -39,6 +39,20 @@ cd packages/swift && KUBAI_MOTION_REFERENCE=$PWD/.build swift test
 
 Open `packages/swift/Package.swift` in Xcode to try the icons in its previews.
 
+### The Go packages
+
+`packages/mygo` (for [MyGo](https://github.com/egoist/mygo)) and `packages/nsgo` (for [NSGo](https://github.com/nsgo-dev/nsgo)) are Go modules. Their icon data is generated from the icons here by `packages/go/generate.mjs`, which also holds the runtime code both share (`packages/go/shared`) and turns masks into clip paths for NSGo (`packages/go/masks.mjs`). A pull request that only changes icons does not need to touch them: CI generates the data afresh and runs both packages' tests, and each release's version pull request commits the data. To run them yourself you need Node and Go 1.27.5:
+
+```bash
+node packages/go/generate.mjs                      # both packages; --target mygo or nsgo for one
+(cd packages/mygo && go test ./...)
+(cd packages/nsgo && go test ./...)
+```
+
+If an icon uses a character the MyGo glyph table lacks, the generator stops; add the glyph in `packages/mygo/gen/glyphs` and run `go run ./gen/glyphs > ../go/glyphs.json` there. `nsgo test -target macos ./examples/gallery` in `packages/nsgo` runs the NSGo gallery's test on macOS and saves screenshots.
+
+Changes to the Go packages come as pull requests from forks, like any other, and are reviewed before they are merged.
+
 Request an icon you need with the icon request form instead of a pull request if you don't plan to draw it. If you already have an icon but don't want to open a pull request, use the [submission page](https://icons.kubai.design/icons/submit/).
 
 ## The skill
