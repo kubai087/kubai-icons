@@ -118,7 +118,7 @@ function bezier(p, t) {
 }
 
 // Points along an SVG arc, by its centre parameterization (SVG 1.1, appendix F.6.5).
-function arcPoints(x1, y1, rx, ry, phi, large, sweep, x2, y2) {
+export function arcPoints(x1, y1, rx, ry, phi, large, sweep, x2, y2, steps = 8) {
   if (!rx || !ry) return [[x2, y2]];
   rx = Math.abs(rx); ry = Math.abs(ry);
   const f = (phi * Math.PI) / 180, cos = Math.cos(f), sin = Math.sin(f);
@@ -137,8 +137,8 @@ function arcPoints(x1, y1, rx, ry, phi, large, sweep, x2, y2) {
   if (!sweep && dt > 0) dt -= 2 * Math.PI;
   if (sweep && dt < 0) dt += 2 * Math.PI;
   const pts = [];
-  for (let i = 1; i <= 8; i++) {
-    const t = t1 + (dt * i) / 8;
+  for (let i = 1; i <= steps; i++) {
+    const t = t1 + (dt * i) / steps;
     pts.push([cos * rx * Math.cos(t) - sin * ry * Math.sin(t) + cx, sin * rx * Math.cos(t) + cos * ry * Math.sin(t) + cy]);
   }
   return pts;

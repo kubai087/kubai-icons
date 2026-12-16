@@ -134,7 +134,7 @@ jobs:
           # the Swift package: its source, the two-tone icons and motion it draws, its tools
           out "swift=$(has '^(packages/swift/|icons/|badges/|icons-duotone/|icons-line/|packages/core/src/|tools/swift|tools/build\.mjs$|tools/registry\.mjs$)')"
           # the Go packages: their generator and runtime, their source, and the icons they are generated from
-          out "go=$(has '^(packages/go/|packages/mygo/|packages/nsgo/|icons/|badges/|packages/core/src/)')"
+          out "go=$(has '^(packages/go/|packages/mygo/|packages/nsgo/|icons/|icons-line/|icons-duotone/|badges/|packages/core/src/)')"
 
   skill:
     name: Skill self-check

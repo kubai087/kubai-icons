@@ -5,9 +5,28 @@
 
 [English](README.md) · 简体中文
 
-[Kubai Icons](https://icons.kubai.design/) 的 3,100 多个图标，用于 [NSGo](https://github.com/nsgo-dev/nsgo) 原生界面。悬停时的动效和网页版一致：文件夹打开，信封拆开，日历翻到第二天。图标经 NSGo 由系统绘制，不用 WebView，NSGo 支持的平台都能使用。
+[Kubai Icons](https://icons.kubai.design/) 的 3,100 多个分层图标，用于 [NSGo](https://github.com/nsgo-dev/nsgo) 原生界面。悬停时的动效和网页版一致：文件夹打开，信封拆开，日历翻到第二天。图标经 NSGo 由系统绘制，不用 WebView，NSGo 支持的平台都能使用。
 
 生成器和运行时的核心部分与 [Kubai Icons for MyGo](../mygo) 共用，后者由 [@houko](https://github.com/houko) 开发。
+
+## 线性与双色图标
+
+```go
+import (
+    "github.com/kubai087/kubai-icons/packages/nsgo/line"
+    "github.com/kubai087/kubai-icons/packages/nsgo/duotone"
+)
+```
+
+```go
+outline := line.Camera().View(line.Options{Size: 24})
+filled := line.Camera().View(line.Options{Size: 24, Fill: true})
+twoTone := duotone.Camera().View(duotone.Options{Size: 24})
+```
+
+两个子包都支持悬停动画。线性图标支持常规线宽（2）的描边和填充两种样式。用 `Color` 设置主色，双色图标的浅色默认由主色生成，也可以用 `Light` 指定。用 `Still: true` 关闭自动悬停，或用 `SVG(options, false)` 获取静态图标。
+
+NSGo 用纯色绘制遮罩留白。请将 `Background` 设为所在表面的颜色（默认白色）。透明、渐变或图片背景下可能出现色块。
 
 ## 安装
 
