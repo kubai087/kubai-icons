@@ -11,7 +11,7 @@ export default function Page() {
       <Title lead={<>Kubai Icons for NSGo 是用于 <a href="https://github.com/nsgo-dev/nsgo">NSGo</a> 原生界面的 Go 模块。分层图标经 NSGo 由系统绘制，悬停动效与网页版相同，NSGo 支持的平台都能使用。它不使用 Web View。</>}>NSGo</Title>
       <p>它的生成器和运行时的核心部分与 <Link href="/zh/docs/mygo/">MyGo 软件包</Link>共用，后者由 <a href="https://github.com/houko">@houko</a>（小莫）开发。</p>
       <h2>安装</h2>
-      <Code lang="bash" code="go get github.com/kubai087/kubai-icons/packages/nsgo@latest" />
+      <Code lang="bash" code="go get github.com/kubai087/kubai-icons/packages/nsgo/kubai@latest" />
       <p>需要 Go 1.27.5 和 NSGo v0.6.0 或更高版本。版本号与 npm 软件包一致，同一版本对应同一次 Kubai Icons 发布中的图标。</p>
       <p>模块包含<Link href="/zh/docs/customize/">分层图标</Link>的彩色和柔和两种变体，不包含双色和线性图标。</p>
       <h2>用法</h2>

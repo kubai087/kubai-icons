@@ -16,7 +16,7 @@ Written by [@houko](https://github.com/houko) (小莫) as [yldm-tech/mygo-kubai-
 ## Install
 
 ```sh
-go get github.com/kubai087/kubai-icons/packages/mygo@latest
+go get github.com/kubai087/kubai-icons/packages/mygo/kubai@latest
 ```
 
 Requires Go 1.27.3 and MyGo v0.8.3 or later, as MyGo does. The module's versions are those of the npm packages (tags `packages/mygo/vX.Y.Z`), so a version holds the icons of the same Kubai Icons release; `go get` the module `@latest` again to upgrade.

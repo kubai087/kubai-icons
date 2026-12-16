@@ -16,7 +16,7 @@
 ## 安装
 
 ```sh
-go get github.com/kubai087/kubai-icons/packages/mygo@latest
+go get github.com/kubai087/kubai-icons/packages/mygo/kubai@latest
 ```
 
 需要 Go 1.27.3 和 MyGo v0.8.3 或更高版本，与 MyGo 本身的要求一致。模块的版本号与 npm 包一致（标签为 `packages/mygo/vX.Y.Z`），同一版本对应同一次 Kubai Icons 发布里的图标；再次 `go get` 这个模块的 `@latest` 即可升级。

@@ -18,7 +18,7 @@ type Pkg = { id: Id; label: string; cmd: string; shown?: string; docs: string };
 const GO_MODULE = `${REPO.replace(/^https:\/\//, "")}/packages`;
 
 /** The Go tab's two packages, picked with a switch in its command row. */
-const GO = { mygo: { label: "MyGo", cmd: `go get ${GO_MODULE}/mygo`, docs: "/docs/mygo/" }, nsgo: { label: "NSGo", cmd: `go get ${GO_MODULE}/nsgo`, docs: "/docs/nsgo/" } } as const;
+const GO = { mygo: { label: "MyGo", cmd: `go get ${GO_MODULE}/mygo/kubai`, docs: "/docs/mygo/" }, nsgo: { label: "NSGo", cmd: `go get ${GO_MODULE}/nsgo/kubai`, docs: "/docs/nsgo/" } } as const;
 type GoPkg = keyof typeof GO;
 
 /** Where the icons run, each with what to install and where its docs are. */

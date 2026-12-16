@@ -11,7 +11,7 @@ export default function Page() {
       <Title lead={<>Kubai Icons for MyGo is a Go module for <a href="https://github.com/egoist/mygo">MyGo</a> native UI. MyGo draws the layered icons itself, each with the same hover motion as on the web. It uses no web view.</>}>MyGo</Title>
       <p>It was written by <a href="https://github.com/houko">@houko</a> (小莫) and first published as <a href="https://github.com/yldm-tech/mygo-kubai-icons">yldm-tech/mygo-kubai-icons</a>, the first port of the icons to Go. It is now part of the Kubai Icons repository. See <a href="#credits">Credits</a>.</p>
       <h2>Install</h2>
-      <Code lang="bash" code="go get github.com/kubai087/kubai-icons/packages/mygo@latest" />
+      <Code lang="bash" code="go get github.com/kubai087/kubai-icons/packages/mygo/kubai@latest" />
       <p>It requires Go 1.27.3 and MyGo v0.8.3 or later. Versions follow the npm packages, so each version holds the icons of the same Kubai Icons release.</p>
       <p>The module includes the <Link href="/docs/customize/">layered icons</Link>, in the color and soft variants. Two-tone and line icons are not included.</p>
       <h2>Use</h2>

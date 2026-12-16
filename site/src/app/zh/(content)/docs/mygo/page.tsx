@@ -11,7 +11,7 @@ export default function Page() {
       <Title lead={<>Kubai Icons for MyGo 是用于 <a href="https://github.com/egoist/mygo">MyGo</a> 原生界面的 Go 模块。分层图标由 MyGo 自己绘制，悬停动效与网页版相同，不使用 Web View。</>}>MyGo</Title>
       <p>它由 <a href="https://github.com/houko">@houko</a>（小莫）开发，最早以 <a href="https://github.com/yldm-tech/mygo-kubai-icons">yldm-tech/mygo-kubai-icons</a> 发布，是图标的第一个 Go 移植，现已并入 Kubai Icons 主仓库。见<a href="#credits">致谢</a>。</p>
       <h2>安装</h2>
-      <Code lang="bash" code="go get github.com/kubai087/kubai-icons/packages/mygo@latest" />
+      <Code lang="bash" code="go get github.com/kubai087/kubai-icons/packages/mygo/kubai@latest" />
       <p>需要 Go 1.27.3 和 MyGo v0.8.3 或更高版本。版本号与 npm 软件包一致，同一版本对应同一次 Kubai Icons 发布中的图标。</p>
       <p>模块包含<Link href="/zh/docs/customize/">分层图标</Link>的彩色和柔和两种变体，不包含双色和线性图标。</p>
       <h2>用法</h2>
