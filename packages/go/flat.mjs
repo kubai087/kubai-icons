@@ -1,6 +1,12 @@
 // Line and duotone use the web markup, with a slot on each moving group.
 // The effect definitions stay as data, so interrupted motion starts at the
 // current pose and no animation frames need to be shipped.
+//
+// A line icon is drawn from whichever of its geometries (one per stroke width
+// it was drawn at) is nearest the stroke width asked for, as on the web. Its
+// stroke widths follow the width asked for in a straight line, so each scene
+// holds one geometry in one variant with its stroke widths as @sw{a;b}, the
+// width a·s + b for stroke width s. Colours are @ink, @light, @fill and @badge.
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -209,7 +215,10 @@ function clipCuts(tree, slotted, fades, cuts) {
         item.f = el.getAttribute('fill-rule') === 'evenodd' || signs.size > 1 ? [prefix + d] : sps.map((sp) => prefix + write(sp));
       }
       if (stroke === ink) {
-        item.h = r3(+(el.getAttribute('stroke-width') || 1) / 2);
+        const sw = el.getAttribute('stroke-width') || '1', grows = /^@sw\{([^;}]+);([^}]+)\}$/.exec(sw);
+        // Half the stroke width, or for a width that follows the icon's, its a and b halved.
+        if (grows) item.hw = [r6(grows[1] / 2), r6(grows[2] / 2)];
+        else item.h = r3(+sw / 2);
         item.r = el.getAttribute('stroke-linecap') === 'round';
         item.s = [];
         item.z = [];
@@ -261,9 +270,49 @@ function clipCuts(tree, slotted, fades, cuts) {
   tree.children = tree.children.flatMap(expand);
 }
 
+const NUM = /-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?/g;
+const r6 = (v) => +v.toFixed(6);
+const SW = /@sw\{([^;}]+);([^}]+)\}/g;
+// The markup at stroke width s, with the web's rounding.
+const atWidth = (markup, s) => markup.replace(SW, (_, a, b) => String(+(a * s + +b).toFixed(3)));
+
+// The line markup of geometry g in a variant, its stroke widths as @sw{a;b}.
+// Every number that changes with the stroke width is a stroke width, and
+// changes in a straight line. The web rounds each width to a thousandth, so
+// a is read over a long span and b is the middle of the values that round
+// as the web does at every width it is drawn at; checked at each of them.
+const WIDTHS = Array.from({ length: 56 }, (_, i) => 0.25 + i * 0.05);
+function widthMarkup(def, g, variant, colors, lineMarkup) {
+  const one = { ...def, w: { [g]: def.w[g] } };
+  const at = (s) => lineMarkup(one, { s, variant, colors });
+  const lo = at(1), hi = at(10001), text = lo.split(NUM);
+  const a = lo.match(NUM) || [], b = hi.match(NUM) || [];
+  if (text.join('\0') !== hi.split(NUM).join('\0')) throw Error(def.name + ': the line markup changes shape with the stroke width');
+  const near = Object.keys(def.w).map(Number);
+  const own = WIDTHS.filter((s) => near.reduce((x, y) => (Math.abs(y - s) < Math.abs(x - s) ? y : x)) === g);
+  const seen = own.map((s) => at(s).match(NUM));
+  let out = text[0];
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) {
+      if (!/stroke-width="$/.test(text[i])) throw Error(def.name + ': a number other than a stroke width changes with it');
+      const k = (b[i] - a[i]) / 10000;
+      let min = -Infinity, max = Infinity;
+      own.forEach((s, j) => {
+        min = Math.max(min, seen[j][i] - 0.0005 - k * s);
+        max = Math.min(max, +seen[j][i] + 0.0005 - k * s);
+      });
+      if (!(min <= max)) throw Error(def.name + ': the stroke widths do not follow the width in a straight line');
+      out += '@sw{' + r6(k) + ';' + +((min + max) / 2).toFixed(6) + '}';
+    } else out += a[i];
+    out += text[i + 1];
+  }
+  for (const s of [...own, g]) if (atWidth(out, s) !== at(s)) throw Error(def.name + ': the stroke widths at ' + s + ' differ from the web');
+  return out;
+}
+
 export function flatFiles(
   { dir, module, clipMasks },
-  { upstream, lineMarkup, duoMarkup, parse, serialize, goName, goBlob, header, shared }
+  { upstream, lineMarkup, LINE_VARIANTS, duoMarkup, parse, serialize, goName, goBlob, header, shared }
 ) {
   const files = new Map();
 
@@ -293,12 +342,14 @@ export function flatFiles(
       const name = goName(def.name);
       if (names.has(name)) throw Error('Duplicate Go name ' + name);
       names.set(name, def.name);
-      const variants = (line ? ['outline', 'fill'] : ['duotone']).map((variant) => {
+      // Line scenes in the web's order of geometries, which picks the first of two as near.
+      const looks = line ? Object.keys(def.w).flatMap((g) => LINE_VARIANTS.map((variant) => ({ g: +g, variant }))) : [{ variant: 'duotone' }];
+      const variants = looks.map(({ g, variant }) => {
         const markup = line
-          ? lineMarkup(def, { variant, colors: { dark: '@ink' } })
+          ? widthMarkup(def, g, variant, { dark: '@ink', light: '@light', fill: '@fill', badge: '@badge' }, lineMarkup)
           : duoMarkup(def)
               .replace(/(fill|stroke)="#000" style="\1:var\(--kd-b,[^"]+"/g, '$1="@light"')
-              .replaceAll('var(--ki-b, currentColor)', '@ink')
+              .replaceAll('var(--ki-b, currentColor)', '@badge')
               .replaceAll('currentColor', '@ink');
         const tree = parse(markup);
         const fx = [].concat(def.fx || []).map((p) => (variant === 'fill' ? { ...p, ...p.fill } : { ...p }));
@@ -354,10 +405,12 @@ export function flatFiles(
               '}>'
             );
           });
-        const scene = line ? { svg, fx, ghost } : { svg, moves: def.moves, ms: def.ms };
+        const scene = line ? { svg, fx, ghost, v: variant, g } : { svg, moves: def.moves, ms: def.ms };
         if (cuts.length) scene.cuts = cuts;
         return scene;
       });
+      // The badge's semantic colour, which SemanticBadge picks, rides on the first scene.
+      if (def.tone) variants[0].tone = def.tone;
       const blob = zlib.deflateRawSync(Buffer.from(JSON.stringify(variants)), { level: 9 });
       chunks.push(`// ${name} returns the ${def.name} icon.
 func ${name}() *Icon {

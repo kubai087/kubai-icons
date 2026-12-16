@@ -55,21 +55,26 @@ func sidebar(c *ui.Context) {
 
 duotone.Folder().View(c, duotone.Options{Size: 24})
 line.Folder().View(c, line.Options{Size: 24})
-line.Folder().View(c, line.Options{Size: 24, Fill: true})`} />
+line.Folder().View(c, line.Options{Size: 24, Variant: line.Fill})
+line.Folder().View(c, line.Options{Size: 24, Variant: line.SolidTint, StrokeWidth: 1.5})`} />
       <table>
         <thead><tr><th>字段</th><th>说明</th></tr></thead>
         <tbody>
           <tr><td><code>Size</code></td><td>宽高，单位 DIP，默认 24。</td></tr>
           <tr><td><code>Color</code></td><td>双色：主色，默认 #5A76F2。线性：描边颜色，默认黑色。</td></tr>
-          <tr><td><code>Light</code></td><td>双色：浅色主体的颜色。不设置时由 <code>Color</code> 调出，与网页版相同。</td></tr>
-          <tr><td><code>Fill</code></td><td>线性：使用填充变体，而不是描边变体。</td></tr>
+          <tr><td><code>Light</code></td><td>双色：浅色主体的颜色。线性：线性双色（line-duo）变体里浅色部分的颜色。不设置时由 <code>Color</code> 调出，与网页版相同。</td></tr>
+          <tr><td><code>FillColor</code></td><td>线性：面性填充（solid-tint）变体里填色区域的颜色。不设置时由 <code>Color</code> 调出，与网页版相同。</td></tr>
+          <tr><td><code>BadgeColor</code></td><td>角标（如加号、对勾）的颜色。不设置时与 <code>Color</code> 相同。</td></tr>
+          <tr><td><code>Variant</code></td><td>线性：<code>line.Outline</code>（默认）、<code>line.LineDuo</code>、<code>line.Fill</code> 或 <code>line.SolidTint</code>，与网页版的四种变体相同。</td></tr>
+          <tr><td><code>StrokeWidth</code></td><td>线性：描边宽度，默认 2。大于 0 的任意宽度都按网页版的方式绘制。</td></tr>
+          <tr><td><code>Fill</code></td><td>线性：等同于 <code>Variant: line.Fill</code>。</td></tr>
           <tr><td><code>Hovered</code></td><td>按悬停状态播放动效，让按钮等父元素来控制。</td></tr>
           <tr><td><code>Still</code></td><td>无论指针如何，图标都保持静止。<code>Hovered</code> 仍然可以让它动。</td></tr>
           <tr><td><code>Label</code></td><td>无障碍标签。</td></tr>
         </tbody>
       </table>
       <p>双色图标保持悬停姿态，直到指针离开。线性动效播放一次后回到静止状态；循环动效（例如 Wi-Fi 信号格）在指针停留时重复，并在一个周期结束时停下。开启「减少动态效果」后，图标不播放动画。</p>
-      <p>线性图标的描边宽度为 2，提供描边和填充两种变体。其他描边宽度以及 line-duo、solid-tint 变体目前只有网页版提供。<code>Icon.SVG(options, false)</code> 返回静止状态的 <code>*ui.SVG</code>。</p>
+      <p>线性图标提供与网页版相同的四种变体，描边宽度不限。<code>Icon.SVG(options, false)</code> 返回静止状态的 <code>*ui.SVG</code>。</p>
       <h2>文件大小</h2>
       <p>没有用到的图标不会进入可执行文件。一个基础图标和它带角标、斜杠的版本共用一块压缩数据，第一次显示其中任意一个时才解码。<code>all</code> 包按名称列出全部分层图标，适合图库和选择器；导入它会把所有分层图标都打包进可执行文件。双色和线性图标同样只打包用到的。</p>
       <p>每块数据的中位数是 1.2 KB，最大不到 16 KB。导入 <code>all</code> 后，一个测试程序增大了 3.3 MB。</p>

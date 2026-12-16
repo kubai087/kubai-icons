@@ -45,7 +45,7 @@ const targetNames = opt('target') ? [opt('target')] : Object.keys(TARGETS);
 for (const t of targetNames) if (!TARGETS[t]) throw new Error(`unknown --target ${t}: ${Object.keys(TARGETS).join(' or ')}`);
 
 const load = async (rel) => (await import(pathToFileURL(path.join(upstream, rel)).href));
-const { lineMarkup } = await load('packages/core/src/line.js');
+const { lineMarkup, LINE_VARIANTS } = await load('packages/core/src/line.js');
 const { duoMarkup } = await load('packages/core/src/duotone.js');
 const { renderInner, parse, serialize } = await load('packages/core/src/render.js');
 const { withBadge, withSlash, BADGE_TONE } = await load('packages/core/src/compose.js');
@@ -366,7 +366,7 @@ function generate(target) {
 
   if (!only) {
     const flat = flatFiles(TARGETS[target], {
-      upstream, lineMarkup, duoMarkup, parse, serialize, goName, goBlob,
+      upstream, lineMarkup, LINE_VARIANTS, duoMarkup, parse, serialize, goName, goBlob,
       header: header.split('\n')[0] + '\n', shared: path.join(here, 'flat')
     });
     for (const [file, src] of flat) want.set(file, src);

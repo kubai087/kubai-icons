@@ -5,6 +5,8 @@
 // lineMarkup() in the outline and fill variants and posed by the real engine (attach().at(t))
 // through its motion. Every frame records the attributes of each moving group. The tests in
 // packages/swift/Tests/KubaiIconsTests replay the same in Swift and check each value.
+// For Go, each line icon's stroke widths and colours at rest are also recorded in every variant
+// at several stroke widths (line-width-reference.json).
 //
 //   node tools/swift-reference.mjs [dir]           (default packages/swift/.build)
 //   node tools/swift-reference.mjs <dir> --skip-layered  (Go: Line and Duotone only)
@@ -14,7 +16,7 @@ import path from 'node:path';
 import { JSDOM } from 'jsdom';
 import { root } from './registry.mjs';
 import { duoMarkup, animateDuotone, duoDuration } from '../packages/core/src/duotone.js';
-import { lineMarkup } from '../packages/core/src/line.js';
+import { lineMarkup, LINE_VARIANTS } from '../packages/core/src/line.js';
 import { loadIcons } from './registry.mjs';
 import { renderInner } from '../packages/core/src/render.js';
 import { attach } from '../packages/core/src/line-motion.js';
@@ -168,6 +170,28 @@ for (const def of lineDefs) {
 const lineOut = path.join(outDir, 'line-motion-reference.json');
 fs.writeFileSync(lineOut, JSON.stringify(lineRef));
 console.log(`${Object.keys(lineRef).length} line icons' motion → ${path.relative(process.cwd(), lineOut)} (${Math.round(fs.statSync(lineOut).size / 1024)} KB)`);
+
+// Each line icon at rest in every variant at widths that pick each geometry and fall between
+// them, in fixed colours: its stroke widths, and its colours, both in all its markup and outside
+// its masks (which NSGo draws as clip paths).
+const PAINT = { dark: '#000001', light: '#000002', fill: '#000003', badge: '#000004' };
+const widthRef = {};
+for (const def of lineDefs) {
+  const rec = {};
+  for (const variant of LINE_VARIANTS) {
+    for (const s of [0.5, 1.25, 1.75, 2, 2.25, 3]) {
+      const svg = lineMarkup(def, { s, variant, colors: PAINT });
+      const open = svg.replace(/<mask[\s\S]*?<\/mask>/g, '');
+      const widths = (m) => [...m.matchAll(/stroke-width="([^"]+)"/g)].map((x) => +x[1]).sort((a, b) => a - b);
+      const colors = (m) => [...m.matchAll(/(?:fill|stroke)="(#[0-9A-F]{6})"/g)].map((x) => x[1]).sort();
+      rec[variant + '@' + s] = { w: widths(svg), c: colors(svg), ow: widths(open), oc: colors(open) };
+    }
+  }
+  widthRef[def.name] = rec;
+}
+const widthOut = path.join(outDir, 'line-width-reference.json');
+fs.writeFileSync(widthOut, JSON.stringify(widthRef));
+console.log(`${Object.keys(widthRef).length} line icons' stroke widths → ${path.relative(process.cwd(), widthOut)} (${Math.round(fs.statSync(widthOut).size / 1024)} KB)`);
 
 // Go compares only Line and Duotone. Avoid recording the much larger Layered catalog.
 if (process.argv[3] === '--skip-layered') process.exit(0);

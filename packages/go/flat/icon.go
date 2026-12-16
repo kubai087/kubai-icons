@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"math"
+	"regexp"
 	"strconv"
 	"strings"
 	"sync"
@@ -25,8 +26,43 @@ type scene struct {
 	Moves map[string]spec
 	Ms    float64
 	Cuts  [][]cut
+	// V is a line scene's variant and G the stroke width its geometry was drawn at.
+	V string
+	G float64
+	// Tone is the semantic colour of the icon's corner badge, on the first scene only.
+	Tone string
 	motion
 }
+
+// Variant is how a line icon is drawn. Two-tone icons have no variants.
+type Variant int
+
+const (
+	// Outline draws lines in one color.
+	Outline Variant = iota
+	// LineDuo draws the inner and key parts in the light tone, under the dark lines.
+	LineDuo
+	// Fill fills closed shapes and knocks out their details.
+	Fill
+	// SolidTint draws the dark lines over areas filled in a light tone.
+	SolidTint
+)
+
+var variantNames = [...]string{"outline", "line-duo", "fill", "solid-tint"}
+
+// RegularWidth is the stroke width a line icon is drawn at unless asked otherwise.
+const RegularWidth = 2
+
+// StrokeWidth is the stroke width a line icon is drawn at for w: any width above 0, else RegularWidth.
+func StrokeWidth(w float64) float64 {
+	if !(w > 0) || math.IsInf(w, 1) {
+		return RegularWidth
+	}
+	return math.Round(w*1000) / 1000
+}
+
+// Paint is the colors an icon is drawn in, as #RRGGBB: its lines or accent, its light tone, the tone a SolidTint line icon fills areas with, and its corner badge.
+type Paint struct{ Ink, Light, Fill, Badge string }
 
 // Icon holds a single lazy definition. Each generated function references only its own blob.
 type Icon struct {
@@ -46,8 +82,8 @@ func Load(d *Icon, name, blob string) *Icon {
 		}
 		for i := range d.scenes {
 			s := &d.scenes[i]
-			if len(d.scenes) == 2 {
-				s.motion = lineMotion(s, i == 1)
+			if s.V != "" {
+				s.motion = lineMotion(s, s.V == "fill")
 				continue
 			}
 			s.span = s.Ms
@@ -67,23 +103,39 @@ func Load(d *Icon, name, blob string) *Icon {
 // Player is owned by a single view. Shared icon definitions never retain frames.
 type Player struct {
 	s           *scene
+	width       float64
 	start       time.Time
 	stopAt      float64
 	on, running bool
 	from        layers
 }
 
-func (d *Icon) scene(fill bool) *scene {
-	if fill && len(d.scenes) > 1 {
-		return &d.scenes[1]
+// scene is a line icon's scene in variant v whose geometry is nearest stroke width w, the first of two as near, as on the web; or the two-tone icon's one scene.
+func (d *Icon) scene(v Variant, w float64) *scene {
+	if d.scenes[0].V == "" {
+		return &d.scenes[0]
 	}
-	return &d.scenes[0]
+	name := variantNames[0]
+	if v > 0 && int(v) < len(variantNames) {
+		name = variantNames[v]
+	}
+	var best *scene
+	for i := range d.scenes {
+		if s := &d.scenes[i]; s.V == name && (best == nil || math.Abs(s.G-w) < math.Abs(best.G-w)) {
+			best = s
+		}
+	}
+	return best
 }
-func (p *Player) Set(d *Icon, fill, on, still bool, now time.Time) {
-	s := d.scene(fill)
+
+// Set chooses the scene for variant v at stroke width w (see StrokeWidth) and turns the hover on or off at now; still jumps to the new pose.
+func (p *Player) Set(d *Icon, v Variant, w float64, on, still bool, now time.Time) {
+	w = StrokeWidth(w)
+	s := d.scene(v, w)
 	if p.s != s {
 		*p = Player{s: s}
 	}
+	p.width = w
 	if still {
 		p.running = false
 		p.on = on
@@ -146,19 +198,34 @@ func (s *scene) atRest() layers {
 	}
 	return l
 }
-func (p *Player) Frame(now time.Time, ink, light string) ([]byte, bool) {
+func (p *Player) Frame(now time.Time, c Paint) ([]byte, bool) {
 	l, more := p.pose(now)
-	return []byte(p.s.render(l, ink, light)), more
+	return []byte(p.s.render(l, c, p.width)), more
+}
+
+var widthSlot = regexp.MustCompile(`@sw\{([^;}]+);([^}]+)\}`)
+
+// widths writes each stroke width a·s + b for stroke width s.
+func widths(svg string, s float64) string {
+	return widthSlot.ReplaceAllStringFunc(svg, func(slot string) string {
+		m := widthSlot.FindStringSubmatch(slot)
+		a, _ := strconv.ParseFloat(m[1], 64)
+		b, _ := strconv.ParseFloat(m[2], 64)
+		return num(a*s + b)
+	})
 }
 func num(x float64) string { return strconv.FormatFloat(math.Round(x*1000)/1000, 'f', -1, 64) }
-func (s *scene) render(l layers, ink, light string) string {
+func (s *scene) render(l layers, c Paint, width float64) string {
 	size, origin := 24, 12.
 	if s.at == nil {
 		size, origin = 16, 8
 	}
 	var b strings.Builder
 	fmt.Fprintf(&b, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" fill="none">`, size, size, size, size)
-	svg := strings.ReplaceAll(strings.ReplaceAll(s.SVG, "@ink", ink), "@light", light)
+	svg := strings.NewReplacer("@ink", c.Ink, "@light", c.Light, "@fill", c.Fill, "@badge", c.Badge).Replace(s.SVG)
+	if s.V != "" {
+		svg = widths(svg, width)
+	}
 	var clip string
 	for {
 		before, after, ok := strings.Cut(svg, "@{")
@@ -198,7 +265,7 @@ func (s *scene) render(l layers, ink, light string) string {
 	}
 	if len(s.Cuts) > 0 {
 		var defs string
-		result, defs = s.clips(result, l, origin)
+		result, defs = s.clips(result, l, origin, width)
 		if defs != "" {
 			clip += "<defs>" + defs + "</defs>"
 		}
@@ -214,16 +281,47 @@ func (s *scene) render(l layers, ink, light string) string {
 
 var zeroColor color
 
-func (ic *Icon) colors(o Options) (string, string) {
+// mix is c mixed toward white, share parts of c in 100, as CSS color-mix() in sRGB.
+func mix(c color, share int) string {
+	r, g, b := rgb(c)
+	m := func(v int) int { return int(math.Round(float64(v*share+255*(100-share)) / 100)) }
+	return fmt.Sprintf("#%02X%02X%02X", m(r), m(g), m(b))
+}
+
+// paint resolves the colors of o: a line icon's light tone and fill tone are its color mixed toward white, at 42% and 20% as on the web, a two-tone icon's light body at 40%; the badge takes the icon's color unless BadgeColor or SemanticBadge says otherwise.
+func (ic *Icon) paint(o Options) Paint {
 	ink := o.Color
-	if len(ic.scenes) == 1 && ink == zeroColor {
+	line := ic.scenes[0].V != ""
+	if !line && ink == zeroColor {
 		ink = defaultBlue
 	}
-	primary := hex(ink)
-	if o.Light != zeroColor {
-		return primary, hex(o.Light)
+	p := Paint{Ink: hex(ink), Badge: hex(ink)}
+	if line {
+		p.Light, p.Fill = mix(ink, 42), mix(ink, 20)
+	} else {
+		r, g, b := rgb(ink)
+		tint := func(c int) int { return (2*c + 3*255 + 2) / 5 }
+		p.Light = fmt.Sprintf("#%02X%02X%02X", tint(r), tint(g), tint(b))
 	}
-	r, g, b := rgb(ink)
-	tint := func(c int) int { return (2*c + 3*255 + 2) / 5 }
-	return primary, fmt.Sprintf("#%02X%02X%02X", tint(r), tint(g), tint(b))
+	if o.Light != zeroColor {
+		p.Light = hex(o.Light)
+	}
+	if o.FillColor != zeroColor {
+		p.Fill = hex(o.FillColor)
+	}
+	if o.BadgeColor != zeroColor {
+		p.Badge = hex(o.BadgeColor)
+	}
+	if o.SemanticBadge && ic.scenes[0].Tone != "" {
+		p.Badge = ic.scenes[0].Tone
+	}
+	return p
+}
+
+// variant is the variant o asks for: Fill when only the older Fill switch is on.
+func (o Options) variant() Variant {
+	if o.Variant == Outline && o.Fill {
+		return Fill
+	}
+	return o.Variant
 }

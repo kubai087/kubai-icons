@@ -5,11 +5,13 @@ package flat_test
 import (
 	"encoding/json"
 	"encoding/xml"
+	"fmt"
 	"io"
 	"math"
 	"os"
 	"path/filepath"
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
 	"testing"
@@ -92,8 +94,11 @@ func at(ms float64) time.Time { return time.Unix(0, int64(math.Round(ms*1000))*1
 
 func compare(t *testing.T, ic *flat.Icon, variant string, r record, line bool) {
 	var p flat.Player
-	fill := variant == "fill"
-	p.Set(ic, fill, line, false, at(0))
+	v := flat.Outline
+	if variant == "fill" {
+		v = flat.Fill
+	}
+	p.Set(ic, v, 0, line, false, at(0))
 	if span, loops := p.Timing(); span != r.Span || loops != r.Loops {
 		t.Fatalf("%s %s timing %g %v", ic.Name(), variant, span, loops)
 	}
@@ -102,9 +107,9 @@ func compare(t *testing.T, ic *flat.Icon, variant string, r record, line bool) {
 		for len(events) > 0 && events[0][0].(float64) <= f.T {
 			e := events[0]
 			events = events[1:]
-			p.Set(ic, fill, e[1].(bool), false, at(e[0].(float64)))
+			p.Set(ic, v, 0, e[1].(bool), false, at(e[0].(float64)))
 		}
-		svg, _ := p.Frame(at(f.T), "#000000", "#abcdef")
+		svg, _ := p.Frame(at(f.T), flat.Paint{Ink: "#000000", Light: "#abcdef", Fill: "#fedcba", Badge: "#000000"})
 		got := parse(t, string(svg))
 		for k, a := range f.Layers {
 			b := got[k]
@@ -189,6 +194,89 @@ func TestEveryFrameMatchesWeb(t *testing.T) {
 		for scenario, r := range v.Scenarios {
 			r.Span = v.Duration
 			compare(t, ic, scenario, r, false)
+		}
+	}
+}
+
+var widthAttr = regexp.MustCompile(`stroke-width="([^"]+)"`)
+var colorAttr = regexp.MustCompile(`(?:fill|stroke)="(#[0-9A-F]{6})"`)
+var clipDefs = regexp.MustCompile(`<clipPath[\s\S]*?</clipPath>`)
+
+// distinct is the sorted distinct values of the first group of re in s. A
+// stroke drawn on is split into one path for each subpath, so the values are
+// compared without their counts.
+func distinct(re *regexp.Regexp, s string) []string {
+	seen := map[string]bool{}
+	var out []string
+	for _, m := range re.FindAllStringSubmatch(s, -1) {
+		v := m[1]
+		if f, e := strconv.ParseFloat(v, 64); e == nil {
+			v = strconv.FormatFloat(f, 'f', 3, 64)
+		}
+		if !seen[v] {
+			seen[v] = true
+			out = append(out, v)
+		}
+	}
+	sort.Strings(out)
+	return out
+}
+
+// Each line icon at rest, in every variant and at stroke widths on and
+// between its geometries, has the web's stroke widths and colours.
+func TestLineWidthsMatchWeb(t *testing.T) {
+	dir := os.Getenv("KUBAI_MOTION_REFERENCE")
+	if dir == "" {
+		t.Skip("set KUBAI_MOTION_REFERENCE to the output of tools/swift-reference.mjs")
+	}
+	b, e := os.ReadFile(filepath.Join(dir, "line-width-reference.json"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	var ref map[string]map[string]struct {
+		W, Ow []float64
+		C, Oc []string
+	}
+	if e = json.Unmarshal(b, &ref); e != nil {
+		t.Fatal(e)
+	}
+	if len(ref) != len(lineIcons) {
+		t.Fatal("reference and catalog sizes differ")
+	}
+	variants := map[string]flat.Variant{"outline": flat.Outline, "line-duo": flat.LineDuo, "fill": flat.Fill, "solid-tint": flat.SolidTint}
+	paint := flat.Paint{Ink: "#000001", Light: "#000002", Fill: "#000003", Badge: "#000004"}
+	failed := 0
+	for _, get := range lineIcons {
+		ic := get()
+		for key, r := range ref[ic.Name()] {
+			name, width, _ := strings.Cut(key, "@")
+			s, _ := strconv.ParseFloat(width, 64)
+			var p flat.Player
+			p.Set(ic, variants[name], s, false, true, time.Time{})
+			svg, _ := p.Frame(time.Time{}, paint)
+			got := string(svg)
+			ws, cs := r.W, r.C
+			if clipsMasks {
+				got = clipDefs.ReplaceAllString(got, "")
+				ws, cs = r.Ow, r.Oc
+			}
+			var web []string
+			for _, w := range ws {
+				web = append(web, fmt.Sprintf(`stroke-width="%g"`, w))
+			}
+			for _, c := range cs {
+				web = append(web, fmt.Sprintf(`fill="%s"`, c))
+			}
+			all := strings.Join(web, " ")
+			for _, re := range []*regexp.Regexp{widthAttr, colorAttr} {
+				x, y := distinct(re, all), distinct(re, got)
+				if strings.Join(x, " ") != strings.Join(y, " ") {
+					t.Errorf("%s %s: web %v Go %v", ic.Name(), key, x, y)
+					if failed++; failed > 20 {
+						t.FailNow()
+					}
+				}
+			}
 		}
 	}
 }

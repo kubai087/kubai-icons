@@ -67,11 +67,12 @@ import (
 )
 
 outline := line.Camera().View(line.Options{Size: 24})
-filled := line.Camera().View(line.Options{Size: 24, Fill: true})
+filled := line.Camera().View(line.Options{Size: 24, Variant: line.Fill})
+tinted := line.Camera().View(line.Options{Size: 24, Variant: line.SolidTint, StrokeWidth: 1.5})
 twoTone := duotone.Camera().View(duotone.Options{Size: 24})
 ```
 
-线性图标的描边宽度为 2，提供描边和填充两种变体。`Color` 设置线性图标的描边颜色（默认黑色）或双色图标的主色（默认 #5A76F2）；双色图标的浅色主体默认由主色调出，也可以用 `Light` 指定。`Still: true` 关闭悬停动效，`SVG(options, false)` 返回静止状态的图标。双色图标保持悬停姿态，直到指针离开；线性动效播放一次，循环动效在指针停留时重复。
+线性图标提供与网页版相同的四种变体，用 `Variant` 选择：`line.Outline`（默认）、`line.LineDuo`、`line.Fill` 和 `line.SolidTint`；`StrokeWidth` 设置描边宽度，大于 0 的任意值都可以，默认 2。`Color` 设置线性图标的描边颜色（默认黑色）或双色图标的主色（默认 #5A76F2）；浅色默认按网页版的方式由它调出，也可以用 `Light`（双色图标的主体、线性双色图标的浅色部分）和 `FillColor`（面性填充图标的填色区域）指定。`BadgeColor` 设置角标颜色，默认与 `Color` 相同；`SemanticBadge: true` 让线性图标的角标使用各自含义的颜色：加是绿色，删是红色。`Still: true` 关闭悬停动效，`SVG(options, false)` 返回静止状态的图标。双色图标保持悬停姿态，直到指针离开；线性动效播放一次，循环动效在指针停留时重复。
 
 ## 图库
 
@@ -91,7 +92,7 @@ go run github.com/kubai087/kubai-icons/packages/nsgo/examples/gallery@latest
 
 NSGo 的 SVG 渲染器不支持遮罩和滤镜，因此：
 
-- 分层图标里用到的遮罩（描边只保留外侧一半，以及角标周围的空隙）由生成器转换成裁剪路径（[`packages/go/masks.mjs`](../go/masks.mjs)）。逐像素对比，9,468 个带遮罩的姿态里有 9,464 个完全一致。有两个图标不同：UFO 的光束在末端直接截止，不再渐隐；`shuffle` 的两支箭头交叉处没有空隙。
+- 分层图标里用到的遮罩（描边只保留外侧一半，以及角标周围的空隙）由生成器转换成裁剪路径（[`packages/go/masks.mjs`](../go/masks.mjs)）。逐像素对比，带遮罩的姿态都完全一致，只有 UFO 的光束在末端直接截止，不再渐隐。
 - 线性和双色图标里的镂空（例如一条描边从另一条上方穿过时留出的空隙）改用 [`cut.go`](../go/flat/cut.go) 每帧计算的裁剪路径，在任何背景上都会露出图标后面的内容。镂空渐显或渐隐时最多分三级透明度，所以少数图标在运动过程中与网页版略有差别。
 - 分层图标由一叠视图绘制：本库中投下阴影的每个部件各占一个视图，带 drop-shadow 滤镜，偏移、模糊和不透明度与本库一致；这些部件之间的其余部件各成一个视图（[`packages/go/layers.mjs`](../go/layers.mjs)）。因此每个部件的阴影会落在它下面的部件上，与网页版一致。
 - 图形顶边那道很淡的内高光是一条按形状裁切的白色细条（[`packages/go/highlight.mjs`](../go/highlight.mjs)），边缘是硬的，本库的高光边缘是渐隐的。

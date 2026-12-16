@@ -19,16 +19,20 @@ func TestCatalog(t *testing.T) {
 			t.Fatal(ic.Name())
 		}
 		seen[ic.Name()] = true
-		for _, fill := range []bool{false} {
-			if ic.SVG(Options{Fill: fill}, false) == nil {
+		looks := []struct {
+			v flat.Variant
+			w float64
+		}{{}}
+		for _, look := range looks {
+			if ic.SVG(Options{Variant: look.v, StrokeWidth: look.w}, false) == nil {
 				t.Fatal(ic.Name())
 			}
 			var p flat.Player
 			now := time.Unix(0, 0)
 			for j, on := range []bool{true, false, true} {
-				p.Set(ic, fill, on, false, now)
+				p.Set(ic, look.v, look.w, on, false, now)
 				now = now.Add(175 * time.Millisecond)
-				svg, more := p.Frame(now, "#123456", "#abcdef")
+				svg, more := p.Frame(now, flat.Paint{Ink: "#123456", Light: "#abcdef", Fill: "#fedcba", Badge: "#654321"})
 				if j == 0 && !more {
 					t.Fatal(ic.Name(), "did not animate")
 				}

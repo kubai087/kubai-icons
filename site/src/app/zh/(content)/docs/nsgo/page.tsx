@@ -57,14 +57,19 @@ func sidebarRow(cx *core.Scope) core.Node {
 
 duotone.Folder().View(duotone.Options{Size: 24})
 line.Folder().View(line.Options{Size: 24})
-line.Folder().View(line.Options{Size: 24, Fill: true})`} />
+line.Folder().View(line.Options{Size: 24, Variant: line.Fill})
+line.Folder().View(line.Options{Size: 24, Variant: line.SolidTint, StrokeWidth: 1.5})`} />
       <table>
         <thead><tr><th>字段</th><th>说明</th></tr></thead>
         <tbody>
           <tr><td><code>Size</code></td><td>宽高，单位为点，默认 24。</td></tr>
           <tr><td><code>Color</code></td><td>双色：主色，默认 #5A76F2。线性：描边颜色，默认黑色。</td></tr>
-          <tr><td><code>Light</code></td><td>双色：浅色主体的颜色。不设置时由 <code>Color</code> 调出，与网页版相同。</td></tr>
-          <tr><td><code>Fill</code></td><td>线性：使用填充变体，而不是描边变体。</td></tr>
+          <tr><td><code>Light</code></td><td>双色：浅色主体的颜色。线性：线性双色（line-duo）变体里浅色部分的颜色。不设置时由 <code>Color</code> 调出，与网页版相同。</td></tr>
+          <tr><td><code>FillColor</code></td><td>线性：面性填充（solid-tint）变体里填色区域的颜色。不设置时由 <code>Color</code> 调出，与网页版相同。</td></tr>
+          <tr><td><code>BadgeColor</code></td><td>角标（如加号、对勾）的颜色。不设置时与 <code>Color</code> 相同。</td></tr>
+          <tr><td><code>Variant</code></td><td>线性：<code>line.Outline</code>（默认）、<code>line.LineDuo</code>、<code>line.Fill</code> 或 <code>line.SolidTint</code>，与网页版的四种变体相同。</td></tr>
+          <tr><td><code>StrokeWidth</code></td><td>线性：描边宽度，默认 2。大于 0 的任意宽度都按网页版的方式绘制。</td></tr>
+          <tr><td><code>Fill</code></td><td>线性：等同于 <code>Variant: line.Fill</code>。</td></tr>
           <tr><td><code>Hovered</code></td><td>动效跟随的函数：返回 true 时，图标按悬停状态播放。</td></tr>
           <tr><td><code>Still</code></td><td>无论指针如何，图标都保持静止。<code>Hovered</code> 仍然可以让它动。</td></tr>
           <tr><td><code>Label</code></td><td>无障碍标签。</td></tr>
@@ -72,7 +77,7 @@ line.Folder().View(line.Options{Size: 24, Fill: true})`} />
         </tbody>
       </table>
       <p>双色图标保持悬停姿态，直到指针离开。线性动效播放一次后回到静止状态；循环动效（例如 Wi-Fi 信号格）在指针停留时重复，并在一个周期结束时停下。开启「减少动态效果」后，图标不播放动画。</p>
-      <p>线性图标的描边宽度为 2，提供描边和填充两种变体。其他描边宽度以及 line-duo、solid-tint 变体目前只有网页版提供。<code>Icon.SVG(options, false)</code> 返回静止状态的 <code>*core.SVG</code>。</p>
+      <p>线性图标提供与网页版相同的四种变体，描边宽度不限。<code>Icon.SVG(options, false)</code> 返回静止状态的 <code>*core.SVG</code>。</p>
       <h2>文件大小</h2>
       <p>没有用到的图标不会进入可执行文件。一个基础图标和它带角标、斜杠的版本共用一块压缩数据，第一次显示其中任意一个时才解码。<code>all</code> 包按名称列出全部分层图标，适合图库和选择器；导入它会把所有分层图标都打包进可执行文件。双色和线性图标同样只打包用到的。</p>
       <h2>图库</h2>
@@ -82,7 +87,7 @@ line.Folder().View(line.Options{Size: 24, Fill: true})`} />
       <h2>与网页版的差异</h2>
       <p>NSGo 的 SVG 渲染器不支持遮罩和滤镜，因此：</p>
       <ul>
-        <li>分层图标里的遮罩（描边只保留外侧一半，以及角标周围的空隙）在生成软件包时转换成裁剪路径。逐像素对比，9,468 个用到遮罩的状态中有 9,464 个与网页版一致。有两个图标不同：<code>ufo</code> 的光束在末端直接截止，不再渐隐；<code>shuffle</code> 的两支箭头交叉处没有空隙。</li>
+        <li>分层图标里的遮罩（描边只保留外侧一半，以及角标周围的空隙）在生成软件包时转换成裁剪路径。逐像素对比，用到遮罩的状态都与网页版一致，只有 <code>ufo</code> 的光束在末端直接截止，不再渐隐。</li>
         <li>双色和线性图标里的镂空（例如一条描边从另一条上方穿过时留出的空隙）改用每帧计算的裁剪路径，在任何背景上都会露出图标后面的内容。镂空渐显或渐隐时最多分三级透明度，所以少数图标在运动过程中与网页版略有差别。</li>
         <li>分层图标由一叠视图绘制，投下阴影的每个部件各占一个视图，滤镜的偏移、模糊和不透明度与网页版相同，所以每个部件的阴影会落在它下面的部件上。</li>
         <li>图形顶边那道很淡的高光边缘是硬的，网页版的边缘是渐隐的。</li>

@@ -57,14 +57,19 @@ func sidebarRow(cx *core.Scope) core.Node {
 
 duotone.Folder().View(duotone.Options{Size: 24})
 line.Folder().View(line.Options{Size: 24})
-line.Folder().View(line.Options{Size: 24, Fill: true})`} />
+line.Folder().View(line.Options{Size: 24, Variant: line.Fill})
+line.Folder().View(line.Options{Size: 24, Variant: line.SolidTint, StrokeWidth: 1.5})`} />
       <table>
         <thead><tr><th>Field</th><th>Description</th></tr></thead>
         <tbody>
           <tr><td><code>Size</code></td><td>Width and height in points, 24 by default.</td></tr>
           <tr><td><code>Color</code></td><td>Two-tone: the accent color, #5A76F2 by default. Line: the stroke color, black by default.</td></tr>
-          <tr><td><code>Light</code></td><td>Two-tone: the color of the light body. Without one, it is mixed from <code>Color</code>, as on the web.</td></tr>
-          <tr><td><code>Fill</code></td><td>Line: the fill variant instead of the outline.</td></tr>
+          <tr><td><code>Light</code></td><td>Two-tone: the color of the light body. Line: the light parts of the line-duo variant. Without one, it is mixed from <code>Color</code>, as on the web.</td></tr>
+          <tr><td><code>FillColor</code></td><td>Line: the color of the areas in the solid-tint variant. Without one, it is mixed from <code>Color</code>, as on the web.</td></tr>
+          <tr><td><code>BadgeColor</code></td><td>The color of a corner badge, such as a plus or a check. Without one, it takes <code>Color</code>.</td></tr>
+          <tr><td><code>Variant</code></td><td>Line: <code>line.Outline</code> (default), <code>line.LineDuo</code>, <code>line.Fill</code> or <code>line.SolidTint</code>, the same variants as on the web.</td></tr>
+          <tr><td><code>StrokeWidth</code></td><td>Line: the stroke width, 2 by default. Any width above 0 is drawn as on the web.</td></tr>
+          <tr><td><code>Fill</code></td><td>Line: the same as <code>Variant: line.Fill</code>.</td></tr>
           <tr><td><code>Hovered</code></td><td>A function the motion follows: while it returns true, the icon plays as if the pointer were over it.</td></tr>
           <tr><td><code>Still</code></td><td>Keeps the icon at rest whatever the pointer does. <code>Hovered</code> still moves it.</td></tr>
           <tr><td><code>Label</code></td><td>The accessibility label.</td></tr>
@@ -72,7 +77,7 @@ line.Folder().View(line.Options{Size: 24, Fill: true})`} />
         </tbody>
       </table>
       <p>A two-tone icon holds its hover pose until the pointer leaves. A line motion plays once and returns to rest; looping ones, such as the Wi-Fi bars, repeat while the pointer stays and stop at the end of a cycle. When reduced motion is turned on, icons don&apos;t animate.</p>
-      <p>Line icons come at a stroke width of 2, in the outline and fill variants. Other stroke widths and the line-duo and solid-tint variants are web only for now. <code>Icon.SVG(options, false)</code> returns an icon at rest as a <code>*core.SVG</code>.</p>
+      <p>Line icons come in the same four variants as on the web, at any stroke width. <code>Icon.SVG(options, false)</code> returns an icon at rest as a <code>*core.SVG</code>.</p>
       <h2>Binary size</h2>
       <p>Icons you don&apos;t use are left out of the executable. A base icon and its badged and slashed icons share one block of compressed data, which is decoded the first time one of them is shown. The <code>all</code> package lists every layered icon by name, for galleries and pickers; importing it keeps every layered icon in the executable. Two-tone and line icons are left out in the same way.</p>
       <h2>Gallery</h2>
@@ -82,7 +87,7 @@ line.Folder().View(line.Options{Size: 24, Fill: true})`} />
       <h2>Differences from the web</h2>
       <p>NSGo&apos;s SVG renderer draws no masks and no filters, so:</p>
       <ul>
-        <li>In the layered icons, the masks that cut an outline&apos;s stroke and the gap around a corner badge are turned into clip paths when the package is generated. Compared pixel by pixel, 9,464 of the 9,468 poses that use masks look the same as on the web. Two icons differ: the beam of <code>ufo</code> ends at a hard edge instead of fading out, and the two arrows of <code>shuffle</code> cross without a gap.</li>
+        <li>In the layered icons, the masks that cut an outline&apos;s stroke and the gap around a corner badge are turned into clip paths when the package is generated. Compared pixel by pixel, the poses that use masks look the same as on the web, except that the beam of <code>ufo</code> ends at a hard edge instead of fading out.</li>
         <li>In the two-tone and line icons, the cutouts, such as the gap where one stroke crosses another, are clip paths worked out for each frame, so they show whatever is behind the icon on any background. A cutout that fades in or out does so in up to three steps of opacity, so a few icons differ a little from the web while they move.</li>
         <li>The layered icons are drawn as a stack of views, one for each part that casts the drop shadow, with a filter at the same offset, blur and opacity as on the web, so each part&apos;s shadow falls on the parts below it.</li>
         <li>The faint highlight along the top edge of shapes has a hard edge where the web&apos;s fades out.</li>

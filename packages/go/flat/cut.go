@@ -32,6 +32,8 @@ type cut struct {
 	Z []bool      `json:"z"`
 	H float64     `json:"h"`
 	R bool        `json:"r"`
+	// HW is, for a stroke whose width follows the icon's stroke width s, a and b of its half width a·s + b, in place of H.
+	HW [2]float64 `json:"hw"`
 	// L is the stroke's whole length when it is drawn on: each subpath shows
 	// its first w·L, as the web's dashes do.
 	L float64 `json:"l"`
@@ -64,7 +66,7 @@ func dashes(svg string, l layers) string {
 
 // clips replaces the slots around masked content with clipped groups and
 // returns the clip paths they use.
-func (s *scene) clips(svg string, l layers, origin float64) (string, string) {
+func (s *scene) clips(svg string, l layers, origin, width float64) (string, string) {
 	var defs strings.Builder
 	open := map[string][]int{}
 	faint := map[string][]fade{}
@@ -89,7 +91,7 @@ func (s *scene) clips(svg string, l layers, origin float64) (string, string) {
 					continue
 				}
 				if t, w, box, alpha := c.pose(l, origin); alpha >= .5 {
-					for _, d := range c.pieces(l, w, box) {
+					for _, d := range c.pieces(l, w, box, width) {
 						paths = append(paths, fmt.Sprintf(`<path d="%s" transform="%s"/>`, d, t))
 					}
 				}
@@ -124,7 +126,7 @@ func (s *scene) clips(svg string, l layers, origin float64) (string, string) {
 			if !ok {
 				continue // a cut squeezed flat cuts nothing
 			}
-			pieces := c.pieces(l, w, box)
+			pieces := c.pieces(l, w, box, width)
 			if alpha < .99 {
 				// A fading cut: a copy drawn after shows the content
 				// through it, as faint as the cut is strong.
@@ -234,9 +236,13 @@ func (c *cut) pose(l layers, origin float64) (affine, float64, *[2]float64, floa
 }
 
 // pieces outlines the cut's shapes, after bending, drawing and scanning.
-func (c *cut) pieces(l layers, w float64, box *[2]float64) []string {
-	if c.H == 0 {
+func (c *cut) pieces(l layers, w float64, box *[2]float64, width float64) []string {
+	if len(c.S) == 0 {
 		return c.F
+	}
+	h := c.H
+	if c.HW != [2]float64{} {
+		h = c.HW[0]*width + c.HW[1]
 	}
 	var out []string
 	filled := false
@@ -257,12 +263,12 @@ func (c *cut) pieces(l layers, w float64, box *[2]float64) []string {
 			pts = head(pts, w*c.L)
 			closed = false
 		}
-		polys := outline(pts, closed, c.H, c.R)
+		polys := outline(pts, closed, h, c.R)
 		if closed && c.F != nil && len(c.S) == 1 {
 			// A filled and stroked convex shape of one outline is the shape
 			// grown by h all round: one simple polygon, however tightly it
 			// bends. (Of several outlines, one may be a hole in another.)
-			if grown := grow(pts, c.H); grown != nil {
+			if grown := grow(pts, h); grown != nil {
 				polys = [][][]pt{{grown}}
 				filled = true
 			}

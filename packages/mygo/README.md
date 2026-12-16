@@ -74,11 +74,12 @@ import (
 )
 
 outline := line.Camera().View(c, line.Options{Size: 24})
-filled := line.Camera().View(c, line.Options{Size: 24, Fill: true})
+filled := line.Camera().View(c, line.Options{Size: 24, Variant: line.Fill})
+tinted := line.Camera().View(c, line.Options{Size: 24, Variant: line.SolidTint, StrokeWidth: 1.5})
 twoTone := duotone.Camera().View(c, duotone.Options{Size: 24})
 ```
 
-Line icons come at a stroke width of 2, in the outline and fill variants. `Color` sets the stroke color (black by default) or the two-tone accent (#5A76F2 by default); a two-tone icon's light body is mixed from it unless you set `Light`. `Still: true` turns off the motion on hover, and `SVG(options, false)` returns an icon at rest. A two-tone icon holds its hover pose until the pointer leaves; a line motion plays once, and looping ones repeat while the pointer stays.
+Line icons come in the same four variants as on the web, `line.Outline` (the default), `line.LineDuo`, `line.Fill` and `line.SolidTint`, chosen with `Variant`, and at any stroke width above 0 with `StrokeWidth` (2 by default). `Color` sets the stroke color (black by default) or the two-tone accent (#5A76F2 by default); the light tones are mixed from it as on the web unless you set `Light` (a two-tone icon's body, a line-duo icon's light parts) or `FillColor` (a solid-tint icon's areas). `BadgeColor` sets the corner badge, which takes `Color` by default, and `SemanticBadge: true` inks a line icon's badge in its meaning's color, green for add and red for remove. `Still: true` turns off the motion on hover, and `SVG(options, false)` returns an icon at rest. A two-tone icon holds its hover pose until the pointer leaves; a line motion plays once, and looping ones repeat while the pointer stays.
 
 ## Gallery
 

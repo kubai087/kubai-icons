@@ -164,8 +164,8 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
         js: `import { createIcon, ${P} } from "kubai-icons/line";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}", strokeWidth: ${stroke}${v ? `, variant: "${v}"` : ""}${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
         // Swift leaves out its defaults: a stroke of 2 and the outline variant.
         swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiLineIcon(.${swiftCase(meta.name)}, size: 32${stroke !== 2 ? `, strokeWidth: ${stroke}` : ""}${v ? `, variant: .${swiftCase(v)}` : ""}${swiftColor(color)}${mainBc ? ", badge: .semantic" : ""})`,
-        // Go draws a stroke of 2, outline or fill; other settings get a note.
-        ...goSnippets((pkg) => (stroke !== 2 || (v && v !== "fill") ? "// Go packages draw line icons at a stroke width of 2, outline or fill.\n" : "") + goSnippet(pkg, "line", meta.name, [...goColor(pkg, color, "000000"), ...(v === "fill" ? ["Fill: true"] : [])])),
+        // Go leaves out its defaults too.
+        ...goSnippets((pkg) => goSnippet(pkg, "line", meta.name, [...goColor(pkg, color, "000000"), ...(v ? [`Variant: line.${goName(v)}`] : []), ...(stroke !== 2 ? [`StrokeWidth: ${stroke}`] : []), ...(mainBc ? ["SemanticBadge: true"] : [])])),
       };
     }
     // A two-tone icon has the same name and props, from the duotone path of each package.

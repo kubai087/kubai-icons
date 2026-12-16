@@ -55,21 +55,26 @@ func sidebar(c *ui.Context) {
 
 duotone.Folder().View(c, duotone.Options{Size: 24})
 line.Folder().View(c, line.Options{Size: 24})
-line.Folder().View(c, line.Options{Size: 24, Fill: true})`} />
+line.Folder().View(c, line.Options{Size: 24, Variant: line.Fill})
+line.Folder().View(c, line.Options{Size: 24, Variant: line.SolidTint, StrokeWidth: 1.5})`} />
       <table>
         <thead><tr><th>Field</th><th>Description</th></tr></thead>
         <tbody>
           <tr><td><code>Size</code></td><td>Width and height in DIPs, 24 by default.</td></tr>
           <tr><td><code>Color</code></td><td>Two-tone: the accent color, #5A76F2 by default. Line: the stroke color, black by default.</td></tr>
-          <tr><td><code>Light</code></td><td>Two-tone: the color of the light body. Without one, it is mixed from <code>Color</code>, as on the web.</td></tr>
-          <tr><td><code>Fill</code></td><td>Line: the fill variant instead of the outline.</td></tr>
+          <tr><td><code>Light</code></td><td>Two-tone: the color of the light body. Line: the light parts of the line-duo variant. Without one, it is mixed from <code>Color</code>, as on the web.</td></tr>
+          <tr><td><code>FillColor</code></td><td>Line: the color of the areas in the solid-tint variant. Without one, it is mixed from <code>Color</code>, as on the web.</td></tr>
+          <tr><td><code>BadgeColor</code></td><td>The color of a corner badge, such as a plus or a check. Without one, it takes <code>Color</code>.</td></tr>
+          <tr><td><code>Variant</code></td><td>Line: <code>line.Outline</code> (default), <code>line.LineDuo</code>, <code>line.Fill</code> or <code>line.SolidTint</code>, the same variants as on the web.</td></tr>
+          <tr><td><code>StrokeWidth</code></td><td>Line: the stroke width, 2 by default. Any width above 0 is drawn as on the web.</td></tr>
+          <tr><td><code>Fill</code></td><td>Line: the same as <code>Variant: line.Fill</code>.</td></tr>
           <tr><td><code>Hovered</code></td><td>Plays the motion as if the pointer were over the icon, so a parent such as a button can drive it.</td></tr>
           <tr><td><code>Still</code></td><td>Keeps the icon at rest whatever the pointer does. <code>Hovered</code> still moves it.</td></tr>
           <tr><td><code>Label</code></td><td>The accessibility label.</td></tr>
         </tbody>
       </table>
       <p>A two-tone icon holds its hover pose until the pointer leaves. A line motion plays once and returns to rest; looping ones, such as the Wi-Fi bars, repeat while the pointer stays and stop at the end of a cycle. When reduced motion is turned on, icons don&apos;t animate.</p>
-      <p>Line icons come at a stroke width of 2, in the outline and fill variants. Other stroke widths and the line-duo and solid-tint variants are web only for now. <code>Icon.SVG(options, false)</code> returns an icon at rest as a <code>*ui.SVG</code>.</p>
+      <p>Line icons come in the same four variants as on the web, at any stroke width. <code>Icon.SVG(options, false)</code> returns an icon at rest as a <code>*ui.SVG</code>.</p>
       <h2>Binary size</h2>
       <p>Icons you don&apos;t use are left out of the executable. A base icon and its badged and slashed icons share one block of compressed data, which is decoded the first time one of them is shown. The <code>all</code> package lists every layered icon by name, for galleries and pickers; importing it keeps every layered icon in the executable. Two-tone and line icons are left out in the same way.</p>
       <p>A block is 1.2 KB at the median and under 16 KB at most. Importing <code>all</code> made a test program 3.3 MB larger.</p>

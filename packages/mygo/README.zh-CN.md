@@ -74,11 +74,12 @@ import (
 )
 
 outline := line.Camera().View(c, line.Options{Size: 24})
-filled := line.Camera().View(c, line.Options{Size: 24, Fill: true})
+filled := line.Camera().View(c, line.Options{Size: 24, Variant: line.Fill})
+tinted := line.Camera().View(c, line.Options{Size: 24, Variant: line.SolidTint, StrokeWidth: 1.5})
 twoTone := duotone.Camera().View(c, duotone.Options{Size: 24})
 ```
 
-线性图标的描边宽度为 2，提供描边和填充两种变体。`Color` 设置线性图标的描边颜色（默认黑色）或双色图标的主色（默认 #5A76F2）；双色图标的浅色主体默认由主色调出，也可以用 `Light` 指定。`Still: true` 关闭悬停动效，`SVG(options, false)` 返回静止状态的图标。双色图标保持悬停姿态，直到指针离开；线性动效播放一次，循环动效在指针停留时重复。
+线性图标提供与网页版相同的四种变体，用 `Variant` 选择：`line.Outline`（默认）、`line.LineDuo`、`line.Fill` 和 `line.SolidTint`；`StrokeWidth` 设置描边宽度，大于 0 的任意值都可以，默认 2。`Color` 设置线性图标的描边颜色（默认黑色）或双色图标的主色（默认 #5A76F2）；浅色默认按网页版的方式由它调出，也可以用 `Light`（双色图标的主体、线性双色图标的浅色部分）和 `FillColor`（面性填充图标的填色区域）指定。`BadgeColor` 设置角标颜色，默认与 `Color` 相同；`SemanticBadge: true` 让线性图标的角标使用各自含义的颜色：加是绿色，删是红色。`Still: true` 关闭悬停动效，`SVG(options, false)` 返回静止状态的图标。双色图标保持悬停姿态，直到指针离开；线性动效播放一次，循环动效在指针停留时重复。
 
 ## 图库
 
