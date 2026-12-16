@@ -993,5 +993,5 @@
   "key-card": {"shape": ["rectangle","tall","waves"], "object": ["access card","keycard","hotel key card","nfc card"], "meaning": ["access","entry","contactless","building access"], "action": ["tap to enter","unlock door","check in"], "zh": ["门禁卡","房卡","感应卡","刷卡","NFC"]},
   "shield-user": {"shape": ["shield","person","symmetrical"], "object": ["user shield","protected account","guarded profile"], "meaning": ["account security","identity protection","privacy","trust"], "action": ["secure account","protect identity","review security"], "zh": ["账户安全","账号保护","身份保护","盾牌","用户"]},
   "security-key": {"shape": ["rectangle","wide","circle"], "object": ["hardware key","usb security key","fido key","token"], "meaning": ["two-factor","authentication","hardware security"], "action": ["touch to verify","sign in","add security key"], "zh": ["安全密钥","硬件密钥","双重验证","两步验证","U盾"]},
-  "combination-lock": {"shape": ["circle","arc","dial"], "object": ["combination padlock","dial lock","padlock"], "meaning": ["code","pin","locked","security"], "action": ["enter code","unlock","lock up"], "zh": ["密码锁","转盘锁","挂锁","密码","数字锁"]}
+  "combination-lock": {"shape": ["rectangle","arc","dots"], "object": ["combination padlock","code lock","padlock"], "meaning": ["code","pin","locked","security"], "action": ["enter code","unlock","lock up"], "zh": ["密码锁","密码挂锁","挂锁","密码","数字锁"]}
 }

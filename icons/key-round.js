@@ -1,8 +1,9 @@
-import { defineIcon, f, OL, rp, rr, circ, at, clamp01 } from '../packages/core/src/kit.js';
+import { defineIcon, f, OL, rp, circ, at, clamp01 } from '../packages/core/src/kit.js';
 import { stage } from './_security-time-health.js';
 
-// Drawn level about the origin, then turned so the head sits top right.
-const SHAFT = rr(-12.4, -1.8, 15, 3.6, 0.6);
+// Drawn level about the origin, then turned so the head sits top right. The shaft ends on the
+// outer edge of the head's outline, so its own outline never crosses the head.
+const SHAFT = rp([[-0.765, 1.8], [-12.4, 1.8], [-12.4, -1.8], [-0.765, -1.8]], [0, 0.6, 0.6, 0]).replace(/Z$/, 'A7 7 0 0 0 -0.765 1.8Z');
 const BIT = rp([[-12.4, -4.8], [-9.4, -4.8], [-9.4, -1], [-12.4, -1]], [0.5, 0.5, 0, 0]) + rp([[-7.8, -4], [-5.4, -4], [-5.4, -1], [-7.8, -1]], [0.5, 0.5, 0, 0]);
 const HEAD = circ(6, 0, 6) + circ(8.4, 0, 1.6);
 const PLACE = 'translate(15.5 12.5) rotate(-45)';

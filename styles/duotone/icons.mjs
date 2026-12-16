@@ -9346,11 +9346,13 @@ Object.assign(ICONS, {
     key: 'portrait',
     layers: [
       // key's blue shaft and teeth turned to 45°, head top right and teeth to the lower right, as
-      // the layered key-round; the slant is what tells it from key, which lies flat. A solid light
-      // round head cuts a gap of W round itself and carries a blue dot at its centre.
-      L(polygon([[7.923, 5.248], [1.77, 11.401], [5.359, 14.99], [6.384, 13.965], [4.505, 12.085], [5.188, 11.401], [7.068, 13.281], [8.094, 12.255], [6.214, 10.376], [9.632, 6.957]], [0, 1, 0.5, 0.5, 0, 0, 0.5, 0.5, 0, 0])),
-      L(circ(10.486, 4.394, 3.384), { ...Bt, gap: W }),
-      L(circ(10.486, 4.394, 1.25))
+      // the layered key-round; the slant is what tells it from key, which lies flat. A short, wide
+      // shaft and a large head keep it stout. The solid light round head cuts a gap of W round
+      // itself and carries a blue dot at its centre; the shaft starts flat just outside that gap,
+      // so the gap never cuts it, and runs a little way before the teeth.
+      L(polygon([[5.769, 7.113], [1.385, 11.497], [5.097, 15.209], [6.193, 14.113], [4.814, 12.734], [5.557, 11.992], [6.936, 13.371], [8.032, 12.275], [6.653, 10.896], [8.102, 9.446]], [0, 1, 0.5, 0.5, 0, 0, 0.5, 0.5, 0, 0])),
+      L(circ(10.365, 4.85, 3.85), { ...Bt, gap: W }),
+      L(circ(10.365, 4.85, 1.5))
     ]
   },
   locker: {
@@ -9394,11 +9396,13 @@ Object.assign(ICONS, {
     label: '密码锁',
     key: 'portrait',
     layers: [
-      // lock's shackle and body with a blue combination dial in place of the slot: a disc with
-      // a white spindle hole and a white index notch at its top, as vault's dial.
+      // lock's shackle and body with three blue code dots in a row in place of the slot, spaced
+      // as password's masked characters. One layer per dot.
       L('M4.75 7V5a3.25 3.25 0 0 1 6.5 0V7', { sw: K }),
       L(rr(2, 6.5, 12, 8.5, M), { ...Bt, gap: W }),
-      L(circ(8, 10.75, 2.5), { cut: [C(circ(8, 10.75, 0.875) + rr(7.5, 8.25, 1, 1.5, 0))] })
+      L(circ(5.25, 10.75, 0.875)),
+      L(circ(8, 10.75, 0.875)),
+      L(circ(10.75, 10.75, 0.875))
     ]
   }
 });

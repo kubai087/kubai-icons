@@ -622,26 +622,26 @@ Object.assign(SET, {
   }, { t: 'draw', on: ['bar'] }))
 });
 
-// Security and privacy: a dial padlock, a hardware key and a fingerprint scan.
+// Security and privacy: a code padlock, a hardware key and a fingerprint scan.
 Object.assign(SET, {
   'combination-lock': {
     anchor: 'base',
     label: '密码锁', key: 'portrait',
-    plan: '主体：锁体（比锁定高一些，放得下转盘）；辅助：锁梁；细节：锁体上的转盘（圆环）和指向上方的刻线',
-    weights: { [P]: 0.55, [S]: 0.22, [D]: 0.23 },
+    plan: '主体：锁体（比锁定高一些）；辅助：锁梁；细节：锁体中间横排的三个密码点（实心小圆点，像密码框里遮住的字符）',
+    weights: { [P]: 0.66, [S]: 0.26, [D]: 0.08 },
     draw(g) {
-      const { h } = g, R = 3.5 - Math.max(0, g.s - 2) * 0.5;
+      // heavier strokes narrow the body's inside, so the dots shrink and close in to keep 1.5 clear
+      const { h } = g, d = Math.max(0, g.s - 2), r = 1 - d * 0.5, dx = 3.5 - d * 0.5;
       return [
         line(arch(7 + h, 17 - h, 2 + h, 8 + h), { n: 'shackle', role: S }),
         shell(g.box(4, 8, 16, 14, 4), { n: 'body', role: P }),
-        shell(g.ring(12, 15, R), { n: 'dial', role: D, on: 'body' }),
-        line(g.seg(12, 15, 12, 15 - R + h), { n: 'tick', role: D, on: 'body' })
+        ...[-1, 0, 1].map((i) => solid(g.circ(12 + i * dx, 15, r), { n: `c${i + 1}`, role: D, on: 'body' }))
       ];
     },
-    light: ['dial', 'tick'],
-    // 开锁: the shackle swings open on its right leg, which stays in the body while the left leg
-    // comes out; it stays open a moment and swings back. The dial stays still.
-    fx: { t: 'keys', on: ['shackle'], o: [16, 9], r: [14, 14], ms: 500 }
+    light: ['c0', 'c1', 'c2'],
+    // 开锁: the code is keyed in one dot after another, then the shackle swings open on its right
+    // leg, which stays in the body while the left leg comes out, and swings back
+    fx: [{ t: 'keys', on: ['c0'], a: [0.2, 1, 1, 1, 1], ms: 1000 }, { t: 'keys', on: ['c1'], a: [1, 0.2, 1, 1, 1], ms: 1000 }, { t: 'keys', on: ['c2'], a: [1, 1, 0.2, 1, 1], ms: 1000 }, { t: 'keys', on: ['shackle'], o: [16, 9], r: [0, 0, 0, 14, 14], ms: 1000 }]
   },
   'security-key': {
     label: '安全密钥', key: 'landscape', fit: 'x',
