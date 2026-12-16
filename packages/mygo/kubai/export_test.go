@@ -1,6 +1,7 @@
 package kubai
 
 import (
+	"testing"
 	"time"
 
 	"github.com/egoist/mygo/ui"
@@ -27,6 +28,14 @@ func FreshBudget() {
 	budget.mu.Lock()
 	budget.window, budget.spent = time.Time{}, 0
 	budget.mu.Unlock()
+}
+
+// NoBudget lifts the budget for drawing bitmaps until the test ends. A tester advances its own clock between frames while the budget runs on the wall clock, so on a slow machine the frames of one motion can spend a single frame's budget and see their bitmaps held back.
+func NoBudget(t testing.TB) {
+	FreshBudget()
+	was := budgetPerFrame
+	budgetPerFrame = time.Hour
+	t.Cleanup(func() { budgetPerFrame = was })
 }
 
 // Layers returns, for each layer of the pose at hover progress v in the default colours, whether it casts the drop shadow, and parses the layers as the shadowed bitmap draws them.

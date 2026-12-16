@@ -182,11 +182,11 @@ var budget struct {
 	spent  time.Duration
 }
 
-const (
-	budgetPerFrame = 8 * time.Millisecond
-	// budgetWindow is how long after the first bitmap of a frame others count as the same frame's.
-	budgetWindow = 12 * time.Millisecond
-)
+// budgetPerFrame is how long a frame may spend drawing bitmaps. A variable so that tests, which drive frames on a clock of their own while the budget runs on the wall clock, can lift it.
+var budgetPerFrame = 8 * time.Millisecond
+
+// budgetWindow is how long after the first bitmap of a frame others count as the same frame's.
+const budgetWindow = 12 * time.Millisecond
 
 func overBudget() bool {
 	budget.mu.Lock()
