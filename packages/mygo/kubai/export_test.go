@@ -28,3 +28,20 @@ func FreshBudget() {
 	budget.window, budget.spent = time.Time{}, 0
 	budget.mu.Unlock()
 }
+
+// Layers returns, for each layer of the pose at hover progress v in the default colours, whether it casts the drop shadow, and parses the layers as the shadowed bitmap draws them.
+func (ic *Icon) Layers(v float64) []bool {
+	k := newFrameKey(ic.paint(Options{}), v, 0, false)
+	_, ls := splitLayers(ic.markup(ic.paint(Options{}), k))
+	ic.layers(ic.paint(Options{}), k)
+	out := make([]bool, len(ls))
+	for i, l := range ls {
+		out[i] = l.shadow
+	}
+	return out
+}
+
+// RawMarkup returns the markup of the pose at hover progress v in the default colours, layer markers included.
+func (ic *Icon) RawMarkup(v float64) string {
+	return ic.markup(ic.paint(Options{}), newFrameKey(ic.paint(Options{}), v, 0, false))
+}

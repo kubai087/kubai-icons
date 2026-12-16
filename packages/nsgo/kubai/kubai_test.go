@@ -78,12 +78,18 @@ func TestTextStaysText(t *testing.T) {
 	}
 }
 
+// drawing returns what the icon's views draw, its layers one after another.
 func drawing(app *nsgotest.App) string {
-	v := app.Find("id:icon")
-	for len(v.Children) > 0 {
-		v = v.Children[0]
+	var sb strings.Builder
+	var visit func(v *nsgotest.View)
+	visit = func(v *nsgotest.View) {
+		sb.WriteString(fmt.Sprint(v.Ops))
+		for _, c := range v.Children {
+			visit(c)
+		}
 	}
-	return fmt.Sprint(v.Ops)
+	visit(app.Find("id:icon"))
+	return sb.String()
 }
 
 func page(o kubai.Options) func(*core.Scope) core.Node {
@@ -177,5 +183,42 @@ func TestActiveToggles(t *testing.T) {
 	app.Advance(2 * kubai.Motion)
 	if drawing(app) != off {
 		t.Fatal("the icon did not come back from its active pose")
+	}
+}
+
+// Each pose is layers in drawing order, plain and shadowed by turns, starting and ending plain, so that each part upstream casts the drop shadow from is a layer of its own. Nearly every icon has such a part.
+func TestShadowLayers(t *testing.T) {
+	shadowed := 0
+	for _, e := range all.Entries {
+		for _, v := range []float64{0, 0.5, 1} {
+			kinds := e.Icon().Layers(v)
+			if len(kinds)%2 != 1 {
+				t.Fatalf("%s at %v: %d layers", e.Name, v, len(kinds))
+			}
+			for i, s := range kinds {
+				if s != (i%2 == 1) {
+					t.Fatalf("%s at %v: layer %d of %v", e.Name, v, i, kinds)
+				}
+			}
+			if v == 0 && len(kinds) > 1 {
+				shadowed++
+			}
+		}
+	}
+	if shadowed < len(all.Entries)*99/100 {
+		t.Fatalf("only %d of %d icons cast a shadow from a part", shadowed, len(all.Entries))
+	}
+}
+
+// The inner highlight along the top of bodies is drawn without filters, by bands of white cut to shape: nearly every icon has one, as upstream.
+func TestHighlight(t *testing.T) {
+	lit := 0
+	for _, e := range all.Entries {
+		if strings.Contains(e.Icon().RawMarkup(0), `id="hl-`) {
+			lit++
+		}
+	}
+	if lit < len(all.Entries)*99/100 {
+		t.Fatalf("%d of %d icons have the highlight", lit, len(all.Entries))
 	}
 }

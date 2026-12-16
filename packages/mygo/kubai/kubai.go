@@ -11,6 +11,7 @@
 package kubai
 
 import (
+	"image"
 	"math"
 	"strconv"
 	"sync"
@@ -111,10 +112,22 @@ func (ic *Icon) frame(p paint, v, a float64, out bool) *ui.SVG {
 	if s != nil {
 		return s
 	}
-	v, a = float64(k.v)/1024, float64(k.a)/1024
-	ps := ic.pose(v, 0, out)
+	s = ui.MustParseSVG([]byte(svgHead + whole(ic.markup(p, k)) + "</svg>"))
+	ic.mu.Lock()
+	if ic.cache == nil || len(ic.cache) >= cacheMax {
+		ic.cache = make(map[frameKey]*ui.SVG)
+	}
+	ic.cache[k] = s
+	ic.mu.Unlock()
+	return s
+}
+
+// markup writes the markup of the pose k names, layer markers included.
+func (ic *Icon) markup(p paint, k frameKey) string {
+	v, a := float64(k.v)/1024, float64(k.a)/1024
+	ps := ic.pose(v, 0, k.out)
 	if ic.tap && a > 0 {
-		pa := ic.pose(v, 1, out)
+		pa := ic.pose(v, 1, k.out)
 		switch {
 		case a >= 1:
 			ps = pa
@@ -124,14 +137,26 @@ func (ic *Icon) frame(p paint, v, a float64, out bool) *ui.SVG {
 			ps = pa
 		}
 	}
-	s = ui.MustParseSVG([]byte(svgHead + ic.filled(p, ps.t).render(ps.slots) + "</svg>"))
-	ic.mu.Lock()
-	if ic.cache == nil || len(ic.cache) >= cacheMax {
-		ic.cache = make(map[frameKey]*ui.SVG)
+	return ic.filled(p, ps.t).render(ps.slots)
+}
+
+// A layerSVG is one layer of a pose (see layer), drawn on its own.
+type layerSVG struct {
+	svg    *ui.SVG
+	shadow bool
+}
+
+// layers returns the non-empty layers of a pose, in drawing order, each a document with the pose's definitions.
+func (ic *Icon) layers(p paint, k frameKey) []layerSVG {
+	defs, ls := splitLayers(ic.markup(p, k))
+	out := make([]layerSVG, 0, len(ls))
+	for _, l := range ls {
+		if l.body == "" {
+			continue
+		}
+		out = append(out, layerSVG{ui.MustParseSVG([]byte(svgHead + defs + l.body + "</svg>")), l.shadow})
 	}
-	ic.cache[k] = s
-	ic.mu.Unlock()
-	return s
+	return out
 }
 
 type bitmapKey struct {
@@ -178,7 +203,7 @@ func spend(d time.Duration) {
 	budget.mu.Unlock()
 }
 
-// bitmap returns the icon drawn at a moment of its motion, px device pixels square for the padded box, with its drop shadow under it unless shadow is false. Drawing an icon as one bitmap, rather than an SVG over a blurred one, keeps a screen of icons to one texture each, with no offscreen pass a frame per icon.
+// bitmap returns the icon drawn at a moment of its motion, px device pixels square for the padded box, with its drop shadow unless shadow is false. As upstream, the shadow is cast by the parts it marks, each part's shadow falling under that part and over what is drawn before it: the layers of the pose are drawn one by one, a shadowed layer over its own shadow. Drawing an icon as one bitmap, rather than an SVG over a blurred one, keeps a screen of icons to one texture each, with no offscreen pass a frame per icon.
 func (ic *Icon) bitmap(p paint, v, a float64, out bool, px int, shadow bool) *ui.Bitmap {
 	k := bitmapKey{newFrameKey(p, v, a, out), px, shadow}
 	ic.mu.Lock()
@@ -187,11 +212,21 @@ func (ic *Icon) bitmap(p paint, v, a float64, out bool, px int, shadow bool) *ui
 	if b != nil {
 		return b
 	}
-	img := ic.frame(p, v, a, out).Image(px, px, nil)
+	var img *image.RGBA
 	if shadow {
-		// Upstream's shadow: the silhouette moved down 2 units and blurred by 2, in a light tint of the accent at 21% opacity.
+		// Upstream's shadow: the part's silhouette moved down 2 units and blurred by 2, in a light tint of the accent at 21% opacity.
 		u := float64(px) / side
-		img = castShadow(img, parseHex(tint("#8AB6FF", p.c)), 2*u, 2*u, 0.21)
+		c := parseHex(tint("#8AB6FF", p.c))
+		img = image.NewRGBA(image.Rect(0, 0, px, px))
+		for _, l := range ic.layers(p, k.frameKey) {
+			li := l.svg.Image(px, px, nil)
+			if l.shadow {
+				shadowOnto(img, li, c, 2*u, 2*u, 0.21)
+			}
+			over(img, li)
+		}
+	} else {
+		img = ic.frame(p, v, a, out).Image(px, px, nil)
 	}
 	b = ui.NewBitmap(img)
 	ic.mu.Lock()

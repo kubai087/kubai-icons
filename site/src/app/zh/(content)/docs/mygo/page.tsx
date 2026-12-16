@@ -80,8 +80,7 @@ line.Folder().View(c, line.Options{Size: 24, Fill: true})`} />
       <h2>与网页版的差异</h2>
       <p>MyGo 的 SVG 渲染器不支持滤镜和文字，因此：</p>
       <ul>
-        <li>分层图标的投影取自整个图标的轮廓，偏移和不透明度与网页版相同；网页版只由图标的部分图层投下阴影。效果接近，但不完全一致。</li>
-        <li>图形顶边那道很淡的高光省略了。</li>
+        <li>图形顶边那道很淡的高光边缘是硬的，网页版的边缘是渐隐的。</li>
         <li>几十个图标里的文字，例如 <code>calendar</code> 和 <code>languages</code>，用 Go Bold 字体的轮廓绘制，和网页版使用的系统字体略有不同。</li>
         <li>键盘聚焦不会自动播放动效。需要时，把聚焦控件的状态传给 <code>Hovered</code>。</li>
       </ul>

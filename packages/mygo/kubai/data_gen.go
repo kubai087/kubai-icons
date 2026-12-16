@@ -112,6 +112,61 @@ func (t *template) render(slots []float64) string {
 	return sb.String()
 }
 
+// The markup of a pose is its definitions, then its layers in drawing order, each introduced by one of these markers (packages/go/layers.mjs). Layers alternate, plain first: every other layer holds a part that casts the drop shadow.
+const (
+	layerPlain  = '\x1e'
+	layerShadow = '\x1f'
+)
+
+// A layer is a run of the icon's elements: a part that casts the drop shadow when shadow is set, or what lies between such parts.
+type layer struct {
+	body   string
+	shadow bool
+}
+
+// splitLayers returns the definitions of a pose's markup and its layers.
+func splitLayers(m string) (defs string, ls []layer) {
+	i := strings.IndexAny(m, string([]rune{layerPlain, layerShadow}))
+	if i < 0 {
+		return "", []layer{{body: m}}
+	}
+	defs = m[:i]
+	for rest := m[i:]; rest != ""; {
+		shadow := rest[0] == layerShadow
+		rest = rest[1:]
+		j := strings.IndexAny(rest, string([]rune{layerPlain, layerShadow}))
+		if j < 0 {
+			j = len(rest)
+		}
+		ls = append(ls, layer{body: rest[:j], shadow: shadow})
+		rest = rest[j:]
+	}
+	return defs, ls
+}
+
+// whole returns a pose's markup as one drawing: the layers one after another.
+func whole(m string) string {
+	return strings.Map(func(r rune) rune {
+		if r == layerPlain || r == layerShadow {
+			return -1
+		}
+		return r
+	}, m)
+}
+
+// layerCount returns the most layers a pose of the icon has.
+func (ic *Icon) layerCount() int {
+	n := 1
+	for _, t := range ic.templates {
+		c := 0
+		for _, s := range t.Text {
+			c += strings.Count(s, string(layerPlain)) + strings.Count(s, string(layerShadow))
+		}
+		n = max(n, c)
+	}
+	return n
+}
+
 // fmtNum writes n with at most three decimals, as upstream rounds its geometry.
 func fmtNum(b []byte, n float64) []byte {
 	b = strconv.AppendFloat(b, float64(int64(n*1000+copysignHalf(n)))/1000, 'f', -1, 64)

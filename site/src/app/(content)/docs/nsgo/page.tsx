@@ -84,8 +84,8 @@ line.Folder().View(line.Options{Size: 24, Fill: true})`} />
       <ul>
         <li>In the layered icons, the masks that cut an outline&apos;s stroke and the gap around a corner badge are turned into clip paths when the package is generated. Compared pixel by pixel, 9,464 of the 9,468 poses that use masks look the same as on the web. Two icons differ: the beam of <code>ufo</code> ends at a hard edge instead of fading out, and the two arrows of <code>shuffle</code> cross without a gap.</li>
         <li>In the two-tone and line icons, the cutouts, such as the gap where one stroke crosses another, are clip paths worked out for each frame, so they show whatever is behind the icon on any background. A cutout that fades in or out does so in up to three steps of opacity, so a few icons differ a little from the web while they move.</li>
-        <li>The layered icons&apos; drop shadow is a filter on the icon&apos;s view, at the same offset, blur and opacity as on the web, so it falls from the whole icon&apos;s outline.</li>
-        <li>The faint highlight along the top edge of shapes is left out.</li>
+        <li>The layered icons are drawn as a stack of views, one for each part that casts the drop shadow, with a filter at the same offset, blur and opacity as on the web, so each part&apos;s shadow falls on the parts below it.</li>
+        <li>The faint highlight along the top edge of shapes has a hard edge where the web&apos;s fades out.</li>
       </ul>
       <p>Text in icons stays text, drawn by the platform&apos;s text engine.</p>
       <h2>How it works</h2>

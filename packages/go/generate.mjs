@@ -8,7 +8,7 @@
 //
 // NSGo does not draw masks either: for NSGo the masks become clip paths (masks.mjs).
 //
-// Neither MyGo nor NSGo draws SVG filters, so the markup leaves them out: the Go side casts the drop shadow itself, from the icon's silhouette in MyGo and with the canvas's shadow in NSGo, and the inner highlight is left out. MyGo does not draw SVG text either, so for MyGo each <text> becomes glyph outlines from glyphs.json; NSGo draws text with the platform's text engine and keeps it.
+// Neither MyGo nor NSGo draws SVG filters, so the markup leaves them out. The inner highlight becomes bands of white under masks (highlight.mjs). The drop shadow the Go side casts itself: the markup is split into layers at the parts that cast it (layers.mjs), and the runtime draws them in order with each shadowed layer's shadow under it, in MyGo from the layer's pixels and in NSGo with the canvas's shadow. MyGo does not draw SVG text either, so for MyGo each <text> becomes glyph outlines from glyphs.json; NSGo draws text with the platform's text engine and keeps it.
 //
 // The framework-free part of the runtime, packages/go/shared, is copied into each package as *_gen.go files.
 
@@ -18,6 +18,8 @@ import zlib from 'node:zlib';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { masksToClips } from './masks.mjs';
+import { highlightsToMasks } from './highlight.mjs';
+import { layerMarkup } from './layers.mjs';
 
 const TOL = 0.04;
 const MIN_DEPTH = 2;
@@ -117,18 +119,23 @@ const make = (tag, attrs, children) => {
   return el;
 };
 
+// Marks the groups that cast the drop shadow, for layerMarkup.
+const SHADOWED = 'data-shadow';
+
 function frame(def, v, active, out) {
   globalThis[PHASE] = out ? { out: true, e: 1 - v } : { out: false, e: v };
   try {
     const rendered = parse(renderInner(def, { k: 'K', progress: v, state: active ? { active: true } : {}, paint: 'template', names: false }));
+    highlightsToMasks(rendered, make, 'K');
     if (glyphText) textToPath(rendered);
     if (clipMasks && masksToClips(rendered, make).length) unmasked.add(def.name);
     walk(rendered, (el) => {
+      if (/^url\(#sh-/.test(el.getAttribute('filter') || '')) el.setAttribute(SHADOWED, '');
       el.removeAttribute('filter');
       if (glyphText) el.removeAttribute('font-family');
       if (el.tag === 'defs') el.children = el.children.filter((d) => typeof d === 'string' || d.tag !== 'filter');
     });
-    return rendered.children.map(serialize).join('');
+    return layerMarkup(rendered, SHADOWED, serialize);
   } finally {
     globalThis[PHASE] = undefined;
   }
@@ -288,6 +295,19 @@ const goBlob = (buf) => {
   return '`\n' + lines.join('\n') + '`';
 };
 
+// zlib builds differ in the bytes they compress the same data to, from one machine to another. A blob whose data is unchanged keeps the bytes the file already holds, so that generating on any machine changes only the data that changed, and --check compares data, not bytes.
+const BLOB = /^(.*)`\n([A-Za-z0-9+/=\n]+)`/gm;
+const inflate = (b64) => zlib.inflateRawSync(Buffer.from(b64.replace(/\n/g, ''), 'base64'));
+function keepBlobs(file, src) {
+  if (!fs.existsSync(file)) return src;
+  const old = new Map();
+  for (const m of fs.readFileSync(file, 'utf8').matchAll(BLOB)) old.set(m[1], m[2]);
+  return src.replace(BLOB, (all, key, b64) => {
+    const prev = old.get(key);
+    return prev && prev !== b64 && inflate(prev).equals(inflate(b64)) ? `${key}\`\n${prev}\`` : all;
+  });
+}
+
 function generate(target) {
   const { dir: outDir, module } = TARGETS[target];
   ({ glyphText, clipMasks } = TARGETS[target]);
@@ -351,6 +371,7 @@ function generate(target) {
     });
     for (const [file, src] of flat) want.set(file, src);
   }
+  for (const [file, src] of want) want.set(file, keepBlobs(file, src));
   if (check) {
     const stale = [];
     for (const [file, src] of want) if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== src) stale.push(path.relative(upstream, file));

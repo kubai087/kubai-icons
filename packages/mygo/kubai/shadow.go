@@ -5,37 +5,57 @@ import (
 	"math"
 )
 
-// castShadow returns img with a drop shadow under it: img's silhouette moved down by dy pixels, blurred by a Gaussian of sigma pixels and painted in c at opacity op, as upstream's feOffset, feGaussianBlur and feFlood do. img is premultiplied, as image.RGBA is.
-func castShadow(img *image.RGBA, c rgb, dy, sigma, op float64) *image.RGBA {
-	w, h := img.Rect.Dx(), img.Rect.Dy()
+// shadowOnto paints the drop shadow of src over dst, both premultiplied and of the same size: src's silhouette moved down by dy pixels, blurred by a Gaussian of sigma pixels and painted in c at opacity op.
+func shadowOnto(dst, src *image.RGBA, c rgb, dy, sigma, op float64) {
+	w, h := src.Rect.Dx(), src.Rect.Dy()
 	alpha := make([]float32, w*h)
 	off := int(math.Round(dy))
 	for y := off; y < h; y++ {
-		src := img.Pix[(y-off)*img.Stride:]
-		row := alpha[y*w : (y+1)*w]
-		for x := range row {
-			row[x] = float32(src[x*4+3])
+		row := src.Pix[(y-off)*src.Stride:]
+		a := alpha[y*w : (y+1)*w]
+		for x := range a {
+			a[x] = float32(row[x*4+3])
 		}
 	}
 	gaussian(alpha, w, h, sigma)
-
-	out := image.NewRGBA(img.Rect)
 	k := float32(op) / 255
 	cr, cg, cb := float32(c[0]), float32(c[1]), float32(c[2])
 	for y := range h {
-		src := img.Pix[y*img.Stride:]
-		dst := out.Pix[y*out.Stride:]
+		d := dst.Pix[y*dst.Stride:]
 		for x := range w {
 			i := x * 4
-			ia := float32(src[i+3]) / 255
-			sa := alpha[y*w+x] * k * (1 - ia) // the shadow's coverage left showing under the icon
-			dst[i+0] = clamp8(float32(src[i+0]) + cr*sa)
-			dst[i+1] = clamp8(float32(src[i+1]) + cg*sa)
-			dst[i+2] = clamp8(float32(src[i+2]) + cb*sa)
-			dst[i+3] = clamp8(float32(src[i+3]) + 255*sa)
+			sa := alpha[y*w+x] * k // the shadow's coverage
+			keep := 1 - sa
+			d[i+0] = clamp8(cr*sa + float32(d[i+0])*keep)
+			d[i+1] = clamp8(cg*sa + float32(d[i+1])*keep)
+			d[i+2] = clamp8(cb*sa + float32(d[i+2])*keep)
+			d[i+3] = clamp8(255*sa + float32(d[i+3])*keep)
 		}
 	}
-	return out
+}
+
+// over draws src over dst, both premultiplied and of the same size.
+func over(dst, src *image.RGBA) {
+	w, h := src.Rect.Dx(), src.Rect.Dy()
+	for y := range h {
+		s := src.Pix[y*src.Stride : y*src.Stride+w*4]
+		d := dst.Pix[y*dst.Stride:]
+		for i := 0; i < len(s); i += 4 {
+			sa := s[i+3]
+			switch sa {
+			case 0:
+				continue
+			case 255:
+				copy(d[i:i+4], s[i:i+4])
+				continue
+			}
+			keep := float32(255-sa) / 255
+			d[i+0] = clamp8(float32(s[i+0]) + float32(d[i+0])*keep)
+			d[i+1] = clamp8(float32(s[i+1]) + float32(d[i+1])*keep)
+			d[i+2] = clamp8(float32(s[i+2]) + float32(d[i+2])*keep)
+			d[i+3] = clamp8(float32(sa) + float32(d[i+3])*keep)
+		}
+	}
 }
 
 func clamp8(v float32) uint8 {

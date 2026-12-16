@@ -80,8 +80,7 @@ line.Folder().View(c, line.Options{Size: 24, Fill: true})`} />
       <h2>Differences from the web</h2>
       <p>MyGo&apos;s SVG renderer draws no filters and no text, so:</p>
       <ul>
-        <li>The layered icons&apos; drop shadow falls from the whole icon&apos;s outline, at the same offset and opacity as on the web, where only some parts of an icon cast it. It is close, not identical.</li>
-        <li>The faint highlight along the top edge of shapes is left out.</li>
+        <li>The faint highlight along the top edge of shapes has a hard edge where the web&apos;s fades out.</li>
         <li>Text in a few dozen icons, such as <code>calendar</code> and <code>languages</code>, is drawn as outlines from the Go Bold font, which differs a little from the system font on the web.</li>
         <li>Keyboard focus does not play the motion by itself. Pass <code>Hovered</code> from the focused control.</li>
       </ul>

@@ -2,6 +2,7 @@ package kubai_test
 
 import (
 	"image"
+	"strings"
 	"testing"
 
 	"github.com/egoist/mygo/ui"
@@ -180,5 +181,42 @@ func TestLessMotionJumps(t *testing.T) {
 	tt.Move(40, 40)
 	if same(rest, tt.Image()) || tt.FramePending() {
 		t.Fatalf("the icon did not jump to its hover pose at once (frame pending: %v)", tt.FramePending())
+	}
+}
+
+// Each pose is layers in drawing order, plain and shadowed by turns, starting and ending plain, so that each part upstream casts the drop shadow from is a layer of its own. Nearly every icon has such a part.
+func TestShadowLayers(t *testing.T) {
+	shadowed := 0
+	for _, e := range all.Entries {
+		for _, v := range []float64{0, 0.5, 1} {
+			kinds := e.Icon().Layers(v)
+			if len(kinds)%2 != 1 {
+				t.Fatalf("%s at %v: %d layers", e.Name, v, len(kinds))
+			}
+			for i, s := range kinds {
+				if s != (i%2 == 1) {
+					t.Fatalf("%s at %v: layer %d of %v", e.Name, v, i, kinds)
+				}
+			}
+			if v == 0 && len(kinds) > 1 {
+				shadowed++
+			}
+		}
+	}
+	if shadowed < len(all.Entries)*99/100 {
+		t.Fatalf("only %d of %d icons cast a shadow from a part", shadowed, len(all.Entries))
+	}
+}
+
+// The inner highlight along the top of bodies is drawn without filters, by bands of white cut to shape: nearly every icon has one, as upstream.
+func TestHighlight(t *testing.T) {
+	lit := 0
+	for _, e := range all.Entries {
+		if strings.Contains(e.Icon().RawMarkup(0), `id="hl-`) {
+			lit++
+		}
+	}
+	if lit < len(all.Entries)*99/100 {
+		t.Fatalf("%d of %d icons have the highlight", lit, len(all.Entries))
 	}
 }

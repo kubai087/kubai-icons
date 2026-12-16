@@ -7,7 +7,7 @@
 //		core.Text{Content: "Documents"},
 //	}}
 //
-// The icons are generated from kubai087/kubai-icons (MIT) by packages/go/generate.mjs, which renders every icon with the library's own code at keyframes along its motion; the runtime interpolates between them. NSGo draws SVG without masks or filters, so the generator turns the masks into clip paths and the view casts the drop shadow with a drop-shadow filter. Unused icons are left out of the executable.
+// The icons are generated from kubai087/kubai-icons (MIT) by packages/go/generate.mjs, which renders every icon with the library's own code at keyframes along its motion; the runtime interpolates between them. NSGo draws SVG without masks or filters, so the generator turns the masks into clip paths and the highlight into bands cut to shape, and the view stacks the icon's layers, casting the drop shadow of each part that casts it on the web with a drop-shadow filter. Unused icons are left out of the executable.
 package kubai
 
 import (
@@ -68,9 +68,10 @@ type Icon struct {
 	templates []template
 	tracks    []track
 
-	mu    sync.Mutex
-	cache map[frameKey]*core.SVG
-	fills map[fillKey]*template
+	mu         sync.Mutex
+	cache      map[frameKey]*core.SVG
+	layerCache map[frameKey][]*core.SVG
+	fills      map[fillKey]*template
 }
 
 // Name is the icon's upstream id, such as "folder-plus".
@@ -119,7 +120,7 @@ func (ic *Icon) frame(p paint, v, a float64, out bool) *core.SVG {
 	if s != nil {
 		return s
 	}
-	s = core.MustParseSVG([]byte(ic.markup(p, float64(k.v)/1024, float64(k.a)/1024, out)))
+	s = core.MustParseSVG([]byte(svgHead + whole(ic.pose(p, k)) + "</svg>"))
 	ic.mu.Lock()
 	if ic.cache == nil || len(ic.cache) >= cacheMax {
 		ic.cache = make(map[frameKey]*core.SVG)
@@ -131,9 +132,47 @@ func (ic *Icon) frame(p paint, v, a float64, out bool) *core.SVG {
 
 // markup writes the SVG document of a pose.
 func (ic *Icon) markup(p paint, v, a float64, out bool) string {
-	ps := ic.pose(v, 0, out)
+	return svgHead + whole(ic.pose(p, newFrameKey(p, v, a, out))) + "</svg>"
+}
+
+// empty is the document of a layer with nothing in it.
+var empty = sync.OnceValue(func() *core.SVG { return core.MustParseSVG([]byte(svgHead + "</svg>")) })
+
+// layer returns layer i of a pose (see layer) as a document with the pose's definitions; a pose with fewer layers, or nothing in layer i, gives an empty one. The layers of a pose are parsed together and kept as frame keeps whole poses.
+func (ic *Icon) layer(p paint, v, a float64, out bool, i int) *core.SVG {
+	k := newFrameKey(p, v, a, out)
+	ic.mu.Lock()
+	ls := ic.layerCache[k]
+	ic.mu.Unlock()
+	if ls == nil {
+		defs, parts := splitLayers(ic.pose(p, k))
+		ls = make([]*core.SVG, len(parts))
+		for j, l := range parts {
+			if l.body == "" {
+				ls[j] = empty()
+				continue
+			}
+			ls[j] = core.MustParseSVG([]byte(svgHead + defs + l.body + "</svg>"))
+		}
+		ic.mu.Lock()
+		if ic.layerCache == nil || len(ic.layerCache) >= cacheMax {
+			ic.layerCache = make(map[frameKey][]*core.SVG)
+		}
+		ic.layerCache[k] = ls
+		ic.mu.Unlock()
+	}
+	if i >= len(ls) {
+		return empty()
+	}
+	return ls[i]
+}
+
+// pose writes the markup of the pose k names, layer markers included.
+func (ic *Icon) pose(p paint, k frameKey) string {
+	v, a := float64(k.v)/1024, float64(k.a)/1024
+	ps := ic.track(v, 0, k.out)
 	if ic.tap && a > 0 {
-		pa := ic.pose(v, 1, out)
+		pa := ic.track(v, 1, k.out)
 		switch {
 		case a >= 1:
 			ps = pa
@@ -143,7 +182,7 @@ func (ic *Icon) markup(p paint, v, a float64, out bool) string {
 			ps = pa
 		}
 	}
-	return svgHead + ic.filled(p, ps.t).render(ps.slots) + "</svg>"
+	return ic.filled(p, ps.t).render(ps.slots)
 }
 
 // filled returns template t with its colours resolved for p. Colour tokens sit wholly in the text between numbers, so each piece is filled on its own.
@@ -171,8 +210,8 @@ type fillKey struct {
 	t int
 }
 
-// pose finds the track of the toggle state, preferring the one that plays back to rest when out.
-func (ic *Icon) pose(v float64, active float64, out bool) pose {
+// track finds the track of the toggle state, preferring the one that plays back to rest when out, and returns its pose at v.
+func (ic *Icon) track(v float64, active float64, out bool) pose {
 	var pick *track
 	for i := range ic.tracks {
 		tr := &ic.tracks[i]
@@ -280,26 +319,37 @@ func (ic *Icon) View(o Options) core.Node {
 			s := pose.Get()
 			return ic.frame(ic.paint(o), s.v, s.a, s.out)
 		})
+		// The icon is drawn as a stack of its layers, each in a view of its own, so that the canvas casts each shadowed layer's shadow over the layers below it, as upstream casts the shadow of each part it marks.
+		place := core.Style{Position: core.Absolute, Left: core.Pt(-pad * unit), Top: core.Pt(-pad * unit),
+			Width: core.Pt(box), Height: core.Pt(box), PointerEvents: core.PointerEventsNone}
+		layers := make([]core.Node, ic.layerCount())
+		for i := range layers {
+			v := core.SVGView{
+				SVGFunc: func() *core.SVG {
+					s := pose.Get()
+					return ic.layer(ic.paint(o), s.v, s.a, s.out, i)
+				},
+				Style: place,
+			}
+			if i%2 == 1 {
+				v.StyleFunc = func() core.Style {
+					if o.NoShadow {
+						return core.Style{}
+					}
+					return shadowStyle(ic.paint(o), unit)
+				}
+			}
+			if i == 0 {
+				v.Label = o.Label
+			}
+			layers[i] = v
+		}
 		return core.View{
 			Style:        core.Style{Width: core.Pt(size), Height: core.Pt(size)},
 			OnMouseEnter: func(core.MouseEvent) { mouse.Set(true) },
 			OnMouseLeave: func(core.MouseEvent) { mouse.Set(false) },
 			TestID:       o.TestID,
-			Children: []core.Node{core.SVGView{
-				SVGFunc: func() *core.SVG {
-					s := pose.Get()
-					return ic.frame(ic.paint(o), s.v, s.a, s.out)
-				},
-				Style: core.Style{Position: core.Absolute, Left: core.Pt(-pad * unit), Top: core.Pt(-pad * unit),
-					Width: core.Pt(box), Height: core.Pt(box), PointerEvents: core.PointerEventsNone},
-				StyleFunc: func() core.Style {
-					if o.NoShadow {
-						return core.Style{}
-					}
-					return shadowStyle(ic.paint(o), unit)
-				},
-				Label: o.Label,
-			}},
+			Children:     layers,
 		}
 	})
 }

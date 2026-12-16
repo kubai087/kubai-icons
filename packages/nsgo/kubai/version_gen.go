@@ -6,7 +6,7 @@ package kubai
 const Version = "0.26.0"
 
 // Count is the number of icons, composites included.
-const Count = 3160
+const Count = 3166
 
 // Categories lists the categories icons belong to, in upstream's order.
 var Categories = []string{"files", "text", "interface", "layout", "arrows", "communication", "people", "security", "devices", "media", "charts", "commerce", "time", "weather", "nature", "home", "food", "travel", "transport", "tools", "development", "science", "education", "health", "sports", "shapes"}

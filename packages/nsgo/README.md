@@ -93,8 +93,8 @@ NSGo's SVG renderer draws no masks and no filters, so:
 
 - In the layered icons, the masks the icons cut with, the outer half of an outline's stroke and the gap round a corner badge, are turned into clip paths by the generator ([`packages/go/masks.mjs`](../go/masks.mjs)). Compared pixel by pixel, 9,464 of the 9,468 poses with masks draw the same. Two icons differ: the UFO's beam ends at a hard edge instead of fading out, and the two arrows of `shuffle` cross without a gap.
 - In the line and two-tone icons, the cutouts, such as the gap where one stroke crosses another, are clip paths that [`cut.go`](../go/flat/cut.go) works out for each frame, so they show whatever is behind the icon on any background. A cutout that fades does so in up to three steps of opacity, so a few icons differ a little from the web while they move.
-- The layered icons' drop shadow is a drop-shadow filter on the icon's view, at the library's offset, blur and opacity, so it falls from the whole icon's silhouette.
-- The faint inner highlight along the top edge of bodies is left out.
+- The layered icons are drawn as a stack of views: one for each part the library casts the drop shadow from, with a drop-shadow filter at the library's offset, blur and opacity, and one for each run of parts between them ([`packages/go/layers.mjs`](../go/layers.mjs)). So each part's shadow falls on the parts below it, as on the web.
+- The faint inner highlight along the top edge of bodies is a band of white cut to the shape ([`packages/go/highlight.mjs`](../go/highlight.mjs)), with a hard edge where the library's fades out.
 
 Text in icons stays text, drawn by the platform's text engine.
 

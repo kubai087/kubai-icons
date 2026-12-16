@@ -1,6 +1,7 @@
 package kubai
 
 import (
+	"image"
 	"testing"
 )
 
@@ -27,10 +28,12 @@ func BenchmarkBitmap(b *testing.B) {
 	}
 }
 
-// BenchmarkShadow measures casting the shadow alone at 75 px.
+// BenchmarkShadow measures casting the shadow of a whole icon at 75 px and drawing the icon over it.
 func BenchmarkShadow(b *testing.B) {
 	img := Folder().frame(Folder().paint(Options{}), 0, 0, false).Image(75, 75, nil)
 	for range b.N {
-		castShadow(img, rgb{138, 182, 255}, 4, 4, 0.21)
+		out := image.NewRGBA(img.Rect)
+		shadowOnto(out, img, rgb{138, 182, 255}, 4, 4, 0.21)
+		over(out, img)
 	}
 }
