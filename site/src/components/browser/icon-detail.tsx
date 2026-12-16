@@ -378,7 +378,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
         {meta.new && (
           <section className="space-y-2">
             <p className="flex items-start gap-2 text-caption text-muted-foreground">
-              <span className="mt-px shrink-0 rounded-pill bg-brand px-1.5 text-[10px] leading-4 font-semibold text-white">{tr("New", "新")}</span>
+              <span className="shrink-0 rounded-pill bg-brand px-1.5 text-[10px] leading-4 font-semibold text-white">{tr("New", "新")}</span>
               {meta.since
                 ? tr("Added in v{version}. Projects on an earlier version need to update first.", "v{version} 新增，已安装旧版本的项目需要先更新。", { version: meta.since })
                 : tr("Coming in the next release. It can’t be installed from npm yet.", "将在下个版本发布，暂时还不能从 npm 安装。")}
