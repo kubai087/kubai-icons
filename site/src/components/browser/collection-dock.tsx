@@ -15,6 +15,7 @@ import {
   type CollectionFormat, type SavedIcon,
 } from "@/lib/collection";
 import { loadIndex, type IconMeta } from "@/lib/icons";
+import { sound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 import { useTr } from "@/lib/use-locale";
 import { useIcon, useLocalName } from "./icon-tile";
@@ -56,8 +57,10 @@ export function CollectionDock() {
     setBusy(true);
     try {
       const saved = await downloadCollection(items, format);
+      sound("download");
       track("collection_download", { count: saved, format });
     } catch {
+      sound("error");
       toast.error(tr("Download failed", "下载失败"));
     } finally {
       setBusy(false);
@@ -66,6 +69,7 @@ export function CollectionDock() {
   const clear = () => {
     const before = items;
     replaceSaved([]);
+    sound("unsave");
     setOpen(false);
     toast(tr("Collection cleared", "收藏夹已清空"), { action: { label: tr("Undo", "撤销"), onClick: () => replaceSaved(before) } });
   };
@@ -159,7 +163,7 @@ function SavedTile({ item, meta }: { item: SavedIcon; meta: IconMeta }) {
       {icon ? <IconImage icon={icon} size={28} color={item.color} variant={item.variant} badgeColor={item.badge} /> : null}
       <button
         type="button"
-        onClick={() => removeSaved(item.name)}
+        onClick={() => { removeSaved(item.name); sound("unsave"); }}
         aria-label={tr("Remove {name}", "移除 {name}", { name: local ?? item.name })}
         className="tap absolute top-0.5 end-0.5 grid size-5 place-items-center rounded-control text-muted-foreground transition-opacity hover:text-foreground focus-visible:opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100"
       >

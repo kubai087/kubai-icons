@@ -4,6 +4,7 @@ import { MoonIcon, SunIcon } from "@/components/kit/ui-icons";
 import { Moon, Sun } from "kubai-icons-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import { sound } from "@/lib/sound";
 import { useTr } from "@/lib/use-locale";
 import { cn } from "@/lib/utils";
 
@@ -13,6 +14,7 @@ function useThemeSwitch() {
   const toggle = () => {
     // The theme changes at once; a cross-fade of the whole page only delays it.
     flip();
+    sound(resolvedTheme === "dark" ? "switch-on" : "switch-off");
   };
   return toggle;
 }

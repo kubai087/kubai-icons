@@ -12,6 +12,7 @@ import { absolute } from "@/lib/seo";
 import { AUTHOR, authorName, feedbackUrl, REPO } from "@/lib/site";
 import { LanguageItems, useLanguages } from "./language-switch";
 import { ThemeMenuItem } from "./theme-toggle";
+import { SoundMenuItem } from "./sound-toggle";
 import { useResetAcrossLg } from "@/lib/use-reset-across-lg";
 import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
 import { cn } from "@/lib/utils";
@@ -69,6 +70,7 @@ function HeaderMenuPanel({ className }: { className?: string }) {
             </DropdownMenuItem>
             <DropdownMenuSeparator className="mx-1 my-1.5" />
             <ThemeMenuItem className={ITEM} />
+            <SoundMenuItem className={ITEM} />
             <Collapsible.Root open={languagesOpen} onOpenChange={setLanguagesOpen}>
               {/* The list opens downward and the rows above stay where they are; the panel scrolls once it is full. */}
               <DropdownMenuItem className={ITEM} closeOnClick={false} aria-expanded={languagesOpen} onClick={() => setLanguagesOpen((o) => !o)}>

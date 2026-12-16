@@ -40,6 +40,8 @@ import Play from "kubai-icons-react/line/icons/play";
 import Plus from "kubai-icons-react/line/icons/plus";
 import SunLine from "kubai-icons-react/line/icons/sun";
 import Upload from "kubai-icons-react/line/icons/upload";
+import Volume2 from "kubai-icons-react/line/icons/volume-2";
+import VolumeX from "kubai-icons-react/line/icons/volume-x";
 
 type Variant = "outline" | "fill";
 export type UiIconProps = Omit<SVGProps<SVGSVGElement>, "ref" | "color"> & { size?: number | string; strokeWidth?: number; title?: string };
@@ -112,6 +114,8 @@ export const PlusIcon = moving(Plus, "PlusIcon");
 export const MoonIcon = moving(MoonLine, "MoonIcon");
 export const SunIcon = moving(SunLine, "SunIcon");
 export const UploadIcon = moving(Upload, "UploadIcon");
+export const VolumeIcon = moving(Volume2, "VolumeIcon");
+export const VolumeOffIcon = moving(VolumeX, "VolumeOffIcon");
 
 // Brand marks are drawn as their owners publish them, not redrawn in our line style.
 type MarkProps = Omit<SVGProps<SVGSVGElement>, "ref">;

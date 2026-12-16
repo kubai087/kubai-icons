@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { CheckIcon, CopyIcon } from "@/components/kit/ui-icons";
 import { Button } from "@/components/ui/button";
 import { browserLocale, pick } from "@/lib/i18n";
+import { sound } from "@/lib/sound";
 import { useTr } from "@/lib/use-locale";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +28,7 @@ function copyBySelection(text: string) {
   return ok;
 }
 
-/** Copies text and confirms it in a toast; `quiet` leaves the confirming to the caller. */
+/** Copies text and confirms it with a sound and a toast; `quiet` leaves the toast to the caller. */
 export async function copyText(text: string, { quiet = false }: { quiet?: boolean } = {}) {
   let ok = false;
   try {
@@ -36,6 +37,7 @@ export async function copyText(text: string, { quiet = false }: { quiet?: boolea
   } catch {
     ok = copyBySelection(text);
   }
+  sound(ok ? "copy" : "error");
   if (ok && !quiet) toast.success(pick(browserLocale(), "Copied", "已复制"));
   if (!ok) toast.error(pick(browserLocale(), "Copy failed", "复制失败"));
   return ok;

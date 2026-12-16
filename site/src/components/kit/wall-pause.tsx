@@ -4,6 +4,7 @@
 import { PauseIcon, PlayIcon } from "@/components/kit/ui-icons";
 import { Button } from "@/components/ui/button";
 import { setWallsPaused, useWallsPaused } from "@/lib/wall-motion";
+import { sound } from "@/lib/sound";
 import { useTr } from "@/lib/use-locale";
 import { cn } from "@/lib/utils";
 
@@ -18,7 +19,7 @@ export function WallPause({ className }: { className?: string }) {
       aria-pressed={paused}
       aria-label={label}
       title={label}
-      onClick={() => setWallsPaused(!paused)}
+      onClick={() => { setWallsPaused(!paused); sound(paused ? "switch-on" : "switch-off"); }}
       className={cn("text-muted-foreground hover:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground motion-reduce:hidden pointer-coarse:size-9", className)}
     >
       {paused ? <PlayIcon aria-hidden /> : <PauseIcon aria-hidden />}

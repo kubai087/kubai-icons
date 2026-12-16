@@ -18,6 +18,7 @@ import { FACETS, loadKeywords, localBadgeName, goName, pascal, swiftCase, type I
 import { download, resolvedSvg, svgToPng } from "@/lib/export";
 import { track } from "@/lib/analytics";
 import { burst } from "@/lib/ceremony";
+import { sound } from "@/lib/sound";
 import { REPO, asset } from "@/lib/site";
 import { iconLabel } from "@/lib/seo";
 import { languageOf } from "@/lib/i18n";
@@ -206,7 +207,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
     window.clearTimeout(doneTimer.current);
     setDone(kind);
     doneTimer.current = window.setTimeout(() => setDone(null), DONE_MS);
-    if (kind !== "copy") return;
+    if (kind !== "copy") return sound("download");
     play();
     burst(button, color);
   };

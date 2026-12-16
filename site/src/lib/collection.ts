@@ -6,6 +6,7 @@ import { download, resolvedSvg, svgToPng } from "./export";
 import { loadIcon, loadIndex, peekIcon } from "./icons";
 import { browserLocale, localize } from "./i18n";
 import { asset } from "./site";
+import { sound } from "./sound";
 
 export type SavedIcon = { name: string; color: string; variant: "color" | "soft"; badge?: string };
 
@@ -77,8 +78,15 @@ export function savedIcons() {
 export const useCollection = () => useSyncExternalStore(subscribe, savedIcons, () => EMPTY);
 export const useSaved = (name: string) => useSyncExternalStore(subscribe, () => savedIcons().some((i) => i.name === name), () => false);
 
-export const toggleSaved = (item: SavedIcon) =>
-  change((list) => (list.some((i) => i.name === item.name) ? list.filter((i) => i.name !== item.name) : [...list, item]));
+/** Saves the icon, or takes it out if it is saved, with the sound for either. */
+export function toggleSaved(item: SavedIcon) {
+  let had = false;
+  change((list) => {
+    had = list.some((i) => i.name === item.name);
+    return had ? list.filter((i) => i.name !== item.name) : [...list, item];
+  });
+  sound(had ? "unsave" : "save");
+}
 export const removeSaved = (name: string) => change((list) => list.filter((i) => i.name !== name));
 export const recolorSaved = (pick: (item: SavedIcon) => string) => change((list) => list.map((i) => ({ ...i, color: pick(i) })));
 export const restyleSaved = (variant: SavedIcon["variant"]) => change((list) => list.map((i) => ({ ...i, variant })));

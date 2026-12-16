@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FeedbackLink } from "./feedback-link";
 import { ThemeToggle } from "./theme-toggle";
+import { SoundToggle } from "./sound-toggle";
 import { Logo } from "./logo";
 import { Container } from "./kit/layout";
 import { quietLink } from "./kit/styles";
@@ -74,6 +75,7 @@ export function SiteHeader() {
             <XBrandIcon className="size-4" />
           </AuthorLink>
           <LanguageSwitch className={cn("tap relative hidden size-8 place-items-center rounded-control hover:bg-muted lg:grid", quietLink)} iconOnly />
+          <SoundToggle className="max-lg:hidden" />
           <ThemeToggle className="max-lg:hidden" />
           <GitHubStars className="ms-1 hidden min-[360px]:inline-flex" />
           <HeaderMenu className="ms-1 lg:hidden" />
