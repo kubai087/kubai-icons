@@ -1,4 +1,4 @@
-<p align="center"><img src=".github/assets/logo.png" width="128" alt="" /></p>
+<p align="center"><img src="assets/logo.png" width="128" alt="" /></p>
 
 # Kubai Icons for MyGo
 
@@ -12,7 +12,7 @@ English · [简体中文](README.zh-CN.md)
 
 The 2,901 icons of [Kubai Icons](https://icons.kubai.design/) for [MyGo](https://github.com/egoist/mygo) native UI, moving on hover as they do on the web: a folder opens, an envelope unseals, a calendar turns to the next day. MyGo draws them itself, with no web view.
 
-![Icons playing their hover motion, drawn by MyGo](.github/assets/motion.gif)
+![Icons playing their hover motion, drawn by MyGo](assets/motion.gif)
 
 This is an unofficial port. Kubai Icons is designed by Kubai087; the icons are MIT licensed, and the Kubai name is theirs.
 
@@ -76,7 +76,7 @@ go run github.com/yldm-tech/mygo-kubai-icons/examples/gallery@latest
 
 It starts on the base icons, with each one's badged and slashed versions in its details; a search looks through every version, and the switch shows them all in the grid. Browse by category, search by name (Chinese names too, `all.Entry.Zh`), pick an accent, the soft look and a size, and hover an icon to play it. The icons in view also play on their own, one after another, and choosing one, with a click, a tap or the arrows, plays it once. Click one for a large preview that plays its motion on its own, its Go code with those settings and its badged and slashed versions. It speaks Chinese or English after the system or browser, and holds still where the system asks for less motion. On the site, a link can open an icon or a search: [`?icon=folder-plus`](https://kubai.yldm.ai/?icon=folder-plus), `?q=文件夹`, `?soft`, `?size=48`, `?all` for every version.
 
-![The gallery example](.github/assets/gallery.png)
+![The gallery example](assets/gallery.png)
 
 ## How it works
 

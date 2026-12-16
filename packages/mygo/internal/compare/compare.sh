@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Renders icons at points of their hover motion with upstream's code (through rsvg-convert, which draws SVG filters) and with this port (through MyGo), and lays them side by side in out/sheet.png: upstream on the left, the port on the right, one icon per row.
 #
-#   internal/compare/compare.sh ../kubai-icons folder,bell-x,bookmark 0,0.25,0.5,0.75,1
+#   internal/compare/compare.sh folder,bell-x,bookmark 0,0.25,0.5,0.75,1
 #
 # Needs node, rsvg-convert and ImageMagick.
 set -euo pipefail
-upstream=$1 icons=$2 points=${3:-0,0.25,0.5,0.75,1}
+icons=$1 points=${2:-0,0.25,0.5,0.75,1}
 cd "$(dirname "$0")/../.."
+upstream=$PWD/../..
 rm -rf out && mkdir -p out
 timeout 300 node internal/compare/reference.mjs --upstream "$upstream" --out out/ref "$icons" "$points"
 for f in out/ref/*.svg; do rsvg-convert -w 96 -h 96 "$f" -o "${f%.svg}.png"; done

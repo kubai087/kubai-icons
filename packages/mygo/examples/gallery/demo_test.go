@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/egoist/mygo/ui"
-	"github.com/yldm-tech/mygo-kubai-icons/all"
+	"github.com/kubai087/kubai-icons/packages/mygo/all"
 )
 
 // previewPixels returns the pixels of the large preview, the stage above its hint.

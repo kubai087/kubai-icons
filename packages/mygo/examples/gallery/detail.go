@@ -5,8 +5,8 @@ import (
 	"strings"
 
 	"github.com/egoist/mygo/ui"
-	"github.com/yldm-tech/mygo-kubai-icons/all"
-	"github.com/yldm-tech/mygo-kubai-icons/kubai"
+	"github.com/kubai087/kubai-icons/packages/mygo/all"
+	"github.com/kubai087/kubai-icons/packages/mygo/kubai"
 )
 
 // detail shows the chosen icon: large, its names, the Go code that shows it as the toolbar sets it, and the other versions of its base icon.

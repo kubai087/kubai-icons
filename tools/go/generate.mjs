@@ -1,10 +1,14 @@
-// Generates the Go icon data of this module from a checkout of kubai087/kubai-icons.
+// Generates the icon data of the Go packages, packages/mygo and packages/nsgo, from the icons in this repository.
 //
-//   node gen/generate.mjs --upstream ../kubai-icons [--only folder,abacus] [--check]
+//   node tools/go/generate.mjs [--target mygo|nsgo] [--only folder,abacus] [--check]
 //
-// Each icon is rendered by upstream's own renderInner() at keyframes along its hover motion, so the geometry every icon's draw() computes is reproduced exactly at those keyframes. Keyframes are placed adaptively: an interval is split until straight interpolation of its numbers stays within TOL canvas units of what draw() gives. The Go runtime interpolates between them, fills in the colours and hands the markup to MyGo's SVG renderer.
+// Written by houko (小莫) for Kubai Icons for MyGo (github.com/yldm-tech/mygo-kubai-icons, MIT) and moved here with the package.
 //
-// MyGo does not draw SVG filters, so the markup leaves them out: the Go side casts the drop shadow itself from the icon's silhouette, and the inner highlight is left out.
+// Each icon is rendered by the library's own renderInner() at keyframes along its hover motion, so the geometry every icon's draw() computes is reproduced exactly at those keyframes. Keyframes are placed adaptively: an interval is split until straight interpolation of its numbers stays within TOL canvas units of what draw() gives. The Go runtime interpolates between them, fills in the colours and hands the markup to the toolkit's SVG renderer.
+//
+// Neither MyGo nor NSGo draws SVG filters, so the markup leaves them out: the Go side casts the drop shadow itself, from the icon's silhouette in MyGo and with the canvas's shadow in NSGo, and the inner highlight is left out. MyGo does not draw SVG text either, so for MyGo each <text> becomes glyph outlines from glyphs.json; NSGo draws text with the platform's text engine and keeps it.
+//
+// The framework-free part of the runtime, tools/go/shared, is copied into each package as *_gen.go files.
 
 import fs from 'node:fs';
 import zlib from 'node:zlib';
@@ -21,21 +25,23 @@ const opt = (name, fallback) => {
   const i = args.indexOf(`--${name}`);
   return i >= 0 ? args[i + 1] : fallback;
 };
-const upstream = path.resolve(opt('upstream', '../kubai-icons'));
-const outDir = path.resolve(opt('out', path.join(path.dirname(new URL(import.meta.url).pathname), '..')));
+const here = path.dirname(new URL(import.meta.url).pathname);
+const upstream = path.resolve(opt('upstream', path.join(here, '../..')));
 const only = opt('only') ? new Set(opt('only').split(',')) : null;
 const check = args.includes('--check');
+
+// The packages generated into: each a Go module in packages/, and how it draws text.
+const TARGETS = {
+  mygo: { dir: path.join(upstream, 'packages/mygo'), module: 'github.com/kubai087/kubai-icons/packages/mygo', glyphText: true },
+  nsgo: { dir: path.join(upstream, 'packages/nsgo'), module: 'github.com/kubai087/kubai-icons/packages/nsgo', glyphText: false }
+};
+const targetNames = opt('target') ? [opt('target')] : Object.keys(TARGETS);
+for (const t of targetNames) if (!TARGETS[t]) throw new Error(`unknown --target ${t}: ${Object.keys(TARGETS).join(' or ')}`);
 
 const load = async (rel) => (await import(pathToFileURL(path.join(upstream, rel)).href));
 const { renderInner, parse, serialize } = await load('packages/core/src/render.js');
 const { withBadge, withSlash, BADGE_TONE } = await load('packages/core/src/compose.js');
 const pkg = JSON.parse(fs.readFileSync(path.join(upstream, 'packages/core/package.json'), 'utf8'));
-const pinned = JSON.parse(fs.readFileSync(new URL('./upstream.json', import.meta.url), 'utf8'));
-if (pinned.tag !== `kubai-icons@${pkg.version}`) {
-  const msg = `${upstream} holds kubai-icons ${pkg.version}, but gen/upstream.json pins ${pinned.tag}`;
-  if (check) throw new Error(msg);
-  console.warn(`${msg}: update gen/upstream.json to the release generated from.`);
-}
 const categories = JSON.parse(fs.readFileSync(path.join(upstream, 'icons/categories.json'), 'utf8'));
 
 // ---------- The icon list: bases, then each base's badged and slashed composites ----------
@@ -63,7 +69,7 @@ for (const base of bases) {
 const walk = (node, fn) => {
   for (const c of node.children) if (typeof c !== 'string') { fn(c); walk(c, fn); }
 };
-// MyGo does not draw SVG text: each <text> becomes a path of glyph outlines from gen/glyphs.json, in its place and with its other attributes.
+// MyGo does not draw SVG text: each <text> becomes a path of glyph outlines from glyphs.json, in its place and with its other attributes.
 const glyphs = JSON.parse(fs.readFileSync(new URL('./glyphs.json', import.meta.url), 'utf8'));
 const TEXT_ONLY = new Set(['x', 'y', 'text-anchor', 'font-size', 'font-weight', 'font-family']);
 function textToPath(node) {
@@ -96,14 +102,17 @@ function textToPath(node) {
 }
 const f3 = (n) => +n.toFixed(3);
 
+// glyphText says whether text becomes glyph outlines (MyGo) or stays text (NSGo); it is set for each target before its icons are built.
+let glyphText = true;
+
 function frame(def, v, active, out) {
   globalThis[PHASE] = out ? { out: true, e: 1 - v } : { out: false, e: v };
   try {
     const rendered = parse(renderInner(def, { k: 'K', progress: v, state: active ? { active: true } : {}, paint: 'template', names: false }));
-    textToPath(rendered);
+    if (glyphText) textToPath(rendered);
     walk(rendered, (el) => {
       el.removeAttribute('filter');
-      el.removeAttribute('font-family');
+      if (glyphText) el.removeAttribute('font-family');
       if (el.tag === 'defs') el.children = el.children.filter((d) => typeof d === 'string' || d.tag !== 'filter');
     });
     return rendered.children.map(serialize).join('');
@@ -266,59 +275,70 @@ const goBlob = (buf) => {
   return '`\n' + lines.join('\n') + '`';
 };
 
-// ---------- Families: a base icon and its composites share one compressed blob ----------
-const families = new Map();
-const names = new Map();
-const index = [];
-let keyframes = 0, raw = 0, packed = 0;
-const started = Date.now();
-for (const ic of icons) {
-  const { def, base } = ic;
-  if (only && !only.has(def.name) && !only.has(base.name)) continue;
-  const go = goName(def.name);
-  if (names.has(go)) throw new Error(`Go name ${go} of ${def.name} collides with ${names.get(go)}`);
-  names.set(go, def.name);
-  const data = build(ic);
-  keyframes += data.tracks.reduce((s, t) => s + t.keys.length, 0);
-  if (!families.has(base.name)) families.set(base.name, { base, members: [] });
-  families.get(base.name).members.push({ ic, go, data });
-  const zh = ic.badge ? `${base.zh}·${ic.badge.zh}` : base.zh;
-  index.push({ name: def.name, go, zh: zh || '', base: base.name, category: base.category });
-}
-
-// The package goes in kubai/: every icon function in icons_gen.go, the release and categories in version_gen.go. The registry goes in all/.
-const pkgDir = path.join(outDir, 'kubai');
-const header = `// Code generated by gen/generate.mjs from kubai-icons ${pkg.version}; DO NOT EDIT.\n\npackage kubai\n\n`;
-const chunks = [];
-for (const [name, fam] of families) {
-  const fv = 'f' + goName(name);
-  const json = JSON.stringify(Object.fromEntries(fam.members.map(({ ic, data }) => [ic.def.name, { tone: ic.def.tone || '', tap: Boolean(ic.base.tap), templates: data.templates, tracks: data.tracks }])));
-  const blob = zlib.deflateRawSync(Buffer.from(json), { level: 9 });
-  raw += json.length;
-  packed += blob.length;
-  let src = '';
-  for (const { ic, go } of fam.members) {
-    const label = ic.badge ? `${name} icon with ${ic.badge === slash ? 'a slash across it' : `the ${ic.badge.name} badge`}` : `${name} icon`;
-    src += `// ${go} is the ${label}: "${ic.def.name}", in the ${fam.base.category} category.${fam.base.tap ? ' A click toggles it; see Options.Active.' : ''}\nfunc ${go}() *Icon {\n\treturn ${fv}.icon(${fv}Data, ${JSON.stringify(ic.def.name)})\n}\n\n`;
+function generate(target) {
+  const { dir: outDir, module } = TARGETS[target];
+  glyphText = TARGETS[target].glyphText;
+  // ---------- Families: a base icon and its composites share one compressed blob ----------
+  const families = new Map();
+  const names = new Map();
+  const index = [];
+  let keyframes = 0, raw = 0, packed = 0;
+  const started = Date.now();
+  for (const ic of icons) {
+    const { def, base } = ic;
+    if (only && !only.has(def.name) && !only.has(base.name)) continue;
+    const go = goName(def.name);
+    if (names.has(go)) throw new Error(`Go name ${go} of ${def.name} collides with ${names.get(go)}`);
+    names.set(go, def.name);
+    const data = build(ic);
+    keyframes += data.tracks.reduce((s, t) => s + t.keys.length, 0);
+    if (!families.has(base.name)) families.set(base.name, { base, members: [] });
+    families.get(base.name).members.push({ ic, go, data });
+    const zh = ic.badge ? `${base.zh}·${ic.badge.zh}` : base.zh;
+    index.push({ name: def.name, go, zh: zh || '', base: base.name, category: base.category });
   }
-  src += `var ${fv} family\n\nconst ${fv}Data = ${goBlob(blob)}\n`;
-  chunks.push(src);
+
+  // The package goes in kubai/: every icon function in icons_gen.go, the release and categories in version_gen.go. The registry goes in all/.
+  const pkgDir = path.join(outDir, 'kubai');
+  const header = `// Code generated by tools/go/generate.mjs from kubai-icons ${pkg.version}; DO NOT EDIT.\n\npackage kubai\n\n`;
+  const chunks = [];
+  for (const [name, fam] of families) {
+    const fv = 'f' + goName(name);
+    const json = JSON.stringify(Object.fromEntries(fam.members.map(({ ic, data }) => [ic.def.name, { tone: ic.def.tone || '', tap: Boolean(ic.base.tap), templates: data.templates, tracks: data.tracks }])));
+    const blob = zlib.deflateRawSync(Buffer.from(json), { level: 9 });
+    raw += json.length;
+    packed += blob.length;
+    let src = '';
+    for (const { ic, go } of fam.members) {
+      const label = ic.badge ? `${name} icon with ${ic.badge === slash ? 'a slash across it' : `the ${ic.badge.name} badge`}` : `${name} icon`;
+      src += `// ${go} is the ${label}: "${ic.def.name}", in the ${fam.base.category} category.${fam.base.tap ? ' A click toggles it; see Options.Active.' : ''}\nfunc ${go}() *Icon {\n\treturn ${fv}.icon(${fv}Data, ${JSON.stringify(ic.def.name)})\n}\n\n`;
+    }
+    src += `var ${fv} family\n\nconst ${fv}Data = ${goBlob(blob)}\n`;
+    chunks.push(src);
+  }
+
+  const want = new Map();
+  want.set(path.join(pkgDir, 'icons_gen.go'), header + chunks.join('\n'));
+  const cats = Array.isArray(categories) ? categories : Object.keys(categories);
+  const catalog = header + `// Version is the kubai-icons release the icons were generated from.\nconst Version = ${JSON.stringify(pkg.version)}\n\n// Count is the number of icons, composites included.\nconst Count = ${index.length}\n\n// Categories lists the categories icons belong to, in upstream's order.\nvar Categories = []string{${cats.map((c) => JSON.stringify(typeof c === 'string' ? c : c.id)).join(', ')}}\n`;
+  if (!only) want.set(path.join(pkgDir, 'version_gen.go'), catalog);
+  const registry = `// Code generated by tools/go/generate.mjs from kubai-icons ${pkg.version}; DO NOT EDIT.\n\n// Package all lists every icon, for galleries and pickers that look icons up by name. Importing it keeps every icon in the executable; a program that names its icons should call their functions in package kubai instead.\npackage all\n\nimport "${module}/kubai"\n\n// An Entry is one icon: its upstream name, the name of its function in package kubai, upstream's Simplified Chinese name, the base icon it composes (its own name for a base icon), its category and the function.\ntype Entry struct {\n\tName     string\n\tGoName   string\n\tZh       string\n\tBase     string\n\tCategory string\n\tIcon     func() *kubai.Icon\n}\n\n// A Category is a group of icons: its id, as Entry.Category holds it, and its name in English and Simplified Chinese.\ntype Category struct {\n\tID string\n\tEn string\n\tZh string\n}\n\n// Categories lists the categories in upstream's order.\nvar Categories = []Category{\n${cats.map((c) => `\t{${JSON.stringify(c.id)}, ${JSON.stringify(c.en)}, ${JSON.stringify(c.zh)}},\n`).join('')}}\n\n// Entries lists every icon, bases in name order, each followed by its composites.\nvar Entries = []Entry{\n${index.map((e) => `\t{${JSON.stringify(e.name)}, ${JSON.stringify(e.go)}, ${JSON.stringify(e.zh)}, ${JSON.stringify(e.base)}, ${JSON.stringify(e.category)}, kubai.${e.go}},\n`).join('')}}\n`;
+  if (!only) want.set(path.join(outDir, 'all', 'all_gen.go'), registry);
+  // The framework-free runtime, copied in so that each module stands alone.
+  for (const f of fs.readdirSync(path.join(here, 'shared')).filter((n) => n.endsWith('.go')).sort()) {
+    const src = fs.readFileSync(path.join(here, 'shared', f), 'utf8');
+    want.set(path.join(pkgDir, f.replace(/\.go$/, '_gen.go')), `// Code generated by tools/go/generate.mjs from tools/go/shared/${f}; DO NOT EDIT.\n\n${src}`);
+  }
+
+  if (check) {
+    const stale = [];
+    for (const [file, src] of want) if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== src) stale.push(path.relative(upstream, file));
+    if (stale.length) { console.error(`Generated files are stale; run node tools/go/generate.mjs:\n  ${stale.join('\n  ')}`); process.exitCode = 1; return; }
+    console.log(`${target}: ${want.size} generated files are up to date.`);
+  } else {
+    for (const [file, src] of want) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, src); }
+    console.log(`${target}: ${index.length} icons in ${families.size} families, ${keyframes} keyframes, ${(raw / 1e6).toFixed(1)} MB of data packed into ${(packed / 1e6).toFixed(2)} MB, in ${((Date.now() - started) / 1000).toFixed(1)}s.`);
+  }
 }
 
-const want = new Map();
-want.set(path.join(pkgDir, 'icons_gen.go'), header + chunks.join('\n'));
-const cats = Array.isArray(categories) ? categories : Object.keys(categories);
-const catalog = header + `// Version is the kubai-icons release the icons were generated from.\nconst Version = ${JSON.stringify(pkg.version)}\n\n// Count is the number of icons, composites included.\nconst Count = ${index.length}\n\n// Categories lists the categories icons belong to, in upstream's order.\nvar Categories = []string{${cats.map((c) => JSON.stringify(typeof c === 'string' ? c : c.id)).join(', ')}}\n`;
-if (!only) want.set(path.join(pkgDir, 'version_gen.go'), catalog);
-const registry = `// Code generated by gen/generate.mjs from kubai-icons ${pkg.version}; DO NOT EDIT.\n\n// Package all lists every icon, for galleries and pickers that look icons up by name. Importing it keeps every icon in the executable; a program that names its icons should call their functions in package kubai instead.\npackage all\n\nimport "github.com/yldm-tech/mygo-kubai-icons/kubai"\n\n// An Entry is one icon: its upstream name, the name of its function in package kubai, upstream's Simplified Chinese name, the base icon it composes (its own name for a base icon), its category and the function.\ntype Entry struct {\n\tName     string\n\tGoName   string\n\tZh       string\n\tBase     string\n\tCategory string\n\tIcon     func() *kubai.Icon\n}\n\n// A Category is a group of icons: its id, as Entry.Category holds it, and its name in English and Simplified Chinese.\ntype Category struct {\n\tID string\n\tEn string\n\tZh string\n}\n\n// Categories lists the categories in upstream's order.\nvar Categories = []Category{\n${cats.map((c) => `\t{${JSON.stringify(c.id)}, ${JSON.stringify(c.en)}, ${JSON.stringify(c.zh)}},\n`).join('')}}\n\n// Entries lists every icon, bases in name order, each followed by its composites.\nvar Entries = []Entry{\n${index.map((e) => `\t{${JSON.stringify(e.name)}, ${JSON.stringify(e.go)}, ${JSON.stringify(e.zh)}, ${JSON.stringify(e.base)}, ${JSON.stringify(e.category)}, kubai.${e.go}},\n`).join('')}}\n`;
-if (!only) want.set(path.join(outDir, 'all', 'all_gen.go'), registry);
-
-if (check) {
-  const stale = [];
-  for (const [file, src] of want) if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== src) stale.push(path.relative(outDir, file));
-  if (stale.length) { console.error(`Generated files are stale:\n  ${stale.join('\n  ')}`); process.exit(1); }
-  console.log(`${want.size} generated files are up to date.`);
-} else {
-  for (const [file, src] of want) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, src); }
-  console.log(`${index.length} icons in ${families.size} families, ${keyframes} keyframes, ${(raw / 1e6).toFixed(1)} MB of data packed into ${(packed / 1e6).toFixed(2)} MB, in ${((Date.now() - started) / 1000).toFixed(1)}s.`);
-}
+for (const t of targetNames) generate(t);

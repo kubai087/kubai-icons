@@ -11,8 +11,8 @@ import (
 	"testing"
 
 	"github.com/egoist/mygo/ui"
-	"github.com/yldm-tech/mygo-kubai-icons/all"
-	"github.com/yldm-tech/mygo-kubai-icons/kubai"
+	"github.com/kubai087/kubai-icons/packages/mygo/all"
+	"github.com/kubai087/kubai-icons/packages/mygo/kubai"
 )
 
 var (

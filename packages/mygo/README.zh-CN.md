@@ -1,4 +1,4 @@
-<p align="center"><img src=".github/assets/logo.png" width="128" alt="" /></p>
+<p align="center"><img src="assets/logo.png" width="128" alt="" /></p>
 
 # Kubai Icons for MyGo
 
@@ -12,7 +12,7 @@
 
 把 [Kubai Icons](https://icons.kubai.design/) 的 2,901 个图标搬到 [MyGo](https://github.com/egoist/mygo) 原生 UI，悬停时和网页版一样动起来：文件夹打开，信封拆开，日历翻到第二天。全部由 MyGo 自己绘制，不用 WebView。
 
-![MyGo 绘制的图标在播放悬停动画](.github/assets/motion.gif)
+![MyGo 绘制的图标在播放悬停动画](assets/motion.gif)
 
 这是非官方移植。Kubai Icons 由 Kubai087 设计，图标以 MIT 协议发布，Kubai 这个名字归原作者所有。
 
@@ -76,7 +76,7 @@ go run github.com/yldm-tech/mygo-kubai-icons/examples/gallery@latest
 
 默认只显示基础图标，带角标和斜杠的版本在各自的详情里；搜索时包含全部版本，关掉开关可以在网格里显示全部。可以按分类浏览、按名称搜索（也支持中文名，见 `all.Entry.Zh`），选主色、清透风格和尺寸，悬停播放动画。可见的图标还会依次自动播放；用点击、轻点或方向键选中图标时也会播放一次。点击图标可以看自动循环演示的大图、按当前设置生成的 Go 代码，以及它带角标和斜杠的各个版本。界面跟随系统或浏览器语言显示中文或英文；系统要求减少动态效果时，图库不会自动播放。网站支持直达链接：[`?icon=folder-plus`](https://kubai.yldm.ai/?icon=folder-plus) 打开某个图标，`?q=文件夹` 带上搜索词，另有 `?soft`、`?size=48`，`?all` 显示全部版本。
 
-![图库示例](.github/assets/gallery.png)
+![图库示例](assets/gallery.png)
 
 ## 实现原理
 

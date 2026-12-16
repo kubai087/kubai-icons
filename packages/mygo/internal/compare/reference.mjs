@@ -1,6 +1,6 @@
 // Writes upstream's own rendering of icons at points of their hover motion, as standalone SVGs, for comparing this port against (see compare.sh).
 //
-//   node internal/compare/reference.mjs --upstream ../kubai-icons --out out/ref folder,bell-x 0,0.5,1
+//   node internal/compare/reference.mjs --upstream ../.. --out out/ref folder,bell-x 0,0.5,1
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';

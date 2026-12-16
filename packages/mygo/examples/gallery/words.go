@@ -4,7 +4,7 @@ import (
 	"strings"
 
 	"github.com/egoist/mygo/ui"
-	"github.com/yldm-tech/mygo-kubai-icons/all"
+	"github.com/kubai087/kubai-icons/packages/mygo/all"
 )
 
 // words is what the gallery says, in one language.
@@ -26,7 +26,7 @@ type words struct {
 var english = words{
 	title:     "Kubai Icons for MyGo",
 	tagline:   "2,901 icons that move on hover, drawn by MyGo native UI",
-	install:   "go get github.com/yldm-tech/mygo-kubai-icons",
+	install:   "go get github.com/kubai087/kubai-icons/packages/mygo",
 	copy:      "Copy",
 	copied:    "Copied",
 	github:    "GitHub",
@@ -69,7 +69,7 @@ var chinese = words{
 	zh:        true,
 	title:     "Kubai Icons for MyGo",
 	tagline:   "2,901 个悬停会动的图标，由 MyGo 原生 UI 绘制",
-	install:   "go get github.com/yldm-tech/mygo-kubai-icons",
+	install:   "go get github.com/kubai087/kubai-icons/packages/mygo",
 	copy:      "复制",
 	copied:    "已复制",
 	github:    "GitHub",

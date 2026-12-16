@@ -1,4 +1,4 @@
-module github.com/yldm-tech/mygo-kubai-icons
+module github.com/kubai087/kubai-icons/packages/mygo
 
 go 1.27.3
 

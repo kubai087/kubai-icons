@@ -1,4 +1,4 @@
-// Package kubai is Kubai Icons for MyGo native UI: 2,800+ layered, colour-derived icons that move on hover, drawn by MyGo itself.
+// Package kubai is Kubai Icons for MyGo native UI: 3,100+ layered, colour-derived icons that move on hover, drawn by MyGo itself.
 //
 // Each icon is a function returning a shared *Icon; View shows it in a view, animating on hover:
 //
@@ -7,7 +7,7 @@
 //		ui.Text(c, "Documents")
 //	})
 //
-// The icons are generated from kubai087/kubai-icons (MIT) by gen/generate.mjs, which renders every icon with upstream's own code at keyframes along its motion. Unused icons are left out of the executable.
+// The icons are generated from kubai087/kubai-icons (MIT) by tools/go/generate.mjs, which renders every icon with upstream's own code at keyframes along its motion. Unused icons are left out of the executable.
 package kubai
 
 import (
@@ -255,7 +255,7 @@ func (ic *Icon) paint(o Options) paint {
 	case o.BadgeColor != (ui.Color{}):
 		badge = hexOf(o.BadgeColor)
 	}
-	return newPaint(accent, o.Variant, badge)
+	return newPaint(colorRGB(accent), o.Variant == Soft, badge)
 }
 
 func hexOf(c ui.Color) string { return colorRGB(c).hex() }
