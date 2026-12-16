@@ -14,7 +14,7 @@ import { Segmented } from "@/components/kit/segmented";
 import { Glide } from "@/components/kit/glide";
 import { quietLink, tile } from "@/components/kit/styles";
 import { toggleSaved, useSaved } from "@/lib/collection";
-import { FACETS, loadKeywords, localBadgeName, pascal, swiftCase, type IconMeta, type Category, type Keywords } from "@/lib/icons";
+import { FACETS, loadKeywords, localBadgeName, goName, pascal, swiftCase, type IconMeta, type Category, type Keywords } from "@/lib/icons";
 import { download, resolvedSvg, svgToPng } from "@/lib/export";
 import { track } from "@/lib/analytics";
 import { burst } from "@/lib/ceremony";
@@ -55,6 +55,18 @@ const LANG_KEY = "kubai-icons:code";
 const UPDATE_PACKAGE = { react: "kubai-icons-react", vue: "kubai-icons-vue", svelte: "kubai-icons-svelte", solid: "kubai-icons-solid", html: "kubai-icons", js: "kubai-icons" };
 
 /** The Swift package's color argument for a hex color, left out when it is the style's default. */
+/**
+ * A layered icon's code in a Go package, MyGo or NSGo, which have no other style. MyGo's
+ * view takes the window's context, NSGo's returns a node. The default color is left out.
+ */
+function goSnippet(pkg: "mygo" | "nsgo", name: string, color: string, soft: boolean, semantic: boolean) {
+  const hex = color.replace("#", "").toUpperCase();
+  const custom = /^[0-9A-F]{6}$/.test(hex) && hex !== "5393FF";
+  const tint = custom ? (pkg === "mygo" ? `, Color: ui.Hex("#${hex}")` : `, Color: core.RGB(0x${hex})`) : "";
+  const opts = `kubai.Options{Size: 32${tint}${soft ? ", Variant: kubai.Soft" : ""}${semantic ? ", SemanticBadge: true" : ""}}`;
+  return `import "github.com/kubai087/kubai-icons/packages/${pkg}/kubai"\n\nkubai.${goName(name)}().View(${pkg === "mygo" ? "c, " : ""}${opts})`;
+}
+
 function swiftColor(color: string, defaultHex?: string) {
   const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(color);
   if (!m || (defaultHex && color.replace("#", "").toUpperCase() === defaultHex)) return "";
@@ -166,6 +178,8 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
       html: `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" size="32" color="${color}"${variant === "soft" ? ' variant="soft"' : ""}${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
       js: `import { createIcon, ${P} } from "kubai-icons";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}"${variant === "soft" ? ', variant: "soft"' : ""}${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
       swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiIcon(.${swiftCase(meta.name)}, size: 32${swiftColor(color, "5393FF")}${variant === "soft" ? ", variant: .soft" : ""}${mainBc ? ", badge: .semantic" : ""})`,
+      mygo: goSnippet("mygo", meta.name, color, variant === "soft", !!mainBc),
+      nsgo: goSnippet("nsgo", meta.name, color, variant === "soft", !!mainBc),
     };
   }, [meta, P, color, variant, mainBc, duo, line, lineVariant, stroke]);
   // A saved tab with no snippet (an unknown or retired value) shows React instead.
@@ -336,6 +350,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
               <TabsTrigger value="html">HTML</TabsTrigger>
               <TabsTrigger value="js">JS</TabsTrigger>
               <TabsTrigger value="swift">Swift</TabsTrigger>
+              {"mygo" in snippets && <><TabsTrigger value="mygo">MyGo</TabsTrigger><TabsTrigger value="nsgo">NSGo</TabsTrigger></>}
             </TabsList>
             {/* Every snippet reserves its space, so the panel keeps its height across tabs. */}
             <div className="grid">
@@ -359,7 +374,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
                 ? tr("Added in v{version}. Projects on an earlier version need to update first.", "v{version} 新增，已安装旧版本的项目需要先更新。", { version: meta.since })
                 : tr("Coming in the next release. It can’t be installed from npm yet.", "将在下个版本发布，暂时还不能从 npm 安装。")}
             </p>
-            {meta.since && shownLang !== "swift" && <CodeBlock code={`npm i ${UPDATE_PACKAGE[shownLang as keyof typeof UPDATE_PACKAGE] ?? "kubai-icons"}@latest`} onCopy={() => track("install_copy", { icon: meta.name, via: "update" })} />}
+            {meta.since && shownLang !== "swift" && !shownLang.endsWith("go") && <CodeBlock code={`npm i ${UPDATE_PACKAGE[shownLang as keyof typeof UPDATE_PACKAGE] ?? "kubai-icons"}@latest`} onCopy={() => track("install_copy", { icon: meta.name, via: "update" })} />}
           </section>
         )}
 

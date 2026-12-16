@@ -44,8 +44,9 @@ function restyle(c: Collection, style: Exclude<SetStyle, "layered">, has: Set<st
     ...c,
     title: `${w.en} ${lowerFirst(c.title)}`,
     zhTitle: `${w.zh}${/^[A-Za-z]/.test(c.zhTitle) ? " " : ""}${c.zhTitle}`,
-    description: c.description.replace(/^Animated /, `Animated ${w.en.toLowerCase()} `),
-    zhDescription: c.zhDescription.replace("动态", `${w.zh}动态`),
+    // The Go packages have only the layered style.
+    description: c.description.replace(/^Animated /, `Animated ${w.en.toLowerCase()} `).replace(", Go and", " and"),
+    zhDescription: c.zhDescription.replace("动态", `${w.zh}动态`).replace("、Go 组件", " 组件"),
     intro: `${firstSentence(c.intro)} ${w.intro}`,
     zhIntro: `${firstZhSentence(c.zhIntro)}${w.zhIntro}`,
     icons: c.icons.filter((n) => has.has(n)),

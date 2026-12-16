@@ -393,11 +393,11 @@ if (targets.has('site')) {
   for (const ic of icons) if (ic.base) badged.set(ic.base, [...(badged.get(ic.base) || []), ic.name.slice(ic.base.length + 1)]);
   const intro = `# Kubai Icons
 
-> ${icons.length.toLocaleString('en')} animated icons in one consistent style (${bases.length} objects, plus badged and slashed "off" versions), for React, Vue, Svelte, Solid, SwiftUI, plain JavaScript, web components and static SVG. MIT licensed. Current version: ${version}.
+> ${icons.length.toLocaleString('en')} animated icons in one consistent style (${bases.length} objects, plus badged and slashed "off" versions), for React, Vue, Svelte, Solid, SwiftUI, Go (MyGo and NSGo), plain JavaScript, web components and static SVG. MIT licensed. Current version: ${version}.
 
 Each icon moves like the object on hover: a folder opens, an envelope unseals, a lock springs open. Every color derives from one accent through CSS, so icons follow \`currentColor\`.
 
-Icon names are kebab-case (\`folder-plus\`). In the React, Vue, Svelte, Solid and JavaScript packages each icon is exported in PascalCase (\`FolderPlus\`); React, Vue, Svelte and Solid also export it with an \`Icon\` suffix (\`FolderPlusIcon\`). Only names in the icon list exist; do not guess others.
+Icon names are kebab-case (\`folder-plus\`). In the React, Vue, Svelte, Solid and JavaScript packages each icon is exported in PascalCase (\`FolderPlus\`); React, Vue, Svelte and Solid also export it with an \`Icon\` suffix (\`FolderPlusIcon\`). In the Go packages each icon is a function in package \`kubai\` in MixedCaps, with initialisms in capitals (\`kubai.FolderPlus()\`, \`kubai.FilePDF()\`). Only names in the icon list exist; do not guess others.
 
 Every icon, in all three styles, also comes as a Swift package for SwiftUI (iOS, macOS, visionOS, tvOS and watchOS), drawn and animated natively: https://github.com/kubai087/kubai-icons-swift.
 `;

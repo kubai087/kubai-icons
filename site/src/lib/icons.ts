@@ -316,6 +316,20 @@ export function matchedKeyword(ic: Searchable, query: string) {
 
 export const pascal = (s: string) => s.replace(/(^|-)([a-z0-9])/g, (_, __, c: string) => c.toUpperCase());
 
+/** Words the Go packages write in capitals. Kept in step with packages/go/generate.mjs. */
+const GO_INITIALISMS = new Set(["api", "ascii", "cpu", "css", "dns", "eof", "faq", "gps", "gpu", "html", "http", "https", "id", "ip", "json", "pdf", "qr", "ram", "rss", "sql", "ssh", "tcp", "tv", "ui", "uri", "url", "usb", "vpn", "xml", "ai", "nfc", "sms"]);
+
+/** An icon's function in the Go packages: file-pdf → FilePDF, 3d-box → Icon3dBox. */
+export function goName(name: string): string {
+  const parts = name.split("-");
+  let s = "";
+  parts.forEach((p, i) => {
+    if (i && /^\d/.test(p) && /\d$/.test(parts[i - 1])) s += "_";
+    s += GO_INITIALISMS.has(p) ? p.toUpperCase() : p.charAt(0).toUpperCase() + p.slice(1);
+  });
+  return /^\d/.test(s) ? "Icon" + s : s;
+}
+
 /** Words Swift reserves, which an enum case wraps in backticks. Kept in step with tools/swift.mjs. */
 const SWIFT_KEYWORDS = new Set(["associatedtype", "class", "deinit", "enum", "extension", "fileprivate", "func", "import", "init",
   "inout", "internal", "let", "open", "operator", "private", "precedencegroup", "protocol", "public", "rethrows", "static",
