@@ -207,7 +207,7 @@
  "Your files are on the clipboard. Paste them into the Files field on GitHub.": "File Anda ada di clipboard. Tempel ke kolom Files di GitHub",
  "a \"{subject}\" icon": "ikon “{subject}”",
  "a new icon": "ikon baru",
- "agent skill": "Agent Skill",
+ "Agent skill": "Agent Skill",
  "or tap to choose a file": "atau ketuk untuk memilih file",
  "{count} icons": "{count} ikon",
  "{count} imported": "{count} diimpor",
@@ -291,6 +291,5 @@
  "Open-source layered icons with hover motion for React, Vue, Svelte, Solid, SwiftUI, Go, web components and static SVG. Folders open, bells ring and locks unlock.": "Ikon berlapis sumber terbuka dengan gerakan hover untuk React, Vue, Svelte, Solid, SwiftUI, Go, web component, dan SVG statis. Folder terbuka, lonceng berdering, dan gembok terbuka.",
  "Search every Kubai icon by name, change its color and variant, and copy it for React, Vue, Svelte, Solid, SwiftUI, Go or HTML, or download it as SVG or PNG.": "Cari setiap ikon Kubai berdasarkan nama, ubah warna dan variannya, lalu salin untuk React, Vue, Svelte, Solid, SwiftUI, Go, atau HTML, atau unduh sebagai SVG atau PNG.",
  "{count} open-source animated icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "{count} ikon animasi sumber terbuka untuk React, Vue, Svelte, Solid, SwiftUI, Go, dan JavaScript murni, masing-masing dengan gerakan hover sendiri dan tersedia sebagai SVG statis.",
- "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "{count} ikon animasi sumber terbuka kategori {name} untuk React, Vue, Svelte, Solid, SwiftUI, Go, dan JavaScript murni, masing-masing dengan gerakan hover sendiri dan tersedia sebagai SVG statis.",
- "Go package": "Paket Go"
+ "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "{count} ikon animasi sumber terbuka kategori {name} untuk React, Vue, Svelte, Solid, SwiftUI, Go, dan JavaScript murni, masing-masing dengan gerakan hover sendiri dan tersedia sebagai SVG statis."
 }

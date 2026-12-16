@@ -207,7 +207,7 @@
  "Your files are on the clipboard. Paste them into the Files field on GitHub.": "Ihre Dateien liegen in der Zwischenablage. Fügen Sie sie auf GitHub in das Feld „Files“ ein.",
  "a \"{subject}\" icon": "ein Icon „{subject}“",
  "a new icon": "ein neues Icon",
- "agent skill": "Agent-Skill",
+ "Agent skill": "Agent-Skill",
  "or tap to choose a file": "oder tippen, um eine Datei auszuwählen",
  "{count} icons": "{count} Icons",
  "{count} imported": "Importiert: {count}",
@@ -291,6 +291,5 @@
  "Open-source layered icons with hover motion for React, Vue, Svelte, Solid, SwiftUI, Go, web components and static SVG. Folders open, bells ring and locks unlock.": "Open-Source-Icons mit Ebenen und Hover-Bewegung für React, Vue, Svelte, Solid, SwiftUI, Go, Web Components und statisches SVG. Ordner öffnen sich, Glocken läuten, Schlösser entriegeln sich.",
  "Search every Kubai icon by name, change its color and variant, and copy it for React, Vue, Svelte, Solid, SwiftUI, Go or HTML, or download it as SVG or PNG.": "Durchsuchen Sie alle Kubai-Icons nach Namen, ändern Sie Farbe und Variante und kopieren Sie sie für React, Vue, Svelte, Solid, SwiftUI, Go oder HTML oder laden Sie sie als SVG oder PNG herunter.",
  "{count} open-source animated icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "Open-Source-Icons: {count}. Animiert, für React, Vue, Svelte, Solid, SwiftUI, Go und reines JavaScript, jedes mit eigener Hover-Bewegung und als statisches SVG verfügbar.",
- "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "Kategorie {name}, Open-Source-Icons: {count}. Animiert, für React, Vue, Svelte, Solid, SwiftUI, Go und reines JavaScript, jedes mit eigener Hover-Bewegung und als statisches SVG verfügbar.",
- "Go package": "Go-Paket"
+ "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "Kategorie {name}, Open-Source-Icons: {count}. Animiert, für React, Vue, Svelte, Solid, SwiftUI, Go und reines JavaScript, jedes mit eigener Hover-Bewegung und als statisches SVG verfügbar."
 }

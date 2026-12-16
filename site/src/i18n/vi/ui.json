@@ -207,7 +207,7 @@
  "Your files are on the clipboard. Paste them into the Files field on GitHub.": "Tệp đã được sao chép. Hãy dán vào trường Files trên GitHub",
  "a \"{subject}\" icon": "một biểu tượng “{subject}”",
  "a new icon": "một biểu tượng mới",
- "agent skill": "Agent Skill",
+ "Agent skill": "Agent Skill",
  "or tap to choose a file": "hoặc chạm để chọn tệp",
  "{count} icons": "{count} biểu tượng",
  "{count} imported": "Đã nhập {count}",
@@ -291,6 +291,5 @@
  "Open-source layered icons with hover motion for React, Vue, Svelte, Solid, SwiftUI, Go, web components and static SVG. Folders open, bells ring and locks unlock.": "Biểu tượng nhiều lớp mã nguồn mở có chuyển động khi rê chuột, dùng cho React, Vue, Svelte, Solid, SwiftUI, Go, web component và SVG tĩnh. Thư mục mở, chuông reo, khóa mở.",
  "Search every Kubai icon by name, change its color and variant, and copy it for React, Vue, Svelte, Solid, SwiftUI, Go or HTML, or download it as SVG or PNG.": "Tìm mọi biểu tượng Kubai theo tên, đổi màu và kiểu, sao chép cho React, Vue, Svelte, Solid, SwiftUI, Go hoặc HTML, hoặc tải về dưới dạng SVG hoặc PNG.",
  "{count} open-source animated icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "{count} biểu tượng động mã nguồn mở cho React, Vue, Svelte, Solid, SwiftUI, Go và JavaScript thuần, mỗi biểu tượng có chuyển động riêng khi rê chuột và có sẵn dưới dạng SVG tĩnh.",
- "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "{count} biểu tượng động mã nguồn mở thuộc danh mục “{name}” cho React, Vue, Svelte, Solid, SwiftUI, Go và JavaScript thuần, mỗi biểu tượng có chuyển động riêng khi rê chuột và có sẵn dưới dạng SVG tĩnh.",
- "Go package": "Gói Go"
+ "{count} open-source animated {lower} icons for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript, each with its own hover motion and available as static SVG.": "{count} biểu tượng động mã nguồn mở thuộc danh mục “{name}” cho React, Vue, Svelte, Solid, SwiftUI, Go và JavaScript thuần, mỗi biểu tượng có chuyển động riêng khi rê chuột và có sẵn dưới dạng SVG tĩnh."
 }

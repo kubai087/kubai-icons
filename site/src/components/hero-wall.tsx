@@ -127,14 +127,15 @@ export function HeroWall() {
 
   return (
     <div className="flex w-full flex-col gap-3">
-      <div className="rise-in flex items-center justify-end gap-2 [--i:1]">
-        <WallPause />
+      {/* The style switch sits at the edge the wall lines up with: the start in one column, the end beside the text. */}
+      <div className="rise-in flex items-center gap-2 lg:flex-row-reverse [--i:1]">
         <Segmented
           value={style}
           onChange={setStyle}
           label={tr("Style", "风格")}
           options={STYLE_OPTIONS.map((o) => ({ value: o.value, label: tr(o.en, o.zh) }))}
         />
+        <WallPause />
       </div>
       <div ref={ref} className="grid w-full grid-cols-5 gap-tiles">
         {WALL.map((Icon, i) => {
