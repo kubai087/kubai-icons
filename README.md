@@ -126,6 +126,7 @@ Ask for "line", "outline" or "stroke" icons, icons in the manner of SF Symbols, 
 | [`kubai-icons`](packages/core) | Any page: a framework-free API and the `<kubai-icon>` web component |
 | [`kubai-icons-static`](packages/static) | Standalone SVG files for `<img>`, design tools and CDNs (for Apple apps, use the Swift package below) |
 | [`KubaiIcons`](packages/swift) (Swift Package) | SwiftUI on iOS, macOS, visionOS, tvOS and watchOS: every style, drawn and animated natively |
+| [Kubai Icons for MyGo](https://github.com/yldm-tech/mygo-kubai-icons) (Go module, by [@houko](https://github.com/houko)) | [MyGo](https://github.com/egoist/mygo) native UI: the icons and their hover motion, drawn by MyGo with no web view |
 
 ```bash
 npm i kubai-icons-react
@@ -334,8 +335,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT
 
 ## Contributors
 
+Special thanks to [@houko](https://github.com/houko) (小莫) for [Kubai Icons for MyGo](https://github.com/yldm-tech/mygo-kubai-icons), the first port of the icons to Go. Its generator renders every icon with this library's own code at keyframes along its motion, so that a Go app draws the icons and their hover motion natively, as close to the web as a native toolkit allows.
+
 Thanks to everyone who has contributed code:
 
+- [@houko](https://github.com/houko): Kubai Icons for MyGo, the Go port for MyGo native UI ([yldm-tech/mygo-kubai-icons](https://github.com/yldm-tech/mygo-kubai-icons))
 - [@Innei](https://github.com/Innei): `trigger="auto"`, which plays an icon from the button or link around it ([#211](https://github.com/kubai087/kubai-icons/pull/211))
 - [@smile-alive](https://github.com/smile-alive): the Svelte and Solid packages, `kubai-icons-svelte` and `kubai-icons-solid` ([#172](https://github.com/kubai087/kubai-icons/pull/172), [#170](https://github.com/kubai087/kubai-icons/pull/170))
 - [@douxc](https://github.com/douxc): the rotation center of two line icons ([#154](https://github.com/kubai087/kubai-icons/pull/154))

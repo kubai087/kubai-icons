@@ -34,8 +34,10 @@ npm test`} />
       <div className="my-5 space-y-5">
           <p><code>tools/check.mjs</code> 会生成对比图，也就是把你的图标和 <code>--with</code> 列出的现有图标并排展示的预览图。请将对比图附在 PR 中。CI 会重新渲染改动过的图标并运行测试，维护者则审核图标与整套图标是否协调。</p>
           <h2>贡献者</h2>
+          <p>特别感谢 <a href="https://github.com/houko">@houko</a>（小莫）开发的 <a href="https://github.com/yldm-tech/mygo-kubai-icons">Kubai Icons for MyGo</a>，这是图标的第一个 Go 移植。它的生成器用本库自己的代码，沿动效逐个关键帧渲染每个图标，让 Go 应用能原生绘制图标和悬停动效。</p>
           <p>感谢所有贡献过代码的人：</p>
           <ul>
+            <li><a href="https://github.com/houko">@houko</a>：Kubai Icons for MyGo，面向 MyGo 原生界面的 Go 移植（<a href="https://github.com/yldm-tech/mygo-kubai-icons">yldm-tech/mygo-kubai-icons</a>）</li>
             <li><a href="https://github.com/smile-alive">@smile-alive</a>：Svelte 软件包（<a href="https://github.com/kubai087/kubai-icons/pull/172">#172</a>）</li>
             <li><a href="https://github.com/douxc">@douxc</a>：两个线性图标的旋转中心（<a href="https://github.com/kubai087/kubai-icons/pull/154">#154</a>）</li>
             <li><a href="https://github.com/GptsApp">@GptsApp</a>：Skill 脚本在 Windows 上查找 Chrome（<a href="https://github.com/kubai087/kubai-icons/pull/46">#46</a>）</li>
