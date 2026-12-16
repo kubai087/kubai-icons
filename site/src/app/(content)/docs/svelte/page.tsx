@@ -55,7 +55,7 @@ export default function Page() {
   <Trash size={18} trigger="parent" />
   Delete
 </button>`} />
-      <p>To skip the marker, set <code>trigger=&quot;auto&quot;</code>: the icon plays from the closest button, link, tab, menu item or switch around it. See <Link href="/docs/guides/button-hover/#auto">Play from a button</Link> for the icons it leaves still.</p>
+      <p>To skip the marker, set <code>trigger=&quot;auto&quot;</code>: the icon plays from the closest button, link, tab, menu item, switch or listbox option around it. See <Link href="/docs/guides/button-hover/#auto">Play from a button</Link> for the icons it leaves still.</p>
       <h2>Icons by name</h2>
       <p>Append <code>/dynamic</code> to any style path for <code>DynamicIcon</code>. It renders an empty placeholder on the server and loads the icon in the browser.</p>
       <Code lang="svelte" code={`<script>

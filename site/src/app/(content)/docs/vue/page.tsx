@@ -33,7 +33,7 @@ import { Folder, BellOff } from "kubai-icons-vue";
   Delete
 </button>`} />
       <div className="my-5 space-y-5">
-          <p>To skip the marker, set <code>trigger=&quot;auto&quot;</code>: the icon plays from the closest button, link, tab, menu item or switch around it. See <Link href="/docs/guides/button-hover/#auto">Play from a button</Link> for the icons it leaves still.</p>
+          <p>To skip the marker, set <code>trigger=&quot;auto&quot;</code>: the icon plays from the closest button, link, tab, menu item, switch or listbox option around it. See <Link href="/docs/guides/button-hover/#auto">Play from a button</Link> for the icons it leaves still.</p>
           <h2>Icons by name</h2>
           <p>If the icon name is known only at runtime, such as a value from an API, use <code>DynamicIcon</code>. Each icon is still a separate chunk, so the bundle does not include the whole set.</p>
         </div>

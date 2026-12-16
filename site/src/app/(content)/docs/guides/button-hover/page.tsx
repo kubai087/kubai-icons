@@ -75,7 +75,7 @@ export function InviteCard() {
   );
 }`} />
       <h2 id="auto">Let the icon find the control</h2>
-      <p>With <code>trigger=&quot;auto&quot;</code>, you don&apos;t need to mark anything. The icon plays when the closest button, link, tab, menu item or switch around it is hovered or receives keyboard focus. Elements with <code>data-kubai-trigger</code> count too. Wrappers between the icon and the control, such as a <code>&lt;span&gt;</code> that sizes the icon, don&apos;t matter.</p>
+      <p>With <code>trigger=&quot;auto&quot;</code>, you don&apos;t need to mark anything. The icon plays when the closest button, link, tab, menu item, switch or listbox option around it is hovered or receives keyboard focus. Elements with <code>data-kubai-trigger</code> count too. Wrappers between the icon and the control, such as a <code>&lt;span&gt;</code> that sizes the icon, don&apos;t matter.</p>
       <Code lang="tsx" code={`import { Folder, Trash } from "kubai-icons-react";
 
 export function Toolbar() {
@@ -92,7 +92,7 @@ export function Toolbar() {
     </nav>
   );
 }`} />
-      <p>A link counts only with an <code>href</code>. Elements whose <code>role</code> is <code>&quot;button&quot;</code>, <code>&quot;link&quot;</code>, <code>&quot;tab&quot;</code>, <code>&quot;menuitem&quot;</code>, <code>&quot;menuitemradio&quot;</code>, <code>&quot;menuitemcheckbox&quot;</code> or <code>&quot;switch&quot;</code> count as controls too.</p>
+      <p>A link counts only with an <code>href</code>. Elements whose <code>role</code> is <code>&quot;button&quot;</code>, <code>&quot;link&quot;</code>, <code>&quot;tab&quot;</code>, <code>&quot;menuitem&quot;</code>, <code>&quot;menuitemradio&quot;</code>, <code>&quot;menuitemcheckbox&quot;</code>, <code>&quot;switch&quot;</code> or <code>&quot;option&quot;</code> count as controls too.</p>
       <p>These icons stay still with <code>&quot;auto&quot;</code>:</p>
       <ul>
         <li>Icons with no control around them, such as an icon beside a heading, in a status label or inside a text field.</li>

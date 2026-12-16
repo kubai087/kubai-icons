@@ -75,7 +75,7 @@ export function InviteCard() {
   );
 }`} />
       <h2 id="auto">让图标自动找到控件</h2>
-      <p>使用 <code>trigger=&quot;auto&quot;</code> 时，不需要标记任何元素。图标外层最近的按钮、链接、tab、菜单项或开关被悬停或获得键盘焦点时，图标就会播放动效。带有 <code>data-kubai-trigger</code> 的元素同样算作控件。图标和控件之间的包裹元素（例如用来控制图标尺寸的 <code>&lt;span&gt;</code>）不影响查找。</p>
+      <p>使用 <code>trigger=&quot;auto&quot;</code> 时，不需要标记任何元素。图标外层最近的按钮、链接、tab、菜单项、开关或列表选项被悬停或获得键盘焦点时，图标就会播放动效。带有 <code>data-kubai-trigger</code> 的元素同样算作控件。图标和控件之间的包裹元素（例如用来控制图标尺寸的 <code>&lt;span&gt;</code>）不影响查找。</p>
       <Code lang="tsx" code={`import { Folder, Trash } from "kubai-icons-react";
 
 export function Toolbar() {
@@ -92,7 +92,7 @@ export function Toolbar() {
     </nav>
   );
 }`} />
-      <p>链接需要带 <code>href</code> 才算作控件。<code>role</code> 为 <code>&quot;button&quot;</code>、<code>&quot;link&quot;</code>、<code>&quot;tab&quot;</code>、<code>&quot;menuitem&quot;</code>、<code>&quot;menuitemradio&quot;</code>、<code>&quot;menuitemcheckbox&quot;</code> 或 <code>&quot;switch&quot;</code> 的元素也算作控件。</p>
+      <p>链接需要带 <code>href</code> 才算作控件。<code>role</code> 为 <code>&quot;button&quot;</code>、<code>&quot;link&quot;</code>、<code>&quot;tab&quot;</code>、<code>&quot;menuitem&quot;</code>、<code>&quot;menuitemradio&quot;</code>、<code>&quot;menuitemcheckbox&quot;</code>、<code>&quot;switch&quot;</code> 或 <code>&quot;option&quot;</code> 的元素也算作控件。</p>
       <p>使用 <code>&quot;auto&quot;</code> 时，以下图标保持静止：</p>
       <ul>
         <li>外层没有控件的图标，例如标题旁、状态标签中或输入框内的图标。</li>

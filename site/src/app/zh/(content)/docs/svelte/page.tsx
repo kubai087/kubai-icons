@@ -55,7 +55,7 @@ export default function Page() {
   <Trash size={18} trigger="parent" />
   Delete
 </button>`} />
-      <p>不想标记按钮时，可以设置 <code>trigger=&quot;auto&quot;</code>：图标会从外层最近的按钮、链接、tab、菜单项或开关触发。哪些图标会保持静止，见<Link href="/zh/docs/guides/button-hover/#auto">由按钮触发动效</Link>。</p>
+      <p>不想标记按钮时，可以设置 <code>trigger=&quot;auto&quot;</code>：图标会从外层最近的按钮、链接、tab、菜单项、开关或列表选项触发。哪些图标会保持静止，见<Link href="/zh/docs/guides/button-hover/#auto">由按钮触发动效</Link>。</p>
       <h2>按名称使用图标</h2>
       <p>在任意风格路径后添加 <code>/dynamic</code> 即可使用 <code>DynamicIcon</code>。它在服务端渲染一个空的占位元素，到浏览器中才加载图标。</p>
       <Code lang="svelte" code={`<script>

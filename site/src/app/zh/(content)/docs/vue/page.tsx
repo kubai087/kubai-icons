@@ -33,7 +33,7 @@ import { Folder, BellOff } from "kubai-icons-vue";
   Delete
 </button>`} />
       <div className="my-5 space-y-5">
-          <p>不想标记按钮时，可以设置 <code>trigger=&quot;auto&quot;</code>：图标会从外层最近的按钮、链接、tab、菜单项或开关触发。哪些图标会保持静止，见<Link href="/zh/docs/guides/button-hover/#auto">由按钮触发动效</Link>。</p>
+          <p>不想标记按钮时，可以设置 <code>trigger=&quot;auto&quot;</code>：图标会从外层最近的按钮、链接、tab、菜单项、开关或列表选项触发。哪些图标会保持静止，见<Link href="/zh/docs/guides/button-hover/#auto">由按钮触发动效</Link>。</p>
           <h2>按名称使用图标</h2>
           <p>如果图标名称要到运行时才能确定，例如来自 API 的值，请使用 <code>DynamicIcon</code>。每个图标仍然是独立的 chunk，打包结果不会包含整套图标。</p>
         </div>

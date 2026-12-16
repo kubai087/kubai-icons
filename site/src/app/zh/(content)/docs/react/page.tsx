@@ -33,7 +33,7 @@ export function Example() {
               <tr><td><code>color</code></td><td>currentColor</td><td>主色，所有渐变、轮廓和内部图形都由它派生。详见<Link href="/zh/docs/customize/">自定义</Link>。</td></tr>
               <tr><td><code>variant</code></td><td>继承上级设置，否则为 &quot;color&quot;</td><td><code>&quot;soft&quot;</code> 使用更浅的填充色和更深的轮廓，并以深色绘制原本白色的内部图形。</td></tr>
               <tr><td><code>badgeColor</code></td><td>深灰色</td><td>角标圆底的颜色：可以是任意 CSS 颜色，也可以设为 <code>&quot;semantic&quot;</code>，为每个角标匹配合适的颜色，例如添加用绿色、移除用红色、警告用琥珀色。</td></tr>
-              <tr><td><code>trigger</code></td><td>&quot;hover&quot;</td><td><code>&quot;hover&quot;</code> 在悬停于图标或图标获得键盘焦点时播放动效。<code>&quot;parent&quot;</code> 的行为相同，但作用于最近的带有 <code>data-kubai-trigger</code> 的祖先元素；如果没有这样的祖先元素，则作用于直接父元素。<code>&quot;auto&quot;</code> 的行为也相同，但作用于最近的按钮、链接、tab、菜单项、开关或带有 <code>data-kubai-trigger</code> 的元素；不在这类元素中的图标、位于 <code>data-kubai-still</code> 内的图标，以及勾选、箭头、加载等表示状态的图标保持静止（见<Link href="/zh/docs/guides/button-hover/#auto">由按钮触发动效</Link>）。<code>&quot;none&quot;</code> 不添加事件监听，只有 <code>hover</code> prop 能播放动效。</td></tr>
+              <tr><td><code>trigger</code></td><td>&quot;hover&quot;</td><td><code>&quot;hover&quot;</code> 在悬停于图标或图标获得键盘焦点时播放动效。<code>&quot;parent&quot;</code> 的行为相同，但作用于最近的带有 <code>data-kubai-trigger</code> 的祖先元素；如果没有这样的祖先元素，则作用于直接父元素。<code>&quot;auto&quot;</code> 的行为也相同，但作用于最近的按钮、链接、tab、菜单项、开关、列表选项或带有 <code>data-kubai-trigger</code> 的元素；不在这类元素中的图标、位于 <code>data-kubai-still</code> 内的图标，以及勾选、箭头、加载等表示状态的图标保持静止（见<Link href="/zh/docs/guides/button-hover/#auto">由按钮触发动效</Link>）。<code>&quot;none&quot;</code> 不添加事件监听，只有 <code>hover</code> prop 能播放动效。</td></tr>
               <tr><td><code>hover</code></td><td>无</td><td><code>true</code> 播放动效，<code>false</code> 反向播放。配合 <code>trigger=&quot;none&quot;</code> 可以完全自行控制。</td></tr>
               <tr><td><code>active</code>, <code>defaultActive</code>, <code>onActiveChange</code></td><td>无</td><td>切换型图标的当前状态。这类图标在点击或点按时切换两种状态，例如 <code>Bookmark</code>。</td></tr>
               <tr><td><code>title</code></td><td>无</td><td>无障碍名称。不设置时，图标为 <code>aria-hidden</code>。详见<Link href="/zh/docs/accessibility/">无障碍</Link>。</td></tr>
@@ -48,7 +48,7 @@ export function Example() {
   Delete
 </button>`} />
       <div className="my-5 space-y-5">
-          <p>不想标记按钮时，可以设置 <code>trigger=&quot;auto&quot;</code>：图标会从外层最近的按钮、链接、tab、菜单项或开关触发。哪些图标会保持静止，见<Link href="/zh/docs/guides/button-hover/#auto">由按钮触发动效</Link>。</p>
+          <p>不想标记按钮时，可以设置 <code>trigger=&quot;auto&quot;</code>：图标会从外层最近的按钮、链接、tab、菜单项、开关或列表选项触发。哪些图标会保持静止，见<Link href="/zh/docs/guides/button-hover/#auto">由按钮触发动效</Link>。</p>
           <h2>按名称使用图标</h2>
           <p>如果图标名称要到运行时才能确定，例如来自 API 的值，请使用 <code>DynamicIcon</code>。每个图标仍然是独立的 chunk，打包结果不会包含整套图标。</p>
         </div>

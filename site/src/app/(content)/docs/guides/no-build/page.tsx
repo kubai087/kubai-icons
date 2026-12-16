@@ -42,7 +42,7 @@ export default function Page() {
   <kubai-icon name="download" size="18" trigger="parent"></kubai-icon>
   Downloads
 </a>`} />
-      <p>To skip the marker, set <code>trigger=&quot;auto&quot;</code>: the icon plays from the closest button, link, tab, menu item or switch around it. See <Link href="/docs/guides/button-hover/#auto">Play from a button</Link> for the icons it leaves still.</p>
+      <p>To skip the marker, set <code>trigger=&quot;auto&quot;</code>: the icon plays from the closest button, link, tab, menu item, switch or listbox option around it. See <Link href="/docs/guides/button-hover/#auto">Play from a button</Link> for the icons it leaves still.</p>
       <h2>WordPress & other CMSs</h2>
       <p>In the WordPress block editor, add a <strong>Custom HTML</strong> block and paste the script tag and the icons into it. If you use icons on many pages, add the script tag once to the site&apos;s header instead, through your theme or a plugin that inserts code into the head, and use only the <code>&lt;kubai-icon&gt;</code> elements in your blocks. The same approach works in any CMS or site builder that accepts custom HTML.</p>
       <Code lang="html" code={`${SCRIPT}
