@@ -88,6 +88,7 @@ jobs:
       line_shards: ${{ steps.diff.outputs.line_shards }}
       line_names: ${{ steps.diff.outputs.line_names }}
       swift: ${{ steps.diff.outputs.swift }}
+      go: ${{ steps.diff.outputs.go }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -100,7 +101,7 @@ jobs:
         run: |
           out() { printf '%s\n' "$@" | tee -a "$GITHUB_OUTPUT"; }
           everything() {
-            out gallery=true duotone=true skill=true swift=true line=all line_names= \
+            out gallery=true duotone=true skill=true swift=true go=true line=all line_names= \
               "line_shards=[$(seq 0 $((SHARDS - 1)) | paste -sd, -)]"
             exit 0
           }
@@ -132,6 +133,8 @@ jobs:
           out "gallery=$gallery" "duotone=$duotone" "skill=$skill"
           # the Swift package: its source, the two-tone icons and motion it draws, its tools
           out "swift=$(has '^(packages/swift/|icons/|badges/|icons-duotone/|icons-line/|packages/core/src/|tools/swift|tools/build\.mjs$|tools/registry\.mjs$)')"
+          # the Go packages: their generator and runtime, their source, and the icons they are generated from
+          out "go=$(has '^(packages/go/|packages/mygo/|packages/nsgo/|icons/|badges/|packages/core/src/)')"
 
   skill:
     name: Skill self-check
@@ -241,19 +244,60 @@ jobs:
         working-directory: packages/swift
         run: xcodebuild -scheme KubaiIcons -destination 'generic/platform=iOS' build -quiet
 
+  # The Go packages for MyGo and NSGo (packages/mygo, packages/nsgo). Their icon data is
+  # generated from the icons here by packages/go/generate.mjs; the copy in git is refreshed by
+  # each release's version pull request, so a pull request that changes icons need not commit
+  # it. This job generates it afresh and tests both packages on it, so an icon the generator
+  # cannot handle, such as text in a character the MyGo glyph table lacks, fails here.
+  go:
+    name: Go packages
+    needs: changes
+    if: needs.changes.outputs.go == 'true'
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: packages/nsgo/go.mod
+          cache-dependency-path: packages/*/go.sum
+      - name: Generate the Go packages from the icons
+        run: node packages/go/generate.mjs
+      - name: gofmt
+        run: test -z "$(gofmt -l packages/go packages/mygo packages/nsgo)" || (gofmt -l packages/go packages/mygo packages/nsgo && exit 1)
+      - name: Test the MyGo package
+        working-directory: packages/mygo
+        run: |
+          go vet ./...
+          go test ./...
+      - name: The MyGo gallery builds for the browser
+        working-directory: packages/mygo
+        run: GOOS=js GOARCH=wasm CGO_ENABLED=0 go build -o /dev/null ./examples/gallery
+      - name: The glyph table is up to date
+        working-directory: packages/mygo
+        run: go run ./gen/glyphs | diff -u ../go/glyphs.json -
+      - name: Test the NSGo package
+        working-directory: packages/nsgo
+        run: |
+          go vet ./...
+          go test ./...
+
   # The status check required by the branch rule. A job skipped after a failed dependency
-  # counts as passing, so this one always runs and reads the results itself. The skill, line
-  # and Swift jobs may be skipped only when the parts they check didn't change.
+  # counts as passing, so this one always runs and reads the results itself. The skill, line,
+  # Swift and Go jobs may be skipped only when the parts they check didn't change.
   check:
     name: check
-    needs: [library, changes, skill, line, swift]
+    needs: [library, changes, skill, line, swift, go]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Require the library, skill, line and Swift jobs to pass
+      - name: Require the library, skill, line, Swift and Go jobs to pass
         run: |
           test "${{ needs.library.result }}" = success
           test "${{ needs.changes.result }}" = success
           if [ "${{ needs.changes.outputs.skill }}" = true ]; then test "${{ needs.skill.result }}" = success; fi
           if [ "${{ needs.changes.outputs.line }}" != none ]; then test "${{ needs.line.result }}" = success; fi
           if [ "${{ needs.changes.outputs.swift }}" = true ]; then test "${{ needs.swift.result }}" = success; fi
+          if [ "${{ needs.changes.outputs.go }}" = true ]; then test "${{ needs.go.result }}" = success; fi
