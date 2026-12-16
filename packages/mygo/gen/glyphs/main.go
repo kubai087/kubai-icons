@@ -1,6 +1,6 @@
-// Command glyphs writes tools/go/glyphs.json, the outlines tools/go/generate.mjs turns the text of a few icons into, since MyGo does not draw SVG text. Latin letters, digits and punctuation come from Go Bold (golang.org/x/image/font/gofont, BSD licensed); 文 and 字, which it lacks, are drawn here in strokes of the same weight.
+// Command glyphs writes packages/go/glyphs.json, the outlines packages/go/generate.mjs turns the text of a few icons into, since MyGo does not draw SVG text. Latin letters, digits and punctuation come from Go Bold (golang.org/x/image/font/gofont, BSD licensed); 文 and 字, which it lacks, are drawn here in strokes of the same weight.
 //
-//	go run ./gen/glyphs > ../../tools/go/glyphs.json
+//	go run ./gen/glyphs > ../go/glyphs.json
 //
 // Each glyph is its advance and its outline as SVG path data, in thousandths of an em, the baseline at y=0 and y growing down.
 package main

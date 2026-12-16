@@ -15,6 +15,10 @@ packages/static/line.json
 packages/static/icons.json
 packages/static/categories.json
 packages/*/LICENSE
+# The Go modules keep their licences in git: Go publishes a module from its directory in the repository.
+!packages/go/LICENSE
+!packages/mygo/LICENSE
+!packages/nsgo/LICENSE
 site/.next/
 site/out/
 site/next-env.d.ts

@@ -11,7 +11,7 @@ import (
 	"sync"
 )
 
-// The generated data. A family is a base icon and its badged and slashed composites, packed into one deflated, base64-encoded JSON blob (gen/generate.mjs): icon name to icon data.
+// The generated data. A family is a base icon and its badged and slashed composites, packed into one deflated, base64-encoded JSON blob (packages/go/generate.mjs): icon name to icon data.
 
 // family decodes its blob the first time one of its icons is asked for. A family no icon function references is left out of the executable by the linker.
 type family struct {

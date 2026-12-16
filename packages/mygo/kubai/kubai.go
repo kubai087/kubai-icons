@@ -7,7 +7,7 @@
 //		ui.Text(c, "Documents")
 //	})
 //
-// The icons are generated from kubai087/kubai-icons (MIT) by tools/go/generate.mjs, which renders every icon with upstream's own code at keyframes along its motion. Unused icons are left out of the executable.
+// The icons are generated from kubai087/kubai-icons (MIT) by packages/go/generate.mjs, which renders every icon with upstream's own code at keyframes along its motion. Unused icons are left out of the executable.
 package kubai
 
 import (
