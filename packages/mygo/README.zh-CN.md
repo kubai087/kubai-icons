@@ -7,11 +7,28 @@
 
 [English](README.md) · 简体中文
 
-把 [Kubai Icons](https://icons.kubai.design/) 的 3,100 多个图标搬到 [MyGo](https://github.com/egoist/mygo) 原生 UI，悬停时和网页版一样动起来：文件夹打开，信封拆开，日历翻到第二天。全部由 MyGo 自己绘制，不用 WebView。
+把 [Kubai Icons](https://icons.kubai.design/) 的 3,100 多个分层图标搬到 [MyGo](https://github.com/egoist/mygo) 原生 UI，悬停时和网页版一样动起来：文件夹打开，信封拆开，日历翻到第二天。全部由 MyGo 自己绘制，不用 WebView。
 
 ![MyGo 绘制的图标在播放悬停动画](assets/motion.gif)
 
 由 [@houko](https://github.com/houko)（小莫）开发，原仓库是 [yldm-tech/mygo-kubai-icons](https://github.com/yldm-tech/mygo-kubai-icons)，是图标的第一个 Go 移植，现已并入 Kubai Icons 主仓库，和 [Kubai Icons for NSGo](../nsgo) 放在一起。见[致谢](#致谢)。
+
+## 线性与双色图标
+
+```go
+import (
+    "github.com/kubai087/kubai-icons/packages/mygo/line"
+    "github.com/kubai087/kubai-icons/packages/mygo/duotone"
+)
+```
+
+```go
+outline := line.Camera().View(c, line.Options{Size: 24})
+filled := line.Camera().View(c, line.Options{Size: 24, Fill: true})
+twoTone := duotone.Camera().View(c, duotone.Options{Size: 24})
+```
+
+两个子包都支持悬停动画。线性图标支持常规线宽（2）的描边和填充两种样式。用 `Color` 设置主色，双色图标的浅色默认由主色生成，也可以用 `Light` 指定。用 `Still: true` 关闭自动悬停，或用 `SVG(options, false)` 获取静态图标。
 
 ## 安装
 

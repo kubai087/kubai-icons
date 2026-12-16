@@ -5,9 +5,28 @@
 
 English · [简体中文](README.zh-CN.md)
 
-The 3,100+ icons of [Kubai Icons](https://icons.kubai.design/) for [NSGo](https://github.com/nsgo-dev/nsgo) native UI, moving on hover as they do on the web: a folder opens, an envelope unseals, a calendar turns to the next day. The platform draws them through NSGo, with no web view, on every target NSGo builds for.
+The 3,100+ layered icons of [Kubai Icons](https://icons.kubai.design/) for [NSGo](https://github.com/nsgo-dev/nsgo) native UI, moving on hover as they do on the web: a folder opens, an envelope unseals, a calendar turns to the next day. The platform draws them through NSGo, with no web view, on every target NSGo builds for.
 
 It shares its generator and the core of its runtime with [Kubai Icons for MyGo](../mygo), written by [@houko](https://github.com/houko).
+
+## Line and Duotone
+
+```go
+import (
+    "github.com/kubai087/kubai-icons/packages/nsgo/line"
+    "github.com/kubai087/kubai-icons/packages/nsgo/duotone"
+)
+```
+
+```go
+outline := line.Camera().View(line.Options{Size: 24})
+filled := line.Camera().View(line.Options{Size: 24, Fill: true})
+twoTone := duotone.Camera().View(duotone.Options{Size: 24})
+```
+
+Both packages animate on hover. Line supports regular weight (stroke width 2) in outline and fill. Set `Color` for the primary color. Duotone derives a lighter tint unless you set `Light`. Use `Still: true` to disable automatic hover or `SVG(options, false)` for a static icon.
+
+NSGo paints mask cutouts with a solid color. Set `Background` to the surface color (default white). On transparent, gradient or image backgrounds these areas may be visible.
 
 ## Install
 

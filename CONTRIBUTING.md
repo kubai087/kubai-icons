@@ -49,6 +49,15 @@ node packages/go/generate.mjs                      # both packages; --target myg
 (cd packages/nsgo && go test ./...)
 ```
 
+For Line and Duotone, edit the shared motion code in `packages/go/flat` and the generator in `packages/go/flat.mjs`. The generated copies live in each module’s `internal/flat` alongside its hand-written `view.go`. To compare animated SVG attributes with the web runtime, reuse the Swift motion reference:
+
+```bash
+node tools/swift-reference.mjs
+export KUBAI_MOTION_REFERENCE="$PWD/packages/swift/.build"
+(cd packages/mygo && go test -count=1 ./internal/flat)
+(cd packages/nsgo && go test -count=1 ./internal/flat)
+```
+
 If an icon uses a character the MyGo glyph table lacks, the generator stops; add the glyph in `packages/mygo/gen/glyphs` and run `go run ./gen/glyphs > ../go/glyphs.json` there. `nsgo test -target macos ./examples/gallery` in `packages/nsgo` runs the NSGo gallery's test on macOS and saves screenshots.
 
 Changes to the Go packages come as pull requests from forks, like any other, and are reviewed before they are merged.

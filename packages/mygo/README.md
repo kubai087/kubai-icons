@@ -7,11 +7,28 @@
 
 English · [简体中文](README.zh-CN.md)
 
-The 3,100+ icons of [Kubai Icons](https://icons.kubai.design/) for [MyGo](https://github.com/egoist/mygo) native UI, moving on hover as they do on the web: a folder opens, an envelope unseals, a calendar turns to the next day. MyGo draws them itself, with no web view.
+The 3,100+ layered icons of [Kubai Icons](https://icons.kubai.design/) for [MyGo](https://github.com/egoist/mygo) native UI, moving on hover as they do on the web: a folder opens, an envelope unseals, a calendar turns to the next day. MyGo draws them itself, with no web view.
 
 ![Icons playing their hover motion, drawn by MyGo](assets/motion.gif)
 
 Written by [@houko](https://github.com/houko) (小莫) as [yldm-tech/mygo-kubai-icons](https://github.com/yldm-tech/mygo-kubai-icons), the first Go port of the icons, and now part of the Kubai Icons repository, next to [Kubai Icons for NSGo](../nsgo). See [Credits](#credits).
+
+## Line and Duotone
+
+```go
+import (
+    "github.com/kubai087/kubai-icons/packages/mygo/line"
+    "github.com/kubai087/kubai-icons/packages/mygo/duotone"
+)
+```
+
+```go
+outline := line.Camera().View(c, line.Options{Size: 24})
+filled := line.Camera().View(c, line.Options{Size: 24, Fill: true})
+twoTone := duotone.Camera().View(c, duotone.Options{Size: 24})
+```
+
+Both packages animate on hover. Line supports regular weight (stroke width 2) in outline and fill. Set `Color` for the primary color. Duotone derives a lighter tint unless you set `Light`. Use `Still: true` to disable automatic hover or `SVG(options, false)` for a static icon.
 
 ## Install
 
