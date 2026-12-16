@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { arcPoints } from './masks.mjs';
+import { arcPoints, subpaths, write, area, bezier } from './masks.mjs';
 
 // Match getBBox for badge pivots, including cubic extrema. Sample arcs finely
 // enough for the thousandth-unit precision used by the web renderer.
@@ -68,43 +68,197 @@ function centre(d) {
   return [xs, ys].map((a) => +((Math.min(...a) + Math.max(...a)) / 2).toFixed(3));
 }
 
-// NSGo ignores SVG masks. Paint their black cutouts in the caller's
-// solid background immediately after the masked group, retaining moving
-// layer tags. This keeps filled symbols and stroke gaps legible.
-function paintCuts(tree) {
-  const cuts = new Map();
+// The length of path data, as getTotalLength() measures it, and its points
+// along the way: curves and arcs are flattened, finely for lengths and to a
+// small fraction of a unit for cut outlines.
+function flatten(sp, fine) {
+  const pts = [];
+  let x = 0,
+    y = 0;
+  for (const [c, ...v] of sp) {
+    if (c === 'M') {
+      [x, y] = v;
+      pts.push([x, y]);
+    } else if (c === 'L') {
+      [x, y] = v;
+      pts.push([x, y]);
+    } else if (c === 'Z') {
+      if (pts.length && (pts[0][0] !== x || pts[0][1] !== y)) pts.push([...pts[0]]);
+      [x, y] = pts[0] || [x, y];
+    } else if (c === 'C' || c === 'Q') {
+      const p = c === 'C' ? [[x, y], [v[0], v[1]], [v[2], v[3]], [v[4], v[5]]] : [[x, y], [v[0], v[1]], [v[2], v[3]]];
+      let hull = 0;
+      for (let i = 1; i < p.length; i++) hull += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
+      const steps = fine ? 256 : Math.min(48, Math.max(4, Math.ceil(hull / 0.25)));
+      for (let t = 1; t <= steps; t++) pts.push(bezier(p, t / steps));
+      [x, y] = p[p.length - 1];
+    } else if (c === 'A') {
+      const r = Math.max(v[0], v[1]);
+      const steps = fine ? 256 : Math.min(64, Math.max(8, Math.ceil(r * 6)));
+      pts.push(...arcPoints(x, y, ...v, steps));
+      [x, y] = [v[5], v[6]];
+    }
+  }
+  const closed = sp.at(-1)?.[0] === 'Z';
+  return { pts, closed };
+}
+function length(pts) {
+  let s = 0;
+  for (let i = 1; i < pts.length; i++) s += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  return s;
+}
+const r3 = (v) => +v.toFixed(3);
+function shapeD(el) {
+  const g = (k) => +(el.getAttribute(k) || 0);
+  switch (el.tag) {
+    case 'path':
+      return el.getAttribute('d');
+    case 'circle': {
+      const [cx, cy, r] = [g('cx'), g('cy'), g('r')];
+      return `M${cx - r} ${cy}A${r} ${r} 0 1 0 ${cx + r} ${cy}A${r} ${r} 0 1 0 ${cx - r} ${cy}Z`;
+    }
+    case 'rect': {
+      const [x, y, w, h] = [g('x'), g('y'), g('width'), g('height')];
+      const rx = Math.min(w / 2, +(el.getAttribute('rx') ?? el.getAttribute('ry') ?? 0)),
+        ry = Math.min(h / 2, +(el.getAttribute('ry') ?? rx));
+      if (!rx) return `M${x} ${y}H${x + w}V${y + h}H${x}Z`;
+      return `M${x + rx} ${y}H${x + w - rx}A${rx} ${ry} 0 0 1 ${x + w} ${y + ry}V${y + h - ry}A${rx} ${ry} 0 0 1 ${x + w - rx} ${y + h}H${x + rx}A${rx} ${ry} 0 0 1 ${x} ${y + h - ry}V${y + ry}A${rx} ${ry} 0 0 1 ${x + rx} ${y}Z`;
+    }
+  }
+  throw Error('Unexpected shape in a mask: ' + el.tag);
+}
+
+// MyGo and NSGo ignore pathLength, so a drawn stroke's dashes are given in
+// its own length. The web restarts the dashes at each subpath, each drawing
+// the same share of the whole length; a stroke-only path is split into one
+// path for each subpath so that every renderer does the same.
+function measureDraws(tree, slotted) {
+  function visit(el, keys) {
+    if (typeof el === 'string') return [el];
+    const layer = el.getAttribute('data-l');
+    if (layer && slotted(layer)) keys = [layer, ...keys];
+    el.children = el.children.flatMap((c) => visit(c, keys));
+    if (el.tag !== 'path' || el.getAttribute('pathLength') !== '1') return [el];
+    const sps = subpaths(el.getAttribute('d'));
+    const total = sps.reduce((s, sp) => s + length(flatten(sp, true).pts), 0);
+    const slot = (node) => node.setAttribute('pathLength', keys.length ? '@d:' + keys.join('|') + ';' + r3(total) : '');
+    if (sps.length < 2 || (el.getAttribute('fill') || 'none') !== 'none') {
+      slot(el);
+      return [el];
+    }
+    return sps.map((sp) => {
+      const node = Object.assign(Object.create(Object.getPrototypeOf(el)), el, { attrs: new Map(el.attrs), children: [] });
+      node.setAttribute('d', write(sp));
+      slot(node);
+      return node;
+    });
+  }
+  tree.children = tree.children.flatMap((c) => visit(c, []));
+}
+
+// NSGo ignores SVG masks. Each mask here is a white cover with black shapes
+// cut out of it; the masked content is drawn inside nested clip paths, one
+// for each cut shape, which the runtime builds every frame from the cut's
+// layers (their moves, their fade and how much of a drawn stroke is shown).
+function clipCuts(tree, slotted, fades, cuts) {
+  const masks = new Map();
   function collect(el) {
     if (typeof el === 'string') return;
-    if (el.tag === 'mask') {
-      const [cover, ...parts] = el.children;
-      if (cover?.tag !== 'rect' || cover.getAttribute('fill') !== '#fff') throw Error('Unexpected mask');
-      cuts.set('url(#' + el.getAttribute('id') + ')', parts);
-    }
+    if (el.tag === 'mask') masks.set('url(#' + el.getAttribute('id') + ')', el);
     el.children.forEach(collect);
   }
   collect(tree);
+  const tables = new Map();
+  function table(mask) {
+    const [cover, ...parts] = mask.children;
+    if (cover?.tag !== 'rect' || cover.getAttribute('fill') !== '#fff') throw Error('Unexpected mask');
+    const list = [];
+    function walk(el, chain) {
+      if (typeof el === 'string') return;
+      const layer = el.getAttribute('data-l');
+      chain = [...chain];
+      if (layer && slotted(layer)) chain.push('k:' + layer);
+      else {
+        if (el.getAttribute('transform')) chain.push('t:' + el.getAttribute('transform'));
+        if (el.getAttribute('opacity') != null) chain.push('a:' + el.getAttribute('opacity'));
+      }
+      if (el.tag === 'g') return el.children.forEach((c) => walk(c, chain));
+      if (layer && slotted(layer) && el.getAttribute('transform')) throw Error('A moving shape with its own transform in a mask');
+      const fill = el.getAttribute('fill'),
+        stroke = el.getAttribute('stroke');
+      const inks = [fill, stroke].filter((c) => c && c !== 'none');
+      if (inks.some((c) => c !== '#000' && c !== '#fff') || new Set(inks).size > 1) throw Error('Unexpected mask ink ' + fill + ' ' + stroke);
+      const ink = inks[0];
+      if (!ink) return;
+      let d = shapeD(el),
+        bend = '';
+      const m = /^@\[([^\]]+)\]/.exec(d);
+      if (m) {
+        bend = m[1];
+        d = d.slice(m[0].length);
+      }
+      const item = { c: chain };
+      if (ink === '#fff') {
+        item.w = true;
+        if (!list.some((i) => !i.w)) throw Error('A mask draws a part back in before cutting any');
+      } else if (list.some((i) => i.w)) throw Error('A mask cuts after drawing a part back in');
+      if (fill === ink) {
+        const sps = subpaths(d);
+        const signs = new Set(sps.map((sp) => Math.sign(area(sp))));
+        const prefix = bend ? '@[' + bend + ']' : '';
+        item.f = el.getAttribute('fill-rule') === 'evenodd' || signs.size > 1 ? [prefix + d] : sps.map((sp) => prefix + write(sp));
+      }
+      if (stroke === ink) {
+        item.h = r3(+(el.getAttribute('stroke-width') || 1) / 2);
+        item.r = el.getAttribute('stroke-linecap') === 'round';
+        item.s = [];
+        item.z = [];
+        for (const sp of subpaths(d)) {
+          const { pts, closed } = flatten(sp, false);
+          item.s.push(pts.flat().map(r3));
+          item.z.push(closed);
+        }
+        const pl = el.getAttribute('pathLength');
+        if (pl && pl.startsWith('@d:')) item.l = +pl.split(';')[1];
+        if (bend) item.b = bend;
+      }
+      list.push(item);
+    }
+    parts.forEach((p) => walk(p, []));
+    return list;
+  }
   function expand(el) {
     if (typeof el === 'string') return [el];
     if (el.tag === 'mask') return [];
     el.children = el.children.flatMap(expand);
-    const mask = el.getAttribute?.('mask');
-    if (!mask) return [el];
+    const ref = el.getAttribute?.('mask');
+    if (!ref) return [el];
     el.removeAttribute('mask');
-    const parts = cuts.get(mask);
-    function paint(node) {
-      if (typeof node === 'string') return;
-      for (const key of ['fill', 'stroke']) {
-        const ink = node.getAttribute(key);
-        if (ink === '#fff') node.setAttribute(key, '@ink');
-        else if (ink === '#000') node.setAttribute(key, '@paper');
-        else if (ink && ink !== 'none' && ink !== '@paper' && ink !== '@ink') throw Error('Unexpected mask ink ' + ink);
-      }
-      node.children.forEach(paint);
+    if (!tables.has(ref)) {
+      tables.set(ref, cuts.length);
+      cuts.push(table(masks.get(ref)));
     }
-    parts.forEach(paint);
-    return [el, ...parts];
+    const n = tables.get(ref);
+    // A clip path is in the user space of the element it clips, its own
+    // transform included: the clips go inside the element.
+    // Parts drawn back in show a second copy of the content, clipped to them;
+    // cuts that can fade, a third, faint where they are.
+    const again = cuts[n].some((c) => c.w);
+    const faint = cuts[n].some((c) => !c.w && c.c.some((k) => (k.startsWith('k:') && fades(k.slice(2))) || (k.startsWith('a:') && +k.slice(2) < 1)));
+    const wrap = (inner) => [
+      '@M{' + n + '}', ...inner, '@E{' + n + '}',
+      ...(again ? ['@W{' + n + '}', ...inner, '@E{' + n + '}'] : []),
+      // As many as fadeCopies in cut.go.
+      ...(faint ? [0, 1, 2].flatMap(() => ['@P{' + n + '}', ...inner, '@E{' + n + '}']) : [])
+    ];
+    if (el.tag === 'g') {
+      el.children = wrap(el.children);
+      return [el];
+    }
+    if (el.getAttribute('data-l')) throw Error('A masked moving shape');
+    return wrap([el]);
   }
-  expand(tree);
+  tree.children = tree.children.flatMap(expand);
 }
 
 export function flatFiles(
@@ -120,7 +274,7 @@ export function flatFiles(
     '\n)\n';
   files.set(
     path.join(dir, 'internal/flat/reference_gen_test.go'),
-    header + '\n' + fs.readFileSync(path.join(shared, '../reference_test.go.in'), 'utf8').replaceAll('MODULE', module)
+    header + '\n' + fs.readFileSync(path.join(shared, '../reference_test.go.in'), 'utf8').replaceAll('MODULE', module).replace('CLIPS', String(Boolean(clipMasks)))
   );
   for (const f of fs.readdirSync(shared).filter((f) => f.endsWith('.go'))) {
     files.set(path.join(dir, 'internal/flat', f), header + '\n' + fs.readFileSync(path.join(shared, f), 'utf8'));
@@ -157,7 +311,8 @@ export function flatFiles(
           }
         }
         const ghost = [...markup.matchAll(/<g data-l="([^"]+)" opacity="0"/g)].map((m) => m[1]);
-        if (clipMasks) paintCuts(tree);
+        const slotted = (key) => line || Boolean(def.moves?.[key]);
+        measureDraws(tree, slotted);
         // Carry the nearest bending layer down to each path. Scale the
         // path coordinates rather than scaling the stroke with the group.
         const bend = new Set(
@@ -173,10 +328,20 @@ export function flatFiles(
           for (const child of el.children) mark(child, key);
         }
         if (bend.size) for (const el of tree.children) mark(el);
+        const cuts = [];
+        // The layers an effect can fade: their cuts are grey at times.
+        const fading = new Set(ghost);
+        if (line) {
+          for (const p of fx)
+            if ('a' in p || ['variable', 'turn', 'leaf', 'scan'].includes(p.t) || (p.t === 'draw' && variant === 'fill'))
+              for (const k of [p.on || 'all'].flat(2)) fading.add(k);
+        } else for (const [k, p] of Object.entries(def.moves || {})) if ('a' in p) fading.add(k);
+        if (clipMasks) clipCuts(tree, slotted, (k) => fading.has(k), cuts);
         const svg = tree.children
           .map(serialize)
           .join('')
           .replaceAll('__K__', 'ki-' + def.name)
+          .replace(/ pathLength="(@d:)?([^"]*)"/g, (_, slot, v) => (slot ? '@d{' + v + '}' : ''))
           .replace(/<g data-l="([^"]+)"([^>]*)>/g, (tag, key, attrs) => {
             if (!line && !def.moves?.[key]) return tag;
             return (
@@ -189,7 +354,9 @@ export function flatFiles(
               '}>'
             );
           });
-        return line ? { svg, fx, ghost } : { svg, moves: def.moves, ms: def.ms };
+        const scene = line ? { svg, fx, ghost } : { svg, moves: def.moves, ms: def.ms };
+        if (cuts.length) scene.cuts = cuts;
+        return scene;
       });
       const blob = zlib.deflateRawSync(Buffer.from(JSON.stringify(variants)), { level: 9 });
       chunks.push(`// ${name} returns the ${def.name} icon.

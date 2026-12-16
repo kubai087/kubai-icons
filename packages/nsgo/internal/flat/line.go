@@ -101,13 +101,13 @@ func lineMotion(def *scene, fill bool) motion {
 			}
 		}
 
-		for k, v := range poses {
-			if slices.Contains(def.Ghost, k) {
-				if _, ok := v["a"]; !ok {
-					v["a"] = 0
-				}
+		// A layer the web markup hides stays hidden unless an effect shows it.
+		for _, k := range def.Ghost {
+			if v := poses[k]; v == nil {
+				poses[k] = pose{"a": 0}
+			} else if _, ok := v["a"]; !ok {
+				v["a"] = 0
 			}
-
 		}
 		return poses
 	}}

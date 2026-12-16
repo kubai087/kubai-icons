@@ -28,7 +28,7 @@ func TestCatalog(t *testing.T) {
 			for j, on := range []bool{true, false, true} {
 				p.Set(ic, fill, on, false, now)
 				now = now.Add(175 * time.Millisecond)
-				svg, more := p.Frame(now, "#123456", "#abcdef", "#ffffff")
+				svg, more := p.Frame(now, "#123456", "#abcdef")
 				if j == 0 && !more {
 					t.Fatal(ic.Name(), "did not animate")
 				}

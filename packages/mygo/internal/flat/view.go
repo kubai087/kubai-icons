@@ -27,7 +27,7 @@ func (ic *Icon) SVG(o Options, hovered bool) *ui.SVG {
 	var p Player
 	p.Set(ic, o.Fill, hovered, true, time.Time{})
 	a, b := ic.colors(o)
-	svg, _ := p.Frame(time.Time{}, a, b, "")
+	svg, _ := p.Frame(time.Time{}, a, b)
 	return ui.MustParseSVG(svg)
 }
 func (ic *Icon) View(c *ui.Context, o Options) ui.Element {
@@ -43,7 +43,7 @@ func (ic *Icon) View(c *ui.Context, o Options) ui.Element {
 	p.Set(ic, o.Fill, o.Hovered || (!o.Still && box.Hovered()), c.Preferences().ReduceMotion, c.Now())
 	a, b := ic.colors(o)
 	return box.Draw(func(pt *ui.Painter, r ui.Rect) {
-		svg, more := p.Frame(pt.Now(), a, b, "")
+		svg, more := p.Frame(pt.Now(), a, b)
 		if more {
 			pt.AnimationFrame()
 		}

@@ -19,8 +19,6 @@ func rgb(c color) (int, int, int) {
 func hex(c color) string { r, g, b := rgb(c); return fmt.Sprintf("#%02X%02X%02X", r, g, b) }
 
 type Options struct {
-	// Background is the solid colour behind mask cuts. Zero means white.
-	Background    core.Color
 	Size          core.Points
 	Color, Light  core.Color
 	Fill          bool
@@ -29,17 +27,11 @@ type Options struct {
 	Label, TestID string
 }
 
-func (o Options) paper() string {
-	if o.Background == 0 {
-		return "#FFFFFF"
-	}
-	return hex(o.Background)
-}
 func (ic *Icon) SVG(o Options, hovered bool) *core.SVG {
 	var p Player
 	p.Set(ic, o.Fill, hovered, true, time.Time{})
 	a, b := ic.colors(o)
-	svg, _ := p.Frame(time.Time{}, a, b, o.paper())
+	svg, _ := p.Frame(time.Time{}, a, b)
 	return core.MustParseSVG(svg)
 }
 func (ic *Icon) View(o Options) core.Node {
@@ -55,7 +47,7 @@ func (ic *Icon) View(o Options) core.Node {
 		var stop func()
 		var step func(time.Time)
 		step = func(t time.Time) {
-			svg, more := p.Frame(t, a, b, o.paper())
+			svg, more := p.Frame(t, a, b)
 			shown.Set(core.MustParseSVG(svg))
 			stop = nil
 			if more {

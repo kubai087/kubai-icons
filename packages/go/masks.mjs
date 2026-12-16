@@ -21,7 +21,7 @@ const BLACK = /^(#000|#000000|black)$/i;
 const ARGS = { M: 2, L: 2, H: 1, V: 1, C: 6, S: 4, Q: 4, T: 2, A: 7, Z: 0 };
 
 // The subpaths of path data, each a list of absolute commands [letter, ...numbers] in M, L, C, Q, A and Z, which keep every number a linear function of the ones written, so that subpaths of moving paths still interpolate.
-function subpaths(d) {
+export function subpaths(d) {
   const toks = d.match(/[A-Za-z]|-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?/g) || [];
   const out = [];
   let cur = null, x = 0, y = 0, sx = 0, sy = 0, cmd = '', lastCtrl = null, lastKind = '';
@@ -82,10 +82,10 @@ function subpaths(d) {
   return out;
 }
 
-const write = (sp) => sp.map(([c, ...v]) => c + v.map((x, i) => (c === 'A' && (i === 3 || i === 4) ? String(x) : String(n(x)))).join(' ')).join('');
+export const write = (sp) => sp.map(([c, ...v]) => c + v.map((x, i) => (c === 'A' && (i === 3 || i === 4) ? String(x) : String(n(x)))).join(' ')).join('');
 
 // The signed area of a subpath, from points along it: positive when it runs clockwise on screen.
-function area(sp) {
+export function area(sp) {
   const pts = [];
   let x = 0, y = 0;
   for (const [c, ...v] of sp) {
@@ -111,7 +111,7 @@ function area(sp) {
   return s / 2;
 }
 
-function bezier(p, t) {
+export function bezier(p, t) {
   let q = p;
   while (q.length > 1) q = q.slice(1).map((b, i) => [q[i][0] + (b[0] - q[i][0]) * t, q[i][1] + (b[1] - q[i][1]) * t]);
   return q[0];

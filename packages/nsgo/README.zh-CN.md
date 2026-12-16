@@ -26,7 +26,7 @@ twoTone := duotone.Camera().View(duotone.Options{Size: 24})
 
 两个子包都支持悬停动画。线性图标支持常规线宽（2）的描边和填充两种样式。用 `Color` 设置主色，双色图标的浅色默认由主色生成，也可以用 `Light` 指定。用 `Still: true` 关闭自动悬停，或用 `SVG(options, false)` 获取静态图标。
 
-NSGo 用纯色绘制遮罩留白。请将 `Background` 设为所在表面的颜色（默认白色）。透明、渐变或图片背景下可能出现色块。
+NSGo 不支持 SVG 遮罩，镂空部分改用裁剪路径绘制，在任何背景上都会露出图标后面的内容。
 
 ## 安装
 

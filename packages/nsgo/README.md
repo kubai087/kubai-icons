@@ -26,7 +26,7 @@ twoTone := duotone.Camera().View(duotone.Options{Size: 24})
 
 Both packages animate on hover. Line supports regular weight (stroke width 2) in outline and fill. Set `Color` for the primary color. Duotone derives a lighter tint unless you set `Light`. Use `Still: true` to disable automatic hover or `SVG(options, false)` for a static icon.
 
-NSGo paints mask cutouts with a solid color. Set `Background` to the surface color (default white). On transparent, gradient or image backgrounds these areas may be visible.
+NSGo draws no SVG masks, so the cutouts are drawn as clip paths: they show whatever is behind the icon, on any background.
 
 ## Install
 

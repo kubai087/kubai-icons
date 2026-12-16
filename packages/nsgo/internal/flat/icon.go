@@ -26,6 +26,7 @@ type scene struct {
 	Ghost []string
 	Moves map[string]spec
 	Ms    float64
+	Cuts  [][]cut
 	motion
 }
 
@@ -147,9 +148,9 @@ func (s *scene) atRest() layers {
 	}
 	return l
 }
-func (p *Player) Frame(now time.Time, ink, light, paper string) ([]byte, bool) {
+func (p *Player) Frame(now time.Time, ink, light string) ([]byte, bool) {
 	l, more := p.pose(now)
-	return []byte(strings.ReplaceAll(p.s.render(l, ink, light), "@paper", paper)), more
+	return []byte(p.s.render(l, ink, light)), more
 }
 func num(x float64) string { return strconv.FormatFloat(math.Round(x*1000)/1000, 'f', -1, 64) }
 func (s *scene) render(l layers, ink, light string) string {
@@ -194,11 +195,21 @@ func (s *scene) render(l layers, ink, light string) string {
 	}
 	b.WriteString("</svg>")
 	result := b.String()
-	if strings.Contains(result, "@[") {
-		result = bend(result, l)
+	if strings.Contains(result, "@d{") {
+		result = dashes(result, l)
+	}
+	if len(s.Cuts) > 0 {
+		var defs string
+		result, defs = s.clips(result, l, origin)
+		if defs != "" {
+			clip += "<defs>" + defs + "</defs>"
+		}
 	}
 	if clip != "" {
 		result = strings.Replace(result, ">", ">"+clip, 1)
+	}
+	if strings.Contains(result, "@[") {
+		result = bend(result, l)
 	}
 	return result
 }
