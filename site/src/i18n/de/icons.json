@@ -995,6 +995,36 @@
 "Achtung",
 "Ausrufezeichen"
 ],
+"circle-chat": [
+"Chat im Kreis",
+"Nachricht",
+"Sprechblase"
+],
+"circle-mail": [
+"Mail im Kreis",
+"E-Mail",
+"Briefumschlag"
+],
+"circle-mic": [
+"Mikrofon im Kreis",
+"Sprache",
+"Sprachnachricht"
+],
+"circle-phone": [
+"Telefon im Kreis",
+"Anruf",
+"Hörer"
+],
+"circle-send": [
+"Senden im Kreis",
+"Senden",
+"Papierflieger"
+],
+"circle-video": [
+"Video im Kreis",
+"Videoanruf",
+"Kamera"
+],
 "circle-check": [
 "Haken im Kreis",
 "Erledigt",

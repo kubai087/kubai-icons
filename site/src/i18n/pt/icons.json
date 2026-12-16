@@ -1019,6 +1019,36 @@
 "aviso",
 "atenção"
 ],
+"circle-chat": [
+"Chat em círculo",
+"mensagem",
+"balão de fala"
+],
+"circle-mail": [
+"E-mail em círculo",
+"correio",
+"envelope"
+],
+"circle-mic": [
+"Microfone em círculo",
+"voz",
+"mensagem de voz"
+],
+"circle-phone": [
+"Telefone em círculo",
+"chamada",
+"fone"
+],
+"circle-send": [
+"Enviar em círculo",
+"enviar",
+"avião de papel"
+],
+"circle-video": [
+"Vídeo em círculo",
+"videochamada",
+"câmera"
+],
 "circle-check": [
 "Concluído",
 "sucesso",

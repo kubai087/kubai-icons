@@ -1100,6 +1100,36 @@
 "attention",
 "avertissement"
 ],
+"circle-chat": [
+"Discussion ronde",
+"message",
+"bulle"
+],
+"circle-mail": [
+"E-mail rond",
+"courriel",
+"enveloppe"
+],
+"circle-mic": [
+"Micro rond",
+"voix",
+"message vocal"
+],
+"circle-phone": [
+"Téléphone rond",
+"appel",
+"combiné"
+],
+"circle-send": [
+"Envoi rond",
+"envoyer",
+"avion en papier"
+],
+"circle-video": [
+"Vidéo ronde",
+"appel vidéo",
+"caméra"
+],
 "circle-check": [
 "Validé",
 "coche",
