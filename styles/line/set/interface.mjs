@@ -15,7 +15,7 @@ const checkIn = (g) => { const k = 1 - 0.3 * (g.s - 1.75); return CHECK.map(([x,
 // circle-plus: the arm half-length (centre line)
 const plusK = (g) => 5.1 - 0.5 * (g.s - 1.75);
 // the search lens (icons.mjs search)
-const LENS = { R: 7, c: 10 };
+const LENS = { R: 8, c: 11 };
 const lens = (g) => {
   const { R, c } = LENS, k = (R - g.h) / Math.SQRT2;
   return [shell(g.ring(c, c, R), { n: 'lens', role: S }), line(g.seg(c + k, c + k, 21 - g.h, 21 - g.h), { n: 'handle', role: S })];
@@ -564,7 +564,7 @@ const SET = {
   'zoom-in': {
     label: '放大', key: 'square',
     light: ['plus'],
-    plan: '主体：镜片里的加号；辅助：放大镜（与搜索同形）。加号离镜片 1.5，居中在镜片圆心 (10, 10)，落在整像素上',
+    plan: '主体：镜片里的加号；辅助：放大镜（与搜索同形）。加号离镜片 1.5，居中在镜片圆心 (11, 11)，落在整像素上',
     weights: { [P]: 0.2, [S]: 0.8 },
     draw(g) { const { c } = LENS, k = lensMark(g); return [...lens(g), line(g.seg(c, c - k, c, c + k) + g.seg(c - k, c, c + k, c), { n: 'plus', role: P, on: 'lens' })]; },
     // 放大: the whole magnifier grows, so the lens never grows into its handle
@@ -577,7 +577,7 @@ const SET = {
     plan: '主体：镜片里的减号；辅助：放大镜（与搜索同形）',
     weights: { [P]: 0.12, [S]: 0.88 },
     draw(g) { const { c } = LENS, k = lensMark(g); return [...lens(g), line(g.seg(c - k, c, c + k, c), { n: 'minus', role: P, on: 'lens' })]; },
-    fx: { t: 'keys', on: ['lens', 'minus'], o: [10, 10], s: [0.86, 1.02] },
+    fx: { t: 'keys', on: ['lens', 'minus'], o: [11, 11], s: [0.86, 1.02] },
     swap: 'zoom-in',
     allow: { primary: '镜片里只有一条短横线，墨量本来就少；层级仍是最高' }
   },
@@ -812,7 +812,7 @@ const SET = {
     weights: { [P]: 0.13, [S]: 0.87 },
     allow: { primary: '镜片里放不下大的对勾，墨量本来就少；层级仍是最高' },
     draw(g) {
-      const { c } = LENS, f = (LENS.R - g.s - g.clear - g.h - 0.1) / 5.26;
+      const { c } = LENS, f = (LENS.R - g.s - g.clear - g.h - 0.2) / 5.26;
       return [...lens(g), line(g.pl(CHECK.map(([x, y]) => [c + (x - 12) * f, c + 0.3 + (y - 12.2) * f])), { n: 'check', role: P, on: 'lens' })];
     },
     fx: [{ t: 'orbit', on: ['lens', 'handle', 'check'], R: 0.9 }, { t: 'draw', on: ['check'] }]
@@ -821,12 +821,12 @@ const SET = {
     label: '清除搜索', key: 'square',
     light: ['x'],
     plan: '主体：镜片里的叉号；辅助：放大镜（与搜索同形）',
-    weights: { [P]: 0.15, [S]: 0.85 },
+    weights: { [P]: 0.22, [S]: 0.78 },
     draw(g) {
       const { c } = LENS, k = (LENS.R - g.s - g.clear - g.h) / Math.SQRT2;
       return [...lens(g), line(g.seg(c - k, c - k, c + k, c + k) + g.seg(c + k, c - k, c - k, c + k), { n: 'x', role: P, on: 'lens' })];
     },
-    fx: { t: 'rotate', on: ['x'], deg: 90, o: [10, 10] }
+    fx: { t: 'rotate', on: ['x'], deg: 90, o: [11, 11] }
   },
   'search-slash': {
     label: '无搜索结果', key: 'square',

@@ -860,7 +860,7 @@ const SET = {
   'search-code': {
     label: '代码搜索', key: 'square',
     light: ['code'],
-    plan: '主体：镜片里的一对尖括号 <>；辅助：放大镜（与搜索同形，镜片放大到半径 8，给括号留位置）。括号离镜片至少 1.5，两只之间也留出间距',
+    plan: '主体：镜片里的一对尖括号 <>；辅助：放大镜（与搜索同形）。括号离镜片至少 1.5，两只之间也留出间距',
     weights: { [P]: 0.2, [S]: 0.8 },
     draw(g, ctx) {
       // the brackets fit in the lens with clear space round them; the gap between them widens with

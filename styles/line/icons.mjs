@@ -74,8 +74,8 @@ const CORE = {
     plan: '主体：镜片圆环；辅助：手柄（45°）',
     weights: { [P]: 0.78, [S]: 0.22 },
     draw(g) {
-      // lens centre on (10, 10), so marks drawn in it (zoom-in, zoom-out) sit on whole pixels
-      const R = 7, c = 3 + R, k = (R - g.h) / Math.SQRT2;
+      // lens centre on (11, 11), so marks drawn in it (zoom-in, zoom-out) sit on whole pixels
+      const R = 8, c = 3 + R, k = (R - g.h) / Math.SQRT2;
       return [shell(g.ring(c, c, R), { n: 'lens', role: P }), line(g.seg(c + k, c + k, 21 - g.h, 21 - g.h), { n: 'handle', role: S })];
     },
     fx: { t: 'orbit', on: 'all', R: 0.9 }
