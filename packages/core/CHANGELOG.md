@@ -1,5 +1,11 @@
 # kubai-icons
 
+## 0.28.1
+
+### Patch Changes
+
+- Enlarge the lens of the line `search`, `search-check`, `search-x`, `search-slash`, `zoom-in` and `zoom-out` to the size of `search-code`, so the magnifier icons match.
+
 ## 0.28.0
 
 ### Minor Changes
