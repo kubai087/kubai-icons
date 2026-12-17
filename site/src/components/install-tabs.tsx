@@ -62,7 +62,10 @@ export function InstallTabs() {
     : undefined;
   const scroll = (towardsEnd: boolean) => {
     const el = row.current!;
-    el.scrollBy({ left: (towardsEnd !== rtl ? 1 : -1) * el.clientWidth * 0.6, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    // Aim within the row's own range: some browsers overshoot a smooth scroll past its end and leave it blank.
+    const past = Math.abs(el.scrollLeft);
+    const to = Math.min(Math.max(past + (towardsEnd ? 1 : -1) * el.clientWidth * 0.6, 0), el.scrollWidth - el.clientWidth);
+    el.scrollTo({ left: rtl ? -to : to, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
   const arrow = (towardsEnd: boolean) => (
     // Padded like the tabs, so the arrow centres on their labels.
@@ -84,7 +87,8 @@ export function InstallTabs() {
       <div className="relative">
         {before && arrow(false)}
         {after && arrow(true)}
-        <div ref={row} style={{ maskImage: mask }} className="relative isolate flex gap-0.5 overflow-x-auto border-b px-1.5 pt-2 [scrollbar-width:none]">
+        {/* The rule under the tabs is an inset shadow, not a border, so the underline can cover it without overflowing the row, which would let it scroll up and down. */}
+        <div ref={row} style={{ maskImage: mask }} className="relative isolate flex gap-0.5 overflow-x-auto overflow-y-hidden overscroll-x-none px-1.5 pt-2 shadow-[inset_0_-1px_0_var(--color-border)] [scrollbar-width:none]">
           {PKGS.map((p) => (
             <button
               key={p.id}
@@ -95,13 +99,13 @@ export function InstallTabs() {
                 // Centre the chosen tab, so it is never left under a faded edge and its arrow.
                 if (before || after) e.currentTarget.scrollIntoView({ inline: "center", block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
               }}
-              className={cn("group -mb-px shrink-0 px-2 text-caption transition-colors pointer-coarse:pt-2", cur.id === p.id ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
+              className={cn("group shrink-0 px-2 text-caption transition-colors pointer-coarse:pt-2", cur.id === p.id ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
             >
               {/* The underline spans the label, not the button's padding. */}
               <span className="block border-b-2 border-transparent pb-1.5 pointer-coarse:pb-3 group-aria-pressed:border-foreground group-aria-pressed:in-[[data-glide]]:border-transparent">{p.label}</span>
             </button>
           ))}
-          <Glide line selector="[aria-pressed=true] > span" className="-bottom-px h-0.5 bg-foreground" />
+          <Glide line selector="[aria-pressed=true] > span" className="bottom-0 h-0.5 bg-foreground" />
         </div>
       </div>
       {/* Left out of the card's width, so a long command is cut short rather than widening the card. */}
