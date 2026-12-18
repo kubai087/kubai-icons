@@ -1,5 +1,13 @@
 # kubai-icons-react
 
+## 0.28.2
+
+### Patch Changes
+
+- Redraw the line style on larger keylines with more open counters: shapes fill more of the 24 grid, details keep at least 2 clear of their outline, and every icon now reaches a common visual size. Names, grid and stroke widths are unchanged. ([#260](https://github.com/kubai087/kubai-icons/pull/260))
+- Updated dependencies:
+  - kubai-icons@0.28.2
+
 ## 0.28.1
 
 ### Patch Changes
