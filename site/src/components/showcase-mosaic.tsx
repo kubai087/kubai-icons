@@ -6,11 +6,8 @@ import { ShowcaseLogo } from "@/components/showcase-logo";
 import { loadShowcaseIcons, peekIcon, type IconStyle } from "@/lib/icons";
 import { layoutWall } from "@/lib/showcase-mosaic";
 import type { ShowcaseProject } from "@/lib/showcase";
-import { useWallLoop } from "@/lib/wall-motion";
 import { cn } from "@/lib/utils";
 
-/** How long each project stays lit when the wall plays by itself, in milliseconds. */
-const TURN = 3400;
 /** Grace window before dropping hover when moving across cells between tiles. */
 const LEAVE_GRACE_MS = 180;
 /** Cohesive Kubai accent colour for highlighted icons on the showcase wall. */
@@ -32,8 +29,8 @@ const SHAPES = [
 const span = (name: string, cell: number) => Math.max(2, Math.ceil((66 + name.length * 8.8) / cell));
 
 /**
- * The projects using Kubai Icons, set into a wall of the icons. Pointing at a project lights
- * up and plays the icons it uses in that project's Kubai style; while idle, the wall steps softly.
+ * The projects using Kubai Icons, set into a wall of the icons. Resting calmly in neutral grey
+ * by default; pointing or focusing a project lights up and plays the icons it uses in its Kubai style.
  */
 export function ShowcaseMosaic({ projects, icons }: { projects: ShowcaseProject[]; icons: string[] }) {
   const wallRef = useRef<HTMLDivElement>(null);
@@ -59,8 +56,6 @@ export function ShowcaseMosaic({ projects, icons }: { projects: ShowcaseProject[
     return SHAPES.map((s) => layoutWall(s.cols, s.perRow, projects.map((p) => ({ slug: p.slug, span: Math.min(s.cols, span(p.name, s.cell)) })), used, icons));
   }, [projects, lit, icons]);
 
-  const running = useWallLoop(wallRef);
-  const [turn, setTurn] = useState(0);
   const [held, setHeld] = useState<string | null>(null);
   const clearLeave = useCallback(() => {
     if (leaveTimerRef.current !== null) {
@@ -82,12 +77,7 @@ export function ShowcaseMosaic({ projects, icons }: { projects: ShowcaseProject[
     }, LEAVE_GRACE_MS);
   }, [clearLeave]);
 
-  useEffect(() => {
-    if (!running || held || !lit.length) return;
-    const id = window.setInterval(() => setTurn((t) => t + 1), TURN);
-    return () => window.clearInterval(id);
-  }, [running, held, lit.length]);
-  const active = held ?? (running && lit.length ? lit[turn % lit.length].slug : null);
+  const active = held;
   const projectIndex = useMemo(() => new Map(projects.map((p, i) => [p.slug, { project: p, index: i }])), [projects]);
   const activeEntry = active ? projectIndex.get(active) : undefined;
   const activeIcons = useMemo(() => new Set(activeEntry?.project.icons ?? []), [activeEntry]);
@@ -105,7 +95,8 @@ export function ShowcaseMosaic({ projects, icons }: { projects: ShowcaseProject[
               the wall on screen draws them. */}
           {walls[s].icons.map((c) => {
             const on = shown === s && activeIcons.has(c.name);
-            return <WallCell key={c.name} name={ready && shown === s ? c.name : null} size={shape.icon} style={on ? activeStyle : undefined} on={on} col={c.col} row={c.row} />;
+            const dimmed = shown === s && Boolean(active) && !on;
+            return <WallCell key={c.name} name={ready && shown === s ? c.name : null} size={shape.icon} style={on ? activeStyle : undefined} on={on} dimmed={dimmed} col={c.col} row={c.row} />;
           })}
           {walls[s].tiles.map((t) => {
             const entry = projectIndex.get(t.slug)!;
@@ -127,7 +118,7 @@ export function ShowcaseMosaic({ projects, icons }: { projects: ShowcaseProject[
   );
 }
 
-const WallCell = memo(function WallCell({ name, size, style, on, col, row }: { name: string | null; size: number; style?: IconStyle; on: boolean; col: number; row: number }) {
+const WallCell = memo(function WallCell({ name, size, style, on, dimmed, col, row }: { name: string | null; size: number; style?: IconStyle; on: boolean; dimmed: boolean; col: number; row: number }) {
   const restIcon = name ? peekIcon(name) : undefined;
   const activeIcon = name && on && style && style !== "layered" ? (peekIcon(name, style) ?? restIcon) : restIcon;
   const [engaged, setEngaged] = useState(false);
@@ -138,7 +129,7 @@ const WallCell = memo(function WallCell({ name, size, style, on, col, row }: { n
   return (
     <div aria-hidden className="flex aspect-square items-center justify-center" style={{ gridColumn: col + 1, gridRow: row + 1 }}>
       {/* Soft opacity ease-out + fixed-color resting bitmaps avoid placeholder and strobe flashes. */}
-      <span className={cn("transition-opacity duration-200 ease-out", on ? "opacity-100" : "opacity-55 dark:opacity-45")}>
+      <span className={cn("transition-opacity duration-200 ease-out", on ? "opacity-100" : dimmed ? "opacity-40 dark:opacity-35" : "opacity-75 dark:opacity-65")}>
         {restIcon ? (
           engaged && activeIcon ? (
             <KubaiIcon
