@@ -27,15 +27,24 @@ const backCorner = (g, off, c = 3.25) => Math.min(c, 0.7 * (off - g.g));
 // shows as its left and top edges only (corner r), each ending in a round cap a clear space from
 // the sheet in front, so no cut leaves a stub of a corner.
 const backEdges = (g, x, w, r) => { const { h } = g; return `M${n(x + h)} ${n(x + w - h)}V${n(x + r)}A${n(r - h)} ${n(r - h)} 0 0 1 ${n(x + r)} ${n(x + h)}H${n(x + w - h)}`; };
-// The cloud of cloud (icons.mjs) one unit higher, y 2.75..18, so an arrow can run out below it to
-// 21. Outlined it is open at the bottom between its two end puffs; filled it stays closed.
-const CLOUD_BASE = 18, CLOUD_OPEN = [110, 65];
+// The cloud of cloud (icons.mjs) one unit higher, y 3..18, so an arrow can run out below it to
+// 21. Outlined it is open at the bottom, from low on its crown to low on its right end; filled it
+// stays closed. The arrow stands in the middle of that opening, under the cloud's level top.
+// Past the regular weight the opening widens and the arrow starts lower, so its clear band stays
+// off the cloud's line.
+const CLOUD_BASE = 18, CLOUD_ARROW = 13;
+const cloudOpen = (g) => { const d = Math.max(0, g.s - 2); return [120 + 20 * d, 44 - 32 * d]; };
+const cloudArrowTop = (g) => 12 + 2 * Math.max(0, g.s - 2);
 const cloudOver = (g) => [
-  line(cloudAt(g, 1, 12, CLOUD_BASE, { open: CLOUD_OPEN }), { n: 'cloud', role: S, only: 'outline' }),
+  line(cloudAt(g, 1, 12, CLOUD_BASE, { open: cloudOpen(g) }), { n: 'cloud', role: S, only: 'outline' }),
   shell(cloudAt(g, 1, 12, CLOUD_BASE), { n: 'cloud', role: S, only: 'fill' })
 ];
-// The cloud that holds a mark (cloud-check, cloud-backup): the cloud with a crown 0.5 larger.
-const CLOUD_CROWN = 0.5;
+// The cloud that holds a mark (cloud-check): a little smaller with a larger crown, still 22 wide
+// on the base at 20, so the mark has a round counter to sit in. HOLD.c is the crown's centre.
+const HOLD = { k: 20 / 21 };
+HOLD.crown = 22 * (1 - HOLD.k); HOLD.cx = 12 + HOLD.crown / 2;
+HOLD.c = [HOLD.cx - 3.5 * HOLD.k, 20 - 7.5 * HOLD.k - HOLD.crown];
+const holdCloud = (g) => cloudAt(g, HOLD.k, HOLD.cx, 20, { crown: HOLD.crown });
 const set = {
   file: {
     label: '文档', key: 'portrait',
@@ -49,15 +58,18 @@ const set = {
     label: '打开的文件夹', key: 'landscape',
     ends: 'in',
     light: [], // one object (GUIDE.md §4.2): the front flap is part of the folder
-    plan: '主体：文件夹外形（后片带标签，前片向右伸出）；辅助：前片的上沿和左侧一小段斜边。前片斜放是打开的样子，斜边停在夹子里，不碰后片的左边和底边',
-    weights: { [P]: 0.8, [S]: 0.2 },
+    plan: '主体：文件夹外形（后片带标签，前片向右伸出）；辅助：前片的上沿和左侧斜边。前片是一个向右倾的平行四边形，左边从上沿斜到后片的左下角，是打开的样子',
+    weights: { [P]: 0.72, [S]: 0.28 },
     draw(g) {
-      const { h } = g, t = 2 + h, b = 5 + h, fy = 11 + h, xb = 21 - h, yb = 22 - h, sl = 1.65, xl = 9;
+      const { h } = g, t = 2 + h, b = 5 + h, fy = 10 + h, xb = 20 - h, yb = 22 - h, sl = 3, xl = 1 + h + sl;
+      // the flap's left edge ends on the rounded bottom left corner, not on the square corner point
+      const r = 4.25 - h, ax = xl - (1 + h + r), ay = fy - (yb - r), ux = 1 + h - xl, uy = yb - fy, qa = ux * ux + uy * uy, qb = ax * ux + ay * uy;
+      const k = (-qb + Math.sqrt(Math.max(qb * qb - qa * (ax * ax + ay * ay - r * r), 0))) / qa;
       return [
         shell(g.polygon([[1 + h, t], [8.9, t], [11.3, b], [xb, b], [xb, fy], [23 - h, fy], [23 - h - sl, yb], [1 + h, yb]],
           [2.2 - h * 0.5, 1.5, 1, 2.75 - h * 0.5, 0, 0.9, 2.5 - h * 0.5, 4.25 - h]), { n: 'folder', role: P }),
-        // the flap's left edge slants down and stops short of the back's side and bottom
-        line(`M${n(xb)} ${n(fy)}H${n(xl)}L${n(xl - 3)} ${n(fy + 4)}`, { n: 'front', role: S, on: 'folder' })
+        // the flap is a parallelogram: its left edge slants down into the back's bottom left corner
+        line(`M${n(xb)} ${n(fy)}H${n(xl)}L${n(xl + ux * k)} ${n(fy + uy * k)}`, { n: 'front', role: S, on: 'folder' })
       ];
     },
     fx: { t: 'bounce', on: 'all', o: [12, 22] },
@@ -320,15 +332,16 @@ const set = {
   },
   'cloud-upload': {
     label: '上传', key: 'landscape', fit: 'x',
-    plan: '主体：向上的箭头（说明动作，箭头头部在云里，杆从云的开口伸出到 21）；辅助：云（同云图标，上移 1，底部开口）',
+    allow: { pixel: '云的平顶比底边高 10.5，底边在整像素上，平顶落在半像素' },
+    plan: '主体：向上的箭头（说明动作，箭头头部在云的平顶下方，杆从云的开口伸出到 21）；辅助：云（同云图标，上移 1，底部从大圆下方到右端圆下方开口）',
     weights: { [P]: 0.35, [S]: 0.65 },
     draw(g, ctx) {
-      // fill: a smaller head, so the clear band round it keeps cloud on each side of the stem
+      // fill: the head sits lower, so the clear band round it runs out through the cloud's base
       const { h } = g, fill = ctx?.variant === 'fill';
-      const L = fill ? 3 : 4, tip = fill ? 9.5 : 9;
+      const L = fill ? 3 : 4, tip = fill ? 14.75 : cloudArrowTop(g);
       return [
         ...cloudOver(g),
-        line(g.seg(12, 21 - h, 12, tip) + g.pl([[12 - L, tip + L], [12, tip], [12 + L, tip + L]]), { n: 'arrow', role: P, gap: true })
+        line(g.seg(CLOUD_ARROW, 21 - h, CLOUD_ARROW, tip) + g.pl([[CLOUD_ARROW - L, tip + L], [CLOUD_ARROW, tip], [CLOUD_ARROW + L, tip + L]]), { n: 'arrow', role: P, gap: true })
       ];
     },
     light: ['arrow'],
@@ -600,14 +613,14 @@ function markBadge(icon, label, mark, reach = 4) {
 Object.assign(more, {
   'cloud-check': {
     label: '已同步到云端', key: 'landscape', fit: 'x',
-    plan: '主体：云（同云图标，中间的大圆大 0.5，给对勾留出空间），一个闭合形；细节：云里的对勾',
+    plan: '主体：云（同云图标，略缩小、左边的大圆加大，仍宽 22，给对勾留出空间），一个闭合形；细节：对勾，放在大圆的中间',
     weights: { [P]: 0.8, [D]: 0.2 },
     draw(g) {
-      // the check stands a counter space above the base; it shrinks a little with the weight
-      const { s, h } = g, k = 0.56 - 0.24 * (s - 2), vx = 11.75, vy = 19 - s - counterOf(s) - h;
+      // the check sits in the middle of the crown; it shrinks a little with the weight
+      const { s } = g, k = 0.56 - 0.24 * (s - 2), vx = HOLD.c[0] - 1.34 * k + 0.15, vy = HOLD.c[1] + 4.91 * k;
       const Pt = ([x, y]) => [vx + (x - 10.57) * k, vy + (y - 15.77) * k];
       return [
-        shell(cloudAt(g, 1, 12, 19, { crown: CLOUD_CROWN }), { n: 'cloud', role: P }),
+        shell(holdCloud(g), { n: 'cloud', role: P }),
         line(g.pl([[7.2, 12.4], [10.57, 15.77], [16.79, 8.94]].map(Pt)), { n: 'check', role: D, on: 'cloud' })
       ];
     },
@@ -615,15 +628,16 @@ Object.assign(more, {
   },
   'cloud-download': {
     label: '从云端下载', key: 'landscape', fit: 'x',
-    plan: '主体：向下的箭头（说明动作，杆从云里向下，箭头从云的开口伸出，尖到 21）；辅助：云（与上传的云相同）',
+    allow: { pixel: '云的平顶比底边高 10.5，底边在整像素上，平顶落在半像素' },
+    plan: '主体：向下的箭头（说明动作，与上传的箭头同长，杆从云的平顶下方向下，箭头从云的开口伸出，尖到 21）；辅助：云（与上传的云相同）',
     weights: { [P]: 0.35, [S]: 0.65 },
     draw(g, ctx) {
-      // fill: a smaller head, so the clear band round it crosses the cloud's base cleanly
+      // fill: a smaller head, so the clear band round its ends meets the cloud's base squarely
       const { h } = g, fill = ctx?.variant === 'fill';
-      const L = fill ? 3 : 4, tip = 21 - h;
+      const L = fill ? 2.5 : 4, tip = 21 - h;
       return [
         ...cloudOver(g),
-        line(g.seg(12, 10, 12, tip) + g.pl([[12 - L, tip - L], [12, tip], [12 + L, tip - L]]), { n: 'arrow', role: P, gap: true })
+        line(g.seg(CLOUD_ARROW, fill ? 12 : cloudArrowTop(g), CLOUD_ARROW, tip) + g.pl([[CLOUD_ARROW - L, tip - L], [CLOUD_ARROW, tip], [CLOUD_ARROW + L, tip - L]]), { n: 'arrow', role: P, gap: true })
       ];
     },
     light: ['arrow'],

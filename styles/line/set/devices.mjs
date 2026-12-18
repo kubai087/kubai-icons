@@ -1347,11 +1347,12 @@ const icons = {
     anchor: 'base',
     label: '云桌面', key: 'landscape', fit: 'x',
     plan: '同显示器；细节：屏幕里的一朵云（同云图标缩小，随字重收拢，离屏幕内沿至少 2）',
+    allow: { pixel: '云缩小后平顶和底边的间距不是整数，底边在整像素上，平顶落不到' },
     weights: { [P]: 0.6, [S]: 0.2, [D]: 0.2 },
     draw(g) {
       // the cloud keeps a counter space inside the screen (y 2..17) above and below, so it gets
       // a little smaller at heavy strokes
-      const { s } = g, c = s + counterOf(s), base = 17 - c, k = Math.min(0.46, (base - 2 - c) / 15.25);
+      const { s } = g, c = s + counterOf(s), base = 17 - c, k = Math.min(0.46, (base - 2 - c) / 15);
       return [...monitorParts(g), shell(cloudAt(g, k, 12, base), { n: 'cloud', role: D, on: 'screen' })];
     },
     // The desktop syncs from the cloud: the cloud drifts up and settles back.

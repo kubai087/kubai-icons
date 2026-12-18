@@ -6,18 +6,22 @@ import { slash } from '../kit.mjs';
 import { off } from '../variants.mjs';
 import { tidied } from '../tidy.mjs';
 
-// The cloud of the cloud icon (parts.mjs CLOUD, 22 × 14) is placed by its scale k, its middle cx
-// and its base (outer edges; the stroke stays).
-const CL_H = CLOUD.base - CLOUD.top;
-// The cloud over rain, snow, hail and fog: 13 high, x 2.6..21.4, y 1..14, so the
-// marks below get 16.5..23 and keep 2.5 from its base.
-const K = 13 / CL_H, BASE = 14;
+// The cloud of the cloud icon (parts.mjs CLOUD, 22 × 15) is placed by its scale k, its middle cx
+// and its base (outer edges; the stroke stays). Its level top lies STEP × k above its base, so
+// the scales used here are whole numbers of units over STEP and that edge stays on the pixel grid.
+const STEP = CLOUD.base - (CLOUD.C[1][1] - CLOUD.C[1][2]), CL_W = 22;
+// The cloud over rain, snow, hail and fog: x 2.6..21.4, its base at 14, so the marks below get
+// 16.5..23 and keep 2.5 from its base.
+const K = 9 / STEP, BASE = 14;
 const smallCloud = (g) => cloudAt(g, K, 12, BASE);
-// The same cloud in front of a sun or a moon: smaller, lower right.
-const FRONT = { k: 0.78, cx: 14.42, base: 21 };
-const frontCloud = (g, dy = 0) => cloudAt(g, FRONT.k, FRONT.cx, FRONT.base + dy);
-// The sun behind that cloud (cloud-sun): its centre, the same on both axes.
-const SUN = 9.1;
+// The same cloud in front of a sun or a moon: smaller, lower left, its crown under the left edge.
+const FRONT = { k: 8 / STEP, base: 21 };
+FRONT.cx = 1 + (CL_W / 2) * FRONT.k;
+const frontCloud = (g) => cloudAt(g, FRONT.k, FRONT.cx, FRONT.base);
+// The sun behind that cloud (cloud-sun), above its lower right end: its centre.
+const SUN = [14.9, 9.1];
+// The moon behind that cloud (cloud-moon): its scale and the centre of its outer circle.
+const MOON = { k: 0.7, c: [15.65, 8.35] };
 
 // The sun's rays (icons.mjs sun): short strokes from 7.85 to 10.75 round a core of 5.1, at every 45°.
 const rays = (g, cx, cy, r0, r1, angles) => angles.map((a) => { const c = Math.cos((a * Math.PI) / 180), s0 = Math.sin((a * Math.PI) / 180); return g.span(cx + r0 * c, cy + r0 * s0, cx + r1 * c, cy + r1 * s0); }).join('');
@@ -58,11 +62,12 @@ const meet = ([x1, y1], r1, [x2, y2], r2) => {
   return [[mx + (hh * dy) / Dd, my - (hh * dx) / Dd], [mx - (hh * dy) / Dd, my + (hh * dx) / Dd]];
 };
 const angleOf = ([cx, cy], [x, y]) => (Math.atan2(y - cy, x - cx) * 180) / Math.PI;
-// The cloud of the showers (cloud-sun-rain, cloud-moon-rain): 0.7 of the cloud at the right,
-// its base at 16, the rain below it and the sun or moon behind its top left.
-const SHOWER = { k: 0.7, cx: 15.3, base: 16 };
-const showerCloud = (g, dy = 0) => cloudAt(g, SHOWER.k, SHOWER.cx, SHOWER.base + dy);
-const showerRain = (g) => [11, 15, 19].map((x, i) => line(rainLine(g, x, 17.5, 23, 0.7), { n: `r${i}`, role: S }));
+// The cloud of the showers (cloud-sun-rain, cloud-moon-rain): two thirds of the cloud at the left,
+// its base at 17, the rain below it and the sun or moon behind its lower right end.
+const SHOWER = { k: 7 / STEP, base: 17 };
+SHOWER.cx = 1 + (CL_W / 2) * SHOWER.k;
+const showerCloud = (g) => cloudAt(g, SHOWER.k, SHOWER.cx, SHOWER.base);
+const showerRain = (g) => [-4, 0, 4].map((d) => SHOWER.cx + d).map((x, i) => line(rainLine(g, x, 18.5, 23, 0.6), { n: `r${i}`, role: S }));
 
 // The thermometer of thermometer-sun and thermometer-snowflake, its tube centred on x (tube 3
 // wide each side, bulb of 6, as thermometer).
@@ -79,15 +84,28 @@ function dropAt(g, cx, cy, R, ty) {
   const Pt = (a) => `${n(cx + r * Math.cos(a))} ${n(cy + r * Math.sin(a))}`;
   return `M${n(cx)} ${n(t)}L${Pt(-Math.PI / 2 + b)}A${n(r)} ${n(r)} 0 1 1 ${Pt(-Math.PI / 2 - b)}Z`;
 }
+// The cloud that holds a mark (cloud-backup, as cloud-check): a little smaller with a larger
+// crown, still 22 wide, on the base at 20.
+const HOLD = { k: 20 / 21 };
+HOLD.crown = CL_W * (1 - HOLD.k); HOLD.cx = 12 + HOLD.crown / 2;
+// The two outer circles of that cloud at scale k, middle cx and base: [x, y, R] of the crown and
+// of the right end.
+const lobes = (k, cx, base) => CLOUD.C.map(([x, y, R]) => [cx + (x - 12) * k, base + (y - CLOUD.base) * k, R * k]);
 const W = {
   clouds: {
     label: '阴天', key: 'landscape', fit: 'x',
-    plan: '主体：前面的云（同云图标，缩小到 0.84，左下）；辅助：后面的云（缩小到 0.64，右上，被前面的云挡住下半）',
+    plan: '主体：前面的云（同云图标，缩小到约 0.86，左下）；辅助：后面的云（缩小到约 0.67，右上，被前面的云挡住下半；线性里画成开口的线，两端离前面的云一个间隙）',
     weights: { [P]: 0.68, [S]: 0.32 },
     draw(g) {
+      // outlined, the back cloud is an open line: it ends in round caps a clear space from the
+      // front cloud's crown on the left and from its right end on the right
+      const kb = 7 / STEP, xb = 23 - (CL_W / 2) * kb, xf = 1 + (CL_W / 2) * K, far = g.g + g.h + 0.1;
+      const [bc, be] = lobes(kb, xb, 12), [fc, fe] = lobes(K, xf, 21);
+      const from = meet(bc, bc[2] - g.h, fc, fc[2] + far).sort((p, q) => p[0] - q[0])[0], to = meet(be, be[2] - g.h, fe, fe[2] + far).sort((p, q) => q[0] - p[0])[0];
       return [
-        shell(cloudAt(g, 0.64, 15.96, 13), { n: 'back', role: S }),
-        shell(cloudAt(g, 0.84, 10.24, 21), { n: 'front', role: P, occ: true })
+        line(cloudAt(g, kb, xb, 12, { open: [angleOf(bc, from), angleOf(be, to)] }), { n: 'back', role: S, only: 'outline' }),
+        shell(cloudAt(g, kb, xb, 12), { n: 'back', role: S, only: 'fill' }),
+        shell(cloudAt(g, K, xf, 21), { n: 'front', role: P, occ: true })
       ];
     },
     // 阴天: the two clouds drift past each other
@@ -96,44 +114,40 @@ const W = {
   'cloud-sun': {
     nudge: [0, -1],
     label: '天气', key: 'live',
-    plan: '主体：云（同云图标，缩小到 0.78，在右下，挡住太阳）；辅助：太阳（左上，日轮和露出来的光芒）。云在下方分量重，整体上移 1（保持整像素）',
-    allow: { keyline: '云在右下分量重，整体上移 1；太阳的光芒已到画布上边，上边离参考线 1', optical: '云在右下分量重，太阳的光芒已到画布左上边，不能再上移；按云和太阳的整体轮廓定位' },
+    plan: '主体：云（同云图标，缩小到约 0.76，在左下，大圆在左，挡住太阳）；辅助：太阳（右上，在云右端的矮肩后面；线性里日轮画成开口的圆弧，两端离云一个间隙，加四道露出来的光芒）。云在下方分量重，整体上移 1（保持整像素）',
+    allow: { keyline: '云在左下分量重，整体上移 1；太阳的光芒已到画布上边，上边离参考线 1' },
     weights: { [P]: 0.66, [S]: 0.34 },
-    draw(g, ctx) {
-      // filled, the cloud sits 0.5 lower: its clear band then clears the lower left ray and meets
-      // the sun's disc less sharply, so neither keeps a thin tip of ink (the sun stays, for its turn)
-      const cloudShape = frontCloud(g, ctx?.variant === 'fill' ? 0.5 : 0);
+    draw(g) {
+      // outlined, the sun's disc is an open arc that ends in round caps a clear space from the cloud
       return [
-        shell(g.ring(SUN, SUN, 3.5), { n: 'core', role: S }),
-        line(rays(g, SUN, SUN, 5.4, 8.1, [135, 180, 225, 270, 315]), { n: 'rays', role: S }),
-        shell(cloudShape, { n: 'cloud', role: P, occ: true })
+        line(g.arc(...SUN, 4 - g.h, 200, 390), { n: 'core', role: S, only: 'outline' }),
+        shell(g.ring(...SUN, 4), { n: 'core', role: S, only: 'fill' }),
+        line(rays(g, ...SUN, 5.5, 8.1, [225, 270, 315, 360]), { n: 'rays', role: S }),
+        shell(frontCloud(g), { n: 'cloud', role: P, occ: true })
       ];
     },
     light: ['core', 'rays'],
-    fx: [{ t: 'rotate', on: ['rays'], deg: 45, o: [SUN, SUN] }, { t: 'keys', on: ['cloud'], x: [-0.9, 0.5] }]
+    fx: [{ t: 'rotate', on: ['rays'], deg: 45, o: SUN }, { t: 'keys', on: ['cloud'], x: [0.9, -0.5] }]
   },
   'cloud-moon': {
     nudge: [0, -1],
     label: '夜间多云', key: 'live',
-    plan: '主体：云（同云图标，缩小到 0.78，在右下）；辅助：新月（同月亮图标，缩小到 0.7，在左上，被云挡住一部分）。整体上移 1，同天气',
+    plan: '主体：云（同天气的云，在左下）；辅助：新月（同月亮图标，缩小到 0.7，在右上，左下角被云挡住）。整体上移 1，同天气',
     allow: { keyline: '同天气：整体上移 1，月亮已到画布上边，上边离参考线 1' },
     weights: { [P]: 0.62, [S]: 0.38 },
-    draw(g, ctx) {
-      // filled, the moon sits 1 lower: its upper tip then clears the cloud's clear band
-      // instead of being cut by it to a sliver
-      const dy = ctx?.variant === 'fill' ? 1 : 0;
+    draw(g) {
       return [
-        shell(crescent(g, 0.7, -11 + 10.05 * 0.7, -11 + 10.95 * 0.7 + dy), { n: 'moon', role: S }),
+        shell(crescent(g, MOON.k, MOON.c[0] - 12 - 0.45 * MOON.k, MOON.c[1] - 12 + 0.45 * MOON.k), { n: 'moon', role: S }),
         shell(frontCloud(g), { n: 'cloud', role: P, occ: true })
       ];
     },
     light: ['moon'],
-    fx: [{ t: 'wiggle', on: ['moon'], o: [8.35, 8.35], deg: 12, hz: 2.2 }, { t: 'keys', on: ['cloud'], x: [-0.9, 0.5] }]
+    fx: [{ t: 'wiggle', on: ['moon'], o: MOON.c, deg: 12, hz: 2.2 }, { t: 'keys', on: ['cloud'], x: [0.9, -0.5] }]
   },
   'cloud-rain': {
     label: '下雨', key: 'portrait', fit: 'y',
     allow: { optical: '云是主体，在上方分量重；云下留出雨线的位置，按整体轮廓定位' },
-    plan: '主体：云（同云图标，缩小到约 0.85，在上方）；辅助：三道斜的雨线',
+    plan: '主体：云（同云图标，缩小到约 0.86，在上方）；辅助：三道斜的雨线，在云宽的正中',
     weights: { [P]: 0.68, [S]: 0.32 },
     draw(g) {
       return [
@@ -462,41 +476,39 @@ const W = {
   },
   'cloud-sun-rain': {
     label: '阵雨', key: 'live',
-    allow: { optical: '云和雨在右侧，太阳只露出四道光芒，已到画布左边，按整体轮廓定位' },
-    plan: '主体：云（同云图标，缩小到 0.7，在右侧）；辅助：太阳（左上，被云挡住一部分，只画露出来的四道光芒）和三道雨线',
+    allow: { optical: '云和雨在左侧，右上的太阳只露出一段圆弧和几道光芒，很轻；左右都已到画布边，按整体轮廓定位' },
+    plan: '主体：云（同云图标，缩小到约 0.67，在左侧）；辅助：太阳（右上，被云的右端挡住一部分；线性里日轮画成开口的圆弧，加五道光芒）和云下正中的三道短雨线',
     weights: { [P]: 0.54, [S]: 0.46 },
-    draw(g, ctx) {
-      // filled, the sun is a little smaller and further from the cloud, and the cloud sits 0.4
-      // lower: the sun's disc then stays out of the notch between the cloud's left puff and its
-      // crown, where the clear band would leave a thin tip of it
-      const fill = ctx?.variant === 'fill';
-      const [c, R, r0, r1] = fill ? [8, 2.75 - Math.max(0, g.s - 2) * 0.75, 4.5, 7] : [9.5, 4, 5.9, 8.5];
+    draw(g) {
+      // outlined, the sun's disc is an open arc that ends in round caps a clear space from the
+      // cloud; past the regular weight the disc grows a little, so what shows of it keeps its body
+      const [cx, cy, R, r0, r1] = [15.5, 8.5, 3.3 + 0.6 * Math.max(0, g.s - 2), 4.9, 7.5];
       return [
-        shell(g.ring(c, c, R), { n: 'core', role: S }),
-        line(rays(g, c, c, r0, r1, [135, 180, 225, 270]), { n: 'rays', role: S }),
-        shell(showerCloud(g, fill ? 0.4 : 0), { n: 'cloud', role: P, occ: true }),
+        line(g.arc(cx, cy, R - g.h, 230, 380), { n: 'core', role: S, only: 'outline' }),
+        shell(g.ring(cx, cy, R), { n: 'core', role: S, only: 'fill' }),
+        line(rays(g, cx, cy, r0, r1, [225, 270, 315, 360, 405]), { n: 'rays', role: S }),
+        shell(showerCloud(g), { n: 'cloud', role: P, occ: true }),
         ...showerRain(g)
       ];
     },
     light: ['core', 'rays'],
-    fx: [{ t: 'rotate', on: ['rays'], deg: 45, o: [9.5, 9.5] }, fall(['r0', 'r1', 'r2'], 1.2)]
+    fx: [{ t: 'rotate', on: ['rays'], deg: 45, o: [15.5, 8.5] }, fall(['r0', 'r1', 'r2'], 1.2)]
   },
   'cloud-moon-rain': {
     label: '夜间阵雨', key: 'live',
-    plan: '主体：云（同阵雨）；辅助：新月（同月亮图标，缩小到 0.6，左上，被云挡住一部分）和三道雨线',
+    plan: '主体：云（同阵雨）；辅助：新月（同月亮图标，缩小到 0.57，右上，左下角被云挡住）和三道雨线',
     weights: { [P]: 0.44, [S]: 0.56 },
-    draw(g, ctx) {
-      // the moon's outer circle round (7.5, 7.3). Filled, the moon is a little smaller and the
-      // cloud sits 0.4 lower, so the clear band does not cut the moon's lower horn to a thin tip
-      const fill = ctx?.variant === 'fill', k = fill ? 0.56 : 0.6, dy = fill ? 0.4 : 0;
+    draw(g) {
+      // the moon's outer circle round (17, 7)
+      const k = 0.57;
       return [
-        shell(crescent(g, k, 7.5 - 12 - 0.45 * k, 7.3 - 12 + 0.45 * k), { n: 'moon', role: S }),
-        shell(showerCloud(g, dy), { n: 'cloud', role: P, occ: true }),
+        shell(crescent(g, k, 17 - 12 - 0.45 * k, 7 - 12 + 0.45 * k), { n: 'moon', role: S }),
+        shell(showerCloud(g), { n: 'cloud', role: P, occ: true }),
         ...showerRain(g)
       ];
     },
     light: ['moon'],
-    fx: [{ t: 'wiggle', on: ['moon'], o: [7.5, 7.3], deg: 12, hz: 2.2 }, fall(['r0', 'r1', 'r2'], 1.2)]
+    fx: [{ t: 'wiggle', on: ['moon'], o: [17, 7], deg: 12, hz: 2.2 }, fall(['r0', 'r1', 'r2'], 1.2)]
   },
   'cloud-rain-wind': {
     label: '风雨', key: 'portrait', fit: 'y',
@@ -663,15 +675,15 @@ const W = {
 Object.assign(W, {
   'cloud-backup': {
     label: '云备份', key: 'landscape', fit: 'x',
-    plan: '主体：云（同云图标，中间的大圆大 0.5，给箭头留出空间）；细节：云里向上的箭头（收在云里，不穿出底边，与上传区分；面性里箭头头部是实心的，不留夹角）',
+    plan: '主体：云（同已同步到云端的云：略缩小、左边的大圆加大，仍宽 22）；细节：大圆中间向上的箭头（收在云里，不穿出底边，与上传区分；面性里箭头头部是实心的，不留夹角）',
     weights: { [P]: 0.8, [D]: 0.2 },
     draw(g, ctx) {
-      // the arrow stands under the crown and shrinks with the weight about its middle, keeping
-      // clear of the cloud's base
-      const k = 1 - 0.6 * Math.max(g.s - 2, 0), L = 2.5, x = 13;
-      const Pt = ([px, py]) => [x + (px - x) * k, 11.5 + (py - 11.5) * k], tip = Pt([x, 8.75]), a = Pt([x - L, 8.75 + L]), b = Pt([x + L, 8.75 + L]), foot = Pt([x, 14]);
+      // the arrow stands in the middle of the crown and shrinks with the weight about its middle,
+      // keeping clear of the cloud's outline
+      const k = 1 - 0.6 * Math.max(g.s - 2, 0), L = 2.5, x = 9, m = 11.875;
+      const Pt = ([px, py]) => [x + (px - x) * k, m + (py - m) * k], tip = Pt([x, 9.25]), a = Pt([x - L, 9.25 + L]), b = Pt([x + L, 9.25 + L]), foot = Pt([x, 14.5]);
       return [
-        shell(cloudAt(g, 1, 12, 19, { crown: 0.5 }), { n: 'cloud', role: P }),
+        shell(cloudAt(g, HOLD.k, HOLD.cx, 20, { crown: HOLD.crown }), { n: 'cloud', role: P }),
         line(g.seg(...foot, ...tip) + g.pl([a, tip, b]), { n: 'arrow', role: D, on: 'cloud', part: 'arrow' }),
         ...(ctx?.variant === 'fill' ? [solid(g.polygon([[a[0], a[1] + g.h], tip, [b[0], b[1] + g.h]]), { n: 'tip', role: D, on: 'cloud', part: 'arrow' })] : [])
       ];

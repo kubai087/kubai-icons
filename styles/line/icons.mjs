@@ -445,7 +445,8 @@ const CORE = {
   },
   cloud: {
     label: '云', key: 'landscape', fit: 'x',
-    plan: '主体：云（左边一个小圆、中间偏右一个大圆、右端一个圆，站在一条平底上，圆与圆之间用小圆角连接），一个闭合形，扁一些',
+    allow: { pixel: '云的平顶比底边高 10.5，底边在整像素上，平顶落在半像素' },
+    plan: '主体：云（左边一个大圆、右端一个小圆，站在一条平底上，顶边从大圆平着接到右端的圆），一个闭合形',
     weights: { [P]: 1 },
     draw(g) { return [shell(cloudAt(g), { n: 'cloud', role: P })]; },
     fx: { t: 'keys', on: 'all', x: [0.9, -0.6] }

@@ -95,10 +95,10 @@ export function cloud(g, circles, base) {
   return `M${p(stops[0])}` + C.map((c, i) => arc(c, stops[i], stops[i + 1])).join('') + 'Z';
 }
 
-// The cloud of every cloud icon, by outer circles, 22 × 15.25 (x 1..23, y 3.75..19): a small puff on
-// the left, a large round crown a little right of centre and a round right end, both ends standing
-// on the flat base. F is the outer radius of the soft concave joins between the puffs.
-export const CLOUD = { C: [[5.75, 14.25, 4.75], [13, 10.75, 7], [18, 14, 5]], top: 3.75, base: 19, F: 1.5 };
+// The cloud of every cloud icon, by outer circles, 22 × 15 (x 1..23, y 4..19): a large round crown
+// on the left and a smaller round end on the right, both standing on the flat base; the top runs
+// level from the crown onto the right end.
+export const CLOUD = { C: [[8.5, 11.5, 7.5], [17.75, 13.75, 5.25]], top: 4, base: 19 };
 // Puffs left to right joined by concave fillets (outer radius F), each arc clockwise round its
 // own circle. Closed on the base line (outer y), which the end circles stand on; or, with open =
 // [a0, a1], an open line from angle a0 on the first circle to angle a1 on the last (degrees,
@@ -129,12 +129,18 @@ export function puffs(g, circles, base, F = 1.5, open) {
   return d + arc(C[C.length - 1], from, last) + (open ? '' : 'Z');
 }
 // CLOUD scaled by k about its middle (12, 12) and moved so its middle is at cx and its base (outer)
-// at base; the stroke stays. open as in puffs. crown grows the crown's outer radius (its top rises
-// by 1.5 × crown), for a cloud that holds a mark.
+// at base; the stroke stays. With open = [a0, a1] it is an open line from angle a0 on the crown to
+// angle a1 on the right end (degrees, screen angles: 90 is straight down). crown grows the crown's
+// outer radius (its top rises by 2 × crown), for a cloud that holds a mark.
 export function cloudAt(g, k = 1, cx = 12, base = CLOUD.base, { open, crown = 0 } = {}) {
-  const dy = base - (12 + (CLOUD.base - 12) * k);
-  const C = CLOUD.C.map(([x, y, R], i) => [cx + (x - 12) * k, 12 + (y - 12) * k + dy - (i === 1 ? crown / 2 : 0), R * k + (i === 1 ? crown : 0)]);
-  return puffs(g, C, base, CLOUD.F * Math.min(1, k + 0.15), open);
+  const { h } = g, dy = base - (12 + (CLOUD.base - 12) * k);
+  const [[x1, y1, r1], [x2, y2, r2]] = CLOUD.C.map(([x, y, R], i) => [cx + (x - 12) * k, 12 + (y - 12) * k + dy - (i ? 0 : crown), R * k + (i ? 0 : crown) - h]);
+  const at = (x, y, r, a) => `${n(x + r * Math.cos((a * Math.PI) / 180))} ${n(y + r * Math.sin((a * Math.PI) / 180))}`;
+  // the crown's arc ends level with the top of the right end
+  const yt = y2 - r2, xt = x1 + Math.sqrt(Math.max(r1 * r1 - (yt - y1) ** 2, 0));
+  const a0 = open ? open[0] : 90, turn = (((Math.atan2(yt - y1, xt - x1) * 180) / Math.PI - a0) % 360 + 360) % 360;
+  return `M${open ? at(x1, y1, r1, a0) : `${n(x2)} ${n(base - h)}H${n(x1)}`}A${n(r1)} ${n(r1)} 0 ${turn > 180 ? 1 : 0} 1 ${n(xt)} ${n(yt)}H${n(x2)}` +
+    `A${n(r2)} ${n(r2)} 0 0 1 ${open ? at(x2, y2, r2, open[1]) : `${n(x2)} ${n(base - h)}Z`}`;
 }
 // A hill in a frame: an arc from the bottom edge up into the right edge (centre lines).
 export function hill(g, { cx = 18, cy = 25.8, r = 12.8, bottom = 21, right = 23 } = {}) {
