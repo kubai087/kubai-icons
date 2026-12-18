@@ -1025,8 +1025,8 @@ Object.assign(more, {
     weights: { [P]: 0.72, [S]: 0.28 },
     draw(g) {
       return [
-        shell(folderShape(g, 1, 1, 23, 16), { n: 'folder', role: P }),
-        line(g.seg(12, 16 - g.h, 12, 19) + g.span(8.5, 21, 1, 21) + g.span(15.5, 21, 23, 21), { n: 'wires', role: S }),
+        shell(folderShape(g, 1, 1, 23, 17), { n: 'folder', role: P }),
+        line(g.seg(12, 17 - g.h, 12, 19) + g.span(8.5, 21, 1, 21) + g.span(15.5, 21, 23, 21), { n: 'wires', role: S }),
         solid(g.area(10, 19, 4, 4, 1), { n: 'node', role: S })
       ];
     },

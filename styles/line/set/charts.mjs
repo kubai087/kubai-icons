@@ -567,16 +567,23 @@ const CHARTS = {
   },
   'target-arrow': {
     label: '目标达成', key: 'circle',
-    plan: '主体：外圈（同靶心）；辅助：中圈和射中靶心的箭（箭杆从右上斜插到中心，尾部两片箭羽，挡住后面的圆环。面性中不画箭羽，免得切出碎块）',
+    plan: '主体：外圈（同靶心，右上留出缺口）；辅助：中圈（右上同样留口）和射中靶心的箭（箭杆从右上斜插到中心，尾部两片箭羽，在缺口里，不碰圆环）。面性中是实心靶面，不画箭羽，免得切出碎块',
     weights: { [P]: 0.5, [S]: 0.5 },
     draw(g, ctx) {
-      // fill: the shaft runs on until its clear band is past the disc, so the band's end leaves no scraps
-      const t = ctx?.variant === 'fill' ? 9.75 : 8.5;
+      if (ctx?.variant === 'fill') {
+        // fill: the shaft runs on until its clear band is past the disc, so the band's end leaves no scraps
+        return [
+          shell(g.ring(12, 12, 10.75), { n: 'outer', role: P }),
+          shell(g.ring(12, 12, 6.25), { n: 'mid', role: S, on: 'outer' }),
+          line(g.seg(12, 12, 21.75, 2.25), { n: 'shaft', role: S, occ: true, part: 'arrow' })
+        ];
+      }
+      // the rings open at the top right, where the arrow comes in
       return [
-        shell(g.ring(12, 12, 10.75), { n: 'outer', role: P }),
-        shell(g.ring(12, 12, 6.25), { n: 'mid', role: S, on: 'outer' }),
-        line(g.seg(12, 12, 12 + t, 12 - t), { n: 'shaft', role: S, occ: true, part: 'arrow' }),
-        line(g.pl([[18, 2.5], [18, 6], [21.5, 6]]), { n: 'tail', role: S, occ: true, part: 'arrow', only: 'outline' })
+        line(g.arc(12, 12, 10.75 - g.h, -10, 280), { n: 'outer', role: P }),
+        line(g.arc(12, 12, 6.25 - g.h, 14 * Math.max(0, g.s - 2), 270 - 14 * Math.max(0, g.s - 2)), { n: 'mid', role: S }),
+        line(g.seg(12, 12, 18, 6), { n: 'shaft', role: S, part: 'arrow' }),
+        line(g.pl([[18, 2.5], [18, 6], [21.5, 6]]), { n: 'tail', role: S, part: 'arrow' })
       ];
     },
     light: ['shaft', 'tail'],
