@@ -140,7 +140,6 @@
  "Agent skill for drawing icons": "아이콘을 그리는 Agent Skill",
  "All of an icon's colors are calculated from one accent color. By default, the accent is <0>currentColor</0>, so you can change it by setting the CSS <1>color</1> property on the icon or on any ancestor:": "아이콘의 모든 색상은 하나의 강조 색상에서 계산됩니다. 기본 강조 색상은 <0>currentColor</0>이므로 아이콘이나 상위 요소에 CSS <1>color</1> 속성을 지정해 바꿀 수 있습니다.",
  "An Iconify icon name is the set's prefix and the icon's name, joined by a colon. The icon names are the same as in this library, so <0>Folder</0> from <1>kubai-icons-react/line</1> is <2>kubai-line:folder</2>. Iconify reads both sets from the <3>kubai-icons-static</3> package and updates them after each release. The layered style isn't on Iconify: its icons use gradients, filters and sometimes text, which Iconify sets don't support.": "Iconify 아이콘 이름은 세트의 접두사와 아이콘 이름을 콜론으로 이은 것입니다. 아이콘 이름은 이 라이브러리와 같으므로 <1>kubai-icons-react/line</1>의 <0>Folder</0>는 <2>kubai-line:folder</2>가 됩니다. Iconify는 두 세트를 <3>kubai-icons-static</3> 패키지에서 읽어 오며 릴리스할 때마다 업데이트합니다. 레이어드 스타일은 Iconify에 없습니다. 그라디언트, 필터, 경우에 따라 텍스트를 사용하는데 Iconify 아이콘 세트는 이를 지원하지 않기 때문입니다.",
- "An agent skill that draws new icons in the styles of the Kubai Icons library, layered and animated, solid two-tone or line, in Claude Code, Codex and other coding agents.": "Claude Code, Codex 등의 코딩 Agent에서 Kubai Icons 라이브러리의 스타일(애니메이션이 있는 레이어드, 솔리드 투톤, 라인)로 새 아이콘을 그리는 Agent Skill입니다.",
  "An icon has a mid-tone back piece with a drop shadow, and usually a lighter front piece with a soft highlight along its top edge. White content, such as a symbol or lines, can sit between the two. An icon with no front piece has white content large enough to form a second layer. The top corners of the front piece are rounded separately, which exposes the back piece at the corners.": "아이콘은 드롭 섀도가 있는 중간 톤의 뒷면 조각과, 대개 윗부분에 부드러운 하이라이트가 있는 더 밝은 앞면 조각으로 이루어집니다. 기호나 선 같은 흰색 내용은 두 조각 사이에 놓일 수 있습니다. 앞면 조각이 없는 아이콘은 흰색 내용이 충분히 커서 두 번째 레이어를 이룹니다. 앞면 조각의 위쪽 모서리는 따로 둥글게 처리되어 모서리에서 뒷면 조각이 드러납니다.",
  "And with the web component:": "웹 컴포넌트에서도 마찬가지입니다.",
  "Angular": "Angular",
@@ -1106,5 +1105,6 @@
  "Line: <0>line.Outline</0> (default), <1>line.LineDuo</1>, <2>line.Fill</2> or <3>line.SolidTint</3>, the same variants as on the web.": "라인: <0>line.Outline</0>(기본값), <1>line.LineDuo</1>, <2>line.Fill</2>, <3>line.SolidTint</3> 중 하나이며 웹과 같은 변형입니다.",
  "Line: the stroke width, 2 by default. Any width above 0 is drawn as on the web.": "라인: 획 두께이며 기본값은 2입니다. 0보다 큰 두께는 모두 웹과 같이 그립니다.",
  "Width and height in DIPs, 24 by default.": "너비와 높이이며 단위는 DIP, 기본값은 24입니다.",
- "Width and height in points, 24 by default.": "너비와 높이이며 단위는 포인트, 기본값은 24입니다."
+ "Width and height in points, 24 by default.": "너비와 높이이며 단위는 포인트, 기본값은 24입니다.",
+ "An AI agent skill for Claude Code and Codex that draws custom animated SVG icons in Kubai’s layered, two-tone, and line styles.": "Claude Code와 Codex에서 Kubai의 레이어드, 투톤, 라인 스타일로 맞춤 애니메이션 SVG 아이콘을 그리는 AI 에이전트 스킬입니다."
 }

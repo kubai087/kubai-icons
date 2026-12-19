@@ -103,8 +103,8 @@ const page = (bundle) => `<!doctype html><meta charset="utf-8">
 <div class="blur">${blur}</div>
 <div class="copy">
   <div class="brand">${logo}<span>Kubai Icons</span></div>
-  <h1>Every icon<br>knows its move</h1>
-  <p class="sub">${count} animated icons in 3 styles,<br>for React, Vue, Svelte, Solid, SwiftUI<br>and plain JavaScript.</p>
+  <h1>Icons that<br>come alive</h1>
+  <p class="sub">${count} animated SVG icons in 3 styles —<br>folders open, bells ring, locks unlock.</p>
 </div>
 <script>${bundle.replace(/<\/script/g, '<\\/script')}</script>`;
 

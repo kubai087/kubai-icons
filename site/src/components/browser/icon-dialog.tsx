@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
 import { Drawer } from "@base-ui/react/drawer";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -47,6 +47,12 @@ export function IconDialog({ meta: current, related: currentRelated, onClose, ..
   // shows no focus ring. The arrow keys scroll the panel from here.
   const content = useRef<HTMLDivElement>(null);
   const open = Boolean(current);
+  // Don't drop a keyboard focus ring back onto an icon tile that was opened with a click or tap.
+  const byPointer = useRef(false);
+  useEffect(() => {
+    if (open) byPointer.current = document.documentElement.hasAttribute("data-pointer");
+  }, [open]);
+  const restoreFocus = () => !byPointer.current;
   const phone = usePhone();
   // Once the content scrolls, the close button gets a backing so the colour chip passing under
   // it stays readable. At the top it sits on the preview band with none.
@@ -65,6 +71,7 @@ export function IconDialog({ meta: current, related: currentRelated, onClose, ..
             {/* The popup reaches 3rem below the screen, so pulling it up past the top shows no gap. */}
             <Drawer.Popup
               initialFocus={content}
+              finalFocus={restoreFocus}
               className={`relative -mb-12 flex max-h-[calc(100dvh-2.5rem+3rem)] w-full flex-col rounded-t-panel bg-popover pb-12 text-control text-popover-foreground ring-1 ring-foreground/10 outline-none [transform:translateY(var(--drawer-swipe-movement-y))] transition-transform duration-300 ${EASE} data-ending-style:duration-[calc(var(--drawer-swipe-strength)*300ms)] data-ending-style:[transform:translateY(calc(100%-3rem+2px))] data-starting-style:[transform:translateY(calc(100%-3rem+2px))] data-swiping:select-none`}
             >
               <span aria-hidden className="pointer-events-none absolute inset-x-0 top-2 z-10 mx-auto h-1 w-9 rounded-pill bg-foreground/20" />
@@ -86,7 +93,7 @@ export function IconDialog({ meta: current, related: currentRelated, onClose, ..
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent initialFocus={content} className="max-h-[calc(100dvh-2rem)] gap-0 rounded-panel p-0 sm:max-w-3xl" closeClassName="top-3 end-3 size-8">
+      <DialogContent initialFocus={content} finalFocus={restoreFocus} className="max-h-[calc(100dvh-2rem)] gap-0 rounded-panel p-0 sm:max-w-3xl" closeClassName="top-3 end-3 size-8">
         {/* Only the content scrolls, so the close button stays in reach. */}
         <div ref={content} tabIndex={-1} className="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[inherit] outline-none">
           {meta && <IconDetail meta={meta} related={related} title={DialogTitle} description={DialogDescription} footer={meta.style ? undefined : <IconPageLink meta={meta} />} {...rest} />}

@@ -31,7 +31,7 @@ export function AgentGuide({ className }: { className?: string }) {
       <DialogContent className="max-h-[calc(100dvh-2rem)] gap-4 overflow-y-auto p-panel sm:max-w-xl">
         <DialogHeader>
           <DialogTitle className="text-subheading font-semibold">{tr("Ask your agent", "交给 Agent")}</DialogTitle>
-          <DialogDescription>{tr("Copy this and send it to your agent.", "复制下面的提示词，发给你的 Agent。")}</DialogDescription>
+          <DialogDescription>{tr("Send this prompt to your coding agent.", "复制发给你的编程 Agent")}</DialogDescription>
         </DialogHeader>
         <Segmented
           fill
@@ -39,8 +39,8 @@ export function AgentGuide({ className }: { className?: string }) {
           onChange={setUse}
           label={tr("What the icons are for", "图标的用途")}
           options={[
-            { value: "product", label: tr("In my product", "用在产品里") },
-            { value: "slides", label: tr("Slides or documents", "用在 PPT 或文档") },
+            { value: "product", label: tr("In my app", "接入项目") },
+            { value: "slides", label: tr("Slides & docs", "PPT 与文档") },
           ]}
         />
         {/* Both prompts hold their space, so the dialog keeps its height between them. */}

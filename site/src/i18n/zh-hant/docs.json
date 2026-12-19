@@ -140,7 +140,6 @@
  "Agent skill for drawing icons": "用於繪製圖示的 Agent Skill",
  "All of an icon's colors are calculated from one accent color. By default, the accent is <0>currentColor</0>, so you can change it by setting the CSS <1>color</1> property on the icon or on any ancestor:": "圖示的所有顏色都由同一個主色計算而來。主色預設為 <0>currentColor</0>，因此可在圖示或任何上層元素上設定 CSS 的 <1>color</1> 屬性來變更：",
  "An Iconify icon name is the set's prefix and the icon's name, joined by a colon. The icon names are the same as in this library, so <0>Folder</0> from <1>kubai-icons-react/line</1> is <2>kubai-line:folder</2>. Iconify reads both sets from the <3>kubai-icons-static</3> package and updates them after each release. The layered style isn't on Iconify: its icons use gradients, filters and sometimes text, which Iconify sets don't support.": "Iconify 的圖示名稱由圖示集前綴和圖示名組成，中間以冒號連接。圖示名與本圖示庫一致，所以 <1>kubai-icons-react/line</1> 中的 <0>Folder</0> 對應 <2>kubai-line:folder</2>。Iconify 從 <3>kubai-icons-static</3> 套件讀取這兩個圖示集，並在每次發布後更新。分層風格沒有收錄到 Iconify：它的圖示用到了漸層、濾鏡，有些還包含文字，而 Iconify 圖示集不支援這些內容。",
- "An agent skill that draws new icons in the styles of the Kubai Icons library, layered and animated, solid two-tone or line, in Claude Code, Codex and other coding agents.": "可在 Claude Code、Codex 和其他程式開發 Agent 中，依 Kubai Icons 圖示庫的風格繪製新圖示的 Agent Skill：支援分層動態圖示、實心雙色圖示與線性圖示。",
  "An icon has a mid-tone back piece with a drop shadow, and usually a lighter front piece with a soft highlight along its top edge. White content, such as a symbol or lines, can sit between the two. An icon with no front piece has white content large enough to form a second layer. The top corners of the front piece are rounded separately, which exposes the back piece at the corners.": "圖示有一個帶陰影的中間色調底層，通常還有一個較淺的前層，上緣有柔和的高光。符號或線條等白色內容可位於兩層之間。沒有前層的圖示，其白色內容會大到足以形成第二層。前層的上方兩個圓角單獨設定，使底層在轉角處露出。",
  "And with the web component:": "使用 Web Component 時也一樣：",
  "Angular": "Angular",
@@ -1106,5 +1105,6 @@
  "Line: <0>line.Outline</0> (default), <1>line.LineDuo</1>, <2>line.Fill</2> or <3>line.SolidTint</3>, the same variants as on the web.": "線性：<0>line.Outline</0>（預設）、<1>line.LineDuo</1>、<2>line.Fill</2> 或 <3>line.SolidTint</3>，與網頁版的變體相同。",
  "Line: the stroke width, 2 by default. Any width above 0 is drawn as on the web.": "線性：描邊寬度，預設為 2。任何大於 0 的寬度都會如同網頁版一樣繪製。",
  "Width and height in DIPs, 24 by default.": "寬度和高度，單位為 DIP，預設為 24。",
- "Width and height in points, 24 by default.": "寬度和高度，單位為點，預設為 24。"
+ "Width and height in points, 24 by default.": "寬度和高度，單位為點，預設為 24。",
+ "An AI agent skill for Claude Code and Codex that draws custom animated SVG icons in Kubai’s layered, two-tone, and line styles.": "適用於 Claude Code 與 Codex 的 AI Agent Skill，可依 Kubai 的分層、雙色與線性風格繪製客製動態 SVG 圖示。"
 }

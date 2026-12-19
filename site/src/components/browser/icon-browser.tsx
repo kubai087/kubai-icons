@@ -455,7 +455,7 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
             </div>
           ) : (
             <div ref={gridBox}>
-              <IconGrid icons={results} tile={tile} size={gridSize} color={color} variant={prefs.variant} selecting={selecting && !duo} hits={hits} onOpen={openIcon} />
+              <IconGrid icons={results} tile={tile} size={gridSize} color={color} variant={prefs.variant} selecting={selecting && !duo} hits={hits} activeName={open?.name} onOpen={openIcon} />
             </div>
           )}
         </div>

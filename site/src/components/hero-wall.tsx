@@ -98,7 +98,7 @@ const WallTile = memo(function WallTile({ Icon, DuoIcon, LineIcon, style, color,
   return (
     <div
       ref={ref}
-      className={cn(tile(), "rise-in aspect-square", playing && "bg-surface-hover")}
+      className={cn(tile(), "@container rise-in aspect-square rounded-card lg:rounded-tile", playing && "bg-surface-hover")}
       // Tiles arrive along the diagonals, after the headline.
       style={{ "--i": 2 + (index % 5) + Math.floor(index / 5) } as CSSProperties}
       onPointerEnter={(e) => { if (e.pointerType === "mouse") setHeld(true); }}
@@ -106,7 +106,7 @@ const WallTile = memo(function WallTile({ Icon, DuoIcon, LineIcon, style, color,
       onClick={toggles ? () => setSaved((v) => !v) : undefined}
     >
       {/* A switch of style swaps each tile in turn, along the diagonals like their arrival. */}
-      <span key={style} className="swap-pop grid place-items-center" style={{ animationDelay: `${((index % 5) + Math.floor(index / 5)) * 40}ms` }}>
+      <span key={style} className="swap-pop grid place-items-center [&_svg]:size-[clamp(1.375rem,34cqw,2.25rem)]" style={{ animationDelay: `${((index % 5) + Math.floor(index / 5)) * 40}ms` }}>
         {style === "duotone" ? <DuoIcon size={36} color={color} trigger="none" hover={hover} /> : style === "line" ? <LineIcon size={36} color={color} strokeWidth={LINE_SITE_STROKE} trigger="none" hover={hover} /> : <Icon size={36} color={color} trigger="none" hover={hover} active={toggles ? saved : undefined} />}
       </span>
     </div>
@@ -138,7 +138,7 @@ export function HeroWall() {
         />
         <WallPause />
       </div>
-      <div ref={ref} className="grid w-full grid-cols-5 gap-tiles">
+      <div ref={ref} className="grid w-full grid-cols-4 gap-tiles min-[480px]:grid-cols-5 md:grid-cols-10 lg:grid-cols-5">
         {WALL.map((Icon, i) => {
           const line = STORY.findIndex((s) => s.Icon === Icon);
           return <WallTile key={i} Icon={Icon} DuoIcon={DUO_WALL[i]} LineIcon={LINE_WALL[i]} style={style} color={COLORS[i % COLORS.length]} offset={offsetOf(i)} running={running} index={i} told={line >= 0} playing={line >= 0 && line === beat} />;

@@ -140,7 +140,6 @@
  "Agent skill for drawing icons": "アイコンを描く Agent Skill",
  "All of an icon's colors are calculated from one accent color. By default, the accent is <0>currentColor</0>, so you can change it by setting the CSS <1>color</1> property on the icon or on any ancestor:": "アイコンのすべての色は、1 つのアクセントカラーから計算されます。デフォルトのアクセントは <0>currentColor</0> なので、アイコンまたは任意の祖先要素に CSS の <1>color</1> プロパティを設定すれば変更できます。",
  "An Iconify icon name is the set's prefix and the icon's name, joined by a colon. The icon names are the same as in this library, so <0>Folder</0> from <1>kubai-icons-react/line</1> is <2>kubai-line:folder</2>. Iconify reads both sets from the <3>kubai-icons-static</3> package and updates them after each release. The layered style isn't on Iconify: its icons use gradients, filters and sometimes text, which Iconify sets don't support.": "Iconify のアイコン名は、セットのプレフィックスとアイコン名をコロンでつないだものです。アイコン名はこのライブラリと同じなので、<1>kubai-icons-react/line</1> の <0>Folder</0> は <2>kubai-line:folder</2> になります。Iconify は両方のセットを <3>kubai-icons-static</3> パッケージから読み込み、リリースのたびに更新します。レイヤースタイルは Iconify にはありません。グラデーションやフィルター、場合によってはテキストを使っており、Iconify のアイコンセットではこれらに対応していないためです。",
- "An agent skill that draws new icons in the styles of the Kubai Icons library, layered and animated, solid two-tone or line, in Claude Code, Codex and other coding agents.": "Claude Code、Codex などのコーディング Agent で、Kubai Icons ライブラリのスタイル (レイヤー構造のアニメーションアイコン、塗りの 2 色アイコン、または線アイコン) で新しいアイコンを描く Agent Skill です。",
  "An icon has a mid-tone back piece with a drop shadow, and usually a lighter front piece with a soft highlight along its top edge. White content, such as a symbol or lines, can sit between the two. An icon with no front piece has white content large enough to form a second layer. The top corners of the front piece are rounded separately, which exposes the back piece at the corners.": "アイコンは、ドロップシャドウ付きの中間トーンの背面パーツと、たいていは上端に柔らかいハイライトのある明るい前面パーツでできています。シンボルや線などの白い要素は、その 2 つの間に置かれることがあります。前面パーツのないアイコンでは、白い要素が 2 つ目のレイヤーになるだけの大きさを持ちます。前面パーツの上側の角は個別に丸められており、その角で背面パーツが見えます。",
  "And with the web component:": "Web コンポーネントでも同様です。",
  "Angular": "Angular",
@@ -1106,5 +1105,6 @@
  "Line: <0>line.Outline</0> (default), <1>line.LineDuo</1>, <2>line.Fill</2> or <3>line.SolidTint</3>, the same variants as on the web.": "ライン：<0>line.Outline</0>（デフォルト）、<1>line.LineDuo</1>、<2>line.Fill</2>、<3>line.SolidTint</3> のいずれかで、Web と同じバリアントです。",
  "Line: the stroke width, 2 by default. Any width above 0 is drawn as on the web.": "ライン：線の太さで、デフォルトは 2 です。0 より大きい太さなら、どれでも Web と同じように描画します。",
  "Width and height in DIPs, 24 by default.": "幅と高さ（DIP 単位）。デフォルトは 24 です。",
- "Width and height in points, 24 by default.": "幅と高さ（ポイント単位）。デフォルトは 24 です。"
+ "Width and height in points, 24 by default.": "幅と高さ（ポイント単位）。デフォルトは 24 です。",
+ "An AI agent skill for Claude Code and Codex that draws custom animated SVG icons in Kubai’s layered, two-tone, and line styles.": "Claude Code や Codex で、Kubai のレイヤー・2 色・線スタイルのカスタム動く SVG アイコンを描画する AI エージェントスキル。"
 }

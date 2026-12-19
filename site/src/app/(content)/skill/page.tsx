@@ -4,7 +4,7 @@ import { Prose, Title, Code } from "@/components/docs/prose";
 import type { Locale } from "@/lib/i18n";
 import { installSkillPrompt, REPO } from "@/lib/site";
 
-export const metadata = pageMeta({ title: "Agent skill for drawing icons", path: "/skill/", description: "An agent skill that draws new icons in the styles of the Kubai Icons library, layered and animated, solid two-tone or line, in Claude Code, Codex and other coding agents." });
+export const metadata = pageMeta({ title: "Agent skill for drawing icons", path: "/skill/", description: "An AI agent skill for Claude Code and Codex that draws custom animated SVG icons in Kubai’s layered, two-tone, and line styles." });
 
 export default function Page({ locale = "en" }: { locale?: Locale } = {}) {
   return (

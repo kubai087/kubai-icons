@@ -18,7 +18,7 @@ export function ShowcasePage({ locale }: { locale: Locale }) {
   return (
     <Container className="min-h-[calc(100dvh-var(--header))] pt-10 pb-section">
       <div className="flex items-end justify-between gap-4">
-        <h1 className="font-heading text-title font-semibold">{pick(locale, "Trusted by projects", "深受这些项目信赖")}</h1>
+        <h1 className="font-heading text-title font-semibold">{pick(locale, "Used in production", "这些项目正在使用")}</h1>
         {submitLink("max-sm:hidden")}
       </div>
 

@@ -60,9 +60,9 @@ export function FeaturedShowcase({ className }: { className?: string }) {
   return (
     <section ref={sectionRef} aria-label={tr("Projects using Kubai Icons", "使用 Kubai Icons 的项目")} className={cn("flex flex-col gap-3.5 py-2", className)}>
       <div className={cn("flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1", chinese && "font-zh")}>
-        <h2 className="font-heading text-heading font-semibold text-foreground">{tr("Trusted by projects", "深受这些项目信赖")}</h2>
+        <h2 className="font-heading text-heading font-semibold text-foreground">{tr("Used in production", "这些项目正在使用")}</h2>
         <Link href={loc("/showcase/")} className="tap relative group/link inline-flex items-center gap-1 py-1 text-control font-medium text-muted-foreground transition-colors hover:text-foreground">
-          {tr("All", "全部")}
+          {tr("View showcase", "查看全部")}
           <ChevronRightIcon className="size-3.5 rtl:rotate-180 transition-transform duration-200 group-hover/link:translate-x-0.5 rtl:group-hover/link:-translate-x-0.5 motion-reduce:transition-none" />
         </Link>
       </div>

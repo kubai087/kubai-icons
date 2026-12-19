@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Prose, Title, Code } from "@/components/docs/prose";
 import { installSkillPrompt, REPO } from "@/lib/site";
 
-export const metadata = pageMeta({ title: "绘制图标的 Agent Skill", path: "/zh/skill/", description: "一个 Agent Skill，可在 Claude Code、Codex 和其他编程 Agent 中，按 Kubai Icons 图标库的风格绘制新图标：分层动态图标、实心双色图标或线性图标。" });
+export const metadata = pageMeta({ title: "绘制图标的 Agent Skill", path: "/zh/skill/", description: "适用于 Claude Code 与 Codex 的图标绘制 Skill，按 Kubai 分层、双色、线性规范自动生成动态 SVG 图标。" });
 
 export default function Page() {
   return (

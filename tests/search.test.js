@@ -9,6 +9,7 @@ const icons = [
   { name: 'lock', category: 'security', tags: ['private'] },
 ];
 const keywords = {
+  cart: { shape: [], object: [], meaning: [], action: [], local: ['购物车', '收纳盒'] },
   folder: { shape: ['rectangle'], object: ['directory'], meaning: ['storage'], action: ['organize'], local: ['文件夹'] },
   lock: { shape: ['rounded'], object: ['padlock'], meaning: ['security'], action: ['sign in'], local: ['锁'] },
 };
@@ -44,7 +45,10 @@ describe('icon search', () => {
   });
   it('reports the keyword behind a match, not the name', () => {
     const folder = list.find((i) => i.name === 'folder');
+    const cart = list.find((i) => i.name === 'cart');
     expect(matchedKeyword(folder, 'storage')).toBe('storage');
     expect(matchedKeyword(folder, 'folder')).toBeNull();
+    expect(matchedKeyword(folder, '文件')).toBeNull();
+    expect(matchedKeyword(cart, '收纳')).toBe('收纳盒');
   });
 });
