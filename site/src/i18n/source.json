@@ -651,6 +651,7 @@
   "For SwiftUI apps, use the <0>Swift package</0> instead. It draws every icon natively in all three styles, sharp at every size and with its motion.",
   "For a full local copy, for example to build an asset library or bundle icons into a native app, install the static package:",
   "For a motion that follows something other than hover, such as an open panel or a drag over a drop zone, set <0>trigger=\"none\"</0> and drive the <1>hover</1> prop. <2>true</2> plays the motion and <3>false</3> reverses it.",
+  "For about 15% of visits, the analytics service also records a replay and a heatmap: how the page changes, mouse movements, clicks and scrolling, for up to five minutes. Text typed into fields is masked in the browser before it is sent. Unlike page views, a replay keeps the full page address, including the query string and the fragment that holds a collection.",
   "For an accessible name, pass <0>title</0>; without it the icon is hidden from screen readers, as a decorative font icon usually is. If you use Material icons through a component library, the same mapping applies: a size prop such as MUI's <1>fontSize</1> becomes <2>size</2> in pixels, and a theme color becomes a CSS color. In plain HTML, the web component replaces the span: <3><kubai-icon name=\"bell\" icon-style=\"line\"></3>; see <4>No build step</4>.",
   "For anything else, search the <0>icon library</0> by name or meaning.",
   "For finer control, set these custom properties on an icon or any ancestor. Marks are the lines and symbols drawn on an icon.",

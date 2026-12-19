@@ -26,6 +26,7 @@ export default function Page() {
           <p>The analytics service does not set cookies. It receives the IP address and user agent that accompany any web request. Search terms are sent as typed, so do not enter personal information in the search box.</p>
           <p>Browsers that send Do Not Track or Global Privacy Control do not load the analytics script, so neither their page views nor their events are counted.</p>
           <p>A visitor&apos;s icon collection and display preferences are stored only in that browser. A collection link holds the list in the URL fragment, which browsers do not send to the server, and analytics is set to leave it out.</p>
+          <p>For about 15% of visits, the analytics service also records a replay and a heatmap: how the page changes, mouse movements, clicks and scrolling, for up to five minutes. Text typed into fields is masked in the browser before it is sent. Unlike page views, a replay keeps the full page address, including the query string and the fragment that holds a collection.</p>
           <p>The star count in the header is read from GitHub&apos;s public API, so the browser contacts api.github.com for it. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub&apos;s privacy statement</a> for how those requests are handled.</p>
         </div>
     </Prose>

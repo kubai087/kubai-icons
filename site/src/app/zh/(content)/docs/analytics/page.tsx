@@ -27,6 +27,7 @@ export default function Page() {
           <p>该统计服务不设置 Cookie，但会接收每次网络请求附带的 IP 地址和用户代理。搜索词按输入内容原样发送，因此请勿在搜索框中输入个人信息。</p>
           <p>发送 Do Not Track 或 Global Privacy Control 信号的浏览器不会加载分析脚本，因此这些浏览器的页面浏览和事件都不计入统计。</p>
           <p>收藏夹和显示偏好仅保存在访客的浏览器中。收藏夹链接将列表保存在 URL 片段中，浏览器不会将 URL 片段发送至服务器，分析工具也已设置为将其排除。</p>
+          <p>约 15% 的访问还会被该统计服务录制回放和热图，内容包括页面变化、鼠标移动、点击和滚动，每次最长 5 分钟。输入框中的文字会先在浏览器中遮罩，再发送。与页面浏览不同，回放会保留完整的页面地址，包括查询参数和存放收藏夹的 URL 片段。</p>
           <p>页眉中的星标数读取自 GitHub 的公开 API，因此浏览器会为此访问 api.github.com。有关这些请求的处理方式，请参阅 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隐私声明</a>。</p>
         </div>
     </Prose>
