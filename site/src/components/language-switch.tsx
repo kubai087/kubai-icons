@@ -5,6 +5,7 @@ import { CheckIcon, LanguagesIcon } from "@/components/kit/ui-icons";
 import { startNavigation } from "@/components/nav-progress";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { languageOf, LANGUAGES, localeOf, localize } from "@/lib/i18n";
+import { rememberLanguage } from "@/lib/language-choice";
 import { asset } from "@/lib/site";
 import { useResetAcrossLg } from "@/lib/use-reset-across-lg";
 import { useTr } from "@/lib/use-locale";
@@ -28,6 +29,7 @@ export function useLanguages() {
       // Moves within the app, so the header stays in place. The search and the open icon
       // travel with the address, and the reader keeps their place on the page.
       onClick: (e) => {
+        rememberLanguage(code);
         if (e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
         startNavigation();
