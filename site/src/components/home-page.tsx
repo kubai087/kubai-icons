@@ -79,9 +79,9 @@ export function HomePage({ locale }: { locale: Locale }) {
           <HeroWall />
         </section>
 
-        <FeaturedShowcase className="pb-6 lg:pb-8" />
+        <FeaturedShowcase className="pb-8" />
       </div>
-      <StyleBand className="reveal mt-6 lg:mt-8" />
+      <StyleBand className="reveal mt-10 lg:mt-16" />
       <FeatureCards className="reveal mt-6" moduleBytes={{ layered: moduleBytes(MODULE_DEMO), duotone: moduleBytes(MODULE_DEMO, "duotone"), line: moduleBytes(MODULE_DEMO, "line") }} />
       <SkillPrompt className="reveal mt-6 rounded-panel px-panel py-5" />
     </Container>
