@@ -9,12 +9,12 @@ export const AUTHOR = { name: "Kubai087", x: "https://x.com/kubai087" } as const
 /** The author's name as shown to people: Chinese pages use the Chinese one. */
 export const authorName = (locale: string) => (locale === "zh" ? "枯白 Kubai" : AUTHOR.name);
 /**
- * A partner's or sponsor's address with utm_source=kubai.design, so their analytics can tell
+ * A partner's or sponsor's address with utm_source=kubaiicons, so their analytics can tell
  * visits from this site apart. An address that already names a source keeps its own.
  */
 export function withSource(url: string): string {
   const u = new URL(url);
-  if (!u.searchParams.has("utm_source")) u.searchParams.set("utm_source", "kubai.design");
+  if (!u.searchParams.has("utm_source")) u.searchParams.set("utm_source", "kubaiicons");
   return u.toString();
 }
 /** The post on X that describes the paid places, where open places link. */
