@@ -59,7 +59,7 @@ func TestPreviewStillWithLessMotion(t *testing.T) {
 	if !bytes.Equal(rest, previewPixels(t, tt, hint)) {
 		t.Fatal("the preview moved although the system asks for less motion")
 	}
-	if tt.FramePending() {
+	if tt.FrameRequested() {
 		t.Fatal("the preview keeps asking for frames although it does not move")
 	}
 }
@@ -97,7 +97,7 @@ func TestGridTours(t *testing.T) {
 	if !ok {
 		t.Fatal("the first icon is not on screen")
 	}
-	tt.Move(r.X+r.W/2, r.Y-20)
+	tt.MoveTo(ui.Point{X: r.X + r.W/2, Y: r.Y - 20})
 	at := g.tourAt
 	tt.Advance(2*tourStep + tourStep/2)
 	if g.tourAt == at {
@@ -111,7 +111,7 @@ func TestGridStillWithLessMotion(t *testing.T) {
 	g.selName = ""
 	tt := ui.NewTesterWith(g.view, 1280, 820, ui.TesterOptions{Preferences: ui.Preferences{ReduceMotion: true}})
 	tt.Advance(3 * tourStep)
-	if len(g.tour) != 0 || tt.FramePending() {
-		t.Fatalf("%d icons play and a frame is pending: %v", len(g.tour), tt.FramePending())
+	if len(g.tour) != 0 || tt.FrameRequested() {
+		t.Fatalf("%d icons play and a frame is requested: %v", len(g.tour), tt.FrameRequested())
 	}
 }
