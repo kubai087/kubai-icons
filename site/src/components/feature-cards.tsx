@@ -87,7 +87,7 @@ function BadgesCard() {
       </Row>
       {/* Layered and line badges take their own colour; two-tone draws the mark in the icon's colours. */}
       {style !== "duotone" ? (
-        <Segmented value={tone} onChange={setTone} label={tr("Badge color", "角标颜色")} options={[{ value: "mono", label: tr("Mono", "单色") }, { value: "semantic", label: tr("Color", "彩色") }]} />
+        <Segmented fill value={tone} onChange={setTone} label={tr("Badge color", "角标颜色")} options={[{ value: "mono", label: tr("Mono", "单色") }, { value: "semantic", label: tr("Color", "彩色") }]} />
       ) : (
         <p className="flex h-8 items-center text-caption text-muted-foreground">{tr("Drawn in the icon's own color", "角标与图标同色")}</p>
       )}

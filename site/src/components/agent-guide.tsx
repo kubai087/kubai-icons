@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 type Use = "product" | "slides";
 
 /** Opens the prompts that hand the icons to an agent, one for each way of using them. */
-export function AgentGuide() {
+export function AgentGuide({ className }: { className?: string }) {
   const locale = useLocale();
   const tr = useTr();
   const [use, setUse] = useState<Use>("product");
@@ -25,7 +25,7 @@ export function AgentGuide() {
   };
   return (
     <Dialog>
-      <DialogTrigger render={<Button size="xl" variant="outline" data-kubai-trigger />}>
+      <DialogTrigger render={<Button size="xl" variant="outline" className={className} data-kubai-trigger />}>
         {tr("Ask your agent", "交给 Agent")}
       </DialogTrigger>
       <DialogContent className="max-h-[calc(100dvh-2rem)] gap-4 overflow-y-auto p-panel sm:max-w-xl">
@@ -34,6 +34,7 @@ export function AgentGuide() {
           <DialogDescription>{tr("Copy this and send it to your agent.", "复制下面的提示词，发给你的 Agent。")}</DialogDescription>
         </DialogHeader>
         <Segmented
+          fill
           value={use}
           onChange={setUse}
           label={tr("What the icons are for", "图标的用途")}

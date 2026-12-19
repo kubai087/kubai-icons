@@ -84,7 +84,7 @@ function HeaderMenuPanel({ className }: { className?: string }) {
             </Collapsible.Root>
             <DropdownMenuSeparator className="mx-1 my-1.5" />
             <DropdownMenuItem className={ITEM} render={<Link href={loc("/showcase/")} />}>
-              <LayoutGridIcon />{tr("Projects", "项目墙")}
+              <LayoutGridIcon />{tr("Showcase", "项目墙")}
             </DropdownMenuItem>
             <DropdownMenuItem className={ITEM} render={<Link href={loc("/links/")} />}>
               <Link2Icon />{tr("Partners", "合作伙伴")}

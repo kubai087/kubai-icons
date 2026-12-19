@@ -130,6 +130,7 @@ export function HeroWall() {
       {/* The style switch sits at the edge the wall lines up with: the start in one column, the end beside the text. */}
       <div className="rise-in flex items-center gap-2 lg:flex-row-reverse [--i:1]">
         <Segmented
+          fill
           value={style}
           onChange={setStyle}
           label={tr("Style", "风格")}

@@ -93,6 +93,16 @@ export function StyleBand({ className }: { className?: string }) {
   // The loop runs only while the icons are on screen, unless paused or with reduced motion.
   const running = useWallLoop(ref);
 
+  const styleSwitch = (
+    <Segmented
+      fill
+      value={style}
+      onChange={setBandStyle}
+      label={tr("Style", "风格")}
+      options={STYLE_OPTIONS.map((o) => ({ value: o.value, label: tr(o.en, o.zh) }))}
+    />
+  );
+
   return (
     <section aria-labelledby="style-band" className={cn(panel, "grid gap-8 p-5 sm:p-8 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-14 lg:p-10", className)}>
       <div className="space-y-6">
@@ -108,31 +118,36 @@ export function StyleBand({ className }: { className?: string }) {
             )}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Segmented
-            value={style}
-            onChange={setBandStyle}
-            label={tr("Style", "风格")}
-            options={STYLE_OPTIONS.map((o) => ({ value: o.value, label: tr(o.en, o.zh) }))}
-          />
-          {style === "line" && (
-            // The four line variants as small samples of themselves; their names show on hover.
-            <Segmented
-              value={line.variant}
-              onChange={(variant) => setLineSettings({ variant })}
-              label={tr("Variant", "变体")}
-              dense
-              options={LINE_VARIANTS.map((o) => ({ value: o.value, title: tr(o.en, o.zh), label: <span className="pointer-events-none"><LineVariantSample variant={o.value} /><span className="sr-only">{tr(o.en, o.zh)}</span></span> }))}
-            />
+        <div className="flex flex-wrap items-center gap-2 max-sm:flex-col max-sm:items-stretch">
+          {style === "line" ? (
+            <>
+              {styleSwitch}
+              <div className="flex items-center gap-2">
+                {/* The four line variants as small samples of themselves; their names show on hover. */}
+                <Segmented
+                  fill
+                  value={line.variant}
+                  onChange={(variant) => setLineSettings({ variant })}
+                  label={tr("Variant", "变体")}
+                  dense
+                  options={LINE_VARIANTS.map((o) => ({ value: o.value, title: tr(o.en, o.zh), label: <span className="pointer-events-none"><LineVariantSample variant={o.value} /><span className="sr-only">{tr(o.en, o.zh)}</span></span> }))}
+                />
+                <WallPause />
+              </div>
+            </>
+          ) : (
+            <div className="flex items-center gap-2">
+              {styleSwitch}
+              <WallPause />
+            </div>
           )}
-          <WallPause />
         </div>
-        <div className="flex flex-wrap gap-3">
-          <Button size="lg" nativeButton={false} render={<Link href={loc(`/icons/?style=${style === "layered" ? "line" : style}`)} />}>
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3">
+          <Button size="lg" nativeButton={false} className="w-full max-sm:h-11 max-sm:gap-2 max-sm:px-5 max-sm:[&_svg:not([class*='size-'])]:size-[18px] sm:w-auto" render={<Link href={loc(`/icons/?style=${style === "layered" ? "line" : style}`)} />}>
             {style === "duotone" ? tr("Browse two-tone icons", "浏览双色图标") : tr("Browse line icons", "浏览线性图标")}
             <ChevronRightIcon data-icon="inline-end" className="rtl:rotate-180 transition-[translate] duration-200 group-hover/button:translate-x-0.5 rtl:group-hover/button:-translate-x-0.5 motion-reduce:transition-none" />
           </Button>
-          <Button size="lg" variant="ghost" nativeButton={false} className="text-muted-foreground max-sm:px-0" render={<Link href={loc(style === "duotone" ? "/docs/guides/duotone/" : "/docs/guides/line/")} />}>
+          <Button size="lg" variant="ghost" nativeButton={false} className="w-full text-muted-foreground max-sm:h-11 sm:w-auto" render={<Link href={loc(style === "duotone" ? "/docs/guides/duotone/" : "/docs/guides/line/")} />}>
             {tr("Read the guide", "查看指南")}
           </Button>
         </div>
