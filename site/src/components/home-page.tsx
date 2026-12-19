@@ -48,7 +48,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               <div className="rise-in flex flex-wrap gap-2"><HeroBadge count={iconCount() + duotoneCount() + lineCount()} /><LicenseBadge className="max-sm:hidden" /></div>
               <HeroHeadline className="rise-in font-heading text-display font-semibold [--i:1]" />
               <p className="rise-in max-w-xl text-lead text-muted-foreground text-pretty [--i:2]">
-                {pick(locale, "Folders open. Bells ring. Locks unlock. Open-source animated SVG icons in layered, two-tone, and line styles.", "开源动态 SVG 图标，三种风格，每个图标都有专属动效")}
+                {pick(locale, "Open-source animated SVG icons in layered, two-tone, and line styles.", "开源动态 SVG 图标，三种风格，每个图标都有专属动效")}
               </p>
               <p className="rise-in flex items-center gap-1.5 text-control text-muted-foreground [--i:2]">
                 {pick(locale, "Designed by", "设计师")}
