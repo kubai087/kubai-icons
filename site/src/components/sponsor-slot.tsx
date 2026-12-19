@@ -1,7 +1,7 @@
 "use client";
 import { XBrandIcon } from "@/components/kit/ui-icons";
 import { quietLink } from "@/components/kit/styles";
-import { asset, SPONSOR, SPONSOR_POST } from "@/lib/site";
+import { asset, SPONSOR, SPONSOR_POST, withSource } from "@/lib/site";
 import { useLocale, useTr } from "@/lib/use-locale";
 import { cn } from "@/lib/utils";
 
@@ -16,7 +16,7 @@ export function SponsorSlot({ className }: { className?: string }) {
     return (
       // The name and line run as one paragraph, so a second line wraps under the name and the
       // logo stays level with the first line.
-      <a href={SPONSOR.site} target="_blank" rel="sponsored noopener" className={cn("flex w-fit max-w-full items-start gap-2 py-1 pointer-coarse:py-2", quietLink, className)}>
+      <a href={withSource(SPONSOR.site)} target="_blank" rel="sponsored noopener" className={cn("flex w-fit max-w-full items-start gap-2 py-1 pointer-coarse:py-2", quietLink, className)}>
         <img src={asset(SPONSOR.icon)} alt="" width={14} height={14} className="mt-[3px] size-3.5 shrink-0" />
         <span className={cn(!CJK_LOCALES.has(locale) && "text-pretty")}>
           <span className="me-1.5 font-medium text-foreground">{SPONSOR.name}</span>
