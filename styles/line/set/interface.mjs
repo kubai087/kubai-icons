@@ -277,11 +277,19 @@ const SET = {
   },
   x: {
     label: '叉号', key: 'square',
-    plan: '主体：叉号，与“关闭”圆圈里的叉号同形。斜线比横竖线显长，外框约 17.5，臂长与加号相同',
+    plan: '主体：叉号，与“关闭”圆圈里的叉号同形。斜线比横竖线显长，外框 18',
     weights: { [P]: 1 },
-    draw(g) { const k = 8.75 - g.h; return [line(g.seg(12 - k, 12 - k, 12 + k, 12 + k) + g.seg(12 + k, 12 - k, 12 - k, 12 + k), { n: 'x', role: P })]; },
+    draw(g) { const k = 9 - g.h; return [line(g.seg(12 - k, 12 - k, 12 + k, 12 + k) + g.seg(12 + k, 12 - k, 12 - k, 12 + k), { n: 'x', role: P })]; },
     fx: { t: 'rotate', on: ['x'], deg: 90, o: [12, 12] },
-    allow: { keyline: '叉号是两条斜线，填满方框会比加号显得大，外框约 17.5' }
+    allow: { keyline: '叉号是两条斜线，填满方框会比加号显得大，外框 18' }
+  },
+  'x-small': {
+    label: '小叉号', key: 'square',
+    plan: '主体：小号叉号，与叉号同形，外框 14，用在标签、输入框等紧凑的地方',
+    weights: { [P]: 1 },
+    draw(g) { const k = 7 - g.h; return [line(g.seg(12 - k, 12 - k, 12 + k, 12 + k) + g.seg(12 + k, 12 - k, 12 - k, 12 + k), { n: 'x', role: P })]; },
+    fx: { t: 'rotate', on: ['x'], deg: 90, o: [12, 12] },
+    allow: { keyline: '小号叉号，外框 14', size: '小号叉号，外框 14' }
   },
   plus: {
     label: '加号', key: 'live',
@@ -554,15 +562,14 @@ const SET = {
   },
   maximize: {
     label: '全屏', key: 'square',
-    allow: { keyline: '两个箭头只占两个角，撑满可用区域才和闭合形状同重' },
     light: [],
     plan: '主体：指向左上和右下的两个箭头（头部是贴着方框角的直角，45° 的箭头头部）',
     weights: { [P]: 1 },
     draw(g) {
-      const { h } = g, a = 1 + h, b = 23 - h, L = 8;
+      const { h } = g, a = 2 + h, b = 22 - h, L = 7;
       return [
-        line(g.pl([[a + L, a], [a, a], [a, a + L]]) + g.seg(a, a, 10, 10), { n: 'tl', role: P }),
-        line(g.pl([[b - L, b], [b, b], [b, b - L]]) + g.seg(b, b, 14, 14), { n: 'br', role: P })
+        line(g.pl([[a + L, a], [a, a], [a, a + L]]) + g.seg(a, a, 10.25, 10.25), { n: 'tl', role: P }),
+        line(g.pl([[b - L, b], [b, b], [b, b - L]]) + g.seg(b, b, 13.75, 13.75), { n: 'br', role: P })
       ];
     },
     fx: [{ t: 'keys', on: ['tl'], x: [-0.9, 0.2], y: [-0.9, 0.2] }, { t: 'keys', on: ['br'], x: [0.9, -0.2], y: [0.9, -0.2] }],

@@ -225,19 +225,19 @@ const set = {
   },
   'text-size': {
     label: '字号', key: 'square',
-    allow: { keyline: '两个字母都是开口的线，撑满可用区域才和闭合形状同重' },
-    plan: '主体：大写的 T；辅助：左下的小 T（与大 T 底边对齐，表示大小）',
-    weights: { [P]: 0.64, [S]: 0.36 },
+    plan: '主体：带衬线的大写 T（与“字体”同一画法：横线两端向下的短钩、竖线、底部短横）；辅助：左下的小 T，只有横和竖（与大 T 底边对齐，表示大小）',
+    weights: { [P]: 0.72, [S]: 0.28 },
     draw(g) {
-      // taller and wider than the other letters: two open letters read light beside closed shapes
-      const { h } = g, t = 1 + h, b = 23 - h, st = 10;
+      // the big T is drawn like type; the small one keeps only its bar and stem, as hooks and a
+      // foot crowd at that size
+      const [t, b] = CAP, st = 11;
       return [
-        line(g.seg(1 + h, st, 9 - h, st) + g.seg(5, st, 5, b), { n: 'small', role: S }),
-        line(g.seg(9 + h, t, 23 - h, t) + g.seg(16, t, 16, b), { n: 'big', role: P })
+        line(g.seg(3, st, 9, st) + g.seg(6, st, 6, b), { n: 'small', role: S }),
+        line(`M11 ${t + 3}V${t}H21V${t + 3}` + g.seg(16, t, 16, b) + g.seg(13.5, b, 18.5, b), { n: 'big', role: P })
       ];
     },
     // the small letter grows toward the big one and settles back
-    fx: { t: 'keys', on: ['small'], o: [1, 23], s: [1.3], ms: 300 }
+    fx: { t: 'keys', on: ['small'], o: [2, 22], s: [1.3], ms: 300 }
   },
   'list-ordered': {
     label: '编号列表', key: 'square',
@@ -354,7 +354,14 @@ function clipCut(g, x0, x1, yb) {
 const H = (g, dx = 0) => g.seg(3 + dx, CAP[0], 3 + dx, CAP[1]) + g.seg(11 + dx, CAP[0], 11 + dx, CAP[1]) + g.seg(3 + dx, 12, 11 + dx, 12);
 const DIGIT = {
   1: (g, dx = 0) => `M${16 + dx} 13L${19 + dx} 10V21`,
-  2: (g, y0 = 10, y1 = 21) => g.arc(18, y0 + 3, 3, 180, 360) + `L15 ${y1}H21`,
+  // the bowl runs on into the diagonal along its tangent, so the turn has no corner; a short
+  // figure takes a flatter bowl to leave room for the diagonal
+  2: (g, y0 = 10, y1 = 21) => {
+    const rx = 3, ry = Math.min(3, (y1 - y0) * 0.36), cx = 18, cy = y0 + ry, k = rx / ry;
+    const dx = 15 - cx, dy = (y1 - cy) * k, t = Math.atan2(dy, dx) - Math.acos(rx / Math.hypot(dx, dy));
+    const p = (a) => [cx + rx * Math.cos(a), cy + (rx * Math.sin(a)) / k], [sx, sy] = p((170 * Math.PI) / 180), [ex, ey] = p(t);
+    return `M${n(sx)} ${n(sy)}A${rx} ${n(ry)} 0 1 1 ${n(ex)} ${n(ey)}L15 ${y1}H21`;
+  },
   3: () => `M15.42 11.81A2.75 2.75 0 1 1 18 15.5A2.75 2.75 0 1 1 15.42 19.19`,
   4: () => `M15 10V17H21M21 10V21`,
   5: () => `M21 10H15V15H18A3 3 0 0 1 18 21H15`,

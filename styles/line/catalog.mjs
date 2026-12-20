@@ -9,6 +9,7 @@ export const CATEGORY_ZH = {"files":"文件", "text":"文字与编辑", "interfa
 export const CATALOG = [
   {name: "check", zh: "对勾", category: "interface", sf: "checkmark"},
   {name: "x", zh: "叉号", category: "interface", sf: "xmark"},
+  {name: "x-small", zh: "小叉号", category: "interface", sf: "xmark"},
   {name: "plus", zh: "加号", category: "interface", sf: "plus"},
   {name: "minus", zh: "减号", category: "interface", sf: "minus"},
   {name: "search", zh: "搜索", category: "interface", sf: "magnifyingglass"},
