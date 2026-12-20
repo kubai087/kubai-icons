@@ -128,7 +128,7 @@ const set = {
     draw(g) {
       const L = Math.min(7, 11.15 - 1.5 * g.s - counterOf(g.s)), a = L / Math.SQRT2, b = (L * 2.8 / 6.3) / Math.SQRT2;
       return [
-        shell(g.ring(12, 12, 10.75), { n: 'face', role: P }),
+        shell(g.ring(12, 12, 11), { n: 'face', role: P }),
         shell(g.polygon([[12 + a, 12 - a], [12 + b, 12 + b], [12 - a, 12 + a], [12 - b, 12 - b]], [0.9, 0.8, 0.9, 0.8]), { n: 'needle', role: S, on: 'face' })
       ];
     },
@@ -566,10 +566,10 @@ Object.assign(set, {
     plan: '主体：外圈；辅助：内圈和四道斜向的色带（连接内外圈；面性中切开外圈，分成四块）',
     weights: { [P]: 0.56, [S]: 0.44 },
     draw(g) {
-      const { h } = g, a = 5.5 - h, b = 10.75 - h;
+      const { h } = g, a = 5.5 - h, b = 11 - h;
       const band = [45, 135, 225, 315].map((d) => { const c = Math.cos((d * Math.PI) / 180), sn = Math.sin((d * Math.PI) / 180); return g.seg(12 + a * c, 12 + a * sn, 12 + b * c, 12 + b * sn); });
       return [
-        shell(g.ring(12, 12, 10.75), { n: 'outer', role: P }),
+        shell(g.ring(12, 12, 11), { n: 'outer', role: P }),
         shell(g.ring(12, 12, 5.5), { n: 'inner', role: S, on: 'outer' }),
         ...band.map((d, i) => line(d, { n: i ? `band${i}` : 'band', role: S, on: 'outer' }))
       ];

@@ -225,17 +225,19 @@ const set = {
   },
   'text-size': {
     label: '字号', key: 'square',
+    allow: { keyline: '两个字母都是开口的线，撑满可用区域才和闭合形状同重' },
     plan: '主体：大写的 T；辅助：左下的小 T（与大 T 底边对齐，表示大小）',
     weights: { [P]: 0.64, [S]: 0.36 },
     draw(g) {
-      const [t, b] = CAP, st = 11;
+      // taller and wider than the other letters: two open letters read light beside closed shapes
+      const { h } = g, t = 1 + h, b = 23 - h, st = 10;
       return [
-        line(g.seg(3, st, 9, st) + g.seg(6, st, 6, b), { n: 'small', role: S }),
-        line(g.seg(11, t, 21, t) + g.seg(16, t, 16, b), { n: 'big', role: P })
+        line(g.seg(1 + h, st, 9 - h, st) + g.seg(5, st, 5, b), { n: 'small', role: S }),
+        line(g.seg(9 + h, t, 23 - h, t) + g.seg(16, t, 16, b), { n: 'big', role: P })
       ];
     },
     // the small letter grows toward the big one and settles back
-    fx: { t: 'keys', on: ['small'], o: [6, 21], s: [1.3], ms: 300 }
+    fx: { t: 'keys', on: ['small'], o: [1, 23], s: [1.3], ms: 300 }
   },
   'list-ordered': {
     label: '编号列表', key: 'square',

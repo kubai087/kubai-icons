@@ -198,7 +198,7 @@ const SET = {
     plan: '主体：调色板（圆形，右下缺一口拇指孔）；细节：三个颜料点（实心）',
     weights: { [P]: 0.86, [D]: 0.14 },
     draw(g) {
-      const { h, s } = g, r = 10.75 - h, a0 = 14, a1 = 76, rad = (a) => (a * Math.PI) / 180;
+      const { h, s } = g, r = 11 - h, a0 = 14, a1 = 76, rad = (a) => (a * Math.PI) / 180;
       const p0 = [12 + r * Math.cos(rad(a0)), 12 + r * Math.sin(rad(a0))], p1 = [12 + r * Math.cos(rad(a1)), 12 + r * Math.sin(rad(a1))];
       const nc = [19.1, 19.1], nr = Math.hypot(p0[0] - nc[0], p0[1] - nc[1]);
       const d = `M${g.pt(...p1)}A${n(r)} ${n(r)} 0 1 1 ${g.pt(...p0)}A${n(nr)} ${n(nr)} 0 0 0 ${g.pt(...p1)}Z`;
@@ -584,7 +584,7 @@ const SET = {
       const tick = (deg) => { const a = (deg * Math.PI) / 180; return g.seg(12 + R * Math.cos(a), cy + R * Math.sin(a), 12 + (R - 2.2) * Math.cos(a), cy + (R - 2.2) * Math.sin(a)); };
       return [
         shell(`M${n(1 + h)} ${n(cy + 1 - h)}V${cy}A${n(R)} ${n(R)} 0 0 1 ${n(23 - h)} ${cy}V${n(cy + 1 - h)}Z`, { n: 'body', role: P }),
-        line(g.arc(12, cy + 1, r + h, 180, 360), { n: 'hole', role: D, on: 'body', only: 'outline' }),
+        line(g.arc(12, cy + 1 - h, r + h, 180, 360), { n: 'hole', role: D, on: 'body', only: 'outline' }), // its ends on the flat edge's centre line
         // filled, the hole is cut out whole, through the flat edge
         shell(`M${n(12 - r)} ${n(cy + 1 + g.s)}V${cy + 1}A${r} ${r} 0 0 1 ${n(12 + r)} ${cy + 1}V${n(cy + 1 + g.s)}Z`, { n: 'hole', role: D, on: 'body', only: 'fill' }),
         line(tick(-145) + tick(-90) + tick(-35), { n: 'ticks', role: D, on: 'body', only: 'outline' })

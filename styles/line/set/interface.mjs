@@ -15,9 +15,18 @@ const checkIn = (g) => { const k = 1 - 0.2 * (g.s - 2); return CHECK.map(([x, y]
 // circle-plus: the arm half-length (centre line)
 const plusK = (g) => 5.5 - 0.8 * (g.s - 2);
 // The outer radius of the circle key shape: the ring of every circled icon.
-const RING = 10.75;
+const RING = 11;
+// The number 18 in a ring, by centre line, H tall about (12, 12), its stem on a whole pixel and
+// a little right of centre, so the 1's flag and the 8's lower loop keep the same room to the ring: a 1 (stem and a 45° flag) and an
+// 8 of two stacked loops, the lower one the larger, a clear gap apart.
+function eighteen(g) {
+  // past the regular weight the number shrinks, so the ring's clear gap round it stays
+  const H = 8 - 4 * Math.max(0, g.s - 2), top = 12 - H / 2, rt = H * 0.225, rb = H / 2 - rt, flag = H * 0.2;
+  const stem = Math.ceil(12.5 - (g.g + g.s + 2 * rb) / 2 + flag / 2 - g.h), cx = stem + g.h + g.g + g.h + rb;
+  return `M${n(stem - flag)} ${n(top + flag)}L${n(stem)} ${n(top)}V${n(top + H)}` + g.circ(cx, top + rt, rt) + g.circ(cx, top + 2 * rt + rb, rb);
+}
 // the search lens (icons.mjs search)
-const LENS = { R: 9, c: 11 };
+const LENS = { R: 9.5, c: 11 };
 const lens = (g) => {
   const { R, c } = LENS, k = (R - g.h) / Math.SQRT2;
   return [shell(g.ring(c, c, R), { n: 'lens', role: S }), line(g.seg(c + k, c + k, 22 - g.h, 22 - g.h), { n: 'handle', role: S })];
@@ -268,11 +277,11 @@ const SET = {
   },
   x: {
     label: '叉号', key: 'square',
-    plan: '主体：叉号，与“关闭”圆圈里的叉号同形。斜线比横竖线显长，外框约 16，臂长与加号相同',
+    plan: '主体：叉号，与“关闭”圆圈里的叉号同形。斜线比横竖线显长，外框约 17.5，臂长与加号相同',
     weights: { [P]: 1 },
-    draw(g) { const k = 8.1 - g.h; return [line(g.seg(12 - k, 12 - k, 12 + k, 12 + k) + g.seg(12 + k, 12 - k, 12 - k, 12 + k), { n: 'x', role: P })]; },
+    draw(g) { const k = 8.75 - g.h; return [line(g.seg(12 - k, 12 - k, 12 + k, 12 + k) + g.seg(12 + k, 12 - k, 12 - k, 12 + k), { n: 'x', role: P })]; },
     fx: { t: 'rotate', on: ['x'], deg: 90, o: [12, 12] },
-    allow: { keyline: '叉号是两条斜线，填满方框会比加号显得大，外框约 16' }
+    allow: { keyline: '叉号是两条斜线，填满方框会比加号显得大，外框约 17.5' }
   },
   plus: {
     label: '加号', key: 'live',
@@ -313,6 +322,7 @@ const SET = {
     fx: [{ t: 'keys', on: ['up'], y: [-1.4, 0.3] }, { t: 'keys', on: ['down'], y: [1.4, -0.3] }]
   },
   'star-half': {
+    allow: { keyline: '同星形，上方的角已到画布边' },
     nudge: [0, -0.6],
     label: '半星评分', key: 'circle',
     plan: '主体：五角星轮廓（与收藏同形），左半实心。实心是这个图标的含义（半颗星），不是细节',
@@ -331,7 +341,7 @@ const SET = {
         line(star(g), { n: 'star', role: P, part: 'star' })
       ];
     },
-    fx: { t: 'keys', on: 'all', o: [12, 12.3], s: [0.84, 1.08] }
+    fx: { t: 'keys', on: 'all', o: [12, 12.3], s: [0.84, 1.06] }
   },
   sparkles: {
     label: '智能生成', key: 'live',
@@ -544,14 +554,15 @@ const SET = {
   },
   maximize: {
     label: '全屏', key: 'square',
+    allow: { keyline: '两个箭头只占两个角，撑满可用区域才和闭合形状同重' },
     light: [],
     plan: '主体：指向左上和右下的两个箭头（头部是贴着方框角的直角，45° 的箭头头部）',
     weights: { [P]: 1 },
     draw(g) {
-      const { h } = g, a = 2 + h, b = 22 - h, L = 7;
+      const { h } = g, a = 1 + h, b = 23 - h, L = 8;
       return [
-        line(g.pl([[a + L, a], [a, a], [a, a + L]]) + g.seg(a, a, 10.25, 10.25), { n: 'tl', role: P }),
-        line(g.pl([[b - L, b], [b, b], [b, b - L]]) + g.seg(b, b, 13.75, 13.75), { n: 'br', role: P })
+        line(g.pl([[a + L, a], [a, a], [a, a + L]]) + g.seg(a, a, 10, 10), { n: 'tl', role: P }),
+        line(g.pl([[b - L, b], [b, b], [b, b - L]]) + g.seg(b, b, 14, 14), { n: 'br', role: P })
       ];
     },
     fx: [{ t: 'keys', on: ['tl'], x: [-0.9, 0.2], y: [-0.9, 0.2] }, { t: 'keys', on: ['br'], x: [0.9, -0.2], y: [0.9, -0.2] }],
@@ -574,6 +585,7 @@ const SET = {
   },
   'zoom-in': {
     label: '放大', key: 'square',
+    allow: { keyline: '与搜索同形，镜片伸出方块参考线 0.5' },
     light: ['plus'],
     plan: '主体：镜片里的加号；辅助：放大镜（与搜索同形）。加号离镜片内缘 2，居中在镜片圆心 (11, 11)，落在整像素上',
     weights: { [P]: 0.2, [S]: 0.8 },
@@ -590,7 +602,7 @@ const SET = {
     draw(g) { const { c } = LENS, k = lensMark(g); return [...lens(g), line(g.seg(c - k, c, c + k, c), { n: 'minus', role: P, on: 'lens' })]; },
     fx: { t: 'keys', on: ['lens', 'minus'], o: [11, 11], s: [0.86, 1.02] },
     swap: 'zoom-in',
-    allow: { primary: '镜片里只有一条短横线，墨量本来就少；层级仍是最高' }
+    allow: { primary: '镜片里只有一条短横线，墨量本来就少；层级仍是最高', keyline: '与搜索同形，镜片伸出方块参考线 0.5' }
   },
   loader: {
     label: '加载', key: 'circle',
@@ -825,7 +837,7 @@ const SET = {
     light: ['check'],
     plan: '主体：镜片里的对勾（与完成的对勾同形，缩小）；辅助：放大镜（与搜索同形）',
     weights: { [P]: 0.13, [S]: 0.87 },
-    allow: { primary: '镜片里放不下大的对勾，墨量本来就少；层级仍是最高' },
+    allow: { keyline: '与搜索同形，镜片伸出方块参考线 0.5', primary: '镜片里放不下大的对勾，墨量本来就少；层级仍是最高' },
     draw(g) {
       const { c } = LENS, f = (lensMark(g) - 0.35) / 5.26;
       return [...lens(g), line(g.pl(CHECK.map(([x, y]) => [c + (x - 12) * f, c + 0.3 + (y - 12.2) * f])), { n: 'check', role: P, on: 'lens' })];
@@ -833,6 +845,7 @@ const SET = {
     fx: [{ t: 'orbit', on: ['lens', 'handle', 'check'], R: 0.9 }, { t: 'draw', on: ['check'] }]
   },
   'search-x': {
+    allow: { keyline: '与搜索同形，镜片伸出方块参考线 0.5' },
     label: '清除搜索', key: 'square',
     light: ['x'],
     plan: '主体：镜片里的叉号；辅助：放大镜（与搜索同形）',
@@ -848,7 +861,7 @@ const SET = {
     light: ['bar'],
     plan: '主体：镜片里的斜杠（与手柄垂直）；辅助：放大镜（与搜索同形）',
     weights: { [P]: 0.1, [S]: 0.9 },
-    allow: { primary: '镜片里只有一条短斜线，墨量本来就少；层级仍是最高' },
+    allow: { keyline: '与搜索同形，镜片伸出方块参考线 0.5', primary: '镜片里只有一条短斜线，墨量本来就少；层级仍是最高' },
     draw(g) {
       const { c } = LENS, k = lensMark(g) / Math.SQRT2;
       return [...lens(g), line(g.seg(c + k, c - k, c - k, c + k), { n: 'bar', role: P, on: 'lens' })];
@@ -984,6 +997,14 @@ const SET = {
     draw(g) { const k = ribbonK(g) * 0.85; return [...BOOKMARK.draw(g).map((l) => ({ ...l, role: S })), line(g.seg(12 - k, RIB - k, 12 + k, RIB + k) + g.seg(12 + k, RIB - k, 12 - k, RIB + k), { n: 'x', role: P, on: 'bookmark' })]; },
     fx: { t: 'rotate', on: ['x'], deg: 90, o: [12, RIB] }
   },
+  'adult-content': {
+    label: '成人内容', key: 'circle',
+    plan: '主体：圆环里的数字 18（1 和上小下大的 8，隔一个间隙）；辅助：外圈（与禁止同一圆环）。不加斜杠：斜杠会把 18 切得认不出',
+    weights: { [P]: 0.35, [S]: 0.65 },
+    draw(g) { return [shell(g.ring(12, 12, RING), { n: 'ring', role: S }), line(eighteen(g), { n: 'num', role: P, on: 'ring' })]; },
+    fx: { t: 'draw', on: ['num'] },
+    allow: { sliver: '面性里 8 的上下两个字怀留在实心圆里，是数字本身的一部分，不是切出来的碎块' }
+  },
   'circle-slash': {
     label: '无', key: 'circle',
     plan: '主体：从左下到右上的短斜线（不碰外圈，与禁止的斜杠方向相反）；辅助：外圈',
@@ -1032,7 +1053,7 @@ const SET = {
     plan: '主体：选中点（与单选同大）；辅助：虚线圆（与虚线圆同形），表示还没完成',
     weights: { [P]: 0.22, [S]: 0.78 },
     draw(g) { return [...SHAPES['circle-dashed'].draw(g).map((l) => ({ ...l, n: 'ring', role: S })), ...radio(g)]; },
-    area: (g) => [{ n: 'ring', d: g.circ(12, 12, 10.75 - g.h) }],
+    area: (g) => [{ n: 'ring', d: g.circ(12, 12, 11 - g.h) }],
     fx: [{ t: 'rotate', on: ['ring'], deg: 45 }, { t: 'keys', on: ['dot'], o: [12, 12], s: [0.35, 1.12], ms: 300 }]
   },
   'square-slash': {
@@ -1079,7 +1100,7 @@ const SET = {
 Object.assign(SET, {
   'bookmark-off': off({ ...slash(BOOKMARK, { label: '书签关闭' }), allow: SLASHED }, 'bookmark', { t: 'keys', on: ['bookmark'], o: [12, 1], sy: [0.82], ms: 260 }),
   'flag-off': off({ ...slash(FLAG, { label: '取消标记' }), allow: { ...FLAG.allow, ...SLASHED } }, 'flag', { t: 'keys', on: ['cloth'], o: [4, 8.5], sx: [0.72], ms: 260 }),
-  'star-off': off({ ...slash(STAR, { label: '取消收藏' }), allow: SLASHED }, 'star', { t: 'keys', on: ['star'], o: [12, 12.3], s: [0.86], ms: 240 }),
+  'star-off': off({ ...slash(STAR, { label: '取消收藏' }), allow: { ...SLASHED, keyline: '同星形，上方的角已到画布边' } }, 'star', { t: 'keys', on: ['star'], o: [12, 12.3], s: [0.86], ms: 240 }),
   'star-circle': { ...enclose(STAR, 'circle', { label: '收藏（圆形）', k: 0.56 }), swap: undefined, enter: undefined, fx: [{ t: 'rotate', on: ['star'], deg: 72, o: [12, 12.17] }, { t: 'keys', on: ['star'], o: [12, 12.17], s: [0.84, 1.08] }] },
   'pin-off': off({ ...slash(SET.pin, { label: '取消固定' }), allow: SLASHED }, 'pin', { t: 'keys', on: ['head', 'needle'], y: [-1], ms: 260 })
 });
