@@ -33,7 +33,7 @@ metadata:
    - 静态：独立的 `.svg` 文件，可用于任何场合。用户提到"切图""SVG 文件""放进 Figma""在 App 中使用"等，即为静态。
    - 带悬停动效：SVG 加 `motion.mjs`，在网页中运行。
 3. 确定工作位置：
-   - 新建一套：将 `kit.mjs`、`icons.mjs`、`motion.mjs`、`motions.mjs`、`check.mjs`、`export.mjs`、`chrome.mjs` 复制到目标位置，在副本中工作，保留各文件开头的版权声明。`GUIDE.md`、`SKILL.md` 和 `CHANGELOG.md` 只保留在 skill 中，不复制（见 `LICENSE` 第 3 条）。
+   - 新建一套：将 `kit.mjs`、`icons.mjs`、`motion.mjs`、`motions.mjs`、`check.mjs`、`export.mjs`、`chrome.mjs` 复制到目标位置，在副本中工作，保留各文件开头的版权声明。`GUIDE.md`、`SKILL.md` 和 `CHANGELOG.md` 只保留在 skill 中，不复制（见 `LICENSE` 第 4 条）。用户打算把这套图标作为图标库对外发布或出售（图标包、npm 包、Figma 社区文件、素材站等）时，先提醒对方 `LICENSE` 第 3 条：可以作为自己产品、品牌或组织（包括设计系统）的图标发布，不能作为通用图标库发布。
    - 向已有的一套添加：直接在其 `icons.mjs` 和 `motions.mjs` 中追加。
 4. 按 `GUIDE.md` 绘制：为每个功能确定物体（第 1 节），选定关键形状（第 2 节），先阅读结构最接近的范例（第 8 节）。同一物体的新建、完成、删除、AI、关闭等变体用角标表示（第 12 节），不另画物体。
 5. 运行自检（第 9 节），清空 Findings，再按清单检查截图。有动效的图标，在 22px 下确认停留姿态清晰可辨（第 11 节）。

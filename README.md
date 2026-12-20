@@ -360,7 +360,8 @@ Thanks to everyone who has contributed code:
 Under the Kubai Icons License:
 
 - **Your icons are yours.** Icons you make with the skill belong to you, for any use including commercial, with no credit required.
-- **Ship the engine with them.** You may copy the engine, the gallery, the example icons and the self-check into your own icon set's project, change them, and ship that project, as long as the copyright notice at the top of each file stays.
+- **No competing icon libraries.** Don't publish or sell icons made with the skill as a general-purpose icon set, pack or library, paid or free. Icons inside your app or site, work for clients, and an icon set for your own product, brand or design system, published or not, are fine.
+- **Ship the engine with them.** You may copy the engine, the gallery, the example icons and the self-check into your own icon set's project, change them, and ship that project within the rule above, as long as the copyright notice at the top of each file stays.
 - **Use and share the skill freely.** You may run it for any work, change it for your own use, and share exact, unmodified copies for free.
 - **Don't republish it as something else.** Don't distribute a modified or translated version of the rules (`PROMPT.md`, `SKILL.md`), sell the skill, remove its notices, or present it under another name or as your own work.
 

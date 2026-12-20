@@ -29,7 +29,7 @@ export default function Page() {
           <h2>分享你的图标</h2>
           <p>你绘制的图标可以加入图标库。<Link href="/zh/icons/submit/">提交图标</Link>后，我们会按设计规则审核；通过审核的图标会以 MIT 许可证发布，并为你署名。</p>
           <h2>许可证</h2>
-          <p>Skill 依据 <Link href="/zh/license/">Kubai Icons 许可证</Link>以源码可见的方式提供。使用 Skill 绘制的图标归其作者所有。</p>
+          <p>Skill 依据 <Link href="/zh/license/">Kubai Icons 许可证</Link>以源码可见的方式提供。使用 Skill 绘制的图标归其作者所有，但不得作为通用图标库发布。</p>
         </div>
     </Prose>
   );

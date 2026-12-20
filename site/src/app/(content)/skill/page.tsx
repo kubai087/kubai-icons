@@ -30,7 +30,7 @@ export default function Page({ locale = "en" }: { locale?: Locale } = {}) {
           <h2>Share your icons</h2>
           <p>Icons you draw can join the library. <Link href="/icons/submit/">Submit an icon</Link> and it will be reviewed against the design rules; accepted icons are published under the MIT License, credited to you.</p>
           <h2>License</h2>
-          <p>The skill is source-available under the <Link href="/license/">Kubai Icons License</Link>. Icons drawn with it belong to their author.</p>
+          <p>The skill is source-available under the <Link href="/license/">Kubai Icons License</Link>. Icons drawn with it belong to their author. They may not be published as a general-purpose icon library.</p>
         </div>
     </Prose>
   );
