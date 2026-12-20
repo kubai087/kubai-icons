@@ -1,5 +1,16 @@
 # kubai-icons
 
+## 0.29.0
+
+### Minor Changes
+
+- Add the cloud-sync family in every style: cloud upload, download, check, x, alert, sync, backup, lock, cog and off, each mark the same size and set on the cloud's bottom edge. Add `adult-content`, an 18 on a disc, in every style, and a `backup` badge for the layered cloud. The line cloud is taller, and the line `sync`, `rotate-cw` and `rotate-ccw` leave a single clear gap before each arrowhead. ([#279](https://github.com/kubai087/kubai-icons/pull/279))
+
+### Patch Changes
+
+- Move the arrows of the two-tone `upload`, `download`, `inbox-arrow-down`, `screen-share`, `log-in` and `log-out` along their direction on hover. They used to grow from a flat line, which squashed the arrowhead. ([#279](https://github.com/kubai087/kubai-icons/pull/279))
+- Balance the line icons optically: circles grow to the same area as squares, open icons such as `type`, `maximize` and `x` reach the live area, details drawn on an outline no longer poke past its outer edge, and the heart, speaker cone, folded corners and diagonal arrows are redrawn. ([#279](https://github.com/kubai087/kubai-icons/pull/279))
+
 ## 0.28.2
 
 ### Patch Changes
