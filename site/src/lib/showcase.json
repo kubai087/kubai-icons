@@ -485,6 +485,36 @@
     }
   },
   {
+    "slug": "inferyard",
+    "name": "InferYard",
+    "logo": "inferyard.svg",
+    "site": "https://github.com/evolocal/inferyard",
+    "category": "opensource",
+    "featured": false,
+    "badge": "MyGo",
+    "via": "kubai-icons",
+    "style": "line",
+    "iconCount": 55,
+    "icons": [
+      "cpu",
+      "server",
+      "gauge",
+      "activity",
+      "hard-drive",
+      "monitor",
+      "layers",
+      "sliders",
+      "history",
+      "search",
+      "download",
+      "settings"
+    ],
+    "summary": {
+      "en": "Open-source desktop app and CLI, built with MyGo, for running and benchmarking local LLMs on your own hardware.",
+      "zh": "基于 MyGo 的开源桌面应用与命令行工具，在本机硬件上运行、测试本地大模型，找出最合适的配置。"
+    }
+  },
+  {
     "slug": "iconify",
     "name": "Iconify",
     "site": "https://icon-sets.iconify.design/kubai-line/",
