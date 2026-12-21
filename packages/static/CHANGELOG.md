@@ -1,5 +1,11 @@
 # kubai-icons-static
 
+## 0.31.1
+
+### Patch Changes
+
+- Redraw the line arrows `arrow-up`, `arrow-down`, `arrow-left`, `arrow-right` and the four diagonal arrows, with their circle and square versions, with a larger head and a shorter shaft; they read as a spear before. Redraw `square-pen` with a box that opens at the top right and a larger pencil reaching out of it; the box used to have its corner cut away on the diagonal. ([#293](https://github.com/kubai087/kubai-icons/pull/293))
+
 ## 0.31.0
 
 ### Minor Changes
