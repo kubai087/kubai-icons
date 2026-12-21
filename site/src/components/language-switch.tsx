@@ -72,7 +72,7 @@ export function LanguageSwitch({ className, iconOnly }: { className?: string; ic
       <DropdownMenuTrigger aria-label={label} title={label} className={className}>
         {iconOnly ? <LanguagesIcon className="size-4" /> : current}
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" sideOffset={8} className="max-h-[min(26rem,70svh)] w-44 overflow-y-auto p-1.5">
+      <DropdownMenuContent align="end" sideOffset={8} className="w-44 p-1.5 [--scrollbar-inset:6px]">
         <LanguageItems links={links} />
       </DropdownMenuContent>
     </DropdownMenu>

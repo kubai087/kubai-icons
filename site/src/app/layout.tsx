@@ -7,6 +7,7 @@ import { AnalyticsScript } from "@/components/analytics-script";
 import { NavProgress } from "@/components/nav-progress";
 import { PointerMode } from "@/components/pointer-mode";
 import { LanguageHint } from "@/components/language-hint";
+import { Scrollbars } from "@/components/ui/scroll-area";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { HOME_DESCRIPTION } from "@/lib/seo";
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </TooltipProvider>
         </ThemeProvider>
         <PointerMode />
+        <Scrollbars />
         <LanguageHint />
         <AnalyticsScript />
       </body>

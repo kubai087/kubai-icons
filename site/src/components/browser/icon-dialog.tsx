@@ -81,7 +81,7 @@ export function IconDialog({ meta: current, related: currentRelated, onClose, ..
               </Drawer.Close>
               {/* Only the content scrolls, so the handle and the close button stay in reach. A swipe
                   down closes the drawer once the content is scrolled to the top. */}
-              <div ref={content} tabIndex={-1} onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 0)} className="min-h-0 overflow-y-auto overscroll-contain rounded-t-[inherit] pb-[env(safe-area-inset-bottom)] outline-none">
+              <div ref={content} tabIndex={-1} onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 0)} data-scrollbar className="min-h-0 overflow-y-auto overscroll-contain rounded-t-[inherit] pb-[env(safe-area-inset-bottom)] outline-none [--scrollbar-ends:12px]">
                 {meta && <IconDetail meta={meta} related={related} title={Drawer.Title} description={Drawer.Description} footer={meta.style ? undefined : <IconPageLink meta={meta} />} {...rest} />}
               </div>
             </Drawer.Popup>
@@ -95,7 +95,7 @@ export function IconDialog({ meta: current, related: currentRelated, onClose, ..
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent initialFocus={content} finalFocus={restoreFocus} className="max-h-[calc(100dvh-2rem)] gap-0 rounded-panel p-0 sm:max-w-3xl" closeClassName="top-3 end-3 size-8">
         {/* Only the content scrolls, so the close button stays in reach. */}
-        <div ref={content} tabIndex={-1} className="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[inherit] outline-none">
+        <div ref={content} tabIndex={-1} data-scrollbar className="max-h-[calc(100dvh-2rem)] overflow-y-auto [--scrollbar-ends:12px] rounded-[inherit] outline-none">
           {meta && <IconDetail meta={meta} related={related} title={DialogTitle} description={DialogDescription} footer={meta.style ? undefined : <IconPageLink meta={meta} />} {...rest} />}
         </div>
       </DialogContent>
