@@ -314,8 +314,9 @@
       display: none;
     }
   }
-  /* A menu's bar runs in a lane of its own beside the rows (below); the inset is the
-     popup's own padding, in px, so the thumb sits as far from the edge as the rows do. */
+  /* Where bars stay shown, a menu's bar runs in a lane of its own beside the rows (below);
+     the inset is the popup's own padding, in px, so the thumb sits as far from the edge as
+     the rows do. */
   [data-scrollbar~="menu"] {
     --scrollbar-inset: 4px;
     --scrollbar-ends: 8px;
@@ -546,9 +547,18 @@ html:is([lang="ar"], [lang="hi"]) h1 { line-height: 1.3; }
     pointer-events: none;
   }
 }
-/* A scrolling menu keeps a 10px lane beside its rows for the bar. */
-[data-scrollbar~="menu"][data-scrollable~="y"] {
+/* Where bars stay shown, a scrolling menu keeps a 10px lane beside its rows for the bar.
+   Where they show only while scrolling (phones, tablets, macOS "When scrolling"), a lane
+   would open the moment a menu grows tall enough to scroll, such as when the header menu's
+   language list unfolds, and push every row aside. There the bar passes over the menu's own
+   padding instead, 2px from the edge, as the browser's overlay bars do.
+   A menu that grows while open (data-scrollbar="menu stable", the header menu) keeps its
+   lane from the start, so it never opens under the pointer. */
+:root[data-scrollbars="always"] [data-scrollbar~="menu"]:is([data-scrollable~="y"], [data-scrollbar~="stable"]) {
   padding-inline-end: calc(var(--scrollbar-inset) + 10px);
+}
+:root:not([data-scrollbars="always"]) [data-scrollbar~="menu"] {
+  --scrollbar-inset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
   .sb-bar,

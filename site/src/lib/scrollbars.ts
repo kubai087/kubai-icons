@@ -6,8 +6,11 @@
 // A box asks with data-scrollbar (the <ScrollArea> component, or the attribute on a box a
 // primitive renders, such as a menu's popup):
 // - data-scrollbar: a thin bar over the box's edge.
-// - data-scrollbar="menu": the same, in a lane of its own beside the rows (globals.css), so
-//   the thumb never sits on a row's highlight.
+// - data-scrollbar="menu": the same, in a lane of its own beside the rows where bars stay
+//   shown (globals.css), so the thumb never sits on a row's highlight. Where bars show only
+//   while scrolling, the menu keeps its width and the bar passes over its padding.
+// - data-scrollbar="menu stable": a menu that grows while open, such as the header menu with
+//   its language list; where bars stay shown it keeps the lane from the start.
 // While a box can scroll, it carries data-scrollable ("y", "x" or "x y") for styles of its own.
 //
 // When bars show follows the system, as the browser reports it: where it draws classic bars
