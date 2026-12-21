@@ -135,6 +135,22 @@ const set = {
     // 找方向: the needle swings and settles
     fx: { t: 'wiggle', on: ['needle'], o: [12, 12], deg: 28, hz: 2 }
   },
+  'compass-3': {
+    label: '探索', key: 'circle',
+    plan: '主体：表盘圆；辅助：菱形指针（斜放指向右上，比指南针的宽，实心：中间要留出轴孔，画成线框放不下）',
+    weights: { [P]: 0.76, [S]: 0.24 },
+    draw(g) {
+      // the needle keeps the counter clear of the face; its hub is a hole one dot wide
+      const L = Math.min(7.5, 10 - g.h - counterOf(g.s) + 0.75), a = L / Math.SQRT2, b = a * 0.4, r = 1.1 + (g.s - 2) * 0.2;
+      const hole = `M${n(12 - r)} 12A${n(r)} ${n(r)} 0 1 0 ${n(12 + r)} 12A${n(r)} ${n(r)} 0 1 0 ${n(12 - r)} 12Z`;
+      return [
+        shell(g.ring(12, 12, 11), { n: 'face', role: P }),
+        solid(g.polygon([[12 + a, 12 - a], [12 + b, 12 + b], [12 - a, 12 + a], [12 - b, 12 - b]], [0.9, 0.7, 0.9, 0.7]) + hole, { n: 'needle', role: S, on: 'face' })
+      ];
+    },
+    // 找方向: the needle swings and settles
+    fx: { t: 'wiggle', on: ['needle'], o: [12, 12], deg: 28, hz: 2 }
+  },
   route: {
     label: '路线', key: 'square',
     plan: '主体：起点到终点之间折返的路径；辅助：起点和终点两个圆环',

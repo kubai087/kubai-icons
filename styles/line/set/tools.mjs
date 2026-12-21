@@ -55,6 +55,9 @@ function inward(pts, h) {
 }
 // A tool lying at 45° drawn by its outer edge in the u, v frame of diag(), moved in to its centre line.
 const diagShape = (g, pts, sh = [0, 0]) => inward(pts.map(diag(0, sh)), g.h);
+// brush: a wide head and a short handle on the diagonal, by outer edges in (u, v) from the origin o:
+// the head u0..u1 and W either side, the handle on to u2 and wh either side, the band at ub.
+const BRUSH = { o: [0, 24], W: 7.5, u0: 7.5, u1: 23, u2: 30.5, wh: 3.25, ub: 18.5 };
 // How far each leg of compass-drawing turns open in its motion (degrees).
 const OPEN = 6;
 
@@ -192,6 +195,24 @@ const SET = {
     },
     // 刷: the brush sweeps about the end of its handle, back and forth
     fx: { t: 'keys', on: 'all', o: [21.5, 2.5], r: [-5, 4], ms: 440 }
+  },
+  brush: {
+    label: '刷子', key: 'live', ends: 'out',
+    light: ['band'],
+    plan: '主体：宽的方形刷头和一段短柄（一个轮廓，斜放 45°，刷头朝左下）；细节：刷头靠柄一侧的一道线，分开刷毛和刷座。清理用的宽刷子',
+    weights: { [P]: 0.84, [D]: 0.16 },
+    draw(g) {
+      // u runs from the head's free end up the handle, v across; every edge is placed by its outer side
+      const { h } = g, k = Math.SQRT1_2, T = ([u, v]) => [BRUSH.o[0] + (u + v) * k, BRUSH.o[1] + (v - u) * k];
+      const { W, u0, u1, u2, wh, ub } = BRUSH, c = 2.4 - h, ch = 2.1 - h;
+      const body = [[u0 + h, -W + h], [u1 - h, -W + h], [u1 - h, -wh + h], [u2 - h, -wh + h], [u2 - h, wh - h], [u1 - h, wh - h], [u1 - h, W - h], [u0 + h, W - h]].map(T);
+      return [
+        shell(g.polygon(body, [c, c, 0, ch, ch, 0, c, c]), { n: 'body', role: P }),
+        line(g.pl([[ub, -W + h], [ub, W - h]].map(T)), { n: 'band', role: D, on: 'body' })
+      ];
+    },
+    // 刷: the brush sweeps to and fro about the end of its handle
+    fx: { t: 'keys', on: 'all', o: [20.5, 3.5], x: [0.9, 0.9, 0.4, 0], y: [-0.9, -0.9, -0.4, 0], r: [3.5, -3.5, 1.5, 0], ms: 560 }
   },
   palette: {
     label: '调色板', key: 'circle',
@@ -341,21 +362,21 @@ const SET = {
   pipette: {
     label: '取色器', key: 'live',
     allow: { size: '斜放的细长工具，凸包面积小' },
-    plan: '主体：吸管（尖头朝左下，渐宽）和胶头；辅助：中间的卡圈（一条横线，比管身宽）',
+    plan: '主体：吸管（直管，朝左下的一端收成尖头）和胶头（短而圆）；辅助：中间的卡圈（一条横线，明显比管身和胶头宽）',
     weights: { [P]: 0.82, [S]: 0.18 },
     light: [],
     draw(g) {
-      const { h } = g, T = diag(h), c = 14.75, tw = 3.3, bw = 4.2, end = 28.35;
-      const tube = [[1.1, -1], [c, -tw + h], [c, tw - h], [1.1, 1]].map(T);
+      const { h } = g, T = diag(h), c = 16.5, tw = 3, bw = 4.4, end = 28.35, sh = 6;
+      const tube = [[1.1, -0.9], [sh, -tw + h], [c, -tw + h], [c, tw - h], [sh, tw - h], [1.1, 0.9]].map(T);
       const bulb = [[c, -bw + h], [end - h * 1.4, -bw + h], [end - h * 1.4, bw - h], [c, bw - h]].map(T);
       return [
-        shell(g.polygon(tube, [0.8, 0, 0, 0.8]), { n: 'tube', role: P }),
+        shell(g.polygon(tube, [0.8, 1.5, 0, 0, 1.5, 0.8]), { n: 'tube', role: P }),
         shell(g.polygon(bulb, [0, bw - h, bw - h, 0]), { n: 'bulb', role: P }),
-        line(g.pl([[c, -6.15 + h], [c, 6.15 - h]].map(T)), { n: 'collar', role: S })
+        line(g.pl([[c, -6.9 + h], [c, 6.9 - h]].map(T)), { n: 'collar', role: S })
       ];
     },
     // 取色: the bulb is squeezed and lets go
-    fx: { t: 'keys', on: ['bulb'], o: diag(1)([14.75, 0]), s: [0.84, 1.04], ms: 380 }
+    fx: { t: 'keys', on: ['bulb'], o: diag(1)([16.5, 0]), s: [0.84, 1.04], ms: 380 }
   },
   'nut-bolt': {
     label: '螺栓螺母', key: 'circle',

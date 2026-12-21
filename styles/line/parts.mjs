@@ -108,7 +108,9 @@ export function cloud(g, circles, base) {
 
 /** The angle (degrees) an arc of radius r leaves open before its own or another arc's start, so a
  *  head's tip there stays a clear gap from it: rotate-cw, rotate-ccw, sync. */
-export const gapAngle = (g, r) => (2 * Math.asin((g.g + g.s) / (2 * r)) * 180) / Math.PI;
+export const gapAngle = (g, r) => (2 * Math.asin((g.g + g.s + HEAD_GAP) / (2 * r)) * 180) / Math.PI;
+// What that gap is wider by than the clear band of a cut: at a cut's width the tip reads as touching.
+const HEAD_GAP = 1.25;
 // The cloud of every cloud icon, by outer circles, 22 × 16.5 (x 1..23, y 2.5..19): a large round
 // crown on the left and a smaller round end on the right, both standing on the flat base; the top
 // runs level from the crown onto the right end. crown is the crown's index in C.

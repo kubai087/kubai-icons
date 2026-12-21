@@ -2,7 +2,7 @@
 // interface: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: check x plus minus filter sort star-half sparkles pin link-2 unlink paperclip circle-alert circle-help circle-minus triangle-alert ban checkbox toggle menu more-horizontal more-vertical maximize minimize zoom-in zoom-out loader command option cursor pointer mouse-pointer-click hand-grab
 import { n, P, S, D, heelThumb, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
-import { slash, badge, enclose, counterOf } from '../kit.mjs';
+import { slash, badge, enclose, counterOf, gapOf, circ } from '../kit.mjs';
 import { off, offFill, notched } from '../variants.mjs';
 import SHAPES, { ngon } from './shapes.mjs';
 import { tidied } from '../tidy.mjs';
@@ -32,6 +32,11 @@ const lens = (g) => {
   return [shell(g.ring(c, c, R), { n: 'lens', role: S }), line(g.seg(c + k, c + k, 22 - g.h, 22 - g.h), { n: 'handle', role: S })];
 };
 // a mark inside the lens keeps the counter clear of the lens (2 at regular, 1.75 at the heavier weights)
+// search-ai: the sparkle on the lens's ring at the top right, [cx, cy, R]
+const AI_SPARK = [18, 6, 5];
+// what the sparkle clears out of the lens: a circle about the canvas corner that just holds the
+// sparkle, so it crosses the lens's edge squarely and leaves no thin horn in the fill
+const AI_CUT = 11.2;
 const lensMark = (g) => LENS.R - g.s - counterOf(g.s) - g.h;
 
 // link-2: the link's halves on the diagonal, long enough that their round ends reach the live area
@@ -292,18 +297,27 @@ const SET = {
     allow: { keyline: '小号叉号，外框 14', size: '小号叉号，外框 14' }
   },
   plus: {
-    label: '加号', key: 'live',
-    plan: '主体：加号，与“添加”圆圈里的加号同形。两条线的凸包有四个空角，臂伸到可用区域的边上才显得和方块一样大',
+    label: '加号', key: 'square',
+    plan: '主体：加号，与“添加”圆圈里的加号同形。只有两条线，外形是方的，画到方块参考线 2..22，与外框 18 的叉号同大',
     weights: { [P]: 1 },
-    draw(g) { return [line(g.span(12, 1, 12, 23) + g.span(1, 12, 23, 12), { n: 'plus', role: P })]; },
-    fx: { t: 'rotate', on: ['plus'], deg: 90, o: [12, 12] }
+    draw(g) { return [line(g.span(12, 2, 12, 22) + g.span(2, 12, 22, 12), { n: 'plus', role: P })]; },
+    fx: { t: 'rotate', on: ['plus'], deg: 90, o: [12, 12] },
+    allow: { size: '加号只有两条线，凸包是菱形，画到方块参考线也到不了 16' }
+  },
+  'plus-small': {
+    label: '小加号', key: 'square',
+    plan: '主体：小号加号，与加号同形，外框 16，与小叉号同大，用在标签、输入框等紧凑的地方',
+    weights: { [P]: 1 },
+    draw(g) { return [line(g.span(12, 4, 12, 20) + g.span(4, 12, 20, 12), { n: 'plus', role: P })]; },
+    fx: { t: 'rotate', on: ['plus'], deg: 90, o: [12, 12] },
+    allow: { keyline: '小号加号，外框 16', size: '小号加号，外框 16' }
   },
   minus: {
-    label: '减号', key: 'live', fit: 'x',
+    label: '减号', key: 'square', fit: 'x',
     plan: '主体：减号，与加号的横线同长',
     weights: { [P]: 1 },
     allow: { size: '减号本身是一条线' },
-    draw(g) { return [line(g.span(1, 12, 23, 12), { n: 'minus', role: P })]; },
+    draw(g) { return [line(g.span(2, 12, 22, 12), { n: 'minus', role: P })]; },
     fx: { t: 'keys', on: ['minus'], o: [12, 12], sx: [0.55], ms: 260 }
   },
   filter: {
@@ -838,6 +852,36 @@ const SET = {
       ];
     },
     fx: { t: 'draw', on: ['c1', 'c2'], stagger: 140 }
+  },
+  'search-ai': {
+    label: '智能搜索', key: 'square',
+    light: ['spark'],
+    plan: '主体：放大镜（与搜索同形，右上让出一段）；辅助：右上的四角星（与智能生成同形，只画一颗，压在镜片的圆环上）',
+    weights: { [P]: 0.7, [S]: 0.3 },
+    allow: { keyline: '与搜索同形，镜片伸出方块参考线 0.5；四角星在右上角伸到可用区域的边上', optical: '放大镜与搜索同位，右上的四角星让分量偏上' },
+    draw(g) {
+      const [x, y, R] = AI_SPARK;
+      return [
+        ...lens(g).map((l) => ({ ...l, role: P })),
+        shell(sparkle(g, x, y, R, { k: 0.42, tip: 0.6, waist: 0.4 }), { n: 'spark', role: S, part: 'badge', cutD: circ(23, 1, AI_CUT + gapOf(g.s)), at: [x, y] })
+      ];
+    },
+    // The lens looks round and the sparkle twinkles.
+    fx: [{ t: 'orbit', on: ['lens', 'handle'], R: 0.8 }, { t: 'keys', on: ['spark'], o: [AI_SPARK[0], AI_SPARK[1]], s: [0.7, 1.02] }]
+  },
+  'settings-hexagon': {
+    label: '设置（六边形）', key: 'square',
+    plan: '主体：正六边形（与六边形同形，上下是尖角，竖边落在 2 和 22 上）；细节：中心孔（圆环）',
+    weights: { [P]: 0.78, [D]: 0.22 },
+    draw(g) {
+      return [
+        shell(ngon(g, 6, 10 / Math.cos(Math.PI / 6), 12, 12, -90, 3.75), { n: 'nut', role: P }),
+        shell(g.ring(12, 12, 4.75 - (g.s - 2) * 0.5), { n: 'hole', role: D, on: 'nut' })
+      ];
+    },
+    // the hexagon turns by one side and lands on itself
+    fx: { t: 'rotate', on: ['nut'], deg: 60, o: [12, 12] },
+    allow: { keyline: '与六边形相同：上下两个尖角伸出方框参考线约 1' }
   },
   'search-check': {
     label: '搜索完成', key: 'square',

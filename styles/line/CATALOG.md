@@ -1,10 +1,10 @@
-# 1458 个图标清单
+# 1463 个图标清单
 
 语义取自 Kubai Icons 已有的图标（名称、中文名、分类），以及 Lucide、Hugeicons 和 SF Symbols 中常用的功能图标，并对照 SF Symbols 中含义相同的符号（只作理解语义的参考，不照搬外形）。✓ 表示已经画好。
 
 | 分类 | 数量 | 已画 |
 | --- | --- | --- |
-| 界面 | 112 | 112 |
+| 界面 | 115 | 115 |
 | 箭头 | 99 | 99 |
 | 布局 | 77 | 77 |
 | 文字与编辑 | 78 | 78 |
@@ -21,18 +21,18 @@
 | 自然 | 32 | 32 |
 | 家居 | 61 | 61 |
 | 饮食 | 29 | 29 |
-| 出行与地图 | 48 | 48 |
+| 出行与地图 | 49 | 49 |
 | 交通 | 48 | 48 |
-| 工具 | 45 | 45 |
+| 工具 | 46 | 46 |
 | 开发 | 60 | 60 |
 | 科学 | 21 | 21 |
 | 教育 | 21 | 21 |
 | 健康 | 37 | 37 |
 | 运动与游戏 | 23 | 23 |
 | 形状 | 28 | 28 |
-| **合计** | **1458** | **1458** |
+| **合计** | **1463** | **1463** |
 
-## 界面（112）
+## 界面（115）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -40,9 +40,12 @@
 | x | 叉号 | `xmark` | ✓ |
 | x-small | 小叉号 | `xmark` | ✓ |
 | plus | 加号 | `plus` | ✓ |
+| plus-small | 小加号 | `plus` | ✓ |
 | minus | 减号 | `minus` | ✓ |
 | search | 搜索 | `magnifyingglass` | ✓ |
+| search-ai | 智能搜索 | `sparkle.magnifyingglass` | ✓ |
 | settings | 设置 | `gearshape` | ✓ |
+| settings-hexagon | 设置（六边形） | — | ✓ |
 | sliders | 调节 | `slider.horizontal.3` | ✓ |
 | filter | 筛选 | `line.3.horizontal.decrease` | ✓ |
 | sort | 排序 | `arrow.up.arrow.down` | ✓ |
@@ -1244,7 +1247,7 @@
 | soup | 汤 | — | ✓ |
 | burger | 汉堡 | — | ✓ |
 
-## 出行与地图（48）
+## 出行与地图（49）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1254,6 +1257,7 @@
 | globe | 地球 | `globe` | ✓ |
 | navigation | 导航 | `location` | ✓ |
 | compass | 指南针 | `safari` | ✓ |
+| compass-3 | 探索 | `safari` | ✓ |
 | route | 路线 | `point.topleft.down.to.point.bottomright.curvepath` | ✓ |
 | signpost | 路标 | `signpost.right` | ✓ |
 | luggage | 行李箱 | `suitcase` | ✓ |
@@ -1350,7 +1354,7 @@
 | traffic-cone | 路障 | — | ✓ |
 | construction | 施工路栏 | — | ✓ |
 
-## 工具（45）
+## 工具（46）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1361,6 +1365,7 @@
 | scissors | 剪刀 | `scissors` | ✓ |
 | ruler | 直尺 | `ruler` | ✓ |
 | paintbrush | 画笔 | `paintbrush` | ✓ |
+| brush | 刷子 | — | ✓ |
 | palette | 调色板 | `paintpalette` | ✓ |
 | paint-bucket | 油漆桶 | `drop.halffull` | ✓ |
 | pen-tool | 钢笔工具 | `pencil.and.outline` | ✓ |
