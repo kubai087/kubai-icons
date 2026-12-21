@@ -10,6 +10,9 @@ import { enclose } from '../kit.mjs';
 // box take L2 so they keep clear of each other; four heads round a centre, or two heads side by
 // side, take L4.
 const L1 = 5.5, L2 = 4.5, L4 = 3.5;
+// A bare arrow with nothing else in the box (arrow-up, arrow-up-right ...) has room for a larger
+// head, and a shorter shaft: with L1 on a 20-long shaft it reads as a spear.
+const LS = 7.5;
 // The chevron: one shape for every chevron, legs 7 along and 7 across, 90° opening.
 const CV = 8;
 // The arrowhead on a curve (rotate-cw in icons.mjs): legs 3.85 long, turned back along the chord.
@@ -30,7 +33,7 @@ export function curveHead(cx, cy, r, a, cw, L = LC) {
 }
 const mirror = (pts) => pts.map(([x, y]) => [24 - x, y]);
 
-// One straight arrow along an axis: 20 long by its ink (2..22), pushed back along the shaft by
+// One straight arrow along an axis: 18 long by its ink (3..21), pushed back along the shaft by
 // OPT so the head, where the weight is, sits on the optical centre.
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const OPT = 0.7; // the straight arrow's optical shift toward its tail
@@ -38,20 +41,20 @@ function straight(dir, label) {
   const u = DIRS[dir];
   return {
     label, key: 'square', fit: u[0] ? 'x' : 'y', nudge: [-u[0] * OPT, -u[1] * OPT],
-    plan: '主体：箭头（杆和头一笔画成），头部两条腿各沿杆和横向 5.5，与下载相同；整体向尾部挪 0.7，让头部的分量落在中心',
+    plan: '主体：箭头（杆和头一笔画成），杆长 18，头部两条腿各沿杆和横向 7.5（框里只有它一支，头可以大，杆短一些不像矛）；整体向尾部挪 0.7，让头部的分量落在中心',
     weights: { [P]: 1 },
     draw(g) {
-      const { h } = g, k = 10 - h, at = (m) => [12 + u[0] * (m - OPT), 12 + u[1] * (m - OPT)];
-      return [line(arrow(g, at(-k), at(k), L1), { n: 'arrow', role: P })];
+      const { h } = g, k = 9 - h, at = (m) => [12 + u[0] * (m - OPT), 12 + u[1] * (m - OPT)];
+      return [line(arrow(g, at(-k), at(k), LS), { n: 'arrow', role: P })];
     },
     // 指向: the arrow darts the way it points and springs back
     fx: { t: 'keys', on: 'all', x: [u[0] * 1.2, -u[0] * 0.3], y: [u[1] * 1.2, -u[1] * 0.3] },
-    allow: { size: '直箭头是一根杆加一个头，凸包是细长的风筝形，撑满方框也到不了 16' }
+    allow: { size: '直箭头是一根杆加一个头，凸包是细长的风筝形，撑满方框也到不了 16', keyline: '杆长 18，两端各离方框参考线 1，头才显得和杆相称' }
   };
 }
 
 // A diagonal arrow is the straight one turned 45°: the same head (its legs now lie along the
-// axes, 5.5√2 long); its tip sits on whole pixels, so the legs do.
+// axes, 7.5√2 long); its tip sits on whole pixels, so the legs do.
 const DIAG = { 'up-right': [1, -1], 'up-left': [-1, -1], 'down-right': [1, 1], 'down-left': [-1, 1] };
 function diagonal(dir, label) {
   const [sx, sy] = DIAG[dir], u = unit(sx, sy);
@@ -61,7 +64,7 @@ function diagonal(dir, label) {
     weights: { [P]: 1 },
     draw(g) {
       const tip = [12 + sx * 7, 12 + sy * 7], tail = [12 - sx * 8, 12 - sy * 8];
-      return [line(arrow(g, tail, tip, L1), { n: 'arrow', role: P })];
+      return [line(arrow(g, tail, tip, LS), { n: 'arrow', role: P })];
     },
     fx: { t: 'keys', on: 'all', x: [sx * 1.2, -sx * 0.25], y: [sy * 1.2, -sy * 0.25] },
     allow: { keyline: '斜放的箭头按光学中心摆放，外框约 17', size: '斜向箭头是一根杆加一个头，凸包是细长的风筝形' }

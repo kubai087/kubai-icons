@@ -696,6 +696,9 @@ Object.assign(more, {
 
 // A pencil at 45°, tip at bottom left, as pencil in icons.mjs: o is the tip, L the length, W the
 // width, tipL the length of the cone; the band sits back from the end.
+// square-pen: the pencil's tip o, length L and width W, on the diagonal x + y = 24, and where the
+// box's top edge stops (its right edge stops as far down, mirrored over the diagonal).
+const PEN_BOX = { o: [8, 16], L: 18.7, W: 6.4, open: 12 };
 function pencilAt(g, o, L, W, tipL, back) {
   const { h } = g, a = -Math.PI / 4, Pt = ([u, v]) => [o[0] + u * Math.cos(a) - v * Math.sin(a), o[1] + u * Math.sin(a) + v * Math.cos(a)];
   const body = [[0, 0], [tipL, -W / 2 + h], [L - h * 1.4, -W / 2 + h], [L - h * 1.4, W / 2 - h], [tipL, W / 2 - h]].map(Pt);
@@ -768,22 +771,27 @@ Object.assign(more, {
   'square-pen': {
     label: '编写', key: 'square',
     ends: 'out',
-    plan: '主体：斜放的铅笔（与编辑同形，缩短，笔尖落在框里）；辅助：方框（右上角被铅笔挡住）；细节：笔尾的箍',
-    weights: { [P]: 0.36, [S]: 0.56, [D]: 0.08 },
+    plan: '主体：斜放的铅笔（与编辑同形，笔尖在框里，笔尾伸到右上角）；辅助：方框（右上角开口，让出铅笔，两段开口与铅笔对称）；细节：笔尾的箍',
+    weights: { [P]: 0.42, [S]: 0.5, [D]: 0.08 },
     draw(g) {
-      const o = [9.8, 14.2], L = 15.4, W = 5.7, p = pencilAt(g, o, L, W, 4.4, 4);
-      // the clear band round the pencil runs on past its end, so the box's corner is cut away
-      // whole and no piece of it is left beyond the pencil
-      const e = W / 2 + g.g, c = Math.SQRT1_2, Pt = ([u, v]) => [o[0] + (u + v) * c, o[1] + (v - u) * c];
+      const { h } = g, { o, L, W, open } = PEN_BOX, p = pencilAt(g, o, L, W, 4.8, 4.4), c = 5 - h, y0 = 2 + h, x0 = 2 + h, x1 = 22 - h, y1 = 22 - h;
+      // The box runs from the end of its top edge round the left and bottom to the end of its
+      // right edge; both ends stop the same way short of the pencil (it lies on the diagonal x + y = 24).
+      const box = `M${n(open)} ${n(y0)}L${n(x0 + c)} ${n(y0)}A${n(c)} ${n(c)} 0 0 0 ${n(x0)} ${n(y0 + c)}L${n(x0)} ${n(y1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0 + c)} ${n(y1)}L${n(x1 - c)} ${n(y1)}A${n(c)} ${n(c)} 0 0 0 ${n(x1)} ${n(y1 - c)}L${n(x1)} ${n(24 - open)}`;
+      // In the fill the box is a closed shape and the pencil cuts its way out through the corner.
+      const e = W / 2 + g.g, k = Math.SQRT1_2, Pt = ([u, v]) => [o[0] + (u + v) * k, o[1] + (v - u) * k];
       const cut = g.polygon([[-g.g, -e], [L + 10, -e], [L + 10, e], [-g.g, e]].map(Pt));
       return [
-        shell(g.box(2, 2, 20, 20, 5), { n: 'box', role: S }),
-        shell(p.body, { n: 'pencil', role: P, cutD: cut }),
+        line(box, { n: 'box', role: S, only: 'outline' }),
+        shell(g.box(2, 2, 20, 20, 5), { n: 'box', role: S, only: 'fill' }),
+        shell(p.body, { n: 'pencil', role: P, only: 'outline' }),
+        shell(p.body, { n: 'pencil', role: P, only: 'fill', cutD: cut }),
         line(p.band, { n: 'band', role: D, on: 'pencil' })
       ];
     },
+    area: (g) => [{ n: 'box', d: g.box(2, 2, 20, 20, 5) }],
     fx: { t: 'orbit', on: ['pencil', 'band'], R: 0.8, turns: 2 },
-    allow: { sliver: '铅笔的间隙以 45° 切过方框的两边，切口两侧是斜角；不是夹出来的碎块' }
+    allow: { sliver: '面性里铅笔的间隙以 45° 切过方框的两边，切口两侧是斜角；不是夹出来的碎块' }
   },
   'list-plus': listMark('添加到列表', '加号', (g) => g.span(14, 12, 22, 12) + g.span(18, 8, 18, 16), { t: 'rotate', on: ['mark'], deg: 90, o: [18, 12] }),
   'list-minus': listMark('从列表移除', '减号', (g) => g.span(14, 12, 22, 12), { t: 'draw', on: ['mark'] }, 0.2, { optical: '减号只有一横，字线在左侧占多数' }),
