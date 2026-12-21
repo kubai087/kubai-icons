@@ -515,6 +515,36 @@
     }
   },
   {
+    "slug": "puzzleblocktorture",
+    "name": "Puzzle Block Torture",
+    "logo": "puzzleblocktorture.webp",
+    "site": "https://puzzleblocktorture.net/",
+    "category": "commercial",
+    "featured": false,
+    "badge": "Game",
+    "via": "kubai-icons",
+    "style": "duotone",
+    "iconCount": 30,
+    "icons": [
+      "scissors",
+      "trash",
+      "layers",
+      "trophy",
+      "store",
+      "sparkles",
+      "calendar",
+      "heart",
+      "share",
+      "book-open",
+      "lightbulb",
+      "globe"
+    ],
+    "summary": {
+      "en": "Free browser block puzzle where you fill a wooden frame, cut blocks and bin the leftovers, with Kubai duotone icons across its interface.",
+      "zh": "免费的网页方块拼图游戏：填满木框、切割方块、丢弃多余的部分，界面使用 Kubai 双色图标。"
+    }
+  },
+  {
     "slug": "iconify",
     "name": "Iconify",
     "site": "https://icon-sets.iconify.design/kubai-line/",
