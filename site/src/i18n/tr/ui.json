@@ -300,5 +300,16 @@
  "Used in production": "Üretimde kullanılıyor",
  "View showcase": "Vitrini gör",
  "{count} npm downloads": "{count} npm indirmesi",
- "{count} past 7 days": "son 7 günde {count}"
+ "{count} past 7 days": "son 7 günde {count}",
+ "Could not load sketch search": "Çizim araması yüklenemedi",
+ "Draw to match": "Eşleştirmek için çizin",
+ "Draw to search": "Aramak için çizin",
+ "Drawing canvas": "Çizim tuvali",
+ "Eraser": "Silgi",
+ "Larger": "Daha büyük",
+ "Loading…": "Yükleniyor…",
+ "No icons match your drawing": "Çiziminizle eşleşen simge yok",
+ "Redo": "Yinele",
+ "Smaller": "Daha küçük",
+ "{count} · {ms} ms": "{count} · {ms} ms"
 }

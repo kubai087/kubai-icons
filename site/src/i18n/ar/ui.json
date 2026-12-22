@@ -300,5 +300,16 @@
  "Used in production": "مستخدمة في الإنتاج",
  "View showcase": "عرض المعرض",
  "{count} npm downloads": "{count} تنزيل من npm",
- "{count} past 7 days": "{count} في آخر 7 أيام"
+ "{count} past 7 days": "{count} في آخر 7 أيام",
+ "Could not load sketch search": "تعذر تحميل البحث بالرسم",
+ "Draw to match": "ارسم للمطابقة",
+ "Draw to search": "ارسم للبحث",
+ "Drawing canvas": "لوحة الرسم",
+ "Eraser": "ممحاة",
+ "Larger": "أكبر",
+ "Loading…": "جارٍ التحميل…",
+ "No icons match your drawing": "لا توجد أيقونات تطابق رسمك",
+ "Redo": "إعادة",
+ "Smaller": "أصغر",
+ "{count} · {ms} ms": "{count} · {ms} ms"
 }

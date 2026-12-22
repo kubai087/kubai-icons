@@ -300,5 +300,16 @@
  "Used in production": "Im Einsatz",
  "View showcase": "Zum Showcase",
  "{count} npm downloads": "{count} npm-Downloads",
- "{count} past 7 days": "{count} in den letzten 7 Tagen"
+ "{count} past 7 days": "{count} in den letzten 7 Tagen",
+ "Could not load sketch search": "Zeichnungssuche konnte nicht geladen werden",
+ "Draw to match": "Zum Abgleichen zeichnen",
+ "Draw to search": "Zum Suchen zeichnen",
+ "Drawing canvas": "Zeichenfläche",
+ "Eraser": "Radierer",
+ "Larger": "Größer",
+ "Loading…": "Wird geladen…",
+ "No icons match your drawing": "Keine Symbole passen zu deiner Zeichnung",
+ "Redo": "Wiederholen",
+ "Smaller": "Kleiner",
+ "{count} · {ms} ms": "{count} · {ms} ms"
 }

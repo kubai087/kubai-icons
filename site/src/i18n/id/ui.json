@@ -300,5 +300,16 @@
  "Used in production": "Dipakai di produksi",
  "View showcase": "Lihat etalase",
  "{count} npm downloads": "{count} unduhan npm",
- "{count} past 7 days": "{count} dalam 7 hari terakhir"
+ "{count} past 7 days": "{count} dalam 7 hari terakhir",
+ "Could not load sketch search": "Pencarian sketsa tidak dapat dimuat",
+ "Draw to match": "Gambar untuk mencocokkan",
+ "Draw to search": "Gambar untuk mencari",
+ "Drawing canvas": "Kanvas gambar",
+ "Eraser": "Penghapus",
+ "Larger": "Lebih besar",
+ "Loading…": "Memuat…",
+ "No icons match your drawing": "Tidak ada ikon yang cocok dengan gambar Anda",
+ "Redo": "Ulangi",
+ "Smaller": "Lebih kecil",
+ "{count} · {ms} ms": "{count} · {ms} ms"
 }

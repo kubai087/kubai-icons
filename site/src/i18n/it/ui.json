@@ -300,5 +300,16 @@
  "Used in production": "Usato in produzione",
  "View showcase": "Vedi showcase",
  "{count} npm downloads": "{count} download npm",
- "{count} past 7 days": "{count} negli ultimi 7 giorni"
+ "{count} past 7 days": "{count} negli ultimi 7 giorni",
+ "Could not load sketch search": "Impossibile caricare la ricerca tramite disegno",
+ "Draw to match": "Disegna per trovare corrispondenze",
+ "Draw to search": "Disegna per cercare",
+ "Drawing canvas": "Tela di disegno",
+ "Eraser": "Gomma",
+ "Larger": "Più grande",
+ "Loading…": "Caricamento…",
+ "No icons match your drawing": "Nessuna icona corrisponde al tuo disegno",
+ "Redo": "Ripeti",
+ "Smaller": "Più piccolo",
+ "{count} · {ms} ms": "{count} · {ms} ms"
 }

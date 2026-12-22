@@ -300,5 +300,16 @@
  "Used in production": "採用実績",
  "View showcase": "ショーケースを見る",
  "{count} npm downloads": "npm ダウンロード {count} 回",
- "{count} past 7 days": "過去 7 日間で {count} 回"
+ "{count} past 7 days": "過去 7 日間で {count} 回",
+ "Could not load sketch search": "スケッチ検索を読み込めませんでした",
+ "Draw to match": "描いて一致を検索",
+ "Draw to search": "描いて検索",
+ "Drawing canvas": "描画キャンバス",
+ "Eraser": "消しゴム",
+ "Larger": "大きく",
+ "Loading…": "読み込み中…",
+ "No icons match your drawing": "描画に一致するアイコンがありません",
+ "Redo": "やり直す",
+ "Smaller": "小さく",
+ "{count} · {ms} ms": "{count} · {ms} ms"
 }

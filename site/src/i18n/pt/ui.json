@@ -300,5 +300,16 @@
  "Used in production": "Em produção",
  "View showcase": "Ver vitrine",
  "{count} npm downloads": "{count} downloads no npm",
- "{count} past 7 days": "{count} nos últimos 7 dias"
+ "{count} past 7 days": "{count} nos últimos 7 dias",
+ "Could not load sketch search": "Não foi possível carregar a pesquisa por desenho",
+ "Draw to match": "Desenhe para encontrar correspondências",
+ "Draw to search": "Desenhe para pesquisar",
+ "Drawing canvas": "Tela de desenho",
+ "Eraser": "Borracha",
+ "Larger": "Maior",
+ "Loading…": "Carregando…",
+ "No icons match your drawing": "Nenhum ícone corresponde ao seu desenho",
+ "Redo": "Refazer",
+ "Smaller": "Menor",
+ "{count} · {ms} ms": "{count} · {ms} ms"
 }

@@ -300,5 +300,16 @@
  "Used in production": "這些專案正在使用",
  "View showcase": "查看全部",
  "{count} npm downloads": "npm 累計下載 {count} 次",
- "{count} past 7 days": "近 7 天 {count} 次"
+ "{count} past 7 days": "近 7 天 {count} 次",
+ "Could not load sketch search": "無法載入手繪搜尋",
+ "Draw to match": "畫一筆來比對",
+ "Draw to search": "手繪搜尋",
+ "Drawing canvas": "繪畫畫布",
+ "Eraser": "橡皮擦",
+ "Larger": "放大",
+ "Loading…": "載入中…",
+ "No icons match your drawing": "沒有與手繪相符的圖示",
+ "Redo": "重做",
+ "Smaller": "縮小",
+ "{count} · {ms} ms": "{count} · {ms} ms"
 }

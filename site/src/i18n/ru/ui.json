@@ -300,5 +300,16 @@
  "Used in production": "В продакшене",
  "View showcase": "Вся витрина",
  "{count} npm downloads": "{count} загрузок из npm",
- "{count} past 7 days": "{count} за последние 7 дней"
+ "{count} past 7 days": "{count} за последние 7 дней",
+ "Could not load sketch search": "Не удалось загрузить поиск по наброску",
+ "Draw to match": "Нарисуйте, чтобы подобрать",
+ "Draw to search": "Нарисуйте для поиска",
+ "Drawing canvas": "Холст для рисования",
+ "Eraser": "Ластик",
+ "Larger": "Больше",
+ "Loading…": "Загрузка…",
+ "No icons match your drawing": "Нет значков, соответствующих вашему рисунку",
+ "Redo": "Повторить",
+ "Smaller": "Меньше",
+ "{count} · {ms} ms": "{count} · {ms} ms"
 }

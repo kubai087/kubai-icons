@@ -300,5 +300,16 @@
  "Used in production": "Đang dùng thực tế",
  "View showcase": "Xem trưng bày",
  "{count} npm downloads": "{count} lượt tải npm",
- "{count} past 7 days": "{count} trong 7 ngày qua"
+ "{count} past 7 days": "{count} trong 7 ngày qua",
+ "Could not load sketch search": "Không thể tải tìm kiếm bản vẽ",
+ "Draw to match": "Vẽ để tìm tương đồng",
+ "Draw to search": "Vẽ để tìm kiếm",
+ "Drawing canvas": "Bảng vẽ",
+ "Eraser": "Tẩy",
+ "Larger": "Lớn hơn",
+ "Loading…": "Đang tải…",
+ "No icons match your drawing": "Không có biểu tượng nào khớp với nét vẽ của bạn",
+ "Redo": "Làm lại",
+ "Smaller": "Nhỏ hơn",
+ "{count} · {ms} ms": "{count} · {ms} ms"
 }
