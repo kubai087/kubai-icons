@@ -275,6 +275,12 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
     return list.filter((i) => i.name === root || i.base === root);
   }, [open, list]);
 
+  // Only layered icons have pages of their own; the other styles share the page of the same name.
+  const openPage = useMemo(() => {
+    const name = open?.base ?? open?.name;
+    return name && index?.icons.some((i) => !i.base && i.name === name) ? name : undefined;
+  }, [open, index]);
+
   // The grid may trail the slider, which keeps the thumb under the pointer.
   const trailingSize = useDeferredValue(prefs.size);
   const gridSize = sizing ? trailingSize : prefs.size;
@@ -316,7 +322,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3 max-lg:mt-2 max-lg:mb-3 max-lg:rounded-card max-lg:border max-lg:p-3">
             <Swatches
-              className="w-full flex-nowrap justify-between overflow-x-auto sm:w-auto sm:flex-wrap sm:justify-start sm:overflow-visible"
+              className="w-full flex-nowrap justify-between sm:w-auto sm:flex-wrap sm:justify-start max-sm:[&>button]:aspect-square max-sm:[&>button]:h-auto max-sm:[&>button]:min-w-0 max-sm:[&>button]:shrink"
               value={color}
               options={[
                 { value: MIXED, name: tr("Mixed", "多色"), fill: MIXED_FILL },
@@ -482,11 +488,13 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
       <IconDialog
         meta={open}
         related={related}
+        page={openPage}
         categories={index?.categories ?? []}
         color={color === MIXED ? (openColor ?? mixedColor(open?.base ?? open?.name ?? "")) : color}
         variant={prefs.variant}
         badge={prefs.badge}
         onBadge={(badge) => setPrefs({ badge })}
+        onColor={(next) => setPrefs({ color: next, picked: true })}
         onClose={() => { setOpen(null); setOpenColor(null); }}
         onOpen={openIcon}
         onCategory={(id) => { pickCat(id); setOpen(null); setOpenColor(null); }}

@@ -19,10 +19,13 @@ type Props = {
   variant: "color" | "soft";
   badge: BadgeMode;
   onBadge: (b: BadgeMode) => void;
+  onColor: (hex: string) => void;
   onClose: () => void;
   onOpen: (m: IconMeta) => void;
   onCategory: (id: string) => void;
   onKeyword: (word: string) => void;
+  /** The icon whose own page shows this one, if there is one. */
+  page?: string;
 };
 
 // Below the sm breakpoint the detail opens as a bottom drawer: a centred card would fill the
@@ -38,11 +41,11 @@ const usePhone = () => useSyncExternalStore(subscribe, () => matchMedia(PHONE).m
 // The same easing as the drawer's swipe, so a released swipe and a tap on the backdrop close alike.
 const EASE = "ease-[cubic-bezier(0.32,0.72,0,1)]";
 
-export function IconDialog({ meta: current, related: currentRelated, onClose, ...rest }: Props) {
+export function IconDialog({ meta: current, related: currentRelated, page: currentPage, onClose, ...rest }: Props) {
   // The last icon stays in the panel while it animates out, so the panel keeps its size.
-  const kept = useRef({ meta: current, related: currentRelated });
-  if (current) kept.current = { meta: current, related: currentRelated };
-  const { meta, related } = kept.current;
+  const kept = useRef({ meta: current, related: currentRelated, page: currentPage });
+  if (current) kept.current = { meta: current, related: currentRelated, page: currentPage };
+  const { meta, related, page } = kept.current;
   // Focus starts on the panel rather than its first control, so opening from the address
   // shows no focus ring. The arrow keys scroll the panel from here.
   const content = useRef<HTMLDivElement>(null);
@@ -75,14 +78,14 @@ export function IconDialog({ meta: current, related: currentRelated, onClose, ..
               className={`relative -mb-12 flex max-h-[calc(100dvh-2.5rem+3rem)] w-full flex-col rounded-t-panel bg-popover pb-12 text-control text-popover-foreground ring-1 ring-foreground/10 outline-none [transform:translateY(var(--drawer-swipe-movement-y))] transition-transform duration-300 ${EASE} data-ending-style:duration-[calc(var(--drawer-swipe-strength)*300ms)] data-ending-style:[transform:translateY(calc(100%-3rem+2px))] data-starting-style:[transform:translateY(calc(100%-3rem+2px))] data-swiping:select-none`}
             >
               <span aria-hidden className="pointer-events-none absolute inset-x-0 top-2 z-10 mx-auto h-1 w-9 rounded-pill bg-foreground/20" />
-              <Drawer.Close render={<Button variant="ghost" size="icon-sm" className={cn("absolute top-3 end-3 z-10 size-8", scrolled && "bg-popover/90 backdrop-blur-sm")} />}>
+              <Drawer.Close render={<Button variant="ghost" size="icon-sm" className={cn("absolute top-7 end-6 z-10 size-8", scrolled && "bg-popover/90 backdrop-blur-sm")} />}>
                 <XIcon />
                 <span className="sr-only">{closeLabel}</span>
               </Drawer.Close>
               {/* Only the content scrolls, so the handle and the close button stay in reach. A swipe
                   down closes the drawer once the content is scrolled to the top. */}
-              <div ref={content} tabIndex={-1} onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 0)} data-scrollbar className="min-h-0 overflow-y-auto overscroll-contain rounded-t-[inherit] pb-[env(safe-area-inset-bottom)] outline-none [--scrollbar-ends:12px]">
-                {meta && <IconDetail meta={meta} related={related} title={Drawer.Title} description={Drawer.Description} footer={meta.style ? undefined : <IconPageLink meta={meta} />} {...rest} />}
+              <div ref={content} tabIndex={-1} onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 0)} data-scrollbar className="min-h-0 overflow-y-auto overscroll-contain rounded-t-[inherit] pt-1 pb-[env(safe-area-inset-bottom)] outline-none [--scrollbar-ends:12px]">
+                {meta && <IconDetail meta={meta} related={related} title={Drawer.Title} description={Drawer.Description} pageLink={page && <IconPageLink name={page} style={meta.style} />} {...rest} />}
               </div>
             </Drawer.Popup>
           </Drawer.Viewport>
@@ -93,10 +96,10 @@ export function IconDialog({ meta: current, related: currentRelated, onClose, ..
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent initialFocus={content} finalFocus={restoreFocus} className="max-h-[calc(100dvh-2rem)] gap-0 rounded-panel p-0 sm:max-w-3xl" closeClassName="top-3 end-3 size-8">
+      <DialogContent initialFocus={content} finalFocus={restoreFocus} className="max-h-[calc(100dvh-2rem)] gap-0 rounded-panel p-0 sm:max-w-[min(48rem,calc(100%-2rem))] lg:max-w-4xl" closeClassName="top-7 end-7 size-8">
         {/* Only the content scrolls, so the close button stays in reach. */}
         <div ref={content} tabIndex={-1} data-scrollbar className="max-h-[calc(100dvh-2rem)] overflow-y-auto [--scrollbar-ends:12px] rounded-[inherit] outline-none">
-          {meta && <IconDetail meta={meta} related={related} title={DialogTitle} description={DialogDescription} footer={meta.style ? undefined : <IconPageLink meta={meta} />} {...rest} />}
+          {meta && <IconDetail meta={meta} related={related} title={DialogTitle} description={DialogDescription} pageLink={page && <IconPageLink name={page} style={meta.style} />} {...rest} />}
         </div>
       </DialogContent>
     </Dialog>

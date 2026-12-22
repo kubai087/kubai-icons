@@ -49,6 +49,14 @@ export const baseIcons = () => index().icons.filter((i) => !i.base);
 export const iconByName = (name: string) => baseIcons().find((i) => i.name === name);
 /** The icon and all of its badged versions. */
 export const familyOf = (name: string) => index().icons.filter((i) => i.name === name || i.base === name);
+/** The same family in the styles that also draw it, each icon marked with its style. */
+export const stylesOf = (name: string): Partial<Record<IconStyle, IconMeta[]>> => {
+  const drawn = (style: "duotone" | "line") => {
+    const icons = (index()[style] ?? []).filter((i) => i.name === name || i.base === name).map((i) => ({ ...i, style }));
+    return icons.some((i) => !i.base) ? { [style]: icons } : {};
+  };
+  return { layered: familyOf(name), ...drawn("duotone"), ...drawn("line") };
+};
 export const allCategories = (): Category[] => {
   const used = new Set(baseIcons().map((i) => i.category));
   return index().categories.filter((c) => used.has(c.id));

@@ -18,6 +18,14 @@ it.each(Object.entries(styles))('every badge has a name, %s', (_, icons) => {
   expect([...badges].filter((badge) => !hasBadgeName(badge))).toEqual([]);
 });
 
+it('every icon has a Chinese name, also in the styles with icons of their own', () => {
+  const keywords = withLocalWords(read('keywords.json'));
+  // The Greek letter has the same name in Chinese.
+  expect(all.filter((i) => !localName(i, keywords, 'zh') && i.name !== 'lambda').map((i) => i.name)).toEqual([]);
+  const line = index.line.find((i) => i.name === 'arrow-big-down-dash')!;
+  expect(searchObjects(prepare([line], keywords, 'zh'), '粗向下箭头')).toHaveLength(1);
+});
+
 describe.each(LANGUAGES.map((l) => l.code))('%s', (locale: Locale) => {
   const keywords = withLocalWords(read('keywords.json'), locale === 'en' || locale === 'zh' ? undefined : read(`keywords/${locale}.json`));
 

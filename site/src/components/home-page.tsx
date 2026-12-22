@@ -50,12 +50,6 @@ export function HomePage({ locale }: { locale: Locale }) {
               <p className="rise-in max-w-xl text-lead text-muted-foreground text-pretty [--i:2]">
                 {pick(locale, "Open-source animated SVG icons in layered, two-tone, and line styles.", "开源动态 SVG 图标，三种风格，每个图标都有专属动效")}
               </p>
-              <p className="rise-in flex items-center gap-1.5 text-control text-muted-foreground [--i:2]">
-                {pick(locale, "Designed by", "设计师")}
-                <AuthorLink place="home" className="tap relative inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline">
-                  <XBrandIcon className="size-3.5" aria-hidden />{authorName(locale)}
-                </AuthorLink>
-              </p>
             </div>
             <div className="rise-in flex flex-wrap gap-3 [--i:3]">
               <Link href={localize("/icons/", locale)} className={buttonVariants({ size: "xl", className: "max-sm:flex-1" })}>
@@ -71,6 +65,12 @@ export function HomePage({ locale }: { locale: Locale }) {
               {/* On a phone the licence moves here from beside the badge, to keep the top to one pill. */}
               <LicenseNote className="text-control sm:hidden" />
             </div>
+            <p className="rise-in flex items-center gap-1.5 text-control text-muted-foreground [--i:5]">
+              {pick(locale, "Designed by", "设计师")}
+              <AuthorLink place="home" className="tap relative inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline">
+                <XBrandIcon className="size-3.5" aria-hidden />{authorName(locale)}
+              </AuthorLink>
+            </p>
             <div className="rise-in flex flex-col gap-1 text-control [--i:5]">
               <span className="text-control font-medium text-muted-foreground">{pick(locale, "Special sponsor", "特别赞助")}</span>
               <SponsorSlot />
