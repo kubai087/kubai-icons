@@ -17,7 +17,7 @@ import { StyleBand } from "@/components/style-band";
 import { HeroHeadline } from "@/components/hero-headline";
 import { FeatureCards } from "@/components/feature-cards";
 import { FeaturedShowcase } from "@/components/showcase-wall";
-import { SponsorSlot } from "@/components/sponsor-slot";
+import { SponsorCards, SponsorSlot } from "@/components/sponsor-slot";
 import { duotoneCount, iconCount, lineCount, moduleBytes } from "@/lib/catalog";
 
 /** The home page, in either language. */
@@ -72,7 +72,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               <LicenseNote className="text-control sm:hidden" />
             </div>
             <div className="rise-in flex flex-col gap-1 text-control [--i:5]">
-              <span className="text-caption font-medium text-muted-foreground">{pick(locale, "Sponsor", "赞助")}</span>
+              <span className="text-control font-medium text-muted-foreground">{pick(locale, "Special sponsor", "特别赞助")}</span>
               <SponsorSlot />
             </div>
           </div>
@@ -83,7 +83,8 @@ export function HomePage({ locale }: { locale: Locale }) {
       </div>
       <StyleBand className="reveal mt-10 lg:mt-18" />
       <FeatureCards className="reveal mt-6" moduleBytes={{ layered: moduleBytes(MODULE_DEMO), duotone: moduleBytes(MODULE_DEMO, "duotone"), line: moduleBytes(MODULE_DEMO, "line") }} />
-      <SkillPrompt className="reveal mt-6 rounded-panel px-panel py-5" />
+      <SponsorCards className="reveal mt-8" />
+      <SkillPrompt className="reveal mt-8 rounded-panel px-panel py-5" />
     </Container>
   );
 }
