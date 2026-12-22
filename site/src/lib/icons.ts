@@ -18,6 +18,8 @@ export type IconMeta = {
   new?: boolean;
   /** The two-tone style (kubai-icons/duotone) or the line style (kubai-icons/line); absent for the layered icons. */
   style?: "duotone" | "line";
+  /** The Chinese name of a two-tone or line icon that has no search keywords to take it from. */
+  zh?: string;
   /** A two-tone or line icon the layered style doesn't have. */
   only?: boolean;
 };
@@ -281,6 +283,7 @@ export function localBadgeName({ badge = "off" }: IconMeta, locale: Locale) {
 /** An icon's name in the page's language: the first local word of its base icon, then what its badge shows. */
 export function localName(meta: IconMeta, keywords: KeywordIndex, locale: Locale) {
   const name = keywords[meta.base ?? meta.name]?.local[0];
+  if (!name && locale === "zh") return meta.zh;
   return name && meta.base ? `${name} · ${localBadgeName(meta, locale)}` : name;
 }
 
@@ -291,7 +294,7 @@ export const prepare = (icons: IconMeta[], keywords: KeywordIndex = {}, locale: 
     return {
       ...ic,
       nameWords: ic.name.split("-"),
-      fields: [field(kw?.object, 30), field(kw?.local.slice(0, 1), 34), field(kw?.local, 30), field(ic.base ? (hasIconPages(locale) ? BADGE_ZH[ic.badge ?? "off"] : [localBadgeName(ic, locale)]) : undefined, 24), field(ic.tags, 20), field(kw?.meaning, 18), field(kw?.action, 14), field(kw?.shape, 12)],
+      fields: [field(kw?.object, 30), field(kw?.local.slice(0, 1) ?? (ic.zh && hasIconPages(locale) ? [ic.zh] : undefined), 34), field(kw?.local, 30), field(ic.base ? (hasIconPages(locale) ? BADGE_ZH[ic.badge ?? "off"] : [localBadgeName(ic, locale)]) : undefined, 24), field(ic.tags, 20), field(kw?.meaning, 18), field(kw?.action, 14), field(kw?.shape, 12)],
     };
   });
 

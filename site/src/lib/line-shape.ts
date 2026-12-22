@@ -145,9 +145,12 @@ export function useShaped(job: ShapeJob | null, place?: Place): string | null | 
   const engine = useEngineState();
   const key = job ? keyOf(job) : "";
   const [got, setGot] = useState<{ key: string; markup: string | null } | null>(null);
+  const known = got?.key === key || drawn.has(key);
   useLayoutEffect(() => {
-    if (!key || !job || drawn.has(key) || engine === "failed") return;
+    if (!key || !job || known || engine === "failed") return;
     const tell: Tell = (markup) => setGot({ key, markup });
+    // Drawn since this render, for an icon that asked before: nobody would tell this one.
+    if (drawn.has(key)) { tell(drawn.get(key) ?? null); return; }
     const w = wanted.get(key) ?? { job, tell: new Map() };
     w.tell.set(tell, place);
     wanted.set(key, w);
@@ -158,7 +161,7 @@ export function useShaped(job: ShapeJob | null, place?: Place): string | null | 
     };
     // The key says all there is to a job.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, engine === "failed"]);
+  }, [key, known, engine === "failed"]);
   if (!key) return undefined;
   if (drawn.has(key)) return drawn.get(key);
   return got?.key === key ? got.markup : engine === "failed" ? null : undefined;

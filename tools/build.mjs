@@ -401,7 +401,11 @@ if (targets.has('site')) {
   const added = Object.keys(releases).sort(compareVersions);
   const fresh = added.length > 1 ? added[added.length - 1] : null;
   const siteMeta = meta.map((m) => (!m.since || m.since === fresh ? { ...m, new: true } : m));
-  write(path.join(out, 'index.json'), JSON.stringify({ version, count: icons.length, bases: icons.filter((i) => !i.base).length, categories, hashes, first: firstScreens.map((ic) => ic.name), showcase: showcaseNames, icons: siteMeta, duotone: duoMeta, line: lineMeta }));
+  // An icon's Chinese name comes from its search keywords. A two-tone or line icon without a
+  // layered twin has none, so it carries the name from its own file.
+  const allKeywords = JSON.parse(fs.readFileSync(path.join(root, 'icons', 'keywords.json'), 'utf8'));
+  const withZh = (metas, defs) => metas.map((m, i) => (allKeywords[m.base ?? m.name] || !HAN.test(defs[i].zh ?? '') ? m : { ...m, zh: defs[i].zh }));
+  write(path.join(out, 'index.json'), JSON.stringify({ version, count: icons.length, bases: icons.filter((i) => !i.base).length, categories, hashes, first: firstScreens.map((ic) => ic.name), showcase: showcaseNames, icons: siteMeta, duotone: withZh(duoMeta, duoDefs), line: withZh(lineMeta, lineDefs) }));
   // The markup behind /api/icon/<name>.svg, in one file per first two letters, so a
   // request reads only a small part of the set.
   const shards = new Map();
@@ -412,7 +416,6 @@ if (targets.has('site')) {
   }
   for (const [prefix, shard] of shards) write(path.join(out, 'templates', `${prefix}.json`), JSON.stringify(shard));
   // Search keywords load separately, so the grid does not wait for them.
-  const allKeywords = JSON.parse(fs.readFileSync(path.join(root, 'icons', 'keywords.json'), 'utf8'));
   write(path.join(out, 'keywords.json'), JSON.stringify(Object.fromEntries(icons.filter((i) => !i.base && allKeywords[i.name]).map((i) => [i.name, allKeywords[i.name]]))));
   // Each translated language's words for the icons, loaded only on that language's pages.
   const i18n = path.join(root, 'site/src/i18n');
