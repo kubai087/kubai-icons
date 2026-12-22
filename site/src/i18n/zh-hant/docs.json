@@ -1107,5 +1107,14 @@
  "Line: the stroke width, 2 by default. Any width above 0 is drawn as on the web.": "線性：描邊寬度，預設為 2。任何大於 0 的寬度都會如同網頁版一樣繪製。",
  "Width and height in DIPs, 24 by default.": "寬度和高度，單位為 DIP，預設為 24。",
  "Width and height in points, 24 by default.": "寬度和高度，單位為點，預設為 24。",
- "An AI agent skill for Claude Code and Codex that draws custom animated SVG icons in Kubai’s layered, two-tone, and line styles.": "適用於 Claude Code 與 Codex 的 AI Agent Skill，可依 Kubai 的分層、雙色與線性風格繪製客製動態 SVG 圖示。"
+ "An AI agent skill for Claude Code and Codex that draws custom animated SVG icons in Kubai’s layered, two-tone, and line styles.": "適用於 Claude Code 與 Codex 的 AI Agent Skill，可依 Kubai 的分層、雙色與線性風格繪製客製動態 SVG 圖示。",
+ "Sidebars, toolbars and icon walls": "側邊欄、工具列與圖示牆",
+ "A layered icon's shadow and highlight are SVG filters, and the browser computes them again each time the icon is repainted. Icons painted in the same compositing layer repaint together, so one moving icon, or a parent that keeps repainting, makes its neighbors repaint too. This matters where 10 to 30 animated icons sit close together, as in a sidebar, a navigation list, a toolbar or an icon wall.": "分層圖示的陰影和高光是 SVG 濾鏡，圖示每次重繪時，瀏覽器都會重新計算這些濾鏡。繪製在同一個合成層中的圖示會一起重繪，因此只要有一個圖示在移動，或父元素不斷重繪，旁邊的圖示也會一起重繪。10 到 30 個動態圖示排得很近時需要留意這一點，例如側邊欄、導覽列表、工具列或圖示牆。",
+ "Give each icon a compositing layer of its own: put <0>will-change: transform</0> on an element around the icon, such as the icon slot of a navigation item or a grid tile, and keep it there all the time.": "讓每個圖示擁有獨立的合成層：在包住圖示的元素上設定 <0>will-change: transform</0>，例如導覽項目中放置圖示的元素或網格的格子，並且始終保留這條樣式。",
+ "Do not put <0>will-change</0> on the <1><svg></1> itself. Safari draws an SVG with filters a fraction of a pixel off when it is a layer of its own, and adding the layer only while the icon moves makes the shadow and highlight jump when the motion starts and ends. Chromium places a layer on whole pixels, so where the wrapper's size is fractional, the gap between two icons can differ by 1px; the icons stay sharp.": "不要把 <0>will-change</0> 設定在 <1><svg></1> 本身。帶濾鏡的 SVG 單獨成為一個合成層時，Safari 繪製出的位置會有不到一像素的偏差；如果只在圖示移動時加上合成層，陰影和高光會在動態開始和結束時各偏移一次。Chromium 以整數像素放置合成層，因此包住圖示的元素尺寸不是整數時，兩個圖示之間的間距可能相差 1px，圖示本身仍然清晰。",
+ "Then look for what keeps the area repainting:": "接著檢查是什麼讓這個區域不斷重繪：",
+ "<0>backdrop-filter</0> on elements over or beside the icons;": "圖示上方或旁邊的元素使用了 <0>backdrop-filter</0>；",
+ "a collapse or expand transition that animates <0>width</0> instead of <1>transform</1>;": "收合或展開的轉場改變的是 <0>width</0>，而不是 <1>transform</1>；",
+ "animations that never stop and are painted in the same layer as the icons.": "持續執行的動畫，且與圖示繪製在同一個合成層中。",
+ "The <0>line</0> and <1>two-tone</1> styles use no filters and have the same hover motion, so they cost much less to repaint. They suit small icons in dense lists.": "<0>線性</0>與<1>雙色</1>風格不使用濾鏡，懸停動態與分層圖示相同，因此重繪的成本低得多，適合密集列表中的小圖示。"
 }

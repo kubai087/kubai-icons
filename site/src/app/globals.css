@@ -84,13 +84,14 @@
   --text-control--line-height: 1.25rem;
   --text-code: 0.8125rem;
   --text-code--line-height: 1.65;
-  --text-caption: 0.75rem;
-  --text-caption--line-height: 1rem;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.125rem;
 
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
   --color-brand: var(--brand);
   --color-positive: var(--positive);
+  --color-skeleton: var(--skeleton);
 }
 
 /* Spacing scale: page gutter, vertical rhythm between sections, header height, the gap
@@ -165,6 +166,10 @@
   --surface: color-mix(in oklab, var(--muted) 60%, transparent);
   --surface-hover: var(--muted);
 }
+
+/* Placeholders for what is still loading (.skeleton below). */
+:root { --skeleton: oklch(0.93 0 0); }
+.dark { --skeleton: oklch(0.31 0 0); }
 
 .dark {
   --background: oklch(0.145 0 0);
@@ -423,6 +428,50 @@
 @media (prefers-reduced-motion: reduce) {
   .page-in, .swap-pop, .rise-in, .reveal { animation: none; }
   .nav-progress:not(.nav-progress-done) { animation: none; scale: 1 1; opacity: 0.6; }
+}
+
+/* ---------- Skeletons (kit/skeleton.tsx) ----------
+   An area that is still loading: bars of one solid colour, and one light that passes over all
+   of them. The light has the colour of a tile and is blended so that it only moves a bar toward
+   that colour: tiles, and the gaps between them, never change. The ground under the tiles is
+   --skeleton-ground, the page unless set. It fades in late, so a quick load never shows it, and
+   what it stands for replaces it at once. */
+.skeleton {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--skeleton-ground, var(--background));
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  /* A long area lights up over its first screen only. */
+  height: min(100%, 100dvh);
+  background: linear-gradient(100deg, transparent 25%, color-mix(in srgb, var(--muted) 60%, var(--skeleton-ground, var(--background))) 50%, transparent 75%);
+  opacity: 0.8;
+  mix-blend-mode: lighten;
+  pointer-events: none;
+  translate: -100% 0;
+  animation: skeleton-light 1.8s ease-in-out infinite;
+}
+.dark .skeleton::after { mix-blend-mode: darken; }
+[dir="rtl"] .skeleton::after { animation-name: skeleton-light-rtl; }
+@keyframes skeleton-light {
+  from { translate: -100% 0; }
+  80%, to { translate: 100% 0; }
+}
+@keyframes skeleton-light-rtl {
+  from { translate: 100% 0; }
+  80%, to { translate: -100% 0; }
+}
+@keyframes skeleton-in {
+  from { opacity: 0; }
+}
+.skeleton, .skeleton-in { animation: skeleton-in 0.15s ease-out 0.12s backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after { content: none; }
+  .skeleton, .skeleton-in { animation-duration: 1ms; }
 }
 
 /* Non-Latin scripts have no use for the tight tracking set for Latin headings, and tall scripts need more room. */

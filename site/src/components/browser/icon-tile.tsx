@@ -3,6 +3,7 @@ import { memo, useEffect, useState, useSyncExternalStore } from "react";
 import { BookmarkFillIcon, BookmarkIcon, CircleCheckFillIcon, CircleIcon } from "@/components/kit/ui-icons";
 import { HoverIcon, prefetchIcon } from "@/components/kit/icon-image";
 import { LineIcon } from "@/components/kit/line-icon";
+import { IconWait } from "@/components/kit/skeleton";
 import { PREVIEW_SIZE } from "./prefs";
 import { tile } from "@/components/kit/styles";
 import { toggleSaved, useSaved } from "@/lib/collection";
@@ -11,17 +12,22 @@ import { loadIcon, loadKeywordsLater, localName, onKeywords, peekIcon, peekKeywo
 import { cn } from "@/lib/utils";
 import { useLocale, useTr } from "@/lib/use-locale";
 
-/** The live icon for a name, loading its chunk on first use. */
+/** The live icon for a name, loading its chunk on first use: undefined until then, null if it could not be had. */
 export function useIcon(meta: IconMeta | null) {
   const [, force] = useState(0);
+  const [failed, setFailed] = useState<IconMeta | null>(null);
   const icon = meta ? peekIcon(meta.name, meta.style) : undefined;
   useEffect(() => {
     if (!meta || icon) return;
     let live = true;
-    loadIcon(meta).then(() => live && force((n) => n + 1));
+    loadIcon(meta).catch(() => { /* checked below */ }).then(() => {
+      if (!live) return;
+      if (peekIcon(meta.name, meta.style)) force((n) => n + 1);
+      else setFailed(meta);
+    });
     return () => { live = false; };
   }, [meta, icon]);
-  return icon;
+  return icon ?? (meta && failed === meta ? null : undefined);
 }
 
 const noKeywords = () => null;
@@ -71,7 +77,7 @@ export const IconTile = memo(function IconTile({ meta, size, raster, color, vari
         ) : icon ? (
           <HoverIcon icon={icon} size={size} raster={raster} color={color} variant={variant} />
         ) : (
-          <span className="block rounded-control bg-muted-foreground/10" style={{ width: size * 0.8, height: size * 0.8 }} />
+          <IconWait size={size} />
         )}
         {meta.new && !seen && <span className="pointer-events-none absolute top-1.5 start-1.5 rounded-pill bg-brand px-1.5 text-[10px] leading-4 font-semibold text-white">{tr("New", "新")}</span>}
         {/* The name badge appears on hover, focus, press, select, and open. */}

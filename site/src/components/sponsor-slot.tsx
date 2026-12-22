@@ -1,7 +1,7 @@
 "use client";
-import { XBrandIcon } from "@/components/kit/ui-icons";
+import { PlusIcon, XBrandIcon } from "@/components/kit/ui-icons";
 import { quietLink } from "@/components/kit/styles";
-import { asset, SPONSOR, SPONSOR_POST, withSource } from "@/lib/site";
+import { asset, SPONSOR, SPONSOR_PLACES, SPONSOR_POST, SPONSORS, withSource } from "@/lib/site";
 import { useLocale, useTr } from "@/lib/use-locale";
 import { cn } from "@/lib/utils";
 
@@ -34,5 +34,41 @@ export function SponsorSlot({ className }: { className?: string }) {
         {tr("Message on X", "在 X 上联系")}
       </span>
     </a>
+  );
+}
+
+/** The sponsor cards below the home page's first screen: one per place, an open place linking to the post about it. */
+export function SponsorCards({ className }: { className?: string }) {
+  const tr = useTr();
+  const locale = useLocale();
+  const places = Array.from({ length: SPONSOR_PLACES }, (_, i) => SPONSORS[i] ?? null);
+  const place = "focus-inset flex items-center gap-3.5 bg-background p-panel transition-colors hover:bg-surface";
+  return (
+    <section className={cn("space-y-2.5", className)}>
+      <h2 className="text-control font-medium text-muted-foreground">{tr("Sponsors", "赞助")}</h2>
+      <div className="grid gap-px overflow-hidden rounded-panel border bg-border sm:grid-cols-3">
+        {places.map((sponsor, i) =>
+          sponsor ? (
+            <a key={i} href={withSource(sponsor.site)} target="_blank" rel="sponsored noopener" className={place}>
+              <img src={asset(sponsor.icon)} alt="" width={40} height={40} className="size-10 shrink-0 rounded-lg" />
+              <span className="min-w-0 space-y-0.5">
+                <span className="block text-body font-medium">{sponsor.name}</span>
+                <span className={cn("block text-body text-muted-foreground", !CJK_LOCALES.has(locale) && "text-pretty")}>{tr(sponsor.line.en, sponsor.line.zh)}</span>
+              </span>
+            </a>
+          ) : (
+            <a key={i} data-kubai-trigger href={SPONSOR_POST} target="_blank" rel="noreferrer" title={tr("Message on X", "在 X 上联系")} className={cn("group/place", place)}>
+              <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-lg border border-dashed border-muted-foreground/60 text-muted-foreground transition-colors group-hover/place:border-foreground/60 group-hover/place:text-foreground">
+                <PlusIcon className="size-4" />
+              </span>
+              <span className="min-w-0 space-y-0.5">
+                <span className="block text-body font-medium">{tr("Your product here", "虚位以待")}</span>
+                <span className="block text-body text-muted-foreground">{tr("Promote your product", "推广你的产品")}</span>
+              </span>
+            </a>
+          ),
+        )}
+      </div>
+    </section>
   );
 }

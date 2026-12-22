@@ -1107,5 +1107,14 @@
  "Line: the stroke width, 2 by default. Any width above 0 is drawn as on the web.": "ライン：線の太さで、デフォルトは 2 です。0 より大きい太さなら、どれでも Web と同じように描画します。",
  "Width and height in DIPs, 24 by default.": "幅と高さ（DIP 単位）。デフォルトは 24 です。",
  "Width and height in points, 24 by default.": "幅と高さ（ポイント単位）。デフォルトは 24 です。",
- "An AI agent skill for Claude Code and Codex that draws custom animated SVG icons in Kubai’s layered, two-tone, and line styles.": "Claude Code や Codex で、Kubai のレイヤー・2 色・線スタイルのカスタム動く SVG アイコンを描画する AI エージェントスキル。"
+ "An AI agent skill for Claude Code and Codex that draws custom animated SVG icons in Kubai’s layered, two-tone, and line styles.": "Claude Code や Codex で、Kubai のレイヤー・2 色・線スタイルのカスタム動く SVG アイコンを描画する AI エージェントスキル。",
+ "Sidebars, toolbars and icon walls": "サイドバー、ツールバー、アイコンウォール",
+ "A layered icon's shadow and highlight are SVG filters, and the browser computes them again each time the icon is repainted. Icons painted in the same compositing layer repaint together, so one moving icon, or a parent that keeps repainting, makes its neighbors repaint too. This matters where 10 to 30 animated icons sit close together, as in a sidebar, a navigation list, a toolbar or an icon wall.": "レイヤーアイコンの影とハイライトは SVG フィルターで、アイコンが再描画されるたびにブラウザーが計算し直します。同じ合成レイヤーに描画されるアイコンはまとめて再描画されるため、1 つのアイコンが動いたり、親要素が再描画を繰り返したりすると、隣のアイコンも再描画されます。サイドバー、ナビゲーションリスト、ツールバー、アイコンウォールのように、10〜30 個のアニメーションアイコンが近くに並ぶ場所では、この点に注意が必要です。",
+ "Give each icon a compositing layer of its own: put <0>will-change: transform</0> on an element around the icon, such as the icon slot of a navigation item or a grid tile, and keep it there all the time.": "各アイコンに専用の合成レイヤーを割り当てます。ナビゲーション項目のアイコン枠やグリッドのタイルなど、アイコンを囲む要素に <0>will-change: transform</0> を指定し、常に付けたままにします。",
+ "Do not put <0>will-change</0> on the <1><svg></1> itself. Safari draws an SVG with filters a fraction of a pixel off when it is a layer of its own, and adding the layer only while the icon moves makes the shadow and highlight jump when the motion starts and ends. Chromium places a layer on whole pixels, so where the wrapper's size is fractional, the gap between two icons can differ by 1px; the icons stay sharp.": "<0>will-change</0> を <1><svg></1> 自体には指定しないでください。Safari は、フィルター付きの SVG が単独の合成レイヤーになると、1 ピクセル未満ずれた位置に描画します。アイコンが動いている間だけレイヤーを追加すると、モーションの開始時と終了時に影とハイライトの位置がずれます。Chromium は合成レイヤーを整数ピクセルの位置に置くため、囲む要素のサイズが小数になる場合、アイコン同士の間隔が 1px 変わることがあります。アイコン自体は鮮明なままです。",
+ "Then look for what keeps the area repainting:": "次に、その領域の再描画を繰り返させているものを探します。",
+ "<0>backdrop-filter</0> on elements over or beside the icons;": "アイコンの上や隣にある要素の <0>backdrop-filter</0>",
+ "a collapse or expand transition that animates <0>width</0> instead of <1>transform</1>;": "<1>transform</1> ではなく <0>width</0> をアニメーションさせる開閉のトランジション",
+ "animations that never stop and are painted in the same layer as the icons.": "止まることなく動き続け、アイコンと同じ合成レイヤーに描画されるアニメーション",
+ "The <0>line</0> and <1>two-tone</1> styles use no filters and have the same hover motion, so they cost much less to repaint. They suit small icons in dense lists.": "<0>線</0>スタイルと <1>2 色</1>スタイルはフィルターを使わず、ホバーモーションは同じなので、再描画のコストはずっと小さくなります。密なリストに並ぶ小さなアイコンに向いています。"
 }

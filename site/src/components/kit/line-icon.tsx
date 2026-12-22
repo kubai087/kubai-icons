@@ -4,6 +4,7 @@ import { animate, toSvg, type KubaiIconData } from "kubai-icons";
 import { loadIcon, peekIcon } from "@/lib/icons";
 import type { LineVariant } from "@/lib/line";
 import { useLineSettings } from "@/lib/line-settings";
+import { IconWait } from "./skeleton";
 
 /** A line icon's data, loading the line chunk on first use. */
 export function useLineIcon(name: string) {
@@ -54,7 +55,7 @@ export function LineIcon({ name, size, color, variant, s, hover, badgeColor }: {
   }, [hover, icon, v, sw, size, color, badgeColor]);
   return (
     <span className="grid place-items-center" style={{ width: size, height: size }}>
-      {!icon && <span className="block rounded-control bg-muted-foreground/10" style={{ width: size * 0.8, height: size * 0.8 }} />}
+      {!icon && <IconWait size={size} />}
       {/* Filled by the effect, not by React. */}
       <span ref={ref} className="contents" />
     </span>
