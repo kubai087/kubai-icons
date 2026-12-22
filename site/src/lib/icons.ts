@@ -174,6 +174,22 @@ const BADGE_ZH: Record<string, string[]> = {
   bolt: ["闪电", "快速", "充电"],
   sparkle: ["智能", "星光"],
   off: ["关闭", "禁用", "停用"],
+  circle: ["圆形", "圆圈"],
+  square: ["方形", "方框"],
+  dot: ["圆点", "未读", "提醒"],
+  pen: ["编辑", "修改", "笔"],
+  shield: ["盾牌", "防护", "安全"],
+  backup: ["备份", "恢复"],
+  fire: ["火焰", "火"],
+  play: ["播放", "运行"],
+  zap: ["闪电", "快速", "通电"],
+  input: ["导入", "移入"],
+  output: ["导出", "移出"],
+  symlink: ["快捷方式", "符号链接"],
+  code: ["代码", "编程"],
+  sparkles: ["智能", "星光"],
+  share: ["分享", "转发"],
+  crash: ["故障", "崩溃"],
 };
 
 /** What each badge shows, as it reads in an icon's name. */
@@ -202,6 +218,17 @@ const BADGE_NAME: Record<string, string> = {
   dot: msg("Dot"),
   pen: msg("Edit"),
   shield: msg("Shield"),
+  backup: msg("Backup"),
+  fire: msg("Fire"),
+  play: msg("Play"),
+  zap: msg("Bolt"),
+  input: msg("Import"),
+  output: msg("Export"),
+  symlink: msg("Shortcut"),
+  code: msg("Code"),
+  sparkles: msg("Sparkle"),
+  share: msg("Share"),
+  crash: msg("Crash"),
 };
 
 const BADGE_NAME_ZH: Record<string, string> = {
@@ -229,9 +256,27 @@ const BADGE_NAME_ZH: Record<string, string> = {
   dot: "圆点",
   pen: "编辑",
   shield: "盾牌",
+  backup: "备份",
+  fire: "火焰",
+  play: "播放",
+  zap: "闪电",
+  input: "导入",
+  output: "导出",
+  symlink: "快捷方式",
+  code: "代码",
+  sparkles: "星光",
+  share: "分享",
+  crash: "故障",
 };
 
-export const localBadgeName = (meta: IconMeta, locale: Locale) => pick(locale, BADGE_NAME[meta.badge ?? "off"], BADGE_NAME_ZH[meta.badge ?? "off"]);
+/** Whether a badge has its name and its Chinese search words. The tests check every badge in the index. */
+export const hasBadgeName = (badge: string) => badge in BADGE_NAME && badge in BADGE_NAME_ZH && badge in BADGE_ZH;
+
+/** What an icon's badge shows, in the page's language. A badge missing from the tables goes by its id. */
+export function localBadgeName({ badge = "off" }: IconMeta, locale: Locale) {
+  const name = BADGE_NAME[badge] ?? badge;
+  return pick(locale, name, BADGE_NAME_ZH[badge] ?? name);
+}
 
 /** An icon's name in the page's language: the first local word of its base icon, then what its badge shows. */
 export function localName(meta: IconMeta, keywords: KeywordIndex, locale: Locale) {
@@ -305,21 +350,6 @@ export function search(list: Searchable[], query: string): Searchable[] {
     if (ok) scored.push([ic, total + (ic.base ? 0 : 5)]);
   }
   return scored.sort((a, b) => b[1] - a[1] || a[0].name.localeCompare(b[0].name)).map(([ic]) => ic);
-}
-
-const localNameScore = (ic: Searchable, term: string) =>
-  ic.fields[1]?.phrases.reduce((best, p) => Math.max(best, closeness(p, term, 2)), 0) ?? 0;
-
-/** The keyword that brought an icon into the results, or null when its English or local name explains it. */
-export function matchedKeyword(ic: Searchable, query: string) {
-  for (const term of termsOf(query)) {
-    if (forms(term).some((t) => nameScore(ic, t) > 0 || localNameScore(ic, t) > 0)) continue;
-    for (const t of forms(term)) {
-      const { text } = bestPhrase(ic, t);
-      if (text) return text;
-    }
-  }
-  return null;
 }
 
 export const pascal = (s: string) => s.replace(/(^|-)([a-z0-9])/g, (_, __, c: string) => c.toUpperCase());

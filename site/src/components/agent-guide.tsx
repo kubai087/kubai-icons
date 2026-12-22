@@ -28,7 +28,7 @@ export function AgentGuide({ className }: { className?: string }) {
       <DialogTrigger render={<Button size="xl" variant="outline" className={className} data-kubai-trigger />}>
         {tr("Ask your agent", "交给 Agent")}
       </DialogTrigger>
-      <DialogContent className="max-h-[calc(100dvh-2rem)] gap-4 overflow-y-auto p-panel sm:max-w-xl">
+      <DialogContent data-scrollbar className="max-h-[calc(100dvh-2rem)] gap-4 overflow-y-auto [--scrollbar-ends:12px] p-panel sm:max-w-xl">
         <DialogHeader>
           <DialogTitle className="text-subheading font-semibold">{tr("Ask your agent", "交给 Agent")}</DialogTitle>
           <DialogDescription>{tr("Send this prompt to your coding agent.", "复制发给你的编程 Agent")}</DialogDescription>

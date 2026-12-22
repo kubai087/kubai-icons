@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { BookmarkFillIcon, DownloadIcon, LinkIcon, XIcon } from "@/components/kit/ui-icons";
 import { Button } from "@/components/ui/button";
@@ -7,6 +7,7 @@ import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetT
 import { copyText } from "@/components/copy-button";
 import { IconImage } from "@/components/kit/icon-image";
 import { Segmented } from "@/components/kit/segmented";
+import { IconWait, TilesWait } from "@/components/kit/skeleton";
 import { Swatches } from "@/components/kit/swatches";
 import { tile } from "@/components/kit/styles";
 import { track } from "@/lib/analytics";
@@ -48,9 +49,12 @@ export function CollectionDock() {
     return () => window.removeEventListener("hashchange", receiveSafely);
   }, []);
 
-  useEffect(() => {
-    if (open && !known) loadIndex().then((ix) => setKnown(new Map(ix.icons.map((i) => [i.name, i])))).catch(() => toast.error(tr("The collection could not be loaded", "收藏夹加载失败")));
-  }, [open, known]);
+  const [failed, setFailed] = useState(false);
+  const load = useCallback(() => {
+    setFailed(false);
+    loadIndex().then((ix) => setKnown(new Map(ix.icons.map((i) => [i.name, i])))).catch(() => setFailed(true));
+  }, []);
+  useEffect(() => { if (open && !known) load(); }, [open, known, load]);
 
   const count = items.length;
   const save = async () => {
@@ -123,13 +127,25 @@ export function CollectionDock() {
                   options={[{ value: "color", label: tr("Color", "彩色") }, { value: "soft", label: tr("Soft", "柔和") }]}
                 />
               </div>
-              <div className="min-h-0 flex-1 overflow-y-auto px-panel pb-4">
-                <div className="grid grid-cols-5 gap-2">
-                  {items.map((item) => {
-                    const meta = known?.get(item.name);
-                    return meta ? <SavedTile key={item.name} item={item} meta={meta} /> : null;
-                  })}
-                </div>
+              <div data-scrollbar className="min-h-0 flex-1 overflow-y-auto px-panel pb-4">
+                {failed ? (
+                  <div className="grid place-items-center gap-3 rounded-panel border border-dashed py-20 text-center">
+                    <p className="text-muted-foreground">{tr("The collection could not be loaded", "收藏夹加载失败")}</p>
+                    <Button variant="outline" size="xl" onClick={load}>{tr("Try again", "重试")}</Button>
+                  </div>
+                ) : known ? (
+                  <div className="grid grid-cols-5 gap-2">
+                    {items.map((item) => {
+                      const meta = known.get(item.name);
+                      return meta ? <SavedTile key={item.name} item={item} meta={meta} /> : null;
+                    })}
+                  </div>
+                ) : (
+                  // One tile for each saved icon, whose number is known before the icons are.
+                  <div aria-hidden className="skeleton grid grid-cols-5 gap-2 [--skeleton-ground:var(--popover)]">
+                    <TilesWait count={count} size={28} />
+                  </div>
+                )}
               </div>
               <SheetFooter className="border-t p-panel">
                 <div className="flex items-center gap-2">
@@ -160,7 +176,7 @@ function SavedTile({ item, meta }: { item: SavedIcon; meta: IconMeta }) {
   const local = useLocalName(meta);
   return (
     <div title={local ? `${local} ${item.name}` : item.name} className={cn(tile({ interactive: false }), "group relative aspect-square")}>
-      {icon ? <IconImage icon={icon} size={28} color={item.color} variant={item.variant} badgeColor={item.badge} /> : null}
+      {icon ? <IconImage icon={icon} size={28} color={item.color} variant={item.variant} badgeColor={item.badge} /> : icon === null ? null : <IconWait size={28} />}
       <button
         type="button"
         onClick={() => { removeSaved(item.name); sound("unsave"); }}

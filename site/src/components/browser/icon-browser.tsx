@@ -23,7 +23,7 @@ import { SetsEntry } from "@/learn/sets-entry";
 import { setPath, type BrowserSet } from "@/learn/set-paths";
 import { setLineSettings, useLineSettings } from "@/lib/line-settings";
 import { LINE_STROKE, LINE_STROKES, LINE_VARIANTS } from "@/lib/line";
-import { loadIcon, loadIndex, loadKeywords, loadKeywordsLater, matchedKeyword, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
+import { loadIcon, loadIndex, loadKeywords, loadKeywordsLater, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
 import { track } from "@/lib/analytics";
 import { markIconSeen, markNewSetSeen, useNewSetSeen } from "@/lib/seen-new";
 import { decodeSketchQuery, encodeSketchStrokes, loadSketchIndex, matchSketch, peekSketchIndex } from "@/lib/sketch";
@@ -31,7 +31,7 @@ import { agentPrompt, asset, requestUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
 import type { SketchIndex, Stroke } from "sketch-svg-match";
-import { IconGrid } from "./icon-grid";
+import { IconGrid, IconGridWait } from "./icon-grid";
 import { IconDialog } from "./icon-dialog";
 import { SketchPad } from "./sketch-pad";
 import { StyleIndex } from "./style-index";
@@ -73,11 +73,12 @@ function iconsFor(all: Searchable[], query: string, cat: string, sets: BrowserSe
 }
 
 /**
+ * `fresh`: the styles with new icons, so the New category has its place before the icons load.
  * `sets`: each style's icon sets, on the English and Chinese pages, which open in place.
  * `footer`: the layered style's "All icons by category" section, shown under the browser while
  * the layered style is on show; the other styles show their own in its place.
  */
-export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { categories: Category[]; firstChunk?: string; sets?: Record<IconStyle, BrowserSet[]>; footer?: React.ReactNode }) {
+export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer }: { categories: Category[]; firstChunk?: string; fresh?: IconStyle[]; sets?: Record<IconStyle, BrowserSet[]>; footer?: React.ReactNode }) {
   // Both start downloading with the page instead of waiting for the app to start.
   preload(asset("/data/index.json"), { as: "fetch", crossOrigin: "anonymous" });
   if (firstChunk) preloadModule(asset(firstChunk), { as: "script" });
@@ -116,6 +117,21 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
   const bar = useRef<HTMLDivElement>(null);
 
   const [failed, setFailed] = useState(false);
+  // What the address asks for shows from the first paint, while the icons are still loading.
+  useLayoutEffect(() => {
+    const u = readUrl();
+    if (u.q) setQ(u.q);
+    if (u.cat) setCat(u.cat);
+    // A sketch in the address opens the pad and starts matching once the index is ready.
+    const decoded = decodeSketchQuery(u.sketch);
+    if (decoded.length) {
+      setStrokes(decoded);
+      setSketchOpen(true);
+    }
+    // Links to a layered icon set name the layered style too, so a saved style doesn't hide the set.
+    if (u.style === "layered" || u.style === "duotone" || u.style === "line") { setPrefs({ style: u.style }); setStyleKey(u.style); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const load = useCallback(() => {
     setFailed(false);
     loadIndex().then((ix) => {
@@ -123,17 +139,6 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
       const u = readUrl();
       if (u.q) loadKeywords(locale).catch(() => { /* names and tags still search */ });
       else loadKeywordsLater(locale);
-      setQ(u.q);
-      setCat(u.cat);
-      // A sketch in the address opens the pad and starts matching once the index is ready.
-      const decoded = decodeSketchQuery(u.sketch);
-      if (decoded.length) {
-        setStrokes(decoded);
-        setSketchOpen(true);
-      }
-      // A style in the address shows from the first render, with nothing to wait for. Links to a
-      // layered icon set name the layered style too, so a saved style doesn't hide the set.
-      if (u.style === "layered" || u.style === "duotone" || u.style === "line") { setPrefs({ style: u.style }); setStyleKey(u.style); }
       if (u.icon) setOpen(listOf(ix, u.style === "duotone" || u.style === "line" ? u.style : "layered").find((i) => i.name === u.icon) ?? null);
     }, () => setFailed(true));
   }, []);
@@ -220,7 +225,7 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
 
   // The style on show has a New category only while some of its icons are new.
   const newSet = useMemo(() => list.filter((i) => i.new).map((i) => i.name).join(","), [list]);
-  const hasNew = newSet !== "";
+  const hasNew = index ? newSet !== "" : Boolean(fresh?.includes(styleKey));
   // The icon sets of the style on show, and the one open in the grid.
   const styleSets = useMemo(() => sets?.[styleKey] ?? [], [sets, styleKey]);
   const openSet = cat.startsWith(SET) ? styleSets.find((x) => SET + x.id === cat) : undefined;
@@ -232,14 +237,14 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
   useEffect(() => { if (index && ((cat === NEW_CAT && !hasNew) || (cat.startsWith(SET) && !openSet))) setCat(""); }, [index, cat, hasNew, openSet]);
   const newSeen = useNewSetSeen(newSet);
   // Opening the New category, or an icon in it, retires its mark.
-  useEffect(() => { if (hasNew && cat === NEW_CAT) markNewSetSeen(newSet); }, [hasNew, cat, newSet]);
+  useEffect(() => { if (newSet && cat === NEW_CAT) markNewSetSeen(newSet); }, [cat, newSet]);
   useEffect(() => { if (open?.new) markIconSeen(open.name); }, [open]);
   const textResults = useMemo(() => iconsFor(list, query, cat, styleSets), [list, query, cat, styleSets]);
   const sketchMatch = useMemo(() => {
     if (!sketchActive || !sketchIndex || sketchIndex.style !== styleKey) return null;
     const hasText = Boolean(query.trim());
     const scope = hasText ? textResults : iconsFor(list, "", cat, styleSets);
-    if (!scope.length) return { items: [] as Searchable[], scores: new Map<string, number>(), elapsedMs: 0 };
+    if (!scope.length) return { items: [] as Searchable[], elapsedMs: 0 };
     const allowed = new Map(scope.map((m) => [m.name, m]));
     const { matches, elapsedMs } = matchSketch(sketchIndex.index, strokes, {
       filterIds: new Set(allowed.keys()),
@@ -248,14 +253,12 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
     });
     if (!hasText) {
       const items: Searchable[] = [];
-      const scores = new Map<string, number>();
       for (const m of matches) {
         const item = allowed.get(m.id);
         if (!item) continue;
         items.push(item);
-        scores.set(item.name, m.score);
       }
-      return { items, scores, elapsedMs };
+      return { items, elapsedMs };
     }
     const rank = new Map(textResults.map((m, i) => [m.name, i]));
     const scored = matches.flatMap((m) => {
@@ -266,14 +269,9 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
       return [{ item, sketch: m.score, combined: (textScore + m.score) / 2 }];
     });
     scored.sort((a, b) => b.combined - a.combined || b.sketch - a.sketch || a.item.name.localeCompare(b.item.name));
-    return { items: scored.map((s) => s.item), scores: new Map(scored.map((s) => [s.item.name, s.sketch])), elapsedMs };
+    return { items: scored.map((s) => s.item), elapsedMs };
   }, [sketchActive, sketchIndex, styleKey, strokes, textResults, list, query, cat, styleSets]);
   const shown = sketchMatch ? sketchMatch.items : textResults;
-  const hits = useMemo(() => {
-    if (sketchActive && sketchMatch) return new Map(shown.map((r) => [r.name, `${Math.round((sketchMatch.scores.get(r.name) ?? 0) * 100)}%`]));
-    if (query.trim()) return new Map(shown.map((r) => [r.name, matchedKeyword(r, query)]));
-    return undefined;
-  }, [sketchActive, sketchMatch, shown, query]);
   const toggleSketch = () => {
     if (sketchOpen) {
       setSketchOpen(false);
@@ -344,7 +342,7 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
         {hasNew && (
           <button type="button" aria-current={cat === NEW_CAT} onClick={() => pickCat(NEW_CAT)} className={cn(navItem({ active: cat === NEW_CAT }), big)}>
             <span className="truncate">{tr("New", "新增")}</span>
-            {!newSeen && <span aria-hidden className="size-1.5 shrink-0 rounded-pill bg-brand" />}
+            {index && !newSeen && <span aria-hidden className="size-1.5 shrink-0 rounded-pill bg-brand" />}
           </button>
         )}
         <SetsEntry style={styleKey} sets={styleSets} current={openSet?.id ?? ""} open={setsOpen} onToggle={() => setSetsOpen((v) => !v)} onPick={(e, id) => filterTo(e, SET + id)} rowClassName={big} />
@@ -378,7 +376,7 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
     <>
     <div className="grid gap-8 lg:grid-cols-[220px_1fr]">
       <aside className="hidden lg:block">
-        <nav className="isolate sticky top-[calc(var(--header)+var(--stick))] -me-2 max-h-[calc(100dvh-var(--header)-2*var(--stick))] space-y-0.5 overflow-y-auto pe-2 pb-6 [mask-image:linear-gradient(to_bottom,black_calc(100%-1.5rem),transparent)]">
+        <nav data-scrollbar className="isolate sticky top-[calc(var(--header)+var(--stick))] -me-2 max-h-[calc(100dvh-var(--header)-2*var(--stick))] space-y-0.5 overflow-y-auto pe-2 pb-6 [mask-image:linear-gradient(to_bottom,black_calc(100%-1.5rem),transparent)]">
           {categoryList()}
         </nav>
       </aside>
@@ -531,7 +529,7 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
           </div>
           </div>
         </div>
-        <div className="min-h-dvh">
+        <div className="min-h-dvh" aria-busy={!index && !failed}>
           {openSet && (
             // The set on show, with the way back to every icon and a link to the set's own page.
             <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -550,7 +548,9 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
               <p className="text-muted-foreground">{tr("The icons could not be loaded.", "图标加载失败")}</p>
               <Button variant="outline" size="xl" onClick={load}>{tr("Try again", "重试")}</Button>
             </div>
-          ) : index && shown.length === 0 ? (
+          ) : !index ? (
+            <IconGridWait tile={tile} size={gridSize} count={openSet?.icons.length} />
+          ) : shown.length === 0 ? (
             <div className={"flex flex-col items-center px-4 py-20 text-center"} data-kubai-trigger>
               {/* drawn in the style being browsed, at its current line variant and stroke */}
               <div className={cn(tileStyle({ interactive: false }), "size-20")}>
@@ -583,7 +583,7 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
             </div>
           ) : (
             <div ref={gridBox}>
-              <IconGrid icons={shown} tile={tile} size={gridSize} color={color} variant={prefs.variant} selecting={selecting && !duo} hits={hits} activeName={open?.name} onOpen={openIcon} />
+              <IconGrid icons={shown} tile={tile} size={gridSize} color={color} variant={prefs.variant} selecting={selecting && !duo} activeName={open?.name} onOpen={openIcon} />
             </div>
           )}
         </div>
@@ -593,7 +593,7 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
         className="lg:hidden"
         title={tr("Categories", "分类")}
         raised={saved > 0}
-        label={<>{catName}{index ? <span className="ms-1.5 font-normal text-muted-foreground tabular-nums">{shown.length}</span> : null}</>}
+        label={<>{catName}{index ? <span className="ms-1.5 font-normal text-muted-foreground tabular-nums">{shown.length}</span> : failed ? null : <span aria-hidden className="skeleton-in ms-1.5 inline-block h-2.5 w-[4ch] rounded-sm bg-skeleton" />}</>}
         trailing={!duo && <>
           <span aria-hidden className="h-5 w-px bg-border" />
           {selectButton("h-9 rounded-pill px-3.5", true)}

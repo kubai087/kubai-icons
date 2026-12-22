@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { matchedKeyword, prepare, searchObjects } from '../site/src/lib/icons.ts';
+import { prepare, searchObjects } from '../site/src/lib/icons.ts';
 
 const icons = [
   { name: 'cart', category: 'commerce', tags: ['shop'] },
@@ -42,13 +42,5 @@ describe('icon search', () => {
   it('requires every word and resolves badged versions to the base', () => {
     expect(names('directory lock')).toEqual(['folder']);
     expect(names('storage cart')).toEqual([]);
-  });
-  it('reports the keyword behind a match, not the name', () => {
-    const folder = list.find((i) => i.name === 'folder');
-    const cart = list.find((i) => i.name === 'cart');
-    expect(matchedKeyword(folder, 'storage')).toBe('storage');
-    expect(matchedKeyword(folder, 'folder')).toBeNull();
-    expect(matchedKeyword(folder, '文件')).toBeNull();
-    expect(matchedKeyword(cart, '收纳')).toBe('收纳盒');
   });
 });

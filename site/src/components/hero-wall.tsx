@@ -1,5 +1,5 @@
 "use client";
-import { memo, useEffect, useRef, useState, type CSSProperties } from "react";
+import { memo, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import {
   Folder, Mail, Calendar, Lock, Settings, Trash, Bell, Camera, Bookmark, AlarmClock, Notebook, Compass,
   Download, CloudUpload, Gift, Package, Heart, Star, Key, Smartphone,
@@ -123,16 +123,38 @@ export function HeroWall() {
   const running = useWallLoop(ref);
   const beat = useHeroBeat(running);
   const [style, setStyle] = useIconStyle();
+  const [auto, setAuto] = useState(true);
+  const [hovered, setHovered] = useState(false);
   const tr = useTr();
 
+  useLayoutEffect(() => {
+    if (style !== "layered") setStyle("layered", false);
+    // Reset to layered whenever the homepage mounts (including SPA navigation back from /icons/).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!running || !auto || hovered) return;
+    const order = STYLE_OPTIONS.map((o) => o.value);
+    const timer = window.setTimeout(() => {
+      const next = order[(order.indexOf(style) + 1) % order.length];
+      setStyle(next, false);
+    }, BEAT * STORY.length);
+    return () => window.clearTimeout(timer);
+  }, [running, auto, hovered, style, setStyle]);
+
   return (
-    <div className="flex w-full flex-col gap-3">
+    <div
+      className="flex w-full flex-col gap-3"
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") setHovered(true); }}
+      onPointerLeave={(e) => { if (e.pointerType === "mouse") setHovered(false); }}
+    >
       {/* The style switch sits at the edge the wall lines up with: the start in one column, the end beside the text. */}
       <div className="rise-in flex items-center gap-2 lg:flex-row-reverse [--i:1]">
         <Segmented
           fill
           value={style}
-          onChange={setStyle}
+          onChange={(next) => { setAuto(false); setStyle(next); }}
           label={tr("Style", "风格")}
           options={STYLE_OPTIONS.map((o) => ({ value: o.value, label: tr(o.en, o.zh) }))}
         />

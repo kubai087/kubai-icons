@@ -10,11 +10,12 @@ import { HoverIcon, IconImage, prefetchIcon } from "@/components/kit/icon-image"
 import { LineIcon } from "@/components/kit/line-icon";
 import { lineStill } from "kubai-icons";
 import { useLineSettings } from "@/lib/line-settings";
+import { IconWait, NameWait } from "@/components/kit/skeleton";
 import { Segmented } from "@/components/kit/segmented";
 import { Glide } from "@/components/kit/glide";
 import { quietLink, tile } from "@/components/kit/styles";
 import { toggleSaved, useSaved } from "@/lib/collection";
-import { FACETS, loadKeywords, localBadgeName, goName, pascal, swiftCase, type IconMeta, type Category, type Keywords } from "@/lib/icons";
+import { FACETS, loadKeywords, localBadgeName, peekKeywords, goName, pascal, swiftCase, type IconMeta, type Category, type Keywords } from "@/lib/icons";
 import { download, resolvedSvg, svgToPng } from "@/lib/export";
 import { track } from "@/lib/analytics";
 import { burst } from "@/lib/ceremony";
@@ -45,7 +46,7 @@ type Props = {
   description: ElementType;
   /** The heading in place of the icon's code name, on the icon's own page. */
   heading?: string;
-  /** Shown in the preview until the live icon has loaded. */
+  /** Shown in the preview until the live icon has loaded, in place of a bar. */
   placeholder?: ReactNode;
   /** A link at the foot of the panel, such as the dialog's link to the icon's own page. */
   footer?: ReactNode;
@@ -110,11 +111,14 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
   const locale = useLocale();
   const loc = useLocalize();
   const [keywords, setKeywords] = useState<Keywords | null>(null);
+  const [noKeywords, setNoKeywords] = useState(false);
   const [showKeywords, setShowKeywords] = useState(false);
   const owner = meta.base ?? meta.name;
   useEffect(() => {
     let live = true;
-    loadKeywords(locale).then((all) => { if (live) setKeywords(all[owner] ?? null); }).catch(() => { /* the panel works without them */ });
+    setNoKeywords(false);
+    // The panel works without them.
+    loadKeywords(locale).then((all) => { if (live) setKeywords(all[owner] ?? null); }).catch(() => { if (live) setNoKeywords(true); });
     return () => { live = false; };
   }, [owner, locale]);
   const [pinned, setPinned] = useState(false);
@@ -237,6 +241,9 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
   const root = related.find((r) => !r.base);
   const local = useLocalName(meta);
   const rootLocal = useLocalName(root);
+  // Local names come with the keywords. A bar holds their place until then, so the English name
+  // never shows first; it stays only when the keywords can't be had.
+  const naming = locale !== "en" && !noKeywords && !peekKeywords(locale);
   // The title is a readable name: the page's heading, the local name, or the code name written
   // as words ("arrow-up" as "Arrow up"). The code name shows beside it when it reads differently,
   // and on an icon's page, where the title names the family, so it shows which version is open.
@@ -256,7 +263,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
           className="focus-area relative grid aspect-square w-32 shrink-0 place-items-center sm:aspect-auto sm:min-h-54 sm:w-full sm:flex-1 [&>span]:scale-[0.6] sm:[&>span]:scale-100"
           aria-label={tr("Play the hover motion", "播放悬停动效")}
         >
-          {line ? <LineIcon name={meta.name} size={PREVIEW_SIZE} color={color} hover={pinned} badgeColor={mainBc} /> : icon ? <HoverIcon icon={icon} size={PREVIEW_SIZE} color={color} variant={variant} badgeColor={mainBc} hover={pinned} /> : placeholder}
+          {line ? <LineIcon name={meta.name} size={PREVIEW_SIZE} color={color} hover={pinned} badgeColor={mainBc} /> : icon ? <HoverIcon icon={icon} size={PREVIEW_SIZE} color={color} variant={variant} badgeColor={mainBc} hover={pinned} /> : placeholder ?? (icon === null ? null : <IconWait size={PREVIEW_SIZE} />)}
           <small aria-hidden className={cn("absolute inset-x-0 bottom-2 hidden items-center justify-center gap-0.5 text-caption text-muted-foreground transition-opacity pointer-coarse:flex", pinned && "opacity-0")}>
             <PlayFillIcon className="size-3" />{tr("Tap to play", "点击播放")}
           </small>
@@ -264,7 +271,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
         <div className="flex flex-1 items-end justify-center gap-3 pe-12 pb-7 ps-3 max-[389px]:[&>:last-child]:hidden sm:flex-none sm:gap-4 sm:p-panel">
           {[16, 24, 32, 48].map((s) => (
             <div key={s} className="flex flex-col items-center gap-1.5">
-              {line ? <LineIcon name={meta.name} size={s} color={color} badgeColor={mainBc} /> : icon ? <IconImage icon={icon} size={s} color={color} variant={variant} badgeColor={mainBc} /> : <span style={{ width: s, height: s }} />}
+              {line ? <LineIcon name={meta.name} size={s} color={color} badgeColor={mainBc} /> : icon ? <IconImage icon={icon} size={s} color={color} variant={variant} badgeColor={mainBc} /> : icon === null ? <span style={{ width: s, height: s }} /> : <IconWait size={s} />}
               <span className="text-caption text-muted-foreground tabular-nums">{s}</span>
             </div>
           ))}
@@ -284,17 +291,17 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
                 {root && meta.base && (
                   <>
                     <ChevronRightIcon aria-hidden className="size-4 shrink-0 max-sm:hidden rtl:rotate-180" />
-                    <button type="button" onClick={() => onOpen(root)} className={cn("tap relative", quietLink)}>{rootLocal ?? root.name}</button>
+                    <button type="button" onClick={() => onOpen(root)} className={cn("tap relative", quietLink)}>{naming ? <NameWait name={root.name} className="h-3 w-8" /> : rootLocal ?? root.name}</button>
                   </>
                 )}
                 <ChevronRightIcon aria-hidden className="size-4 shrink-0 rtl:rotate-180" />
-                <span className="min-w-0 truncate text-foreground">{local && meta.base ? localBadgeName(meta, locale) : local ?? meta.name}</span>
+                <span className="min-w-0 truncate text-foreground">{meta.base && (local || naming) ? localBadgeName(meta, locale) : naming ? <NameWait name={meta.name} className="h-3 w-8" /> : local ?? meta.name}</span>
               </>
             ) : null}
             {meta.by && <a href={`https://github.com/${meta.by}`} target="_blank" rel="noreferrer" className={cn("tap relative ms-2 shrink-0", quietLink)}>by @{meta.by}</a>}
           </Description>
           <div className="flex h-8 items-center gap-1">
-            <Title className={cn("min-w-0 truncate text-heading font-semibold", codeName && "shrink-0")}>{readable}</Title>
+            <Title className={cn("min-w-0 truncate text-heading font-semibold", codeName && "shrink-0")}>{naming && !heading ? <NameWait name={readable} className="h-4 w-12" /> : readable}</Title>
             {codeName && <span className="ms-1 min-w-0 truncate font-mono text-control text-muted-foreground">{codeName}</span>}
             <Button variant="ghost" size="icon-sm" className="shrink-0 text-muted-foreground" onClick={actions.copyName} aria-label={tr("Copy name", "复制英文名")} title={tr("Copy name", "复制英文名")}>
               <CopyIcon />
@@ -387,7 +394,13 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
           </section>
         )}
 
-        {!keywords && footer}
+        {/* Every layered icon has keywords, so their row keeps its place while they load. */}
+        {!keywords && (meta.style || noKeywords ? footer : (
+          <div className="flex items-center justify-between gap-4">
+            <span aria-hidden className="skeleton-in flex h-4 items-center"><span className="h-2.5 w-14 rounded-sm bg-skeleton" /></span>
+            {footer}
+          </div>
+        ))}
         {keywords && (
           <section>
             <div className="flex items-center justify-between gap-4">
@@ -448,7 +461,7 @@ function VariantChip({ meta, active, color, variant, badge, onOpen }: { meta: Ic
       onPointerEnter={() => { if (icon) prefetchIcon(icon, { color, variant, badgeColor: badge }, PREVIEW_SIZE); }}
       className={cn(tile({ active }), "size-12 rounded-card")}
     >
-      {meta.style === "line" ? <LineIcon name={meta.name} size={28} color={color} badgeColor={badge} /> : icon ? <HoverIcon icon={icon} size={28} color={color} variant={variant} badgeColor={badge} /> : null}
+      {meta.style === "line" ? <LineIcon name={meta.name} size={28} color={color} badgeColor={badge} /> : icon ? <HoverIcon icon={icon} size={28} color={color} variant={variant} badgeColor={badge} /> : icon === null ? null : <IconWait size={28} />}
     </button>
   );
 }

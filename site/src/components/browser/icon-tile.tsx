@@ -3,6 +3,7 @@ import { memo, useEffect, useState, useSyncExternalStore } from "react";
 import { BookmarkFillIcon, BookmarkIcon, CircleCheckFillIcon, CircleIcon } from "@/components/kit/ui-icons";
 import { HoverIcon, prefetchIcon } from "@/components/kit/icon-image";
 import { LineIcon } from "@/components/kit/line-icon";
+import { IconWait } from "@/components/kit/skeleton";
 import { PREVIEW_SIZE } from "./prefs";
 import { tile } from "@/components/kit/styles";
 import { toggleSaved, useSaved } from "@/lib/collection";
@@ -11,17 +12,22 @@ import { loadIcon, loadKeywordsLater, localName, onKeywords, peekIcon, peekKeywo
 import { cn } from "@/lib/utils";
 import { useLocale, useTr } from "@/lib/use-locale";
 
-/** The live icon for a name, loading its chunk on first use. */
+/** The live icon for a name, loading its chunk on first use: undefined until then, null if it could not be had. */
 export function useIcon(meta: IconMeta | null) {
   const [, force] = useState(0);
+  const [failed, setFailed] = useState<IconMeta | null>(null);
   const icon = meta ? peekIcon(meta.name, meta.style) : undefined;
   useEffect(() => {
     if (!meta || icon) return;
     let live = true;
-    loadIcon(meta).then(() => live && force((n) => n + 1));
+    loadIcon(meta).catch(() => { /* checked below */ }).then(() => {
+      if (!live) return;
+      if (peekIcon(meta.name, meta.style)) force((n) => n + 1);
+      else setFailed(meta);
+    });
     return () => { live = false; };
   }, [meta, icon]);
-  return icon;
+  return icon ?? (meta && failed === meta ? null : undefined);
 }
 
 const noKeywords = () => null;
@@ -35,9 +41,9 @@ export function useLocalName(meta: IconMeta | undefined) {
   return keywords && meta ? localName(meta, keywords, locale) : undefined;
 }
 
-type TileProps = { meta: IconMeta; size: number; raster?: number; color: string; variant: "color" | "soft"; selecting: boolean; searching?: boolean; opened?: boolean; hit?: string | null; onOpen: (m: IconMeta, color: string) => void };
+type TileProps = { meta: IconMeta; size: number; raster?: number; color: string; variant: "color" | "soft"; selecting: boolean; opened?: boolean; onOpen: (m: IconMeta, color: string) => void };
 
-export const IconTile = memo(function IconTile({ meta, size, raster, color, variant, selecting, searching, opened, hit, onOpen }: TileProps) {
+export const IconTile = memo(function IconTile({ meta, size, raster, color, variant, selecting, opened, onOpen }: TileProps) {
   const line = meta.style === "line";
   const icon = useIcon(line ? null : meta);
   const saved = useSaved(meta.name);
@@ -47,13 +53,12 @@ export const IconTile = memo(function IconTile({ meta, size, raster, color, vari
   const toggle = () => toggleSaved({ name: meta.name, color, variant });
   const name = local ?? meta.name;
   const activeState = Boolean((selecting && saved) || opened);
-  const restLabel = searching ? (hit ?? name) : null;
-  const swapOnInteract = Boolean(restLabel && restLabel !== name);
   const badgeClass = cn(
     // 8px (0.5rem) inset + rounded-pill (10px radius) stays concentric inside the 18px-equivalent tile curve.
     "pointer-events-none absolute bottom-2 end-2 max-w-[calc(100%-1rem)] truncate rounded-pill bg-background/85 px-2 py-0.5 text-caption font-medium text-muted-foreground ring-1 ring-foreground/[0.06] group-hover:bg-background group-hover:text-foreground/85 group-focus-visible:bg-background group-focus-visible:text-foreground/85 group-active:bg-background group-active:text-foreground/85",
     activeState && "bg-background text-foreground/85",
-    swapOnInteract ? "transition-[color,background-color] duration-150" : "transition-[opacity,color,background-color] duration-150",
+    "transition-[opacity,color,background-color] duration-150",
+    activeState ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100",
   );
   return (
     <div className="group/tile relative">
@@ -72,24 +77,11 @@ export const IconTile = memo(function IconTile({ meta, size, raster, color, vari
         ) : icon ? (
           <HoverIcon icon={icon} size={size} raster={raster} color={color} variant={variant} />
         ) : (
-          <span className="block rounded-control bg-muted-foreground/10" style={{ width: size * 0.8, height: size * 0.8 }} />
+          <IconWait size={size} />
         )}
         {meta.new && !seen && <span className="pointer-events-none absolute top-1.5 start-1.5 rounded-pill bg-brand px-1.5 text-[10px] leading-4 font-semibold text-white">{tr("New", "新")}</span>}
-        {/* Search results always show a corner badge; hover, focus, press, select, and open states all share the same corner badge. */}
-        {swapOnInteract ? (
-          <>
-            <span className={cn(badgeClass, activeState ? "opacity-0" : "opacity-100 group-hover:opacity-0 group-focus-visible:opacity-0 group-active:opacity-0")}>
-              {restLabel}
-            </span>
-            <span className={cn(badgeClass, activeState ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100")}>
-              {name}
-            </span>
-          </>
-        ) : (
-          <span className={cn(badgeClass, searching || activeState ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100")}>
-            {name}
-          </span>
-        )}
+        {/* The name badge appears on hover, focus, press, select, and open. */}
+        <span className={badgeClass}>{name}</span>
       </button>
       {meta.style ? null : selecting ? (
         <span aria-hidden className="pointer-events-none absolute top-2 end-2">
