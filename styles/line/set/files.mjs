@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // files: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: file folder-open folders files archive clipboard clipboard-check file-image file-audio file-video file-code file-spreadsheet file-archive file-chart notebook newspaper sticky-note cloud-upload certificate scroll
-import { n, P, S, D, cup, arch, heart, pin, cloud, cloudAt, cloudPuffs, gapAngle, CLOUD, hill, flagCloth, star, gear, speaker, shell, line, solid, geo, lockMark, LOCK_REACH } from '../parts.mjs';
+import { n, P, S, D, cup, arch, heart, pin, cloud, cloudAt, cloudPuffs, gapAngle, CLOUD, hill, flagCloth, star, gear, speaker, flatHead, clipCut, shell, line, solid, geo, lockMark, LOCK_REACH, smallGear } from '../parts.mjs';
 import { badge, keyBox, counterOf, slash } from '../kit.mjs';
 import { notched, off } from '../variants.mjs';
 import { tidied } from '../tidy.mjs';
@@ -58,12 +58,14 @@ function cloudOpenFor(g, markD) {
 // The filled cloud: the open cloud line d closed along its bottom, from its last point back to its
 // first, that bottom running no lower than the top of the marks' clear band, so the band leaves no
 // scrap of cloud below it (and none inside a ring). The shell's own stroke follows that edge too,
-// so the edge lies half a stroke above the band.
+// so the edge lies half a stroke above the band. A band with square ends has corners this edge, read
+// round each point of the mark, would miss: there the edge lies in the middle of the band, which
+// alone gives the cloud its shape.
 function fillBase(g, d, marks) {
   const num = d.match(/-?\d*\.?\d+(?:e-?\d+)?/g).map(Number), [sx, sy] = num.slice(0, 2), [ex, ey] = num.slice(-2);
   const pts = [];
   for (const l of marks) {
-    const reach = (l.k === 'solid' ? 0 : g.h) + g.g + g.h + 0.05;
+    const reach = (l.k === 'solid' ? 0 : g.h) + (g.style?.cap === 'flat' ? 0.5 * g.g : g.g + 0.05) + g.h;
     for (const P of flatten(l.d)) for (let i = 1; i < P.length; i++) {
       const [ax, ay] = P[i - 1], [bx, by] = P[i], m = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / 0.1));
       for (let j = 0; j <= m; j++) pts.push([ax + ((bx - ax) * j) / m, ay + ((by - ay) * j) / m, reach]);
@@ -92,22 +94,6 @@ const cloudMark = (label, mark, weight, draw, fx, extra = {}) => ({
 });
 // Arcs round (cx, cy) at radius r, each [a0, a1] with a head at a1 turning clockwise (cw) or not,
 // as on sync and rotate-ccw, the heads' legs HEAD_L long.
-// A gear drawn at the size of a cloud's mark, solid by its ink edge with a round hub hole, so the
-// ring round the hole is one stroke wide and the teeth stay square: six broad teeth, since the
-// settings gear's eight would close up once scaled down. R is the outer edge of the tooth tops,
-// root the outer edge of the gaps between them; at the mark's 0.8 the upright tooth tops land on
-// whole pixels.
-function smallGear(g, cx, cy, { teeth = 6, R = 6.25, root = 4.75, top = 1.2, base = 1.9 } = {}) {
-  const pts = [], rad = [], hole = root - g.s;
-  for (let i = 0; i < teeth; i++) {
-    const c = ((i * 360) / teeth - 90) * Math.PI / 180, ab = base / root, u = [Math.cos(c), Math.sin(c)], v = [-u[1], u[0]];
-    pts.push([cx + root * Math.cos(c - ab), cy + root * Math.sin(c - ab)]); rad.push(0.4);
-    for (const k of [-1, 1]) { pts.push([cx + R * u[0] + k * top * v[0], cy + R * u[1] + k * top * v[1]]); rad.push(0.5); }
-    pts.push([cx + root * Math.cos(c + ab), cy + root * Math.sin(c + ab)]); rad.push(0.4);
-  }
-  // the hole runs the other way round, so it stays empty
-  return g.polygon(pts, rad) + `M${n(cx + hole)} ${n(cy)}A${n(hole)} ${n(hole)} 0 1 0 ${n(cx - hole)} ${n(cy)}A${n(hole)} ${n(hole)} 0 1 0 ${n(cx + hole)} ${n(cy)}Z`;
-}
 const HEAD_L = 3.5;
 // The radius of the ring marks (cloud-sync, cloud-backup) as drawn, before MARK_K.
 const RING = 6;
@@ -362,7 +348,7 @@ const set = {
       // joined there) and runs out through the bottom edge; its curl would run along the bottom
       // edge and leave a hairline. The lines keep one stroke of paper from the fold and between
       // them.
-      const fold = fill ? g.seg(x, 9 - h + Math.SQRT2 * s, x, 21 + s) : `M${n(x)} 9V${n(yb - 2.25)}A2.25 2.25 0 0 1 ${n(x - 2.25)} ${n(yb)}`;
+      const fold = fill ? g.seg(x, 9 - h + Math.SQRT2 * s, x, 21 + s) : g.bent([[x, 9], [x, yb, g.arcOf(g.round(2.25))], [x - 2.25, yb]]);
       const a = 6 + s + (fill ? Math.max(2, s) : 2) + h, dy = fill ? Math.max(4, 2 * s) : 4, y1 = 12 - dy / 2;
       return [
         shell(g.polygon([[x, 3 + h], [23 - h, 3 + h], [23 - h, yb], [1 + h, yb], [1 + h, 9], [x, 9]], [3.75 - h, 3.75 - h, 3.75 - h, 2.75 - h, 1.6 - h * 0.5, 0]), { n: 'sheet', role: P }),
@@ -470,23 +456,16 @@ function board(g, ctx, dx = 0) {
       : shell(g.box(8 + dx, 1, 8, 6, 2), { n: 'clip', role: S })
   ];
 }
-// The clear band under a clip (fill), with straight sides up through the top. Its sides cross
-// the board's round top corners at a slant, which would leave a thin point of board beside it;
-// a round notch where they cross (centred on the crossing, read on a circle of radius 4.25 about
-// the corner, whose centre is 0.75 outside the clip's side) meets both edges square instead.
-function clipCut(g, x0, x1, yb) {
-  const w = g.g, xl = x0 - w, xr = x1 + w, yc = 7.25 - Math.sqrt(Math.max(0, 4.25 ** 2 - (w - 0.75) ** 2)), r = 0.5 * g.s;
-  return g.area(xl, 0, xr - xl, yb + w, [0, 0, 2 + w, 2 + w]) + g.circ(xl, yc, r) + g.circ(xr, yc, r);
-}
-
 // The clear band round certificate's seal in the fill: a disc of radius Rb, with a round notch
 // (half a stroke) where it crosses the paper's outer edge, so the paper meets it square instead
 // of running out into a thin point. The paper's bottom-right corner (radius c, read as a circle)
 // is tighter in the fill, so the strip of paper right of the seal ends wide enough for it.
 // PAPER is the paper's right and bottom outer edges.
+// (a style that squares the paper's corner takes the notches back with it)
 const CORNER = 3, PAPER = [23, 18];
-function sealCut(g, cx, cy, Rb, c = CORNER) {
-  const [pr, pb] = PAPER, dy = pb - cy, dx = Math.sqrt(Math.max(0, Rb * Rb - dy * dy)), r = 0.5 * g.s;
+function sealCut(g, cx, cy, Rb, c0 = CORNER) {
+  const c = c0 * (1 - g.square), r = 0.5 * g.s * (1 - g.square);
+  const [pr, pb] = PAPER, dy = pb - cy, dx = Math.sqrt(Math.max(0, Rb * Rb - dy * dy));
   let right = [cx + dx, pb];
   if (right[0] > pr - c) {
     // circle-circle crossing with the corner, the lower one
@@ -495,7 +474,7 @@ function sealCut(g, cx, cy, Rb, c = CORNER) {
     const mx = cx + (k * ux) / D, my = cy + (k * uy) / D, p1 = [mx - (q * uy) / D, my + (q * ux) / D], p2 = [mx + (q * uy) / D, my - (q * ux) / D];
     right = p1[1] > p2[1] ? p1 : p2;
   }
-  return g.circ(cx, cy, Rb) + g.circ(cx - dx, pb, r) + g.circ(right[0], right[1], r);
+  return g.circ(cx, cy, Rb) + (r > 0.1 ? g.circ(cx - dx, pb, r) + g.circ(right[0], right[1], r) : '');
 }
 
 // A mark drawn inside a page (file-* icons): from regular up it is drawn smaller about the page's
@@ -542,14 +521,14 @@ const more = {
     ...(ctx?.variant === 'fill' ? [solid(arch(10, 14, 6 + g.h, 11 + g.h) + 'Z', { n: 'inside', role: D, on: 'page', part: 'lock' })] : []),
     shell(g.box(7, 11, 10, 7, 2.25), { n: 'body', role: D, on: 'page', part: 'lock' })
   ], 0.3, { t: 'keys', on: ['shackle', 'inside'], o: [14, 12], r: [20, 0], ms: 300 }),
-  'file-down': fileWith('下载文件', '向下的箭头（面性里箭头头部是实心的，不留夹角）', (g, ctx) => [
+  'file-down': fileWith('下载文件', '向下的箭头（面性里箭头头部是实心的，不留夹角）', (g, ctx) => flatHead(ctx?.variant === 'fill' ? g : {}, [
     line(g.seg(12, 6.5, 12, 17) + g.pl([[8, 13], [12, 17], [16, 13]]), { n: 'arrow', role: D, on: 'page', part: 'arrow' }),
     ...(ctx?.variant === 'fill' ? [solid(g.polygon([[8, 13 - g.h], [12, 17], [16, 13 - g.h]]), { n: 'tip', role: D, on: 'page', part: 'arrow' })] : [])
-  ], 0.22, { t: 'keys', on: ['arrow', 'tip'], y: [1.2, -0.3], ms: 300 }),
-  'file-up': fileWith('上传文件', '向上的箭头（面性里箭头头部是实心的，不留夹角）', (g, ctx) => [
+  ], [[8, 13], [12, 17], [16, 13]], 'arrow', 'tip'), 0.22, { t: 'keys', on: ['arrow', 'tip'], y: [1.2, -0.3], ms: 300 }),
+  'file-up': fileWith('上传文件', '向上的箭头（面性里箭头头部是实心的，不留夹角）', (g, ctx) => flatHead(ctx?.variant === 'fill' ? g : {}, [
     line(g.seg(12, 17.5, 12, 7) + g.pl([[8, 11], [12, 7], [16, 11]]), { n: 'arrow', role: D, on: 'page', part: 'arrow' }),
     ...(ctx?.variant === 'fill' ? [solid(g.polygon([[8, 11 + g.h], [12, 7], [16, 11 + g.h]]), { n: 'tip', role: D, on: 'page', part: 'arrow' })] : [])
-  ], 0.22, { t: 'keys', on: ['arrow', 'tip'], y: [-1.2, 0.3], ms: 300 }),
+  ], [[8, 11], [12, 7], [16, 11]], 'arrow', 'tip'), 0.22, { t: 'keys', on: ['arrow', 'tip'], y: [-1.2, 0.3], ms: 300 }),
   'file-diff': fileWith('文件对比', '上面的加号和下面的减号（新增和删除），两者间隔至少一个线宽', (g) => {
     // the arms across are a little longer than the arms up and down, which keep the minus off the page's bottom corners
     const a = 3, w = 3.5, gap = Math.max(2, g.s), yp = (24 - g.s - gap) / 2, ym = yp + a + g.s + gap;
@@ -682,7 +661,7 @@ Object.assign(more, {
     return [line(g.seg(12, 11 + d, 12, 14.75 - d), { n: 'mark', role: P }), solid(g.dot(12, 19.5, 1.1 - d * 0.27), { n: 'dot', role: P })];
   }, { t: 'shake', on: ['mark', 'dot'], x: 0.8 }, { light: ['mark', 'dot'] }),
   'cloud-sync': cloudMark('云同步', '两段顺时针的圆弧箭头，与同步同形，头在左右两侧，缺口按圈的大小同比例放大', 0.4, (g) => { const r = RING - g.h, a = ringGap(g, r); return [line(ringArrows(g, 12, 16, r, [[165 + a, 345], [a - 15, 165]], true), { n: 'mark', role: P })]; }, { t: 'rotate', on: ['mark'], deg: 180, o: MARK_AT }),
-  'cloud-backup': cloudMark('云备份', '逆时针圆弧箭头，与逆时针旋转同形，缺口在左边，头在缺口上端，缺口按圈的大小同比例放大', 0.4, (g) => { const r = RING - g.h; return [line(ringArrows(g, 12, 16, r, [[570 - ringGap(g, r), 210]], false), { n: 'mark', role: P })]; }, { t: 'rotate', on: ['mark'], deg: -360, o: MARK_AT }, { allow: { pixel: '箭头头部随圆弧转到斜上方，两条腿不是横竖线，只是在这个角度下近于横竖' } }),
+  'cloud-backup': cloudMark('云备份', '逆时针圆弧箭头，与逆时针旋转同形，缺口在左边，头在缺口上端，缺口按圈的大小同比例放大', 0.4, (g) => { const r = RING - g.h; return [line(ringArrows(g, 12, 16, r, [[570 - ringGap(g, r) - (g.style?.cap === 'flat' ? 14 : 0), 210]], false), { n: 'mark', role: P })]; }, { t: 'rotate', on: ['mark'], deg: -360, o: MARK_AT }, { allow: { pixel: '箭头头部随圆弧转到斜上方，两条腿不是横竖线，只是在这个角度下近于横竖' } }),
   'cloud-lock': cloudMark('云端加密', '小锁（锁梁和锁体，与锁定同形）', 0.35, (g) => {
     const L = lockMark(g, 12, 16.75);
     return [line(L.shackle + L.body, { n: 'mark', role: P })];
@@ -724,13 +703,13 @@ const arrowX = (g, x0, x1, y, L = 3) => { const d = Math.sign(x1 - x0); return g
 // behind is left between its legs; its clear band is a square notch, which meets the shape's
 // left edge square.
 function arrowOut(g, ctx, x0, y, left = 2) {
-  const x = left + g.h, fill = ctx?.variant === 'fill', L = fill ? 2.5 : 3, e = L + g.h + g.g / 2;
+  const x = left + g.h, fill = ctx?.variant === 'fill', L = fill ? 2.5 : 3, e = L + (g.style?.cap === 'flat' ? 1.67 : 1) * g.h + g.g / 2;
   if (!fill) return [line(arrowX(g, x0, x, y, L), { n: 'arrow', role: P, gap: true })];
-  return [
+  return flatHead(g, [
     line(g.seg(x0, y, x + L, y), { n: 'arrow', role: P, gap: true, part: 'arrow' }),
     line(g.pl([[x + L, y - L], [x, y], [x + L, y + L]]), { n: 'head', role: P, part: 'arrow' }),
     solid(g.polygon([[x + L, y - L], [x, y], [x + L, y + L]]), { n: 'tip', role: P, part: 'arrow', cutD: g.area(0, y - e, x + L + g.h + g.g, 2 * e, [0, 1, 1, 0]) })
-  ];
+  ], [[x + L, y - L], [x, y], [x + L, y + L]], 'head', 'tip');
 }
 // The folder of folder (icons.mjs) without its front line, with a mark inside its body.
 const folderShell = (g, role = P) => shell(folderShape(g, 1, 2, 23, 22), { n: 'folder', role });
@@ -862,7 +841,7 @@ Object.assign(more, {
     const f = ctx?.variant === 'fill' ? Math.max(0, g.s - 1.75) : 0;
     return [
       shell(g.ring(12, 8.25 - f, 3), { n: 'head', role: D, on: 'page' }),
-      shell(g.box(8, 13 + f, 8, 6, [3.5, 3.5, 1.5, 1.5]), { n: 'body', role: D, on: 'page' })
+      shell(g.box(8, 13 + f, 8, 6, [g.form(3.5), g.form(3.5), 1.5, 1.5]), { n: 'body', role: D, on: 'page' })
     ];
   }, 0.3, { t: 'bounce', on: [['head'], ['body']], by: true, o: [12, 19], amp: 1 }),
   'file-input': {
@@ -888,10 +867,10 @@ Object.assign(more, {
     // fill: the stem stands further left and turns at a corner, so the page between it and the
     // solid head stays a stroke wide
     const fill = ctx?.variant === 'fill';
-    return [
+    return flatHead(fill ? g : {}, [
       line((fill ? 'M7.5 17.5V12H16' : g.bent([[9, 17.5], [9, 12, g.arcOf(2.75)], [16, 12]])) + g.pl([[13.25, 9.25], [16, 12], [13.25, 14.75]]), { n: 'arrow', role: D, on: 'page', part: 'arrow' }),
       ...(fill ? [solid(g.polygon([[13.25 - g.h, 9.25 - g.h], [16, 12], [13.25 - g.h, 14.75 + g.h]]), { n: 'tip', role: D, on: 'page', part: 'arrow' })] : [])
-    ];
+    ], [[13.25, 9.25], [16, 12], [13.25, 14.75]], 'arrow', 'tip');
   }, 0.22, { t: 'keys', on: ['arrow', 'tip'], x: [1.2, -0.2], ms: 300 }),
   'file-scan': {
     label: '扫描文件', key: 'live',
@@ -987,11 +966,11 @@ Object.assign(more, {
       // arrow is knocked out of the board, through its right edge; its head is smaller and solid
       // (as file-down), so no wedge of board is left between its legs
       const x = 10.5, y = 16.25, L = 2.5;
-      return [
+      return flatHead(g, [
         ...B,
         line(arrowX(g, 22, x, y, L), { n: 'arrow', role: P, on: 'board', part: 'arrow' }),
         solid(g.polygon([[x + L + g.h, y - L], [x, y], [x + L + g.h, y + L]]), { n: 'tip', role: P, on: 'board', part: 'arrow' })
-      ];
+      ], [[x + L, y - L], [x, y], [x + L, y + L]], 'arrow', 'tip');
     },
     light: ['arrow'],
     // 复制: the arrow pushes into the board and settles
@@ -1055,10 +1034,13 @@ Object.assign(more, {
     const rx = 4, ry = 2, x0 = 12 - rx, x1 = 12 + rx, top = 8, mid = 12, bot = 16, e = (y, a = rx, b = ry) => `A${n(a)} ${n(b)} 0 0 0 ${n(x1 + a - rx)} ${n(y)}`;
     if (ctx?.variant === 'fill') {
       const a = rx + g.h, b = ry + g.h;
+      // flat ends across the ellipse's upright ends would stand as steps in the hole: there the arcs
+      // are flatter curves that run out through its sides
+      const arc = (y) => (g.style?.cap === 'flat' ? `M${n(x0 - a / 2)} ${n(y - 0.75)}Q12 ${n(y + 2 * ry + 0.75)} ${n(x1 + a / 2)} ${n(y - 0.75)}` : `M${n(x0)} ${y}` + e(y));
       return [
         solid(`M${n(x0 - g.h)} ${top}A${n(a)} ${n(b)} 0 0 1 ${n(x1 + g.h)} ${top}V${bot}` + `A${n(a)} ${n(b)} 0 0 1 ${n(x0 - g.h)} ${bot}Z`, { n: 'body', role: D, on: 'page', vc: 2 }),
-        line(`M${n(x0)} ${top}` + e(top), { n: 'top', role: D, on: 'body', vc: 0 }),
-        line(`M${n(x0)} ${mid}` + e(mid), { n: 'mid', role: D, on: 'body', vc: 1 })
+        line(arc(top), { n: 'top', role: D, on: 'body', vc: 0 }),
+        line(arc(mid), { n: 'mid', role: D, on: 'body', vc: 1 })
       ];
     }
     return [

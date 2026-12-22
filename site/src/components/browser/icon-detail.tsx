@@ -12,7 +12,7 @@ import { lineStill } from "kubai-icons";
 import { useLineSettings } from "@/lib/line-settings";
 import { isRound } from "@/lib/line";
 import { useShaped } from "@/lib/line-shape";
-import { shapedSnippets } from "@/lib/line-snippets";
+import { ShapeCommand } from "./line-shape-controls";
 import { IconWait, NameWait } from "@/components/kit/skeleton";
 import { Segmented } from "@/components/kit/segmented";
 import { Glide } from "@/components/kit/glide";
@@ -158,16 +158,13 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
   const facets = locale === "en" ? FACETS : [{ key: "local" as const, label: languageOf(locale).name, zh: languageOf(locale).name }, ...FACETS];
   const duo = meta.style === "duotone", line = meta.style === "line";
   const { variant: lineVariant, s: stroke, shape } = useLineSettings();
-  // A shape the packages don't ship is copied with its drawing: the markup for the code, and a
-  // still file for the SVG and PNG. Both are ready before a click asks for them.
+  // In a shape the packages don't ship, the code stays the same and a command brings the shape to the
+  // project (ShapeCommand); the SVG and PNG files are drawn ahead, ready before a click asks for them.
   const shaped = line && !isRound(shape);
-  const drawing = useShaped(shaped ? { name: meta.name, variant: lineVariant, s: stroke, shape } : null);
   const badgeInk = mainBc ? icon?.tone : undefined;
   const still = useShaped(shaped && icon ? { name: meta.name, variant: lineVariant, s: stroke, shape, still: { color: hex, size: 32, ...(badgeInk ? { badge: badgeInk } : {}) } } : null);
-  const lineFx = icon?.line?.fx;
   const snippets = useMemo((): Record<string, string> => {
     // A line icon also takes the stroke width and variant chosen in the browser.
-    if (line && shaped && drawing && still) return shapedSnippets({ name: meta.name, component: P, markup: drawing, still, fx: lineFx, color, tone: badgeInk });
     if (line) {
       const v = lineVariant === "outline" ? "" : lineVariant;
       return {
@@ -175,12 +172,16 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
         svelte: `<script>\nimport { ${P} } from "kubai-icons-svelte/line";\n</script>\n\n<${P} size={32} color="${color}" strokeWidth={${stroke}}${v ? ` variant="${v}"` : ""}${mainBc ? ' badgeColor="semantic"' : ""} />`,
         vue: `<script setup>\nimport { ${P} } from "kubai-icons-vue/line";\n</script>\n\n<template>\n  <${P} :size="32" color="${color}" :stroke-width="${stroke}"${v ? ` variant="${v}"` : ""}${mainBc ? ' badge-color="semantic"' : ""} />\n</template>`,
         solid: `import { ${P} } from "kubai-icons-solid/line";\n\n<${P} size={32} color="${color}" strokeWidth={${stroke}}${v ? ` variant="${v}"` : ""}${mainBc ? ' badgeColor="semantic"' : ""} />`,
-        html: `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" icon-style="line" size="32" color="${color}" stroke-width="${stroke}"${v ? ` variant="${v}"` : ""}${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
+        // The web component draws the default shape only: another is the drawing itself.
+        html: shaped && still ? still : `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" icon-style="line" size="32" color="${color}" stroke-width="${stroke}"${v ? ` variant="${v}"` : ""}${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
         js: `import { createIcon, ${P} } from "kubai-icons/line";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}", strokeWidth: ${stroke}${v ? `, variant: "${v}"` : ""}${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
-        // Swift leaves out its defaults: a stroke of 2 and the outline variant.
-        swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiLineIcon(.${swiftCase(meta.name)}, size: 32${stroke !== 2 ? `, strokeWidth: ${stroke}` : ""}${v ? `, variant: .${swiftCase(v)}` : ""}${swiftColor(color)}${mainBc ? ", badge: .semantic" : ""})`,
-        // Go leaves out its defaults too.
-        ...goSnippets((pkg) => goSnippet(pkg, "line", meta.name, [...goColor(pkg, color, "000000"), ...(v ? [`Variant: line.${goName(v)}`] : []), ...(stroke !== 2 ? [`StrokeWidth: ${stroke}`] : []), ...(mainBc ? ["SemanticBadge: true"] : [])])),
+        // The Swift and Go packages have the default shape only.
+        ...(shaped ? {} : {
+          // Swift leaves out its defaults: a stroke of 2 and the outline variant.
+          swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiLineIcon(.${swiftCase(meta.name)}, size: 32${stroke !== 2 ? `, strokeWidth: ${stroke}` : ""}${v ? `, variant: .${swiftCase(v)}` : ""}${swiftColor(color)}${mainBc ? ", badge: .semantic" : ""})`,
+          // Go leaves out its defaults too.
+          ...goSnippets((pkg) => goSnippet(pkg, "line", meta.name, [...goColor(pkg, color, "000000"), ...(v ? [`Variant: line.${goName(v)}`] : []), ...(stroke !== 2 ? [`StrokeWidth: ${stroke}`] : []), ...(mainBc ? ["SemanticBadge: true"] : [])])),
+        }),
       };
     }
     // A two-tone icon has the same name and props, from the duotone path of each package.
@@ -205,9 +206,9 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
       swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiIcon(.${swiftCase(meta.name)}, size: 32${swiftColor(color, "5393FF")}${variant === "soft" ? ", variant: .soft" : ""}${mainBc ? ", badge: .semantic" : ""})`,
       ...goSnippets((pkg) => goSnippet(pkg, "kubai", meta.name, [...goColor(pkg, color, "5393FF"), ...(variant === "soft" ? ["Variant: kubai.Soft"] : []), ...(mainBc ? ["SemanticBadge: true"] : [])])),
     };
-  }, [meta, P, color, variant, mainBc, duo, line, lineVariant, stroke, shaped, drawing, still, lineFx, badgeInk]);
-  // Code that carries a drawing is long: it scrolls in a block of a usual height.
-  const drawingCode = shaped && drawing ? "[&_pre]:h-48 [&_pre]:overflow-y-auto" : undefined;
+  }, [meta, P, color, variant, mainBc, duo, line, lineVariant, stroke, shaped, still]);
+  // A drawing is long: it scrolls in a block of a usual height.
+  const tall = (k: string) => (shaped && k === "html" ? "[&_pre]:h-36 [&_pre]:overflow-y-auto" : undefined);
   // A saved tab with no snippet (an unknown or retired value) shows React instead.
   const shownLang = lang in snippets ? lang : "react";
   const source = duo ? `${REPO}/blob/master/icons-duotone/${meta.name}.json` : line ? `${REPO}/blob/master/icons-line/${meta.name}.json` : `${REPO}/blob/master/icons/${meta.base ?? meta.name}.js`;
@@ -384,15 +385,20 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
             {/* Every snippet reserves its space, so the panel keeps its height across tabs. */}
             <div className="grid">
               {Object.keys(snippets).map((k) => (
-                <CodeBlock key={k} code={snippets[k]} className={cn("invisible [grid-area:1/1]", drawingCode)} />
+                <CodeBlock key={k} code={snippets[k]} className={cn("invisible [grid-area:1/1]", tall(k))} />
               ))}
               {Object.keys(snippets).map((k) => (
                 <TabsContent key={k} value={k} className="[grid-area:1/1]">
-                  <CodeBlock code={snippets[k]} className={cn("h-full", drawingCode)} onCopy={() => { track("icon_copy", { icon: meta.name, format: k }); }} />
+                  <CodeBlock code={snippets[k]} className={cn("h-full", tall(k))} onCopy={() => { track("icon_copy", { icon: meta.name, format: k }); }} />
                 </TabsContent>
               ))}
             </div>
-            {shaped && <p className="text-caption text-muted-foreground">{tr("The packages ship the default shape, so this code carries the drawing you see. Hover motion included.", "npm 包只提供默认外形，这段代码带有当前外形的图形数据，也保留悬停动效")}</p>}
+            {shaped && shownLang !== "html" && (
+              <div className="space-y-2">
+                <p className="text-caption text-muted-foreground">{tr("To show this style, run this once in your project:", "要在项目里显示当前风格，运行一次这条命令")}</p>
+                <ShapeCommand via="icon" />
+              </div>
+            )}
           </Tabs>
         )}
 

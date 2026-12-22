@@ -309,7 +309,11 @@ const SET = {
     plan: '主体：一对花括号（直线和圆弧，中间是尖）',
     weights: { [P]: 1 },
     draw(g) {
-      const brace = (k) => { const x = (v) => n(12 + k * (v - 12)), sw = k < 0 ? 1 : 0; return `M${x(10)} 3H${x(9)}A3 3 0 0 ${sw} ${x(6)} 6V9A3 3 0 0 ${1 - sw} ${x(3)} 12A3 3 0 0 ${1 - sw} ${x(6)} 15V18A3 3 0 0 ${sw} ${x(9)} 21H${x(10)}`; };
+      // the corners at the ends as brackets has them; the two arcs that meet in the point make the form
+      const brace = (k) => {
+        const x = (v) => 12 + k * (v - 12), c = g.arcOf(g.round(3)), arc = (px, py) => `A3 3 0 0 ${k < 0 ? 0 : 1} ${n(x(px))} ${py}`;
+        return g.bent([[x(10), 3], [x(6), 3, c], [x(6), 9]]) + arc(3, 12) + arc(6, 15) + g.bent([[x(6), 15], [x(6), 21, c], [x(10), 21]]).replace(/^M[^LC]*/, '');
+      };
       return [line(brace(1), { n: 'left', role: P }), line(brace(-1), { n: 'right', role: P })];
     },
     // 展开: the braces open out and close again
@@ -403,7 +407,9 @@ const SET = {
     plan: '主体：最上面的一层（扁菱形）；辅助：下面两层（只露出下沿的折线）',
     weights: { [P]: 0.5, [S]: 0.5 },
     draw(g) {
-      const { h } = g, k = 0.42, hd = 4.4, w = hd / k, yc = 7.22, d = 4.6, xe = 3;
+      const { h } = g, hd = 4.4, yc = 7.22, d = 4.6, xe = 3;
+      // square, the top layer's side tips reach further: it is drawn steeper, so it stays as tall and as near the next layer
+      const k = 0.42 + 0.08 * g.square, w = g.style?.join === 'miter' ? Math.min(hd / k, 11 - h / Math.sin(Math.atan(k))) : hd / k;
       const fold = (dy) => g.pl([[xe, yc + hd + dy - (12 - xe) * k], [12, yc + hd + dy], [24 - xe, yc + hd + dy - (12 - xe) * k]]);
       return [
         line(fold(2 * d), { n: 'l3', role: S }),
@@ -420,11 +426,13 @@ const SET = {
     plan: '主体：拼图块（方块，上边和右边各凸出一个圆，左边和下边各凹进一个圆，一个闭合形）。凸起在右上，整体向右上移 1',
     weights: { [P]: 1 },
     draw(g) {
-      const { h } = g, dx = 1, dy = -1, x0 = 2 + h + dx, x1 = 18 - h + dx, y0 = 6 + h + dy, y1 = 22 - h + dy, c = 2.75, r = 2.75, e = 1.25, hw = Math.sqrt(r * r - e * e);
-      const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
-      const d = `M${n(x0)} ${n(y0 + c)}A${c} ${c} 0 0 1 ${n(x0 + c)} ${n(y0)}H${n(mx - hw)}A${r} ${r} 0 1 1 ${n(mx + hw)} ${n(y0)}H${n(x1 - c)}A${c} ${c} 0 0 1 ${n(x1)} ${n(y0 + c)}`
-        + `V${n(my - hw)}A${r} ${r} 0 1 1 ${n(x1)} ${n(my + hw)}V${n(y1 - c)}A${c} ${c} 0 0 1 ${n(x1 - c)} ${n(y1)}H${n(mx + hw)}A${r} ${r} 0 1 0 ${n(mx - hw)} ${n(y1)}`
-        + `H${n(x0 + c)}A${c} ${c} 0 0 1 ${n(x0)} ${n(y1 - c)}V${n(my + hw)}A${r} ${r} 0 1 0 ${n(x0)} ${n(my - hw)}Z`;
+      const { h } = g, dx = 1, dy = -1, x0 = 2 + h + dx, x1 = 18 - h + dx, y0 = 6 + h + dy, y1 = 22 - h + dy, c = g.arcOf(g.round(2.75)), r = 2.75, e = 1.25, hw = Math.sqrt(r * r - e * e);
+      const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, knob = (sw, x, y) => `A${r} ${r} 0 1 ${sw} ${n(x)} ${n(y)}`, side = (...pts) => g.bent(pts).replace(/^M[^LC]*/, '');
+      // the four corners, joined by the knobs' arcs (which make the form)
+      const d = g.bent([[mx + hw, y0], [x1, y0, c], [x1, my - hw]]) + knob(1, x1, my + hw)
+        + side([x1, my + hw], [x1, y1, c], [mx + hw, y1]) + knob(0, mx - hw, y1)
+        + side([mx - hw, y1], [x0, y1, c], [x0, my + hw]) + knob(0, x0, my - hw)
+        + side([x0, my - hw], [x0, y0, c], [mx - hw, y0]) + knob(1, mx + hw, y0) + 'Z';
       return [shell(d, { n: 'piece', role: P })];
     },
     // 拼上: the piece lifts out and snaps back into place

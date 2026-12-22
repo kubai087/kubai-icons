@@ -42,6 +42,9 @@ export function tapCorners(fn) {
 }
 
 const EDGE = 0.01;
+// along the edges of a corner that stays a point they are longer: written to three decimals, a
+// piece of 0.01 turns by up to 5 degrees, enough to push a 45 degree point past the miter limit
+const SIDE = 0.06;
 
 // A designed radius in the active style: scaled and held under max; drawn toward the nearest of
 // levels by uniform (0: not at all, 1: onto it); never taken below min unless it was smaller to
@@ -76,26 +79,44 @@ function cornersOf(pts, open = false) {
   return { N, geo, share, len };
 }
 
+// How large a curve must be, by its outer edge, to be a form a style leaves alone and not a corner:
+// a curve that takes much of the edge beside it (a leaf, a pair of shoulders) and the round end
+// of a bar (a mouse, a pill). A smaller corner is a corner however short its edges are (a
+// loudspeaker, a battery's cap), and a thinner bar ends as lines do (a pencil's end, a base).
+export const FORM = { curve: 4.6, bar: 3.4 };
+let half0 = 1;
+/** Runs fn with h as half the stroke its outlines are drawn with (geo does). */
+export function withHalf(h, fn) {
+  const before = half0;
+  half0 = h;
+  try { return fn(); } finally { half0 = before; }
+}
+
 // Which corners keep their designed radius in every style: those with no room for more than a
-// circular arc of it (a capsule's end); those whose curve takes more than shape of the shorter
-// edge beside it, which make the form itself (a leaf, a glove) rather than round a corner; and
-// tips sharper than tip degrees (a star's points), which square would push far past where the
-// designed curve turns.
+// circular arc of it (a capsule's end) and those whose curve takes more than shape of the shorter
+// edge beside it, where they are large enough to make the form itself (FORM); and tips sharper
+// than tip degrees (a star's points), which square would push far past where the designed curve
+// turns. Corners of one outline designed with one radius go together: where one of them changes,
+// so do those that would only be kept for a short edge beside them.
 function keptCorners(pts, shape = Infinity, tip = 0, { N, geo, share, len } = cornersOf(pts), open = false) {
   // The corners of one outline are read together: where a tip is kept, the outline's other
   // pointed corners (sharper than a right angle) are kept with it, so a triangle is round at all
   // three corners or at none (a play triangle of 59, 63 and 59 degrees).
   const pointed = geo.some(({ tan, half }) => tan > 0 && 2 * half < (tip * Math.PI) / 180);
-  return geo.map(({ tan, half }, i) => {
+  const kept = geo.map(({ tan, half }, i) => {
     if (!(tan > 0)) return false;
     const point = 2 * half < (tip * Math.PI) / 180 || (pointed && 2 * half < Math.PI / 2 - 1e-6) ? 'tip' : false;
     // In an open outline the stretch from a corner to an end of the line is no side of a form: a
     // corner is not kept for being as large as the stub beside it (a screen's corner next to
     // where its outline stops), only for the sides it shares with another corner.
-    const sides = [(i - 1 + N) % N, (i + 1) % N].filter((j) => !(open && (j === 0 || j === N - 1)));
-    if (!sides.length) return point;
-    return Math.min(...sides.map((j) => share(i, j))) <= tan + 1e-6 || tan / Math.min(...sides.map((j) => len(pts[j], pts[i]))) > shape || point;
+    const sides = [(i - 1 + N) % N, (i + 1) % N].filter((j) => !(open && (j === 0 || j === N - 1))), outer = pts[i].c + half0;
+    if (!sides.length || shape === Infinity) return point;
+    // the end of a bar: both corners of one edge, which they take whole
+    const bar = sides.some((j) => Math.abs(pts[j].c - pts[i].c) < 0.01 && geo[j].tan > 0 && share(i, j) <= tan + 1e-6);
+    if (bar && outer > FORM.bar) return true;
+    return (outer > FORM.curve && (Math.min(...sides.map((j) => share(i, j))) <= tan + 1e-6 || tan / Math.min(...sides.map((j) => len(pts[j], pts[i]))) > shape)) || point;
   });
+  return kept.map((k, i) => (k === true && pts.some((Q, j) => j !== i && geo[j].tan > 0 && kept[j] === false && Math.abs(Q.c - pts[i].c) < 0.01) ? false : k));
 }
 
 // What a corner is, declared where it is drawn instead of read from its geometry. A radius may
@@ -108,10 +129,14 @@ function keptCorners(pts, shape = Infinity, tip = 0, { N, geo, share, len } = co
 //                  with it instead of being mapped on its own
 //   arc(c)         a plain circular arc in every style, as a corner written by hand is; styles
 //                  change its radius. arc(round(c)) and so on combine.
+//   blunt(c)       a corner whose point would run into another part once mitered (two Zs corner to
+//                  corner): where strokes meet at a point it is cut flat, whatever its angle
+//                  (styles.mjs, corner.point), and otherwise drawn like any other. blunt() has no radius.
 export const round = (c) => ({ ...(c?.c === undefined ? { c } : c), as: 'corner' });
 export const form = (c) => ({ ...(c?.c === undefined ? { c } : c), as: 'form' });
 export const follow = (c, of) => ({ ...(c?.c === undefined ? { c } : c), follow: of?.c ?? of });
 export const arc = (c) => ({ ...(c?.c === undefined ? { c } : c), arc: true });
+export const blunt = (c = 0) => ({ ...(c?.c === undefined ? { c } : c), blunt: true });
 /** The radius a designed corner radius c is drawn with in the active style (a part that meets a corner follows it). */
 export const drawn = (c) => (active?.corner ? mapRadius(c, active.corner) : c);
 
@@ -125,18 +150,19 @@ export function poly(pts, { open = false } = {}) {
   const style = active, corner = style?.corner;
   if (corner || tap) {
     const cg = cornersOf(pts, open), guess = keptCorners(pts, corner?.shape, corner?.tip, cg, open);
-    // a declaration settles what the geometry would only suggest
-    const kept = guess.map((k, i) => (pts[i].as === 'form' ? true : pts[i].as === 'corner' ? false : k));
+    // a declaration settles what the geometry would only suggest (corner.all: bends.mjs, which looks
+    // for curves no declaration covers, has the declared forms squared too)
+    const kept = guess.map((k, i) => (pts[i].as === 'form' ? !corner?.all : pts[i].as === 'corner' ? false : k));
     pts = pts.map((P, i) => {
       if (!(P.c > 0) || !cg.geo[i].tan) return P;
       // (a tip a style lets go of by degrees keeps that share of its radius: styles.mjs, hold)
       const c = !corner || kept[i] === true ? P.c : kept[i] === 'tip' ? P.c * (corner.hold ?? 1) : P.follow > 0 ? (P.c * mapRadius(P.follow, corner)) / P.follow : mapRadius(P.c, corner);
-      if (tap) tap.push({ designed: P.c, c, kept: !!kept[i], half: cg.geo[i].half });
+      if (tap) tap.push({ designed: P.c, c, kept: !!kept[i], half: cg.geo[i].half, of: pts, i, as: pts[i].as });
       // A corner the style makes square keeps its two curves, of no length (square below).
       return c === P.c ? P : c > 0 ? { ...P, c } : { ...P, c: 0, square: true };
     });
   }
-  const run0 = style?.smooth?.run ?? CORNER.RUN, c10 = style?.smooth?.c1 ?? CORNER.C1, blunt = style?.join === 'miter' ? style.corner?.point ?? 0 : 0;
+  const run0 = style?.smooth?.run ?? CORNER.RUN, c10 = style?.smooth?.c1 ?? CORNER.C1, point = style?.join === 'miter' ? style.corner?.point ?? 0 : 0;
   const { N, geo, share } = cornersOf(pts, open);
   const at = (P, u, k) => `${n(P.x + u.x * k)} ${n(P.y + u.y * k)}`;
   let d = '';
@@ -153,9 +179,9 @@ export function poly(pts, { open = false } = {}) {
       // half strokes at 39 degrees). It is cut flat instead, where a round join would end: its
       // two pieces lie across the corner, not along its edges, and the joins at their ends are
       // wide ones.
-      const flat = blunt > 0 && 2 * half < (blunt * Math.PI) / 180 && !(open && (i === 0 || i === N - 1));
+      const flat = point > 0 && (P.blunt || 2 * half < (point * Math.PI) / 180) && !(open && (i === 0 || i === N - 1));
       if (P.square || flat) {
-        const a = at(P, back, EDGE), p = flat ? at({ x: P.x + ((back.x + fwd.x) * EDGE) / 2, y: P.y + ((back.y + fwd.y) * EDGE) / 2 }, back, 0) : at(P, back, 0), b = at(P, fwd, EDGE);
+        const e = flat ? EDGE : SIDE, a = at(P, back, e), p = flat ? at({ x: P.x + ((back.x + fwd.x) * EDGE) / 2, y: P.y + ((back.y + fwd.y) * EDGE) / 2 }, back, 0) : at(P, back, 0), b = at(P, fwd, e);
         d += `${i ? 'L' : 'M'}${a}C${a} ${p} ${p}C${p} ${b} ${b}`;
       } else d += `${i ? 'L' : 'M'}${at(P, back, 0)}`;
       return;

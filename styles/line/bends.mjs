@@ -6,9 +6,10 @@
 // A curve counts when both its ends meet a straight edge without a kink, it turns between 15 and
 // 150 degrees (a U-turn is a capsule's end, not a corner), and its tangent takes no more than 0.4
 // of the shorter straight edge beside it: a larger one makes the form, as a corner styles keep
-// (styles.mjs, corner.shape).
+// (styles.mjs, corner.shape), unless its outer radius is a corner's (smooth.mjs, FORM).
 import { layersOf, geo, withStyle, activeStyle } from './kit.mjs';
 import { parse } from './ends.mjs';
+import { FORM } from './smooth.mjs';
 
 const DEG = Math.PI / 180;
 const n3 = (v) => +v.toFixed(3);
@@ -64,8 +65,8 @@ function segmentsOf(d) {
   return subs;
 }
 
-/** The curves in d that round a corner between two straight edges, with their radius. */
-export function bendsOf(d) {
+/** The curves in d (drawn with a line of half width half) that round a corner between two straight edges, with their radius. */
+export function bendsOf(d, half = 0) {
   const found = [];
   for (const { segs, closed } of segmentsOf(d)) {
     const N = segs.length;
@@ -89,7 +90,7 @@ export function bendsOf(d) {
       const ta = (w[0] * v[1] - w[1] * v[0]) / det, tb = (u[0] * w[1] - u[1] * w[0]) / det;
       if (ta <= 0 || tb <= 0) continue;
       const t = (ta + tb) / 2, r = t / Math.tan(turn / 2);
-      if (r < 0.05 || t / (Math.min(prev.len, next.len) + t) > 0.4) continue;
+      if (r < 0.05 || (t / (Math.min(prev.len, next.len) + t) > 0.4 && r + half >= FORM.curve)) continue;
       found.push({ r: n3(r), turn: Math.round(turn / DEG), at: [n3(Sp[0] + u[0] * ta), n3(Sp[1] + u[1] * ta)], d: run.map((s) => s.d).join('') });
     }
   }
@@ -100,8 +101,8 @@ export function bendsOf(d) {
 // still turns between two straight edges is drawn by hand.
 const TIP = 60;
 // (tip 0: the tips a style keeps round, and the corners kept with them, are squared here too, so
-// none of them is taken for a corner drawn by hand)
-const SQUARE = { corner: { max: 0, shape: 0.4, tip: 0 }, smooth: { run: 1 } };
+// none of them is taken for a corner drawn by hand; all: so are the curves declared as a form)
+const SQUARE = { corner: { max: 0, shape: 0.4, tip: 0, all: true }, smooth: { run: 1 } };
 
 /**
  * The corners drawn by hand in every shape an icon's variants are drawn from at stroke s: the
@@ -119,7 +120,7 @@ export function handCorners(icon, s = 2) {
   const marks = new Map();
   for (const l of shapes) {
     // a tip sharper than TIP keeps its curve in every style, as designed (styles.mjs, corner.tip)
-    for (const b of bendsOf(l.d).filter((x) => x.turn <= 180 - TIP)) {
+    for (const b of bendsOf(l.d, l.k === 'solid' ? 0 : s / 2).filter((x) => x.turn <= 180 - TIP)) {
       const key = `${b.at} ${b.r}${l.tf ?? ''}`;
       const m = marks.get(key) ?? { ...b, tf: l.tf, layer: l.n ?? '', from: new Set() };
       m.from.add(l.from);

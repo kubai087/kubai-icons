@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // text: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: pen eraser highlighter table languages align-left align-center align-right align-justify bold italic underline strikethrough heading type text-size list-ordered list-checks indent outdent quote text-cursor clipboard-paste
-import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
+import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, clipCut, shell, line, solid } from '../parts.mjs';
 import { slash } from '../kit.mjs';
 import { off, offFill } from '../variants.mjs';
 import { tidied } from '../tidy.mjs';
@@ -338,15 +338,6 @@ const set = {
     fx: { t: 'draw', on: ['l1', 'l2'] }
   }
 };
-
-// The clear band under a clip in the fill (as clipboard in files.mjs): straight sides up through
-// the top, with a round notch where they cross the board's round top corners (read on a circle
-// of radius 4.25 about the corner, whose centre is at 7.25), so no thin point of board is left
-// beside the band.
-function clipCut(g, x0, x1, yb) {
-  const w = g.g, xl = x0 - w, xr = x1 + w, yc = 7.25 - Math.sqrt(Math.max(0, 4.25 ** 2 - (7.25 - xl) ** 2)), r = 0.5 * g.s;
-  return g.area(xl, 0, xr - xl, yb + w, [0, 0, 2 + w, 2 + w]) + g.circ(xl, yc, r) + g.circ(xr, yc, r);
-}
 
 // Letters and digits beside a main letter (headings, super- and subscript, cases), by centre
 // line. A heading's H stands on the cap height (CAP) with its stems at 3 and 11; its digit fills
@@ -943,7 +934,7 @@ Object.assign(more, {
       return [
         line(g.span(2, 2 + g.h, 22, 2 + g.h), { n: 'w0', role: P }),
         solid(g.area(2, y1, 20, m, m / 2), { n: 'w1', role: P }),
-        solid(g.area(2, 22 - k, 20, k, k / 2), { n: 'w2', role: P })
+        solid(g.area(2, 22 - k, 20, k, g.round(k / 2)), { n: 'w2', role: P })
       ];
     },
     // 线宽: each line is drawn again from the left edge, the thin one first

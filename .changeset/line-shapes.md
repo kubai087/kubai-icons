@@ -1,10 +1,10 @@
 ---
-"kubai-icons": patch
-"kubai-icons-react": patch
-"kubai-icons-vue": patch
-"kubai-icons-svelte": patch
-"kubai-icons-solid": patch
-"kubai-icons-static": patch
+"kubai-icons": minor
+"kubai-icons-react": minor
+"kubai-icons-vue": minor
+"kubai-icons-svelte": minor
+"kubai-icons-solid": minor
+"kubai-icons-static": minor
 ---
 
-Redraw the line icon `calendar-search` without the break at its lower left corner, and play the motion of line icons copied from the site in another shape.
+Line icons can be drawn from round to sharp. `npx kubai-icons style 50` redraws the line icons a project uses (0 round, 100 sharp, or `neutral`, `crisp`, `sharp`), writes them to `src/kubai-line` and points the project's imports at it, with the same names and props; `style round` puts everything back. The line icon `calendar-search` no longer has a break at its lower left corner. The arcs of `cast`, `podcast`, `radio-tower` and `antenna` are evenly spaced, and the filled `triangle-ruler` has a larger hole. The small gear of `user-cog` and `user-round-cog` is solid, with clear teeth and a hole, and the handle of `teapot` is open.

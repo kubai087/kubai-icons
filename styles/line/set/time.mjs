@@ -297,6 +297,8 @@ const TIME = {
     fx: { t: 'draw', on: ['r1', 'r2'] }
   },
   'calendar-search': {
+    // the book's corner, cut on both sides by the lens and the handle, goes at every weight
+    tidy: { scrap: 7 },
     label: '搜索日程', key: 'square',
     plan: '主体：日历本（与日历相同，不画日期点）；辅助：右下角的放大镜（挡住日历一角）；细节：表头线',
     weights: { [P]: 0.5, [S]: 0.38, [D]: 0.12 },

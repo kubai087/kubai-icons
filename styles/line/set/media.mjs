@@ -153,7 +153,7 @@ function hdLetters(g, fill) {
   const c = Math.max(2, 0.75 * s + 0.1), gap = 0.75 * s + 0.1, Hh = 8, rx = s > 2 ? 2.75 : 3.25, rc = 0.8 * s;
   const wH = c + 2 * s, wD = s + rc + rx, x0 = 12 - (wH + gap + wD) / 2;
   const a = x0 + h, bb = a + c + s, d = bb + s + gap, t = 12 - Hh / 2, u = 12 + Hh / 2;
-  return g.seg(a, t, a, u) + g.seg(bb, t, bb, u) + g.seg(a, 12, bb, 12) + g.rr(d, t, rc + rx, Hh, [rc, rx, rx, rc]);
+  return g.seg(a, t, a, u) + g.seg(bb, t, bb, u) + g.seg(a, 12, bb, 12) + g.rr(d, t, rc + rx, Hh, [rc, g.form(rx), g.form(rx), rc]);
 }
 // The letter C as an elliptical arc open to the right, centre lines.
 // It narrows a little at heavy weights, keeping clear of the frame and of the other C.
@@ -606,7 +606,8 @@ const icons = {
       return [
         line(g.bent([[3, 11], [3, 6, g.arcOf(c)], [20.5, 6]]) + headRight(g, 20.5, 6), { n: 'top', role: P }),
         line(g.bent([[21, 13], [21, 18, g.arcOf(c)], [3.5, 18]]) + headLeft(g, 3.5, 18), { n: 'bottom', role: P }),
-        line(g.pl([[10.75, y0 + 1.25], [12, y0], [12, y1]]), { n: 'one', role: D })
+        // (its top would reach the arrow above once squared, so it is cut flat)
+        line(g.bent([[10.75, y0 + 1.25], [12, y0, g.blunt()], [12, y1]]), { n: 'one', role: D })
       ];
     },
     area: (g) => [{ n: 'top', d: g.rr(3, 6, 18, 12, [3.5, 0, 3.5, 0]) }],

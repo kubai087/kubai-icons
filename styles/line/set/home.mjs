@@ -893,7 +893,7 @@ const H = {
     draw(g) {
       return [
         line(g.bent([[3, 13], [3, 4, g.arcOf(3.5)], [21, 4, g.arcOf(3.5)], [21, 13]]), { n: 'head', role: S }),
-        solid(g.rr(7, 8, 4, 3, 1) + g.rr(13, 8, 4, 3, 1), { n: 'pillows', role: D }),
+        solid(g.area(7, 8, 4, 3, 1) + g.rr(13, 8, 4, 3, 1), { n: 'pillows', role: D }),
         shell(g.box(1, 13, 22, 6, 2.25), { n: 'mattress', role: P }),
         line(g.seg(3, 19 - g.h, 3, 21 - g.h) + g.seg(21, 19 - g.h, 21, 21 - g.h), { n: 'legs', role: S })
       ];
@@ -909,7 +909,7 @@ const H = {
     draw(g) {
       return [
         line(g.bent([[5, 13], [5, 4, g.arcOf(3.5)], [19, 4, g.arcOf(3.5)], [19, 13]]), { n: 'head', role: S }),
-        solid(g.rr(9.5, 8, 5, 3, 1), { n: 'pillow', role: D }),
+        solid(g.area(9.5, 8, 5, 3, 1), { n: 'pillow', role: D }),
         shell(g.box(3, 13, 18, 6, 2.25), { n: 'mattress', role: P }),
         line(g.seg(5, 19 - g.h, 5, 21 - g.h) + g.seg(19, 19 - g.h, 19, 21 - g.h), { n: 'legs', role: S })
       ];
@@ -980,7 +980,7 @@ const H = {
     weights: { [P]: 0.92, [S]: 0.08 },
     draw(g) {
       const { h } = g, y = 3, yb = 23 - h;
-      const side = (k) => g.polygon([[12 + k * (10 - h), y], [12 + k * 2, y], [12 + k * 6, 15], [12 + k * 1.5, yb], [12 + k * (10 - h), yb]], [0, 0.8, 2.75, 0.8, 1.75]);
+      const side = (k) => g.polygon([[12 + k * (10 - h), y], [12 + k * 2, y], [12 + k * 6, 15], [12 + k * 1.5, yb], [12 + k * (10 - h), yb]], [0, 0.8, 2.75, g.blunt(0.8), 1.75]); // (the hems' points would meet)
       return [
         line(g.span(1, 3, 23, 3), { n: 'rod', role: S }),
         shell(side(-1), { n: 'left', role: P }),

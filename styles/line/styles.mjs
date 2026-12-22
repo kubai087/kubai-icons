@@ -11,7 +11,8 @@
 //             uniform how far each radius is drawn onto the nearest level: 0 not at all, 1 onto it
 //             step   rounds the result (0: no rounding)
 //             shape  a corner whose curve takes more than this share of the shorter edge beside
-//                    it makes the form itself (a leaf, a glove) and keeps its radius
+//                    it makes the form itself (a leaf, a glove) and keeps its radius, where the
+//                    curve is large enough to be one (FORM in smooth.mjs)
 //             tip    a corner sharper than this many degrees (a star's point) keeps its radius:
 //                    made square, it would reach far past where its curve turned
 //             hold   the share of its radius such a tip keeps (default 1); 0 makes it square like
@@ -66,7 +67,7 @@ export const STYLES = {
    * only where the form needs it: a capsule's end, a curve that makes the shape (a leaf, a glove).
    */
   sharp: {
-    corner: { max: 0, shape: 0.4, tip: 0, point: 45 },
+    corner: { max: 0, shape: 0.4, tip: 0, point: 44.5 },
     smooth: { run: 1 },
     join: 'miter',
     miter: 2.7,
@@ -98,7 +99,7 @@ export function styleAt(v) {
   if (!['round', 'flat', 'square', 'butt'].includes(cap)) throw new Error(`No line end named ${cap}.`);
   if (c === 1 && t(smooth) === 1 && t(space) === 1 && cap === 'round') return null;
   return {
-    corner: { scale: c, ...(c < 1 ? { max: largest(c) } : {}), min: 0.5 * low, shape: 0.4, tip: 60, hold: low, point: 45 },
+    corner: { scale: c, ...(c < 1 ? { max: largest(c) } : {}), min: 0.5 * low, shape: 0.4, tip: 60, hold: low, point: 44.5 },
     smooth: { run: 1 + 0.8 * t(smooth) },
     ...(cap === 'round' ? {} : { join: 'miter', miter: 2.7, cap }),
     ...(fit ? { fit: true } : {}),
@@ -114,6 +115,18 @@ export const PRESETS = {
   crisp: { corner: 0.6, smooth: 0, space: 0, cap: 'round' },
   sharp: { corner: 0, smooth: 0, space: 0, cap: 'flat' }
 };
+
+// Where the named styles lie on the one scale from round (0) to sharp (100) that sets everything together.
+const STOPS = [[0, PRESETS.round], [33, PRESETS.neutral], [67, PRESETS.crisp], [100, PRESETS.sharp]];
+/**
+ * The values styleAt takes at a point of that scale: between two named styles, in proportion. Line ends
+ * have no point between: they are flat from half way between crisp and sharp.
+ */
+export function shapeAt(v) {
+  const x = Math.max(0, Math.min(100, v)), i = Math.max(1, STOPS.findIndex(([at]) => x <= at)), [a, A] = STOPS[i - 1], [b, B] = STOPS[i], k = (x - a) / (b - a);
+  const mix = (key) => +(A[key] + (B[key] - A[key]) * k).toFixed(3);
+  return { corner: mix('corner'), smooth: mix('smooth'), space: mix('space'), cap: x >= 84 ? 'flat' : 'round' };
+}
 
 // at-50 names styleAt(0.5) and at-0-flat styleAt({ corner: 0, cap: 'flat' }), for LINE_STYLE
 // and check.mjs --style

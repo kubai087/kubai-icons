@@ -30,5 +30,25 @@ export const LINE_SHAPES: { value: string; en: string; zh: string; shape: LineSh
   { value: "sharp", en: "Sharp", zh: "锐利", shape: { corner: 0, smooth: 0, space: 0, cap: "flat" } },
 ];
 export const sameShape = (a: LineShape, b: LineShape) => a.corner === b.corner && a.smooth === b.smooth && a.space === b.space && a.cap === b.cap;
+// The named shapes on the one scale that sets everything together, and any point between them in
+// proportion: the same as shapeAt in styles/line/styles.mjs, which `npx kubai-icons style` uses.
+const STOPS: [number, LineShape][] = LINE_SHAPES.map((x, i) => [[0, 33, 67, 100][i], x.shape]);
+/** The shape at a point of the scale from round (0) to sharp (100). */
+export function shapeAt(v: number): LineShape {
+  const x = Math.max(0, Math.min(100, v)), i = Math.max(1, STOPS.findIndex(([at]) => x <= at)), [a, A] = STOPS[i - 1], [b, B] = STOPS[i], k = (x - a) / (b - a);
+  const mix = (key: "corner" | "smooth" | "space") => +(A[key] + (B[key] - A[key]) * k).toFixed(3);
+  return { corner: mix("corner"), smooth: mix("smooth"), space: mix("space"), cap: x >= 84 ? "flat" : "round" };
+}
+/** Where a shape is on the scale; null for one set value by value that is not on it. */
+export function pointOf(shape: LineShape): number | null {
+  for (let v = 0; v <= 100; v++) if (sameShape(shapeAt(v), shape)) return v;
+  return null;
+}
+/** The command that gives the line icons of a project a shape. */
+export function shapeCommand(shape: LineShape): string {
+  const at = pointOf(shape), pc = (v: number) => +(v * 100).toFixed(1);
+  const what = at === null ? `--corners ${pc(shape.corner)} --curves ${pc(shape.smooth)} --spacing ${pc(shape.space)} --ends ${shape.cap}` : LINE_SHAPES.find((x) => sameShape(x.shape, shape))?.value ?? at;
+  return `npx kubai-icons@latest style ${what}`;
+}
 /** The icons as the packages ship them; any other shape is drawn by the engine (line-shape.ts). */
 export const isRound = (shape: LineShape) => sameShape(shape, ROUND);

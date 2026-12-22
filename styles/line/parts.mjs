@@ -212,14 +212,43 @@ export function star(g, { cy = 12.3, R = 10.2, k = 0.5, tip = 1.1 } = {}) {
   }
   return g.polygon(pts, pts.map((_, i) => (i % 2 ? 0.9 : tip)));
 }
+// An arrowhead drawn whole in the fill: the arrow's legs (the last subpath of layer arrow) and a
+// solid behind them (layer head), from leg end a over the tip t to leg end b. Round ends melt into
+// the solid; flat ones would stick out of it as four notched corners. With flat ends the head is
+// one triangle instead, as wide as the flat legs reach, its back a little behind them, and the
+// legs stop inside it.
+export function flatHead(g, layers, [a, t, b], arrow = 'arrow', head = 'head') {
+  if (g.style?.cap !== 'flat') return layers;
+  const u = [(a[0] + b[0]) / 2 - t[0], (a[1] + b[1]) / 2 - t[1]], leg = Math.hypot(a[0] - t[0], a[1] - t[1]), cos = Math.hypot(...u) / leg;
+  const at = (p, by) => { const k = Math.max(0.1, 1 - by / leg); return [t[0] + (p[0] - t[0]) * k, t[1] + (p[1] - t[1]) * k]; };
+  const in1 = (0.75 * g.h) / cos, in2 = in1 + g.h, legs = g.pl([at(a, in2), t, at(b, in2)]);
+  return layers.map((l) => (l.ghost ? l
+    : l.n === arrow ? { ...l, d: l.d.replace(/M[^M]*$/, legs) }
+    : l.n === head ? { ...l, k: 'shell', d: g.pl([at(a, in1), t, at(b, in1)], true) } : l));
+}
+// The clear band under a clip (fill) x0..x1, its bottom at yb, on a board whose top edge is at 3 and
+// whose sides stand 5 outside the clip: straight sides up through the top. They cross the board's
+// round top corners at a slant, which would leave a thin point of board beside the band; a round
+// notch where they cross (centred on the crossing, read on a circle of radius 4.25) meets both
+// edges square instead. A style that squares the corners takes the notches back with them.
+export function clipCut(g, x0, x1, yb) {
+  const w = g.g, xl = x0 - w, xr = x1 + w, R = 4.25 * (1 - g.square), off = Math.max(0, x0 - 5 + R - xl), r = 0.5 * g.s * (1 - g.square);
+  const yc = 3 + R - Math.sqrt(Math.max(0, R * R - off * off));
+  return g.area(xl, 0, xr - xl, yb + w, [0, 0, 2 + w, 2 + w]) + (r > 0.1 ? g.circ(xl, yc, r) + g.circ(xr, yc, r) : '');
+}
 // Gear: eight teeth, as one rounded polygon.
 export function gear(g, { R = 11, root = 8.35, top = 1.9, base = 3.25 } = {}) {
   const ro = R - g.h, ri = root - g.h, pts = [], rad = [];
+  // Neighbouring teeth cross a little at their feet, which the rounding there takes up. The squarer
+  // a style's corners, the closer the two feet draw to the point where the teeth's sides meet; mitered, that point is the foot.
+  const one = g.style?.join === 'miter', sq = one ? 1 : g.square;
+  const foot = [ri * Math.cos(base / ri), ri * Math.sin(base / ri)], k = (foot[1] - top) / (ro - foot[0]), T = Math.tan(Math.PI / 8);
+  const mx = (top + k * ro) / (T + k), low = [foot[0] + (mx - foot[0]) * sq, foot[1] + (mx * T - foot[1]) * sq];
   for (let i = 0; i < 8; i++) {
-    const c = ((i * 45 - 90) * Math.PI) / 180, ab = base / ri;
+    const c = ((i * 45 - 90) * Math.PI) / 180, ab = Math.atan2(low[1], low[0]), ri = Math.hypot(...low);
     const u = [Math.cos(c), Math.sin(c)], v = [-u[1], u[0]];
     // tooth tops are flat at the outer radius, so the four upright teeth sit on whole pixels
-    pts.push([12 + ri * Math.cos(c - ab), 12 + ri * Math.sin(c - ab)]); rad.push(0.75);
+    if (!one) { pts.push([12 + ri * Math.cos(c - ab), 12 + ri * Math.sin(c - ab)]); rad.push(0.75); }
     for (const k of [-1, 1]) { pts.push([12 + ro * u[0] + k * top * v[0], 12 + ro * u[1] + k * top * v[1]]); rad.push(1.1); }
     pts.push([12 + ri * Math.cos(c + ab), 12 + ri * Math.sin(c + ab)]); rad.push(0.75);
   }
@@ -228,4 +257,30 @@ export function gear(g, { R = 11, root = 8.35, top = 1.9, base = 3.25 } = {}) {
 // Speaker: a box and its cone, x 1..10.
 // Speaker: a box and a cone, 9 wide. The cone's tips are sharp and rounded, so their corners are
 // drawn out past 3..21 by what the rounding takes back, and the ink reaches 3..21.
-export const speaker = (g) => { const { h } = g, e = 1.7 - h; return g.polygon([[1 + h, 7.5], [4.5, 7.5], [10 - h, 3 + h - e], [10 - h, 21 - h + e], [4.5, 16.5], [1 + h, 16.5]], [1.9, 0.6, 1.3, 1.3, 0.6, 1.9]); };
+// (q: as its corners turn square the cone's tips would reach out by three units, so they come in,
+// and the box's edges move onto whole pixels)
+export const speaker = (g) => { const { h } = g, q = Math.max(0, 2 * g.square - 1), e = 1.7 - h - 1.75 * q, b = 7.5 + 0.5 * q; return g.polygon([[1 + h, b], [4.5, b], [10 - h, 3 + h - e], [10 - h, 21 - h + e], [4.5, 24 - b], [1 + h, 24 - b]], [1.9, 0.6, 1.3, 1.3, 0.6, 1.9]); };
+// A gear drawn at the size of a cloud's mark, solid by its ink edge with a round hub hole, so the
+// ring round the hole is one stroke wide and the teeth stay square: six broad teeth, since the
+// settings gear's eight would close up once scaled down. R is the outer edge of the tooth tops,
+// root the outer edge of the gaps between them; at the mark's 0.8 the upright tooth tops land on
+// whole pixels.
+export function smallGear(g, cx, cy, { teeth = 6, R = 6.25, root = 4.75, top = 1.2, base = 1.9 } = {}) {
+  const pts = [], rad = [], hole = root - g.s;
+  for (let i = 0; i < teeth; i++) {
+    const c = ((i * 360) / teeth - 90) * Math.PI / 180, ab = base / root, u = [Math.cos(c), Math.sin(c)], v = [-u[1], u[0]];
+    pts.push([cx + root * Math.cos(c - ab), cy + root * Math.sin(c - ab)]); rad.push(0.4);
+    for (const k of [-1, 1]) { pts.push([cx + R * u[0] + k * top * v[0], cy + R * u[1] + k * top * v[1]]); rad.push(0.5); }
+    pts.push([cx + root * Math.cos(c + ab), cy + root * Math.sin(c + ab)]); rad.push(0.4);
+  }
+  // the hole runs the other way round, so it stays empty
+  return g.polygon(pts, rad) + `M${n(cx + hole)} ${n(cy)}A${n(hole)} ${n(hole)} 0 1 0 ${n(cx - hole)} ${n(cy)}A${n(hole)} ${n(hole)} 0 1 0 ${n(cx + hole)} ${n(cy)}Z`;
+}
+// The corners and middles of a dashed square, 2..22 (square-dashed, margin): four corners and a
+// short dash in the middle of each side.
+export function dashedSquare(g) {
+  const { h } = g, a = 2 + h, b = 22 - h, c = 5 - h, m = Math.max(0.5, 12 - (a + c) - g.s - g.clear);
+  const corner = (...p) => g.bent([p[0], [...p[1], g.arcOf(g.round(c))], p[2]]);
+  return corner([a, a + c], [a, a], [a + c, a]) + corner([b - c, a], [b, a], [b, a + c]) + corner([b, b - c], [b, b], [b - c, b]) + corner([a + c, b], [a, b], [a, b - c]) +
+    g.seg(12 - m, a, 12 + m, a) + g.seg(b, 12 - m, b, 12 + m) + g.seg(12 - m, b, 12 + m, b) + g.seg(a, 12 - m, a, 12 + m);
+}

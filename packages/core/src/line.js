@@ -176,10 +176,21 @@ export function lineStill(def, { s = LINE_STROKE.regular, variant = 'outline', c
 export const line = (name, def) => ({ name, viewBox: LINE_VIEWBOX, style: 'line', line: def, markup: lineMarkup(def), tap: false, ...(def.tone ? { tone: def.tone } : {}) });
 
 /**
+ * The markup of an icon in another shape (made by `npx kubai-icons style`), at stroke s in a variant.
+ * line.t holds it for each variant and kept stroke, with {p<index>} for a path of line.p and {a,b}
+ * for a number that follows the stroke, a + b * s (shapeIcon in line-engine.js).
+ */
+export function shapedMarkup({ p, t }, { s = LINE_STROKE.regular, variant = 'outline' } = {}) {
+  s = lineStroke(s);
+  const kept = t[lineVariant(variant)];
+  return kept[lineGeo(s, Object.keys(kept).map(Number))].replace(/\{p(\d+)\}/g, (_, i) => p[i]).replace(/\{([^,{}]+),([^{}]+)\}/g, (_, a, b) => n(+a + b * s));
+}
+
+/**
  * The markup of a line icon for the given options (stroke width and variant). An icon with no
  * layers kept (w: {}, one shaped and copied on the site) is drawn as it is.
  */
-export const lineIconMarkup = (ic, { strokeWidth, variant } = {}) =>
+export const lineIconMarkup = (ic, { strokeWidth, variant } = {}) => ic.line.t ? shapedMarkup(ic.line, { s: strokeWidth ?? LINE_STROKE.regular, variant }) :
   !Object.keys(ic.line.w).length || strokeWidth == null && (variant == null || lineVariant(variant) === 'outline') ? ic.markup : lineMarkup(ic.line, { s: strokeWidth ?? LINE_STROKE.regular, variant });
 
 /** Attaches the hover motion to a rendered line <svg>; the same controller as animate(). */

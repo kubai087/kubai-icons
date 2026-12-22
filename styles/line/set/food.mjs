@@ -9,7 +9,7 @@ import { off } from '../variants.mjs';
 // bottom corners (4), and a handle on its right side that is the right half of a rounded box of
 // radius 3, by centre lines; x is the body's right side, from y0 to y1, and xr the handle's.
 const BODY_C = [1.5, 1.5, 4, 4];
-const handle = (g, x, y0, y1, xr = x + 5) => g.bent([[x, y0], [xr, y0, g.arcOf(3)], [xr, y1, g.arcOf(3)], [x, y1]]);
+const handle = (g, x, y0, y1, xr = x + 5) => g.bent([[x, y0], [xr, y0, g.arcOf(g.round(3))], [xr, y1, g.arcOf(g.round(3))], [x, y1]]);
 
 // A path of M, L, H, V, A and Z (absolute) turned by deg about (12, 12) and scaled by k about it,
 // then moved by dx, dy.
@@ -277,7 +277,8 @@ const F = {
       const head = ctx?.variant === 'fill' ? `M8.5 ${n(top)}V7A3.5 3.5 0 0 0 15.5 7V${n(top)}` : `M8.5 ${n(top)}V10.5M15.5 ${n(top)}V10.5`;
       return [
         line(turn(`${head}M12 ${n(top)}V${n(yb + 3.2)}`, 45, -0.75, 0, k), { n: 'fork', role: P }),
-        shell(turn(`M14 13V${n(top)}A4.5 4.5 0 0 0 9.5 ${n(top + 4.5)}V11A2 2 0 0 0 11.5 13Z`, -45, -0.75, 0, k), { n: 'blade', role: S, occ: true, part: 'knife' }),
+        // the blade's back makes the form, its heel is a corner (as utensils)
+        shell(g.polygon(turnPts([[14, top], [14, 13], [9.5, 13], [9.5, top]].map(([x, y]) => [12 + (x - 12) * k, 12 + (y - 12) * k]), -45).map(([x, y]) => [x - 0.75, y]), [0, 0, g.arcOf(g.round(2 * k)), g.arcOf(g.form(4.5 * k))]), { n: 'blade', role: S, occ: true, part: 'knife' }),
         line(turn(`M14 13V${n(yb + 3.2)}`, -45, -0.75, 0, k), { n: 'handle', role: S, gap: true, part: 'knife' })
       ];
     },
@@ -344,11 +345,10 @@ const F = {
     draw(g) {
       const { h } = g;
       return [
-        line(`M9 8V7.5A3 3 0 0 1 15 7.5V8` + g.seg(12, 4.5, 12, 2 + h), { n: 'lid', role: S }),
-        line(g.seg(5, 14, 2.5 + h * 0.5, 10), { n: 'spout', role: S }),
-        // narrower than its corners are round: the two arcs are drawn as they are, not as corners
-        line('M19 11H18A3 3 0 0 1 21 14V15A3 3 0 0 1 18 18H19', { n: 'handle', role: S }),
-        shell(g.box(4, 8, 16, 14, [4.5, 4.5, 5, 5]), { n: 'body', role: P })
+        line(`M8 8V7.5A3 3 0 0 1 14 7.5V8` + g.seg(11, 4.5, 11, 2 + h), { n: 'lid', role: S }),
+        line(g.seg(4 + h, 14, 2.5 + h * 0.5, 10), { n: 'spout', role: S }),
+        line(g.bent([[18 - h, 11], [22 - h, 11, g.arcOf(g.round(2.5))], [22 - h, 18, g.arcOf(g.round(2.5))], [18 - h, 18]]), { n: 'handle', role: S }),
+        shell(g.box(4, 8, 14, 14, [4.5, 4.5, 5, 5]), { n: 'body', role: P })
       ];
     },
     light: [],

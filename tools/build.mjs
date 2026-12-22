@@ -163,6 +163,11 @@ if (targets.has('core') || targets.has('site')) {
   write(path.join(dist, 'line', 'icons.json'), JSON.stringify(lineMeta));
   const lineShared = { name: 'shared-line', setup: (b) => b.onResolve({ filter: /^(\.\.\/)+line\.js$/ }, () => ({ path: '../../element.js', external: true })) };
   await build({ ...cdn, outdir: path.join(dist, 'cdn/line/icons'), entryPoints: lineIcons.map((x) => path.join(dist, 'line', 'icons', `${x.def.name}.js`)), plugins: [lineShared] });
+  // The command line (npx kubai-icons style) and the engine it draws line icons in other shapes with.
+  // Nothing else imports them.
+  write(path.join(dist, 'cli.js'), await min(read(path.join(src, 'cli.js'))));
+  write(path.join(dist, 'bin.js'), "#!/usr/bin/env node\nimport { run } from './cli.js';\nrun(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exitCode = 1; });\n");
+  await build({ entryPoints: [path.join(src, 'line-engine.js')], outfile: path.join(dist, 'line-engine.js'), bundle: true, format: 'esm', minify: true, target: 'es2020', legalComments: 'none', logLevel: 'warning' });
   write(path.join(dist, 'icons.json'), JSON.stringify(meta));
   write(path.join(dist, 'categories.json'), JSON.stringify(publicCategories));
   const iconType = `import type { KubaiIconData } from './types.js';\n`;

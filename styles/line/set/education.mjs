@@ -17,7 +17,7 @@ const cover = (g) => shell(g.box(3, 1, 18, 22, [4, 3, 3, 3.5]), { n: 'cover', ro
 const pages = (g, ctx) => {
   const { h } = g, r = 3.5 - h;
   if (ctx?.variant === 'fill') return line(g.seg(3 - h, 16 + h, 21 + h, 16 + h), { n: 'pages', role: D, on: 'cover' });
-  return line(`M${n(21 - h)} ${n(16 + h)}H6.5A${n(r)} ${n(r)} 0 0 0 ${n(3 + h)} 19.5`, { n: 'pages', role: D, on: 'cover' });
+  return line(g.bent([[21 - h, 16 + h], [3 + h, 16 + h, g.arcOf(g.round(r))], [3 + h, 19.5]]), { n: 'pages', role: D, on: 'cover' });
 };
 
 // The open book: two pages meeting at the spine, which dips 3 at the top and the bottom. Its

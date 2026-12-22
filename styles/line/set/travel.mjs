@@ -13,8 +13,10 @@ const pull = (c, deg) => c / Math.sin((deg * Math.PI) / 360) - c;
 
 // Ticket outline by centre line: a rounded box with a half-round notch in each short side.
 function ticket(g, { x0 = 1, x1 = 23, y0 = 4, y1 = 20, c = 3.5, rn = 3 } = {}) {
-  const { h } = g, a = x0 + h, b = x1 - h, t = y0 + h, u = y1 - h, r = c - h, m = (y0 + y1) / 2;
-  return `M${n(a + r)} ${n(t)}H${n(b - r)}A${n(r)} ${n(r)} 0 0 1 ${n(b)} ${n(t + r)}V${n(m - rn)}A${n(rn)} ${n(rn)} 0 0 0 ${n(b)} ${n(m + rn)}V${n(u - r)}A${n(r)} ${n(r)} 0 0 1 ${n(b - r)} ${n(u)}H${n(a + r)}A${n(r)} ${n(r)} 0 0 1 ${n(a)} ${n(u - r)}V${n(m + rn)}A${n(rn)} ${n(rn)} 0 0 0 ${n(a)} ${n(m - rn)}V${n(t + r)}A${n(r)} ${n(r)} 0 0 1 ${n(a + r)} ${n(t)}Z`;
+  const { h } = g, a = x0 + h, b = x1 - h, t = y0 + h, u = y1 - h, r = g.arcOf(g.round(c - h)), m = (y0 + y1) / 2;
+  // two bent lines, the top and the bottom half, joined by the notches' half circles (which make the form)
+  const over = g.bent([[a, m - rn], [a, t, r], [b, t, r], [b, m - rn]]), under = g.bent([[b, m + rn], [b, u, r], [a, u, r], [a, m + rn]]);
+  return `${over}A${n(rn)} ${n(rn)} 0 0 0 ${n(b)} ${n(m + rn)}${under.replace(/^M[^LC]*/, '')}A${n(rn)} ${n(rn)} 0 0 0 ${n(a)} ${n(m - rn)}Z`;
 }
 // A pass by centre line: a rounded box with a half-round bite in the top and bottom edges at px,
 // where it tears.
@@ -707,9 +709,9 @@ Object.assign(set, {
     draw(g) {
       return [
         shell(g.box(3, 9, 7, 8, 3.5), { n: 'sl', role: P }),
-        shell(g.box(4, 19, 5, 4, 2), { n: 'hl', role: S }),
+        shell(g.box(4, 19, 5, 4, g.form(2)), { n: 'hl', role: S }),
         shell(g.box(14, 1, 7, 8, 3.5), { n: 'sr', role: P }),
-        shell(g.box(15, 11, 5, 4, 2), { n: 'hr', role: S })
+        shell(g.box(15, 11, 5, 4, g.form(2)), { n: 'hr', role: S })
       ];
     },
     // 走: one foot steps, then the other

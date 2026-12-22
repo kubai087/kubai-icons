@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // people: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: user-round users-round user-group id-badge hand thumbs-up thumbs-down smile frown meh accessibility baby person-standing person-walking crown
-import { n, P, S, D, heelThumb, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid, geo } from '../parts.mjs';
+import { n, P, S, D, heelThumb, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid, geo, smallGear } from '../parts.mjs';
 import { corner, notch, MARKS, MARK_FX, xform } from './communication.mjs';
 import { tidied } from '../tidy.mjs';
 import { flatten, inside } from '../ends.mjs';
@@ -51,7 +51,15 @@ const USER = {
 // Small objects for the corner of a person (corner(), communication.mjs), about (x, y): a cog, a
 // star and a shield are the set's own shapes drawn small at the same stroke; a pen.
 const small = (k, reach, shape, at) => ({ draw: (g, x, y) => [shell(xform(shape(geo(g.s / k, k * g.sc)), k, x, y))], reach: () => reach, at });
-const COG = small(0.455, 5, (g) => gear(g));
+// (the cog of cloud-cog, solid: at this size the gear's own outline closes up)
+const COG_K = 0.8;
+const COG = {
+  draw: (g, x, y) => {
+    const m = geo(g.s / COG_K), at = (o) => xform(smallGear(m, 12, 12, o), COG_K, x, y);
+    return [solid(at(), { edge: at({ R: 6.25 - m.h, root: 4.75 - m.h }) })];
+  },
+  reach: () => 5
+};
 const STAR = small(0.43, 4.4, (g) => star(g));
 // A place near (x, y) for a shape drawn at k: moved so its outline's left and top outer edges
 // land on whole pixels.
@@ -68,9 +76,9 @@ const PEN = {
   draw(g, x, y) {
     const a = [Math.SQRT1_2, -Math.SQRT1_2], b = [Math.SQRT1_2, Math.SQRT1_2], o = [x - 3, y + 3], w = 1.5 - (g.s - 2) * 0.3;
     const P0 = (u, v) => [o[0] + a[0] * u + b[0] * v, o[1] + a[1] * u + b[1] * v];
-    return [shell(g.polygon([P0(0.4, 0), P0(2.6, -w), P0(8.2, -w), P0(8.2, w), P0(2.6, w)], [0.6, 0.3, 0.8, 0.8, 0.3]))];
+    return [shell(g.polygon([P0(0.4, 0), P0(2.6, -w), P0(8.2, -w), P0(8.2, w), P0(2.6, w)], [g.blunt(0.6), 0.3, 0.8, 0.8, 0.3]))];
   },
-  reach: () => 5
+  reach: () => 4.85
 };
 // Points along an arc by its centre line, from angle a0 to a1 (degrees, clockwise), for outlines
 // built as one polygon.
@@ -142,14 +150,14 @@ const SET = {
     draw(g, ctx) {
       // fill variant: the band round the front body runs straight down past the bottom, so the
       // bodies behind keep no thin tail under its rounded corners
-      const e = g.g, band = ctx?.variant === 'fill' ? { cutD: g.rr(8 - e, 14 - e, 8 + 2 * e, 10 + e, [4 + e, 4 + e, 0, 0]) } : {};
+      const e = g.g, band = ctx?.variant === 'fill' ? { cutD: g.rr(8 - e, 14 - e, 8 + 2 * e, 10 + e, [g.form(4 + e), g.form(4 + e), 0, 0]) } : {};
       return [
         shell(g.ring(5, 6.25, 3.25), { n: 'headL', role: S }),
-        shell(g.box(1, 11, 8, 10, [3.75, 3.75, 2.25, 2.25]), { n: 'bodyL', role: S }),
+        shell(g.box(1, 11, 8, 10, [g.form(3.75), g.form(3.75), 2.25, 2.25]), { n: 'bodyL', role: S }),
         shell(g.ring(19, 6.25, 3.25), { n: 'headR', role: S }),
-        shell(g.box(15, 11, 8, 10, [3.75, 3.75, 2.25, 2.25]), { n: 'bodyR', role: S }),
+        shell(g.box(15, 11, 8, 10, [g.form(3.75), g.form(3.75), 2.25, 2.25]), { n: 'bodyR', role: S }),
         shell(g.ring(12, 9, 3.25), { n: 'head', role: P, occ: true }),
-        shell(g.box(8, 14, 8, 7, [4, 4, 2.25, 2.25]), { n: 'body', role: P, occ: true, ...band })
+        shell(g.box(8, 14, 8, 7, [g.form(4), g.form(4), 2.25, 2.25]), { n: 'body', role: P, occ: true, ...band })
       ];
     },
     fx: { t: 'bounce', on: [['headL', 'bodyL'], ['head', 'body'], ['headR', 'bodyR']], by: true, o: [12, 21], amp: 1.1 }
@@ -614,7 +622,7 @@ export default tidied({
   'user-minus': userMark('minus', '移除用户'),
   'user-x': userMark('x', '删除用户'),
   'user-search': userMark('search', '查找用户'),
-  'user-cog': userMark(COG, '用户设置', { t: 'rotate', on: ['badge'], deg: 45, oBadge: true }),
+  'user-cog': userMark(COG, '用户设置', { t: 'rotate', on: ['badge'], deg: 60, oBadge: true }),
   'user-lock': userMark('lock', '用户锁定', { t: 'keys', on: ['badge1'], y: [-1, 0.3], ms: 260 }),
   'user-pen': userMark(PEN, '编辑用户', { t: 'orbit', on: ['badge'], R: 0.7 }),
   'user-shield': userMark(SHIELD, '管理员', { t: 'keys', on: ['badge'], oBadge: true, s: [0.85, 1.06], ms: 300 }),
@@ -626,5 +634,5 @@ export default tidied({
   'user-round-search': { ...notch(corner(ROUND, 'search', { label: '查找成员' })), fx: MARK_FX.search },
   'user-round-pen': { ...notch(corner(ROUND, PEN, { label: '编辑资料' })), allow: { ...SET['user-round'].allow, keyline: '笔斜放在右下角，笔尾伸出圆一点' }, fx: { t: 'orbit', on: ['badge'], R: 0.7 } },
   'user-round-lock': { ...notch(corner(ROUND, 'lock', { label: '账户锁定' })), fx: MARK_FX.lock },
-  'user-round-cog': { ...notch(corner(ROUND, COG, { label: '账户设置' })), allow: { ...SET['user-round'].allow, keyline: '齿轮比加号大，伸出圆一点' }, fx: { t: 'rotate', on: ['badge'], deg: 45, oBadge: true } }
+  'user-round-cog': { ...notch(corner(ROUND, COG, { label: '账户设置' })), allow: { ...SET['user-round'].allow, keyline: '齿轮比加号大，伸出圆一点' }, fx: { t: 'rotate', on: ['badge'], deg: 60, oBadge: true } }
 });

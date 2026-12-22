@@ -45,7 +45,7 @@ export function tidy(v, opts = {}) {
     draw(g, ctx) {
       const L = v.draw(g, ctx);
       if (ctx?.variant === 'fill') return L;
-      const marks = L.filter((l) => l.part === 'badge' && !l.tf), ink = marks.length ? flatten(marks.map((l) => l.d).join('')) : [];
+      const marks = L.filter((l) => l.part === 'badge' && !l.tf), ink = marks.length ? flatten(marks.map((l) => l.edge ?? l.d).join('')) : [];
       const clear = g.s + gapOf(g.s), apart = g.s + clearOf(g.s);
       // the active style: flat line ends, square ends on a slash's cut, mitered joins (and their limit)
       const style = activeStyle(), flat = style?.cap === 'flat', square = bandCap() === 'square', miter = style?.join === 'miter' ? style.miter ?? 2 : 0;

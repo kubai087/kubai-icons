@@ -9,10 +9,9 @@ import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { createKubaiIcon } from 'kubai-icons-react';
 import { lineMarkup, lineStill } from '../packages/core/src/line.js';
-import { drawShaped } from '../site/src/lib/line-engine.js';
-import { isRound, LINE_SHAPES, ROUND } from '../site/src/lib/line.ts';
-import { shapedSnippets } from '../site/src/lib/line-snippets.ts';
-import { PRESETS } from '../styles/line/styles.mjs';
+import { drawShaped } from '../packages/core/src/line-engine.js';
+import { isRound, LINE_SHAPES, pointOf, ROUND, shapeAt, shapeCommand } from '../site/src/lib/line.ts';
+import { PRESETS, shapeAt as engineShapeAt } from '../styles/line/styles.mjs';
 
 const dir = path.resolve(__dirname, '../icons-line');
 const names = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
@@ -78,10 +77,15 @@ describe('line icon shapes', () => {
     } finally { vi.unstubAllGlobals(); }
   });
 
-  it('writes code that holds the drawing', () => {
-    const markup = drawShaped({ name: 'lock', variant: 'outline', s: 2, shape: SHARP }), still = '<svg></svg>';
-    const code = shapedSnippets({ name: 'lock', component: 'Lock', markup, still, fx: def('lock').fx, color: '#64748B' });
-    for (const k of ['react', 'vue', 'svelte', 'solid', 'js']) expect(code[k], k).toContain(JSON.stringify(markup));
-    expect(code.html).toBe(still);
+  it('has one scale from round to sharp, the same for the site and the command', () => {
+    for (let v = 0; v <= 100; v++) {
+      expect(shapeAt(v), String(v)).toEqual(engineShapeAt(v));
+      expect(shapeAt(pointOf(shapeAt(v)))).toEqual(shapeAt(v));
+    }
+    LINE_SHAPES.forEach((x, i) => expect(shapeAt([0, 33, 67, 100][i])).toEqual(x.shape));
+    expect(shapeCommand(ROUND)).toBe('npx kubai-icons@latest style round');
+    expect(shapeCommand(shapeAt(50))).toBe('npx kubai-icons@latest style 50');
+    expect(shapeCommand({ ...ROUND, corner: 0.4 })).toBe('npx kubai-icons@latest style --corners 40 --curves 100 --spacing 100 --ends round');
+    expect(pointOf({ ...ROUND, corner: 0.4 })).toBe(null);
   });
 });

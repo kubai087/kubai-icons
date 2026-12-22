@@ -556,7 +556,7 @@ const W = {
       const top = ctx?.variant === 'fill' ? [12.23, BASE] : [15.5, 10.5];
       return [
         shell(smallCloud(g), { n: 'cloud', role: P }),
-        line(g.pl([top, [8.5, 18], [15.5, 18], [10.5, 23 - g.h]]), { n: 'bolt', role: S, gap: true }),
+        line(g.bent([top, [8.5, 18, g.blunt()], [15.5, 18, g.blunt()], [10.5, 23 - g.h]]), { n: 'bolt', role: S, gap: true }), // (its points would reach the rain)
         line(rainLine(g, 4.5, 16.5, 21.5, 0.7), { n: 'r0', role: S }),
         line(rainLine(g, 19.5, 16.5, 21.5, 0.7), { n: 'r1', role: S })
       ];

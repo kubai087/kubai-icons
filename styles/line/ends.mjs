@@ -11,7 +11,7 @@ const n = (v) => +(+v).toFixed(3);
 
 /** Parses a path into absolute commands { c, a: [args] } (M L H V C Q A Z; relative ones made absolute). */
 export function parse(d) {
-  const t = d.match(/[MLHVCQSTAZmlhvcqstaz]|-?\d*\.?\d+(?:e-?\d+)?/g), out = [];
+  const t = d.match(/[MLHVCQSTAZmlhvcqstaz]|-?\d*\.?\d+(?:e-?\d+)?/g) ?? [], out = [];
   // ctl: the last control point of the curve before, which a smooth curve (S, T) mirrors
   let i = 0, x = 0, y = 0, x0 = 0, y0 = 0, c = '', ctl = null;
   const num = () => +t[i++];
@@ -42,9 +42,16 @@ export function parse(d) {
 }
 const write = (cmds) => cmds.map(({ c, a }) => c + a.map(n).join(' ')).join('');
 
-/** Centre form of a circular arc from (x1, y1): { cx, cy, r, t1, dt } (angles in radians). */
-function arcCentre(x1, y1, [rx, ry, , large, sweep, x2, y2]) {
-  if (Math.abs(rx - ry) > 1e-6) return null;
+/**
+ * Centre form of an arc from (x1, y1): { cx, cy, r, t1, dt } (angles in radians). An ellipse is
+ * a circle in the frame turned by its angle and scaled by its radii: e = { rx, ry, cos, sin },
+ * its centre and angles then in that frame (arcAt puts a point back).
+ */
+function arcCentre(x1, y1, [rx, ry, turn, large, sweep, x2, y2]) {
+  if (Math.abs(rx - ry) > 1e-6) {
+    const f = (turn * Math.PI) / 180, cos = Math.cos(f), sin = Math.sin(f), into = (x, y) => [(x * cos + y * sin) / rx, (y * cos - x * sin) / ry];
+    return { ...arcCentre(...into(x1, y1), [1, 1, 0, large, sweep, ...into(x2, y2)]), e: { rx, ry, cos, sin } };
+  }
   const mx = (x1 - x2) / 2, my = (y1 - y2) / 2, d2 = mx * mx + my * my;
   let r = rx; if (d2 > r * r) r = Math.sqrt(d2);
   const f = Math.sqrt(Math.max(0, r * r / d2 - 1)) * (large === sweep ? -1 : 1);
@@ -53,6 +60,10 @@ function arcCentre(x1, y1, [rx, ry, , large, sweep, x2, y2]) {
   if (sweep && dt < 0) dt += 2 * Math.PI; if (!sweep && dt > 0) dt -= 2 * Math.PI;
   return { cx, cy, r, t1, dt };
 }
+const arcAt = ({ cx, cy, r, e }, t) => {
+  const x = cx + r * Math.cos(t), y = cy + r * Math.sin(t);
+  return e ? [x * e.rx * e.cos - y * e.ry * e.sin, x * e.rx * e.sin + y * e.ry * e.cos] : [x, y];
+};
 
 /** The path as a polyline (for the host's edge). */
 export function flatten(d) {
@@ -65,11 +76,35 @@ export function flatten(d) {
     const N = 24;
     if (c === 'C') { for (let k = 1; k <= N; k++) { const t = k / N, u = 1 - t; pts.push([u * u * u * x + 3 * u * u * t * a[0] + 3 * u * t * t * a[2] + t * t * t * a[4], u * u * u * y + 3 * u * u * t * a[1] + 3 * u * t * t * a[3] + t * t * t * a[5]]); } }
     else if (c === 'Q') { for (let k = 1; k <= N; k++) { const t = k / N, u = 1 - t; pts.push([u * u * x + 2 * u * t * a[0] + t * t * a[2], u * u * y + 2 * u * t * a[1] + t * t * a[3]]); } }
-    else if (c === 'A') { const e = arcCentre(x, y, a); if (!e) pts.push([a[5], a[6]]); else for (let k = 1; k <= N; k++) { const t = e.t1 + e.dt * k / N; pts.push([e.cx + e.r * Math.cos(t), e.cy + e.r * Math.sin(t)]); } }
+    else if (c === 'A') { const e = arcCentre(x, y, a); for (let k = 1; k <= N; k++) pts.push(arcAt(e, e.t1 + e.dt * k / N)); }
     x = a[a.length - 2]; y = a[a.length - 1];
   }
   push();
   return polys;
+}
+/**
+ * The directions a subpath d leaves its two ends in, away from the line ([unit, unit]): those of
+ * its curves at the very end, where the first piece of the polyline of a wide arc is degrees off.
+ */
+export function awayFrom(d) {
+  const S = []; let x = 0, y = 0;
+  for (const { c, a } of parse(d)) {
+    if (c === 'M') { [x, y] = a; continue; }
+    if (c === 'Z') continue;
+    const to = a.slice(-2);
+    if (Math.hypot(to[0] - x, to[1] - y) > 1e-4) S.push({ c, a, from: [x, y], to });
+    [x, y] = to;
+  }
+  if (!S.length) return null;
+  const side = ({ c, a, from, to }, last) => {
+    const P = last ? to : from;
+    let Q;
+    if (c === 'A') { const e = arcCentre(...from, a); Q = arcAt(e, e.t1 + e.dt * (last ? 0.999 : 0.001)); }
+    else { const pts = [from]; for (let i = 0; i < a.length; i += 2) pts.push([a[i], a[i + 1]]); Q = (last ? pts.reverse() : pts).find((q) => Math.hypot(q[0] - P[0], q[1] - P[1]) > 1e-3); }
+    const k = Math.hypot(P[0] - Q[0], P[1] - Q[1]);
+    return [(P[0] - Q[0]) / k, (P[1] - Q[1]) / k];
+  };
+  return [side(S[0], false), side(S.at(-1), true)];
 }
 // A polyline made ready for distance(): its points in one flat list, and a box round every BLOCK
 // segments, so the stretches that cannot be nearer than what was found are passed over. Kept with

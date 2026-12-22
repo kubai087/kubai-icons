@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // layout: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: app-window kanban layout-dashboard columns rows grid sidebar panel-bottom list-view gallery-view
-import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
+import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid, dashedSquare } from '../parts.mjs';
 import { counterOf, cornerOf } from '../kit.mjs';
 import { tidied } from '../tidy.mjs';
 
@@ -141,11 +141,8 @@ function gripOf(xs, ys, label, plan, fx) {
 }
 // Half a square split in two: a bracket open toward the split, its ends 4 from the centre line.
 const halfBox = (g, T, right) => {
-  const { h } = g, c = 5 - h, x0 = right ? 22 - h : 2 + h, sx = right ? -1 : 1, xe = right ? 16 : 8, y0 = 2 + h, y1 = 22 - h;
-  const P0 = [[xe, y0], [x0 + sx * c, y0], [x0, y0 + c], [x0, y1 - c], [x0 + sx * c, y1], [xe, y1]].map(T);
-  const sw = right ? 1 : 0, t = (p) => `${n(p[0])} ${n(p[1])}`, flip = T([0, 1])[0] === 1;
-  const w = flip ? 1 - sw : sw;
-  return `M${t(P0[0])}L${t(P0[1])}A${n(c)} ${n(c)} 0 0 ${w} ${t(P0[2])}L${t(P0[3])}A${n(c)} ${n(c)} 0 0 ${w} ${t(P0[4])}L${t(P0[5])}`;
+  const { h } = g, c = 5 - h, x0 = right ? 22 - h : 2 + h, xe = right ? 16 : 8, y0 = 2 + h, y1 = 22 - h;
+  return g.bent([[xe, y0], [x0, y0, c], [x0, y1, c], [xe, y1]].map(([x, y, r]) => [...T([x, y]), ...(r ? [g.arcOf(g.round(r))] : [])]));
 };
 function splitSquare(vertical, label) {
   const T = vertical ? ([x, y]) => [y, x] : (p) => p;
@@ -238,14 +235,6 @@ function galleryEnd(vertical, label) {
     // the last card slides in at the end and the ones behind settle after it
     fx: { t: 'from', on: [['card'], ['l1'], ['l0']], by: true, stagger: 70, [ax]: 2 }
   };
-}
-// The corners and middles of a dashed square (shapes.mjs square-dashed): four corner arcs and a
-// short dash in the middle of each side.
-function dashedSquare(g) {
-  const { h } = g, a = 2 + h, b = 22 - h, c = 5 - h, m = Math.max(0.5, 12 - (a + c) - g.s - g.clear), R = n(c);
-  const corner = (x0, y0, x1, y1) => `M${n(x0)} ${n(y0)}A${R} ${R} 0 0 1 ${n(x1)} ${n(y1)}`;
-  return corner(a, a + c, a + c, a) + corner(b - c, a, b, a + c) + corner(b, b - c, b - c, b) + corner(a + c, b, a, b - c) +
-    g.seg(12 - m, a, 12 + m, a) + g.seg(b, 12 - m, b, 12 + m) + g.seg(12 - m, b, 12 + m, b) + g.seg(a, 12 - m, a, 12 + m);
 }
 
 
@@ -696,7 +685,7 @@ export default tidied({
       const { h } = g, fill = ctx?.variant === 'fill';
       return [
         shell(outline(g, UNION, UNION_R), { n: 'shape', role: P }),
-        fill ? solid(g.rr(9 - h, 9 - h, 6 + 2 * h, 6 + 2 * h, [3.25 + h, 0, 3.25 + h, 0]), { n: 'hole', role: P, on: 'shape' })
+        fill ? solid(g.area(9 - h, 9 - h, 6 + 2 * h, 6 + 2 * h, [3.25 + h, 0, 3.25 + h, 0]), { n: 'hole', role: P, on: 'shape' })
           : line(g.polygon([[9 + h, 9 + h], [15 - h, 9 + h], [15 - h, 15 - h], [9 + h, 15 - h]], [3.25 - h, 0, 3.25 - h, 0]), { n: 'hole', role: P, on: 'shape' })
       ];
     },

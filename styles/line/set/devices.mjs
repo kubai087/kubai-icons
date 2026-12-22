@@ -3,7 +3,7 @@
 // To draw: tablet laptop desktop monitor tv watch keyboard mouse printer scanner server hard-drive cpu usb router bluetooth signal antenna nfc battery-medium battery-low battery-empty battery-charging plug save webcam game-console gamepad earbuds cast scan-qr
 import { n, P, S, D, cup, toEnds, arch, heart, pin, cloud, cloudAt, CLOUD, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
 import { slash, badge, keyBox, circ, gapOf, counterOf, withStyle } from '../kit.mjs';
-import { off, notched } from '../variants.mjs';
+import { off, notched, farHalf } from '../variants.mjs';
 import { tidy } from '../tidy.mjs';
 import { flatten, distance } from '../ends.mjs';
 
@@ -23,8 +23,8 @@ function battery(g, cells) {
   const { s } = g, my = 3 - s / 2, x0 = 6, y0 = 5 + s + my, y1 = 19 - s - my, w = 2;
   return [
     shell(g.box(1, 5, 20, 14, 3.75), { n: 'body', role: P }),
-    solid(g.rr(20, 10, 3, 4, [0, 1.25, 1.25, 0]), { n: 'nub', role: S }),
-    ...Array.from({ length: cells }, (_, i) => solid(g.rr(x0 + i * 2 * w, y0, w, y1 - y0, 0.9), { n: `c${i}`, role: D, vc: i, on: 'body' }))
+    solid(g.area(20, 10, 3, 4, [0, 1.25, 1.25, 0]), { n: 'nub', role: S }),
+    ...Array.from({ length: cells }, (_, i) => solid(g.area(x0 + i * 2 * w, y0, w, y1 - y0, 0.9), { n: `c${i}`, role: D, vc: i, on: 'body' }))
   ];
 }
 
@@ -132,6 +132,7 @@ export function openBox(d, side) {
 // to a clear space past its upper edge.
 const band = (s) => [-s / 2, s / 2 + gapOf(s)];
 /** The object of a slash variant changed in the line variants only: fix(L, g) returns its layers. */
+const webcamOff = (v) => ({ ...v, draw(g, ctx) { const L = v.draw(g, ctx); return ctx?.variant === 'fill' ? [...L, farHalf(g, 12, 10, Math.max(4 - (g.s - 2) * 0.5, 1.5 * g.s) - g.h, 'head')] : L; } });
 export const lineFix = (icon, fix) => ({ ...icon, draw: (g, ctx) => (ctx?.variant === 'fill' ? icon.draw(g, ctx) : fix(icon.draw(g, ctx), g, ctx)) });
 /**
  * A ring (outer radius R) crossed by the slash, as the arcs the band leaves on its two sides; an arc
@@ -452,7 +453,7 @@ const icons = {
     plan: '主体：天线杆和顶端的发射点；辅助：左右各两道信号弧（与无线网络同一做法）。内弧较短，给天线杆留出间距',
     weights: { [P]: 0.3, [S]: 0.7 },
     draw(g) {
-      const { s, h } = g, cy = 9, Ro = 10.25 - h, Ri = Ro - s - g.clear, ai = 28, ao = 40;
+      const { s, h } = g, cy = 9, tip = g.dr * (1.05 - (s - 2) * 0.4), Ro = 10.25 - h, Ri = (tip + Ro - h) / 2, ai = 28, ao = 40;
       const both = (R, a) => g.arc(12, cy, R, -a, a) + g.arc(12, cy, R, 180 - a, 180 + a);
       return [
         line(g.seg(12, cy, 12, 22 - h), { n: 'mast', role: P }),
@@ -510,23 +511,23 @@ const icons = {
       // is a closed form (its outline grows by h, so no part is thinner than a stroke): the same
       // bolt made smaller, its tips on the case's top and bottom edges, so the band cuts the case
       // square there. On the side where the band leaves the edge at a slant, an arc stroke round
-      // a fillet (radius h) clears the ink's sharp corner.
-      const { h } = g, c = [11, 12], q = pts.map(([x, y]) => [c[0] + (x - c[0]) * 7 / 9, c[1] + (y - c[1]) * 7 / 9]);
+      // a fillet (radius h, less as a style squares the corners) clears the ink's sharp corner.
+      const { h } = g, f = h * (1 - g.square), c = [11, 12], q = pts.map(([x, y]) => [c[0] + (x - c[0]) * 7 / 9, c[1] + (y - c[1]) * 7 / 9]);
       const fillet = (A, B, y, e1) => {
         const L = Math.hypot(B[0] - A[0], B[1] - A[1]), e2 = [(B[0] - A[0]) / L, (B[1] - A[1]) / L];
         // the band's edge: the bolt's edge AB moved out by h + g, away from the bolt's middle
         const nx = e2[1], ny = -e2[0], sg = Math.sign((c[0] - A[0]) * nx + (c[1] - A[1]) * ny) || 1, o = h + g.g;
         const P0 = [A[0] - sg * nx * o, A[1] - sg * ny * o], P = [P0[0] + (e2[0] * (y - P0[1])) / e2[1], y];
         const th = Math.acos(e1[0] * e2[0] + e1[1] * e2[1]), bl = Math.hypot(e1[0] + e2[0], e1[1] + e2[1]);
-        const b = [(e1[0] + e2[0]) / bl, (e1[1] + e2[1]) / bl], dO = h / Math.sin(th / 2), O = [P[0] + b[0] * dO, P[1] + b[1] * dO];
+        const b = [(e1[0] + e2[0]) / bl, (e1[1] + e2[1]) / bl], dO = f / Math.sin(th / 2), O = [P[0] + b[0] * dO, P[1] + b[1] * dO];
         const foot = (e) => { const t = (O[0] - P[0]) * e[0] + (O[1] - P[1]) * e[1], F = [P[0] + e[0] * t, P[1] + e[1] * t], m = Math.hypot(F[0] - O[0], F[1] - O[1]); return [(F[0] - O[0]) / m, (F[1] - O[1]) / m]; };
-        const n1 = foot(e1), n2 = foot(e2), at = (u) => `${n(O[0] + 2 * h * u[0])} ${n(O[1] + 2 * h * u[1])}`;
-        return `M${at(n1)}A${n(2 * h)} ${n(2 * h)} 0 0 ${n1[0] * n2[1] - n1[1] * n2[0] > 0 ? 1 : 0} ${at(n2)}`;
+        const n1 = foot(e1), n2 = foot(e2), at = (u) => `${n(O[0] + (f + h) * u[0])} ${n(O[1] + (f + h) * u[1])}`;
+        return `M${at(n1)}A${n(f + h)} ${n(f + h)} 0 0 ${n1[0] * n2[1] - n1[1] * n2[0] > 0 ? 1 : 0} ${at(n2)}`;
       };
       return [
         ...battery(g, 0),
         shell(g.polygon(q), { n: 'bolt', role: P, occ: true }),
-        line(fillet(q[0], q[1], 5, [-1, 0]) + fillet(q[3], q[4], 19, [1, 0]), { n: 'fillets', role: P, on: 'body' })
+        ...(f > 0.1 ? [line(fillet(q[0], q[1], 5, [-1, 0]) + fillet(q[3], q[4], 19, [1, 0]), { n: 'fillets', role: P, on: 'body' })] : [])
       ];
     },
     fx: { t: 'variable', on: ['bolt'], mode: 'iterative', step: 260 }
@@ -642,8 +643,10 @@ const icons = {
     plan: '主体：屏幕（左下角断开）；辅助：左下角的发射点和两道信号弧（与无线网络同一做法）',
     weights: { [P]: 0.62, [S]: 0.38 },
     draw(g) {
-      const { s, h } = g, ox = 1 + h, oy = 21 - h, r2 = 9, r1 = r2 - s - g.clear, cr = SCR - h;
-      const ye = oy - r2 - h - g.clear - h, xe = ox + r2 + s + g.clear;
+      const { s, h } = g, ox = 1 + h, oy = 21 - h, cr = SCR - h;
+      // one gap all the way out: dot, arc, arc and the ends of the screen's outline
+      const e = Math.max(ox, 1 + 0.75 * g.dr) - ox + 0.75 * g.dr, gap = Math.max(g.clear, Math.min(counterOf(s), (9 - 1.5 * s - e) / 2)), r1 = e + gap + h, r2 = r1 + s + gap;
+      const ye = oy - r2 - h - gap - h, xe = ox + r2 + s + gap;
       return [
         line(g.bent([[ox, ye], [ox, 3 + h, g.arcOf(cr)], [23 - h, 3 + h, g.arcOf(cr)], [23 - h, 21 - h, g.arcOf(cr)], [xe, 21 - h]]), { n: 'screen', role: P }),
         // the dot is wider than the stroke: it moves in from the corner to stay on the key shape
@@ -1440,7 +1443,7 @@ const icons = {
         shell(g.ring(12, cy, R), { n: 'ring', role: P }),
         // fill: the ring keeps a band one and a bit strokes wide, and the phone sits in the hole
         shell(g.ring(12, cy, R - 1.25 * s), { n: 'hole', role: D, on: 'ring', only: 'fill' }),
-        solid(g.rr(10, 7, 4, 6, 1.5), { n: 'phone', role: D }),
+        solid(g.area(10, 7, 4, 6, 1.5), { n: 'phone', role: D }),
         line(rays, { n: 'rays', role: D, ghost: true })
       ];
     },
@@ -1516,10 +1519,11 @@ export default {
   'printer-check': { ...tidy(notched(sheetClear(badge(PRINTER_B, 'check', { label: '打印完成' })))), fx: { t: 'draw', on: ['badge'] } },
   // the antenna's left leg runs along the slash's band: only the right leg is drawn
   // a slightly rounder bottom-right corner keeps the slash's band from leaving a speck of the screen
-  'tv-off': tidy(off({ ...slash({ ...named('tv'), draw: (g, ctx) => icons.tv.draw(g, ctx).map((l) => (l.n === 'antenna' ? { ...l, d: g.seg(12, 7 + g.h, 16, 2 + g.h) } : l.n === 'screen' ? { ...l, d: g.box(1, 7, 22, 15, 4) } : l)) }, { label: '电视关闭' }), allow: SLASH_CUT }, 'tv', { t: 'keys', on: ['screen'], o: [12, 14.5], sy: [0.86], ms: 240 })),
+  'tv-off': tidy(off({ ...slash({ ...named('tv'), fillCut: [0, -2], draw: (g, ctx) => icons.tv.draw(g, ctx).map((l) => (l.n === 'antenna' ? { ...l, d: g.seg(12, 7 + g.h, 16, 2 + g.h) } : l.n === 'screen' ? { ...l, d: g.box(1, 7, 22, 15, 4) } : l)) }, { label: '电视关闭' }), allow: SLASH_CUT }, 'tv', { t: 'keys', on: ['screen'], o: [12, 14.5], sy: [0.86], ms: 240 })),
   // the slash crosses the lens near its middle: in the line variants the lens keeps one size, so
   // the band leaves a real arc of it on either side at every weight
-  'webcam-off': off({ ...slash(lineFix(named('webcam'), (L, g) => L.map((l) => (l.n === 'lens' ? { ...l, d: g.ring(12, 10, 3.5 + g.h) } : l))), { label: '摄像头关闭' }), allow: SLASH_CUT }, 'webcam', { t: 'keys', on: ['lens'], o: [12, 10], s: [0.55], ms: 260 }),
+  // (in the fill the far half of the dot in the lens goes with it)
+  'webcam-off': off({ ...slash(webcamOff(lineFix(named('webcam'), (L, g) => L.map((l) => (l.n === 'lens' ? { ...l, d: g.ring(12, 10, 3.5 + g.h) } : l)))), { label: '摄像头关闭' }), allow: SLASH_CUT }, 'webcam', { t: 'keys', on: ['lens', 'far'], o: [12, 10], s: [0.55], ms: 260 }),
   'printer-x': { ...tidy(notched(sheetClear(badge(PRINTER_B, 'x', { label: '打印失败' })))), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
   // only the top of the left prong would stand above the slash's band: it is left out
   unplug: off({ ...slash({ ...named('plug'), draw: (g, ctx) => icons.plug.draw(g, ctx).map((l) => (l.n === 'prongs' ? { ...l, d: g.seg(15, 1 + g.h, 15, 8 + g.h) } : l)) }, { label: '断开电源' }), allow: SLASH_CUT }, 'plug', { t: 'keys', on: ['prongs'], y: [1.5], ms: 260 }),

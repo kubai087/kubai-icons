@@ -122,6 +122,10 @@ export function lessDisc(d, cx, cy, r, main = false) {
   return `${path}A${n(r)} ${n(r)} 0 ${span > Math.PI ? 1 : 0} ${sweep} ${pt(pe)}Z`;
 }
 
+// A slash through the middle of a ring knocked out of a filled part (an iris, a lens): its clear
+// band would leave a scrap of the dot inside the ring on the far side. That half of the dot is
+// knocked out with the ring; r is the ring's radius (centre line), on the part it is cut from.
+export const farHalf = (g, cx, cy, r, on) => { const k = r * Math.SQRT1_2; return { k: 'solid', n: 'far', role: 'detail', on, only: 'fill', d: `M${n(cx - k)} ${n(cy - k)}A${n(r)} ${n(r)} 0 0 1 ${n(cx + k)} ${n(cy + k)}Z` }; };
 // A badge in the fill variant. Its round notch crosses the body's edges at a shallow angle and
 // would leave thin wedges of ink there (GUIDE.md §4.1): the shells it cuts are clipped by it
 // (lessDisc), so each cut edge ends in a round tip. fit(L, g, notch) then places the details

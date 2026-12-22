@@ -159,7 +159,7 @@ function adLetters(g, fill) {
   // of ink between the legs below where the crossbar would be, more than a stroke wide
   const xl = a - h, xr = bb + h, top = t - h, bot = u + h, m = (xl + xr) / 2, wn = 0.8 * s + 0.2, yn = bot - 0.3 * (bot - top);
   const A = g.polygon([[xl, bot], [m, top], [xr, bot], [m + wn / 2, bot], [m + wn / 2, yn], [m - wn / 2, yn], [m - wn / 2, bot]], [0.5, 0.8, 0.5, 0, 0, 0, 0]);
-  return { A, D: g.rr(d, t, rc + rx, Hh, [rc, rx, rx, rc]) };
+  return { A, D: g.rr(d, t, rc + rx, Hh, [rc, g.form(rx), g.form(rx), rc]) };
 }
 // The shopping cart and the shopping bag of icons.mjs, as bases for the variants drawn here
 // (icons.mjs keeps the icons themselves).

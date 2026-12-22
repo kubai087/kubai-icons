@@ -30,4 +30,12 @@ From a CDN, with no build step:
 
 Options: `size`, `color` (defaults to currentColor), `variant` (`'color'` or `'soft'`), `badgeColor` (any colour or `'semantic'`; badges are black and white by default), `title`, `trigger` (`'hover'`, `'parent'`, `'auto'` or `'none'`; `'auto'` plays from the closest button, link, tab, menu item, switch, listbox option or `[data-kubai-trigger]` and leaves state glyphs and icons inside `[data-kubai-still]` still, see `triggerHost`). Line icons also take `strokeWidth` (any width above 0, default 2) and `variant` (`'outline'`, `'line-duo'`, `'fill'` or `'solid-tint'`); on the web component, `icon-style="line"` and `stroke-width`.
 
+### Line icons from round to sharp
+
+```bash
+npx kubai-icons@latest style 50
+```
+
+Run in a project that uses the line icons (React, Vue, Svelte, Solid or plain JavaScript), this redraws them in another style: 0 is round, as they come, and 100 is sharp; `round`, `neutral`, `crisp` and `sharp` work too. `--corners`, `--curves`, `--spacing` (0 to 100) and `--ends round|flat` set the parts of a style one by one. The icons in use are written to `src/kubai-line` and the imports are pointed at it; names and props stay the same. Run it again without a value after importing more line icons, and with `round` to go back. See the styles at [icons.kubai.design](https://icons.kubai.design/icons/?style=line).
+
 [Documentation](https://icons.kubai.design/docs/javascript/) · MIT License

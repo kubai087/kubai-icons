@@ -843,7 +843,7 @@ Object.assign(set, {
     plan: '主体：机舱（圆角矩形）；辅助：顶上的旋翼和桅杆、向右的尾梁和尾桨、下面的起落架',
     weights: { [P]: 0.42, [S]: 0.58 },
     draw(g) {
-      const { h } = g, cabin = g.box(3, 8, 14, 10, 4.5);
+      const { h } = g, cabin = g.box(3, 8, 14, 10, g.form(4.5));
       return [
         line(g.span(1, 3, 19, 3) + g.seg(10, 3, 10, 8 + h), { n: 'rotor', role: S }),
         line(g.seg(17 - h, 13, 23 - h, 13) + g.seg(23 - h, 9.5, 23 - h, 16.5) + g.seg(7, lowAt(cabin, 7), 7, 21) + g.seg(13, lowAt(cabin, 13), 13, 21) + g.span(3, 21, 17, 21), { n: 'frame', role: S }),
