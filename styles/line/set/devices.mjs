@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // devices: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: tablet laptop desktop monitor tv watch keyboard mouse printer scanner server hard-drive cpu usb router bluetooth signal antenna nfc battery-medium battery-low battery-empty battery-charging plug save webcam game-console gamepad earbuds cast scan-qr
-import { n, P, S, D, cup, toEnds, arch, heart, pin, cloud, cloudAt, CLOUD, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
+import { n, P, S, D, cup, toEnds, arch, heart, pin, cloud, cloudAt, CLOUD, hill, flagCloth, star, gear, speaker, shell, line, solid, relief } from '../parts.mjs';
 import { slash, badge, keyBox, circ, gapOf, counterOf, withStyle } from '../kit.mjs';
 import { off, notched, farHalf } from '../variants.mjs';
 import { tidy } from '../tidy.mjs';
@@ -512,7 +512,7 @@ const icons = {
       // bolt made smaller, its tips on the case's top and bottom edges, so the band cuts the case
       // square there. On the side where the band leaves the edge at a slant, an arc stroke round
       // a fillet (radius h, less as a style squares the corners) clears the ink's sharp corner.
-      const { h } = g, f = h * (1 - g.square), c = [11, 12], q = pts.map(([x, y]) => [c[0] + (x - c[0]) * 7 / 9, c[1] + (y - c[1]) * 7 / 9]);
+      const { h } = g, f = h * relief(g), c = [11, 12], q = pts.map(([x, y]) => [c[0] + (x - c[0]) * 7 / 9, c[1] + (y - c[1]) * 7 / 9]);
       const fillet = (A, B, y, e1) => {
         const L = Math.hypot(B[0] - A[0], B[1] - A[1]), e2 = [(B[0] - A[0]) / L, (B[1] - A[1]) / L];
         // the band's edge: the bolt's edge AB moved out by h + g, away from the bolt's middle

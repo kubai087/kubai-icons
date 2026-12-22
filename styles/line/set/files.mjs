@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // files: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: file folder-open folders files archive clipboard clipboard-check file-image file-audio file-video file-code file-spreadsheet file-archive file-chart notebook newspaper sticky-note cloud-upload certificate scroll
-import { n, P, S, D, cup, arch, heart, pin, cloud, cloudAt, cloudPuffs, gapAngle, CLOUD, hill, flagCloth, star, gear, speaker, flatHead, clipCut, shell, line, solid, geo, lockMark, LOCK_REACH, smallGear } from '../parts.mjs';
+import { n, P, S, D, cup, arch, heart, pin, cloud, cloudAt, cloudPuffs, gapAngle, CLOUD, hill, flagCloth, star, gear, speaker, flatHead, clipCut, shell, line, solid, geo, lockMark, LOCK_REACH, smallGear, relief } from '../parts.mjs';
 import { badge, keyBox, counterOf, slash } from '../kit.mjs';
 import { notched, off } from '../variants.mjs';
 import { tidied } from '../tidy.mjs';
@@ -65,7 +65,7 @@ function fillBase(g, d, marks) {
   const num = d.match(/-?\d*\.?\d+(?:e-?\d+)?/g).map(Number), [sx, sy] = num.slice(0, 2), [ex, ey] = num.slice(-2);
   const pts = [];
   for (const l of marks) {
-    const reach = (l.k === 'solid' ? 0 : g.h) + (g.style?.cap === 'flat' ? 0.5 * g.g : g.g + 0.05) + g.h;
+    const reach = (l.k === 'solid' ? 0 : g.h) + (g.style?.cap === 'flat' ? 0.8 * g.g : g.g + 0.05) + g.h;
     for (const P of flatten(l.d)) for (let i = 1; i < P.length; i++) {
       const [ax, ay] = P[i - 1], [bx, by] = P[i], m = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / 0.1));
       for (let j = 0; j <= m; j++) pts.push([ax + ((bx - ax) * j) / m, ay + ((by - ay) * j) / m, reach]);
@@ -464,7 +464,7 @@ function board(g, ctx, dx = 0) {
 // (a style that squares the paper's corner takes the notches back with it)
 const CORNER = 3, PAPER = [23, 18];
 function sealCut(g, cx, cy, Rb, c0 = CORNER) {
-  const c = c0 * (1 - g.square), r = 0.5 * g.s * (1 - g.square);
+  const c = c0 * relief(g), r = 0.5 * g.s * relief(g);
   const [pr, pb] = PAPER, dy = pb - cy, dx = Math.sqrt(Math.max(0, Rb * Rb - dy * dy));
   let right = [cx + dx, pb];
   if (right[0] > pr - c) {

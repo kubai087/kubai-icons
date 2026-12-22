@@ -345,7 +345,7 @@ const F = {
     draw(g) {
       const { h } = g;
       return [
-        line(`M8 8V7.5A3 3 0 0 1 14 7.5V8` + g.seg(11, 4.5, 11, 2 + h), { n: 'lid', role: S }),
+        line(`M8 ${n(8 + h)}V7.5A3 3 0 0 1 14 7.5V${n(8 + h)}` + g.seg(11, 4.5, 11, 2 + h), { n: 'lid', role: S }),
         line(g.seg(4 + h, 14, 2.5 + h * 0.5, 10), { n: 'spout', role: S }),
         line(g.bent([[18 - h, 11], [22 - h, 11, g.arcOf(g.round(2.5))], [22 - h, 18, g.arcOf(g.round(2.5))], [18 - h, 18]]), { n: 'handle', role: S }),
         shell(g.box(4, 8, 14, 14, [4.5, 4.5, 5, 5]), { n: 'body', role: P })

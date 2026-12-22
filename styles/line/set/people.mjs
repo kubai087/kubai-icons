@@ -58,7 +58,7 @@ const COG = {
     const m = geo(g.s / COG_K), at = (o) => xform(smallGear(m, 12, 12, o), COG_K, x, y);
     return [solid(at(), { edge: at({ R: 6.25 - m.h, root: 4.75 - m.h }) })];
   },
-  reach: () => 5
+  reach: () => 4.85
 };
 const STAR = small(0.43, 4.4, (g) => star(g));
 // A place near (x, y) for a shape drawn at k: moved so its outline's left and top outer edges

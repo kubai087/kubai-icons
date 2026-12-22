@@ -232,7 +232,7 @@ export function flatHead(g, layers, [a, t, b], arrow = 'arrow', head = 'head') {
 // notch where they cross (centred on the crossing, read on a circle of radius 4.25) meets both
 // edges square instead. A style that squares the corners takes the notches back with them.
 export function clipCut(g, x0, x1, yb) {
-  const w = g.g, xl = x0 - w, xr = x1 + w, R = 4.25 * (1 - g.square), off = Math.max(0, x0 - 5 + R - xl), r = 0.5 * g.s * (1 - g.square);
+  const w = g.g, xl = x0 - w, xr = x1 + w, R = 4.25 * relief(g), off = Math.max(0, x0 - 5 + R - xl), r = 0.5 * g.s * relief(g);
   const yc = 3 + R - Math.sqrt(Math.max(0, R * R - off * off));
   return g.area(xl, 0, xr - xl, yb + w, [0, 0, 2 + w, 2 + w]) + (r > 0.1 ? g.circ(xl, yc, r) + g.circ(xr, yc, r) : '');
 }
@@ -254,6 +254,11 @@ export function gear(g, { R = 11, root = 8.35, top = 1.9, base = 3.25 } = {}) {
   }
   return g.polygon(pts, rad);
 }
+/**
+ * How much of the rounding where a clear band meets an edge a style keeps: all of it up to crisp
+ * (a smaller one leaves thin strips beside round bands), then less and less, none with square corners.
+ */
+export const relief = (g) => Math.min(1, (1 - g.square) / 0.6);
 // Speaker: a box and its cone, x 1..10.
 // Speaker: a box and a cone, 9 wide. The cone's tips are sharp and rounded, so their corners are
 // drawn out past 3..21 by what the rounding takes back, and the ink reaches 3..21.

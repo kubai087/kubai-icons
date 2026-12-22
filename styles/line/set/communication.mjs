@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // communication: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: mail-open mails message-circle messages messages-square bell-ring phone phone-call video-call headset megaphone at-sign hash reply rss voicemail dial-pad contact-book podcast radio-tower
-import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, flatHead, shell, line, solid, lockMark, LOCK_REACH } from '../parts.mjs';
+import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, flatHead, shell, line, solid, lockMark, LOCK_REACH, relief } from '../parts.mjs';
 import { keyBox, gapOf, circ, slash, counterOf } from '../kit.mjs';
 import { off, offFill, notched } from '../variants.mjs';
 import { fitEnds, flatten, distance } from '../ends.mjs';
@@ -506,7 +506,7 @@ const SET = {
       // so a round notch (half a stroke) where each crosses meets both edges square. The
       // corners are read as circles of radius 3.75.
       // A style that squares the corners takes the notches back with them.
-      const R = 3.75 * (1 - g.square), xe = r + h, off = Math.max(0, 6 + R - (cx - xe)), ye = 23 - R + Math.sqrt(Math.max(0, R * R - off * off)), rn = g.h * (1 - g.square);
+      const R = 3.75 * relief(g), xe = r + h, off = Math.max(0, 6 + R - (cx - xe)), ye = 23 - R + Math.sqrt(Math.max(0, R * R - off * off)), rn = g.h * relief(g);
       const notch = solid(g.circ(cx - xe, ye, rn) + g.circ(cx + xe, ye, rn), { n: 'notch', role: D, on: 'cover', part: 'body' });
       return [cover(g), rings(g), shell(g.ring(cx, 9.25, 3), { n: 'head', role: D, on: 'cover' }), body, ...(ctx?.variant === 'fill' && rn > 0.1 ? [notch] : [])];
     },

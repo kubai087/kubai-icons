@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // health: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: first-aid hospital-cross pill pills heart-pulse stethoscope syringe bandage virus brain tooth ambulance
-import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
+import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid, relief } from '../parts.mjs';
 import { enclose, slash } from '../kit.mjs';
 import { off } from '../variants.mjs';
 import { fitEnds, flatten } from '../ends.mjs';
@@ -124,7 +124,7 @@ function fillets(g, pts) {
     // takes what room there is, ending short of the arm's other end
     const p = [vx + (b[0] * h) / Math.sin(th / 2), vy + (b[1] * h) / Math.sin(th / 2)], back = h / Math.tan(th / 2);
     const room = Math.min(Math.hypot(ax - vx, ay - vy), Math.hypot(bx - vx, by - vy)) - back - 0.1;
-    const t = Math.min(h / Math.tan(th / 2), room) * (1 - g.square), r = t * Math.tan(th / 2);
+    const t = Math.min(h / Math.tan(th / 2), room) * relief(g), r = t * Math.tan(th / 2);
     if (t <= 0.05) continue;
     const t1 = [p[0] + u[0] * t, p[1] + u[1] * t], t2 = [p[0] + w[0] * t, p[1] + w[1] * t];
     // from the vertex (inside the stroke, so the two knock-outs overlap) out to the inner edges,
@@ -519,7 +519,7 @@ Object.assign(set, {
       // (square, a rib whose turned end would not reach out of its own stroke is a plain bar)
       // the bones keep their clear space from the film's inner edge at every weight
       const { s } = g, e = Math.max(0, s - 2), r = 1.5 - e, y0 = 7 + e, y1 = 12 + e;
-      const rib = (y, sg) => (g.square === 1 && r < g.h + 0.3 ? g.pl([[12, y], [12 + sg * 4.5, y]]) : g.bent([[12, y], [12 + sg * 4.5, y, g.arcOf(g.round(r))], [12 + sg * 4.5, y + r]]));
+      const rib = (y, sg) => (r < g.h + (g.square === 1 ? 0.3 : 0) && g.square >= 0.3 ? g.pl([[12, y], [12 + sg * 4.5, y]]) : g.bent([[12, y], [12 + sg * 4.5, y, g.arcOf(g.round(r))], [12 + sg * 4.5, y + r]]));
       return [
         shell(g.box(2, 2, 20, 20, 5), { n: 'film', role: P }),
         line(g.seg(12, y0, 12, 24 - y0), { n: 'spine', role: D, on: 'film' }),
