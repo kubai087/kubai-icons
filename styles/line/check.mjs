@@ -32,12 +32,17 @@
 //              quarters of a stroke (at any checked stroke): it should stay inside with a rim of
 //              one stroke, or run out through the edge (ends: 'in' / 'out', GUIDE.md §4.1)
 //
-//   node check.mjs [--only a,b] [--changed]
+//   node check.mjs [--only a,b] [--changed] [--style name]
 //   --changed checks only the icons that are not as they last passed (passed.mjs); each run
 //   remembers the icons it found nothing wrong with in check-out/passed.json
+//   --style draws the set in a style of styles.mjs (round is the set as designed), writes to
+//   check-out/style-<name>/ and leaves passed.json alone. It adds two checks:
+//     hand     a rounded corner drawn by hand, which no style can change (bends.mjs)
+//     tint     in solid-tint, the straight line that closes an open shell's fill shows (tint.mjs)
+//   style-check.mjs runs it for several styles and compares them with round.
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { render, layersOf, WEIGHTS, STROKES, keyBox, clearOf, counterOf, LOOK, ROLE_NAME } from './kit.mjs';
 import { ALL } from './icons.mjs';
@@ -49,9 +54,22 @@ import { pokes, strays } from './poke.mjs';
 import { heads, TURN } from './arrow.mjs';
 import { screenshot, evaluate } from './chrome.mjs';
 import { changed, record } from './passed.mjs';
+import { STYLES } from './styles.mjs';
+import { handCorners } from './bends.mjs';
+import { tintLeaks } from './tint.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
+// --style: run again with LINE_STYLE set, so this script, the ones it starts and the modules they
+// load all draw in that style (smooth.mjs reads it when it loads)
+const style = args.includes('--style') ? args[args.indexOf('--style') + 1] : null;
+if (style && !(style in STYLES)) throw new Error(`No style named ${style} in styles.mjs.`);
+if (style && args.includes('--changed')) throw new Error('--changed compares with the set as designed; leave it out with --style.');
+if (style && process.env.LINE_STYLE !== style) {
+  const outArgs = args.includes('--out') ? [] : ['--out', path.join(here, 'check-out', `style-${style}`)];
+  const run = spawnSync('node', [fileURLToPath(import.meta.url), ...args, ...outArgs], { stdio: 'inherit', env: { ...process.env, LINE_STYLE: style } });
+  process.exit(run.status ?? 1);
+}
 // --out dir writes everything there instead of check-out/, so several checks can run at once
 const out = args.includes('--out') ? path.resolve(args[args.indexOf('--out') + 1]) : path.join(here, 'check-out');
 fs.mkdirSync(out, { recursive: true });
@@ -252,6 +270,27 @@ for (const f of slivers(names, STROKES)) {
   find.push(`- \`${f.n}\` s${f.s}/fill **sliver**: 镂空留下细边或残片，面积 ${f.area}，位置 ${f.at.join(', ')}`);
 }
 
+// checks of a style (--style)
+if (style) {
+  // corners no style can reach (bends.mjs), at the regular stroke
+  for (const n of names) {
+    if ((ALL[n].allow || {}).hand) continue;
+    const marks = handCorners(ALL[n], 2);
+    if (!marks.length) continue;
+    const from = [...new Set(marks.flatMap((m) => [...m.from]))].map((f) => ({ outline: '线性', fill: '面性', tint: '面性填充' })[f]).join('、');
+    const radii = [...new Set(marks.map((m) => m.r))].sort((a, b) => a - b).join(', ');
+    find.push(`- \`${n}\` regular **hand**: ${marks.length} 处手写圆角（${from}），风格改不到；半径 ${radii}，位置 ${marks[0].at.join(', ')}`);
+  }
+  // the closing line of an open shell's tint (tint.mjs)
+  for (const n of names) {
+    if ((ALL[n].allow || {}).tint) continue;
+    for (const s of STROKES) {
+      const f = tintLeaks(ALL[n], s);
+      if (f.length) { const w = f.reduce((a, b) => (b.share > a.share ? b : a)); find.push(`- \`${n}\` s${s}/solid-tint **tint**: ${w.a} 的填充闭合线露出 ${Math.round(w.share * 100)}%，位置 ${w.at.join(', ')}`); break; }
+    }
+  }
+}
+
 // motion: filmstrips and reach
 // The filmstrip page measures only the icons asked for, at most FRAME_PAGE at a time: one page of
 // a full set would be taller than Chrome can capture (frames-1.png, frames-2.png ... then).
@@ -260,7 +299,7 @@ const moving = names.filter((n) => ALL[n].fx);
 const framePages = Array.from({ length: Math.max(1, Math.ceil(moving.length / FRAME_PAGE)) }, (_, i) => moving.slice(i * FRAME_PAGE, (i + 1) * FRAME_PAGE));
 const framesPage = fs.readFileSync(path.join(out, 'frames.html'), 'utf8');
 framePages.forEach((list, i) => {
-  const html = `<script>globalThis.FRAMES_ONLY = ${JSON.stringify(list.join(','))};</script>` + framesPage;
+  const html = `<script>globalThis.FRAMES_ONLY = ${JSON.stringify(list.join(','))};${style ? `globalThis.LINE_STYLE = ${JSON.stringify(style)};` : ''}</script>` + framesPage;
   const { reach, poke } = evaluate(html);
   for (const r of reach) if (names.includes(r.name) && !(ALL[r.name].allow || {}).reach) find.push(`- \`${r.name}\` **reach**: 动效中超出画布 ${r.out}`);
   // a frame pushes a line end through another stroke (GUIDE.md §3.1)
@@ -271,9 +310,9 @@ framePages.forEach((list, i) => {
   screenshot(drawn, path.join(out, file), { width: 800, height: 24 + list.length * 55 * 1.4 });
 });
 
-fs.writeFileSync(path.join(out, 'findings.md'), `# Findings\n\n${find.length ? find.join('\n') : '无'}\n\n## 权重（预设 / 实测，%）\n\n| 图标 | 主体 | 辅助 | 细节 |\n| --- | --- | --- | --- |\n${weightsTable.join('\n')}\n`);
+fs.writeFileSync(path.join(out, 'findings.md'), `# Findings${style ? ` (${style})` : ''}\n\n${find.length ? find.join('\n') : '无'}\n\n## 权重（预设 / 实测，%）\n\n| 图标 | 主体 | 辅助 | 细节 |\n| --- | --- | --- | --- |\n${weightsTable.join('\n')}\n`);
 console.log(find.length ? find.join('\n') : 'Findings: 无');
-// remember what passed, so the next --changed run skips it
-record(ALL, names, new Set(find.map((f) => (f.match(/`([^`\s]+)/) || [])[1]).filter(Boolean)));
+// remember what passed, so the next --changed run skips it (the set as designed only)
+if (!style) record(ALL, names, new Set(find.map((f) => (f.match(/`([^`\s]+)/) || [])[1]).filter(Boolean)));
 // CI fails while any finding is left.
 if (find.length) process.exitCode = 1;

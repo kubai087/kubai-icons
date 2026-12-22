@@ -14,11 +14,12 @@
 // Corner smoothing is smooth.mjs, the same as the two-tone style's. Every icon is a function of the stroke
 // width s, so every weight is drawn, not scaled: outlines are placed by their OUTER edge and keep
 // their size, strokes grow inward.
-import { rr, circ, polygon, rot } from './smooth.mjs';
+import { rr, circ, polygon, rot, activeStyle, withStyle, tapCorners } from './smooth.mjs';
 import { fitEnds, parse, flatten, distance, inside } from './ends.mjs';
 import { EFFECTS } from './motion.mjs';
+import { tidy } from './tidy.mjs';
 
-export { rr, circ, polygon, rot };
+export { rr, circ, polygon, rot, activeStyle, withStyle, tapCorners };
 
 const n = (v) => +(+v).toFixed(3);
 export const SIZE = 24;
@@ -39,16 +40,22 @@ export const STROKE = { min: 0.5, max: 3, step: 0.25 };
 export const CHECKED = { min: 1.5, max: 2.5 };
 export const STROKES = Array.from({ length: Math.round((CHECKED.max - CHECKED.min) / STROKE.step) + 1 }, (_, i) => +(CHECKED.min + i * STROKE.step).toFixed(3));
 // The clear band cut round a part that crosses another (a slash, a badge, a front object).
-export const gapOf = (s) => n(0.5 * s + 0.75);
+// How strokes meet at a point, in the active style: round, or a miter that turns to a bevel at
+// corners sharper than 60 degrees (a miter limit of 2). Clear bands and masks follow it, so a
+// cut has the same corner as the strokes.
+const joinAttr = () => (activeStyle()?.join === 'miter' ? 'stroke-linejoin="miter" stroke-miterlimit="2"' : 'stroke-linejoin="round"');
+// The spacing below follows the active style's space (styles.mjs) when it sets one.
+const space = () => activeStyle()?.space ?? {};
+export const gapOf = (s) => { const [k, c] = space().gap ?? [0.5, 0.75]; return n(k * s + c); };
 // A solid dot grows with the weight, the way a full stop does.
-export const dotOf = (s) => n(0.8 * s);
+export const dotOf = (s) => n((space().dot ?? 0.8) * s);
 // The least clear space between two separate parts (check.mjs, clear): Lucide and Tabler keep
 // one stroke (2); here 1.5 up to regular and 1.25 for the heavier weights, where strokes take
 // the room.
-export const clearOf = (s) => (s <= 2 ? 1.5 : 1.25);
+export const clearOf = (s) => { const [thin, bold] = space().clear ?? [1.5, 1.25]; return s <= 2 ? thin : bold; };
 // A detail inside the outline it sits on (text lines, dots, hands, a mark in a lens) keeps half a
 // unit more, so the inside of the icon stays open (GUIDE.md §1.2.1).
-export const counterOf = (s) => clearOf(s) + 0.5;
+export const counterOf = (s) => clearOf(s) + (space().counter ?? 0.5);
 // How large an icon must look at the regular weight (GUIDE.md §1.2.1): the square root of its
 // ink's convex hull at least min; a long object (fit) keeps its short side at least this share
 // of the long one (portrait: width / height for fit 'y', landscape: height / width for fit 'x').
@@ -96,6 +103,8 @@ export function geo(s) {
   const at = (cx, cy, r, a) => pt(cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180));
   return {
     s, h, g: gapOf(s), dr: dotOf(s), clear: clearOf(s),
+    /** The style being drawn (styles.mjs), null as designed: an icon may draw a part its own way in it. */
+    style: activeStyle(),
     /** Rounded rectangle whose outer edge is x, y, w, hh with corner c (or [tl, tr, br, bl]). */
     box: (x, y, w, hh, c = 0) => rr(x + h, y + h, w - s, hh - s, less(c)),
     /** A filled rounded rectangle exactly as given (solid parts). */
@@ -402,7 +411,7 @@ export function clipMask([, k, d], m, s, tag, open = '') {
   const t = m.tf ? ` transform="${m.tf}"` : '';
   if (k === 'strip') return tag(`<path d="${d}" fill="#000"${t}/>`) + open;
   const keep = k === 'in' ? m.d : k === 'out' ? `M-12 -12H36V36H-12Z${m.d}` : d;
-  return tag(`<path d="${m.d}" fill="none" stroke="#000" stroke-width="${n((2 * s + 0.5) / (m.sc ?? 1))}" stroke-linecap="round" stroke-linejoin="round"${t}/>`)
+  return tag(`<path d="${m.d}" fill="none" stroke="#000" stroke-width="${n((2 * s + 0.5) / (m.sc ?? 1))}" stroke-linecap="round" ${joinAttr()}${t}/>`)
     + tag(`<path d="${keep}" fill="#fff" fill-rule="evenodd"${t}/>`) + open;
 }
 /** A colour mixed toward the background: hex by arithmetic, anything else with color-mix(). */
@@ -537,9 +546,23 @@ function sampleOf(d) {
   return pts;
 }
 
-/** The layers of an icon at stroke width s in one variant. */
-export function layersOf(icon, s, variant = 'outline') {
-  let L = icon.draw(geo(s), { variant }).filter((l) => !l.only || l.only === variant);
+/** The layers of an icon at stroke width s in one variant, in a style (styles.mjs) or as designed. */
+export function layersOf(icon, s, variant = 'outline', style) {
+  if (style !== undefined && style !== activeStyle()) return withStyle(style, () => layersOf(icon, s, variant));
+  // A style that changes corners moves where a cut meets them: a part behind cut just past its
+  // corner, round as designed, keeps a short stub of the next side once the corner is square.
+  // tidy() takes such stubs back to the corner, in every icon the style draws.
+  // A shell tidied open keeps its whole outline as whole, for the solid-tint to fill: the cuts in
+  // front still mask the fill, and an open path would fill as if closed by a straight line.
+  let L;
+  if (activeStyle()?.corner) {
+    const g = geo(s), raw = icon.draw(g, { variant }), same = (a, b) => a.k === b.k && a.n === b.n && a.part === b.part && a.role === b.role;
+    L = tidy(icon).draw(g, { variant }).map((l) => {
+      const r = l.k === 'shell' && raw.find((x) => same(x, l));
+      return r && r.d !== l.d ? { ...l, whole: r.d } : l;
+    });
+  } else L = icon.draw(geo(s), { variant });
+  L = L.filter((l) => !l.only || l.only === variant);
   // Badges in a corner notch (GUIDE.md §4.4): in the line variants every stroke the notch reaches
   // is cut back to a clean end instead of being masked, so no stub of a rounded corner is left;
   // the closed shapes stay as they are for the fill variant and the tint.
@@ -592,8 +615,10 @@ export function layersOf(icon, s, variant = 'outline') {
  *   vc         variable value 0..1: parts whose vc index is past it are dimmed
  *   motion     true: tag layers with data-l (name or index) for motion.mjs
  *   cuts       false: no knock-outs or clear bands at all (sliver.mjs compares against it)
+ *   style      a style from styles.mjs; null or left out draws the set as designed
  */
 export function render(icon, o = {}) {
+  if (o.style !== undefined && o.style !== activeStyle()) return withStyle(o.style, () => render(icon, { ...o, style: undefined }));
   const { weight = 'regular', variant = 'outline', mode = 'monochrome', color = 'currentColor', colors = PALETTES.brand,
     size = 24, id = 'i', motion = false, vc = null, title, roleColors, tones = {}, cuts: cutting = true } = o;
   const s = o.s ?? WEIGHTS[weight];
@@ -630,10 +655,10 @@ export function render(icon, o = {}) {
     const t = l.tf ? ` transform="${l.tf}"` : '';
     // a layer drawn scaled by sc (enclose) keeps the same on-screen stroke: widen it by 1/sc
     const sw = n((s + extra) / (l.sc ?? 1)), cap = l.cap === 'butt' && !extra ? 'butt' : 'round';
-    if (!filled) return `<path d="${l.d}" fill="none" stroke="${ink}" stroke-width="${sw}" stroke-linecap="${cap}" stroke-linejoin="round"${pathLen}${t}/>`;
+    if (!filled) return `<path d="${l.d}" fill="none" stroke="${ink}" stroke-width="${sw}" stroke-linecap="${cap}" ${joinAttr()}${pathLen}${t}/>`;
     if (l.k === 'solid' && !extra) return `<path d="${l.d}" fill="${ink}"${t}/>`;
     const w = l.k === 'solid' ? n(extra / (l.sc ?? 1)) : sw;
-    return `<path d="${l.d}" fill="${ink}" stroke="${ink}" stroke-width="${w}" stroke-linejoin="round"${pathLen}${t}/>`;
+    return `<path d="${l.d}" fill="${ink}" stroke="${ink}" stroke-width="${w}" ${joinAttr()}${pathLen}${t}/>`;
   };
   // A mask piece moves with the layer it comes from: wrap it in a group tagged like that layer.
   const tagged = (l, svg) => (motion ? `<g data-l="${l.key}"${l.ghost ? ' opacity="0"' : ''}>${svg}</g>` : svg);
@@ -676,7 +701,7 @@ export function render(icon, o = {}) {
     if (tinted.has(l) && !(l.ghost && !motion)) {
       const holes = L.filter((m, j) => j > i && m.on === l.n && m.k !== 'line').map((m) => tagged(m, shape(m, '#000', 0, true)));
       const t = l.tf ? ` transform="${l.tf}"` : '';
-      let tint = `<path d="${l.d}" fill="${tintInk(l)}"${a * tintA !== 1 ? ` opacity="${n(a * tintA)}"` : ''}${t}/>`;
+      let tint = `<path d="${l.whole ?? l.d}" fill="${tintInk(l)}"${a * tintA !== 1 ? ` opacity="${n(a * tintA)}"` : ''}${t}/>`;
       if (motion) tint = `<g data-l="${l.key}"${l.ghost ? ' opacity="0"' : ''}>${tint}</g>`;
       if (cuts.length || holes.length) {
         defs.push(`<mask id="${id}-t${i}" ${box}${cuts.join('')}${holes.join('')}</mask>`);
