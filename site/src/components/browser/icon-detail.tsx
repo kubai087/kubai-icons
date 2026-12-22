@@ -10,12 +10,12 @@ import { HoverIcon, IconImage, prefetchIcon } from "@/components/kit/icon-image"
 import { LineIcon } from "@/components/kit/line-icon";
 import { lineStill } from "kubai-icons";
 import { useLineSettings } from "@/lib/line-settings";
-import { IconWait } from "@/components/kit/skeleton";
+import { IconWait, NameWait } from "@/components/kit/skeleton";
 import { Segmented } from "@/components/kit/segmented";
 import { Glide } from "@/components/kit/glide";
 import { quietLink, tile } from "@/components/kit/styles";
 import { toggleSaved, useSaved } from "@/lib/collection";
-import { FACETS, loadKeywords, localBadgeName, goName, pascal, swiftCase, type IconMeta, type Category, type Keywords } from "@/lib/icons";
+import { FACETS, loadKeywords, localBadgeName, peekKeywords, goName, pascal, swiftCase, type IconMeta, type Category, type Keywords } from "@/lib/icons";
 import { download, resolvedSvg, svgToPng } from "@/lib/export";
 import { track } from "@/lib/analytics";
 import { burst } from "@/lib/ceremony";
@@ -241,6 +241,9 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
   const root = related.find((r) => !r.base);
   const local = useLocalName(meta);
   const rootLocal = useLocalName(root);
+  // Local names come with the keywords. A bar holds their place until then, so the English name
+  // never shows first; it stays only when the keywords can't be had.
+  const naming = locale !== "en" && !noKeywords && !peekKeywords(locale);
   // The title is a readable name: the page's heading, the local name, or the code name written
   // as words ("arrow-up" as "Arrow up"). The code name shows beside it when it reads differently,
   // and on an icon's page, where the title names the family, so it shows which version is open.
@@ -288,17 +291,17 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
                 {root && meta.base && (
                   <>
                     <ChevronRightIcon aria-hidden className="size-4 shrink-0 max-sm:hidden rtl:rotate-180" />
-                    <button type="button" onClick={() => onOpen(root)} className={cn("tap relative", quietLink)}>{rootLocal ?? root.name}</button>
+                    <button type="button" onClick={() => onOpen(root)} className={cn("tap relative", quietLink)}>{naming ? <NameWait name={root.name} className="h-3 w-8" /> : rootLocal ?? root.name}</button>
                   </>
                 )}
                 <ChevronRightIcon aria-hidden className="size-4 shrink-0 rtl:rotate-180" />
-                <span className="min-w-0 truncate text-foreground">{local && meta.base ? localBadgeName(meta, locale) : local ?? meta.name}</span>
+                <span className="min-w-0 truncate text-foreground">{meta.base && (local || naming) ? localBadgeName(meta, locale) : naming ? <NameWait name={meta.name} className="h-3 w-8" /> : local ?? meta.name}</span>
               </>
             ) : null}
             {meta.by && <a href={`https://github.com/${meta.by}`} target="_blank" rel="noreferrer" className={cn("tap relative ms-2 shrink-0", quietLink)}>by @{meta.by}</a>}
           </Description>
           <div className="flex h-8 items-center gap-1">
-            <Title className={cn("min-w-0 truncate text-heading font-semibold", codeName && "shrink-0")}>{readable}</Title>
+            <Title className={cn("min-w-0 truncate text-heading font-semibold", codeName && "shrink-0")}>{naming && !heading ? <NameWait name={readable} className="h-4 w-12" /> : readable}</Title>
             {codeName && <span className="ms-1 min-w-0 truncate font-mono text-control text-muted-foreground">{codeName}</span>}
             <Button variant="ghost" size="icon-sm" className="shrink-0 text-muted-foreground" onClick={actions.copyName} aria-label={tr("Copy name", "复制英文名")} title={tr("Copy name", "复制英文名")}>
               <CopyIcon />

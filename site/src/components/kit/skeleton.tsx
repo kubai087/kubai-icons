@@ -16,3 +16,11 @@ export const TilesWait = ({ count, size }: { count: number; size: number }) =>
   Array.from({ length: count }, (_, i) => (
     <div key={i} className={cn(tile({ interactive: false }), "aspect-square")}><IconWait size={size} /></div>
   ));
+
+/** A bar for a name that is still loading. Screen readers get `name`, the one known already. */
+export const NameWait = ({ name, className }: { name: string; className?: string }) => (
+  <>
+    <span aria-hidden className={cn("skeleton-in mb-[0.2em] inline-block rounded-sm bg-skeleton align-middle", className)} />
+    <span className="sr-only">{name}</span>
+  </>
+);
