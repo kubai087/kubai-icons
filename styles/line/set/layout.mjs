@@ -131,7 +131,7 @@ function distribute(axis, how, label) {
 const corners4 = (g) => {
   const { h } = g, r = 4 - h, K = 6 - 2 * h;
   return [[2 + h, 2 + h, 1, 1], [22 - h, 2 + h, -1, 1], [22 - h, 22 - h, -1, -1], [2 + h, 22 - h, 1, -1]].map(([x, y, sx, sy], i) =>
-    line(`M${n(x)} ${n(y + sy * K)}V${n(y + sy * r)}A${n(r)} ${n(r)} 0 0 ${sx * sy > 0 ? 1 : 0} ${n(x + sx * r)} ${n(y)}H${n(x + sx * K)}`, { n: `c${i}`, role: S }));
+    line(g.bent([[x, y + sy * K], [x, y, g.arcOf(r)], [x + sx * K, y]]), { n: `c${i}`, role: S }));
 };
 // Dots of a drag handle, centres given; a little larger than list dots so the grid reads.
 const dots = (g, xs, ys) => xs.flatMap((x) => ys.map((y) => [x, y])).map(([x, y], i) => solid(g.dot(x, y, 1.25), { n: `d${i}`, role: P }));
@@ -268,7 +268,7 @@ function brackets(g, corners) {
   const { h } = g, c = 3.25 - h, K = 4.75 - 2 * h;
   return corners.map(([x, y, sx, sy]) => {
     const X = x + sx * h, Y = y + sy * h;
-    return `M${n(X)} ${n(Y + sy * K)}V${n(Y + sy * c)}A${n(c)} ${n(c)} 0 0 ${sx * sy > 0 ? 1 : 0} ${n(X + sx * c)} ${n(Y)}H${n(X + sx * K)}`;
+    return g.bent([[X, Y + sy * K], [X, Y, g.arcOf(c)], [X + sx * K, Y]]);
   }).join('');
 }
 const UNION = [[2, 2], [15, 2], [15, 9], [22, 9], [22, 22], [9, 22], [9, 15], [2, 15]];

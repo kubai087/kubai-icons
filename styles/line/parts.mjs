@@ -4,6 +4,7 @@
 // shape is drawn the same way wherever it appears. Coordinates follow GUIDE.md §1: the 24 grid,
 // outlines placed by their outer edge, centre lines on whole numbers at the regular stroke 2.
 export { geo, shell, line, solid } from './kit.mjs';
+import { bent, arc, drawn } from './smooth.mjs';
 
 export const n = (v) => +(+v).toFixed(3);
 export const P = 'primary', S = 'secondary', D = 'detail';
@@ -48,7 +49,18 @@ export function heelThumb(C, R, T, rt, J, f = 0.75) {
 }
 
 // Open rounded "U" by centre line: down the left, along the bottom, up the right.
-export const cup = (x0, y0, x1, y1, c) => `M${n(x0)} ${n(y0)}V${n(y1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0 + c)} ${n(y1)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x1)} ${n(y1 - c)}V${n(y0)}`;
+// A piece cut from a closed outline (a box left open along one side, a triangle without its tip)
+// ends where a corner's curve ends, and that differs by style: a tighter corner is shorter.
+// toEnds carries the ends of piece d in a straight line to those of ref, the same piece as
+// designed (drawn inside withStyle(null, ...)), so the piece is as long, and the space beyond its
+// ends as wide, in every style.
+export function toEnds(d, ref) {
+  const nums = (s) => s.match(/-?\d*\.?\d+(?:e-?\d+)?/g).map(Number);
+  const first = (s) => nums(s.split(/(?=[LCQAZ])/)[0]).slice(0, 2), last = (s) => nums(s).slice(-2);
+  const far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) > 1e-3, a = first(ref), b = last(ref);
+  return (far(a, first(d)) ? `M${n(a[0])} ${n(a[1])}L${d.replace(/^M\s*/, '')}` : d) + (far(b, last(d)) ? `L${n(b[0])} ${n(b[1])}` : '');
+}
+export const cup = (x0, y0, x1, y1, c) => bent([[x0, y0], [x0, y1, arc(c)], [x1, y1, arc(c)], [x1, y0]]);
 // Upside-down U by centre line: up the left, over the top, down the right (shackle, handle).
 export const arch = (x0, x1, top, y) => { const r = (x1 - x0) / 2; return `M${n(x0)} ${n(y)}V${n(top + r)}A${n(r)} ${n(r)} 0 0 1 ${n(x1)} ${n(top + r)}V${n(y)}`; };
 /**
@@ -66,6 +78,8 @@ export const LOCK_REACH = 6;
 // stroke to round it.
 export function heart(g, { w = 22, top = 3.3, tip = 22.6, round = 0 } = {}) {
   const { h } = g, R = (w / 2 + 0.8 * h) / 1.8, r = R - h, d = w / 2 - R, cy = top + R, ty = tip - h;
+  // the point's rounding is a corner: drawn as the style draws a corner of that radius
+  round = drawn(round);
   const xl = 12 - d - r, my = cy - Math.sqrt(Math.max(r * r - d * d, 0));
   // where the bend meets the 45° line to the point, and the bend's two handles
   // (a short, wide heart moves the bend's end down the 45° line, so the bend keeps some length)
@@ -180,8 +194,18 @@ export function flagCloth(g, { x0 = 4, x1 = 22, y0 = 2, y1 = 15, depth = 4 } = {
   return `M${n(x0)} ${n(top)}H${n(xr)}A${n(R)} ${n(R)} 0 0 0 ${n(xr)} ${n(bot)}H${n(x0)}Z`;
 }
 // Five-point star; the points are rounded, so they are drawn out by what the rounding takes back.
+// Where a style squares the points and joins them at a point (styles.mjs, join 'miter'), a small
+// star (in a frame, as a badge: g.sc) has no room left for its counter: its points are as long
+// as it is wide, and the fit that follows makes it smaller still. Its inner corners then move
+// out, without a step, so the counter keeps STAR.open between them and the middle at the size
+// the star is placed (the join at an inner corner reaches 1.1 half strokes); no farther than
+// STAR.wide, where it would read as a pentagon. Wider points are shorter ones too (69 degrees
+// at 0.6 against 53), so the star is fitted less. Every corner stays a point, and a star drawn
+// at full size keeps its shape at every weight.
+const STAR = { open: 2.6, wide: 0.62 };
 export function star(g, { cy = 12.3, R = 10.2, k = 0.5, tip = 1.1 } = {}) {
   const Rc = R - g.h + tip * (1 / Math.sin(Math.PI / 10) - 1), pts = [];
+  if (g.style?.join === 'miter') k = Math.max(k, Math.min(STAR.wide, (STAR.open / g.sc + 1.1 * g.h) / Rc));
   for (let i = 0; i < 10; i++) {
     const a = ((-90 + i * 36) * Math.PI) / 180, rr = i % 2 ? Rc * k : Rc;
     pts.push([12 + rr * Math.cos(a), cy + rr * Math.sin(a)]);

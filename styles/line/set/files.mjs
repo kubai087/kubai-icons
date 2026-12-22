@@ -20,7 +20,7 @@ const page = (g, dx = 0) => shell(g.box(3 + dx, 1, 18, 22, 4.25), { n: 'page', r
 // they meet it, so they stay inside the page where the cut's corners are rounded.
 function foldLine(g, page, e) {
   const [x0, y0] = hit(page, [e, e + 2], [e, 24]), [x1, y1] = hit(page, [e + 2, e], [24, e]);
-  return `M${n(x0)} ${n(y0)}V${n(e + 2)}A2 2 0 0 1 ${n(e + 2)} ${n(e)}H${n(x1)}`;
+  return g.bent([[x0, y0], [x0, e, g.arcOf(2)], [x1, e]]);
 }
 function folderShape(g, x0, y0, x1, y1, max = Infinity) {
   const { h } = g, t = y0 + h, b = y0 + 3 + h, w = x1 - x0, k = w / 20, cap = (r) => Math.min(r, max - h);
@@ -37,7 +37,7 @@ const backCorner = (g, off, c = 3.25) => Math.min(c, 0.7 * (off - g.g));
 // In the line variants a sheet behind (file-stack, save-all), square from x to x + w on both axes,
 // shows as its left and top edges only (corner r), each ending in a round cap a clear space from
 // the sheet in front, so no cut leaves a stub of a corner.
-const backEdges = (g, x, w, r) => { const { h } = g; return `M${n(x + h)} ${n(x + w - h)}V${n(x + r)}A${n(r - h)} ${n(r - h)} 0 0 1 ${n(x + r)} ${n(x + h)}H${n(x + w - h)}`; };
+const backEdges = (g, x, w, r) => { const { h } = g; return g.bent([[x + h, x + w - h], [x + h, x + h, g.arcOf(r - h)], [x + w - h, x + h]]); };
 // The cloud-sync family (cloud-upload, cloud-check, cloud-sync…): the cloud icon's cloud at 0.9,
 // its base at CLOUD_BASE, open along the bottom; one mark, drawn about (12, 16) on the span 11..21
 // and set at MARK_K about MARK_AT, so it sits on that opening, half in the cloud and half below it.
@@ -464,7 +464,7 @@ function board(g, ctx, dx = 0) {
   const { h } = g, x0 = 3 + dx + h, x1 = 21 + dx - h, y0 = 3 + h, yb = 23 - h, c = 4.25 - h, cl = 8 + dx + h, cr = 16 + dx - h;
   const fill = ctx?.variant === 'fill';
   return [
-    line(`M${n(cr)} ${n(y0)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 1 ${n(x1)} ${n(y0 + c)}V${n(yb - c)}A${n(c)} ${n(c)} 0 0 1 ${n(x1 - c)} ${n(yb)}H${n(x0 + c)}A${n(c)} ${n(c)} 0 0 1 ${n(x0)} ${n(yb - c)}V${n(y0 + c)}A${n(c)} ${n(c)} 0 0 1 ${n(x0 + c)} ${n(y0)}H${n(cl)}`, { n: 'board', role: P, only: 'outline' }),
+    line(g.bent([[cr, y0], [x1, y0, g.arcOf(c)], [x1, yb, g.arcOf(c)], [x0, yb, g.arcOf(c)], [x0, y0, g.arcOf(c)], [cl, y0]]), { n: 'board', role: P, only: 'outline' }),
     shell(g.box(3 + dx, 3, 18, 20, 4.25), { n: 'board', role: P, only: 'fill' }),
     fill ? shell(g.box(8 + dx, 1, 8, clipBottom(g) - 1, 2), { n: 'clip', role: S, cutD: clipCut(g, 8 + dx, 16 + dx, clipBottom(g)) })
       : shell(g.box(8 + dx, 1, 8, 6, 2), { n: 'clip', role: S })
@@ -640,7 +640,7 @@ Object.assign(more, {
       return [
         shell(g.box(2, 2, 14, 14, [c, e, c, e]), { n: 'back', role: S }),
         shell(g.polygon([[8 + h, 8 + h], [22 - h, 8 + h], [22 - h, f], [f, 22 - h], [8 + h, 22 - h]], [c - h, c - h, 0.9, 0.9, c - h]), { n: 'front', role: P, occ: true }),
-        ...(fill ? [] : [line(`M${f} ${n(22 - h)}V${f + 2}A2 2 0 0 1 ${f + 2} ${f}H${n(22 - h)}`, { n: 'fold', role: P, on: 'front' })])
+        ...(fill ? [] : [line(g.bent([[f, 22 - h], [f, f, g.arcOf(2)], [22 - h, f]]), { n: 'fold', role: P, on: 'front' })])
       ];
     },
     light: [],
@@ -745,10 +745,10 @@ const folderWith = (label, plan, mark, w, fx, more = {}) => ({
 // The viewfinder of scan-qr (devices.mjs): four rounded corners of the square.
 function viewfinder(g) {
   const { h } = g, c = 4.5 - h, a = 3 + h, b = 21 - h, e = 9, f = 15;
-  return `M${n(a)} ${e}V${n(a + c)}A${n(c)} ${n(c)} 0 0 1 ${n(a + c)} ${n(a)}H${e}` +
-    `M${f} ${n(a)}H${n(b - c)}A${n(c)} ${n(c)} 0 0 1 ${n(b)} ${n(a + c)}V${e}` +
-    `M${n(b)} ${f}V${n(b - c)}A${n(c)} ${n(c)} 0 0 1 ${n(b - c)} ${n(b)}H${f}` +
-    `M${e} ${n(b)}H${n(a + c)}A${n(c)} ${n(c)} 0 0 1 ${n(a)} ${n(b - c)}V${f}`;
+  return g.bent([[a, e], [a, a, g.arcOf(c)], [e, a]]) +
+    g.bent([[f, a], [b, a, g.arcOf(c)], [b, e]]) +
+    g.bent([[b, f], [b, b, g.arcOf(c)], [f, b]]) +
+    g.bent([[e, b], [a, b, g.arcOf(c)], [a, f]]);
 }
 
 Object.assign(more, {
@@ -817,7 +817,7 @@ Object.assign(more, {
       return [
         fill ? shell(g.box(2, 2, 15, 15, [4, k, 4, k]), { n: 'back', role: S }) : line(backEdges(g, 2, 15, 4), { n: 'back', role: S }),
         shell(disk(g, 7, 15, 4, 4), { n: 'front', role: P, occ: fill }),
-        line(`M${n(xl)} ${n(22 - h)}V17.5A0.5 0.5 0 0 1 ${n(xl + 0.5)} 17H${n(xr - 0.5)}A0.5 0.5 0 0 1 ${n(xr)} 17.5V${n(22 - h)}`, { n: 'label', role: D, on: 'front' })
+        line(g.bent([[xl, 22 - h], [xl, 17, g.arcOf(0.5)], [xr, 17, g.arcOf(0.5)], [xr, 22 - h]]), { n: 'label', role: D, on: 'front' })
       ];
     },
     // 全部保存: the two disks spread apart and close up again
@@ -889,7 +889,7 @@ Object.assign(more, {
     // solid head stays a stroke wide
     const fill = ctx?.variant === 'fill';
     return [
-      line((fill ? 'M7.5 17.5V12H16' : 'M9 17.5V14.75A2.75 2.75 0 0 1 11.75 12H16') + g.pl([[13.25, 9.25], [16, 12], [13.25, 14.75]]), { n: 'arrow', role: D, on: 'page', part: 'arrow' }),
+      line((fill ? 'M7.5 17.5V12H16' : g.bent([[9, 17.5], [9, 12, g.arcOf(2.75)], [16, 12]])) + g.pl([[13.25, 9.25], [16, 12], [13.25, 14.75]]), { n: 'arrow', role: D, on: 'page', part: 'arrow' }),
       ...(fill ? [solid(g.polygon([[13.25 - g.h, 9.25 - g.h], [16, 12], [13.25 - g.h, 14.75 + g.h]]), { n: 'tip', role: D, on: 'page', part: 'arrow' })] : [])
     ];
   }, 0.22, { t: 'keys', on: ['arrow', 'tip'], x: [1.2, -0.2], ms: 300 }),
@@ -979,8 +979,8 @@ Object.assign(more, {
         // The board's right side opens for the arrow: the upper part ends a clear space above the
         // shaft, the lower part starts where the bottom-right corner meets the side.
         const { h, s } = g, x0 = 3 + h, x1 = 21 - h, y0 = 3 + h, yb = 23 - h, c = 4.25 - h, cl = 8 + h, cr = 16 - h, y = 14, end = y - s - g.g;
-        const side = `M${n(cr)} ${n(y0)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 1 ${n(x1)} ${n(y0 + c)}V${n(end)}` +
-          `M${n(x1)} ${n(yb - c)}A${n(c)} ${n(c)} 0 0 1 ${n(x1 - c)} ${n(yb)}H${n(x0 + c)}A${n(c)} ${n(c)} 0 0 1 ${n(x0)} ${n(yb - c)}V${n(y0 + c)}A${n(c)} ${n(c)} 0 0 1 ${n(x0 + c)} ${n(y0)}H${n(cl)}`;
+        const side = g.bent([[cr, y0], [x1, y0, g.arcOf(c)], [x1, end]]) +
+          g.bent([[x1, yb - c], [x1, yb, g.arcOf(g.round(c))], [x0, yb, g.arcOf(g.round(c))], [x0, y0, g.arcOf(g.round(c))], [cl, y0]]);
         return [...B.map((l) => (l.n === 'board' && l.k === 'line' ? { ...l, d: side } : l)), line(arrowX(g, 21.4 - h, 10.5, y), { n: 'arrow', role: P })];
       }
       // fill: there is no room for clear bands between the clip's and the board's bottom, so the
@@ -1098,7 +1098,7 @@ Object.assign(more, {
     // 联网: the node lights and the network runs out from it
     fx: [{ t: 'keys', on: ['node'], o: [12, 21], s: [1.3, 1], ms: 260 }, { t: 'draw', on: ['wires'] }]
   },
-  'folder-symlink': { ...markBadge(folderBase, '文件夹快捷方式', (g, x, y) => `M${n(x - 2)} ${n(y + 3)}V${n(y + 1)}A2 2 0 0 1 ${n(x)} ${n(y - 1)}H${n(x + 2.5)}` + g.pl([[x + 0.5, y - 3], [x + 2.5, y - 1], [x + 0.5, y + 1]])), fx: { t: 'keys', on: ['badge'], x: [0.8, -0.2], ms: 260 } },
+  'folder-symlink': { ...markBadge(folderBase, '文件夹快捷方式', (g, x, y) => g.bent([[x - 2, y + 3], [x - 2, y - 1, g.arcOf(2)], [x + 2.5, y - 1]]) + g.pl([[x + 0.5, y - 3], [x + 2.5, y - 1], [x + 0.5, y + 1]])), fx: { t: 'keys', on: ['badge'], x: [0.8, -0.2], ms: 260 } },
   // the T is written stroke by stroke (as file-type): its mark is split into the bar and the stem
   'clipboard-type': ((v) => ({ ...v, draw: (g, ctx) => v.draw(g, ctx).flatMap((l) => (l.n === 'mark' ? l.d.split(/(?=M)/).map((d, i) => ({ ...l, d, n: i ? 'stem' : 'bar' })) : [l])) }))(
     clipMark('剪贴板文字', '字母 T（横和竖，与字体文件相同）', (g, x, y, k) => { const a = 3.2 * k; return g.seg(x - a, y - a, x + a, y - a) + g.seg(x, y - a, x, y + a); }, 3.2, 14, { t: 'draw', on: ['bar', 'stem'], stagger: 170 }))

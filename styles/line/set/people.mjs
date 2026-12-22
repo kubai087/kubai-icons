@@ -50,7 +50,7 @@ const USER = {
 };
 // Small objects for the corner of a person (corner(), communication.mjs), about (x, y): a cog, a
 // star and a shield are the set's own shapes drawn small at the same stroke; a pen.
-const small = (k, reach, shape, at) => ({ draw: (g, x, y) => [shell(xform(shape(geo(g.s / k)), k, x, y))], reach: () => reach, at });
+const small = (k, reach, shape, at) => ({ draw: (g, x, y) => [shell(xform(shape(geo(g.s / k, k * g.sc)), k, x, y))], reach: () => reach, at });
 const COG = small(0.455, 5, (g) => gear(g));
 const STAR = small(0.43, 4.4, (g) => star(g));
 // A place near (x, y) for a shape drawn at k: moved so its outline's left and top outer edges

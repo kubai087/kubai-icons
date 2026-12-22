@@ -1,8 +1,8 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // devices: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: tablet laptop desktop monitor tv watch keyboard mouse printer scanner server hard-drive cpu usb router bluetooth signal antenna nfc battery-medium battery-low battery-empty battery-charging plug save webcam game-console gamepad earbuds cast scan-qr
-import { n, P, S, D, cup, arch, heart, pin, cloud, cloudAt, CLOUD, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
-import { slash, badge, keyBox, circ, gapOf, counterOf } from '../kit.mjs';
+import { n, P, S, D, cup, toEnds, arch, heart, pin, cloud, cloudAt, CLOUD, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
+import { slash, badge, keyBox, circ, gapOf, counterOf, withStyle } from '../kit.mjs';
 import { off, notched } from '../variants.mjs';
 import { tidy } from '../tidy.mjs';
 import { flatten, distance } from '../ends.mjs';
@@ -15,7 +15,7 @@ const SCR = 3.5;
 // above the case, or below it.
 export function strap(g, y0, top = true, w = 8) {
   const { h } = g, e = top ? 1 + h : 23 - h, k = top ? 1 : -1, sw = top ? 1 : 0, a = 12 - w / 2, b = 12 + w / 2;
-  return `M${n(a)} ${n(y0)}V${n(e + k)}A1 1 0 0 ${sw} ${n(a + 1)} ${n(e)}H${n(b - 1)}A1 1 0 0 ${sw} ${n(b)} ${n(e + k)}V${n(y0)}`;
+  return g.bent([[a, y0], [a, e, g.arcOf(1)], [b, e, g.arcOf(1)], [b, y0]]);
 }
 
 // The battery of icons.mjs: case, positive terminal and up to three cells (2 wide, 2 apart).
@@ -64,10 +64,10 @@ const drive = (g) => [
 // The four corners of scan-qr's viewfinder (centre line).
 function viewfinder(g) {
   const { h } = g, c = 5 - h, a = 2 + h, b = 22 - h, e = 9, f = 15;
-  return `M${n(a)} ${e}V${n(a + c)}A${n(c)} ${n(c)} 0 0 1 ${n(a + c)} ${n(a)}H${e}` +
-    `M${f} ${n(a)}H${n(b - c)}A${n(c)} ${n(c)} 0 0 1 ${n(b)} ${n(a + c)}V${e}` +
-    `M${n(b)} ${f}V${n(b - c)}A${n(c)} ${n(c)} 0 0 1 ${n(b - c)} ${n(b)}H${f}` +
-    `M${e} ${n(b)}H${n(a + c)}A${n(c)} ${n(c)} 0 0 1 ${n(a)} ${n(b - c)}V${f}`;
+  return g.bent([[a, e], [a, a, g.arcOf(c)], [e, a]]) +
+    g.bent([[f, a], [b, a, g.arcOf(c)], [b, e]]) +
+    g.bent([[b, f], [b, b, g.arcOf(c)], [f, b]]) +
+    g.bent([[e, b], [a, b, g.arcOf(c)], [a, f]]);
 }
 // The screen and stand of monitor.
 const monitorParts = (g) => [
@@ -307,8 +307,8 @@ const icons = {
       // body is open there (nothing of it shows where a badge trims the sheet)
       const body = g.box(2, 8, 20, 11, [3.5, 3.5, cb, cb]);
       return [
-        line(`M${n(6 + h)} ${n(8 + h)}V${n(2 + h + 1)}A1 1 0 0 1 ${n(7 + h)} ${n(2 + h)}H${n(17 - h)}A1 1 0 0 1 ${n(18 - h)} ${n(2 + h + 1)}V${n(8 + h)}`, { n: 'paper', role: S }),
-        line(openBox(body, 'bottom'), { n: 'body', role: P, only: 'outline' }),
+        line(g.bent([[6 + h, 8 + h], [6 + h, 2 + h, g.arcOf(1)], [18 - h, 2 + h, g.arcOf(1)], [18 - h, 8 + h]]), { n: 'paper', role: S }),
+        line(toEnds(openBox(body, 'bottom'), openBox(withStyle(null, () => g.box(2, 8, 20, 11, [3.5, 3.5, cb, cb])), 'bottom')), { n: 'body', role: P, only: 'outline' }),
         shell(body, { n: 'body', role: P, only: 'fill' }),
         shell(g.box(6 + e, 14, 12 - 2 * e, 8, [0, 0, 1.5, 1.5]), { n: 'sheet', role: S, occ: true })
       ];
@@ -398,7 +398,7 @@ const icons = {
     draw(g) {
       const { h } = g;
       return [
-        line(`M8 ${n(9 + h)}V${n(2 + h)}A1 1 0 0 1 9 ${n(1 + h)}H15A1 1 0 0 1 16 ${n(2 + h)}V${n(9 + h)}`, { n: 'plug', role: S, only: 'outline' }),
+        line(g.bent([[8, 9 + h], [8, 1 + h, g.arcOf(1)], [16, 1 + h, g.arcOf(1)], [16, 9 + h]]), { n: 'plug', role: S, only: 'outline' }),
         shell(g.box(7, 1, 10, 10, [2, 2, 0, 0]), { n: 'plug', role: S, only: 'fill' }),
         shell(g.box(4, 9, 16, 14, 4), { n: 'body', role: P })
       ];
@@ -561,8 +561,8 @@ const icons = {
       const xr = ctx?.variant === 'fill' ? 15 - Math.max(0, g.s - 2) * 1.6 : 15;
       return [
         shell(g.polygon([[2 + h, 2 + h], [17, 2 + h], [22 - h, 7], [22 - h, 22 - h], [2 + h, 22 - h]], [4.5 - h, 1.25, 1.25, 4.5 - h, 4.5 - h]), { n: 'disk', role: P }),
-        line(`M7 ${n(2 + h)}V7A1 1 0 0 0 8 8H${n(xr - 1)}A1 1 0 0 0 ${n(xr)} 7V${n(2 + h)}`, { n: 'shutter', role: D, on: 'disk' }),
-        line(`M7 ${n(22 - h)}V15A1 1 0 0 1 8 14H16A1 1 0 0 1 17 15V${n(22 - h)}`, { n: 'label', role: D, on: 'disk' })
+        line(g.bent([[7, 2 + h], [7, 8, g.arcOf(1)], [xr, 8, g.arcOf(1)], [xr, 2 + h]]), { n: 'shutter', role: D, on: 'disk' }),
+        line(g.bent([[7, 22 - h], [7, 14, g.arcOf(1)], [17, 14, g.arcOf(1)], [17, 22 - h]]), { n: 'label', role: D, on: 'disk' })
       ];
     },
     // 滑盖向左滑开再合上
@@ -645,7 +645,7 @@ const icons = {
       const { s, h } = g, ox = 1 + h, oy = 21 - h, r2 = 9, r1 = r2 - s - g.clear, cr = SCR - h;
       const ye = oy - r2 - h - g.clear - h, xe = ox + r2 + s + g.clear;
       return [
-        line(`M${n(ox)} ${n(ye)}V${n(3 + h + cr)}A${n(cr)} ${n(cr)} 0 0 1 ${n(1 + h + cr)} ${n(3 + h)}H${n(23 - h - cr)}A${n(cr)} ${n(cr)} 0 0 1 ${n(23 - h)} ${n(3 + h + cr)}V${n(21 - h - cr)}A${n(cr)} ${n(cr)} 0 0 1 ${n(23 - h - cr)} ${n(21 - h)}H${n(xe)}`, { n: 'screen', role: P }),
+        line(g.bent([[ox, ye], [ox, 3 + h, g.arcOf(cr)], [23 - h, 3 + h, g.arcOf(cr)], [23 - h, 21 - h, g.arcOf(cr)], [xe, 21 - h]]), { n: 'screen', role: P }),
         // the dot is wider than the stroke: it moves in from the corner to stay on the key shape
         solid(g.dot(Math.max(ox, 1 + 0.75 * g.dr), Math.min(oy, 21 - 0.75 * g.dr), 0.75), { n: 'dot', role: S, vc: 0 }),
         line(g.arc(ox, oy, r1, -90, 0), { n: 'w1', role: S, vc: 1 }),
@@ -661,10 +661,10 @@ const icons = {
     weights: { [P]: 0.55, [D]: 0.45 },
     draw(g) {
       const { h } = g, c = 5 - h, a = 2 + h, b = 22 - h, e = 9, f = 15;
-      const corners = `M${n(a)} ${e}V${n(a + c)}A${n(c)} ${n(c)} 0 0 1 ${n(a + c)} ${n(a)}H${e}` +
-        `M${f} ${n(a)}H${n(b - c)}A${n(c)} ${n(c)} 0 0 1 ${n(b)} ${n(a + c)}V${e}` +
-        `M${n(b)} ${f}V${n(b - c)}A${n(c)} ${n(c)} 0 0 1 ${n(b - c)} ${n(b)}H${f}` +
-        `M${e} ${n(b)}H${n(a + c)}A${n(c)} ${n(c)} 0 0 1 ${n(a)} ${n(b - c)}V${f}`;
+      const corners = g.bent([[a, e], [a, a, g.arcOf(c)], [e, a]]) +
+        g.bent([[f, a], [b, a, g.arcOf(c)], [b, e]]) +
+        g.bent([[b, f], [b, b, g.arcOf(c)], [f, b]]) +
+        g.bent([[e, b], [a, b, g.arcOf(c)], [a, f]]);
       return [
         line(corners, { n: 'frame', role: P }),
         solid(g.area(6, 6, 5, 5, 1.25) + g.area(13, 6, 5, 5, 1.25) + g.area(6, 13, 5, 5, 1.25) + g.area(14, 14, 4, 4, 1), { n: 'code', role: D }),
@@ -1137,7 +1137,7 @@ const icons = {
     draw(g, ctx) {
       const { h } = g, screen = g.box(1, 1, 16, 14, 3.5);
       return [
-        line(openBox(screen, 'right'), { n: 'screen', role: P, only: 'outline' }),
+        line(toEnds(openBox(screen, 'right'), openBox(withStyle(null, () => g.box(1, 1, 16, 14, 3.5)), 'right')), { n: 'screen', role: P, only: 'outline' }),
         shell(screen, { n: 'screen', role: P, only: 'fill' }),
         line(g.seg(9, 15 - h, 9, 21) + g.span(5, 21, 13, 21), { n: 'stand', role: P }),
         shell(g.box(15, 8, 8, 15, 3), { n: 'phone', role: S, occ: true })
@@ -1237,7 +1237,7 @@ const icons = {
     draw(g) {
       const { h } = g;
       return [
-        line(`M10 ${n(17 - h)}V18A4 4 0 0 0 14 ${n(23 - h)}H20`, { n: 'cord', role: S }),
+        line(g.bent([[10, 17 - h], [10, 23 - h, g.arcOf(4)], [20, 23 - h]]), { n: 'cord', role: S }),
         line(g.pl([[7 + h, 7 + h], [7 + h, 1 + h], [13 - h, 1 + h], [13 - h, 7 + h]]), { n: 'tip', role: P }),
         shell(g.box(4, 7, 12, 10, 3), { n: 'plug', role: P })
       ];
@@ -1463,7 +1463,7 @@ const sheetClear = (v) => ({
     const ink = flatten(L.filter((l) => l.part === 'badge').map((l) => l.d).join('')), clear = g.s + gapOf(g.s) + 0.15;
     const reach = (y) => { let x = x0 + c; while (x < xr && distance([x + 0.05, y], ink) >= clear) x += 0.05; return n(x); };
     const xt = reach(y0), xb = reach(y1);
-    return L.map((l) => (l.n === 'sheet' ? { ...l, k: 'line', d: `M${xt} ${n(y0)}H${n(x0)}V${n(y1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0 + c)} ${n(y1)}H${xb}` } : l));
+    return L.map((l) => (l.n === 'sheet' ? { ...l, k: 'line', d: g.bent([[xt, y0], [x0, y0], [x0, y1, g.arcOf(c)], [xb, y1]]) } : l));
   }
 });
 const PRINTER_B = named('printer');
@@ -1478,7 +1478,7 @@ Object.assign(icons, {
     draw(g) {
       const { h } = g, top = 9, bot = 17, c = 2 - h, x0 = 6 + h, x1 = 18 - h;
       return [
-        line(`M${n(x0)} ${n(top + h)}V${n(2 + h + c)}A${n(c)} ${n(c)} 0 0 1 ${n(x0 + c)} ${n(2 + h)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 1 ${n(x1)} ${n(2 + h + c)}V${n(top + h)}`, { n: 'page', role: S }),
+        line(g.bent([[x0, top + h], [x0, 2 + h, g.arcOf(c)], [x1, 2 + h, g.arcOf(c)], [x1, top + h]]), { n: 'page', role: S }),
         shell(g.box(2, top, 20, bot - top, 3.5), { n: 'body', role: P }),
         ...[6, 10, 14, 18].map((x, i) => line(g.seg(x, bot - h, x, (i % 2 ? 22 : 20.5) - h), { n: `s${i}`, role: D }))
       ];

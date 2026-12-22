@@ -302,8 +302,9 @@ const TIME = {
     weights: { [P]: 0.5, [S]: 0.38, [D]: 0.12 },
     draw(g, ctx) {
       const { h } = g, k = Math.SQRT1_2, c = 14.75, R = 5.75, e = R - h, [box, band] = calendarBook(g).parts;
-      // fill: the book is clipped where the lens's clear band runs out through its edge
-      const cut = ctx?.variant === 'fill' ? { ...box, d: lessDisc(box.d, c, c, R + gapOf(g.s) + h) } : box;
+      // fill: the book is clipped where the lens's clear band runs out through its edge; a corner
+      // too small to stay inside the band (a style's) goes with it, behind the handle
+      const cut = ctx?.variant === 'fill' ? { ...box, d: lessDisc(box.d, c, c, R + gapOf(g.s) + h, true) } : box;
       return [
         cut, band,
         shell(g.ring(c, c, R), { n: 'lens', role: S, occ: true, part: 'glass' }),

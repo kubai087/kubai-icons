@@ -14,11 +14,26 @@
 //                    it makes the form itself (a leaf, a glove) and keeps its radius
 //             tip    a corner sharper than this many degrees (a star's point) keeps its radius:
 //                    made square, it would reach far past where its curve turned
+//             hold   the share of its radius such a tip keeps (default 1); 0 makes it square like
+//                    any other corner, and values between let go of it by degrees
+//             point  with join 'miter': a corner sharper than this many degrees is cut flat
+//                    where a round join would end, instead of running out to a long point
+//                    (a pencil's tip, a lightning bolt's ends). Set miter a little past it (2.7 for 45: a
+//                    squared corner is written to a thousandth, which turns its join a few degrees)
 //           A corner whose radius already takes its whole edge (a capsule's end) stays round.
 //   smooth  how the corner curve meets the straight edge:
 //             run    1 is a plain circular arc; 1.8 starts the curve 1.8 x the tangent length
 //                    before the corner, the way the set is designed
 //             c1     the first control point, as a share of the tangent length
+//   cap     how a line ends: 'flat' (a free end is square, as long as the round end was, and an
+//           end that joins another stroke stops at its end point, inside that stroke); 'square'
+//           and 'butt' make every end the one or the other; otherwise round
+//   fit     true: the icon is kept in the box its ink was designed for. Sharper corners and
+//           joins reach farther (a diamond's tips); the whole icon is then drawn smaller about
+//           the middle of that box, every part alike, with the stroke as wide as ever
+//   miter   with join 'miter', how long a point may be, in half strokes from its corner (the
+//           stroke-miterlimit): 2 squares corners of 60 degrees and wider, 4 those of 29 (a
+//           star's points are 36); a sharper corner is cut off flat. Default 2
 //   join    'miter': strokes, fills and the bands cut round parts meet at a point (bevelled past
 //           60 degrees); otherwise round
 //   space   the clear space round parts that cross or sit inside one another:
@@ -36,25 +51,73 @@ export const STYLES = {
   /** Between the two: smaller corners, shorter smoothing. */
   neutral: {
     corner: { scale: 0.8, max: 2.75, min: 0.5, step: 0.25, shape: 0.4, tip: 60 },
-    smooth: { run: 1.4 }
+    smooth: { run: 1.4 },
+    fit: true
   },
   /** Close to the common business sets: small circular corners, two sizes of them, tighter spacing. */
   crisp: {
     corner: { scale: 0.6, max: 2, min: 0.5, step: 0.25, shape: 0.4, tip: 60, levels: [0.5, 1, 2], uniform: 1 },
     smooth: { run: 1 },
-    space: { gap: [0.5, 0.5] }
+    fit: true,
+    space: { gap: [0.5, 0.5], clear: [1.25, 1.25] }
   },
   /**
-   * Square corners and plain circular curves; strokes meet at a point. A corner keeps its radius
+   * Square corners and plain circular curves; strokes meet at a point and end flat. A corner keeps its radius
    * only where the form needs it: a capsule's end, a curve that makes the shape (a leaf, a glove).
    */
   sharp: {
-    corner: { max: 0, shape: 0.4, tip: 60 },
+    corner: { max: 0, shape: 0.4, tip: 0, point: 45 },
     smooth: { run: 1 },
     join: 'miter',
-    space: { gap: [0.5, 0.5] }
+    miter: 2.7,
+    cap: 'flat',
+    fit: true,
+    space: { gap: [0.5, 0.5], clear: [1.25, 1.25] }
   }
 };
 
-/** A style by name, or a style object as given. */
-export const styleOf = (s) => (typeof s === 'string' ? STYLES[s] : s) ?? null;
+// The largest radius along the axis from square (0) to as designed (1): no limit at 1, 2.75 at 0.8
+// (neutral), 2 at 0.6 (crisp), then straight down to 0. Without a step anywhere.
+const largest = (t) => (t >= 1 ? Infinity : t > 0.8 ? (2.75 * 0.2) / (1 - t) : t > 0.6 ? 2 + (0.75 * (t - 0.6)) / 0.2 : (2 * t) / 0.6);
+/**
+ * A style at any point between round and sharp, one value per element from 1 (as designed) to 0:
+ *   corner  how round the corners are: 1 as designed, 0 square
+ *   smooth  how far the corner curve runs into the straight edge (0: a plain circular arc)
+ *   space   how much clear space parts keep (0: the tight spacing of crisp and sharp)
+ *   cap     'round' or 'flat': how lines end and meet (STYLES above). Round ends go with round
+ *           joins, flat ends with joins that meet at a point. It is a choice, not a value: a stroke
+ *           has no end between round and flat. ('square' and 'butt' make every end the one or the
+ *           other, for comparing.)
+ * A number sets the first three. The values change without steps, and the named styles lie on the
+ * way: neutral is close to PRESETS.neutral, crisp to PRESETS.crisp (both also round each radius to
+ * a step, which an axis cannot), and sharp is PRESETS.sharp.
+ */
+export function styleAt(v) {
+  const { corner = 1, smooth = corner, space = corner, cap = 'round', fit = true } = typeof v === 'number' ? { corner: v } : v;
+  const t = (x) => Math.max(0, Math.min(1, x)), c = t(corner), low = Math.min(1, c / 0.6);
+  if (!['round', 'flat', 'square', 'butt'].includes(cap)) throw new Error(`No line end named ${cap}.`);
+  if (c === 1 && t(smooth) === 1 && t(space) === 1 && cap === 'round') return null;
+  return {
+    corner: { scale: c, ...(c < 1 ? { max: largest(c) } : {}), min: 0.5 * low, shape: 0.4, tip: 60, hold: low, point: 45 },
+    smooth: { run: 1 + 0.8 * t(smooth) },
+    ...(cap === 'round' ? {} : { join: 'miter', miter: 2.7, cap }),
+    ...(fit ? { fit: true } : {}),
+    // the least clear space follows the band cut round a part: both tighten together
+    space: { gap: [0.5, 0.5 + 0.25 * t(space)], clear: [1.25 + 0.25 * t(space), 1.25] }
+  };
+}
+
+/** The named styles as points on the axis (styleAt). */
+export const PRESETS = {
+  round: { corner: 1, smooth: 1, space: 1, cap: 'round' },
+  neutral: { corner: 0.8, smooth: 0.5, space: 1, cap: 'round' },
+  crisp: { corner: 0.6, smooth: 0, space: 0, cap: 'round' },
+  sharp: { corner: 0, smooth: 0, space: 0, cap: 'flat' }
+};
+
+// at-50 names styleAt(0.5) and at-0-flat styleAt({ corner: 0, cap: 'flat' }), for LINE_STYLE
+// and check.mjs --style
+const AT = /^at-(\d{1,3})(?:-(round|flat|square|butt))?$/;
+export const hasStyle = (s) => s in STYLES || (AT.test(s) && +s.match(AT)[1] <= 100);
+/** A style by name (one of STYLES, or at-0 to at-100, with -flat, -square or -butt for the line ends), or a style object as given. */
+export const styleOf = (s) => (typeof s === 'string' ? (s in STYLES ? STYLES[s] : AT.test(s) ? styleAt({ corner: +s.match(AT)[1] / 100, cap: s.match(AT)[2] ?? 'round' }) : null) : s) ?? null;

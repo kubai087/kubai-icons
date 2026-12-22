@@ -479,7 +479,7 @@ export default {
     draw(g) {
       const { h } = g, c = 4 - h, x0 = 2 + h, x1 = 19 - h, y0 = 5 + h, y1 = 22 - h;
       return [
-        line(`M11 ${n(y0)}H${n(x0 + c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0)} ${n(y0 + c)}V${n(y1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0 + c)} ${n(y1)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x1)} ${n(y1 - c)}V13`, { n: 'box', role: S }),
+        line(g.bent([[11, y0], [x0, y0, g.arcOf(c)], [x0, y1, g.arcOf(c)], [x1, y1, g.arcOf(c)], [x1, 13]]), { n: 'box', role: S }),
         line(arrow(g, [10, 14], [22 - h, 2 + h], L2), { n: 'arrow', role: P })
       ];
     },
@@ -494,7 +494,7 @@ export default {
     draw(g) {
       const { h } = g, c = 4.5 - h, xr = 21 - h, y0 = 2 + h, y1 = 22 - h;
       return [
-        line(`M13 ${n(y0)}H${n(xr - c)}A${n(c)} ${n(c)} 0 0 1 ${n(xr)} ${n(y0 + c)}V${n(y1 - c)}A${n(c)} ${n(c)} 0 0 1 ${n(xr - c)} ${n(y1)}H13`, { n: 'door', role: S }),
+        line(g.bent([[13, y0], [xr, y0, g.arcOf(c)], [xr, y1, g.arcOf(c)], [13, y1]]), { n: 'door', role: S }),
         line(arrow(g, [1 + h, 12], [14, 12], L1), { n: 'arrow', role: P })
       ];
     },
@@ -509,7 +509,7 @@ export default {
     draw(g) {
       const { h } = g, c = 4.5 - h, xl = 3 + h, y0 = 2 + h, y1 = 22 - h;
       return [
-        line(`M11 ${n(y0)}H${n(xl + c)}A${n(c)} ${n(c)} 0 0 0 ${n(xl)} ${n(y0 + c)}V${n(y1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(xl + c)} ${n(y1)}H11`, { n: 'door', role: S }),
+        line(g.bent([[11, y0], [xl, y0, g.arcOf(c)], [xl, y1, g.arcOf(c)], [11, y1]]), { n: 'door', role: S }),
         line(arrow(g, [10, 12], [23 - h, 12], L1), { n: 'arrow', role: P })
       ];
     },
@@ -609,7 +609,7 @@ export default {
     draw(g) {
       const { h, s } = g, x0 = 3 + h, x1 = 21 - h, y0 = 7 + h, yb = 22 - h, c = 4 - h, tip = 20.5 - 1.75 * s;
       return [
-        line(`M7 ${n(y0)}H${n(x0 + c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0)} ${n(y0 + c)}V${n(yb - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0 + c)} ${n(yb)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x1)} ${n(yb - c)}V${n(y0 + c)}A${n(c)} ${n(c)} 0 0 0 ${n(x1 - c)} ${n(y0)}H17`, { n: 'box', role: S }),
+        line(g.bent([[7, y0], [x0, y0, g.arcOf(c)], [x0, yb, g.arcOf(c)], [x1, yb, g.arcOf(c)], [x1, y0, g.arcOf(c)], [17, y0]]), { n: 'box', role: S }),
         line(arrow(g, [12, 2 + h], [12, tip], L2 - 1.2 * (s - 2)), { n: 'arrow', role: P })
       ];
     },
@@ -627,11 +627,11 @@ export default {
       // from y 10 to 18 where the arrow leaves; the head keeps 2 clear of the page
       const { h } = g, x0 = 3 + h, x1 = 14 - h, y0 = 1 + h, y1 = 23 - h, c = 3 - h, f = 4, ay = 14;
       return [
-        line(`M${n(x1)} 10V${n(y0 + f)}L${n(x1 - f)} ${n(y0)}H${n(x0 + c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0)} ${n(y0 + c)}V${n(y1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0 + c)} ${n(y1)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x1)} ${n(y1 - c)}V18`, { n: 'page', role: S }),
+        line(g.bent([[x1, 10], [x1, y0 + f], [x1 - f, y0], [x0, y0, g.arcOf(g.round(c))], [x0, y1, g.arcOf(c)], [x1, y1, g.arcOf(c)], [x1, 18]]), { n: 'page', role: S }),
         line(arrow(g, [8, ay], [23 - h, ay], L2), { n: 'arrow', role: P })
       ];
     },
-    area: (g) => { const { h } = g, x0 = 3 + h, x1 = 14 - h, y0 = 1 + h, y1 = 23 - h, c = 3 - h; return [{ n: 'page', d: `M${n(x1)} ${n(y0 + 4)}L${n(x1 - 4)} ${n(y0)}H${n(x0 + c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0)} ${n(y0 + c)}V${n(y1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0 + c)} ${n(y1)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x1)} ${n(y1 - c)}Z` }]; },
+    area: (g) => { const { h } = g, x0 = 3 + h, x1 = 14 - h, y0 = 1 + h, y1 = 23 - h, c = g.arcOf(g.round(3 - h)); return [{ n: 'page', d: g.polygon([[x0, y0], [x1 - 4, y0], [x1, y0 + 4], [x1, y1], [x0, y1]], [c, 0, 0, c, c]) }]; },
     light: ['arrow'],
     fx: { t: 'keys', on: ['arrow'], x: [0.9, -0.2] }
   },

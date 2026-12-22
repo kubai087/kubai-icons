@@ -11,10 +11,11 @@ const n = (v) => +(+v).toFixed(3);
 
 /** Parses a path into absolute commands { c, a: [args] } (M L H V C Q A Z; relative ones made absolute). */
 export function parse(d) {
-  const t = d.match(/[MLHVCQAZmlhvcqaz]|-?\d*\.?\d+(?:e-?\d+)?/g), out = [];
-  let i = 0, x = 0, y = 0, x0 = 0, y0 = 0, c = '';
+  const t = d.match(/[MLHVCQSTAZmlhvcqstaz]|-?\d*\.?\d+(?:e-?\d+)?/g), out = [];
+  // ctl: the last control point of the curve before, which a smooth curve (S, T) mirrors
+  let i = 0, x = 0, y = 0, x0 = 0, y0 = 0, c = '', ctl = null;
   const num = () => +t[i++];
-  const ARGS = { M: 2, L: 2, H: 1, V: 1, C: 6, Q: 4, A: 7, Z: 0 };
+  const ARGS = { M: 2, L: 2, H: 1, V: 1, C: 6, Q: 4, S: 4, T: 2, A: 7, Z: 0 };
   while (i < t.length) {
     if (/[A-Za-z]/.test(t[i])) c = t[i++];
     const C = c.toUpperCase(), rel = c !== C, a = [];
@@ -27,7 +28,14 @@ export function parse(d) {
     if (C === 'H') { out.push({ c: 'L', a: [a[0], y] }); x = a[0]; }
     else if (C === 'V') { out.push({ c: 'L', a: [x, a[0]] }); y = a[0]; }
     else if (C === 'Z') { out.push({ c: 'Z', a: [] }); x = x0; y = y0; }
+    else if (C === 'S' || C === 'T') {
+      // written out as the C or Q it stands for
+      const kind = C === 'S' ? 'C' : 'Q', m = ctl?.kind === kind ? [2 * x - ctl.x, 2 * y - ctl.y] : [x, y];
+      out.push({ c: kind, a: [...m, ...a] }); ctl = { kind, x: C === 'S' ? a[0] : m[0], y: C === 'S' ? a[1] : m[1] };
+      x = a[a.length - 2]; y = a[a.length - 1]; continue;
+    }
     else { out.push({ c: C, a }); x = a[a.length - 2]; y = a[a.length - 1]; if (C === 'M') { x0 = x; y0 = y; c = rel ? 'l' : 'L'; } }
+    ctl = C === 'C' ? { kind: 'C', x: a[2], y: a[3] } : C === 'Q' ? { kind: 'Q', x: a[0], y: a[1] } : null;
     if (C === 'Z' && i < t.length && !/[A-Za-z]/.test(t[i])) c = 'L';
   }
   return out;
@@ -63,14 +71,39 @@ export function flatten(d) {
   push();
   return polys;
 }
-export function distance([px, py], polys) {
-  let best = Infinity;
-  for (const P of polys) for (let k = 1; k < P.length; k++) {
-    const [ax, ay] = P[k - 1], [bx, by] = P[k], dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy || 1;
-    const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / L));
-    best = Math.min(best, Math.hypot(px - ax - t * dx, py - ay - t * dy));
+// A polyline made ready for distance(): its points in one flat list, and a box round every BLOCK
+// segments, so the stretches that cannot be nearer than what was found are passed over. Kept with
+// the polyline, which is not changed once it is made (an icon asks thousands of times for one).
+const BLOCK = 8, READY = new WeakMap();
+function ready(P) {
+  const m = P.length, xy = new Float64Array(m * 2), box = new Float64Array(Math.ceil(Math.max(0, m - 1) / BLOCK) * 4);
+  for (let k = 0; k < m; k++) { xy[2 * k] = P[k][0]; xy[2 * k + 1] = P[k][1]; }
+  for (let b = 0; 4 * b < box.length; b++) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (let k = b * BLOCK; k <= Math.min(m - 1, (b + 1) * BLOCK); k++) { const x = xy[2 * k], y = xy[2 * k + 1]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    box.set([x0, y0, x1, y1], 4 * b);
   }
-  return best;
+  const r = { m, xy, box };
+  READY.set(P, r);
+  return r;
+}
+export function distance([px, py], polys) {
+  let best = Infinity, bx = Infinity, by = 0;
+  for (const P of polys) {
+    const { m, xy, box } = READY.get(P) ?? ready(P);
+    for (let b = 0; 4 * b < box.length; b++) {
+      const ox = Math.max(box[4 * b] - px, 0, px - box[4 * b + 2]), oy = Math.max(box[4 * b + 1] - py, 0, py - box[4 * b + 3]);
+      if (ox * ox + oy * oy > best) continue;
+      for (let k = b * BLOCK + 1, end = Math.min(m - 1, (b + 1) * BLOCK); k <= end; k++) {
+        const ax = xy[2 * k - 2], ay = xy[2 * k - 1], dx = xy[2 * k] - ax, dy = xy[2 * k + 1] - ay, L = dx * dx + dy * dy || 1;
+        let t = ((px - ax) * dx + (py - ay) * dy) / L;
+        t = t < 0 ? 0 : t > 1 ? 1 : t;
+        const ex = px - ax - t * dx, ey = py - ay - t * dy, d = ex * ex + ey * ey;
+        if (d < best) { best = d; bx = ex; by = ey; }
+      }
+    }
+  }
+  return Math.hypot(bx, by);
 }
 export function inside([px, py], polys) {
   let w = false;

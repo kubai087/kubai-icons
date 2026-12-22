@@ -143,7 +143,7 @@ const set = {
     draw(g) {
       const { h } = g, d = g.s - 2, t = 2 + h, c = 1.5;
       return [
-        line(`M8 ${n(5 + h)}V${n(t + c)}A${c} ${c} 0 0 1 ${8 + c} ${n(t)}H${16 - c}A${c} ${c} 0 0 1 16 ${n(t + c)}V${n(5 + h)}`, { n: 'handle', role: S }),
+        line(g.bent([[8, 5 + h], [8, t, g.arcOf(c)], [16, t, g.arcOf(c)], [16, 5 + h]]), { n: 'handle', role: S }),
         shell(g.box(1, 5, 22, 16, 4), { n: 'case', role: P }),
         line(plus(g, 12, 13, 2.75 - d), { n: 'cross', role: D, on: 'case' })
       ];
@@ -629,7 +629,7 @@ Object.assign(set, {
     draw(g) {
       const { h } = g, q = (3.6 - Math.max(0, g.s - 2) * 0.8) * Math.SQRT1_2;
       return [
-        line(`M10 ${n(19 - h)}V19A1 1 0 0 0 11 20H${n(16.75 + h)}`, { n: 'tube', role: S }),
+        line(g.bent([[10, 19 - h], [10, 20, g.arcOf(1)], [16.75 + h, 20]]), { n: 'tube', role: S }),
         shell(g.ring(10, 10, 9), { n: 'dial', role: P }),
         line(g.seg(10, 10, 10 + q, 10 - q), { n: 'needle', role: D, on: 'dial' }),
         shell(g.ring(19.75, 20, 3), { n: 'bulb', role: S })
@@ -758,7 +758,7 @@ Object.assign(set, {
     draw(g) {
       const { h } = g;
       return [
-        line(`M4 20V7A4 4 0 0 1 8 ${n(2 + h)}H16A4 4 0 0 1 20 7V20`, { n: 'frame', role: P }),
+        line(g.bent([[4, 20], [4, 2 + h, g.arcOf(4)], [20, 2 + h, g.arcOf(4)], [20, 20]]), { n: 'frame', role: P }),
         line(g.seg(4, 12, 20, 12), { n: 'bar', role: S }),
         solid(g.dot(4, 20.5) + g.dot(20, 20.5), { n: 'wheels', role: S })
       ];

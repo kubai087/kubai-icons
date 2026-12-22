@@ -244,7 +244,7 @@ function boxCorners(g, x, y, w, hh, c) {
 // left, into the box that replaces it; dx, dy move it with the rest of the drawing.
 function replaceArrow(g, dx = 0, dy = 0) {
   const t = [7 + dx, 10.5 + dy], L = 3;
-  return { d: `M${10.5 + dx} ${4 + dy}H${10 + dx}A3 3 0 0 0 ${7 + dx} ${7 + dy}V${t[1]}` + g.pl([[t[0] - L, t[1] - L], t, [t[0] + L, t[1] - L]]), head: [[t[0] - L, t[1] - L], t, [t[0] + L, t[1] - L]] };
+  return { d: g.bent([[10.5 + dx, 4 + dy], [7 + dx, 4 + dy, g.arcOf(3)], [7 + dx, t[1]]]) + g.pl([[t[0] - L, t[1] - L], t, [t[0] + L, t[1] - L]]), head: [[t[0] - L, t[1] - L], t, [t[0] + L, t[1] - L]] };
 }
 
 // The ampersand of Lucide on its 24 grid (lines, cubics and circular arcs), scaled by k about the
@@ -1283,7 +1283,7 @@ Object.assign(SET, {
     draw(g) {
       const { h } = g, c = 5 - h, x0 = 2 + h, x1 = 22 - h, y0 = 2 + h, y1 = 22 - h, L = 4.5;
       return [
-        line(`M12 ${n(y0)}H${n(x0 + c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0)} ${n(y0 + c)}V${n(y1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0 + c)} ${n(y1)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x1)} ${n(y1 - c)}V12`, { n: 'frame', role: S }),
+        line(g.bent([[12, y0], [x0, y0, g.arcOf(c)], [x0, y1, g.arcOf(c)], [x1, y1, g.arcOf(c)], [x1, 12]]), { n: 'frame', role: S }),
         shell(g.box(6, 10, 8, 8, 2), { n: 'box', role: P }),
         line(g.seg(15.5, 8.5, x1, y0) + g.pl([[x1 - L, y0], [x1, y0], [x1, y0 + L]]), { n: 'arrow', role: P })
       ];
@@ -1305,7 +1305,7 @@ Object.assign(SET, {
       const { h, s } = g, end = 22 - s - counterOf(s) - h, c = 11, r = 3, L = 3.5, hd = [[end - L, c - L], [end, c], [end - L, c + L]];
       return [
         shell(BOX(g), { n: 'box', role: S }),
-        line(`M8 ${n(end)}V${c + r}A${r} ${r} 0 0 1 ${8 + r} ${c}H${n(end)}` + g.pl(hd), { n: 'arrow', role: P, on: 'box' }),
+        line(g.bent([[8, end], [8, c, g.arcOf(r)], [end, c]]) + g.pl(hd), { n: 'arrow', role: P, on: 'box' }),
         ...(ctx?.variant === 'fill' ? [headFill(g, hd, 'box')] : [])
       ];
     },

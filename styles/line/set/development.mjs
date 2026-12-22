@@ -276,7 +276,7 @@ const SET = {
       const r = rim(g), c = 3;
       return [
         line(g.seg(6, 6 + r, 6, 18 - r), { n: 'main', role: S, part: 'graph' }),
-        line(`M18 ${n(18 - r)}V${6 + c}A${c} ${c} 0 0 0 ${18 - c} 6H13`, { n: 'req', role: S, part: 'graph' }),
+        line(g.bent([[18, 18 - r], [18, 6, g.arcOf(c)], [13, 6]]), { n: 'req', role: S, part: 'graph' }),
         node(g, 6, 6, 'n1'),
         node(g, 6, 18, 'n2'),
         node(g, 18, 18, 'n3')
@@ -294,7 +294,7 @@ const SET = {
       const r = rim(g), c = 3, y0 = 1, y = 12 + y0;
       return [
         line(g.seg(12, 18 + y0 - r, 12, y), { n: 'stem', role: S, part: 'graph' }),
-        line(`M6 ${n(6 + y0 + r)}V${y - c}A${c} ${c} 0 0 0 ${6 + c} ${y}H${18 - c}A${c} ${c} 0 0 0 18 ${y - c}V${n(6 + y0 + r)}`, { n: 'fork', role: S, part: 'graph' }),
+        line(g.bent([[6, 6 + y0 + r], [6, y, g.arcOf(c)], [18, y, g.arcOf(c)], [18, 6 + y0 + r]]), { n: 'fork', role: S, part: 'graph' }),
         node(g, 6, 6 + y0, 'n1'),
         node(g, 18, 6 + y0, 'n2'),
         node(g, 12, 18 + y0, 'n3')
@@ -321,7 +321,7 @@ const SET = {
     plan: '主体：一对方括号（圆角和花括号的上下角一致）',
     weights: { [P]: 1 },
     draw(g) {
-      const bracket = (k) => { const x = (v) => n(12 + k * (v - 12)), sw = k < 0 ? 1 : 0; return `M${x(8.5)} 3H${x(6)}A3 3 0 0 ${sw} ${x(3)} 6V18A3 3 0 0 ${sw} ${x(6)} 21H${x(8.5)}`; };
+      const bracket = (k) => { const x = (v) => 12 + k * (v - 12); return g.bent([[x(8.5), 3], [x(3), 3, g.arcOf(3)], [x(3), 21, g.arcOf(3)], [x(8.5), 21]]); };
       return [line(bracket(1), { n: 'left', role: P }), line(bracket(-1), { n: 'right', role: P })];
     },
     // 展开: the brackets open out and close again
@@ -335,7 +335,7 @@ const SET = {
     weights: { [P]: 0.6, [S]: 0.4 },
     draw(g) {
       return [
-        line(`M7 21V7A4 4 0 0 1 11 3H13`, { n: 'f', role: P }),
+        line(g.bent([[7, 21], [7, 3, g.arcOf(4)], [13, 3]]), { n: 'f', role: P }),
         line(g.span(2, 11, 12, 11), { n: 'bar', role: P }),
         line(g.seg(15, 15, 21, 21) + g.seg(21, 15, 15, 21), { n: 'x', role: S })
       ];
@@ -451,7 +451,7 @@ const SET = {
       const { h } = g;
       return [
         shell(g.box(2, 2, 10, 10, 2.5), { n: 'a', role: P, vc: 0 }),
-        line(`M7 ${12 - h}V15A2 2 0 0 0 9 17H${12 + h}`, { n: 'link', role: S, vc: 1 }),
+        line(g.bent([[7, 12 - h], [7, 17, g.arcOf(2)], [12 + h, 17]]), { n: 'link', role: S, vc: 1 }),
         shell(g.box(12, 12, 10, 10, 2.5), { n: 'b', role: P, vc: 2 })
       ];
     },
@@ -466,7 +466,7 @@ const SET = {
     draw(g) {
       const { h } = g;
       return [
-        line(`M12 ${8 - h}V11` + `M6 ${14 + h}V13A2 2 0 0 1 8 11H16A2 2 0 0 1 18 13V${14 + h}`, { n: 'links', role: S, vc: 1 }),
+        line(`M12 ${8 - h}V11` + g.bent([[6, 14 + h], [6, 11, g.arcOf(2)], [18, 11, g.arcOf(2)], [18, 14 + h]]), { n: 'links', role: S, vc: 1 }),
         shell(g.box(7, 1, 10, 7, 1.75), { n: 'top', role: P, vc: 0 }),
         shell(g.box(2, 14, 8, 7, 1.75), { n: 'left', role: P, vc: 2 }),
         shell(g.box(14, 14, 8, 7, 1.75), { n: 'right', role: P, vc: 2 })
@@ -494,8 +494,8 @@ const SET = {
     draw(g) {
       const r = rim(g), c = 3;
       return [
-        line(`M18 ${n(18 - r)}V${6 + c}A${c} ${c} 0 0 0 ${18 - c} 6H13`, { n: 'l1', role: S, part: 'graph' }),
-        line(`M6 ${n(6 + r)}V${18 - c}A${c} ${c} 0 0 0 ${6 + c} 18H11`, { n: 'l2', role: S, part: 'graph' }),
+        line(g.bent([[18, 18 - r], [18, 6, g.arcOf(c)], [13, 6]]), { n: 'l1', role: S, part: 'graph' }),
+        line(g.bent([[6, 6 + r], [6, 18, g.arcOf(c)], [11, 18]]), { n: 'l2', role: S, part: 'graph' }),
         node(g, 6, 6, 'n1'),
         node(g, 18, 18, 'n2')
       ];
@@ -510,8 +510,8 @@ const SET = {
     draw(g) {
       const r = rim(g), c = 3, a = 2.25;
       return [
-        line(`M18 ${n(18 - r)}V${6 + c}A${c} ${c} 0 0 0 ${18 - c} 6H12.5` + g.pl([[12.5 + a, 6 - a], [12.5, 6], [12.5 + a, 6 + a]]), { n: 'l1', role: S, part: 'graph' }),
-        line(`M6 ${n(6 + r)}V${18 - c}A${c} ${c} 0 0 0 ${6 + c} 18H11.5` + g.pl([[11.5 - a, 18 - a], [11.5, 18], [11.5 - a, 18 + a]]), { n: 'l2', role: S, part: 'graph' }),
+        line(g.bent([[18, 18 - r], [18, 6, g.arcOf(c)], [12.5, 6]]) + g.pl([[12.5 + a, 6 - a], [12.5, 6], [12.5 + a, 6 + a]]), { n: 'l1', role: S, part: 'graph' }),
+        line(g.bent([[6, 6 + r], [6, 18, g.arcOf(c)], [11.5, 18]]) + g.pl([[11.5 - a, 18 - a], [11.5, 18], [11.5 - a, 18 + a]]), { n: 'l2', role: S, part: 'graph' }),
         node(g, 6, 6, 'n1'),
         node(g, 18, 18, 'n2')
       ];
@@ -565,7 +565,7 @@ const SET = {
       const r = rim(g), c = 3, x = 1;
       return [
         line(g.seg(6 + x, 6 + r, 6 + x, 18 - r), { n: 'main', role: S, part: 'graph' }),
-        line(`M${19 + x} 12.5V${6 + c}A${c} ${c} 0 0 0 ${19 + x - c} 6H${13 + x}`, { n: 'req', role: S, part: 'graph' }),
+        line(g.bent([[19 + x, 12.5], [19 + x, 6, g.arcOf(c)], [13 + x, 6]]), { n: 'req', role: S, part: 'graph' }),
         node(g, 6 + x, 6, 'n1'),
         node(g, 6 + x, 18, 'n2'),
         line(g.span(19 + x, 15, 19 + x, 21) + g.span(16 + x, 18, 22 + x, 18), { n: 'plus', role: P })
@@ -727,8 +727,8 @@ const SET = {
       const { h } = g;
       return [
         shell(g.box(2, 2, 20, 20, 5), { n: 'board', role: P }),
-        line(`M11 9H12A2 2 0 0 0 14 7V${n(2 + h)}`, { n: 't1', role: D, on: 'board', ends: 'out' }),
-        line(`M10 ${n(22 - h)}V17A2 2 0 0 1 12 15H13`, { n: 't2', role: D, on: 'board', ends: 'out' }),
+        line(g.bent([[11, 9], [14, 9, g.arcOf(2)], [14, 2 + h]]), { n: 't1', role: D, on: 'board', ends: 'out' }),
+        line(g.bent([[10, 22 - h], [10, 15, g.arcOf(2)], [13, 15]]), { n: 't2', role: D, on: 'board', ends: 'out' }),
         solid(g.circ(9, 9, 2), { n: 'p1', role: D, on: 'board' }),
         solid(g.circ(15, 15, 2), { n: 'p2', role: D, on: 'board' })
       ];
@@ -757,7 +757,7 @@ const SET = {
     draw(g) {
       const { h } = g, c = 5 - h, a = 2 + h, b = 22 - h;
       return [
-        line(`M${n(b)} 11V${n(a + c)}A${n(c)} ${n(c)} 0 0 0 ${n(b - c)} ${n(a)}H${n(a + c)}A${n(c)} ${n(c)} 0 0 0 ${n(a)} ${n(a + c)}V${n(b - c)}A${n(c)} ${n(c)} 0 0 0 ${n(a + c)} ${n(b)}H11`, { n: 'frame', role: S }),
+        line(g.bent([[b, 11], [b, a, g.arcOf(c)], [a, a, g.arcOf(c)], [a, b, g.arcOf(c)], [11, b]]), { n: 'frame', role: S }),
         shell(kite(g, [11.5 + g.h, 11.5 + g.h], 12 - g.s), { n: 'arrow', role: P })
       ];
     },
@@ -772,7 +772,7 @@ const SET = {
     draw(g) {
       const { h } = g, top = 17 + h;
       return [
-        line(`M4 ${n(top)}V14A2 2 0 0 1 6 12H18A2 2 0 0 1 20 14V${n(top)}M12 ${n(9 - h)}V${n(top)}`, { n: 'tree', role: S, part: 'map' }),
+        line(g.bent([[4, top], [4, 12, g.arcOf(2)], [20, 12, g.arcOf(2)], [20, top]]) + `M12 ${n(9 - h)}V${n(top)}`, { n: 'tree', role: S, part: 'map' }),
         shell(g.box(7, 1, 10, 8, 2), { n: 'root', role: P, part: 'map' }),
         shell(g.box(1, 17, 6, 6, 1.5) + g.box(9, 17, 6, 6, 1.5) + g.box(17, 17, 6, 6, 1.5), { n: 'pages', role: P, part: 'map' })
       ];
@@ -804,7 +804,7 @@ const SET = {
       const r = rim(g), k = 3.5 - g.h * 0.5;
       return [
         line(g.seg(6, 12.5, 6, 22 - g.h), { n: 'main', role: S }),
-        line(`M12 6H15A3 3 0 0 1 18 9V${n(18 - r)}`, { n: 'req', role: S, part: 'graph' }),
+        line(g.bent([[12, 6], [18, 6, g.arcOf(3)], [18, 18 - r]]), { n: 'req', role: S, part: 'graph' }),
         node(g, 18, 18, 'node'),
         line(g.seg(6 - k, 6 - k, 6 + k, 6 + k) + g.seg(6 + k, 6 - k, 6 - k, 6 + k), { n: 'x', role: P })
       ];
@@ -848,7 +848,7 @@ const SET = {
     weights: { [P]: 0.8, [S]: 0.2 },
     draw(g) {
       return [
-        line(`M4 ${1 + g.h}V17.5A2.5 2.5 0 0 0 6.5 20H${23 - g.h}`, { n: 'axes', role: P }),
+        line(g.bent([[4, 1 + g.h], [4, 20, g.arcOf(2.5)], [23 - g.h, 20]]), { n: 'axes', role: P }),
         ...[[8.4, 15.6], [12.6, 11.4], [16.8, 7.2]].map(([x, y], i) => line(g.seg(x, y, x + 1.1, y - 1.1), { n: `d${i}`, role: S }))
       ];
     },
@@ -862,7 +862,7 @@ const SET = {
     weights: { [P]: 0.55, [S]: 0.45 },
     draw(g) {
       return [
-        line('M5 9.75V16.75A2.25 2.25 0 0 0 7.25 19H14.25M5.7 18.3L12 12', { n: 'axes', role: P }),
+        line(g.bent([[5, 9.75], [5, 19, g.arcOf(2.25)], [14.25, 19]]) + `M5.7 18.3L12 12`, { n: 'axes', role: P }),
         line(g.ring(5, 4, 3), { n: 'ha', role: S }),
         line(g.ring(20, 19, 3), { n: 'hb', role: S })
       ];

@@ -278,8 +278,8 @@ const SET = {
     draw(g) {
       const { h } = g, a = 6, b = 18, c = 2.25;
       return [
-        line(`M${a} ${n(2 + h)}V${b - c}A${c} ${c} 0 0 0 ${a + c} ${b}H${n(22 - h)}`, { n: 'c1', role: P }),
-        line(`M${n(2 + h)} ${a}H${b - c}A${c} ${c} 0 0 1 ${b} ${a + c}V${n(22 - h)}`, { n: 'c2', role: P })
+        line(g.bent([[a, 2 + h], [a, b, g.arcOf(c)], [22 - h, b]]), { n: 'c1', role: P }),
+        line(g.bent([[2 + h, a], [b, a, g.arcOf(c)], [b, 22 - h]]), { n: 'c2', role: P })
       ];
     },
     // 裁剪: the two corners close in on the frame and spring back
@@ -475,7 +475,8 @@ const SET = {
     draw(g) {
       const { h } = g, T = diag(h, [-0.25, 0.25]), c = 11.55 - (h - 1) * 1.1, R = 13.2 - h, r = 9.9 + h;
       const head = [...arcPts(c, 0, R, -52, 52, 18), ...arcPts(c, 0, r, 44, -44, 14)].map(T);
-      const rad = head.map((_, i) => (i === 0 || i === 18 || i === 19 || i === head.length - 1 ? 0.7 : 0));
+      // the four corners of the head's two points are corners; the points between lie on its arcs
+      const rad = head.map((_, i) => (i === 0 || i === 18 || i === 19 || i === head.length - 1 ? g.round(0.7) : 0));
       return [
         line(g.pl([[0.8, 0], [c + r, 0]].map(T)), { n: 'handle', role: S }),
         shell(g.polygon(head, rad), { n: 'head', role: P })
@@ -494,7 +495,7 @@ const SET = {
     draw(g) {
       const { h } = g;
       return [
-        line(`M${n(19 - h)} 5H${n(21 - h)}A2 2 0 0 1 ${n(23 - h)} 7V10A2 2 0 0 1 ${n(21 - h)} 12H14A2 2 0 0 0 12 14V16`, { n: 'arm', role: S }),
+        line(g.bent([[19 - h, 5], [23 - h, 5, g.arcOf(2)], [23 - h, 12, g.arcOf(2)], [12, 12, g.arcOf(2)], [12, 16]]), { n: 'arm', role: S }),
         shell(g.box(10, 16, 4, 7, 2), { n: 'grip', role: S }),
         shell(g.box(1, 2, 18, 6, 2.75), { n: 'roller', role: P })
       ];
@@ -529,7 +530,7 @@ const SET = {
       const { h } = g;
       return [
         line('M11 8.3L13.76 5.54A2.64 2.64 0 0 1 17.5 5.54L19.26 7.3A2.64 2.64 0 0 1 19.26 11.04L11 19.3', { n: 'card2', role: S }),
-        line(`M17.3 13H${n(22 - h - 2.25)}A2.25 2.25 0 0 1 ${n(22 - h)} 15.25V${n(22 - h - 2.25)}A2.25 2.25 0 0 1 ${n(22 - h - 2.25)} ${n(22 - h)}H10`, { n: 'card3', role: S }),
+        line(g.bent([[17.3, 13], [22 - h, 13, g.arcOf(2.25)], [22 - h, 22 - h, g.arcOf(2.25)], [10, 22 - h]]), { n: 'card3', role: S }),
         shell(g.box(2, 2, 10, 20, [2.75, 2.75, 5, 5]), { n: 'card1', role: P }),
         // the pin shrinks at heavy weights to keep its space from the card's sides
         solid(g.circ(7, 17, 1 - Math.max(0, g.s - 2) * 0.6), { n: 'hole', role: D, on: 'card1' })

@@ -452,8 +452,8 @@ const set = {
       return [
         line(`M10 ${n(yb)}V${n(3 + h)}A2 2 0 0 1 14 ${n(3 + h)}V${n(yb)}`, { n: 'trunk', role: P, only: 'outline' }),
         shell(g.rr(10, 1 + h, 4, yb - 1 - h, [2, 2, 0, 0]), { n: 'trunk', role: P, only: 'fill' }),
-        line('M10 15H7A3 3 0 0 1 4 12V8', { n: 'armL', role: S }),
-        line('M14 12H17A3 3 0 0 0 20 9V5', { n: 'armR', role: S }),
+        line(g.bent([[10, 15], [4, 15, g.arcOf(3)], [4, 8]]), { n: 'armL', role: S }),
+        line(g.bent([[14, 12], [20, 12, g.arcOf(3)], [20, 5]]), { n: 'armR', role: S }),
         line(g.span(3, yb, 21, yb), { n: 'ground', role: S })
       ];
     },
@@ -576,7 +576,7 @@ const set = {
       // thin dot of ink inside it)
       const { h } = g, r = 2 - Math.max(0, g.s - 2) * 1.2, cy = 15.5 - h;
       return [
-        line(`M${n(1 + h)} 21H17A3 3 0 0 0 20 18V11.5`, { n: 'body', role: S }),
+        line(g.bent([[1 + h, 21], [20, 21, g.arcOf(3)], [20, 11.5]]), { n: 'body', role: S }),
         line(g.pl([[17 + h, 5.5], [20, 11.5], [23 - h, 5.5]]), { n: 'feelers', role: S }),
         shell(g.ring(10, cy, 7), { n: 'shell', role: P }),
         ctx?.variant === 'fill' ? solid(g.circ(10, cy, r + g.h), { n: 'whorl', role: D, on: 'shell' }) : line(g.arc(10, cy, r, 90, 360), { n: 'whorl', role: D, on: 'shell' })

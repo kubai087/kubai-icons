@@ -91,8 +91,29 @@ for (const [name, fx, title] of jobs) {
       if (op < 0.05) continue;
       const M = p.getScreenCTM(), L = p.getTotalLength(), stroked = p.getAttribute('stroke') && p.getAttribute('stroke') !== 'none';
       const half = stroked ? ((+p.getAttribute('stroke-width') || 0) / 2) * Math.hypot(M.a, M.b) * u : 0;
+      const to = (q) => [(M.a * q.x + M.c * q.y + M.e - box.left) * u, (M.b * q.x + M.d * q.y + M.f - box.top) * u];
+      // A flat line end (butt) reaches half the stroke sideways only, not past the end: each open
+      // subpath is measured by itself, and within half a stroke of its ends the reach is sideways.
+      if (stroked && p.getAttribute('stroke-linecap') === 'butt') {
+        const local = (+p.getAttribute('stroke-width') || 0) / 2;
+        for (const sub of p.getAttribute('d').split(/(?=M)/)) {
+          const e = p.cloneNode(false); e.setAttribute('d', sub); p.parentNode.appendChild(e);
+          const len = e.getTotalLength(), open = !/Z\s*$/i.test(sub);
+          for (let i = 0; i <= 80; i++) {
+            const at = (len * i) / 80, [x, y] = to(e.getPointAtLength(at));
+            let rx = half, ry = half;
+            if (open && (at < local || len - at < local)) {
+              const [x0, y0] = to(e.getPointAtLength(Math.max(0, at - 0.05))), [x1, y1] = to(e.getPointAtLength(Math.min(len, at + 0.05))), k = Math.hypot(x1 - x0, y1 - y0) || 1;
+              rx = (half * Math.abs(y1 - y0)) / k; ry = (half * Math.abs(x1 - x0)) / k;
+            }
+            worst = Math.max(worst, -x + rx, x + rx - 24, -y + ry, y + ry - 24);
+          }
+          e.remove();
+        }
+        continue;
+      }
       for (let i = 0; i <= 80; i++) {
-        const q = p.getPointAtLength((L * i) / 80), x = (M.a * q.x + M.c * q.y + M.e - box.left) * u, y = (M.b * q.x + M.d * q.y + M.f - box.top) * u;
+        const [x, y] = to(p.getPointAtLength((L * i) / 80));
         worst = Math.max(worst, -x + half, x + half - 24, -y + half, y + half - 24);
       }
     }

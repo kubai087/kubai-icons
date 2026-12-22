@@ -47,6 +47,8 @@ const lines = [
   '',
   'Each style is checked as check.mjs checks the set (check.mjs --style), with two more checks: hand (rounded corners drawn by hand, which no style changes) and tint (the closing line of an open shell\'s fill shows in solid-tint). A finding is new when round does not have the same rule on the same icon.',
   '',
+  'In a style, pixel, keyline, size and weight measure what the style does by its own rules as part of the style: layers the fit made smaller are not held to whole pixels, what sharpening adds and what the fit took are taken off before a side is compared with the key shape, the least size follows the fit scale, and ink shares are compared with round\'s measured shares. The exact terms are in each style\'s findings.md (本风格下的检查口径) and in the legend of check.mjs. Round is checked as designed.',
+  '',
   '| Style | Findings | Icons | New findings | New icons |', '|---|---|---|---|---|',
   ...styles.map((s) => {
     const fresh = found[s].filter((f) => !base.has(f.key));
@@ -73,5 +75,5 @@ const lines = [
 fs.mkdirSync(path.join(here, 'check-out', 'styles'), { recursive: true });
 const file = path.join(here, 'check-out', 'styles', 'style-check.md');
 fs.writeFileSync(file, lines.join('\n') + '\n');
-console.log(lines.slice(4, 6 + styles.length).join('\n'));
+console.log(lines.slice(6, 8 + styles.length).join('\n'));
 console.log(path.relative(process.cwd(), file));

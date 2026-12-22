@@ -132,10 +132,10 @@ const cover = (g) => shell(g.box(6, 1, 15, 22, 3.75), { n: 'cover', role: P });
 const rings = (g, ys = [6, 12, 18]) => line(ys.map((y) => g.seg(3 + g.h, y, 6 + g.h, y)).join(''), { n: 'rings', role: S });
 
 // Copies of icons.mjs's mail and message-square, the bases of their variants here.
-// The flap: an arc from the middles of the two top corners, sagging by sag; also its centre and
+// The flap: an arc from the middles of the two top corners as they are drawn in the style, sagging by sag; also its centre and
 // radius, so a fill variant can test how close it comes to a notch.
 function mailFlap(g, sag = 6.6 - g.h * 0.6) {
-  const { h } = g, c = 4.25 - h, k = 0.293 * c, x0 = 1 + h + k, x1 = 23 - h - k, y0 = 3 + h + k;
+  const { h } = g, c = g.drawn(4.25 - h), k = 0.293 * c, x0 = 1 + h + k, x1 = 23 - h - k, y0 = 3 + h + k;
   const ch = x1 - x0, R = (ch * ch / 4 + sag * sag) / (2 * sag), cy = y0 + sag - R, a0 = (Math.asin((y0 - cy) / R) * 180) / Math.PI;
   return { d: g.arc(12, cy, R, a0, 180 - a0), cy, R, a0 };
 }
@@ -208,7 +208,7 @@ const phoneWith = (label, plan, mark, fx) => ({
 function tray(g, y0 = 10.5, sy = 13) {
   const { h } = g, c = 4.25 - h;
   return [
-    line(`M${n(1 + h)} ${y0}V${n(22 - h - c)}A${n(c)} ${n(c)} 0 0 0 ${n(1 + h + c)} ${n(22 - h)}H${n(23 - h - c)}A${n(c)} ${n(c)} 0 0 0 ${n(23 - h)} ${n(22 - h - c)}V${y0}`, { n: 'tray', role: S }),
+    line(g.bent([[1 + h, y0], [1 + h, 22 - h, g.arcOf(c)], [23 - h, 22 - h, g.arcOf(c)], [23 - h, y0]]), { n: 'tray', role: S }),
     line(g.pl([[1 + h, sy], [6.5, sy], [9, sy + 4], [15, sy + 4], [17.5, sy], [23 - h, sy]]), { n: 'slot', role: S })
   ];
 }
@@ -443,7 +443,7 @@ const SET = {
     draw(g) {
       const { h } = g, x = 2 + h, y = 9, L = 6;
       return [
-        line(`M${n(x)} ${y}H15A6 6 0 0 1 21 ${y + 6}V${n(22 - h)}`, { n: 'shaft', role: P }),
+        line(g.bent([[x, y], [21, y, g.arcOf(6)], [21, 22 - h]]), { n: 'shaft', role: P }),
         line(g.pl([[x + L, y - L], [x, y], [x + L, y + L]]), { n: 'head', role: P })
       ];
     },
@@ -740,7 +740,7 @@ const SET = {
       const { h, s } = g, k = 0.95 - (s - 2) * 0.35, ey = ctx?.variant === 'fill' ? Math.min(10.75, 12.5 + 4 * Math.SQRT1_2 - 1.5 * s - g.dr * k) : 10.75;
       return [
         shell(g.polygon([[2 + h, 2 + h], [16, 2 + h], [22 - h, 8], [22 - h, 22 - h], [2 + h, 22 - h]], [5 - h, 0.6, 0.6, 5 - h, 5 - h]), { n: 'sheet', role: P }),
-        line(`M16 ${n(2 + h)}V6A2 2 0 0 0 18 8H${n(22 - h)}`, { n: 'fold', role: S, only: 'outline' }),
+        line(g.bent([[16, 2 + h], [16, 8, g.arcOf(2)], [22 - h, 8]]), { n: 'fold', role: S, only: 'outline' }),
         solid(g.dot(8.75, ey, k) + g.dot(14.25, ey, k), { n: 'eyes', role: D, on: 'sheet' }),
         line(g.arc(11.5, 12.5, 4, 45, 135), { n: 'mouth', role: D, on: 'sheet' })
       ];
@@ -792,7 +792,7 @@ const SET = {
     draw(g) {
       const { h } = g, y = 9, L = 6, x1 = 2 + h, x2 = x1 + 6;
       return [
-        line(`M${n(x2)} ${y}H15A6 6 0 0 1 21 ${y + 6}V${n(22 - h)}` + g.pl([[x2 + L, y - L], [x2, y], [x2 + L, y + L]]), { n: 'shaft', role: P }),
+        line(g.bent([[x2, y], [21, y, g.arcOf(6)], [21, 22 - h]]) + g.pl([[x2 + L, y - L], [x2, y], [x2 + L, y + L]]), { n: 'shaft', role: P }),
         line(g.pl([[x1 + L, y - L], [x1, y], [x1 + L, y + L]]), { n: 'head', role: P })
       ];
     },

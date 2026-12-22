@@ -30,7 +30,7 @@ const set = {
     draw(g) {
       const { h } = g, top = 10, sh = 14, x0 = 3 + h, x1 = 21 - h, tip = 23.9 - h * 1.5, y0 = 1 + h;
       return [
-        line(`M7 ${top}V${n(y0 + 2.5)}A2.5 2.5 0 0 1 9.5 ${n(y0)}H14.5A2.5 2.5 0 0 1 17 ${n(y0 + 2.5)}V${top}`, { n: 'barrel', role: S }),
+        line(g.bent([[7, top], [7, y0, g.arcOf(2.5)], [17, y0, g.arcOf(2.5)], [17, top]]), { n: 'barrel', role: S }),
         shell(g.polygon([[x0, top], [x1, top], [x1, sh], [12, tip], [x0, sh]], [1.3, 1.3, 1.8, 1.3, 1.8]), { n: 'nib', role: P }),
         line(g.seg(12, top, 12, 16.5), { n: 'slit', role: D, on: 'nib' })
       ];
@@ -311,8 +311,8 @@ const set = {
     weights: { [P]: 1 },
     draw(g) {
       const [t, b] = CAP, r = 4, e = 6;
-      return [line(`M${12 + e} ${t}H${12 + r}A${r} ${r} 0 0 0 12 ${t + r}V${b - r}A${r} ${r} 0 0 0 ${12 + r} ${b}H${12 + e}`
-        + `M${12 - e} ${t}H${12 - r}A${r} ${r} 0 0 1 12 ${t + r}V${b - r}A${r} ${r} 0 0 1 ${12 - r} ${b}H${12 - e}`, { n: 'beam', role: P })];
+      return [line(g.bent([[12 + e, t], [12, t, g.arcOf(r)], [12, b, g.arcOf(r)], [12 + e, b]])
+        + g.bent([[12 - e, t], [12, t, g.arcOf(r)], [12, b, g.arcOf(r)], [12 - e, b]]), { n: 'beam', role: P })];
     },
     // the cursor blinks
     fx: { t: 'keys', on: 'all', a: [0.15, 1, 0.15], ms: 720 }
@@ -540,7 +540,7 @@ Object.assign(more, {
       return [
         line(letterLowA(g, 7, cy, R), { n: 'a', role: P }),
         line(g.circ(17, cy, R - h) + g.seg(17 - R + h, 2 + h, 17 - R + h, cy + R - h), { n: 'b', role: P }),
-        line(`M3 17V19A2 2 0 0 0 5 21H19A2 2 0 0 0 21 19V17`, { n: 'bracket', role: S })
+        line(g.bent([[3, 17], [3, 21, g.arcOf(2)], [21, 21, g.arcOf(2)], [21, 17]]), { n: 'bracket', role: S })
       ];
     },
     fx: { t: 'draw', on: ['bracket'] }
@@ -648,7 +648,7 @@ Object.assign(more, {
     weights: { [P]: 0.7, [D]: 0.3 },
     draw(g) {
       const { h } = g, a = 2 + h, b = 22 - h, c = 3.5, r = 3 - h * 0.5, m = [11, 13];
-      const corner = (x, y, sx, sy) => `M${n(x)} ${n(y + sy * c)}V${n(y + sy * r)}A${n(r)} ${n(r)} 0 0 ${sx * sy > 0 ? 1 : 0} ${n(x + sx * r)} ${n(y)}H${n(x + sx * c)}`;
+      const corner = (x, y, sx, sy) => g.bent([[x, y + sy * c], [x, y, g.arcOf(r)], [x + sx * c, y]]);
       const dashes = [
         corner(a, a, 1, 1), g.seg(m[0], a, m[1], a), corner(b, a, -1, 1), g.seg(b, m[0], b, m[1]),
         corner(b, b, -1, -1), g.seg(m[1], b, m[0], b), corner(a, b, 1, -1), g.seg(a, m[1], a, m[0])
@@ -730,8 +730,8 @@ Object.assign(more, {
       const r = 2, x = 9, t = 2 + g.h, b = 22 - g.h;
       return [
         shell(g.box(1, 7, 22, 10, 2.75), { n: 'field', role: P }),
-        line(`M${x + r + 0.5} ${n(t)}H${x + r}A${r} ${r} 0 0 0 ${x} ${n(t + r)}V${n(b - r)}A${r} ${r} 0 0 0 ${x + r} ${n(b)}H${x + r + 0.5}`
-          + `M${x - r - 0.5} ${n(t)}H${x - r}A${r} ${r} 0 0 1 ${x} ${n(t + r)}V${n(b - r)}A${r} ${r} 0 0 1 ${x - r} ${n(b)}H${x - r - 0.5}`, { n: 'beam', role: S, gap: true })
+        line(g.bent([[x + r + 0.5, t], [x, t, g.arcOf(r)], [x, b, g.arcOf(r)], [x + r + 0.5, b]])
+          + g.bent([[x - r - 0.5, t], [x, t, g.arcOf(r)], [x, b, g.arcOf(r)], [x - r - 0.5, b]]), { n: 'beam', role: S, gap: true })
       ];
     },
     light: ['beam'],
@@ -777,7 +777,7 @@ Object.assign(more, {
       const { h } = g, { o, L, W, open } = PEN_BOX, p = pencilAt(g, o, L, W, 4.8, 4.4), c = 5 - h, y0 = 2 + h, x0 = 2 + h, x1 = 22 - h, y1 = 22 - h;
       // The box runs from the end of its top edge round the left and bottom to the end of its
       // right edge; both ends stop the same way short of the pencil (it lies on the diagonal x + y = 24).
-      const box = `M${n(open)} ${n(y0)}L${n(x0 + c)} ${n(y0)}A${n(c)} ${n(c)} 0 0 0 ${n(x0)} ${n(y0 + c)}L${n(x0)} ${n(y1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0 + c)} ${n(y1)}L${n(x1 - c)} ${n(y1)}A${n(c)} ${n(c)} 0 0 0 ${n(x1)} ${n(y1 - c)}L${n(x1)} ${n(24 - open)}`;
+      const R = g.arcOf(g.round(c)), box = g.bent([[open, y0], [x0, y0, R], [x0, y1, R], [x1, y1, R], [x1, 24 - open]]);
       // In the fill the box is a closed shape and the pencil cuts its way out through the corner.
       const e = W / 2 + g.g, k = Math.SQRT1_2, Pt = ([u, v]) => [o[0] + (u + v) * k, o[1] + (v - u) * k];
       const cut = g.polygon([[-g.g, -e], [L + 10, -e], [L + 10, e], [-g.g, e]].map(Pt));
@@ -818,7 +818,7 @@ Object.assign(more, {
       return [
         line(g.span(2, 3, 22, 3) + g.span(TX, 12, 22, 12) + g.span(TX, 21, 22, 21), { n: 'rows', role: P }),
         // the trunk hangs from the parent row's left end
-        line(`M${n(2 + g.h)} 3V10A2 2 0 0 0 ${n(4 + g.h)} 12H7M${n(2 + g.h)} 10V19A2 2 0 0 0 ${n(4 + g.h)} 21H7`, { n: 'tree', role: S })
+        line(g.bent([[2 + g.h, 3], [2 + g.h, 12, g.arcOf(2)], [7, 12]]) + g.bent([[2 + g.h, 10], [2 + g.h, 21, g.arcOf(2)], [7, 21]]), { n: 'tree', role: S })
       ];
     },
     light: ['tree'],
@@ -867,7 +867,7 @@ Object.assign(more, {
     allow: { size: '空格符本身是一条扁的托架，加高就成了托盘' },
     draw(g) {
       const { h } = g, x0 = 2 + h, x1 = 22 - h, y0 = 8.5, yb = 15;
-      return [line(`M${n(x0)} ${y0}V${yb - 2.25}A2.25 2.25 0 0 0 ${n(x0 + 2.25)} ${yb}H${n(x1 - 2.25)}A2.25 2.25 0 0 0 ${n(x1)} ${yb - 2.25}V${y0}`, { n: 'bar', role: P })];
+      return [line(g.bent([[x0, y0], [x0, yb, g.arcOf(2.25)], [x1, yb, g.arcOf(2.25)], [x1, y0]]), { n: 'bar', role: P })];
     },
     // the space bar is pressed and springs back
     fx: { t: 'keys', on: 'all', y: [1.2, 0], ms: 240 }

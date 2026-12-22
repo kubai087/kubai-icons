@@ -99,7 +99,9 @@ export function bendsOf(d) {
 // The style the corners are looked for in: every corner a style can reach made square, so what
 // still turns between two straight edges is drawn by hand.
 const TIP = 60;
-const SQUARE = { corner: { max: 0, shape: 0.4, tip: TIP }, smooth: { run: 1 } };
+// (tip 0: the tips a style keeps round, and the corners kept with them, are squared here too, so
+// none of them is taken for a corner drawn by hand)
+const SQUARE = { corner: { max: 0, shape: 0.4, tip: 0 }, smooth: { run: 1 } };
 
 /**
  * The corners drawn by hand in every shape an icon's variants are drawn from at stroke s: the
@@ -107,7 +109,7 @@ const SQUARE = { corner: { max: 0, shape: 0.4, tip: TIP }, smooth: { run: 1 } };
  * { r, turn, at, d, tf, layer, from: Set of 'outline' | 'fill' | 'tint' }.
  */
 export function handCorners(icon, s = 2) {
-  const style = { ...activeStyle(), ...SQUARE };
+  const style = { ...activeStyle(), ...SQUARE, fit: false };
   const shapes = withStyle(style, () => {
     const outline = layersOf(icon, s, 'outline').map((l) => ({ ...l, from: 'outline' }));
     const fill = layersOf(icon, s, 'fill').map((l) => ({ ...l, from: 'fill' }));

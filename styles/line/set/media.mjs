@@ -1,8 +1,8 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // media: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: images video film music headphones stop record fast-forward rewind skip-forward skip-back repeat shuffle eject playlist album radio equalizer audio-lines subtitles picture-in-picture aperture focus clapperboard live
-import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
-import { slash, badge, enclose, circ, gapOf, counterOf, keyBox } from '../kit.mjs';
+import { n, P, S, D, cup, toEnds, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
+import { slash, badge, enclose, circ, gapOf, counterOf, keyBox, withStyle } from '../kit.mjs';
 import { off, notched } from '../variants.mjs';
 import { playMark, lineFix, ringSide, eraseUp } from './devices.mjs';
 import { tidy } from '../tidy.mjs';
@@ -23,7 +23,8 @@ const tri = (g, pts, r = TRI_R) => g.polygon(pts, [r, r, r]);
 // (the path is M, then a corner of two curves before each edge, the back side closing it)
 const backTri = (d) => { const q = d.split(/(?=[LCZ])/); return `M${q[6].slice(1)}${q[7]}${q[8]}L${q[0].slice(1)}${q[1]}${q[2]}`; };
 const pair = (g, a, b) => [
-  line(backTri(tri(g, a, TRI_PAIR)), { n: 't1', role: P, only: 'outline' }),
+  // its ends where the designed corners end, in every style (toEnds)
+  line(toEnds(backTri(tri(g, a, TRI_PAIR)), backTri(withStyle(null, () => tri(g, a, TRI_PAIR)))), { n: 't1', role: P, only: 'outline' }),
   shell(tri(g, a, TRI_PAIR), { n: 't1', role: P, only: 'fill' }),
   shell(tri(g, b, TRI_PAIR), { n: 't2', role: P, occ: true })
 ];
@@ -31,6 +32,9 @@ const pair = (g, a, b) => [
 const ffTris = (g) => { const W = 14, A = 9; return [triRight(g, 2, W, A), triRight(g, 10, W, A)]; };
 // Skip: a triangle as large as play's beside a bar at the far edge, 2 clear of the tip.
 const skipTri = (g) => { const W = 18.5, A = 11.1; return triRight(g, 3, W, A); };
+// The bar beside it, from y 3 to 21, as tall as the triangle. Square points take the triangle past
+// that by 1.26 at both ends; the bar then runs 1 further at both ends, by as much as the points are square.
+const skipBar = (g, x) => { const c = g.style?.corner, more = g.style?.join === 'miter' ? 1 - (c?.tip ? c.hold ?? 1 : 0) : 0; return g.span(x, 3 - more, x, 21 + more); };
 // Arrowhead of the small loop and crossing arrows (repeat, shuffle): legs 3 along each axis.
 const HEAD = 3;
 const headRight = (g, x, y) => g.pl([[x - HEAD, y - HEAD], [x, y], [x - HEAD, y + HEAD]]);
@@ -50,7 +54,7 @@ const SCR = 3.5;
 const openScreen = (g) => {
   const { h } = g, c = SCR - h, t = 2 + h, b = 17 - h, r = 23 - h, l = 1 + h;
   return [
-    line(`M12.5 ${n(t)}H${n(l + c)}A${n(c)} ${n(c)} 0 0 0 ${n(l)} ${n(t + c)}V${n(b - c)}A${n(c)} ${n(c)} 0 0 0 ${n(l + c)} ${n(b)}H${n(r - c)}A${n(c)} ${n(c)} 0 0 0 ${n(r)} ${n(b - c)}V12.5`, { n: 'screen', role: P }),
+    line(g.bent([[12.5, t], [l, t, g.arcOf(c)], [l, b, g.arcOf(c)], [r, b, g.arcOf(c)], [r, 12.5]]), { n: 'screen', role: P }),
     line(g.seg(12, 17 - h, 12, 21) + g.span(7, 21, 17, 21), { n: 'stand', role: P })
   ];
 };
@@ -181,7 +185,7 @@ const icons = {
       const fill = ctx?.variant === 'fill', e = fill ? Math.max(0, s + g.g - 3) : 0, h = g.h, c = 3.5 - h;
       const sx = fill ? 1 + s + g.dr * k + 0.5 : 1 + s + o, sy = fill ? 7 + e + s + g.dr * k + 0.5 : 7 + s + o;
       return [
-        fill ? line(`M8.5 ${n(3 + h)}H${n(23 - h - c)}A${n(c)} ${n(c)} 0 0 1 ${n(23 - h)} ${n(3 + h + c)}V13.5`, { n: 'back', role: S })
+        fill ? line(g.bent([[8.5, 3 + h], [23 - h, 3 + h, g.arcOf(c)], [23 - h, 13.5]]), { n: 'back', role: S })
           : shell(g.box(5, 3, 18, 14, 3.5), { n: 'back', role: S }),
         shell(g.box(1, 7 + e, 18 - e, 14 - e, 3.5), { n: 'front', role: P, occ: true }),
         line(hill(g, { cx: 16.5, cy: 26.5, r: 11, bottom: 21, right: 19 - e }), { n: 'hill', role: D, on: 'front' }),
@@ -291,6 +295,7 @@ const icons = {
     plan: '主体：两个向右的三角，后一个在前面，挡住前一个的尖（切出间隙）。圆角与播放相同',
     weights: { [P]: 1 },
     // the second triangle is in front: its clear band hides the tip of the first
+    parts: [['t1', 't2']],
     draw(g) { const [a, b] = ffTris(g); return pair(g, a, b); },
     fx: { t: 'keys', on: [['t2'], ['t1']], by: true, x: [1], stagger: 70, ms: 360 }
   },
@@ -299,6 +304,7 @@ const icons = {
     label: '快退', key: 'square', fit: 'x',
     plan: '同快进，方向向左',
     weights: { [P]: 1 },
+    parts: [['t1', 't2']],
     draw(g) { const [a, b] = ffTris(g); return pair(g, mirror(a), mirror(b)); },
     fx: { t: 'keys', on: [['t2'], ['t1']], by: true, x: [-1], stagger: 70, ms: 360 }
   },
@@ -309,7 +315,7 @@ const icons = {
     weights: { [P]: 0.72, [S]: 0.28 },
     allow: { keyline: '三角与播放同比例，竖条与三角等高，上下不到方形参考线' },
     // drawn 1 to the right: the triangle's point carries less weight than its base
-    draw(g) { const { h } = g; return [shell(tri(g, skipTri(g)), { n: 'tri', role: P }), line(g.span(23 - h, 3, 23 - h, 21), { n: 'bar', role: S })]; },
+    draw(g) { const { h } = g; return [shell(tri(g, skipTri(g)), { n: 'tri', role: P }), line(skipBar(g, 23 - h), { n: 'bar', role: S })]; },
     light: [],
     // 跳到下一首: the triangle runs up to the bar
     fx: { t: 'keys', on: ['tri'], x: [1.4], ms: 300 }
@@ -320,7 +326,7 @@ const icons = {
     plan: '同下一首，方向向左',
     weights: { [P]: 0.72, [S]: 0.28 },
     allow: { keyline: '同下一首' },
-    draw(g) { const { h } = g; return [shell(tri(g, mirror(skipTri(g))), { n: 'tri', role: P }), line(g.span(1 + h, 3, 1 + h, 21), { n: 'bar', role: S })]; },
+    draw(g) { const { h } = g; return [shell(tri(g, mirror(skipTri(g))), { n: 'tri', role: P }), line(skipBar(g, 1 + h), { n: 'bar', role: S })]; },
     light: [],
     fx: { t: 'keys', on: ['tri'], x: [-1.4], ms: 300 }
   },
@@ -332,8 +338,8 @@ const icons = {
     draw(g) {
       const c = 3.5;
       return [
-        line(`M3 11V${6 + c}A${c} ${c} 0 0 1 ${3 + c} 6H20.5` + headRight(g, 20.5, 6), { n: 'top', role: P }),
-        line(`M21 13V${18 - c}A${c} ${c} 0 0 1 ${21 - c} 18H3.5` + headLeft(g, 3.5, 18), { n: 'bottom', role: P })
+        line(g.bent([[3, 11], [3, 6, g.arcOf(c)], [20.5, 6]]) + headRight(g, 20.5, 6), { n: 'top', role: P }),
+        line(g.bent([[21, 13], [21, 18, g.arcOf(c)], [3.5, 18]]) + headLeft(g, 3.5, 18), { n: 'bottom', role: P })
       ];
     },
     area: (g) => [{ n: 'top', d: g.rr(3, 6, 18, 12, [3.5, 0, 3.5, 0]) }],
@@ -349,8 +355,8 @@ const icons = {
     draw(g) {
       // drawn 0.5 to the left: the two heads pull the weight right
       return [
-        line(rpl([[2.5, 6], [6, 6], [16, 18], [20.5, 18]], 1.75) + headRight(g, 20.5, 18), { n: 'back', role: P }),
-        line(rpl([[2.5, 18], [6, 18], [16, 6], [20.5, 6]], 1.75) + headRight(g, 20.5, 6), { n: 'front', role: P, gap: true })
+        line(g.bent([[2.5, 6], [6, 6, g.arcOf(1.75)], [16, 18, g.arcOf(1.75)], [20.5, 18]]) + headRight(g, 20.5, 18), { n: 'back', role: P }),
+        line(g.bent([[2.5, 18], [6, 18, g.arcOf(1.75)], [16, 6, g.arcOf(1.75)], [20.5, 6]]) + headRight(g, 20.5, 6), { n: 'front', role: P, gap: true })
       ];
     },
     fx: { t: 'draw', on: ['back', 'front'], stagger: 120 }
@@ -520,10 +526,10 @@ const icons = {
     weights: { [P]: 0.78, [D]: 0.22 },
     draw(g) {
       const { h } = g, c = 5 - h, a = 2 + h, b = 22 - h, e = 8, f = 16;
-      const corners = `M${n(a)} ${e}V${n(a + c)}A${n(c)} ${n(c)} 0 0 1 ${n(a + c)} ${n(a)}H${e}` +
-        `M${f} ${n(a)}H${n(b - c)}A${n(c)} ${n(c)} 0 0 1 ${n(b)} ${n(a + c)}V${e}` +
-        `M${n(b)} ${f}V${n(b - c)}A${n(c)} ${n(c)} 0 0 1 ${n(b - c)} ${n(b)}H${f}` +
-        `M${e} ${n(b)}H${n(a + c)}A${n(c)} ${n(c)} 0 0 1 ${n(a)} ${n(b - c)}V${f}`;
+      const corners = g.bent([[a, e], [a, a, g.arcOf(c)], [e, a]]) +
+        g.bent([[f, a], [b, a, g.arcOf(c)], [b, e]]) +
+        g.bent([[b, f], [b, b, g.arcOf(c)], [f, b]]) +
+        g.bent([[e, b], [a, b, g.arcOf(c)], [a, f]]);
       return [line(corners, { n: 'frame', role: P }), shell(g.ring(12, 12, 3.5), { n: 'point', role: D })];
     },
     area: (g) => [{ n: 'frame', d: g.rr(2 + g.h, 2 + g.h, 20 - g.s, 20 - g.s, 5 - g.h) }],
@@ -598,8 +604,8 @@ const icons = {
     draw(g) {
       const c = 3.5, y0 = 6 + g.s + g.clear, y1 = 18 - g.s - g.clear;
       return [
-        line(`M3 11V${6 + c}A${c} ${c} 0 0 1 ${3 + c} 6H20.5` + headRight(g, 20.5, 6), { n: 'top', role: P }),
-        line(`M21 13V${18 - c}A${c} ${c} 0 0 1 ${21 - c} 18H3.5` + headLeft(g, 3.5, 18), { n: 'bottom', role: P }),
+        line(g.bent([[3, 11], [3, 6, g.arcOf(c)], [20.5, 6]]) + headRight(g, 20.5, 6), { n: 'top', role: P }),
+        line(g.bent([[21, 13], [21, 18, g.arcOf(c)], [3.5, 18]]) + headLeft(g, 3.5, 18), { n: 'bottom', role: P }),
         line(g.pl([[10.75, y0 + 1.25], [12, y0], [12, y1]]), { n: 'one', role: D })
       ];
     },
@@ -763,7 +769,7 @@ const icons = {
     draw(g) {
       const { h } = g, c = SCR - h, b = 17 - h, l = 1 + h, r = 23 - h, t = 3 + h;
       return [
-        line(`M5 ${n(b)}H${n(l + c)}A${n(c)} ${n(c)} 0 0 1 ${n(l)} ${n(b - c)}V${n(t + c)}A${n(c)} ${n(c)} 0 0 1 ${n(l + c)} ${n(t)}H${n(r - c)}A${n(c)} ${n(c)} 0 0 1 ${n(r)} ${n(t + c)}V${n(b - c)}A${n(c)} ${n(c)} 0 0 1 ${n(r - c)} ${n(b)}H19`, { n: 'screen', role: P }),
+        line(g.bent([[5, b], [l, b, g.arcOf(c)], [l, t, g.arcOf(c)], [r, t, g.arcOf(c)], [r, b, g.arcOf(c)], [19, b]]), { n: 'screen', role: P }),
         shell(g.polygon([[12, 13.5], [17, 21 - h], [7, 21 - h]], [1.2, 1.2, 1.2]), { n: 'tri', role: S })
       ];
     },
@@ -892,8 +898,8 @@ const icons = {
       // The halves are the same turned half round; at heavy weights their ends draw back a little
       // so the breaks keep clear.
       const { h, s } = g, c = 4.25 - h, t = 4 + h, b = 20 - h, l = 1 + h, r = 23 - h, k = 2.5, d = Math.max(0, s - 2) / 2, tip = 9.5 - d, end = 11 - d;
-      const half = `M${n(end)} ${n(b)}H${n(l + c)}A${n(c)} ${n(c)} 0 0 1 ${n(l)} ${n(b - c)}V${n(t + c)}A${n(c)} ${n(c)} 0 0 1 ${n(l + c)} ${n(t)}H${n(tip)}`;
-      const back = `M${n(24 - end)} ${n(t)}H${n(r - c)}A${n(c)} ${n(c)} 0 0 1 ${n(r)} ${n(t + c)}V${n(b - c)}A${n(c)} ${n(c)} 0 0 1 ${n(r - c)} ${n(b)}H${n(24 - tip)}`;
+      const half = g.bent([[end, b], [l, b, g.arcOf(c)], [l, t, g.arcOf(c)], [tip, t]]);
+      const back = g.bent([[24 - end, t], [r, t, g.arcOf(c)], [r, b, g.arcOf(c)], [24 - tip, b]]);
       return [
         line(half + g.pl([[tip - k, t - k], [tip, t], [tip - k, t + k]]), { n: 'front', role: P }),
         line(back + g.pl([[24 - tip + k, b - k], [24 - tip, b], [24 - tip + k, b + k]]), { n: 'rear', role: P }),
