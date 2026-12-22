@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Code, Prose, Title } from "@/components/docs/prose";
 import { Faq } from "@/learn/faq";
-import { LineWall } from "@/learn/style-wall";
+import { LineWall } from "@/learn/style-walls";
 import { learnMeta, learnPage } from "@/learn/pages";
 
 const HREF = "/docs/guides/line/";

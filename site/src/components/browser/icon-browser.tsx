@@ -29,7 +29,7 @@ import { markIconSeen, markNewSetSeen, useNewSetSeen } from "@/lib/seen-new";
 import { agentPrompt, asset, requestUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
-import { IconGrid } from "./icon-grid";
+import { IconGrid, IconGridWait } from "./icon-grid";
 import { IconDialog } from "./icon-dialog";
 import { StyleIndex } from "./style-index";
 import { MIXED, MIXED_FILL, STYLE_OPTIONS, SWATCHES, colorFor, mixedColor, mixedColors, usePrefs } from "./prefs";
@@ -69,11 +69,12 @@ function iconsFor(all: Searchable[], query: string, cat: string, sets: BrowserSe
 }
 
 /**
+ * `fresh`: the styles with new icons, so the New category has its place before the icons load.
  * `sets`: each style's icon sets, on the English and Chinese pages, which open in place.
  * `footer`: the layered style's "All icons by category" section, shown under the browser while
  * the layered style is on show; the other styles show their own in its place.
  */
-export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { categories: Category[]; firstChunk?: string; sets?: Record<IconStyle, BrowserSet[]>; footer?: React.ReactNode }) {
+export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer }: { categories: Category[]; firstChunk?: string; fresh?: IconStyle[]; sets?: Record<IconStyle, BrowserSet[]>; footer?: React.ReactNode }) {
   // Both start downloading with the page instead of waiting for the app to start.
   preload(asset("/data/index.json"), { as: "fetch", crossOrigin: "anonymous" });
   if (firstChunk) preloadModule(asset(firstChunk), { as: "script" });
@@ -107,6 +108,15 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
   const bar = useRef<HTMLDivElement>(null);
 
   const [failed, setFailed] = useState(false);
+  // What the address asks for shows from the first paint, while the icons are still loading.
+  useLayoutEffect(() => {
+    const u = readUrl();
+    if (u.q) setQ(u.q);
+    if (u.cat) setCat(u.cat);
+    // Links to a layered icon set name the layered style too, so a saved style doesn't hide the set.
+    if (u.style === "layered" || u.style === "duotone" || u.style === "line") { setPrefs({ style: u.style }); setStyleKey(u.style); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const load = useCallback(() => {
     setFailed(false);
     loadIndex().then((ix) => {
@@ -114,11 +124,6 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
       const u = readUrl();
       if (u.q) loadKeywords(locale).catch(() => { /* names and tags still search */ });
       else loadKeywordsLater(locale);
-      setQ(u.q);
-      setCat(u.cat);
-      // A style in the address shows from the first render, with nothing to wait for. Links to a
-      // layered icon set name the layered style too, so a saved style doesn't hide the set.
-      if (u.style === "layered" || u.style === "duotone" || u.style === "line") { setPrefs({ style: u.style }); setStyleKey(u.style); }
       if (u.icon) setOpen(listOf(ix, u.style === "duotone" || u.style === "line" ? u.style : "layered").find((i) => i.name === u.icon) ?? null);
     }, () => setFailed(true));
   }, []);
@@ -173,7 +178,7 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
 
   // The style on show has a New category only while some of its icons are new.
   const newSet = useMemo(() => list.filter((i) => i.new).map((i) => i.name).join(","), [list]);
-  const hasNew = newSet !== "";
+  const hasNew = index ? newSet !== "" : Boolean(fresh?.includes(styleKey));
   // The icon sets of the style on show, and the one open in the grid.
   const styleSets = useMemo(() => sets?.[styleKey] ?? [], [sets, styleKey]);
   const openSet = cat.startsWith(SET) ? styleSets.find((x) => SET + x.id === cat) : undefined;
@@ -185,7 +190,7 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
   useEffect(() => { if (index && ((cat === NEW_CAT && !hasNew) || (cat.startsWith(SET) && !openSet))) setCat(""); }, [index, cat, hasNew, openSet]);
   const newSeen = useNewSetSeen(newSet);
   // Opening the New category, or an icon in it, retires its mark.
-  useEffect(() => { if (hasNew && cat === NEW_CAT) markNewSetSeen(newSet); }, [hasNew, cat, newSet]);
+  useEffect(() => { if (newSet && cat === NEW_CAT) markNewSetSeen(newSet); }, [cat, newSet]);
   useEffect(() => { if (open?.new) markIconSeen(open.name); }, [open]);
   const results = useMemo(() => iconsFor(list, query, cat, styleSets), [list, query, cat, styleSets]);
 
@@ -250,7 +255,7 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
         {hasNew && (
           <button type="button" aria-current={cat === NEW_CAT} onClick={() => pickCat(NEW_CAT)} className={cn(navItem({ active: cat === NEW_CAT }), big)}>
             <span className="truncate">{tr("New", "新增")}</span>
-            {!newSeen && <span aria-hidden className="size-1.5 shrink-0 rounded-pill bg-brand" />}
+            {index && !newSeen && <span aria-hidden className="size-1.5 shrink-0 rounded-pill bg-brand" />}
           </button>
         )}
         <SetsEntry style={styleKey} sets={styleSets} current={openSet?.id ?? ""} open={setsOpen} onToggle={() => setSetsOpen((v) => !v)} onPick={(e, id) => filterTo(e, SET + id)} rowClassName={big} />
@@ -408,7 +413,7 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
           </div>
           </div>
         </div>
-        <div className="min-h-dvh">
+        <div className="min-h-dvh" aria-busy={!index && !failed}>
           {openSet && (
             // The set on show, with the way back to every icon and a link to the set's own page.
             <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -427,7 +432,9 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
               <p className="text-muted-foreground">{tr("The icons could not be loaded.", "图标加载失败")}</p>
               <Button variant="outline" size="xl" onClick={load}>{tr("Try again", "重试")}</Button>
             </div>
-          ) : index && results.length === 0 ? (
+          ) : !index ? (
+            <IconGridWait tile={tile} size={gridSize} count={openSet?.icons.length} />
+          ) : results.length === 0 ? (
             <div className={"flex flex-col items-center px-4 py-20 text-center"} data-kubai-trigger>
               {/* drawn in the style being browsed, at its current line variant and stroke */}
               <div className={cn(tileStyle({ interactive: false }), "size-20")}>
@@ -464,7 +471,7 @@ export function IconBrowser({ categories: cats, firstChunk, sets, footer }: { ca
         className="lg:hidden"
         title={tr("Categories", "分类")}
         raised={saved > 0}
-        label={<>{catName}{index ? <span className="ms-1.5 font-normal text-muted-foreground tabular-nums">{results.length}</span> : null}</>}
+        label={<>{catName}{index ? <span className="ms-1.5 font-normal text-muted-foreground tabular-nums">{results.length}</span> : failed ? null : <span aria-hidden className="skeleton-in ms-1.5 inline-block h-2.5 w-[4ch] rounded-sm bg-skeleton" />}</>}
         trailing={!duo && <>
           <span aria-hidden className="h-5 w-px bg-border" />
           {selectButton("h-9 rounded-pill px-3.5", true)}
