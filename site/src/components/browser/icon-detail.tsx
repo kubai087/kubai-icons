@@ -384,17 +384,18 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
                 <CodeBlock key={k} code={snippets[k]} className={cn("invisible [grid-area:1/1] max-sm:hidden", tall(k))} />
               ))}
               {Object.keys(snippets).map((k) => (
-                <TabsContent key={k} value={k} className="[grid-area:1/1] inert:hidden">
-                  <CodeBlock code={snippets[k]} html={highlightSnippet(snippets[k])} className={cn("h-full overflow-hidden", tall(k))} onCopy={() => { track("icon_copy", { icon: meta.name, format: k }); }} />
+                <TabsContent key={k} value={k} className={cn("[grid-area:1/1] inert:hidden", tall(k) && "relative sm:[grid-area:1/1/3/2]")}>
+                  <CodeBlock code={snippets[k]} html={highlightSnippet(snippets[k])} className={cn("h-full overflow-hidden", tall(k), tall(k) && "sm:absolute sm:inset-0 sm:[&_pre]:h-full")} onCopy={() => { track("icon_copy", { icon: meta.name, format: k }); }} />
                 </TabsContent>
               ))}
+              {/* The HTML code is drawn in the chosen style already, so it takes the command's place. */}
+              {shaped && (
+                <div inert={shownLang === "html"} className={cn("space-y-2 pt-2 [grid-area:2/1]", shownLang === "html" && "invisible max-sm:hidden")}>
+                  <p className="text-caption text-muted-foreground">{tr("To show this style, run this once in your project:", "要在项目里显示当前风格，运行一次这条命令")}</p>
+                  <ShapeCommand via="icon" />
+                </div>
+              )}
             </div>
-            {shaped && shownLang !== "html" && (
-              <div className="space-y-2">
-                <p className="text-caption text-muted-foreground">{tr("To show this style, run this once in your project:", "要在项目里显示当前风格，运行一次这条命令")}</p>
-                <ShapeCommand via="icon" />
-              </div>
-            )}
           </Tabs>
         )}
 
