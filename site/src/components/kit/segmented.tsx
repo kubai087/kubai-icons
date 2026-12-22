@@ -21,15 +21,14 @@ export function Segmented<V extends string>({ value, options, onChange, label, d
   return (
     <div className={cn("relative w-fit max-w-full min-w-0 rounded-lg", fill && "max-sm:w-full", well)}>
       {arrows}
-      {/* On touch screens the row reaches past the track, so it doesn't cut the items' taller tap area. */}
-      <div ref={ref} style={style} className={cn("relative isolate rounded-lg p-[3px] pointer-coarse:-my-1.5 pointer-coarse:py-[9px]", scrollRow)}>
+      <div ref={ref} style={style} className={cn("relative isolate rounded-lg p-[3px]", scrollRow)}>
         <ToggleGroup value={[value]} onValueChange={(v) => v[0] && onChange(v[0] as V)} spacing={0} aria-label={label} className={cn("min-w-full", fill && "max-sm:w-full")}>
           {options.map((o) => (
             <ToggleGroupItem
               key={o.value}
               value={o.value}
               title={o.title}
-              className={cn("tap relative h-[26px] min-w-fit rounded-md! text-muted-foreground pointer-coarse:after:w-full", fill && "max-sm:flex-[1_0_0]", dense ? "group-data-[spacing=0]/toggle-group:px-2" : "group-data-[spacing=0]/toggle-group:px-3", " hover:bg-transparent aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-xs aria-pressed:in-[[data-glide]]:bg-transparent! aria-pressed:in-[[data-glide]]:shadow-none!")}
+              className={cn("tap relative h-[26px] min-w-fit pointer-coarse:h-[34px] rounded-md! text-muted-foreground pointer-coarse:after:w-full", fill && "max-sm:flex-[1_0_0]", dense ? "group-data-[spacing=0]/toggle-group:px-2" : "group-data-[spacing=0]/toggle-group:px-3", " hover:bg-transparent aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-xs aria-pressed:in-[[data-glide]]:bg-transparent! aria-pressed:in-[[data-glide]]:shadow-none!")}
             >
               {o.label}
             </ToggleGroupItem>

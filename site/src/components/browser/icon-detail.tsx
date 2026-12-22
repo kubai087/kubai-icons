@@ -18,6 +18,7 @@ import { IconLink } from "@/components/kit/icon-link";
 import { Segmented } from "@/components/kit/segmented";
 import { Glide } from "@/components/kit/glide";
 import { scrollRow, useScrollRow } from "@/components/kit/scroll-row";
+import { useSmoothHeight } from "@/components/kit/use-smooth-height";
 import { quietLink, tile } from "@/components/kit/styles";
 import { toggleSaved, useSaved } from "@/lib/collection";
 import { FACETS, loadKeywords, peekKeywords, goName, pascal, swiftCase, type IconMeta, type Category, type Keywords } from "@/lib/icons";
@@ -199,6 +200,8 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
   }, [meta, P, color, variant, mainBc, duo, line, lineVariant, stroke]);
   // A saved tab with no snippet (an unknown or retired value) shows React instead.
   const shownLang = lang in snippets ? lang : "react";
+  const samples = useSmoothHeight<HTMLDivElement>(snippets[shownLang]);
+  const npm = shownLang !== "swift" && !shownLang.endsWith("go");
   const source = duo ? `${REPO}/blob/master/icons-duotone/${meta.name}.json` : line ? `${REPO}/blob/master/icons-line/${meta.name}.json` : `${REPO}/blob/master/icons/${meta.base ?? meta.name}.js`;
 
   // A line file is drawn at 24 px, the grid its strokes sit on.
@@ -360,14 +363,15 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
               {"mygo" in snippets && <><TabsTrigger value="mygo">MyGo</TabsTrigger><TabsTrigger value="nsgo">NSGo</TabsTrigger></>}
             </TabsList>
             {/* Every snippet reserves its space, so the panel keeps its height across tabs. On phones,
-                where that would leave much of the screen empty, only the chosen one takes room. */}
-            <div className="grid">
+                where that would leave much of the screen empty, only the chosen one takes room, and the
+                height eases from one to the next. */}
+            <div ref={samples} className="grid grid-rows-[minmax(0,1fr)]">
               {Object.keys(snippets).map((k) => (
                 <CodeBlock key={k} code={snippets[k]} className="invisible [grid-area:1/1] max-sm:hidden" />
               ))}
               {Object.keys(snippets).map((k) => (
-                <TabsContent key={k} value={k} className="[grid-area:1/1]">
-                  <CodeBlock code={snippets[k]} html={highlightSnippet(snippets[k])} className="h-full" onCopy={() => { track("icon_copy", { icon: meta.name, format: k }); }} />
+                <TabsContent key={k} value={k} className="[grid-area:1/1] inert:hidden">
+                  <CodeBlock code={snippets[k]} html={highlightSnippet(snippets[k])} className="h-full overflow-hidden" onCopy={() => { track("icon_copy", { icon: meta.name, format: k }); }} />
                 </TabsContent>
               ))}
             </div>
@@ -375,14 +379,21 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
         )}
 
         {meta.new && (
-          <section className="space-y-2">
+          <section>
             <p className="flex items-start gap-2 text-caption text-muted-foreground">
               <span className="shrink-0 rounded-pill bg-brand px-1.5 text-[10px] leading-4 font-semibold text-white">{tr("New", "新")}</span>
               {meta.since
                 ? tr("Added in v{version}. Projects on an earlier version need to update first.", "v{version} 新增，已安装旧版本的项目需要先更新", { version: meta.since })
                 : tr("Coming in the next release. It can’t be installed from npm yet.", "将在下个版本发布，暂时还不能从 npm 安装")}
             </p>
-            {meta.since && shownLang !== "swift" && !shownLang.endsWith("go") && <CodeBlock code={`npm i ${UPDATE_PACKAGE[shownLang as keyof typeof UPDATE_PACKAGE] ?? "kubai-icons"}@latest`} onCopy={() => track("install_copy", { icon: meta.name, via: "update" })} />}
+            {/* Swift and Go have no npm package to update, so the command folds away for them. */}
+            {meta.since && (
+              <div className={cn("grid transition-[grid-template-rows] duration-[240ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none", npm ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+                <div className="min-h-0 overflow-hidden" inert={!npm}>
+                  <CodeBlock code={`npm i ${UPDATE_PACKAGE[shownLang as keyof typeof UPDATE_PACKAGE] ?? "kubai-icons"}@latest`} className="mt-2" onCopy={() => track("install_copy", { icon: meta.name, via: "update" })} />
+                </div>
+              </div>
+            )}
           </section>
         )}
 
