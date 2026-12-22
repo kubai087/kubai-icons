@@ -311,5 +311,20 @@
  "Used in production": "Usado en producción",
  "View showcase": "Ver escaparate",
  "{count} npm downloads": "{count} descargas en npm",
- "{count} past 7 days": "{count} en los últimos 7 días"
+ "{count} past 7 days": "{count} en los últimos 7 días",
+ "Corners": "Esquinas",
+ "Crisp": "Nítido",
+ "Curves": "Curvas",
+ "Flat ends": "Extremos planos",
+ "How round the corners are": "Lo redondeadas que son las esquinas",
+ "How smoothly corners run into the lines": "La suavidad con que las esquinas se unen a las líneas",
+ "Line ends": "Extremos de línea",
+ "Neutral": "Neutro",
+ "Round": "Redondo",
+ "Round ends": "Extremos redondos",
+ "Shapes could not be loaded.": "No se pudieron cargar las formas.",
+ "Sharp": "Afilado",
+ "Spacing": "Espaciado",
+ "The clear space between parts": "El espacio libre entre las partes",
+ "The packages ship the default shape, so this code carries the drawing you see. Hover motion included.": "Los paquetes solo incluyen la forma predeterminada, así que este código lleva el dibujo que ves, con su animación al pasar el cursor."
 }

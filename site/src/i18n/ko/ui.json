@@ -311,5 +311,20 @@
  "Used in production": "실사용 프로젝트",
  "View showcase": "쇼케이스 보기",
  "{count} npm downloads": "npm 다운로드 {count}회",
- "{count} past 7 days": "최근 7일간 {count}회"
+ "{count} past 7 days": "최근 7일간 {count}회",
+ "Corners": "모서리",
+ "Crisp": "선명하게",
+ "Curves": "곡선",
+ "Flat ends": "평평한 끝",
+ "How round the corners are": "모서리의 둥근 정도",
+ "How smoothly corners run into the lines": "모서리가 선으로 이어지는 부드러운 정도",
+ "Line ends": "선 끝",
+ "Neutral": "중간",
+ "Round": "둥글게",
+ "Round ends": "둥근 끝",
+ "Shapes could not be loaded.": "모양을 불러오지 못했습니다.",
+ "Sharp": "날카롭게",
+ "Spacing": "간격",
+ "The clear space between parts": "부분 사이의 여백",
+ "The packages ship the default shape, so this code carries the drawing you see. Hover motion included.": "패키지에는 기본 모양만 들어 있으므로 이 코드에는 지금 보이는 도형 데이터가 담겨 있습니다. 호버 모션도 포함됩니다."
 }

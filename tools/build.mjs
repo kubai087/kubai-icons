@@ -384,10 +384,13 @@ if (targets.has('site')) {
   write(lineFile, `${lineIcons.map((x, i) => `import i${i} from ${JSON.stringify(path.join(core, 'dist', 'line', 'icons', `${x.def.name}.js`))};`).join('\n')}\nexport default [${lineIcons.map((_, i) => `i${i}`).join(',')}];\n`);
   entries.push({ in: lineFile, out: '_line' });
   await build({ entryPoints: entries, outdir: path.join(out, 'icons'), bundle: true, format: 'esm', minify: true, target: 'es2020', legalComments: 'none', logLevel: 'warning' });
+  // The line style's engine, which redraws a line icon with other corners, curves and spacing.
+  // It runs in a worker (site/src/lib/line-shape.ts) and loads when a visitor changes the shape.
+  await build({ entryPoints: { _shape: path.join(root, 'site/src/lib/line-shape.worker.js') }, outdir: path.join(out, 'icons'), bundle: true, format: 'iife', minify: true, target: 'es2020', legalComments: 'none', logLevel: 'warning' });
   clean(path.join(core, '.gen'));
   // The index the site searches. It is revalidated on every visit and carries a hash of each
   // module, which lets the modules themselves be cached indefinitely.
-  const hashes = Object.fromEntries([...chunks.keys(), '_duotone', '_line'].map((chunk) => [chunk, crypto.createHash('sha256').update(fs.readFileSync(path.join(out, 'icons', `${chunk}.js`))).digest('hex').slice(0, 10)]));
+  const hashes = Object.fromEntries([...chunks.keys(), '_duotone', '_line', '_shape'].map((chunk) => [chunk, crypto.createHash('sha256').update(fs.readFileSync(path.join(out, 'icons', `${chunk}.js`))).digest('hex').slice(0, 10)]));
   // The site marks the icons of the latest release that added any, and those not released
   // yet, as new. The first release added every icon, so it marks none.
   const added = Object.keys(releases).sort(compareVersions);

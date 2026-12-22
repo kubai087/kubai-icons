@@ -67,10 +67,10 @@ export function tidy(v, opts = {}) {
         if (!front.length || front.some((m) => m.tf || m.sc)) return [l];
         const hidden = front.map((m) => {
           if (m.cut) { const [A, B] = flatten(m.cut.d)[0], far = square ? boxDist : segDist; return (p, e) => far(p, A, B) < m.cut.w / 2 - e; }
-          const P = flatten(m.d), w = (m.k === 'solid' ? 0 : g.h) + gapOf(g.s), area = m.occ || m.k === 'solid';
+          const P = flatten(m.d), w = (m.k === 'solid' ? 0 : g.h) + gapOf(g.s), area = m.occ || m.k === 'solid', shut = P.map((Q) => [...Q, Q[0]]);
           // a front line's filled band (occ) has flat ends
           const far = m.occ && m.k === 'line' ? (p, e) => buttDist(p, P, e) : (p) => distance(p, P);
-          return (p, e) => (area && inside(p, P) ? -distance(p, P) : far(p, e)) < w - e;
+          return (p, e) => (area && inside(p, shut) ? -distance(p, P) : far(p, e)) < w - e;
         });
         // a slash's cuts on their own, in a style with flat ends or mitered joins (see above)
         const cuts = flat || miter ? hidden.filter((f, j) => front[j].cut) : [], cut = cuts.length ? (p, e = 0) => cuts.some((f) => f(p, e)) : null;

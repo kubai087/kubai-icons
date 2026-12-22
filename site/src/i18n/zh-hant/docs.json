@@ -1116,5 +1116,8 @@
  "<0>backdrop-filter</0> on elements over or beside the icons;": "圖示上方或旁邊的元素使用了 <0>backdrop-filter</0>；",
  "a collapse or expand transition that animates <0>width</0> instead of <1>transform</1>;": "收合或展開的轉場改變的是 <0>width</0>，而不是 <1>transform</1>；",
  "animations that never stop and are painted in the same layer as the icons.": "持續執行的動畫，且與圖示繪製在同一個合成層中。",
- "The <0>line</0> and <1>two-tone</1> styles use no filters and have the same hover motion, so they cost much less to repaint. They suit small icons in dense lists.": "<0>線性</0>與<1>雙色</1>風格不使用濾鏡，懸停動態與分層圖示相同，因此重繪的成本低得多，適合密集列表中的小圖示。"
+ "The <0>line</0> and <1>two-tone</1> styles use no filters and have the same hover motion, so they cost much less to repaint. They suit small icons in dense lists.": "<0>線性</0>與<1>雙色</1>風格不使用濾鏡，懸停動態與分層圖示相同，因此重繪的成本低得多，適合密集列表中的小圖示。",
+ "Each icon is redrawn for the shape, not only given sharper corners: the parts keep their spacing, small details stay open, and flat ends reach as far as round ones did. The packages ship the default shape. For any other, the code and files you copy from an icon carry the drawing itself, with its hover motion in the code.": "調整外形時，每個圖示都會重新繪製，而不只是改變轉角：部件之間保持間距，小細節不會糊在一起，平頭線條與圓頭線條的長度一致。npm 套件提供預設外形；其他外形在圖示詳情中複製或下載，程式碼和檔案裡帶有圖形資料，程式碼同時保留懸停動效。",
+ "In the <0>icon browser</0>, the line icons also take other shapes: Round (the default), Neutral, Crisp and Sharp, or any point between them, set with three sliders. <1>Corners</1> goes from fully round to pointed, <2>Curves</2> from corners that ease into the lines to plain arcs, and <3>Spacing</3> sets the clear space between parts. Line ends are round or flat.": "在<0>圖示庫</0>中，線性圖示還可以調整外形：圓潤（預設）、中性、俐落和銳利四種預設，也可以用三個滑桿取中間的任意值。<1>圓角</1>控制轉角從全圓到尖角，<2>曲線</2>控制轉角與直線的銜接從平滑過渡到普通圓弧，<3>間距</3>控制部件之間的留白。線端可選圓頭或平頭。",
+ "Shape": "外形"
 }

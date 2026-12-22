@@ -311,5 +311,20 @@
  "Used in production": "В продакшене",
  "View showcase": "Вся витрина",
  "{count} npm downloads": "{count} загрузок из npm",
- "{count} past 7 days": "{count} за последние 7 дней"
+ "{count} past 7 days": "{count} за последние 7 дней",
+ "Corners": "Углы",
+ "Crisp": "Чёткая",
+ "Curves": "Кривые",
+ "Flat ends": "Плоские концы",
+ "How round the corners are": "Насколько скруглены углы",
+ "How smoothly corners run into the lines": "Насколько плавно углы переходят в линии",
+ "Line ends": "Концы линий",
+ "Neutral": "Нейтральная",
+ "Round": "Круглая",
+ "Round ends": "Круглые концы",
+ "Shapes could not be loaded.": "Не удалось загрузить формы.",
+ "Sharp": "Острая",
+ "Spacing": "Интервал",
+ "The clear space between parts": "Свободное место между частями",
+ "The packages ship the default shape, so this code carries the drawing you see. Hover motion included.": "В пакетах есть только форма по умолчанию, поэтому этот код содержит показанный рисунок вместе с анимацией при наведении."
 }

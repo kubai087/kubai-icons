@@ -31,6 +31,7 @@ import { cn } from "@/lib/utils";
 import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
 import { IconGrid, IconGridWait } from "./icon-grid";
 import { IconDialog } from "./icon-dialog";
+import { LineShapeControls } from "./line-shape-controls";
 import { StyleIndex } from "./style-index";
 import { MIXED, MIXED_FILL, STYLE_OPTIONS, SWATCHES, colorFor, mixedColor, mixedColors, usePrefs } from "./prefs";
 
@@ -408,6 +409,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
                     onChange={(s) => setLineSettings({ s })}
                   />
                 </div>
+                <LineShapeControls className="mt-3" />
               </div>
             </div>
           </div>

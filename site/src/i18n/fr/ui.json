@@ -311,5 +311,20 @@
  "Used in production": "En production",
  "View showcase": "Voir la vitrine",
  "{count} npm downloads": "{count} téléchargements npm",
- "{count} past 7 days": "{count} ces 7 derniers jours"
+ "{count} past 7 days": "{count} ces 7 derniers jours",
+ "Corners": "Angles",
+ "Crisp": "Net",
+ "Curves": "Courbes",
+ "Flat ends": "Extrémités plates",
+ "How round the corners are": "Arrondi des angles",
+ "How smoothly corners run into the lines": "Douceur du passage entre les angles et les traits",
+ "Line ends": "Extrémités des traits",
+ "Neutral": "Neutre",
+ "Round": "Arrondi",
+ "Round ends": "Extrémités rondes",
+ "Shapes could not be loaded.": "Impossible de charger les formes.",
+ "Sharp": "Vif",
+ "Spacing": "Espacement",
+ "The clear space between parts": "L’espace libre entre les parties",
+ "The packages ship the default shape, so this code carries the drawing you see. Hover motion included.": "Les paquets ne contiennent que la forme par défaut : ce code contient donc le dessin affiché, avec son animation au survol."
 }

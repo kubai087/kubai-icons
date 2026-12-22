@@ -311,5 +311,20 @@
  "Used in production": "這些專案正在使用",
  "View showcase": "查看全部",
  "{count} npm downloads": "npm 累計下載 {count} 次",
- "{count} past 7 days": "近 7 天 {count} 次"
+ "{count} past 7 days": "近 7 天 {count} 次",
+ "Corners": "圓角",
+ "Crisp": "俐落",
+ "Curves": "曲線",
+ "Flat ends": "平頭",
+ "How round the corners are": "轉角的圓潤程度",
+ "How smoothly corners run into the lines": "轉角與直線銜接的平滑程度",
+ "Line ends": "線端",
+ "Neutral": "中性",
+ "Round": "圓潤",
+ "Round ends": "圓頭",
+ "Shapes could not be loaded.": "外形載入失敗",
+ "Sharp": "銳利",
+ "Spacing": "間距",
+ "The clear space between parts": "部件之間的留白",
+ "The packages ship the default shape, so this code carries the drawing you see. Hover motion included.": "npm 套件只提供預設外形，這段程式碼帶有目前外形的圖形資料，也保留懸停動效"
 }

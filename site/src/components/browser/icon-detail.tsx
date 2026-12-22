@@ -10,6 +10,9 @@ import { HoverIcon, IconImage, prefetchIcon } from "@/components/kit/icon-image"
 import { LineIcon } from "@/components/kit/line-icon";
 import { lineStill } from "kubai-icons";
 import { useLineSettings } from "@/lib/line-settings";
+import { isRound } from "@/lib/line";
+import { useShaped } from "@/lib/line-shape";
+import { shapedSnippets } from "@/lib/line-snippets";
 import { IconWait, NameWait } from "@/components/kit/skeleton";
 import { Segmented } from "@/components/kit/segmented";
 import { Glide } from "@/components/kit/glide";
@@ -154,9 +157,17 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
   const catName = cat ? tr(cat.en, cat.zh ?? cat.en) : undefined;
   const facets = locale === "en" ? FACETS : [{ key: "local" as const, label: languageOf(locale).name, zh: languageOf(locale).name }, ...FACETS];
   const duo = meta.style === "duotone", line = meta.style === "line";
-  const { variant: lineVariant, s: stroke } = useLineSettings();
+  const { variant: lineVariant, s: stroke, shape } = useLineSettings();
+  // A shape the packages don't ship is copied with its drawing: the markup for the code, and a
+  // still file for the SVG and PNG. Both are ready before a click asks for them.
+  const shaped = line && !isRound(shape);
+  const drawing = useShaped(shaped ? { name: meta.name, variant: lineVariant, s: stroke, shape } : null);
+  const badgeInk = mainBc ? icon?.tone : undefined;
+  const still = useShaped(shaped && icon ? { name: meta.name, variant: lineVariant, s: stroke, shape, still: { color: hex, size: 32, ...(badgeInk ? { badge: badgeInk } : {}) } } : null);
+  const lineFx = icon?.line?.fx;
   const snippets = useMemo((): Record<string, string> => {
     // A line icon also takes the stroke width and variant chosen in the browser.
+    if (line && shaped && drawing && still) return shapedSnippets({ name: meta.name, component: P, markup: drawing, still, fx: lineFx, color, tone: badgeInk });
     if (line) {
       const v = lineVariant === "outline" ? "" : lineVariant;
       return {
@@ -194,13 +205,15 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
       swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiIcon(.${swiftCase(meta.name)}, size: 32${swiftColor(color, "5393FF")}${variant === "soft" ? ", variant: .soft" : ""}${mainBc ? ", badge: .semantic" : ""})`,
       ...goSnippets((pkg) => goSnippet(pkg, "kubai", meta.name, [...goColor(pkg, color, "5393FF"), ...(variant === "soft" ? ["Variant: kubai.Soft"] : []), ...(mainBc ? ["SemanticBadge: true"] : [])])),
     };
-  }, [meta, P, color, variant, mainBc, duo, line, lineVariant, stroke]);
+  }, [meta, P, color, variant, mainBc, duo, line, lineVariant, stroke, shaped, drawing, still, lineFx, badgeInk]);
+  // Code that carries a drawing is long: it scrolls in a block of a usual height.
+  const drawingCode = shaped && drawing ? "[&_pre]:h-48 [&_pre]:overflow-y-auto" : undefined;
   // A saved tab with no snippet (an unknown or retired value) shows React instead.
   const shownLang = lang in snippets ? lang : "react";
   const source = duo ? `${REPO}/blob/master/icons-duotone/${meta.name}.json` : line ? `${REPO}/blob/master/icons-line/${meta.name}.json` : `${REPO}/blob/master/icons/${meta.base ?? meta.name}.js`;
 
   // A line file is drawn at 24 px, the grid its strokes sit on.
-  const svgText = () => (!icon ? "" : line && icon.line ? lineStill(icon.line, { s: stroke, variant: lineVariant, color: hex, size: 32, ...(mainBc && icon.tone ? { badge: icon.tone } : {}) }) : resolvedSvg(icon, { color, variant, badgeColor: mainBc, size: 96 }));
+  const svgText = () => (!icon ? "" : shaped && still ? still : line && icon.line ? lineStill(icon.line, { s: stroke, variant: lineVariant, color: hex, size: 32, ...(mainBc && icon.tone ? { badge: icon.tone } : {}) }) : resolvedSvg(icon, { color, variant, badgeColor: mainBc, size: 96 }));
   // The button shows a tick for a moment after a copy or a download. A copy also plays the
   // icon's motion and blooms sparks from the button.
   const [done, setDone] = useState<"copy" | "svg" | "png" | null>(null);
@@ -365,20 +378,21 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
               <TabsTrigger value="solid">Solid</TabsTrigger>
               <TabsTrigger value="html">HTML</TabsTrigger>
               <TabsTrigger value="js">JS</TabsTrigger>
-              <TabsTrigger value="swift">Swift</TabsTrigger>
+              {"swift" in snippets && <TabsTrigger value="swift">Swift</TabsTrigger>}
               {"mygo" in snippets && <><TabsTrigger value="mygo">MyGo</TabsTrigger><TabsTrigger value="nsgo">NSGo</TabsTrigger></>}
             </TabsList>
             {/* Every snippet reserves its space, so the panel keeps its height across tabs. */}
             <div className="grid">
               {Object.keys(snippets).map((k) => (
-                <CodeBlock key={k} code={snippets[k]} className="invisible [grid-area:1/1]" />
+                <CodeBlock key={k} code={snippets[k]} className={cn("invisible [grid-area:1/1]", drawingCode)} />
               ))}
               {Object.keys(snippets).map((k) => (
                 <TabsContent key={k} value={k} className="[grid-area:1/1]">
-                  <CodeBlock code={snippets[k]} className="h-full" onCopy={() => { track("icon_copy", { icon: meta.name, format: k }); }} />
+                  <CodeBlock code={snippets[k]} className={cn("h-full", drawingCode)} onCopy={() => { track("icon_copy", { icon: meta.name, format: k }); }} />
                 </TabsContent>
               ))}
             </div>
+            {shaped && <p className="text-caption text-muted-foreground">{tr("The packages ship the default shape, so this code carries the drawing you see. Hover motion included.", "npm 包只提供默认外形，这段代码带有当前外形的图形数据，也保留悬停动效")}</p>}
           </Tabs>
         )}
 

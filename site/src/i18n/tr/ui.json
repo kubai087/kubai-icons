@@ -311,5 +311,20 @@
  "Used in production": "Üretimde kullanılıyor",
  "View showcase": "Vitrini gör",
  "{count} npm downloads": "{count} npm indirmesi",
- "{count} past 7 days": "son 7 günde {count}"
+ "{count} past 7 days": "son 7 günde {count}",
+ "Corners": "Köşeler",
+ "Crisp": "Net",
+ "Curves": "Eğriler",
+ "Flat ends": "Düz uçlar",
+ "How round the corners are": "Köşelerin ne kadar yuvarlak olduğu",
+ "How smoothly corners run into the lines": "Köşelerin çizgilere ne kadar yumuşak bağlandığı",
+ "Line ends": "Çizgi uçları",
+ "Neutral": "Nötr",
+ "Round": "Yuvarlak",
+ "Round ends": "Yuvarlak uçlar",
+ "Shapes could not be loaded.": "Şekiller yüklenemedi.",
+ "Sharp": "Keskin",
+ "Spacing": "Aralık",
+ "The clear space between parts": "Parçalar arasındaki boşluk",
+ "The packages ship the default shape, so this code carries the drawing you see. Hover motion included.": "Paketler yalnızca varsayılan şekli içerir; bu kod gördüğünüz çizimi, üzerine gelme animasyonuyla birlikte taşır."
 }

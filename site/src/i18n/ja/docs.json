@@ -1116,5 +1116,8 @@
  "<0>backdrop-filter</0> on elements over or beside the icons;": "アイコンの上や隣にある要素の <0>backdrop-filter</0>",
  "a collapse or expand transition that animates <0>width</0> instead of <1>transform</1>;": "<1>transform</1> ではなく <0>width</0> をアニメーションさせる開閉のトランジション",
  "animations that never stop and are painted in the same layer as the icons.": "止まることなく動き続け、アイコンと同じ合成レイヤーに描画されるアニメーション",
- "The <0>line</0> and <1>two-tone</1> styles use no filters and have the same hover motion, so they cost much less to repaint. They suit small icons in dense lists.": "<0>線</0>スタイルと <1>2 色</1>スタイルはフィルターを使わず、ホバーモーションは同じなので、再描画のコストはずっと小さくなります。密なリストに並ぶ小さなアイコンに向いています。"
+ "The <0>line</0> and <1>two-tone</1> styles use no filters and have the same hover motion, so they cost much less to repaint. They suit small icons in dense lists.": "<0>線</0>スタイルと <1>2 色</1>スタイルはフィルターを使わず、ホバーモーションは同じなので、再描画のコストはずっと小さくなります。密なリストに並ぶ小さなアイコンに向いています。",
+ "Each icon is redrawn for the shape, not only given sharper corners: the parts keep their spacing, small details stay open, and flat ends reach as far as round ones did. The packages ship the default shape. For any other, the code and files you copy from an icon carry the drawing itself, with its hover motion in the code.": "形状を変えると、角だけでなくアイコン全体が描き直されます。パーツの間隔は保たれ、細部はつぶれず、平らな端の線も丸い端と同じ長さになります。パッケージに含まれるのは標準の形状です。それ以外の形状では、アイコンからコピーしたコードやファイルに図形そのものが入り、コードにはホバーの動きも含まれます。",
+ "In the <0>icon browser</0>, the line icons also take other shapes: Round (the default), Neutral, Crisp and Sharp, or any point between them, set with three sliders. <1>Corners</1> goes from fully round to pointed, <2>Curves</2> from corners that ease into the lines to plain arcs, and <3>Spacing</3> sets the clear space between parts. Line ends are round or flat.": "<0>アイコンブラウザ</0>では、線アイコンの形状も変えられます。丸み（標準）、ニュートラル、くっきり、シャープの 4 種類に加え、3 つのスライダーでその間を自由に選べます。<1>角丸</1>は完全な丸から尖った角まで、<2>曲線</2>は直線になめらかにつながる角から単純な円弧まで、<3>間隔</3>はパーツ間の余白を調整します。線の端は丸か平らを選べます。",
+ "Shape": "形状"
 }

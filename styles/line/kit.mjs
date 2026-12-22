@@ -1155,20 +1155,20 @@ function partFits(icon, s, drawn) {
       const gapTo = (q, r) => Math.min(...hp.map((H) => distance(q, H.P) - H.r)) - r;
       let d0 = Infinity;
       for (const i of g.ix) for (const q of pts[i]) d0 = Math.min(d0, gapTo(q, reachOf(A[i])));
-      const least = Math.min(d0, counterOf(s)) - FIT_SLACK, tips = [];
+      // (where the style draws its parts closer, one drawn at the clear space comes as much closer)
+      const least = Math.min(d0 - Math.max(0, withStyle(null, () => clearOf(s)) - clearOf(s)), counterOf(s)) - FIT_SLACK, tips = [];
       inkBoxOf(g.ix.map((i) => B[i]), s, style, tips);
       const line = g.ix.flatMap((i) => placed(B[i], sampleOf(B[i].d)).map((q) => ({ q, r: reachOf(B[i]) })));
       // a corner's point lies as far past its corner at any size
       const ends = tips.map((tip) => { let c = line[0].q, best = Infinity; for (const { q } of line) { const d = Math.hypot(q[0] - tip[0], q[1] - tip[1]); if (d < best) { best = d; c = q; } } return { q: c, off: [tip[0] - c[0], tip[1] - c[1]] }; });
-      const clear = (f) => {
+      const clear = (f, [sx, sy] = shift(f)) => {
         let d = Infinity;
-        const [sx, sy] = shift(f);
         for (const { q, r } of line) d = Math.min(d, gapTo([f * q[0] + sx, f * q[1] + sy], r));
         for (const { q, off } of ends) d = Math.min(d, gapTo([f * q[0] + sx + off[0], f * q[1] + sy + off[1]], 0));
         return d;
       };
       // (a detail that is not one closed outline stays as it is while it keeps its space)
-      if (!line.length || (!massB && clear(1) >= least)) continue;
+      if (!line.length || (!massB && Math.max(clear(1, [0, 0]), clear(1)) >= least)) continue;
       if (clear(1) < least) {
         let lo = 0.5, hi = 1;
         for (let pass = 0; pass < 12; pass++) { const f = (lo + hi) / 2; if (clear(f) >= least) lo = f; else hi = f; }
@@ -1342,12 +1342,15 @@ export function render(icon, o = {}) {
   const { weight = 'regular', variant = 'outline', mode = 'monochrome', color = 'currentColor', colors = PALETTES.brand,
     size = 24, id = 'i', motion = false, vc = null, title, roleColors, tones = {}, cuts: cutting = true } = o;
   const s = o.s ?? WEIGHTS[weight];
+  // geo: the stroke the geometry is laid out for, when it is drawn at another (the packages keep
+  // the geometry of three strokes and draw any width with the nearest)
+  const at = o.geo ?? s;
   // fitted (fitOf): drawn as for a stroke of s / k, all of it (masks and motion with it) then
   // made k times as large and moved, in one group
-  const fit = o.fitted ? null : fitOf(icon, s);
-  if (fit) { fitting = true; try { return render(icon, { ...o, s: s / fit.k, fitted: fit }); } finally { fitting = false; } }
+  const fit = o.fitted ? null : fitOf(icon, at);
+  if (fit) { fitting = true; try { return render(icon, { ...o, s: s / fit.k, geo: at / fit.k, fitted: fit }); } finally { fitting = false; } }
   const fill = variant === 'fill', duo = variant === 'solid-tint', two = variant === 'line-duo';
-  const L = layersOf(icon, s, duo || two ? 'outline' : variant).map((l, i) => ({ ...l, key: l.n ?? String(i), part: l.part ?? `#${i}` }));
+  const L = layersOf(icon, at, duo || two ? 'outline' : variant).map((l, i) => ({ ...l, key: l.n ?? String(i), part: l.part ?? `#${i}` }));
   const bg = o.bg ?? (color === 'currentColor' ? 'var(--icon-bg, #FFFFFF)' : '#FFFFFF');
   const dark = tones.dark ?? color, light = tones.light ?? mixTone(dark, TONE.light, bg);
   // the fill follows the light tone when only that is given (an accent): about half as strong
@@ -1355,12 +1358,14 @@ export function render(icon, o = {}) {
   const lit = two ? lightOf(icon, L) : new Set();
   // Parts drawn as open lines in the outline (a cart's basket, a can) have a closed form for the
   // fill variant; the tint takes that form.
-  const extra = duo ? layersOf(icon, s, 'fill').filter((l) => l.only === 'fill' && l.k === 'shell').map((l) => ({ ...l, key: l.n ?? 'x' })) : [];
+  const extra = duo ? layersOf(icon, at, 'fill').filter((l) => l.only === 'fill' && l.k === 'shell').map((l) => ({ ...l, key: l.n ?? 'x' })) : [];
   const tinted = duo ? tintOf(icon, [...L, ...extra]) : new Set();
   const paint0 = paintOf(mode, colors, color, roleColors);
   // line-duo and solid-tint take their colours from the tones, in the monochrome mode
   const toned = (duo || two) && mode === 'monochrome' && !roleColors;
-  const paint = (l) => (toned ? { c: lit.has(l) ? light : dark, a: 1 } : paint0(l));
+  // tones.badge(colour) gives a badge's own ink in place of the icon's (the packages' badgeColor)
+  const plain = (l) => (toned ? { c: lit.has(l) ? light : dark, a: 1 } : paint0(l));
+  const paint = (l) => { const q = plain(l); return l.n === 'badge' && tones.badge ? { ...q, c: tones.badge(q.c) } : q; };
   // The fill of solid-tint: the fill tone; in the palette mode the accent colour.
   const tintInk = (l) => (toned ? area : mode === 'palette' && !roleColors ? colors[Math.min(1, colors.length - 1)] : paint(l).c);
   const tintA = toned ? 1 : 0.3;
@@ -1401,7 +1406,7 @@ export function render(icon, o = {}) {
   const defs = [];
   const box = 'maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/>';
   // line-duo: what is taken out of each light part where it reaches under a dark one (litClips)
-  const clips = two ? litClips(L, lit, s, icon.fx) : new Map(), byKey = Object.fromEntries(L.map((l) => [l.key, l]));
+  const clips = two ? litClips(L, lit, at, icon.fx) : new Map(), byKey = Object.fromEntries(L.map((l) => [l.key, l]));
   // The clear bands parts in front cut round them out of layer i (gap, occ, cutD, cut), in ink.
   const bands = (i, ink) => {
     const l = L[i], B = [];
@@ -1464,7 +1469,7 @@ export function render(icon, o = {}) {
   });
   // Areas that read as enclosed though their lines are open (inside a refresh arc, a tray):
   // icon.area(g) gives them as { n, d }, n the part they move with.
-  const areas = duo && icon.area ? areasOf(icon, s).map((r) => ({ ...r, k: 'shell', key: r.n, tf: L.find((l) => l.n === r.n)?.tf })) : [];
+  const areas = duo && icon.area ? areasOf(icon, at).map((r) => ({ ...r, k: 'shell', key: r.n, tf: L.find((l) => l.n === r.n)?.tf })) : [];
   for (const l of [...extra.filter((x) => tinted.has(x)), ...areas]) {
     const t = l.tf ? ` transform="${l.tf}"` : '';
     let tint = `<path d="${l.d}" fill="${tintInk(l)}"${tintA !== 1 ? ` opacity="${n(tintA)}"` : ''}${t}/>`;

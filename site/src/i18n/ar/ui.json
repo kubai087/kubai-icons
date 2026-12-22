@@ -311,5 +311,20 @@
  "Used in production": "مستخدمة في الإنتاج",
  "View showcase": "عرض المعرض",
  "{count} npm downloads": "{count} تنزيل من npm",
- "{count} past 7 days": "{count} في آخر 7 أيام"
+ "{count} past 7 days": "{count} في آخر 7 أيام",
+ "Corners": "الزوايا",
+ "Crisp": "واضح",
+ "Curves": "المنحنيات",
+ "Flat ends": "أطراف مسطحة",
+ "How round the corners are": "مدى استدارة الزوايا",
+ "How smoothly corners run into the lines": "مدى سلاسة اتصال الزوايا بالخطوط",
+ "Line ends": "أطراف الخطوط",
+ "Neutral": "محايد",
+ "Round": "مستدير",
+ "Round ends": "أطراف مستديرة",
+ "Shapes could not be loaded.": "تعذّر تحميل الأشكال.",
+ "Sharp": "حاد",
+ "Spacing": "التباعد",
+ "The clear space between parts": "المساحة الفارغة بين الأجزاء",
+ "The packages ship the default shape, so this code carries the drawing you see. Hover motion included.": "تحتوي الحزم على الشكل الافتراضي فقط، لذا يحمل هذا الكود الرسم الذي تراه مع حركة التمرير."
 }

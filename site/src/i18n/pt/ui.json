@@ -311,5 +311,20 @@
  "Used in production": "Em produção",
  "View showcase": "Ver vitrine",
  "{count} npm downloads": "{count} downloads no npm",
- "{count} past 7 days": "{count} nos últimos 7 dias"
+ "{count} past 7 days": "{count} nos últimos 7 dias",
+ "Corners": "Cantos",
+ "Crisp": "Nítido",
+ "Curves": "Curvas",
+ "Flat ends": "Pontas retas",
+ "How round the corners are": "O quanto os cantos são arredondados",
+ "How smoothly corners run into the lines": "A suavidade com que os cantos se unem às linhas",
+ "Line ends": "Pontas das linhas",
+ "Neutral": "Neutro",
+ "Round": "Redondo",
+ "Round ends": "Pontas redondas",
+ "Shapes could not be loaded.": "Não foi possível carregar as formas.",
+ "Sharp": "Afiado",
+ "Spacing": "Espaçamento",
+ "The clear space between parts": "O espaço livre entre as partes",
+ "The packages ship the default shape, so this code carries the drawing you see. Hover motion included.": "Os pacotes trazem apenas a forma padrão, por isso este código contém o desenho que você vê, com a animação ao passar o cursor."
 }

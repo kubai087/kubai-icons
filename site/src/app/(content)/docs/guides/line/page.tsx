@@ -42,6 +42,9 @@ import { Lock, Camera } from "kubai-icons-react/line";
       <h2>Stroke width</h2>
       <p><code>strokeWidth</code> takes any width above 0, and defaults to 2; the browser on this site offers 0.25 to 3 and starts at 1.75. Match it to the weight of the text beside the icon: 1.5 for light text, 2 for regular, 2.25 for medium and 2.5 for bold. In Vue write <code>:stroke-width</code>, and on the web component <code>stroke-width</code>.</p>
       <p>At 24 pixels and a width of 2, every edge falls on whole pixels. Outlines are placed by their outer edge, so an icon keeps its size at every width, and its small details move to keep their spacing. Widths from 1.5 to 2.5 are checked icon by icon; the rest are drawn from the nearest checked width.</p>
+      <h2>Shape</h2>
+      <p>In the <Link href="/icons/?style=line">icon browser</Link>, the line icons also take other shapes: Round (the default), Neutral, Crisp and Sharp, or any point between them, set with three sliders. <strong>Corners</strong> goes from fully round to pointed, <strong>Curves</strong> from corners that ease into the lines to plain arcs, and <strong>Spacing</strong> sets the clear space between parts. Line ends are round or flat.</p>
+      <p>Each icon is redrawn for the shape, not only given sharper corners: the parts keep their spacing, small details stay open, and flat ends reach as far as round ones did. The packages ship the default shape. For any other, the code and files you copy from an icon carry the drawing itself, with its hover motion in the code.</p>
       <h2>Variants</h2>
       <table>
         <thead><tr><th><code>variant</code></th><th>Looks like</th></tr></thead>

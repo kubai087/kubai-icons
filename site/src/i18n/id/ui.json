@@ -311,5 +311,20 @@
  "Used in production": "Dipakai di produksi",
  "View showcase": "Lihat etalase",
  "{count} npm downloads": "{count} unduhan npm",
- "{count} past 7 days": "{count} dalam 7 hari terakhir"
+ "{count} past 7 days": "{count} dalam 7 hari terakhir",
+ "Corners": "Sudut",
+ "Crisp": "Tegas",
+ "Curves": "Lengkungan",
+ "Flat ends": "Ujung datar",
+ "How round the corners are": "Seberapa bulat sudutnya",
+ "How smoothly corners run into the lines": "Seberapa halus sudut menyambung ke garis",
+ "Line ends": "Ujung garis",
+ "Neutral": "Netral",
+ "Round": "Bulat",
+ "Round ends": "Ujung bulat",
+ "Shapes could not be loaded.": "Bentuk tidak dapat dimuat.",
+ "Sharp": "Tajam",
+ "Spacing": "Jarak",
+ "The clear space between parts": "Ruang kosong antarbagian",
+ "The packages ship the default shape, so this code carries the drawing you see. Hover motion included.": "Paket hanya berisi bentuk bawaan, jadi kode ini membawa gambar yang Anda lihat, lengkap dengan animasi saat kursor diarahkan."
 }

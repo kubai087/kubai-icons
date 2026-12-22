@@ -311,5 +311,20 @@
  "Used in production": "प्रोडक्शन में उपयोग",
  "View showcase": "शोकेस देखें",
  "{count} npm downloads": "{count} npm डाउनलोड",
- "{count} past 7 days": "पिछले 7 दिनों में {count}"
+ "{count} past 7 days": "पिछले 7 दिनों में {count}",
+ "Corners": "कोने",
+ "Crisp": "साफ़",
+ "Curves": "वक्र",
+ "Flat ends": "सपाट सिरे",
+ "How round the corners are": "कोने कितने गोल हैं",
+ "How smoothly corners run into the lines": "कोने रेखाओं से कितनी सहजता से जुड़ते हैं",
+ "Line ends": "रेखा के सिरे",
+ "Neutral": "सामान्य",
+ "Round": "गोल",
+ "Round ends": "गोल सिरे",
+ "Shapes could not be loaded.": "आकृतियाँ लोड नहीं हो सकीं।",
+ "Sharp": "नुकीला",
+ "Spacing": "अंतराल",
+ "The clear space between parts": "हिस्सों के बीच की खाली जगह",
+ "The packages ship the default shape, so this code carries the drawing you see. Hover motion included.": "पैकेज में केवल डिफ़ॉल्ट आकृति होती है, इसलिए इस कोड में दिख रहा चित्र ही शामिल है, होवर एनिमेशन के साथ।"
 }

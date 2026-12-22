@@ -311,5 +311,20 @@
  "Used in production": "Usato in produzione",
  "View showcase": "Vedi showcase",
  "{count} npm downloads": "{count} download npm",
- "{count} past 7 days": "{count} negli ultimi 7 giorni"
+ "{count} past 7 days": "{count} negli ultimi 7 giorni",
+ "Corners": "Angoli",
+ "Crisp": "Nitido",
+ "Curves": "Curve",
+ "Flat ends": "Estremità piatte",
+ "How round the corners are": "Quanto sono arrotondati gli angoli",
+ "How smoothly corners run into the lines": "Quanto dolcemente gli angoli si uniscono alle linee",
+ "Line ends": "Estremità delle linee",
+ "Neutral": "Neutro",
+ "Round": "Arrotondato",
+ "Round ends": "Estremità tonde",
+ "Shapes could not be loaded.": "Impossibile caricare le forme.",
+ "Sharp": "Affilato",
+ "Spacing": "Spaziatura",
+ "The clear space between parts": "Lo spazio libero tra le parti",
+ "The packages ship the default shape, so this code carries the drawing you see. Hover motion included.": "I pacchetti contengono solo la forma predefinita, quindi questo codice include il disegno che vedi, con l’animazione al passaggio del mouse."
 }

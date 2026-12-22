@@ -311,5 +311,20 @@
  "Used in production": "Im Einsatz",
  "View showcase": "Zum Showcase",
  "{count} npm downloads": "{count} npm-Downloads",
- "{count} past 7 days": "{count} in den letzten 7 Tagen"
+ "{count} past 7 days": "{count} in den letzten 7 Tagen",
+ "Corners": "Ecken",
+ "Crisp": "Klar",
+ "Curves": "Kurven",
+ "Flat ends": "Flache Enden",
+ "How round the corners are": "Wie rund die Ecken sind",
+ "How smoothly corners run into the lines": "Wie weich die Ecken in die Linien übergehen",
+ "Line ends": "Linienenden",
+ "Neutral": "Neutral",
+ "Round": "Rund",
+ "Round ends": "Runde Enden",
+ "Shapes could not be loaded.": "Die Formen konnten nicht geladen werden.",
+ "Sharp": "Scharf",
+ "Spacing": "Abstand",
+ "The clear space between parts": "Der Freiraum zwischen den Teilen",
+ "The packages ship the default shape, so this code carries the drawing you see. Hover motion included.": "Die Pakete enthalten nur die Standardform, deshalb bringt dieser Code die gezeigte Zeichnung mit, samt Hover-Animation."
 }
