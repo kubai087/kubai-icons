@@ -399,9 +399,10 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
               )}
             </div>
           </div>
-            {/* The row opens and closes by its height, so the grid below slides instead of jumping. */}
+            {/* The row opens and closes by its height, so the grid below slides instead of jumping. Only its height
+                is clipped: the slider's bead stands at the very edge, and its shadow reaches past the sides. */}
             <div aria-hidden={styleKey !== "line"} inert={styleKey !== "line"} className={cn("grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none", styleKey === "line" ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
-              <div className="min-h-0 overflow-hidden">
+              <div className="min-h-0 overflow-y-clip">
                 <LineShapeControls className="mt-3 border-t pt-3" />
               </div>
             </div>

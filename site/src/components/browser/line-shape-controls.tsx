@@ -135,7 +135,7 @@ export function LineShapeControls({ className }: { className?: string }) {
       )}
       {/* The row opens by its height, so the icons below slide instead of jumping. */}
       <div aria-hidden={!apart} inert={!apart} className={cn("grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none", apart ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
-        <div className="min-h-0 overflow-hidden">
+        <div className="min-h-0 overflow-y-clip">
           <div className="grid items-center gap-x-8 gap-y-3 pt-3 sm:grid-cols-2">
             <Axis label={tr("Corners", "圆角")} title={tr("How round the corners are", "转角的圆润程度")} value={shape.corner} onChange={(corner) => set({ corner })} />
             <Axis label={tr("Curves", "曲率")} title={tr("How smoothly corners blend into straight lines", "转角向直线过渡的平滑程度")} value={shape.smooth} onChange={(smooth) => set({ smooth })} />
