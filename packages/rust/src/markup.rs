@@ -1,14 +1,15 @@
 //! An icon's markup with its slots, read once and written for every frame.
 
-use crate::{Layers, Pose};
+use crate::pose::{Layers, Pose};
 
 /// The colours an icon is drawn in, as anything SVG takes for a colour.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Paint {
     pub ink: String,
-    /// The light tone of [`Variant::LineDuo`](crate::Variant::LineDuo).
+    /// The light tone: the body of a two-tone icon, and the light parts of
+    /// [`Variant::LineDuo`](crate::line::Variant::LineDuo).
     pub light: String,
-    /// What [`Variant::SolidTint`](crate::Variant::SolidTint) fills areas with.
+    /// What [`Variant::SolidTint`](crate::line::Variant::SolidTint) fills areas with.
     pub fill: String,
     /// The corner badge: a plus, a check, a slash.
     pub badge: String,
@@ -25,6 +26,19 @@ impl Paint {
             ink,
         }
     }
+}
+
+/// `percent` of `color` mixed into white, as CSS `color-mix()` does in sRGB.
+pub(crate) fn mixed(color: [u8; 3], percent: u32) -> String {
+    let [r, g, b] =
+        color.map(|channel| (u32::from(channel) * percent + 255 * (100 - percent) + 50) / 100);
+    format!("#{r:02X}{g:02X}{b:02X}")
+}
+
+pub(crate) fn document(size: u32, elements: &str) -> String {
+    format!(
+        r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" width="{size}" height="{size}" fill="none">{elements}</svg>"#
+    )
 }
 
 #[derive(Debug, Clone, Copy)]

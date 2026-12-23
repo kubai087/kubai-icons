@@ -1,4 +1,4 @@
-use crate::{Look, Paint};
+use super::{Look, Paint};
 
 /// The motion of one icon on screen. Times are milliseconds on any clock that
 /// does not go back.

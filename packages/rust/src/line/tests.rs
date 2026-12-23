@@ -1,6 +1,8 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use super::*;
+use crate::pose::Pose;
+use crate::reference::{near, numbers, read, report, Frame};
 
 fn icon(json: &str) -> Icon {
     Icon::from_json(json).expect("icon")
@@ -113,18 +115,6 @@ struct Recording {
     frames: Vec<Frame>,
 }
 
-#[derive(Deserialize)]
-struct Frame {
-    t: f64,
-    layers: BTreeMap<String, BTreeMap<String, String>>,
-}
-
-fn numbers(text: &str) -> Vec<f64> {
-    text.split(|c: char| !(c.is_ascii_digit() || matches!(c, '.' | '-')))
-        .filter_map(|number| number.parse().ok())
-        .collect()
-}
-
 /// The attributes the web would have written for this pose.
 fn attributes(pose: &Pose) -> [(&'static str, Vec<f64>); 4] {
     let [x, y] = pose.origin;
@@ -155,18 +145,14 @@ fn attributes(pose: &Pose) -> [(&'static str, Vec<f64>); 4] {
     ]
 }
 
-/// The recordings are the web runtime's own, by `tools/swift-reference.mjs` in
-/// the Kubai Icons repository, and the tolerance is that of its other ports.
 #[test]
 fn every_frame_matches_the_web() {
-    let Ok(reference) = std::env::var("KUBAI_MOTION_REFERENCE") else {
+    let Some(recordings) =
+        read::<BTreeMap<String, BTreeMap<String, Recording>>>("line-motion-reference.json")
+    else {
         return;
     };
-    let reference = std::fs::read_to_string(format!("{reference}/line-motion-reference.json"))
-        .expect("reference file");
-    let recordings: BTreeMap<String, BTreeMap<String, Recording>> =
-        serde_json::from_str(&reference).expect("recordings");
-    let icons = BTreeMap::from(line::ALL);
+    let icons = BTreeMap::from(ALL);
     assert_eq!(recordings.len(), icons.len());
 
     let mut failures = Vec::new();
@@ -191,13 +177,13 @@ fn every_frame_matches_the_web() {
                         let web = web.get(attribute).map_or(Vec::new(), |v| numbers(v));
                         // The web writes a full opacity or none at all.
                         let same = match (attribute, web.as_slice(), ours.as_slice()) {
-                            ("opacity", [], [a]) | ("opacity", [a], []) => (a - 1.0).abs() < 0.0015,
+                            ("opacity", [], [a]) | ("opacity", [a], []) => near(*a, 1.0),
                             // Moving nothing looks the same about any point.
                             ("transform", [x, y, 0.0, 1.0, 1.0, px, py], _) if !pose.moves() => {
-                                (x + px).abs() < 0.0015 && (y + py).abs() < 0.0015
+                                near(*x, -px) && near(*y, -py)
                             }
                             (_, web, ours) => {
-                                ours.iter().zip(web).all(|(a, b)| (a - b).abs() < 0.0015)
+                                ours.iter().zip(web).all(|(a, b)| near(*a, *b))
                                     && ours.is_empty() == web.is_empty()
                             }
                         };
@@ -214,10 +200,67 @@ fn every_frame_matches_the_web() {
         }
     }
     println!("{compared} values of {} icons", recordings.len());
-    assert!(
-        failures.is_empty(),
-        "{} differ, such as\n{}",
-        failures.len(),
-        failures[..failures.len().min(20)].join("\n")
-    );
+    report(&failures);
+}
+
+#[derive(Deserialize)]
+struct Strokes {
+    w: Vec<f64>,
+    c: Vec<String>,
+}
+
+fn values(svg: &str, attributes: &[&str]) -> BTreeSet<String> {
+    attributes
+        .iter()
+        .flat_map(|attribute| {
+            let start = format!(" {attribute}=\"");
+            svg.split(&start).skip(1).collect::<Vec<_>>()
+        })
+        .filter_map(|rest| rest.split('"').next().map(str::to_string))
+        .collect()
+}
+
+#[test]
+fn stroke_widths_and_colours_match_the_web() {
+    let Some(recordings) =
+        read::<BTreeMap<String, BTreeMap<String, Strokes>>>("line-width-reference.json")
+    else {
+        return;
+    };
+    let paint = Paint {
+        ink: "#000001".into(),
+        light: "#000002".into(),
+        fill: "#000003".into(),
+        badge: "#000004".into(),
+    };
+    let mut failures = Vec::new();
+    for (name, icon) in ALL {
+        for (look, web) in &recordings[name] {
+            let (variant, width) = look.split_once('@').expect("variant@width");
+            let variant = serde_json::from_value(variant.into()).expect("variant");
+            let svg = icon()
+                .look(variant, width.parse().expect("width"))
+                .svg(&paint);
+            let widths: BTreeSet<_> = web.w.iter().map(f64::to_string).collect();
+            let colours: BTreeSet<_> = web.c.iter().cloned().collect();
+            let mut ours = values(&svg, &["fill", "stroke"]);
+            ours.retain(|colour| colour.len() == 7 && colour.starts_with('#'));
+            if values(&svg, &["stroke-width"]) != widths || ours != colours {
+                failures.push(format!("{name} {look}: web {widths:?} {colours:?}"));
+            }
+        }
+    }
+    report(&failures);
+}
+
+#[test]
+fn a_badge_can_take_the_colour_of_what_it_means() {
+    let tones = ALL.iter().filter_map(|(_, icon)| icon().tone()).count();
+    assert!(tones > 0);
+    let mut paint = paint([0x5A, 0x76, 0xF2]);
+    assert_eq!((&*paint.light, &*paint.fill), ("#BAC5FA", "#DEE4FC"));
+    let icon = folder_plus();
+    paint.badge = icon.tone().expect("a plus has a tone").into();
+    let svg = icon.look(Variant::Outline, 2.0).svg(&paint);
+    assert!(svg.contains(&paint.badge) && svg.contains("#5A76F2"));
 }

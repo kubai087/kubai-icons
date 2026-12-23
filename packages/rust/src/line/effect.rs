@@ -5,7 +5,7 @@ use std::f64::consts::{PI, TAU};
 
 use serde::Deserialize;
 
-use crate::Pose;
+use crate::pose::Pose;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "lowercase")]

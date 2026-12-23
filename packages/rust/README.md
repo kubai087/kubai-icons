@@ -1,21 +1,46 @@
 # Kubai Icons for Rust
 
-The line style of [Kubai Icons](https://icons.kubai.design/) with its hover motion, for any Rust program that can draw SVG. The crate works out the pose of each part at a time and writes the frame as a standalone SVG string. It runs no JavaScript and depends on no UI toolkit.
+The line and two-tone styles of [Kubai Icons](https://icons.kubai.design/) with their hover motion, for any Rust program that can draw SVG. The crate works out the pose of each part at a time and writes the frame as a standalone SVG string. It runs no JavaScript and depends on no UI toolkit.
 
 ```rust
-use kubai_icons::{line, Paint, Variant};
+use kubai_icons::{duotone, line};
 
-let look = line::trash().look(Variant::Outline, 2.0);
-let paint = Paint::solid("#1f2937");
-let still = look.svg(&paint);              // at rest
-let moving = look.svg_at(120.0, &paint);   // 120 ms into its motion
+let ink = [0x5A, 0x76, 0xF2];
+
+let trash = line::trash().look(line::Variant::Outline, 2.0);
+let still = trash.svg(&line::paint(ink));             // at rest
+let moving = trash.svg_at(120.0, &line::paint(ink));  // 120 ms into its motion
+
+let camera = duotone::camera();
+let held = camera.svg_at(camera.span(), &duotone::paint(ink));
 ```
 
-- **Icons.** `line` has a function for each icon: `folder-search` is `line::folder_search()`, and a name Rust reserves takes a trailing `_`, as in `line::type_()`. An executable holds only the icons it names. `line::ALL` lists them by name.
-- **Looks.** The variants are `Outline`, `LineDuo`, `Fill` and `SolidTint`. The stroke width picks the nearest geometry, as on the web.
-- **Motion.** `Look::span` is how long a motion takes. `Player` keeps the state of one icon on screen: it starts on hover, and it stops a looping motion at the end of a cycle.
-- **Part of a drawing.** `Look::elements` and `Look::elements_at` leave out the `<svg>` element.
+- **Icons.** `line` and `duotone` have a function for each icon: `folder-search` is `line::folder_search()`, and a name that is taken gets a trailing `_`, as in `line::type_()`. An executable holds only the icons it names. `line::ALL` and `duotone::ALL` list them by name.
+- **Looks.** A line icon has the variants `Outline`, `LineDuo`, `Fill` and `SolidTint`. The stroke width picks the nearest geometry, as on the web. A two-tone icon has one look.
+- **Colours.** `line::paint` and `duotone::paint` mix the light tones from one colour, as on the web. Set the fields of `Paint` for others. `line::Icon::tone` is the colour of what a corner badge means, such as green for a plus: put it in `Paint::badge`.
+- **Part of a drawing.** `elements` and `elements_at` leave out the `<svg>` element.
+
+## Motion
+
+`line::Player` and `duotone::Player` keep the state of one icon on screen. Tell the player when the hover changes and ask it for a frame. It also says whether another frame follows, so an icon at rest costs nothing.
+
+```rust
+use kubai_icons::duotone;
+
+let icon = duotone::camera();
+let paint = duotone::paint([0x5A, 0x76, 0xF2]);
+let mut player = duotone::Player::default();
+player.hover(icon, true, 0.0);                      // milliseconds on your clock
+let (svg, more) = player.frame(icon, 16.0, &paint); // draw it, and ask again if `more`
+```
+
+- A line icon plays its motion once and comes back to rest. A looping one stops at the end of a cycle after the hover is over.
+- A two-tone icon goes to a pose and holds it while it is hovered. When the hover is over it goes back from wherever it is.
+
+The crate does not read the system's setting for less motion. When it is on, keep a line icon still and use `duotone::Player::jump`.
+
+## Renderers
 
 Some icons cut a gap with an SVG `<mask>`, so the renderer has to support masks. `resvg` does.
 
-The layered and two-tone styles, and a badge's semantic colour, are not in this package yet.
+The layered style is not in this package yet.
