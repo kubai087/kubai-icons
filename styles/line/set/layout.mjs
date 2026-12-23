@@ -137,7 +137,8 @@ const corners4 = (g) => {
 const dots = (g, xs, ys) => xs.flatMap((x) => ys.map((y) => [x, y])).map(([x, y], i) => solid(g.dot(x, y, 1.25), { n: `d${i}`, role: P }));
 function gripOf(xs, ys, label, plan, fx) {
   const why = '手柄是一小组圆点，收在中间才读作一个整体，不撑满方框';
-  return { label, key: 'square', plan, weights: { [P]: 1 }, draw(g) { return xs.flatMap((x) => ys.map((y) => [x, y])).map(([x, y], k) => solid(g.dot(x, y, 1.15), { n: `d${k}`, role: P })); }, fx, allow: { keyline: why, size: why } };
+  // space: a grid of dots at one pitch
+  return { label, key: 'square', space: false, plan, weights: { [P]: 1 }, draw(g) { return xs.flatMap((x) => ys.map((y) => [x, y])).map(([x, y], k) => solid(g.dot(x, y, 1.15), { n: `d${k}`, role: P })); }, fx, allow: { keyline: why, size: why } };
 }
 // Half a square split in two: a bracket open toward the split, its ends 4 from the centre line.
 const halfBox = (g, T, right) => {
@@ -482,6 +483,7 @@ export default tidied({
     fx: [{ t: 'keys', on: ['tall'], o: [12, 12], s: [0.9, 1.02] }, { t: 'keys', on: ['wide'], o: [12, 12], s: [1.06, 0.99] }]
   },
   group: {
+    space: false, // the corners are one frame
     label: '编组', key: 'square',
     plan: '主体：两个错开叠放的方块（8，错开 4，前面的挡住后面的一角）；辅助：四角的选框折角',
     weights: { [P]: 0.55, [S]: 0.45 },
@@ -510,6 +512,7 @@ export default tidied({
     fx: { t: 'draw', on: ['h', 'v'] }
   },
   fullscreen: {
+    space: false, // the corners are one frame
     label: '全屏显示', key: 'square',
     plan: '主体：中间的屏幕（12×10 圆角矩形）；辅助：四角的折角，表示铺满',
     weights: { [P]: 0.45, [S]: 0.55 },

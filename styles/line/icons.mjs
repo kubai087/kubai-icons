@@ -250,7 +250,9 @@ const CORE = {
     weights: { [P]: 0.62, [S]: 0.38 },
     draw(g, ctx) {
       const { head1, body1, head2, body2 } = USERS, body = ([x, y, w, hh, t, b]) => g.box(x, y, w, hh, [t, t, b, b]);
-      const back = ctx?.variant === 'fill' ? backPerson(g) : [g.ring(...head2), body(body2)];
+      // (with flat ends the head behind stands clear, over its own body: the narrow band round the
+      // front head would take half the width off its side)
+      const back = ctx?.variant === 'fill' ? backPerson(g) : [g.ring(head2[0] + (g.style?.cap === 'flat' ? 1 : 0), ...head2.slice(1)), body(body2)];
       return [
         shell(back[0], { n: 'head2', role: S }),
         shell(back[1], { n: 'body2', role: S }),
@@ -368,6 +370,7 @@ const CORE = {
     fx: { t: 'keys', on: ['sun'], y: [3.2, 3.2, 0], a: [0, 0, 1] }
   },
   mic: {
+    space: false, // the cup keeps one distance all round the capsule
     label: '麦克风', key: 'portrait',
     plan: '主体：话筒头（胶囊）；辅助：支架、立杆和底座',
     weights: { [P]: 0.5, [S]: 0.5 },
@@ -548,6 +551,7 @@ const CORE = {
     allow: { keyline: '盒子宽 18，箭头才显得是从盒子里伸出' }
   },
   link: {
+    space: false, // the bar stays in the middle of the chain
     label: '链接', key: 'landscape', fit: 'x',
     light: [], // one object (GUIDE.md §4.2): no part of it changes tone
     plan: '主体：左右两个链环（各自一段直边加半圆，开口相对，中间留出间距）；辅助：穿过两个开口的连接杆',

@@ -232,6 +232,7 @@ const set = {
     fx: { t: 'keys', on: 'all', x: [1, -0.25], ms: 340 }
   },
   train: {
+    level: ['legs'],
     label: '火车', key: 'portrait',
     plan: '主体：车头（顶部圆角大）；辅助：两条斜向的车轮脚（落到铁轨上）；细节：腰线（分出前窗）和两盏车灯',
     weights: { [P]: 0.63, [S]: 0.1, [D]: 0.27 },
@@ -249,6 +250,7 @@ const set = {
     fx: { t: 'keys', on: ['body', 'belt', 'l0', 'l1'], y: [-0.9, 0.3, -0.4], ms: 420 }
   },
   subway: {
+    level: ['legs'],
     label: '地铁', key: 'portrait',
     plan: '主体：方正的车头；辅助：两条车轮脚；细节：腰线和中柱（分出两扇前窗）、两盏车灯',
     weights: { [P]: 0.57, [S]: 0.09, [D]: 0.34 },
@@ -268,6 +270,7 @@ const set = {
     fx: [{ t: 'keys', on: ['body', 'window', 'l0', 'l1'], y: [-0.7, 0.2], ms: 300 }, { t: 'variable', on: ['l0', 'l1'], mode: 'cumulative', step: 200 }]
   },
   tram: {
+    level: ['legs'],
     label: '有轨电车', key: 'portrait',
     plan: '主体：车身；辅助：车顶的受电弓（T 形）和两条车轮脚；细节：腰线和两盏车灯',
     weights: { [P]: 0.54, [S]: 0.22, [D]: 0.24 },

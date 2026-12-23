@@ -398,6 +398,7 @@ const set = {
   }, { t: 'keys', on: ['mark'], y: [-1.2, 0.3] }),
 
   certificate: {
+    level: ['ribbon'],
     label: '证书', key: 'landscape', fit: 'x',
     plan: '主体：证书纸面；辅助：印章（圆环，压在右下角，下面两条飘带）；细节：两行字',
     weights: { [P]: 0.56, [S]: 0.28, [D]: 0.16 },

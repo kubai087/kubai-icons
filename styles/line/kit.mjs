@@ -18,6 +18,7 @@ import { rr, circ, polygon, rot, activeStyle, withStyle, withHalf, tapCorners, b
 import { fitEnds, parse, flatten, awayFrom, distance, inside } from './ends.mjs';
 import { EFFECTS } from './motion.mjs';
 import { tidy } from './tidy.mjs';
+import { spaced, CORNER } from './spacing.mjs';
 
 export { rr, circ, polygon, rot, activeStyle, withStyle, tapCorners, bent, round, form, follow, arc, blunt, drawn };
 
@@ -149,6 +150,7 @@ export function freeEnds(L, s, apart = null, fill = false) {
     }));
   }
   coverCorners(corners, lines, h, limit, apart, fill, out);
+  for (const l of live) levelEnds(l, s).forEach((ends, i) => ends.forEach((q, e) => { const f = out.get(l.d)?.[i]; if (q && f?.[e] === true) f[e] = { level: true }; }));
   return out;
 }
 /**
@@ -220,27 +222,36 @@ function coverCorners(corners, lines, h, limit, apart, fill, out) {
  * share of its reach it may take: the most that keeps END_CLOSE of the clear space (or the space
  * the round end had, where that was less). An end that only comes a little closer stays as long
  * as the others, as do ends that had no space and lines a part in front is cut clear of.
+ * Where the style draws its parts closer (space.near) there is less to give: CORNER, at near 1, is
+ * the least a corner keeps. The arms of a mark stay alike there, as do the lines of a list: what is
+ * beside them gives way.
  */
 const END_CLOSE = 0.4;
-function holdEnds(L, s, free) {
-  const h = s / 2, live = L.filter((l) => !l.ghost && l.d && !l.tf), clear = clearOf(s);
+// how deep a corner of a clear band may lie in a stroke behind, and the two corners of a band's flat end
+const NICK = 0.03;
+const bandCorners = ([x, y], [ux, uy], out, w) => [-1, 1].map((k) => [x + ux * out - uy * w * k, y + uy * out + ux * w * k]);
+function holdEnds(L, s, free, fill = false) {
+  const h = s / 2, live = L.filter((l) => !l.ghost && l.d && !l.tf), clear = clearOf(s), near1 = space().near ?? 0, keep = Math.max(clear * END_CLOSE, CORNER * near1);
   // every subpath with its half width, the points its corners reach and, where its ends are free, their flat faces
   const subs = live.flatMap((l) => l.d.split(/(?=M)/).filter((d) => d.trim()).map((d, i) => {
     const P = flatten(d)[0], open = l.k === 'line' && !/Z\s*$/i.test(d) && l.cap !== 'butt', away = open && P?.length > 1 ? awayFrom(d) : null;
     return { l, i, P, r: l.k === 'solid' ? 0 : h, away, ends: away && [P[0], P.at(-1)], free: free.get(l.d)?.[i] ?? [], tips: null };
   })).filter((q) => q.P?.length);
   const face = (q, e, k) => { const [x, y] = q.ends[e], [ux, uy] = q.away[e]; return [-1, -0.5, 0, 0.5, 1].map((c) => [x + ux * h * k - uy * h * c, y + uy * h * k + ux * h * c]); };
-  const faces = subs.map((q) => (q.away ? [0, 1].filter((e) => q.free[e] === true).map((e) => face(q, e, 1)) : []));
+  const faces = subs.map((q) => (q.away ? [0, 1].filter((e) => q.free[e] === true || q.free[e]?.level).map((e) => (q.free[e].level ? cornersOf(levelEnds(q.l, s)[q.i][e]) : face(q, e, 1))) : []));
   subs.forEach((q, a) => {
     if (!q.away) return;
     [0, 1].forEach((e) => {
       if (q.free[e] !== true) return;
+      // one of a row: a level or upright line whose end lines up with those of two more
+      const along = q.away[e].findIndex((v) => Math.abs(v) > 1 - 1e-6);
+      const row = along >= 0 && subs.filter((o) => o !== q && o.away && [0, 1].some((i) => Math.abs(o.away[i][along] - q.away[e][along]) < 1e-3 && Math.abs(o.ends[i][along] - q.ends[e][along]) < 0.02)).length > 1;
       const near = subs.map((o, b) => ({ o, b })).filter(({ o, b }) => {
         const front = L.indexOf(o.l) > L.indexOf(q.l) ? o.l : q.l;
         if (b === a || (o.l !== q.l && (front.gap || front.occ || front.cut || front.cutD))) return false;
         o.had = distance(q.ends[e], [o.P]) - h - o.r;
         return o.had > 0.1 && o.had < 3 * h + clear;
-      }).map(({ o, b }) => ({ o, b, least: Math.min(o.had, clear * END_CLOSE), tips: (o.tips ??= o.r ? miterTips([{ ...o.l, d: o.l.d.split(/(?=M)/).filter((d) => d.trim())[o.i] }], s) : []) }));
+      }).map(({ o, b }) => ({ o, b, least: Math.min(o.had, near1 && (q.l.part === 'badge' || row) ? clear * END_CLOSE : keep), tips: (o.tips ??= o.r ? miterTips([{ ...o.l, d: o.l.d.split(/(?=M)/).filter((d) => d.trim())[o.i] }], s) : []) }));
       if (!near.length) return;
       const short = (k) => { const F = face(q, e, k); return Math.max(...near.map(({ o, b, least, tips }) => least - Math.min(...F.map((p) => Math.min(distance(p, [o.P]) - o.r, ...tips.map((t) => Math.hypot(t[0] - p[0], t[1] - p[1])), ...faces[b].map((G) => distance(p, [G]))))))); };
       if (short(1) < 0.1) return;
@@ -249,7 +260,102 @@ function holdEnds(L, s, free) {
       q.free[e] = { k: +lo.toFixed(3) };
     });
   });
+  // The clear band round a flat end is square as well: a corner of it that lies in a stroke behind
+  // bites a notch out of that stroke's side. The end stops short by as much as takes both corners out.
+  if (!fill) subs.forEach((q) => {
+    if (!q.away || !q.l.gap || q.l.cut || q.l.cutD) return;
+    const at = L.indexOf(q.l), back = subs.filter((o) => o.l.k !== 'solid' && L.indexOf(o.l) < at && (!q.l.part || o.l.part !== q.l.part));
+    [0, 1].forEach((e) => {
+      const f = q.free[e], most = f === true ? 1 : f?.k;
+      if (most == null) return;
+      const bites = (k) => bandCorners(q.ends[e], q.away[e], h * k + gapOf(s), h + gapOf(s)).some((c) => back.some((o) => o.r - distance(c, [o.P]) > NICK));
+      if (!bites(most)) return;
+      for (let k = most - 0.05; k > -1e-6; k -= 0.05) if (!bites(k)) { q.free[e] = { k: +Math.max(0, k).toFixed(3) }; return; }
+    });
+  });
   return free;
+}
+/**
+ * Level ends: a flat end is square to its line, which on a line that stands or lies a little askew
+ * reads as cut off at a slant: the feet of an A, off their baseline, or the sides of a stack of
+ * layers. An icon names the lines whose ends are cut along the grid instead (level: ['A']): a line nearer
+ * upright gets a level end, one nearer level an upright end, on the line its round end reached, so
+ * ends that stood on one line still do. Rays, hands, arrows and checks keep square ends. Gives
+ * for every subpath of l its two ends, each null or { at, u, a, line, c, w }: the end point, the way
+ * the line leaves it, the axis the cut lies across (1: a level cut), where the cut is, and the middle
+ * and half width of its face, in the layer's own units. s is the stroke it is drawn with, more what a
+ * clear band adds round it.
+ */
+export function levelEnds(l, s, more = 0) {
+  if (!l.level || l.k !== 'line' || l.cap === 'butt') return [];
+  return (l.d || '').split(/(?=M)/).filter((d) => d.trim()).map((sub) => {
+    const cmds = sub.match(/[A-Z][^A-Z]*/g), P = flatten(sub)[0], away = /Z\s*$/i.test(sub) || !(P?.length > 1) ? null : awayFrom(sub);
+    return [0, 1].map((e) => {
+      const u = away?.[e];
+      if (!u || !'LHV'.includes((e ? cmds.at(-1) : cmds[1])[0])) return null;
+      const a = Math.abs(u[1]) >= Math.abs(u[0]) ? 1 : 0, k = Math.abs(u[a]), at = e ? P.at(-1) : P[0], r = (s / 2 + more) / (l.sc ?? 1);
+      if (Math.abs(u[1 - a]) < 0.02 || Math.abs(u[1 - a]) > 0.68) return null;
+      return { at, u, a, line: at[a] + Math.sign(u[a]) * r, c: at[1 - a] + (u[1 - a] * r) / k, w: r / k };
+    });
+  });
+}
+/**
+ * Trimmed corners: where a level side meets a slanting one, a sharp corner runs out to a point past
+ * the ends of the level strokes: the two points of a Z stick out of its bars. An icon names the lines
+ * whose such corners are cut off where their round corner ended (trim: ['Z']), upright beside a level
+ * side and level beside an upright one. Gives for each { a, side, line, b, t, r, slope }: the axis the cut
+ * lies across, the way the point goes, where the cut is, the corner's place along the cut, the way
+ * the slanting side leaves it, half the stroke there, and how the slanting side runs.
+ */
+function trimCorners(l, s, more = 0) {
+  if (!l.trim || l.k !== 'line' || activeStyle()?.join !== 'miter') return [];
+  const r = (s / 2 + more) / (l.sc ?? 1);
+  return (l.d || '').split(/(?=M)/).filter((d) => d.trim() && !/Z\s*$/i.test(d)).flatMap((sub) => {
+    const P = (flatten(sub)[0] ?? []).filter((p, i, all) => !i || Math.hypot(p[0] - all[i - 1][0], p[1] - all[i - 1][1]) > 0.2);
+    return P.slice(1, -1).flatMap((p, i) => {
+      const dir = [P[i], P[i + 2]].map((q) => { const k = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(q[0] - p[0]) / k, (q[1] - p[1]) / k]; });
+      const flatOne = dir.findIndex((u) => Math.min(Math.abs(u[0]), Math.abs(u[1])) < 0.02);
+      if (flatOne < 0) return [];
+      const u = dir[flatOne], v = dir[1 - flatOne], a = Math.abs(u[0]) > 0.5 ? 0 : 1;
+      if (u[0] * v[0] + u[1] * v[1] < 0.17 || Math.abs(v[1 - a]) < 0.02) return [];
+      const side = -Math.sign(u[a]);
+      return [{ a, side, line: p[a] + side * r, b: p[1 - a], t: Math.sign(v[1 - a]), r, slope: Math.abs(v[1 - a] / v[a]) }];
+    });
+  });
+}
+// how far the point goes past the cut (half the angle between the sides has a tangent of
+// (1 - cos) / sin), and the two corners the cut leaves
+const pastCut = (q) => q.r * ((1 + Math.sqrt(1 + q.slope * q.slope)) / q.slope - 1);
+const trimmedOf = (q) => [0, pastCut(q) * q.slope].map((v) => { const b = q.b - q.t * (q.r - v); return q.a ? [b, q.line] : [q.line, b]; });
+const cornersOf = (q) => [-1, 1].map((k) => (q.a ? [q.c + k * q.w, q.line] : [q.line, q.c + k * q.w]));
+/** The corners of the free level ends of layers L, which reach past the round ends (check.mjs). */
+export function levelTips(L, s) {
+  if (capOf() !== 'flat' || !L.some((l) => l.level)) return [];
+  const free = freeEnds(L, s);
+  return L.filter((l) => !l.ghost && !l.tf).flatMap((l) => levelEnds(l, s).flatMap((ends, i) => ends.flatMap((q, e) => (q && free.get(l.d)?.[i]?.[e]?.level ? cornersOf(q) : []))));
+}
+/**
+ * The clips that cut the free level ends and the trimmed corners of a layer: each all of the canvas but a piece past every cut.
+ * Two pieces that overlap (ends that face each other) go in clips of their own.
+ */
+function levelClips(l, s, more, free) {
+  const groups = [], add = (pts) => {
+    const box = [0, 1].map((k) => [Math.min(...pts.map((p) => p[k])), Math.max(...pts.map((p) => p[k]))]);
+    let g = groups.find((x) => x.every((o) => [0, 1].some((k) => o.box[k][1] < box[k][0] || box[k][1] < o.box[k][0])));
+    if (!g) groups.push(g = []);
+    g.push({ box, d: `M${pts.map(([x, y]) => `${n(x)} ${n(y)}`).join('L')}Z` });
+  };
+  levelEnds(l, s, more).forEach((ends, i) => ends.forEach((q, e) => {
+    if (!q || !free?.[i]?.[e]?.level) return;
+    // as deep as the square end reaches, along the line
+    const deep = ((s + 2 * more) / (l.sc ?? 1)) * Math.abs(q.u[1 - q.a]) + 0.08, side = Math.sign(q.u[q.a]), go = (q.u[1 - q.a] / Math.abs(q.u[q.a])) * deep, w = q.w + 0.1;
+    add([[q.c - w, q.line], [q.c + w, q.line], [q.c + w + go, q.line + side * deep], [q.c - w + go, q.line + side * deep]].map(([x, y]) => (q.a ? [x, y] : [y, x])));
+  }));
+  for (const q of trimCorners(l, s, more)) {
+    const out = q.line + q.side * (pastCut(q) + 0.1), b = [q.b - q.t * (q.r + 0.1), q.b - q.t * q.r + q.t * (pastCut(q) * q.slope + 0.1)];
+    add([[q.line, b[0]], [out, b[0]], [out, b[1]], [q.line, b[1]]].map(([x, y]) => (q.a ? [y, x] : [x, y])));
+  }
+  return groups.map((g) => `M-12 -12H36V36H-12Z${g.map((h) => h.d).join('')}`);
 }
 /**
  * d with each open subpath carried past its ends in a straight line, for a butt cap: a free end
@@ -281,7 +387,8 @@ export function flatEnds(d, free = [], reach, more = 0, box = null) {
   // unless the point would pass the box the ink keeps to (two stems that meet at the top edge):
   // the end then stops at its end point, as an end that joins a stroke does
   const fits = (f, p, u) => !box || [-1, 1].every((k) => { const c = [p[0] + u[0] * reach * f - k * u[1] * reach, p[1] + u[1] * reach * f + k * u[0] * reach]; return c[0] >= box[0] - 0.05 && c[1] >= box[1] - 0.05 && c[0] <= box[2] + 0.05 && c[1] <= box[3] + 0.05; });
-  const ext = (f, p, u) => (typeof f === 'number' ? (fits(f, p, u) ? (reach + more) * f : more) : (f ? reach * Math.min(part(p, u), f.k ?? 1) + more : more / 2));
+  // (a level end runs on until its square face has passed the cut: levelClip)
+  const ext = (f, p, u) => (f?.level ? ((reach + more) * (1 + Math.min(Math.abs(u[0]), Math.abs(u[1])))) / Math.max(Math.abs(u[0]), Math.abs(u[1])) + 0.05 : typeof f === 'number' ? (fits(f, p, u) ? (reach + more) * f : more) : (f ? reach * Math.min(part(p, u), f.k ?? 1) + more : more / 2));
   return (d || '').split(/(?=M)/).map((sub, i) => {
     if (!sub.trim() || /Z\s*$/i.test(sub)) return sub;
     const pts = flatten(sub)[0];
@@ -911,6 +1018,12 @@ export function inkBoxOf(L, s, style, tips) {
       let pts = placed(l, flatten(sub)[0] ?? []).filter((p, i, a) => !i || Math.hypot(p[0] - a[i - 1][0], p[1] - a[i - 1][1]) > 1e-4);
       const closed = /Z\s*$/i.test(sub);
       if (closed && pts.length > 1 && Math.hypot(pts[0][0] - pts.at(-1)[0], pts[0][1] - pts.at(-1)[1]) < 1e-4) pts = pts.slice(0, -1);
+      const trimmed = l.trim && !l.tf ? trimCorners({ ...l, d: sub }, s) : [], off = ([x, y]) => trimmed.some((q) => { const [a, b] = q.a ? [y, x] : [x, y]; return Math.abs(a - q.line + q.side * q.r) < 0.1 && Math.abs(b - q.b) < 0.1; });
+      for (const t of trimmed.flatMap(trimmedOf)) { add(t[0], t[1]); tips?.push(t); }
+      // a level end reaches past the round one to one side
+      if (l.level && style?.cap === 'flat' && !l.tf) for (const q of levelEnds({ ...l, d: sub }, s)[0] ?? []) {
+        if (q && !L.some((o) => !o.ghost && o.k === 'line' && (o.d || '').split(/(?=M)/).some((d) => d.trim() && d !== sub && distance(q.at, flatten(d)) <= h + 1e-3))) for (const t of cornersOf(q)) { add(t[0], t[1]); tips?.push(t); }
+      }
       if (l.k === 'solid' || !miter || pts.length < 3) { for (const [x, y] of pts) add(x, y, l.k === 'solid' ? 0 : h); continue; }
       // each corner by the directions the outline has a little way before and after it (FAR): a
       // squared corner is written as a curve of a few hundredths, which is one corner, not three
@@ -924,6 +1037,7 @@ export function inkBoxOf(L, s, style, tips) {
         return null;
       };
       pts.forEach((P, i) => {
+        if (trimmed.length && off(P)) return; // (its corners are in already)
         const A = far(i, -1), B = far(i, 1);
         if (!A || !B) { add(P[0], P[1], h); return; }
         const u = unit(P, A), v = unit(P, B), half = Math.acos(Math.max(-1, Math.min(1, u[0] * v[0] + u[1] * v[1]))) / 2, bl = Math.hypot(u[0] + v[0], u[1] + v[1]);
@@ -1213,7 +1327,7 @@ function fitOf(icon, s) {
 // layer keeps what the fit did to it in all (fitBy: { k, dx, dy }), so that its hover motion can
 // go with it (render, litClips).
 const fitted = (l, k, dx, dy) => ({ fitBy: { k: k * (l.fitBy?.k ?? 1), dx: dx + k * (l.fitBy?.dx ?? 0), dy: dy + k * (l.fitBy?.dy ?? 0) } });
-const scaleLayers = (L, { k, dx, dy }) => L.map((l) => (l.tf ? { ...l, tf: `translate(${dx} ${dy}) scale(${k}) ${l.tf}`, sc: (l.sc ?? 1) * k, ...fitted(l, k, dx, dy) } : {
+export const scaleLayers = (L, { k, dx, dy }) => L.map((l) => (l.tf ? { ...l, tf: `translate(${dx} ${dy}) scale(${k}) ${l.tf}`, sc: (l.sc ?? 1) * k, ...fitted(l, k, dx, dy) } : {
   ...l, d: scalePath(l.d || '', k, dx, dy), ...fitted(l, k, dx, dy),
   ...(l.whole ? { whole: scalePath(l.whole, k, dx, dy) } : {}), ...(l.cutD ? { cutD: scalePath(l.cutD, k, dx, dy) } : {}),
   ...(l.cut ? { cut: { ...l.cut, d: scalePath(l.cut.d, k, dx, dy), w: l.cut.w * k } } : {}),
@@ -1225,6 +1339,7 @@ const scaleLayers = (L, { k, dx, dy }) => L.map((l) => (l.tf ? { ...l, tf: `tran
  * part's own { k, dx, dy } inside that, or null. A layer's ink is at whole(part(p)).
  */
 export function fitsOf(icon, s) {
+  icon = spaced(icon);
   const whole = fitOf(icon, s) ?? null;
   return { whole, parts: partFits(icon, whole ? s / whole.k : s) ?? null };
 }
@@ -1236,6 +1351,7 @@ export function miterTips(L, s) {
 }
 /** The areas the solid-tint fills where an icon gives them (icon.area), fitted as its layers are. */
 export function areasOf(icon, s) {
+  icon = spaced(icon);
   if (!icon.area) return [];
   const f = fitOf(icon, s);
   return f ? icon.area(geo(s / f.k)).map((r) => ({ ...r, d: scalePath(r.d, f.k, f.dx, f.dy) })) : icon.area(geo(s));
@@ -1244,12 +1360,15 @@ export function areasOf(icon, s) {
 /** The layers of an icon at stroke width s in one variant, in a style (styles.mjs) or as designed. */
 export function layersOf(icon, s, variant = 'outline', style) {
   if (style !== undefined && style !== activeStyle()) return withStyle(style, () => layersOf(icon, s, variant));
+  icon = spaced(icon);
   const fit = fitOf(icon, s);
   if (fit) { fitting = true; try { return scaleLayers(layersOf(icon, s / fit.k, variant), fit); } finally { fitting = false; } }
   const L = layersRaw(icon, s, variant), parts = partFits(icon, s, variant === 'outline' ? L : null);
   // parts are known by name; in the outline, where they were read, also by their place
-  // (a badge's notch is cut out of its host, so it goes where the host goes, not where the mark does: notch)
-  const put = (l, t) => { const m = scaleLayers([l], t)[0]; return t.notch !== undefined && l.cutD && !l.tf ? { ...m, cutD: t.notch ? scalePath(l.cutD, t.notch.k, t.notch.dx, t.notch.dy) : l.cutD } : m; };
+  // (a badge's notch is cut out of its host, so it goes where the host goes, not where the mark does: notch.
+  // Where the style draws its parts closer a mark that is only moved takes it along: there is no room to spare)
+  const notchAt = (t) => t.notch ?? (space().near && t.k === 1 ? t : null);
+  const put = (l, t) => { const m = scaleLayers([l], t)[0]; return t.notch !== undefined && l.cutD && !l.tf ? { ...m, cutD: notchAt(t) ? scalePath(l.cutD, notchAt(t).k, notchAt(t).dx, notchAt(t).dy) : l.cutD } : m; };
   return parts ? L.map((l, i) => { const t = parts.get(l.n ?? (variant === 'outline' ? `#${i}` : '')); return t ? put(l, t) : l; }) : L;
 }
 
@@ -1437,6 +1556,25 @@ function partFits(icon, s, drawn) {
   return done(out.size ? out : null);
 }
 
+/**
+ * The round notch a badge is given in its host (cutD, a circle), made wide enough for a mark
+ * whose points a style sharpens: they reach past the round mark the notch was drawn for, and where
+ * the style draws its parts closer (space.near) there is less room left for them. They keep CORNER.
+ */
+export function openNotch(L, s) {
+  const near = space().near ?? 0;
+  if (!near) return L;
+  const marks = L.filter((l) => l.part === 'badge' && !l.tf && l.d);
+  return L.map((l) => {
+    const [, x0, y, r] = (l.part === 'badge' && !l.tf && l.cutD?.match(/^M(-?[\d.]+) (-?[\d.]+)A([\d.]+) /) || []).map(Number);
+    const x = n(x0 + r);
+    if (!r || l.cutD !== circ(x, y, r)) return l;
+    const far = (p) => Math.hypot(p[0] - x, p[1] - y);
+    const reach = Math.max(...marks.flatMap((m) => flatten(m.d).flat().map((p) => far(p) + (m.k === 'solid' ? 0 : s / 2))), ...miterTips(marks, s).map(far));
+    return reach + CORNER > r ? { ...l, cutD: circ(x, y, n(r + near * (reach + CORNER - r))) } : l;
+  });
+}
+
 /** The layers of an icon as it draws them at stroke s in the active style, before any fitting. */
 function layersRaw(icon, s, variant) {
   // A style that changes corners moves where a cut meets them: a part behind cut just past its
@@ -1450,10 +1588,13 @@ function layersRaw(icon, s, variant) {
     const g = geo(s), raw = tapCorners(() => icon.draw(g, { variant })).result, same = (a, b) => a.k === b.k && a.n === b.n && a.part === b.part && a.role === b.role;
     L = tidy(icon, { styled: true }).draw(g, { variant }).map((l) => {
       const r = l.k === 'shell' && raw.find((x) => same(x, l));
-      return r && r.d !== l.d ? { ...l, whole: r.d } : l;
+      return r && r.d !== l.d ? { ...l, whole: l.whole ?? r.d } : l;
     });
   } else L = icon.draw(geo(s), { variant });
   L = L.filter((l) => !l.only || l.only === variant);
+  if (icon.level && capOf() === 'flat') L = L.map((l) => (icon.level.includes(l.n) ? { ...l, level: true } : l));
+  if (icon.trim && activeStyle()?.join === 'miter') L = L.map((l) => (icon.trim.includes(l.n) ? { ...l, trim: true } : l));
+  if (variant === 'fill') L = openNotch(L, s);
   // Badges in a corner notch (GUIDE.md §4.4): in the line variants every stroke the notch reaches
   // is cut back to a clean end instead of being masked, so no stub of a rounded corner is left;
   // the closed shapes stay as they are for the fill variant and the tint.
@@ -1523,6 +1664,8 @@ function layersRaw(icon, s, variant) {
  */
 export function render(icon, o = {}) {
   if (o.style !== undefined && o.style !== activeStyle()) return withStyle(o.style, () => render(icon, { ...o, style: undefined }));
+  // the parts as close as the style draws them (spacing.mjs)
+  icon = spaced(icon);
   const { weight = 'regular', variant = 'outline', mode = 'monochrome', color = 'currentColor', colors = PALETTES.brand,
     size = 24, id = 'i', motion = false, vc = null, title, roleColors, tones = {}, cuts: cutting = true, joints = false } = o;
   const s = o.s ?? WEIGHTS[weight];
@@ -1569,14 +1712,16 @@ export function render(icon, o = {}) {
   // dimming it moves nothing
   const moving = [icon.fx ?? []].flat().filter((f) => Array.isArray(f?.on) && !['draw', 'variable'].includes(f.t)).map((f) => f.on.flat());
   const apart = (a, b, own = false) => moving.some((on) => on.includes(a.n) !== on.includes(b.n) && (!own || on.includes(a.n)));
-  const flat = capOf() === 'flat', free = flat ? holdEnds(L, s, freeEnds(L, s, apart, fill)) : null, inkBox = flat ? inkBoxOf(fill ? L.filter((l) => !l.on) : L, s, null) : null; // (holes that run out past the edge are no ink)
+  const flat = capOf() === 'flat', free = flat ? holdEnds(L, s, freeEnds(L, s, apart, fill), fill) : null, inkBox = flat ? inkBoxOf(fill ? L.filter((l) => !l.on) : L, s, null) : null; // (holes that run out past the edge are no ink)
+  const defs = [];
   const shape = (l, ink, extra = 0, filled = solidForm(l)) => {
     const t = l.tf ? ` transform="${l.tf}"` : '';
     // a layer drawn scaled by sc (enclose) keeps the same on-screen stroke: widen it by 1/sc
     const sw = n((s + extra) / (l.sc ?? 1)), own = l.cap === 'butt', cap = flat && !own ? 'butt' : extra ? bandCap() : own ? 'butt' : capOf();
     // flat ends: free ends reach half a stroke past the end point, as the round end did; a clear
     // band reaches the clear space past the ink at either kind of end
-    const d0 = activeStyle()?.join === 'miter' ? cutPoints(dropEmpty(l.d), activeStyle().corner?.point ?? 0) : l.d;
+    // (a trimmed corner runs out to its full point, and is cut there: trimCorners)
+    const d0 = activeStyle()?.join === 'miter' && !l.trim ? cutPoints(dropEmpty(l.d), activeStyle().corner?.point ?? 0) : l.d;
     const d = flat && !own && !filled ? flatEnds(d0, free.get(l.d), s / 2 / (l.sc ?? 1), extra / 2 / (l.sc ?? 1), l.tf ? null : inkBox) : d0;
     if (joints && flat && !filled && !own && !extra) {
       const dots = l.d.split(/(?=M)/).filter((sub) => sub.trim()).flatMap((sub, i) => {
@@ -1585,7 +1730,13 @@ export function render(icon, o = {}) {
       });
       return `<path d="${d}" fill="none" stroke="${ink}" stroke-width="${sw}" stroke-linecap="butt" stroke-linejoin="round"${t}/>${dots.map(([x, y]) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(sw / 2)}" fill="${ink}"${t}/>`).join('')}`;
     }
-    if (!filled) return `<path d="${d}" fill="none" stroke="${ink}" stroke-width="${sw}" stroke-linecap="${cap}" ${joinAttr()}${pathLen}${t}/>`;
+    let level = '';
+    if (!own && !filled) for (const clip of levelClips(l, s, extra / 2, free?.get(l.d))) {
+      const key = `${id}-e${defs.length}`;
+      defs.push(`<clipPath id="${key}"${level}><path d="${clip}" clip-rule="evenodd"/></clipPath>`);
+      level = ` clip-path="url(#${key})"`;
+    }
+    if (!filled) return `<path d="${d}" fill="none" stroke="${ink}" stroke-width="${sw}" stroke-linecap="${cap}" ${l.trim ? joinAttr().replace(/miterlimit="[^"]*"/, 'miterlimit="12"') : joinAttr()}${pathLen}${t}${level}/>`;
     if (l.k === 'solid' && !extra) return `<path d="${l.d}" fill="${ink}"${t}/>`;
     const w = l.k === 'solid' ? n(extra / (l.sc ?? 1)) : sw;
     return `<path d="${d0}" fill="${ink}" stroke="${ink}" stroke-width="${w}" ${joinAttr()}${pathLen}${t}/>`;
@@ -1595,10 +1746,18 @@ export function render(icon, o = {}) {
   // origin with it and makes its travel as much smaller.
   const fitTag = (l) => (l.fitBy ? ` data-fit="${n(l.fitBy.k)} ${n(l.fitBy.dx)} ${n(l.fitBy.dy)}"` : '');
   const tagged = (l, svg) => (motion ? `<g data-l="${l.key}"${fitTag(l)}${l.ghost ? ' opacity="0"' : ''}>${svg}</g>` : svg);
-  const defs = [];
   const box = 'maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/>';
   // line-duo: what is taken out of each light part where it reaches under a dark one (litClips)
   const clips = two ? litClips(L, lit, at, icon.fx) : new Map(), byKey = Object.fromEntries(L.map((l) => [l.key, l]));
+  // How wide the band round m is over l. Where a style has moved the two closer than the band is wide,
+  // and they stand clear of each other, it ends at l: it would shave l's edge.
+  const bandOn = (l, m) => {
+    const wide = gapOf(s);
+    if (!(space().near > 0) || l.tf || m.tf || !l.d || !m.d) return wide;
+    const P = flatten(m.d), pts = sampleOf(l.d), r = (l.k === 'solid' ? 0 : s / 2) + (m.k === 'solid' ? 0 : s / 2), clear = Math.min(...pts.map((p) => distance(p, P))) - r;
+    if (!(clear > 0.5 && clear < wide)) return wide;
+    return m.occ && inside(pts[0], P.map((Q) => [...Q, Q[0]])) ? wide : clear - 0.01;
+  };
   // The clear bands parts in front cut round them out of layer i (gap, occ, cutD, cut), in ink.
   const bands = (i, ink) => {
     const l = L[i], B = [];
@@ -1606,7 +1765,7 @@ export function render(icon, o = {}) {
       if (j <= i || m.part === l.part || depth(m, l) || (m.ghost && !motion)) return;
       if (m.cutD) B.push(tagged(m, `<path d="${m.cutD}" fill="${ink}"${m.tf ? ` transform="${m.tf}"` : ''}/>`));
       else if (m.cut) B.push(tagged(m, `<path d="${m.cut.d}" fill="none" stroke="${ink}" stroke-width="${n(m.cut.w)}" stroke-linecap="${bandCap()}"${pathLen}/>`));
-      else if (m.gap || m.occ) B.push(tagged(m, shape(m, ink, 2 * gapOf(s), m.occ ? true : solidForm(m))));
+      else if (m.gap || m.occ) B.push(tagged(m, shape(m, ink, 2 * bandOn(l, m), m.occ ? true : solidForm(m))));
     });
     return B;
   };
@@ -1703,7 +1862,9 @@ export function slash(icon, { label } = {}) {
       const [x0, y0, x1, y1] = keyBox(icon.key);
       const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
       const half = icon.key === 'circle' ? 8.4 : Math.min(x1 - x0, y1 - y0) / 2 - 0.5;
-      const gp = gapOf(g.s), o = (SLASH.side * gp) / 2 / Math.SQRT2;
+      // (bandLeast: the band keeps this share of its designed width where a style narrows it, for an
+      // object whose far edge lies just under the band: a narrower one would leave a scrap of it)
+      const gp = Math.max(gapOf(g.s), (icon.bandLeast ?? 0) * (0.5 * g.s + 0.75)), o = (SLASH.side * gp) / 2 / Math.SQRT2;
       // In fill the clear band may stop short of an end (fillCut: [from top, from bottom] along the
       // slash), so it never leaves a sliver where it grazes the object's edge (GUIDE.md §4.1).
       // Where corners meet at a point the object's reach out past the slash's ends: the band runs on

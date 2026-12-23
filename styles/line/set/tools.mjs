@@ -141,6 +141,7 @@ const SET = {
     fx: { t: 'bounce', on: 'all', o: [12, 21], amp: 1.2 }
   },
   scissors: {
+    level: ['blade1', 'blade2'],
     allow: { sliver: '一片刀刃的间隙斜着切过另一片，切口是锐角；只在 1.75 时略超阈值，不是碎块' },
     nudge: [0, -0.5],
     label: '剪刀', key: 'square',
@@ -250,6 +251,7 @@ const SET = {
     fx: [{ t: 'keys', on: ['handle', 'bucket'], o: [14, 22], r: [12], ms: 300 }, { t: 'keys', on: ['drop'], y: [-3, 0], a: [0, 1], ms: 420 }]
   },
   'pen-tool': {
+    space: { move: { holder: [-0.35, 0.35] } }, // along the pen
     label: '钢笔工具', key: 'live',
     ends: 'in',
     plan: '主体：笔尖（尖头朝左下，和编辑的笔同一个方向）；辅助：笔尖后面的笔杆（圆角短块）；细节：笔尖上的气孔（实心点）和中缝',
@@ -618,20 +620,22 @@ const SET = {
     fx: { t: 'draw', on: ['ticks'] }
   },
   'compass-drawing': {
+    level: ['left', 'right'],
     label: '圆规', key: 'square',
     allow: { size: '上窄下宽的三角形，凸包面积小' },
     plan: '主体：顶端的铰链（圆环）和两条腿；辅助：两腿之间的弧（调节杆，两端接在腿上）',
     weights: { [P]: 0.78, [S]: 0.22 },
     draw(g) {
-      const { h } = g, c = [12, 5], R = 3, at = (x) => { const dx = x - c[0], dy = 22 - h - c[1], L = Math.hypot(dx, dy); return [c[0] + (dx * (R - h)) / L, c[1] + (dy * (R - h)) / L]; };
-      const l = at(2 + h), r = at(22 - h), deg = (x) => (Math.atan2(22 - h - c[1], x - c[0]) * 180) / Math.PI;
+      // (feet cut level reach wider than round ones, so they stand in by as much)
+      const { h } = g, c = [12, 5], R = 3, lean = Math.atan2(10 - h, 17 - h), e = g.style?.cap === 'flat' ? h * (Math.tan(lean) + 1 / Math.cos(lean) - 1) : 0, xl = 2 + h + e, xr = 22 - h - e, at = (x) => { const dx = x - c[0], dy = 22 - h - c[1], L = Math.hypot(dx, dy); return [c[0] + (dx * (R - h)) / L, c[1] + (dy * (R - h)) / L]; };
+      const l = at(xl), r = at(xr), deg = (x) => (Math.atan2(22 - h - c[1], x - c[0]) * 180) / Math.PI;
       return [
-        line(g.seg(r[0], r[1], 22 - h, 22 - h), { n: 'right', role: P, part: 'legs' }),
+        line(g.seg(r[0], r[1], xr, 22 - h), { n: 'right', role: P, part: 'legs' }),
         // the bar in two halves, each fixed to its leg; they overlap by the opening of the motion
         // so they still meet in the middle when the legs are spread
-        line(g.arc(c[0], c[1], 10.45, deg(22 - h), 90 + OPEN), { n: 'barR', role: S, part: 'legs' }),
-        line(g.arc(c[0], c[1], 10.45, 90 - OPEN, deg(2 + h)), { n: 'barL', role: S, part: 'legs' }),
-        line(g.seg(l[0], l[1], 2 + h, 22 - h), { n: 'left', role: P, part: 'legs' }),
+        line(g.arc(c[0], c[1], 10.45, deg(xr), 90 + OPEN), { n: 'barR', role: S, part: 'legs' }),
+        line(g.arc(c[0], c[1], 10.45, 90 - OPEN, deg(xl)), { n: 'barL', role: S, part: 'legs' }),
+        line(g.seg(l[0], l[1], xl, 22 - h), { n: 'left', role: P, part: 'legs' }),
         shell(g.ring(c[0], c[1], R), { n: 'hinge', role: P, part: 'legs' })
       ];
     },
@@ -900,6 +904,6 @@ const UNLIT = { ...SET.flashlight, draw: (g, ctx) => SET.flashlight.draw(ctx?.va
 export default {
   ...SET,
 
-  'flashlight-off': off({ ...offFill(slash(UNLIT, { label: '手电筒关闭' })), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块', stub: '斜线切过灯头的上角，留下的一角是灯头外形的一部分，只在 1.5 时略小于阈值' } }, 'flashlight', { t: 'keys', on: ['rays'], a: [0.1], ms: 260 }),
+  'flashlight-off': off({ ...offFill(slash({ ...UNLIT, bandLeast: 0.9 }, { label: '手电筒关闭' })), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块', stub: '斜线切过灯头的上角，留下的一角是灯头外形的一部分，只在 1.5 时略小于阈值' } }, 'flashlight', { t: 'keys', on: ['rays'], a: [0.1], ms: 260 }),
   //VAR
 };

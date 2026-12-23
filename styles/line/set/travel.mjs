@@ -102,6 +102,7 @@ const set = {
     ]
   },
   'map-pinned': {
+    allow: { bite: '最粗时图钉的尖端离底环很近，留白在环的内侧留下很小的三角' },
     label: '地图标记', key: 'square',
     plan: '主体：定位针（与“定位”同形，缩小）；辅助：地面上的椭圆（被针挡住的后沿断开）；细节：针头中心的圆点（太小画不出圆环）',
     weights: { [P]: 0.5, [S]: 0.42, [D]: 0.08 },
@@ -482,6 +483,7 @@ Object.assign(set, {
     fx: [{ t: 'keys', on: ['b1'], x: [0.9, -0.25], ms: 300 }, { t: 'keys', on: ['b2'], x: [-0.9, 0.25], ms: 300 }]
   },
   road: {
+    level: ['edges'],
     label: '道路', key: 'square',
     plan: '主体：向远处收窄的两条路边；辅助：中间的三段标线（近处长、远处短）',
     weights: { [P]: 0.72, [S]: 0.28 },
@@ -636,6 +638,7 @@ Object.assign(set, {
   },
 
   campfire: {
+    level: ['logs'],
     anchor: 'base',
     label: '篝火', key: 'square',
     plan: '主体：火焰（尖顶朝上）；辅助：下面交叉的两根木柴',

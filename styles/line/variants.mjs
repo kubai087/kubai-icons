@@ -4,6 +4,7 @@
 // notch leaves no thin wedges in the fill variant (notched, lessDisc).
 import { n } from './parts.mjs';
 import { activeStyle } from './smooth.mjs';
+import { openNotch } from './kit.mjs';
 
 // A slash variant: hover draws the slash while the object reacts; switching back on waits for
 // the slash to be erased, then plays the object's own motion.
@@ -134,9 +135,8 @@ export function notched(v, fit = (L) => L) {
   return {
     ...v,
     draw(g, ctx) {
-      const L = v.draw(g, ctx);
-      if (ctx?.variant !== 'fill') return L;
-      const b = L.find((l) => l.n === 'badge'), [x, y] = b.at, R = +b.cutD.match(/A([\d.]+)/)[1];
+      if (ctx?.variant !== 'fill') return v.draw(g, ctx);
+      const L = openNotch(v.draw(g, ctx), g.s), b = L.find((l) => l.n === 'badge'), [x, y] = b.at, R = +b.cutD.match(/A([\d.]+)/)[1];
       return fit(L.map((l) => (l.k === 'shell' && !l.on && l !== b ? { ...l, d: lessDisc(l.d, x, y, R + g.h) } : l)), g, { x, y, R });
     }
   };
