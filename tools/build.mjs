@@ -6,11 +6,12 @@
 //   packages/svelte/dist   kubai-icons-svelte: one Svelte component per icon
 //   packages/solid/dist    kubai-icons-solid: one component per icon
 //   packages/static        kubai-icons-static: standalone SVG files and metadata
+//   packages/style/dist    kubai-icons-style: the command that redraws line icons, and its engine
 //   site/public/data       chunks the docs site loads
 // Each package also carries the two-tone style (icons-duotone/) under a duotone/ path, and the
 // line style (icons-line/) under a line/ path.
 //
-//   node tools/build.mjs [--only core,react,vue,svelte,solid,static,swift,site]
+//   node tools/build.mjs [--only core,react,vue,svelte,solid,static,style,swift,site]
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,12 +23,13 @@ import { palette } from '../packages/core/src/color.js';
 import { duoMarkup } from '../packages/core/src/duotone.js';
 import { lineStill } from '../packages/core/src/line.js';
 import { createIndex, serializeIndex } from 'sketch-svg-match';
+import { ENGINE_VERSION } from '../styles/line/styles.mjs';
 import { writeSwift } from './swift.mjs';
 import { swiftRuntime } from './swift-runtime.mjs';
 
 const args = process.argv.slice(2);
 const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
-const targets = new Set((opt('--only') || 'core,react,vue,svelte,solid,static,swift,site').split(','));
+const targets = new Set((opt('--only') || 'core,react,vue,svelte,solid,static,style,swift,site').split(','));
 const t0 = Date.now();
 
 // --lenient builds what it can and lists what it left out, for local work in progress.
@@ -165,11 +167,6 @@ if (targets.has('core') || targets.has('site')) {
   write(path.join(dist, 'line', 'icons.json'), JSON.stringify(lineMeta));
   const lineShared = { name: 'shared-line', setup: (b) => b.onResolve({ filter: /^(\.\.\/)+line\.js$/ }, () => ({ path: '../../element.js', external: true })) };
   await build({ ...cdn, outdir: path.join(dist, 'cdn/line/icons'), entryPoints: lineIcons.map((x) => path.join(dist, 'line', 'icons', `${x.def.name}.js`)), plugins: [lineShared] });
-  // The command line (npx kubai-icons style) and the engine it draws line icons in other shapes with.
-  // Nothing else imports them.
-  write(path.join(dist, 'cli.js'), await min(read(path.join(src, 'cli.js'))));
-  write(path.join(dist, 'bin.js'), "#!/usr/bin/env node\nimport { run } from './cli.js';\nrun(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exitCode = 1; });\n");
-  await build({ entryPoints: [path.join(src, 'line-engine.js')], outfile: path.join(dist, 'line-engine.js'), bundle: true, format: 'esm', minify: true, target: 'es2020', legalComments: 'none', logLevel: 'warning' });
   write(path.join(dist, 'icons.json'), JSON.stringify(meta));
   write(path.join(dist, 'categories.json'), JSON.stringify(publicCategories));
   const iconType = `import type { KubaiIconData } from './types.js';\n`;
@@ -296,6 +293,22 @@ if (targets.has('svelte')) {
   console.log('kubai-icons-svelte → packages/svelte/dist (and duotone/, line/)');
 }
 
+// ---------- kubai-icons-style ----------
+// The style engine is not open source (licenses/LICENSE-ENGINE), so it has a package of its own and no
+// MIT package may carry it (tests/cli.test.js checks). The notice stays on every file it is built into.
+const ENGINE_NOTICE = `/*! Kubai style engine ${ENGINE_VERSION}. Copyright (c) 2026 Kubai087. Not open source: https://github.com/kubai087/kubai-icons/blob/master/licenses/LICENSE-ENGINE */`;
+if (targets.has('style')) {
+  const pkg = path.join(root, 'packages/style'), src = path.join(pkg, 'src'), dist = path.join(pkg, 'dist');
+  clean(dist);
+  const min = { bundle: true, format: 'esm', platform: 'node', target: 'node20', minify: true, legalComments: 'none', logLevel: 'warning', banner: { js: ENGINE_NOTICE } };
+  write(path.join(dist, 'bin.js'), `#!/usr/bin/env node\n${ENGINE_NOTICE}\nimport { run } from './cli.js';\nrun(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exitCode = 1; });\n`);
+  // How each icon moves and is toned, which the file a project gets carries beside the drawing.
+  write(path.join(dist, 'icons.js'), `${ENGINE_NOTICE}\nexport default ${JSON.stringify(Object.fromEntries(lineIcons.map((x) => [x.def.name, x.def.tone ? [x.def.fx, x.def.tone] : [x.def.fx]])))};\n`);
+  await build({ ...min, entryPoints: [path.join(src, 'cli.js')], outfile: path.join(dist, 'cli.js'), external: ['./engine.js', './icons.js'] });
+  await build({ ...min, entryPoints: [path.join(src, 'engine.js')], outfile: path.join(dist, 'engine.js') });
+  console.log(`kubai-icons-style → packages/style/dist (engine ${ENGINE_VERSION})`);
+}
+
 // ---------- kubai-icons-static ----------
 if (targets.has('static')) {
   const pkg = path.join(root, 'packages/static');
@@ -393,7 +406,7 @@ if (targets.has('site')) {
   await build({ entryPoints: entries, outdir: path.join(out, 'icons'), bundle: true, format: 'esm', minify: true, target: 'es2020', legalComments: 'none', logLevel: 'warning' });
   // The line style's engine, which redraws a line icon with other corners, curves and spacing.
   // It runs in a worker (site/src/lib/line-shape.ts) and loads when a visitor changes the shape.
-  await build({ entryPoints: { _shape: path.join(root, 'site/src/lib/line-shape.worker.js') }, outdir: path.join(out, 'icons'), bundle: true, format: 'iife', minify: true, target: 'es2020', legalComments: 'none', logLevel: 'warning' });
+  await build({ entryPoints: { _shape: path.join(root, 'site/src/lib/line-shape.worker.js') }, banner: { js: ENGINE_NOTICE }, outdir: path.join(out, 'icons'), bundle: true, format: 'iife', minify: true, target: 'es2020', legalComments: 'none', logLevel: 'warning' });
   clean(path.join(core, '.gen'));
   // Sketch search indexes: one prebuilt SKM1 file per style, base icons only. The browser
   // loads a style's file lazily the first time the sketch pad opens, so these stay out of
@@ -621,6 +634,7 @@ New icons come out in new releases. Icons marked "since" a version need at least
 - [NSGo](${SITE}/docs/nsgo/): every style in NSGo native UI, a Go module
 - [Two-tone style](${SITE}/docs/guides/duotone/): the solid two-tone icons and how to switch to them
 - [Line style](${SITE}/docs/guides/line/): the line icons, their stroke width and four variants
+- [Style engine](${SITE}/docs/guides/style-engine/): redraw the line icons anywhere between round and sharp, and use that style in a project with \`npx kubai-icons-style\`
 - [Iconify](${SITE}/docs/guides/iconify/): the line and two-tone icons as the Iconify sets kubai-line and kubai-duotone, in Iconify components, Tailwind CSS, UnoCSS, the Iconify API and the Iconify plugin for Figma
 - [Customize](${SITE}/docs/customize/): color, variants, badges and triggers
 - [Accessibility](${SITE}/docs/accessibility/)
@@ -657,4 +671,5 @@ New icons come out in new releases. Icons marked "since" a version need at least
   console.log(`site data → site/public/data, site/src/generated`);
 }
 for (const p of ['core', 'react', 'vue', 'svelte', 'solid', 'static']) fs.cpSync(path.join(root, 'licenses', 'LICENSE-ICONS'), path.join(root, 'packages', p, 'LICENSE'));
+fs.cpSync(path.join(root, 'licenses', 'LICENSE-ENGINE'), path.join(root, 'packages/style/LICENSE'));
 console.log(`Done in ${((Date.now() - t0) / 1000).toFixed(1)}s, version ${version}`);

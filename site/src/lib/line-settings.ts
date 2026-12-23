@@ -24,6 +24,10 @@ export function setLineSettings(next: Partial<LineSettings>) {
   listeners.forEach((l) => l());
 }
 export const onLineSettings = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
+/** One of the settings, for what need not render again when another changes, as the shape does all through a drag. */
+export function useLineSetting<K extends keyof LineSettings>(key: K): LineSettings[K] {
+  return useSyncExternalStore(onLineSettings, () => readLineSettings()[key], () => LINE_DEFAULTS[key]);
+}
 export function useLineSettings(): LineSettings {
   return useSyncExternalStore(onLineSettings, readLineSettings, () => LINE_DEFAULTS);
 }

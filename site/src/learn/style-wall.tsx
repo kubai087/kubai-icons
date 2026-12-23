@@ -49,7 +49,7 @@ const LoopTile = memo(function LoopTile({ name, icon, color, look, offset, perio
   return (
     <div
       ref={ref}
-      title={name}
+      data-tip={name}
       className={cn(tile({ interactive: false }), "aspect-square")}
       onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
       onPointerLeave={(e) => e.pointerType === "mouse" && setHeld(false)}

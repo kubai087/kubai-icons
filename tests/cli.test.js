@@ -1,4 +1,4 @@
-// npx kubai-icons style: the icons it writes, and what it does to a project's files.
+// npx kubai-icons-style: the icons it writes, and what it does to a project's files.
 import { afterEach, describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -7,9 +7,9 @@ import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { createKubaiIcon } from 'kubai-icons-react';
 import * as components from 'kubai-icons-react/line';
-import { run } from '../packages/core/dist/cli.js';
+import { run } from '../packages/style/dist/cli.js';
 import { names } from '../packages/core/dist/line/dynamic.js';
-import { drawShaped, shapeAt, shapeIcon } from '../packages/core/src/line-engine.js';
+import { drawShaped, ENGINE_VERSION, shapeAt, shapeIcon } from '../packages/style/src/engine.js';
 import { shapedMarkup } from '../packages/core/src/line.js';
 
 const VARIANTS = ['outline', 'line-duo', 'fill', 'solid-tint'];
@@ -24,7 +24,7 @@ function project(files) {
   for (const [f, text] of Object.entries(files)) { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.writeFileSync(path.join(dir, f), text); }
   return { dir, read: (f) => fs.readFileSync(path.join(dir, f), 'utf8'), has: (f) => fs.existsSync(path.join(dir, f)) };
 }
-const style = async (p, ...args) => { const out = []; await run(['style', ...args, '--dir', p.dir], (x) => out.push(x)); return out.join('\n'); };
+const style = async (p, ...args) => { const out = []; await run([...args, '--dir', p.dir], (x) => out.push(x)); return out.join('\n'); };
 
 describe('icons kept in a shape', () => {
   it('are what the engine draws, in every variant and between the kept strokes', () => {
@@ -48,13 +48,36 @@ describe('icons kept in a shape', () => {
   });
 });
 
-describe('npx kubai-icons style', () => {
+// The engine has a license of its own (licenses/LICENSE-ENGINE). What is published under MIT stays free for
+// anyone to copy, so the engine must never be in one of the MIT packages.
+describe('the license of the engine', () => {
+  const root = path.resolve(__dirname, '..'), text = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+  const all = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? all(path.join(d, e.name)) : /\.[cm]?js$/.test(e.name) ? [path.join(d, e.name)] : []));
+  it('keeps it out of the MIT packages', () => {
+    expect(text('packages/style/dist/engine.js')).toContain('shapeIcon');
+    for (const p of ['core', 'react', 'vue', 'svelte', 'solid']) {
+      const dir = path.join(root, 'packages', p, 'dist');
+      if (!fs.existsSync(dir)) continue;
+      expect(JSON.parse(text(`packages/${p}/package.json`)).license).toBe('MIT');
+      expect(all(dir).filter((f) => { const x = fs.readFileSync(f, 'utf8'); return x.includes('Kubai style engine') || x.includes('ENGINE_VERSION') || x.includes('shapeIcon'); })).toEqual([]);
+    }
+  });
+  it('goes with the package, its notice on every file', () => {
+    expect(JSON.parse(text('packages/style/package.json')).license).toBe('SEE LICENSE IN LICENSE');
+    expect(text('packages/style/LICENSE')).toBe(text('licenses/LICENSE-ENGINE'));
+    for (const f of all(path.join(root, 'packages/style/dist'))) expect(fs.readFileSync(f, 'utf8')).toContain(`Kubai style engine ${ENGINE_VERSION}. Copyright (c) 2026 Kubai087. Not open source`);
+  });
+});
+
+describe('npx kubai-icons-style', () => {
   const App = `import { Folder, MailIcon as Letter, KubaiIcon } from "kubai-icons-react/line";\nimport { Bell } from "kubai-icons-react";\nexport default () => <><Folder /><Letter /><Bell /></>;\n`;
   const Nav = `import {\n  Camera,\n  Lock,\n} from 'kubai-icons-react/line'\nexport const Nav = () => <Camera variant="fill" />\n`;
 
   it('draws the icons a project uses, and points its imports at them', async () => {
     const p = project({ 'src/App.jsx': App, 'src/ui/Nav.jsx': Nav });
     expect(await style(p, 'sharp')).toMatch(/Drew 4 line icons in src\/kubai-line\.js/);
+    // the file says which engine drew it
+    expect(p.read('src/kubai-line.js')).toContain(`"engine":"${ENGINE_VERSION}"`);
     expect(p.read('src/App.jsx')).toBe(App.replace('import { Folder, MailIcon as Letter, KubaiIcon } from "kubai-icons-react/line";', 'import { Folder, MailIcon as Letter } from "./kubai-line.js";\nimport { KubaiIcon } from "kubai-icons-react/line";'));
     expect(p.read('src/ui/Nav.jsx')).toBe(Nav.replace('kubai-icons-react/line', '../kubai-line.js'));
     const file = p.read('src/kubai-line.js');

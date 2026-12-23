@@ -258,7 +258,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
           type="button"
           data-kubai-trigger
           onClick={() => { if (matchMedia("(hover: none)").matches) play(); else setPinned((v) => !v); }}
-          className="focus-area relative grid h-40 w-full place-items-center sm:h-auto sm:min-h-64 sm:flex-1 max-sm:[&>:is(span,svg,img)]:scale-[0.6]"
+          className="focus-area relative [--area:1.4] grid h-40 w-full place-items-center sm:h-auto sm:min-h-64 sm:flex-1 max-sm:[&>:is(span,svg,img)]:scale-[0.6]"
           aria-label={tr("Play the hover motion", "播放悬停动效")}
         >
           {line ? <LineIcon name={meta.name} size={PREVIEW_SIZE} color={color} hover={pinned} badgeColor={mainBc} /> : icon ? <HoverIcon icon={icon} size={PREVIEW_SIZE} color={color} variant={variant} badgeColor={mainBc} hover={pinned} /> : placeholder ?? (icon === null ? null : <IconWait size={PREVIEW_SIZE} />)}
@@ -284,7 +284,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
             the controls below. */}
         <header key={meta.name} className="flex flex-col">
           <div className="flex min-h-8 items-center gap-x-2.5 max-sm:flex-wrap sm:pe-10">
-            <Title title={readable} className="min-w-0 truncate text-heading leading-8 font-semibold">{naming && !heading ? <NameWait name={readable} className="h-4 w-12" /> : readable}</Title>
+            <Title data-tip={readable} className="min-w-0 truncate text-heading leading-8 font-semibold">{naming && !heading ? <NameWait name={readable} className="h-4 w-12" /> : readable}</Title>
             <Description className={cn("flex shrink-0 items-center gap-2 text-caption whitespace-nowrap text-muted-foreground *:[a]:no-underline", !onCategory && !meta.by && "sr-only")}>
               {onCategory && <a href={asset(loc(`/icons/category/${meta.category}/`))} data-in-page onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); onCategory(meta.category); } }} className="tap relative inline-flex h-6 items-center rounded-control bg-muted px-2 transition-colors hover:text-foreground">{catName}</a>}
               {meta.by && <a href={`https://github.com/${meta.by}`} target="_blank" rel="noreferrer" className={cn("tap relative", quietLink)}>by @{meta.by}</a>}
@@ -294,11 +294,11 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
             <div className="flex max-w-full min-w-0 items-center gap-2">
               <CopyField text={meta.name} label={tr("Copy name", "复制英文名")} onCopy={() => track("icon_copy", { icon: meta.name, format: "name" })}>
-                <span title={meta.name} className="min-w-0 truncate ps-2.5 pe-2">{meta.name}</span>
+                <span data-tip={meta.name} className="min-w-0 truncate ps-2.5 pe-2">{meta.name}</span>
               </CopyField>
               <CopyField className="shrink-0" text={hex} label={tr("Copy color {hex}", "复制色值 {hex}", { hex })} onCopy={() => track("icon_copy", { icon: meta.name, format: "color" })}>
                 <ColorPopover value={hex} onChange={onColor} hexLabel={tr("Hex color", "十六进制颜色")} presets={{ options: SWATCHES, label: tr("Accent color", "主色") }}>
-                  <PopoverTrigger aria-label={`${tr("Custom color", "自定义颜色")} ${hex}`} title={tr("Custom color", "自定义颜色")} className="tap focus-inset relative flex h-full items-center gap-1.5 rounded-s-[calc(var(--radius)-1px)] ps-2.5 pe-2 transition-colors hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground">
+                  <PopoverTrigger aria-label={`${tr("Custom color", "自定义颜色")} ${hex}`} data-tip={tr("Custom color", "自定义颜色")} className="tap focus-inset relative flex h-full items-center gap-1.5 rounded-s-(--radius-in-1) ps-2.5 pe-2 transition-colors hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground">
                     <span aria-hidden className="size-3.5 rounded-pill" style={{ background: color }} />
                     {hex}
                   </PopoverTrigger>
@@ -320,13 +320,13 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
               frame draws the button, and each part only tints its own area. It fills the row on
               phones only. */}
           <div className="flex h-11 min-w-0 rounded-lg border border-(--button-solid-border) bg-[image:var(--button-solid)] bg-clip-border [background-origin:border-box] text-primary-foreground shadow-(--button-solid-shadow) max-sm:flex-1">
-            <button type="button" onClick={actions.copySvg} data-kubai-trigger className={cn(splitPart, "min-w-0 flex-1 gap-2 rounded-s-[calc(var(--radius)-1px)] px-5 text-control font-medium whitespace-nowrap sm:min-w-48")}>
+            <button type="button" onClick={actions.copySvg} data-kubai-trigger className={cn(splitPart, "min-w-0 flex-1 gap-2 rounded-s-(--radius-in-1) px-5 text-control font-medium whitespace-nowrap sm:min-w-48")}>
               <CopyIcon className="size-[18px]" />
               {tr("Copy SVG", "复制 SVG")}
             </button>
             <span aria-hidden className="my-3 w-px shrink-0 bg-primary-foreground/20" />
             <DropdownMenu>
-              <DropdownMenuTrigger aria-label={tr("Download", "下载")} title={tr("Download", "下载")} className={cn(splitPart, "w-11 shrink-0 rounded-e-[calc(var(--radius)-1px)]")}>
+              <DropdownMenuTrigger aria-label={tr("Download", "下载")} data-tip={tr("Download", "下载")} className={cn(splitPart, "w-11 shrink-0 rounded-e-(--radius-in-1)")}>
                 <ChevronDownIcon className="size-4" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" sideOffset={6} className="w-auto min-w-36">
@@ -337,7 +337,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
           </div>
           {/* Collections hold layered icons. */}
           {!duo && !line && (
-            <Button size="icon-xl" variant="outline" onClick={() => toggleSaved({ name: meta.name, color, variant, badge: mainBc })} aria-pressed={saved} aria-label={tr("Save to collection", "加入收藏夹")} title={saved ? tr("Remove from collection", "移出收藏夹") : tr("Save to collection", "加入收藏夹")}>
+            <Button size="icon-xl" variant="outline" onClick={() => toggleSaved({ name: meta.name, color, variant, badge: mainBc })} aria-pressed={saved} aria-label={tr("Save to collection", "加入收藏夹")} data-tip={saved ? tr("Remove from collection", "移出收藏夹") : tr("Save to collection", "加入收藏夹")}>
               {saved ? <BookmarkFillIcon /> : <BookmarkIcon />}
             </Button>
           )}
@@ -391,7 +391,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
               {/* The HTML code is drawn in the chosen style already, so it takes the command's place. */}
               {shaped && (
                 <div inert={shownLang === "html"} className={cn("space-y-2 pt-2 [grid-area:2/1]", shownLang === "html" && "invisible max-sm:hidden")}>
-                  <p className="text-caption text-muted-foreground">{tr("To show this style, run this once in your project:", "要在项目里显示当前风格，运行一次这条命令")}</p>
+                  <p className="text-caption text-muted-foreground">{tr("To apply this style in your project, run once:", "要在项目中应用当前风格，请在根目录运行一次：")}</p>
                   <ShapeCommand via="icon" />
                 </div>
               )}
@@ -475,7 +475,7 @@ function CopyField({ text, label, className, onCopy, children }: { text: string;
     <div className={cn("flex h-8 min-w-0 items-center rounded-control border font-mono text-caption text-muted-foreground", className)}>
       {children}
       <span aria-hidden className="h-full border-s" />
-      <CopyButton text={text} label={label} className="focus-inset h-full w-7.5 shrink-0 rounded-s-none rounded-e-[calc(var(--radius)-1px)] border-0" onCopy={onCopy} />
+      <CopyButton text={text} label={label} className="focus-inset h-full w-7.5 shrink-0 rounded-s-none rounded-e-(--radius-in-1) border-0" onCopy={onCopy} />
     </div>
   );
 }
@@ -500,7 +500,7 @@ function VariantChip({ meta, active, color, variant, badge, onOpen }: { meta: Ic
   return (
     <button
       type="button"
-      title={local ?? meta.name}
+      data-tip={local ?? meta.name}
       aria-current={active}
       data-kubai-trigger
       onClick={() => onOpen(meta)}

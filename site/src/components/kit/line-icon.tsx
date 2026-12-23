@@ -3,7 +3,6 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { animate, toSvg, type KubaiIconData } from "kubai-icons";
 import { loadIcon, peekIcon } from "@/lib/icons";
 import { isRound, type LineVariant } from "@/lib/line";
-import { useLineSettings } from "@/lib/line-settings";
 import { useDrawnSettings, useShaped } from "@/lib/line-shape";
 import { IconWait } from "./skeleton";
 
@@ -34,12 +33,11 @@ const shapedIcon = (icon: KubaiIconData, markup: string): KubaiIconData => ({ ..
 export function LineIcon({ name, size, color, variant, s, hover, badgeColor }: { name: string; size: number; color: string; variant?: LineVariant; s?: number; hover?: boolean; badgeColor?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const ctl = useRef<((on: boolean) => void) | null>(null);
-  const chosen = useLineSettings(), trailing = useDrawnSettings();
   // Shaped icons follow the settings one drawn set at a time; as shipped they follow at once.
-  const round = isRound(chosen.shape), settings = round ? chosen : trailing;
+  const settings = useDrawnSettings(), round = isRound(settings.shape);
   const v = variant ?? settings.variant, sw = s ?? settings.s;
   const shipped = useLineIcon(name);
-  const markup = useShaped(round || isRound(settings.shape) ? null : { name, variant: v, s: sw, shape: settings.shape }, () => ref.current?.parentElement ?? null);
+  const markup = useShaped(round ? null : { name, variant: v, s: sw, shape: settings.shape }, () => ref.current?.parentElement ?? null);
   const last = useRef<KubaiIconData | undefined>(undefined);
   const ready = useMemo(() => {
     if (!shipped || (!round && markup === undefined)) return undefined;

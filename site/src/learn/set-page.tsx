@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { BookmarkIcon, SearchIcon } from "@/components/kit/ui-icons";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { DocLink } from "@/components/doc-link";
 import { Code } from "@/components/docs/prose";
 import { JsonLd } from "@/components/json-ld";
 import { IconLinks } from "@/components/browser/icon-links";
@@ -185,9 +186,9 @@ export function SetPageBody({ id, locale, style = "layered" }: { id: string; loc
         </p>
         <Code code={code} lang="tsx" />
         <p className="max-w-3xl text-body text-muted-foreground">
-          {zh ? `Vue 和 Svelte 分别从 kubai-icons-vue${pkg.path} 和 kubai-icons-svelte${pkg.path} 导入同名组件。其他框架的用法见` : `In Vue and Svelte, import the same names from kubai-icons-vue${pkg.path} and kubai-icons-svelte${pkg.path}. For other frameworks, see `}
-          <Link href={localize(layered ? "/docs/" : `/docs/guides/${style}/`, locale)} className="text-foreground underline underline-offset-4">{zh ? "文档" : "the docs"}</Link>{zh ? "。" : "."}
+          {zh ? `Vue 和 Svelte 分别从 kubai-icons-vue${pkg.path} 和 kubai-icons-svelte${pkg.path} 导入同名组件。其他框架的用法见文档。` : `In Vue and Svelte, import the same names from kubai-icons-vue${pkg.path} and kubai-icons-svelte${pkg.path}. For other frameworks, see the docs.`}
         </p>
+        <DocLink href={layered ? "/docs/" : `/docs/guides/${style}/`} about={zh ? "文档" : "Docs"} />
       </PageSection>
       <Faq
         grid

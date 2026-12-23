@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
 import { Segmented } from "@/components/kit/segmented";
-import { SizeControl } from "@/components/kit/size-control";
+import { SizeField } from "@/components/kit/size-control";
 import { LineIcon } from "@/components/kit/line-icon";
 import { LineVariantSample } from "@/components/kit/line-variant-sample";
 import { warmIcon } from "@/components/kit/icon-image";
@@ -21,7 +21,7 @@ import { BottomNav } from "@/components/kit/bottom-nav";
 import { useCollection } from "@/lib/collection";
 import { SetsEntry } from "@/learn/sets-entry";
 import { setPath, type BrowserSet } from "@/learn/set-paths";
-import { setLineSettings, useLineSettings } from "@/lib/line-settings";
+import { setLineSettings, useLineSetting } from "@/lib/line-settings";
 import { LINE_STROKE, LINE_STROKES, LINE_VARIANTS } from "@/lib/line";
 import { loadIcon, loadIndex, loadKeywords, loadKeywordsLater, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
 import { track } from "@/lib/analytics";
@@ -112,7 +112,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   // screen is ready.
   const duo = styleKey !== "layered";
   const color = colorFor(prefs, styleKey);
-  const lineSettings = useLineSettings();
+  const lineVariant = useLineSetting("variant"), lineStroke = useLineSetting("s");
   const query = useDeferredValue(q);
   const input = useRef<HTMLInputElement>(null);
   const bar = useRef<HTMLDivElement>(null);
@@ -437,7 +437,8 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
               />
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 max-lg:mt-2 max-lg:mb-3 max-lg:rounded-card max-lg:border max-lg:p-3 lg:col-start-1 lg:row-start-2 lg:min-w-0 lg:self-start">
+          <div className="max-lg:mt-2 max-lg:mb-3 max-lg:rounded-card max-lg:border max-lg:p-3 lg:col-start-1 lg:row-start-2 lg:min-w-0 lg:self-start">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <Swatches
               className="w-full flex-nowrap justify-between sm:w-auto sm:flex-wrap sm:justify-start max-sm:[&>button]:aspect-square max-sm:[&>button]:h-auto max-sm:[&>button]:min-w-0 max-sm:[&>button]:shrink"
               value={color}
@@ -464,7 +465,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
               // The four variants as small samples of themselves; their names show on hover.
               <Segmented
                 fill
-                value={lineSettings.variant}
+                value={lineVariant}
                 onChange={(variant) => setLineSettings({ variant })}
                 label={tr("Variant", "变体")}
                 dense
@@ -482,14 +483,11 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
             )}
             </div>
             {!duo && selectButton("max-lg:hidden")}
-            {/* Size ends the first row, except in the line style, where it moves down beside the
-                stroke width so the two sit side by side (one per row only on narrow screens). */}
-            {styleKey !== "line" && (
-              // Grows into whatever the first row has left; when it wraps it takes the whole row,
-              // never sitting alone at one end.
-              <SizeControl
-                stretch
-                className="min-w-64 grow basis-64"
+            {/* Size, and in the line style the stroke width, end the row. They take what it has left, and a
+                whole row where they wrap, so they never sit alone at one end. */}
+            <div className="flex min-w-fit flex-1 justify-end gap-2 max-sm:w-full max-sm:min-w-0 max-sm:flex-none">
+              <SizeField
+                className={cn("min-w-fit flex-1 max-sm:min-w-0", styleKey !== "line" && "xl:max-w-44")}
                 label={tr("Icon size", "尺寸")}
                 commonLabel={tr("Common icon sizes", "常用尺寸")}
                 pixelsLabel={tr("Icon size in pixels", "尺寸（像素）")}
@@ -500,38 +498,27 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
                 presets={[16, 24, 32, 48]}
                 onChange={(size) => { setSizing(true); setPrefs({ size }); }}
               />
-            )}
+              {styleKey === "line" && (
+                <SizeField
+                  className="min-w-fit flex-1 max-sm:min-w-0"
+                  label={tr("Stroke width", "粗细")}
+                  commonLabel={tr("Common stroke widths", "常用粗细")}
+                  pixelsLabel={tr("Stroke width", "粗细")}
+                  value={lineStroke}
+                  min={LINE_STROKE.min}
+                  max={LINE_STROKE.max}
+                  step={LINE_STROKE.step}
+                  decimals
+                  presets={LINE_STROKES}
+                  onChange={(s) => setLineSettings({ s })}
+                />
+              )}
+            </div>
+          </div>
             {/* The row opens and closes by its height, so the grid below slides instead of jumping. */}
-            <div aria-hidden={styleKey !== "line"} inert={styleKey !== "line"} className={cn("grid w-full basis-full transition-[grid-template-rows,margin] duration-200 ease-out motion-reduce:transition-none", styleKey === "line" ? "grid-rows-[1fr]" : "-mt-3 grid-rows-[0fr]")}>
+            <div aria-hidden={styleKey !== "line"} inert={styleKey !== "line"} className={cn("grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none", styleKey === "line" ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
               <div className="min-h-0 overflow-hidden">
-                <div className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
-                  <SizeControl
-                    stretch
-                    label={tr("Icon size", "尺寸")}
-                    commonLabel={tr("Common icon sizes", "常用尺寸")}
-                    pixelsLabel={tr("Icon size in pixels", "尺寸（像素）")}
-                    value={prefs.size}
-                    min={16}
-                    max={64}
-                    step={4}
-                    presets={[16, 24, 32, 48]}
-                    onChange={(size) => { setSizing(true); setPrefs({ size }); }}
-                  />
-                  <SizeControl
-                    stretch
-                    label={tr("Stroke width", "粗细")}
-                    commonLabel={tr("Common stroke widths", "常用粗细")}
-                    pixelsLabel={tr("Stroke width", "粗细")}
-                    value={lineSettings.s}
-                    min={LINE_STROKE.min}
-                    max={LINE_STROKE.max}
-                    step={LINE_STROKE.step}
-                    decimals
-                    presets={LINE_STROKES}
-                    onChange={(s) => setLineSettings({ s })}
-                  />
-                </div>
-                <LineShapeControls className="mt-3" />
+                <LineShapeControls className="mt-3 border-t pt-3" />
               </div>
             </div>
           </div>
@@ -563,7 +550,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
               {/* drawn in the style being browsed, at its current line variant and stroke */}
               <div className={cn(tileStyle({ interactive: false }), "size-20")}>
                 {styleKey === "line" ? (
-                  <LineIcon name="search" size={40} color="#5393FF" variant={lineSettings.variant} s={lineSettings.s} />
+                  <LineIcon name="search" size={40} color="#5393FF" variant={lineVariant} s={lineStroke} />
                 ) : styleKey === "duotone" ? (
                   <SearchDuo size={40} color="#5393FF" trigger="parent" />
                 ) : (

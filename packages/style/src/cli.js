@@ -1,16 +1,17 @@
-// The command line: npx kubai-icons style 50
+// Copyright (c) 2026 Kubai087. Licensed under the Kubai Style Engine License; see licenses/LICENSE-ENGINE.
+// The command line: npx kubai-icons-style 50
 // Draws the line icons a project uses in another shape. It writes them to one file of the project
 // (kubai-line.js or .ts; a folder of components for Svelte) and points the project's imports of
 // kubai-icons-<framework>/line at it. The components keep their names and props. Run again it
-// draws the file anew, with any icon imported since; `style round` puts the imports back.
+// draws the file anew, with any icon imported since; `round` puts the imports back.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { names } from './line/dynamic.js';
+import ICONS from './icons.js'; // { name: [effect, tone] }, written by tools/build.mjs
 
-const HELP = `kubai-icons style [value] [options]
+const HELP = `kubai-icons-style [value] [options]
 
-  Draw the line icons this project uses in another shape.
+  Draw the Kubai line icons this project uses in another shape.
 
   value        0 to 100, from round to sharp, or round, neutral, crisp or sharp.
                Left out, the project's icons are drawn again in the shape they have.
@@ -23,7 +24,9 @@ const HELP = `kubai-icons style [value] [options]
   --out        the file to write (default: src/kubai-line, or kubai-line without a src folder)
   --dry-run    say what would change, and change nothing
 
-  Try shapes at https://icons.kubai.design/icons/?style=line`;
+  Try shapes at https://icons.kubai.design/icons/?style=line
+  Guide: https://icons.kubai.design/docs/guides/style-engine/
+  License: free to use in any product, not open source. See LICENSE.`;
 
 const FRAMEWORKS = ['react', 'vue', 'svelte', 'solid'];
 const NAMED = { round: 0, neutral: 33, crisp: 67, sharp: 100 };
@@ -31,9 +34,11 @@ const SKIP = new Set(['node_modules', 'dist', 'build', 'out', 'coverage', 'vendo
 const CODE = /\.(?:[cm]?[jt]sx?|vue|svelte|astro|mdx)$/;
 const FILE = 'kubai-line';
 
+const LATEST = 'npx kubai-icons-style@latest';
+
 export class Problem extends Error {}
 const pascal = (s) => s.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join('');
-const BY_COMPONENT = new Map(names.flatMap((x) => [[pascal(x), x], [`${pascal(x)}Icon`, x]]));
+const BY_COMPONENT = new Map(Object.keys(ICONS).flatMap((x) => [[pascal(x), x], [`${pascal(x)}Icon`, x]]));
 
 function parseArgs(argv) {
   const o = {}, rest = [];
@@ -41,7 +46,7 @@ function parseArgs(argv) {
     const m = /^--([a-z-]+)(?:=(.*))?$/.exec(argv[i]);
     if (!m) { rest.push(argv[i]); continue; }
     if (m[1] === 'dry-run' || m[1] === 'help') { o[m[1]] = true; continue; }
-    if (!['corners', 'curves', 'spacing', 'ends', 'dir', 'out'].includes(m[1])) throw new Problem(`Unknown option --${m[1]}. See npx kubai-icons --help.`);
+    if (!['corners', 'curves', 'spacing', 'ends', 'dir', 'out'].includes(m[1])) throw new Problem(`Unknown option --${m[1]}. See npx kubai-icons-style --help.`);
     const v = m[2] ?? argv[++i];
     if (v === undefined) throw new Problem(`--${m[1]} needs a value.`);
     o[m[1]] = v;
@@ -117,19 +122,19 @@ function installed(dir, pkg) {
   }
 }
 
-const HEAD = '// Kubai line icons in this project\'s shape. Made by `npx kubai-icons style`; run it again to change them.';
+const HEAD = '// Kubai line icons in this project\'s shape. Made by `npx kubai-icons-style`; run it again to change them.\n// Free to use in any product, not to publish as an icon library: https://github.com/kubai087/kubai-icons/blob/master/licenses/LICENSE-ENGINE';
 const settingsOf = (text) => { const m = /^\/\/ kubai-icons: (\{.*\})$/m.exec(text); return m ? JSON.parse(m[1]) : null; };
 
 /** The files that hold the icons: { name: text }, names relative to the project's own file. */
-async function write(framework, icons, settings, engine, ts) {
+function write(framework, icons, settings, engine, ts) {
   const top = `/* eslint-disable */\n${ts ? '// @ts-nocheck\n' : ''}${HEAD}\n// kubai-icons: ${JSON.stringify(settings)}\n`;
-  const data = async (name) => {
-    const { default: { line, tone } } = await import(`./line/icons/${name}.js`);
-    return `{ name: ${JSON.stringify(name)}, viewBox: "0 0 24 24", style: "line", tap: false,${tone ? ` tone: ${JSON.stringify(tone)},` : ''} markup: "", line: ${JSON.stringify({ w: {}, fx: line.fx, ...engine.shapeIcon(name, settings.shape) })} }`;
+  const data = (name) => {
+    const [fx, tone] = ICONS[name];
+    return `{ name: ${JSON.stringify(name)}, viewBox: "0 0 24 24", style: "line", tap: false,${tone ? ` tone: ${JSON.stringify(tone)},` : ''} markup: "", line: ${JSON.stringify({ w: {}, fx, ...engine.shapeIcon(name, settings.shape) })} }`;
   };
   const files = {};
   if (framework === 'svelte') {
-    for (const name of icons) files[`${pascal(name)}.svelte`] = `<script>\n  import { KubaiIcon } from "kubai-icons-svelte";\n  const icon = ${(await data(name)).replace(/<\//g, '<\\/')};\n  let { active = $bindable(), ...props } = $props();\n</script>\n<KubaiIcon {...props} bind:active {icon} />\n`;
+    for (const name of icons) files[`${pascal(name)}.svelte`] = `<script>\n  import { KubaiIcon } from "kubai-icons-svelte";\n  const icon = ${data(name).replace(/<\//g, '<\\/')};\n  let { active = $bindable(), ...props } = $props();\n</script>\n<KubaiIcon {...props} bind:active {icon} />\n`;
     files[`index.${ts ? 'ts' : 'js'}`] = top + icons.map((x) => `export { default as ${pascal(x)}, default as ${pascal(x)}Icon } from "./${pascal(x)}.svelte";\n`).join('');
     return files;
   }
@@ -138,7 +143,7 @@ async function write(framework, icons, settings, engine, ts) {
   text += '\n';
   for (const name of icons) {
     const P = pascal(name);
-    text += framework === 'core' ? `export const ${P} = ${await data(name)};\n` : `export const ${P} = /* @__PURE__ */ createKubaiIcon("${P}", ${await data(name)});\n`;
+    text += framework === 'core' ? `export const ${P} = ${data(name)};\n` : `export const ${P} = /* @__PURE__ */ createKubaiIcon("${P}", ${data(name)});\n`;
   }
   files[''] = text + `export { ${icons.map((x) => `${pascal(x)} as ${pascal(x)}Icon`).join(', ')} };\n`;
   return files;
@@ -163,9 +168,9 @@ async function style(o, log) {
   if (!framework || !icons.length) { warn(); throw new Problem(`No line icon imports found in ${dir}. They look like: import { Folder } from "kubai-icons-react/line"`); }
   const pkg = framework === 'core' ? 'kubai-icons' : `kubai-icons-${framework}`;
 
-  const engine = await import('./line-engine.js');
+  const engine = await import('./engine.js');
   const shape = shapeOf(o, had?.shape ?? null, engine.shapeAt);
-  if (!shape) throw new Problem('Which shape? For example: npx kubai-icons style 50, or style sharp. See npx kubai-icons --help.');
+  if (!shape) throw new Problem('Which shape? For example: npx kubai-icons-style 50, or sharp. See npx kubai-icons-style --help.');
   const round = shape.corner === 1 && shape.smooth === 1 && shape.space === 1 && shape.cap === 'round';
 
   // where the icons go
@@ -180,10 +185,14 @@ async function style(o, log) {
   const link = (from) => { const r = path.relative(path.dirname(from), svelte ? path.join(base, `index.js`) : `${base}.js`).split(path.sep).join('/'), rel = r[0] === '.' ? r : `./${r}`; return !ts || nodenext ? rel : rel.replace(/(?:\/index)?\.js$/, ''); };
 
   const at = installed(dir, pkg);
+  let newer = [];
   if (!round) {
     const core = at && (pkg === 'kubai-icons' ? at : installed(at, 'kubai-icons'));
     if (!at) throw new Problem(`${pkg} is not installed in ${dir}. Install it first: npm i ${pkg}@latest`);
-    if (!core || !fs.existsSync(path.join(core, 'dist/line-engine.js'))) throw new Problem(`${pkg} is too old to draw other shapes. Update it first: npm i ${pkg}@latest`);
+    if (!core || !fs.readFileSync(path.join(core, 'dist/line.js'), 'utf8').includes('shapedMarkup')) throw new Problem(`${pkg} is too old to show other shapes. Update it first: npm i ${pkg}@latest`);
+    // Icons the project's package has and this engine does not know yet: they are newer than it.
+    const has = new Set(JSON.parse(fs.readFileSync(path.join(core, 'dist/line/icons.json'), 'utf8')).flatMap((x) => [pascal(x.name), `${pascal(x.name)}Icon`]));
+    newer = [...new Set(users.flatMap((f) => f.imports.flatMap((x) => x.rest.filter((y) => !y.type && has.has(y.name)).map((y) => y.name))))].sort();
   }
 
   // the changes, all worked out before any is made
@@ -208,7 +217,7 @@ async function style(o, log) {
     }
     if (text !== f.text) changes.push({ file: f.file, text });
   }
-  const made = round ? {} : await write(framework, icons, { framework, shape }, engine, ts);
+  const made = round ? {} : write(framework, icons, { framework, shape, engine: engine.ENGINE_VERSION }, engine, ts);
   const written = Object.entries(made).map(([name, text]) => ({ file: svelte ? path.join(base, name) : main, text }));
   const kept = new Set(written.map((w) => w.file));
   const stale = madeAt ? files.filter((f) => inside(f) && !kept.has(f.file)).map((f) => f.file) : [];
@@ -220,16 +229,15 @@ async function style(o, log) {
   }
   const say = (n, what) => `${n} ${what}${n === 1 ? '' : 's'}`, would = o['dry-run'] ? 'Would draw' : 'Drew';
   if (round) log(`${o['dry-run'] ? 'Would put' : 'Put'} ${say(icons.length, 'line icon')} back to the round shape of ${pkg}.`);
-  else log(`${would} ${say(icons.length, 'line icon')} in ${path.relative(dir, svelte ? base : main)}: corners ${Math.round(shape.corner * 100)}, curves ${Math.round(shape.smooth * 100)}, spacing ${Math.round(shape.space * 100)}, ${shape.cap} ends.`);
+  else log(`${would} ${say(icons.length, 'line icon')} in ${path.relative(dir, svelte ? base : main)}: corners ${Math.round(shape.corner * 100)}, curves ${Math.round(shape.smooth * 100)}, spacing ${Math.round(shape.space * 100)}, ${shape.cap} ends (style engine ${engine.ENGINE_VERSION}).`);
   if (changes.length) log(`${o['dry-run'] ? 'Would change' : 'Changed'} the imports in ${say(changes.length, 'file')}:\n${changes.map((c) => `  ${path.relative(dir, c.file)}`).join('\n')}`);
-  if (!round && !had && !o['dry-run']) log('\nRun npx kubai-icons style again after you import more line icons.');
+  if (!round && !had && !o['dry-run']) log('\nRun npx kubai-icons-style again after you import more line icons.');
+  if (newer.length) log(`\nThese icons are newer than this version of the style engine, and keep the round shape:\n${newer.map((x) => `  ${x}`).join('\n')}\nRun ${LATEST} to draw them.`);
   warn();
 }
 
 /** Runs the command with its arguments; throws a Problem for the user to read. */
 export async function run(argv, log = console.log) {
-  const [command, ...rest] = argv;
-  if (!command || command === '--help' || command === 'help' || rest.includes('--help')) { log(HELP); return; }
-  if (command !== 'style') throw new Problem(`Unknown command ${command}. See npx kubai-icons --help.`);
-  await style(parseArgs(rest), log);
+  if (argv.includes('--help') || argv[0] === 'help') { log(HELP); return; }
+  await style(parseArgs(argv), log);
 }

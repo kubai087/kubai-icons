@@ -46,6 +46,13 @@
 // Round arcs drawn by hand inside an icon (a cloud, a head, a heart) are shapes, not corners, and
 // keep their curve in every style.
 
+/**
+ * The version of the style engine, apart from the icon set's own: raise it whenever the same style value
+ * draws icons differently, and note the change in CHANGELOG.md. The site shows it, and `npx kubai-icons-style`
+ * writes it into the file it makes, so any drawing can be traced to the engine that made it.
+ */
+export const ENGINE_VERSION = '0.1.0';
+
 export const STYLES = {
   /** As designed: large, smoothed corners. */
   round: null,

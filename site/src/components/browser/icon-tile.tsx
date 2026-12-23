@@ -69,7 +69,7 @@ export const IconTile = memo(function IconTile({ meta, size, raster, color, vari
         // The detail preview is drawn while the pointer rests here, so it is ready on click.
         onPointerEnter={() => { if (icon) prefetchIcon(icon, { color, variant }, PREVIEW_SIZE); }}
         data-kubai-trigger
-        title={local ? `${local} ${meta.name}` : meta.name}
+        data-tip={meta.name}
         className={cn(tile({ active: activeState }), "group relative aspect-square w-full")}
       >
         {line ? (
@@ -81,7 +81,7 @@ export const IconTile = memo(function IconTile({ meta, size, raster, color, vari
         )}
         {meta.new && !seen && <span className="pointer-events-none absolute top-1.5 start-1.5 rounded-pill bg-brand px-1.5 text-[10px] leading-4 font-semibold text-white">{tr("New", "新")}</span>}
         {/* The name badge appears on hover, focus, press, select, and open. */}
-        <span className={badgeClass}>{name}</span>
+        <span data-name className={badgeClass}>{name}</span>
       </button>
       {meta.style ? null : selecting ? (
         <span aria-hidden className="pointer-events-none absolute top-2 end-2">
@@ -95,7 +95,7 @@ export const IconTile = memo(function IconTile({ meta, size, raster, color, vari
           onClick={toggle}
           aria-pressed={saved}
           aria-label={tr("Save {name} to collection", "将 {name} 加入收藏夹", { name: local ?? meta.name })}
-          title={saved ? tr("Remove from collection", "移出收藏夹") : tr("Save to collection", "加入收藏夹")}
+          data-tip={saved ? tr("Remove from collection", "移出收藏夹") : tr("Save to collection", "加入收藏夹")}
           className={cn(
             "absolute top-1 end-1 grid size-6 place-items-center rounded-control transition-opacity hover:text-foreground",
             saved ? "text-foreground" : "pointer-events-none text-muted-foreground opacity-0 group-hover/tile:pointer-events-auto group-hover/tile:opacity-100",

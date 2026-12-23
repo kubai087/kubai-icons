@@ -1,13 +1,12 @@
 {
   "name": "kubai-icons",
-  "version": "0.31.1",
+  "version": "0.32.0",
   "description": "Layered, colour-derived icons that move on hover. Framework-free core, web component and per-icon ES modules.",
   "license": "MIT",
   "type": "module",
   "sideEffects": [
     "./dist/element.js"
   ],
-  "bin": { "kubai-icons": "./dist/bin.js" },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",

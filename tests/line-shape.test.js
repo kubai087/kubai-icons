@@ -9,9 +9,9 @@ import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { createKubaiIcon } from 'kubai-icons-react';
 import { lineMarkup, lineStill } from '../packages/core/src/line.js';
-import { drawShaped } from '../packages/core/src/line-engine.js';
-import { isRound, LINE_SHAPES, pointOf, ROUND, shapeAt, shapeCommand } from '../site/src/lib/line.ts';
-import { PRESETS, shapeAt as engineShapeAt } from '../styles/line/styles.mjs';
+import { drawShaped } from '../packages/style/src/engine.js';
+import { ENGINE_VERSION, isRound, LINE_SHAPES, pointOf, ROUND, shapeAt, shapeCommand } from '../site/src/lib/line.ts';
+import { ENGINE_VERSION as engineVersion, PRESETS, shapeAt as engineShapeAt } from '../styles/line/styles.mjs';
 
 const dir = path.resolve(__dirname, '../icons-line');
 const names = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
@@ -24,6 +24,10 @@ describe('line icon shapes', () => {
   it('names the shapes the engine was checked at', () => {
     expect(Object.fromEntries(LINE_SHAPES.map((x) => [x.value, x.shape]))).toEqual(PRESETS);
     expect(isRound(ROUND)).toBe(true);
+  });
+
+  it('shows the version of the engine on the site', () => {
+    expect(ENGINE_VERSION).toBe(engineVersion);
   });
 
   it('draws the shape as designed exactly as the packages do, at any stroke', () => {
@@ -83,9 +87,9 @@ describe('line icon shapes', () => {
       expect(shapeAt(pointOf(shapeAt(v)))).toEqual(shapeAt(v));
     }
     LINE_SHAPES.forEach((x, i) => expect(shapeAt([0, 33, 67, 100][i])).toEqual(x.shape));
-    expect(shapeCommand(ROUND)).toBe('npx kubai-icons@latest style round');
-    expect(shapeCommand(shapeAt(50))).toBe('npx kubai-icons@latest style 50');
-    expect(shapeCommand({ ...ROUND, corner: 0.4 })).toBe('npx kubai-icons@latest style --corners 40 --curves 100 --spacing 100 --ends round');
+    expect(shapeCommand(ROUND)).toBe('npx kubai-icons-style@latest round');
+    expect(shapeCommand(shapeAt(50))).toBe('npx kubai-icons-style@latest 50');
+    expect(shapeCommand({ ...ROUND, corner: 0.4 })).toBe('npx kubai-icons-style@latest --corners 40 --curves 100 --spacing 100 --ends round');
     expect(pointOf({ ...ROUND, corner: 0.4 })).toBe(null);
   });
 });

@@ -156,7 +156,7 @@ export function CollectionDock() {
                   </Button>
                 </div>
                 <div className="flex items-center justify-between">
-                  <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={() => copyText(shareLink(items))} title={tr("Open this link on another device to add these icons there", "在其他设备上打开此链接，即可添加这些图标")}>
+                  <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={() => copyText(shareLink(items))} data-tip={tr("Open this link on another device to add these icons there", "在其他设备上打开此链接，即可添加这些图标")}>
                     <LinkIcon data-icon="inline-start" />{tr("Copy link", "复制链接")}
                   </Button>
                   <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={clear}>{tr("Clear", "清空")}</Button>
@@ -175,7 +175,7 @@ function SavedTile({ item, meta }: { item: SavedIcon; meta: IconMeta }) {
   const icon = useIcon(meta);
   const local = useLocalName(meta);
   return (
-    <div title={local ? `${local} ${item.name}` : item.name} className={cn(tile({ interactive: false }), "group relative aspect-square")}>
+    <div data-tip={local ? `${local} ${item.name}` : item.name} className={cn(tile({ interactive: false }), "group relative aspect-square")}>
       {icon ? <IconImage icon={icon} size={28} color={item.color} variant={item.variant} badgeColor={item.badge} /> : icon === null ? null : <IconWait size={28} />}
       <button
         type="button"

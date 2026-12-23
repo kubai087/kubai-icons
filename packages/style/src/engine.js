@@ -1,10 +1,11 @@
+// Copyright (c) 2026 Kubai087. Licensed under the Kubai Style Engine License; see licenses/LICENSE-ENGINE.
 // Draws a line icon in any shape with the kubai-line skill's engine, as markup the package runtime
 // can show and animate. Not part of the runtime: tools/build.mjs bundles it for the command line
-// (cli.js) and for the site's worker (site/src/lib/line-shape.worker.js).
+// (cli.js, the package kubai-icons-style) and for the site's worker (site/src/lib/line-shape.worker.js).
 import { render } from "../../../styles/line/kit.mjs";
 import { ICONS } from "../../../styles/line/icons.mjs";
 import { styleAt } from "../../../styles/line/styles.mjs";
-import { LINE_INKS, lineGeo, shapedMarkup } from "./line.js";
+import { LINE_INKS, lineGeo, shapedMarkup } from "../../core/src/line.js";
 
 // One style object per shape: the engine keeps what it has worked out by the object it is given.
 let last = { key: "", style: null };
@@ -92,4 +93,4 @@ export function shapeIcon(name, shape) {
   }
   return { p, t };
 }
-export { shapeAt } from "../../../styles/line/styles.mjs";
+export { shapeAt, ENGINE_VERSION } from "../../../styles/line/styles.mjs";

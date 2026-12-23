@@ -18,7 +18,7 @@ export default function Page() {
             <li>an icon opened, copied (with the format) or downloaded;</li>
             <li>a collection downloaded, with its size and format;</li>
             <li>a search term, and whether it returned results;</li>
-            <li>a category filter, or an install command copied;</li>
+            <li>a category filter or style switch, or an install or style command copied;</li>
             <li>an icon requested, with the search term, or an icon submitted;</li>
             <li>the feedback link or the author link opened.</li>
           </ul>

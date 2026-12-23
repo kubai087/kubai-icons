@@ -57,7 +57,7 @@ export function SponsorCards({ className }: { className?: string }) {
               </span>
             </a>
           ) : (
-            <a key={i} data-kubai-trigger href={SPONSOR_POST} target="_blank" rel="noreferrer" title={tr("Message on X", "在 X 上联系")} className={cn("group/place", place)}>
+            <a key={i} data-kubai-trigger href={SPONSOR_POST} target="_blank" rel="noreferrer" data-tip={tr("Message on X", "在 X 上联系")} className={cn("group/place", place)}>
               <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-lg border border-dashed border-muted-foreground/60 text-muted-foreground transition-colors group-hover/place:border-foreground/60 group-hover/place:text-foreground">
                 <PlusIcon className="size-4" />
               </span>
