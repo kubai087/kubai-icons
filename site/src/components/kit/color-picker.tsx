@@ -57,7 +57,7 @@ export function SwatchButton({ swatch, on, onPick, className }: { swatch: Swatch
       role="radio"
       aria-checked={on}
       aria-label={swatch.name}
-      title={swatch.name}
+      data-tip={swatch.name}
       onClick={() => onPick(swatch.value)}
       className={cn("focus-inset shrink-0 rounded-pill p-1 ring-inset transition-shadow", on ? "ring-2 ring-foreground/60 in-[[data-glide]]:ring-0" : "hover:ring-2 hover:ring-foreground/20", className)}
       style={{ background: `${swatch.fill ?? swatch.value} content-box` }}
@@ -149,7 +149,7 @@ export function ColorPicker({ value, active, onChange, label, hexLabel }: {
     <ColorPopover value={value} onChange={onChange} hexLabel={hexLabel}>
       <PopoverTrigger
         aria-label={label}
-        title={label}
+        data-tip={label}
         className={cn("focus-inset grid size-8 shrink-0 place-items-center rounded-pill text-muted-foreground ring-inset transition-shadow hover:ring-2 hover:ring-foreground/20 pointer-coarse:size-9", active && "ring-2 ring-foreground/60 hover:ring-foreground/60")}
       >
         <span className={cn("grid size-6 place-items-center rounded-pill pointer-coarse:size-7", !active && "border")} style={active ? { background: value } : undefined}>

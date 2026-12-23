@@ -31,7 +31,7 @@ export const LINE_SHAPES: { value: string; en: string; zh: string; shape: LineSh
 ];
 export const sameShape = (a: LineShape, b: LineShape) => a.corner === b.corner && a.smooth === b.smooth && a.space === b.space && a.cap === b.cap;
 // The named shapes on the one scale that sets everything together, and any point between them in
-// proportion: the same as shapeAt in styles/line/styles.mjs, which `npx kubai-icons style` uses.
+// proportion: the same as shapeAt in styles/line/styles.mjs, which `npx kubai-icons-style` uses.
 const STOPS: [number, LineShape][] = LINE_SHAPES.map((x, i) => [[0, 33, 67, 100][i], x.shape]);
 /** The shape at a point of the scale from round (0) to sharp (100). */
 export function shapeAt(v: number): LineShape {
@@ -48,7 +48,9 @@ export function pointOf(shape: LineShape): number | null {
 export function shapeCommand(shape: LineShape): string {
   const at = pointOf(shape), pc = (v: number) => +(v * 100).toFixed(1);
   const what = at === null ? `--corners ${pc(shape.corner)} --curves ${pc(shape.smooth)} --spacing ${pc(shape.space)} --ends ${shape.cap}` : LINE_SHAPES.find((x) => sameShape(x.shape, shape))?.value ?? at;
-  return `npx kubai-icons@latest style ${what}`;
+  return `npx kubai-icons-style@latest ${what}`;
 }
+/** The style engine's version: ENGINE_VERSION in styles/line/styles.mjs. */
+export const ENGINE_VERSION = "0.1.0";
 /** The icons as the packages ship them; any other shape is drawn by the engine (line-shape.ts). */
 export const isRound = (shape: LineShape) => sameShape(shape, ROUND);

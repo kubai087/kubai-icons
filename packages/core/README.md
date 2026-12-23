@@ -33,9 +33,9 @@ Options: `size`, `color` (defaults to currentColor), `variant` (`'color'` or `'s
 ### Line icons from round to sharp
 
 ```bash
-npx kubai-icons@latest style 50
+npx kubai-icons-style@latest 50
 ```
 
-Run in a project that uses the line icons (React, Vue, Svelte, Solid or plain JavaScript), this redraws them in another style: 0 is round, as they come, and 100 is sharp; `round`, `neutral`, `crisp` and `sharp` work too. `--corners`, `--curves`, `--spacing` (0 to 100) and `--ends round|flat` set the parts of a style one by one. The icons in use are written to `src/kubai-line` and the imports are pointed at it; names and props stay the same. Run it again without a value after importing more line icons, and with `round` to go back. See the styles at [icons.kubai.design](https://icons.kubai.design/icons/?style=line).
+Run in a project that imports line icons (React, Vue, Svelte, Solid or plain JavaScript), this reshapes the icons in use anywhere from `round` (0, the default) through `neutral` and `crisp` to `sharp` (100). Pass `--corners`, `--curves`, `--spacing` (0 to 100) and `--ends round|flat` to tune each axis individually. The CLI writes the reshaped icons to `src/kubai-line` and updates your imports while keeping component names, props and hover motion unchanged. Re-run `npx kubai-icons-style@latest` after importing new line icons, or pass `round` to revert. Preview styles in the [icon browser](https://icons.kubai.design/icons/?style=line) and read the [style engine guide](https://icons.kubai.design/docs/guides/style-engine/).
 
 [Documentation](https://icons.kubai.design/docs/javascript/) · MIT License

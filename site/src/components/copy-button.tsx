@@ -53,7 +53,7 @@ export function CopyButton({ text, label, className, onCopy }: { text: string; l
       size="icon-sm"
       className={cn("text-muted-foreground", className)}
       aria-label={label ?? tr("Copy", "复制")}
-      title={label}
+      data-tip={label}
       data-kubai-trigger
       onClick={async () => {
         if (await copyText(text)) {

@@ -165,7 +165,7 @@ function OpenCard({ title, note, action, href, style }: Open & { style: CSSPrope
       href={href}
       target="_blank"
       rel="noreferrer"
-      title={action}
+      data-tip={action}
       className="group rise-in col-span-4 flex items-center gap-3 rounded-tile border border-dashed border-muted-foreground/50 px-4 leading-snug transition-colors hover:border-foreground/50 hover:bg-surface sm:col-span-2"
       style={style}
     >

@@ -1,6 +1,6 @@
 // The worker the site draws shaped line icons in: takes { id, jobs }, answers { id, out }, with null
 // for an icon it could not draw. tools/build.mjs bundles it as public/data/icons/_shape.js.
-import { drawShaped } from "../../../packages/core/src/line-engine.js";
+import { drawShaped } from "../../../packages/style/src/engine.js";
 
 self.onmessage = (e) => {
   const { id, jobs } = e.data;

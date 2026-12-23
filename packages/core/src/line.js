@@ -176,9 +176,9 @@ export function lineStill(def, { s = LINE_STROKE.regular, variant = 'outline', c
 export const line = (name, def) => ({ name, viewBox: LINE_VIEWBOX, style: 'line', line: def, markup: lineMarkup(def), tap: false, ...(def.tone ? { tone: def.tone } : {}) });
 
 /**
- * The markup of an icon in another shape (made by `npx kubai-icons style`), at stroke s in a variant.
+ * The markup of an icon in another shape (made by `npx kubai-icons-style`), at stroke s in a variant.
  * line.t holds it for each variant and kept stroke, with {p<index>} for a path of line.p and {a,b}
- * for a number that follows the stroke, a + b * s (shapeIcon in line-engine.js).
+ * for a number that follows the stroke, a + b * s (shapeIcon in packages/style/src/engine.js).
  */
 export function shapedMarkup({ p, t }, { s = LINE_STROKE.regular, variant = 'outline' } = {}) {
   s = lineStroke(s);

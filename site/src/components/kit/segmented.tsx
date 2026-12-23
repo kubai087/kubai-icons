@@ -27,14 +27,14 @@ export function Segmented<V extends string>({ value, options, onChange, label, d
             <ToggleGroupItem
               key={o.value}
               value={o.value}
-              title={o.title}
-              className={cn("tap relative h-[26px] min-w-fit pointer-coarse:h-[34px] rounded-md! text-muted-foreground pointer-coarse:after:w-full", fill && "max-sm:flex-[1_0_0]", dense ? "group-data-[spacing=0]/toggle-group:px-2" : "group-data-[spacing=0]/toggle-group:px-3", " hover:bg-transparent aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-xs aria-pressed:in-[[data-glide]]:bg-transparent! aria-pressed:in-[[data-glide]]:shadow-none!")}
+              data-tip={o.title}
+              className={cn("tap relative h-[26px] min-w-fit pointer-coarse:h-[34px] rounded-(--radius-in-3)! text-muted-foreground pointer-coarse:after:w-full", fill && "max-sm:flex-[1_0_0]", dense ? "group-data-[spacing=0]/toggle-group:px-2" : "group-data-[spacing=0]/toggle-group:px-3", " hover:bg-transparent aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-xs aria-pressed:in-[[data-glide]]:bg-transparent! aria-pressed:in-[[data-glide]]:shadow-none!")}
             >
               {o.label}
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
-        <Glide selector="[aria-pressed=true]" className={cn("rounded-md", raised)} />
+        <Glide selector="[aria-pressed=true]" className={cn("rounded-(--radius-in-3)", raised)} />
       </div>
     </div>
   );
