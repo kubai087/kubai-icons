@@ -420,6 +420,7 @@ const SET = {
     fx: { t: 'draw', on: ['ring', 'tail'] }
   },
   hash: {
+    level: ['v1', 'v2'],
     label: '话题', key: 'square',
     light: [], // one glyph
     plan: '主体：井号（两条横线和两条斜竖线，一个符号）',
@@ -481,6 +482,7 @@ const SET = {
     fx: { t: 'draw', on: ['r1', 'tape', 'r2'] }
   },
   'dial-pad': {
+    space: false, // a grid of dots at one pitch
     label: '拨号键盘', key: 'portrait',
     plan: '主体：十个按键（实心点：三行三列加最下面的 0）',
     allow: { optical: '四行按键已撑满竖向参考线；上面三行比最下一行重，光学中心偏上，没有下移的余地' },
@@ -529,6 +531,7 @@ const SET = {
     fx: { t: 'variable', on: ['dot', 'w1', 'w2'], mode: 'cumulative' }
   },
   'radio-tower': {
+    level: ['tower'],
     anchor: 'base',
     label: '信号塔', key: 'live',
     plan: '主体：塔身（人字形的两条腿和横撑，顶上实心点，立在底边）；辅助：两侧各两道信号弧（内弧随字重变短，离塔腿 1.25 以上）',

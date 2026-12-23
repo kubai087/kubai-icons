@@ -2,13 +2,20 @@
 // health: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: first-aid hospital-cross pill pills heart-pulse stethoscope syringe bandage virus brain tooth ambulance
 import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid, relief } from '../parts.mjs';
-import { enclose, slash } from '../kit.mjs';
+import { enclose, slash, gapOf } from '../kit.mjs';
 import { off } from '../variants.mjs';
 import { fitEnds, flatten } from '../ends.mjs';
 import { tidied } from '../tidy.mjs';
 import { hit } from './commerce.mjs';
 import { windscreen } from './transport.mjs';
 
+// The wheel of the wheelchair with flat ends: open between the seat and the footrest, its end square
+// and clear of the footrest's bar (from (16.5, 12) along (0.376, 0.926)); a band across it leaves a thin point.
+const openWheel = (g) => {
+  const c = [8.75, 15.25], R = 7.75, far = (a) => (16.5 - c[0] - R * Math.cos(a)) * 0.926 - (12 - c[1] - R * Math.sin(a)) * 0.376;
+  let a = 0; while (a < 1 && far(a) < g.h + gapOf(g.s)) a += 0.005;
+  return g.arc(...c, R - g.h, ((a + g.h / (R - g.h)) * 180) / Math.PI, 340);
+};
 const R2 = Math.SQRT1_2;
 const pt = (q) => `${n(q[0])} ${n(q[1])}`;
 
@@ -690,13 +697,13 @@ Object.assign(set, {
   },
   wheelchair: {
     label: '轮椅', key: 'live',
-    allow: { optical: '大轮在左下，靠背和脚踏只是线条，按外框定位', sliver: '车架从轮子前面经过，间隙切开轮圈，与线性变体相同；不是镂空留下的碎块' },
+    allow: { bite: '靠背和座位压在轮子前面，露出的轮圈两端随弧线收尖', optical: '大轮在左下，靠背和脚踏只是线条，按外框定位', sliver: '车架从轮子前面经过，间隙切开轮圈，与线性变体相同；不是镂空留下的碎块' },
     plan: '主体：大轮（圆环；面性中仍是圆环）；辅助：靠背、座位和脚踏（一笔线条，压在轮子前面，留出间隙）。线条长，墨量超过轮子',
     weights: { [P]: 0.42, [S]: 0.58 },
     draw(g, ctx) {
       const { h } = g;
       return [
-        (ctx?.variant === 'fill' ? line : shell)(g.ring(8.75, 15.25, 7.75), { n: 'wheel', role: P }),
+        g.style?.cap === 'flat' && ctx?.variant !== 'fill' ? shell(openWheel(g), { n: 'wheel', role: P, whole: g.ring(8.75, 15.25, 7.75) }) : (ctx?.variant === 'fill' ? line : shell)(g.ring(8.75, 15.25, 7.75), { n: 'wheel', role: P }),
         line(`M6 ${n(1 + h)}V12H16.5L19.75 20H${n(23 - h)}`, { n: 'frame', role: S, gap: true })
       ];
     },
@@ -738,6 +745,7 @@ Object.assign(set, {
     fx: { t: 'beat', on: ['cross'], o: [12, 7], amp: 0.12 }
   },
   sleep: {
+    trim: ['z1', 'z2'],
     label: '睡眠', key: 'live',
     light: [],
     plan: '主体：左下的大 Z；辅助：右上的小 Z',
@@ -745,9 +753,8 @@ Object.assign(set, {
     draw(g) {
       const { h } = g;
       return [
-        // (squared, the points of the two Zs would touch: their corners are cut flat)
-        line(g.bent([[1 + h, 11], [14 - h, 11, g.blunt()], [1 + h, 23 - h, g.blunt()], [14 - h, 23 - h]]), { n: 'z1', role: P }),
-        line(g.bent([[16 + h, 1 + h], [23 - h, 1 + h, g.blunt()], [16 + h, 9, g.blunt()], [23 - h, 9]]), { n: 'z2', role: S })
+        line(g.bent([[1 + h, 11], [14 - h, 11], [1 + h, 23 - h], [14 - h, 23 - h]]), { n: 'z1', role: P }),
+        line(g.bent([[16 + h, 1 + h], [23 - h, 1 + h], [16 + h, 9], [23 - h, 9]]), { n: 'z2', role: S })
       ];
     },
     // 入睡: the Zs float up one after the other

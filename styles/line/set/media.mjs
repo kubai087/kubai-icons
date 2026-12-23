@@ -290,6 +290,7 @@ const icons = {
     swap: 'stop'
   },
   'fast-forward': {
+    level: ['t1'],
     allow: { keyline: '两个三角的圆角较小，尖端伸出参考线 1（尖角会显得小）' },
     label: '快进', key: 'square', fit: 'x',
     plan: '主体：两个向右的三角，后一个在前面，挡住前一个的尖（切出间隙）。圆角与播放相同',
@@ -300,6 +301,7 @@ const icons = {
     fx: { t: 'keys', on: [['t2'], ['t1']], by: true, x: [1], stagger: 70, ms: 360 }
   },
   rewind: {
+    level: ['t1'],
     allow: { keyline: '两个三角的圆角较小，尖端伸出参考线 1（尖角会显得小）' },
     label: '快退', key: 'square', fit: 'x',
     plan: '同快进，方向向左',
@@ -363,6 +365,7 @@ const icons = {
   },
   eject: {
     label: '弹出', key: 'square',
+    space: { move: { bar: [0, -0.5] } }, // the bar comes up: the icon is heavy at the foot already
     plan: '主体：向上的三角（与下一首的三角相同，转向上）；辅助：下方横条（一笔，离三角底边 2）',
     weights: { [P]: 0.72, [S]: 0.28 },
     allow: { keyline: '三角底角倒圆后宽 18，横条与之同宽，左右不到方形参考线' },
@@ -597,6 +600,7 @@ const icons = {
     fx: [{ t: 'keys', on: ['tri'], x: [0.8], ms: 320 }, { t: 'keys', on: ['p1', 'p2'], by: true, o: [20, 12], sy: [0.8], ms: 320 }]
   },
   'repeat-1': {
+    space: false, // the arrows stay as in repeat
     label: '单曲循环', key: 'square',
     light: ['one'],
     plan: '主体：首尾相接的两支箭头（与循环播放相同）；细节：圈里的数字 1（随字重缩短）',
@@ -670,6 +674,7 @@ const icons = {
     fx: [{ t: 'draw', on: ['mark'] }, { t: 'keys', on: ['w1'], o: [10.5, 12], gx: [0.3], gy: [0.3], a: [0], ms: 420 }]
   },
   'music-2': {
+    level: ['stem'],
     label: '音符', key: 'portrait', fit: 'y',
     allow: { size: '单个音符本身窄，符尾再长会像旗子' },
     light: [], // one object (GUIDE.md §4.2)
@@ -978,7 +983,7 @@ export default {
   // beyond the band goes
   'headphones-off': off({ ...slash(lineFix(named('headphones'), (L, g) => [...L, eraseUp(g, [15, 12.5, 19.7, 16.5])]), { label: '耳机关闭' }), allow: SLASH_CUT }, 'headphones', { t: 'keys', on: ['band', 'c1', 'c2'], o: [12, 14], s: [0.92], ms: 240 }),
   // the body's top right corner is left alone above the slash's band: it goes
-  'video-off': off({ ...slash(lineFix(named('video'), (L, g) => [...L, eraseUp(g, [8, 3, 16.3, 12])]), { label: '关闭摄像' }), allow: { ...SLASH_CUT, clear: '镜头在斜线左下一侧，这一侧斜线按规则与物体相连，细字重下贴近镜头的一角' } }, 'video', { t: 'keys', on: ['lens'], o: [20, 12], s: [0.8], ms: 240 }),
+  'video-off': off({ ...slash(lineFix(named('video'), (L, g) => [...L, eraseUp(g, [7.5, 3, 15, 12])]), { label: '关闭摄像' }), allow: { ...SLASH_CUT, clear: '镜头在斜线左下一侧，这一侧斜线按规则与物体相连，细字重下贴近镜头的一角' } }, 'video', { t: 'keys', on: ['lens'], o: [20, 12], s: [0.8], ms: 240 }),
   'square-pause': { ...enclose(named('pause'), 'square', { label: '暂停（方形）', k: 0.5 }), fx: { t: 'keys', on: ['p1', 'p2'], by: true, sy: [0.8], o: [12, 12], ms: 420 } },
   // the lens: only the arc below the slash is long enough to keep
   'camera-off': off({ ...slash(lineFix(named('camera'), (L, g) => L.map((l) => (l.n === 'lens' ? { ...l, d: ringSide(g, 12, 13, 3 - (g.s - 2)) } : l))), { label: '关闭相机' }), allow: { ...SLASH_CUT, keyline: '顶部凸起高出横向参考线 1，给镜头留出位置' } }, 'camera', { t: 'keys', on: ['lens'], o: [12, 13], s: [0.55], ms: 260 }),
@@ -991,7 +996,7 @@ export default {
   // The edit is done: the sparkle twinkles in its corner.
   'image-sparkles': { ...tidy(notched(sparkleBadge(named('image'), '智能修图'), noHill)), fx: { t: 'keys', on: ['badge'], o: [18.25, 16.25], s: [0.55, 1.08], r: [0, 45], ms: 460 } },
   // The picture plays: the triangle nudges forward like a play button.
-  'image-play': { ...tidy(notched(playBadge(named('image'), '动图'), noHill)), fx: { t: 'keys', on: ['badge'], x: [0.8], ms: 300 } },
+  'image-play': { ...tidy(notched(playBadge(named('image'), '动图'), noHill)), allow: { ...named('image').allow, clear: '山坡和图片框的方角离播放标记的斜边 0.9，在尖角处允许的 0.8 以上' }, fx: { t: 'keys', on: ['badge'], x: [0.8], ms: 300 } },
   // the upper row's short right part lies under the slash: the row keeps its left part only
   'captions-off': off({ ...slash(lineFix(named('subtitles'), (L, g) => L.map((l) => { const [x0, , y2] = subRows(g); return l.n === 'r1' ? { ...l, d: g.span(x0, y2 - 4, 12 + g.h, y2 - 4) } : l; })), { label: '关闭字幕' }), allow: SLASH_CUT }, 'subtitles', { t: 'keys', on: ['r1', 'r2'], a: [0.3], ms: 260 }),
 };

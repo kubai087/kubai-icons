@@ -32,7 +32,7 @@ const FILES = ['SKILL.md', 'PROMPT.md', 'LICENSE', 'README.md', 'index.html', 's
 // The files of the two styles that are also skills of their own. Maintainer tools in those
 // folders are not listed, so they stay out.
 const DUOTONE_FILES = ['SKILL.md', 'GUIDE.md', 'CHANGELOG.md', 'kit.mjs', 'icons.mjs', 'motion.mjs', 'motions.mjs', 'check.mjs', 'export.mjs', 'chrome.mjs'];
-const LINE_FILES = ['SKILL.md', 'GUIDE.md', 'CHANGELOG.md', 'CATALOG.md', 'kit.mjs', 'smooth.mjs', 'styles.mjs', 'parts.mjs', 'variants.mjs', 'icons.mjs', 'set', 'catalog.mjs', 'catalog-md.mjs', 'motion.mjs', 'check.mjs', 'optical.mjs', 'pixel.mjs', 'sliver.mjs', 'stub.mjs', 'poke.mjs', 'arrow.mjs', 'passed.mjs', 'bends.mjs', 'tint.mjs', 'tidy.mjs', 'ends.mjs', 'sheet.mjs', 'frames.html', 'frames.mjs', 'preview.mjs', 'export.mjs', 'chrome.mjs', 'build.mjs', 'page.html', 'page.css', 'page.mjs'];
+const LINE_FILES = ['SKILL.md', 'GUIDE.md', 'CHANGELOG.md', 'CATALOG.md', 'kit.mjs', 'smooth.mjs', 'styles.mjs', 'spacing.mjs', 'parts.mjs', 'variants.mjs', 'icons.mjs', 'set', 'catalog.mjs', 'catalog-md.mjs', 'motion.mjs', 'check.mjs', 'optical.mjs', 'pixel.mjs', 'sliver.mjs', 'stub.mjs', 'bite.mjs', 'poke.mjs', 'arrow.mjs', 'passed.mjs', 'bends.mjs', 'tint.mjs', 'tidy.mjs', 'ends.mjs', 'sheet.mjs', 'frames.html', 'frames.mjs', 'preview.mjs', 'export.mjs', 'chrome.mjs', 'build.mjs', 'page.html', 'page.css', 'page.mjs'];
 
 // What WorkBuddy shows on the listing and asks for in the frontmatter, besides the metadata fields.
 const WORKBUDDY = `examples_zh:

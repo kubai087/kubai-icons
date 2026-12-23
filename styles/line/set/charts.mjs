@@ -152,6 +152,7 @@ const CHARTS = {
     fx: { t: 'keys', on: [['l0', 'u0'], ['l1', 'u1'], ['l2', 'u2']], by: true, o: [12, 19.5], sy: [0.15, 1.04], stagger: 70 }
   },
   'chart-donut': {
+    space: false, // the slices stay round one centre
     label: '环形图', key: 'circle',
     plan: '主体：两段大的环；辅助：右上角四分之一的环。各段隔开 2，环宽 6.25',
     weights: { [P]: 0.75, [S]: 0.25 },
@@ -166,6 +167,7 @@ const CHARTS = {
     fx: { t: 'keys', on: ['s0'], x: [0.9], y: [-0.9], ms: 300 }
   },
   'chart-scatter': {
+    space: false, // the dots are data
     anchor: 'base',
     label: '散点图', key: 'square',
     plan: '主体：五个数据点（实心圆点，大致向右上）；辅助：横轴',
@@ -213,6 +215,7 @@ const CHARTS = {
     fx: { t: 'draw', on: ['d0', 'd1'] }
   },
   'chart-gantt': {
+    space: false, // the bars are data
     anchor: 'base',
     label: '甘特图', key: 'square',
     plan: '主体：三条任务条（横向，直线端点：两端是开始和结束的时间，要平），依次错开；辅助：横轴',
@@ -273,6 +276,7 @@ const CHARTS = {
     allow: { keyline: '箭头是重的一端，整体左移 0.5，右边到 22', size: '折线箭头是一条线，凸包是斜的长条' }
   },
   presentation: {
+    level: ['stand'],
     anchor: 'base',
     label: '演示', key: 'live',
     plan: '主体：白板（顶部横杆和开口向上的板面，连成一体）；辅助：支架（两条腿）；细节：板上的折线',
@@ -505,6 +509,7 @@ const CHARTS = {
     fx: { t: 'draw', on: ['v1', 'h1', 'v2'] }
   },
   'chart-bubble': {
+    space: false, // the bubbles are data
     anchor: 'base',
     label: '气泡图', key: 'square',
     plan: '主体：大小不同的三个气泡（大、中两个圆环，小的是实心点）；辅助：横轴',

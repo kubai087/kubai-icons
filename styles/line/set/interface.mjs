@@ -393,6 +393,7 @@ const SET = {
     fx: { t: 'keys', on: 'all', y: [-1, 0.6] }
   },
   'link-2': {
+    space: false, // the bar stays in the middle of the chain
     label: '链接 2', key: 'live',
     light: [], // one object (GUIDE.md §4.2): no part of it changes tone
     plan: '主体：两个链环（与链接同形，转 45°）；辅助：连接杆',
@@ -626,6 +627,8 @@ const SET = {
     allow: { primary: '镜片里只有一条短横线，墨量本来就少；层级仍是最高', keyline: '与搜索同形，镜片伸出方块参考线 0.5' }
   },
   loader: {
+    // each ray comes in as far as the others, the slanted ones too
+    space: { move: { r0: [0, 0.5], r1: [-0.35, 0.35], r2: [-0.5, 0], r3: [-0.35, -0.35], r4: [0, -0.5], r5: [0.35, -0.35], r6: [0.5, 0], r7: [0.35, 0.35] } },
     label: '加载', key: 'circle',
     plan: '主体：八道放射短线（与晴的光芒同样的线头），依次点亮表示进行中',
     weights: { [P]: 1 },
@@ -855,6 +858,7 @@ const SET = {
   },
   'search-ai': {
     label: '智能搜索', key: 'square',
+    space: false, // the sparkle sits in the corner, in a notch made for it
     light: ['spark'],
     plan: '主体：放大镜（与搜索同形，右上让出一段）；辅助：右上的四角星（与智能生成同形，只画一颗，压在镜片的圆环上）',
     weights: { [P]: 0.7, [S]: 0.3 },

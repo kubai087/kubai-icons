@@ -234,6 +234,7 @@ const icons = {
     fx: { t: 'wiggle', on: ['screen'], o: [12, 17], deg: 6, hz: 2.2 }
   },
   tv: {
+    level: ['antenna'],
     label: '电视', key: 'landscape', fit: 'x',
     light: [], // one object (GUIDE.md §4.2)
     plan: '主体：屏幕；辅助：V 形天线（从屏幕上沿中点伸出）',
@@ -1528,7 +1529,7 @@ export default {
   // only the top of the left prong would stand above the slash's band: it is left out
   unplug: off({ ...slash({ ...named('plug'), draw: (g, ctx) => icons.plug.draw(g, ctx).map((l) => (l.n === 'prongs' ? { ...l, d: g.seg(15, 1 + g.h, 15, 8 + g.h) } : l)) }, { label: '断开电源' }), allow: SLASH_CUT }, 'plug', { t: 'keys', on: ['prongs'], y: [1.5], ms: 260 }),
   // Power flows: the plug pushes into its socket and the bolt in the corner jitters.
-  'plug-zap': { ...tidy(notched(markBadge(named('plug'), boltMark, { label: '插头通电' }), clearNotch(['cable']))), fx: [{ t: 'keys', on: ['prongs', 'body', 'cable'], y: [-1, 0.2], ms: 300 }, { t: 'wiggle', on: ['badge'], oBadge: true, deg: 14, hz: 4 }] },
+  'plug-zap': { ...tidy(notched(lineFix(markBadge(named('plug'), boltMark, { label: '插头通电' }), (L, g) => (g.s < 2 ? L : L.filter((l) => l.n !== 'cable'))), clearNotch(['cable']))), fx: [{ t: 'keys', on: ['prongs', 'body', 'cable'], y: [-1, 0.2], ms: 300 }, { t: 'wiggle', on: ['badge'], oBadge: true, deg: 14, hz: 4 }] },
   // The server crashes: it jolts, and the bolt in the corner jitters.
   'server-crash': { ...tidy(notched(markBadge(named('server'), boltMark, { label: '服务器故障' }), clearNotch(['slots'], ['shelf']))), fx: [{ t: 'shake', on: ['rack', 'shelf', 'd0', 'd1', 'slots'], x: 0.5, ms: 420 }, { t: 'wiggle', on: ['badge'], oBadge: true, deg: 14, hz: 4 }] },
 };

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { startTransition, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { preload, preloadModule } from "react-dom";
-import { ArrowLeftIcon, CopyIcon, SearchIcon } from "@/components/kit/ui-icons";
+import { ArrowLeftIcon, CopyIcon, RulerIcon, SearchIcon, StrokeWidthIcon } from "@/components/kit/ui-icons";
 import { Search } from "kubai-icons-react";
 import { Search as SearchDuo } from "kubai-icons-react/duotone";
 import { copyText } from "@/components/copy-button";
@@ -337,7 +337,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
             />
             {/* The style and its variants (彩色/柔和, or the line variants) share a row; on phones
                 each takes a full row, its items equally wide. */}
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-3 max-sm:w-full max-sm:flex-col max-sm:items-stretch">
+            <div className="flex grow flex-wrap items-center gap-x-3 gap-y-3 max-sm:w-full max-sm:flex-col max-sm:items-stretch">
             <Segmented
               fill
               value={prefs.style}
@@ -367,11 +367,13 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
             )}
             </div>
             {!duo && selectButton("max-lg:hidden")}
-            {/* Size, and in the line style the stroke width, end the row. They take what it has left, and a
-                whole row where they wrap, so they never sit alone at one end. */}
-            <div className="flex min-w-fit flex-1 justify-end gap-2 max-sm:w-full max-sm:min-w-0 max-sm:flex-none">
+            {/* Size, and in the line style the stroke width, end the row. The style switches take the free
+                space, so on one line these stand at its end, and where they wrap, at the start of the next.
+                On phones they share a full row. */}
+            <div className="flex gap-2 max-sm:w-full">
               <SizeField
-                className={cn("min-w-fit flex-1 max-sm:min-w-0", styleKey !== "line" && "xl:max-w-44")}
+                icon={RulerIcon}
+                className="max-sm:flex-1"
                 label={tr("Icon size", "尺寸")}
                 commonLabel={tr("Common icon sizes", "常用尺寸")}
                 pixelsLabel={tr("Icon size in pixels", "尺寸（像素）")}
@@ -384,7 +386,8 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
               />
               {styleKey === "line" && (
                 <SizeField
-                  className="min-w-fit flex-1 max-sm:min-w-0"
+                  icon={StrokeWidthIcon}
+                  className="max-sm:flex-1"
                   label={tr("Stroke width", "粗细")}
                   commonLabel={tr("Common stroke widths", "常用粗细")}
                   pixelsLabel={tr("Stroke width", "粗细")}

@@ -48,7 +48,7 @@ const set = {
       const { h, s } = g, L = 20.35, W = 9.35, o = [11.6, 11.75], Pt = tilt(o, -45), dv = W / 2 - h;
       const foot = Pt([-L / 2 + 0.73, W / 2 - 0.73]);
       return [
-        line(g.seg(foot[0], 22 - h, 22 - h, 22 - h), { n: 'paper', role: S }),
+        line(g.seg(foot[0], 22 - h, 22 - h, 22 - h), { n: 'paper', role: S, free: [false, true] }), // it starts under the eraser's corner
         shell(g.rot(o[0], o[1], L - s, W - s, -45, 2.25 - h), { n: 'eraser', role: P }),
         line(g.pl([Pt([-2.75, -dv]), Pt([-2.75, dv])]), { n: 'band', role: D, on: 'eraser' })
       ];
@@ -92,6 +92,7 @@ const set = {
     fx: { t: 'draw', on: ['r1', 'r2', 'c1'] }
   },
   languages: {
+    level: ['A'],
     label: '翻译', key: 'live',
     plan: '主体：右下的字母 A（译成的语言）；辅助：左上的汉字"文"（原来的语言：点立在横上，撇从横的右段落下、向左下弯出，捺从撇的左上方起笔、穿过撇落到右下）。两字大小相近，沿对角线排开，横画伸到 A 的尖顶上方',
     weights: { [P]: 0.42, [S]: 0.58 },
@@ -240,6 +241,7 @@ const set = {
     fx: { t: 'keys', on: ['small'], o: [2, 22], s: [1.3], ms: 300 }
   },
   'list-ordered': {
+    trim: ['n2'],
     label: '编号列表', key: 'square',
     plan: '主体：四行字线（两项，每项两行）；细节：左侧编号 1 和 2，各占一项的高度',
     weights: { [P]: 0.61, [D]: 0.39 },
@@ -368,6 +370,12 @@ const heading = (k, label, dx = 0) => ({
 });
 // Upper-case A by centre line: feet at x0 and x1 on the base line, apex at top, bar at barY.
 const letterA = (g, x0, x1, top, base, barY) => {
+  // With flat ends the feet are cut level (level: ['A']), which makes them wider than round ones: they
+  // stand in by as much, so the letter keeps its width. The bar runs from leg to leg.
+  if (g.style?.cap === 'flat') {
+    const lean = Math.atan2((x1 - x0) / 2, base - top), e = g.h * (Math.tan(lean) + 1 / Math.cos(lean) - 1), m = (x0 + x1) / 2, w = (x1 - x0) / 2 - e, b = (w * (barY - top)) / (base - top);
+    return g.pl([[m - w, base], [m, top], [m + w, base]]) + g.seg(m - b, barY, m + b, barY);
+  }
   const m = (x0 + x1) / 2, at = (y) => ((m - x0) * (base - y)) / (base - top);
   return g.pl([[x0, base], [m, top], [x1, base]]) + g.seg(m - at(barY), barY, m + at(barY), barY);
 };
@@ -398,12 +406,13 @@ const pilcrowDir = (dir, label) => ({
 const more = {
   // the narrow 1 leaves the right side light: the whole letter group moves right by 1
   'heading-1': heading(1, '一级标题', 1),
-  'heading-2': heading(2, '二级标题'),
+  'heading-2': { ...heading(2, '二级标题'), trim: ['num'] },
   'heading-3': heading(3, '三级标题'),
   'heading-4': heading(4, '四级标题'),
   'heading-5': heading(5, '五级标题'),
   'heading-6': { ...heading(6, '六级标题'), allow: { optical: '数字 6 的圆在下方，与其他标题的数字同一基线' } },
   superscript: {
+    trim: ['num'],
     label: '上标', key: 'square',
     plan: '主体：字母 x（两条斜线，占左下）；辅助：右上的小数字 2',
     weights: { [P]: 0.52, [S]: 0.48 },
@@ -417,6 +426,7 @@ const more = {
     fx: { t: 'from', on: ['num'], y: 5, a: 0 }
   },
   subscript: {
+    trim: ['num'],
     label: '下标', key: 'square',
     plan: '主体：字母 x（两条斜线，占左上）；辅助：右下的小数字 2',
     weights: { [P]: 0.52, [S]: 0.48 },
@@ -430,6 +440,7 @@ const more = {
     fx: { t: 'from', on: ['num'], y: -5, a: 0 }
   },
   'case-sensitive': {
+    level: ['A'],
     label: '区分大小写', key: 'square', fit: 'x',
     plan: '主体：大写 A；辅助：小写 a（圆环和右侧竖线，与 A 同一基线）',
     weights: { [P]: 0.6, [S]: 0.4 },
@@ -455,7 +466,10 @@ more.pilcrow = {
 };
 more['pilcrow-left'] = pilcrowDir(-1, '从右到左');
 more['pilcrow-right'] = pilcrowDir(1, '从左到右');
+// the mark stays in the middle of the arrow
+for (const n of ['pilcrow-left', 'pilcrow-right']) more[n].space = false;
 more['case-upper'] = {
+  level: ['A'],
   label: '大写', key: 'square', fit: 'x',
   plan: '主体：大写 A 和 B，同一字高和基线',
   weights: { [P]: 1 },
@@ -486,6 +500,7 @@ more['case-lower'] = {
 const head = (g, x, y, dx, dy, L) => g.pl([[x - dx * L - dy * L, y - dy * L - dx * L], [x, y], [x - dx * L + dy * L, y - dy * L + dx * L]]);
 Object.assign(more, {
   'spell-check': {
+    level: ['A'],
     label: '拼写检查', key: 'square',
     plan: '主体：字母 A（占左上，宽满方框的三分之二）；辅助：右下的对勾（从 A 的右脚下方起笔，长臂伸到右边）',
     allow: { size: '字母 A 的尖顶和对勾都是斜边，凸包缺两个角；两者已撑满方框' },
@@ -537,6 +552,7 @@ Object.assign(more, {
     fx: { t: 'draw', on: ['bracket'] }
   },
   baseline: {
+    level: ['A'],
     anchor: 'base',
     label: '文字颜色', key: 'square', fit: 'y',
     plan: '主体：字母 A；辅助：下面的色条（与下划线的横线同长同位置）',
@@ -575,6 +591,7 @@ Object.assign(more, {
     fx: [{ t: 'keys', on: ['l0'], y: [-0.9], ms: 300 }, { t: 'keys', on: ['l2'], y: [0.9], ms: 300 }]
   },
   'letter-spacing': {
+    level: ['A'],
     label: '字间距', key: 'square',
     plan: '主体：字母 A（居中，与其他字母同高）；辅助：两侧向外的短箭头（表示字与字的距离）',
     weights: { [P]: 0.66, [S]: 0.34 },
@@ -591,6 +608,7 @@ Object.assign(more, {
     fx: [{ t: 'keys', on: ['left'], x: [-0.8, 0], ms: 300 }, { t: 'keys', on: ['right'], x: [0.8, 0], ms: 300 }]
   },
   'a-arrow-up': {
+    level: ['A'],
     label: '增大字号', key: 'landscape',
     plan: '主体：字母 A（宽 11、高 16 的常规大写，不拉长）；辅助：右侧向上的箭头，与 A 同高',
     weights: { [P]: 0.6, [S]: 0.4 },
@@ -605,6 +623,7 @@ Object.assign(more, {
     fx: { t: 'keys', on: ['arrow'], y: [-1.2, 0.3], ms: 300 }
   },
   'a-arrow-down': {
+    level: ['A'],
     label: '减小字号', key: 'landscape',
     plan: '主体：字母 A（宽 11、高 16 的常规大写，不拉长）；辅助：右侧向下的箭头，与 A 同高',
     weights: { [P]: 0.6, [S]: 0.4 },
@@ -634,6 +653,7 @@ Object.assign(more, {
     fx: { t: 'draw', on: ['sign'] }
   },
   'text-select': {
+    space: false, // the dashes are one frame
     label: '选择文本', key: 'square',
     plan: '主体：虚线选框（四个角和四边中段）；细节：框里的两行字（末行短）',
     weights: { [P]: 0.7, [D]: 0.3 },
@@ -824,6 +844,9 @@ const smallA = (g, y) => letterA(g, 14, 21, y, y + 7, y + 5);
 const smallZ = (g, y) => `M14 ${y}H21L14 ${y + 7}H21`;
 const sortAZ = (asc, label) => ({
   label, key: 'square',
+  level: ['top', 'bottom'],
+  trim: ['top', 'bottom'],
+  space: { move: { bottom: [0, -0.5] } },
   plan: `主体：右侧上下两个小字母（${asc ? 'A 在上、Z 在下' : 'Z 在上、A 在下'}）；辅助：左侧向下的箭头`,
   weights: { [P]: 0.55, [S]: 0.45 },
   draw(g) {
@@ -967,6 +990,8 @@ Object.assign(more, {
     fx: { t: 'draw', on: ['T'] },
   },
   letters: {
+    trim: ['Z'],
+    level: ['A'],
     label: '字母', key: 'square', fit: 'x',
     plan: '主体：大写 A 和 Z（字母表的首尾两个字母，同一字高和基线），表示字母',
     weights: { [P]: 1 },

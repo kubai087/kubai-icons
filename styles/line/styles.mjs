@@ -42,6 +42,8 @@
 //             clear    [up to regular, heavier]: the least space between separate parts
 //             counter  what a detail inside an outline keeps on top of clear
 //             dot      a solid dot's radius as a share of the stroke
+//             near     how far the parts beside each other come closer: 0 as designed, 1 by half a
+//                      unit, as much as the band cut round a part narrows (spacing.mjs)
 //
 // Round arcs drawn by hand inside an icon (a cloud, a head, a heart) are shapes, not corners, and
 // keep their curve in every style.
@@ -51,7 +53,7 @@
  * draws icons differently, and note the change in CHANGELOG.md. The site shows it, and `npx kubai-icons-style`
  * writes it into the file it makes, so any drawing can be traced to the engine that made it.
  */
-export const ENGINE_VERSION = '0.1.0';
+export const ENGINE_VERSION = '0.2.0';
 
 export const STYLES = {
   /** As designed: large, smoothed corners. */
@@ -67,7 +69,7 @@ export const STYLES = {
     corner: { scale: 0.6, max: 2, min: 0.5, step: 0.25, shape: 0.4, tip: 60, levels: [0.5, 1, 2], uniform: 1 },
     smooth: { run: 1 },
     fit: true,
-    space: { gap: [0.5, 0.5], clear: [1.25, 1.25] }
+    space: { gap: [0.25, 0.75], clear: [1, 1], near: 1 }
   },
   /**
    * Square corners and plain circular curves; strokes meet at a point and end flat. A corner keeps its radius
@@ -80,7 +82,7 @@ export const STYLES = {
     miter: 2.7,
     cap: 'flat',
     fit: true,
-    space: { gap: [0.5, 0.5], clear: [1.25, 1.25] }
+    space: { gap: [0.25, 0.75], clear: [1, 1], near: 1 }
   }
 };
 
@@ -110,8 +112,9 @@ export function styleAt(v) {
     smooth: { run: 1 + 0.8 * t(smooth) },
     ...(cap === 'round' ? {} : { join: 'miter', miter: 2.7, cap }),
     ...(fit ? { fit: true } : {}),
-    // the least clear space follows the band cut round a part: both tighten together
-    space: { gap: [0.5, 0.5 + 0.25 * t(space)], clear: [1.25 + 0.25 * t(space), 1.25] }
+    // the band cut round a part, the least clear space and the parts beside each other tighten together
+    // (closer, the band follows the stroke less: a light one would leave scraps beside it)
+    space: { gap: [0.25 + 0.25 * t(space), 0.75], clear: [1 + 0.5 * t(space), 1 + 0.25 * t(space)], near: 1 - t(space) }
   };
 }
 

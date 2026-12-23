@@ -11,6 +11,7 @@ import { createKubaiIcon } from 'kubai-icons-react';
 import { lineMarkup, lineStill } from '../packages/core/src/line.js';
 import { drawShaped } from '../packages/style/src/engine.js';
 import { ENGINE_VERSION, isRound, LINE_SHAPES, pointOf, ROUND, shapeAt, shapeCommand } from '../site/src/lib/line.ts';
+import { cutPoints, dropEmpty } from '../styles/line/kit.mjs';
 import { ENGINE_VERSION as engineVersion, PRESETS, shapeAt as engineShapeAt } from '../styles/line/styles.mjs';
 
 const dir = path.resolve(__dirname, '../icons-line');
@@ -91,5 +92,18 @@ describe('line icon shapes', () => {
     expect(shapeCommand(shapeAt(50))).toBe('npx kubai-icons-style@latest 50');
     expect(shapeCommand({ ...ROUND, corner: 0.4 })).toBe('npx kubai-icons-style@latest --corners 40 --curves 100 --spacing 100 --ends round');
     expect(pointOf({ ...ROUND, corner: 0.4 })).toBe(null);
+  });
+
+  it('closes the joins of sharp icons', () => {
+    // a side of no length is left out, so the corner beside it keeps its point
+    expect(dropEmpty('M2 17V17A10 10 0 0 1 22 17V17Z')).toBe('M2 17A10 10 0 0 1 22 17Z');
+    expect(dropEmpty('M5 5L5 5')).toBe('M5 5L5 5');
+    // a sharp corner is cut across, where the round join ended; a right angle is left alone
+    expect(cutPoints('M2 20L5 4L8 20', 44.5)).toBe('M2 20L5 4L5.02 4L8 20');
+    expect(cutPoints('M2 20L2 4L8 4', 44.5)).toBe('M2 20L2 4L8 4');
+    // the arms of a badge's plus are of one length, also over the filled part it is cleared from
+    const plus = drawShaped({ name: 'user-round-plus', variant: 'fill', s: 2, shape: SHARP }).match(/<g data-l="badge">.*?<\/g>/g).at(-1).match(/ d="([^"]+)"/)[1];
+    const n = plus.match(/-?[\d.]+/g).map(Number), xs = n.filter((_, i) => i % 2 === 0), ys = n.filter((_, i) => i % 2);
+    expect(Math.max(...xs) - Math.min(...xs)).toBeCloseTo(Math.max(...ys) - Math.min(...ys), 3);
   });
 });

@@ -84,6 +84,8 @@ const eastToEquator = (v) => ({
     if (ctx?.variant === 'fill') return L;
     const west = L.find((l) => l.n === 'west'), foot = west && west.d.match(/(\S+) (\S+)$/).slice(1).map(Number);
     return L.map((l) => {
+      // where strokes meet at a point the equator runs on to the rim's end, and the two make a corner
+      if (l.n === 'equator' && g.style?.join === 'miter') return { ...l, d: g.seg(1.25 + g.h, 12, 23 - g.h, 12) };
       if (l.n === 'ring' && l.k === 'line') {
         const [, x0, y0] = l.d.match(/^M([\d.-]+)[ ,]([\d.-]+)/).map(Number), arcs = l.d.match(/A[^A]+/g), r = parseFloat(arcs[0].slice(1));
         const deg = (x, y) => (Math.atan2(y - 12, x - 12) * 180) / Math.PI;
@@ -136,6 +138,7 @@ const prompt = (g, x0, right, e) => {
 
 const SET = {
   code: {
+    level: ['slash'],
     label: '代码', key: 'landscape', fit: 'x',
     light: [],
     plan: '主体：左右两个尖括号和中间的斜杠（一组字形，一个整体）',
@@ -364,6 +367,7 @@ const SET = {
     fx: { t: 'rotate', on: ['x'], deg: 90, o: [12, 12] }
   },
   regex: {
+    space: false, // two characters of a pattern
     nudge: [-1, 0],
     label: '正则表达式', key: 'square',
     light: [], // one expression, .*: no mark changes tone
@@ -403,6 +407,7 @@ const SET = {
     allow: { keyline: '正六边形按整像素放竖边，左右各缩进 0.75' }
   },
   layers: {
+    level: ['l2', 'l3'],
     label: '图层', key: 'square',
     plan: '主体：最上面的一层（扁菱形）；辅助：下面两层（只露出下沿的折线）',
     weights: { [P]: 0.5, [S]: 0.5 },
@@ -835,6 +840,7 @@ const SET = {
     fx: { t: 'draw', on: ['l0', 'l1', 'l2'], stagger: 140 }
   },
   lambda: {
+    level: ['leg'],
     label: 'Lambda', key: 'portrait',
     light: [], // one letter
     plan: '主体：字母 λ（从左上的钩向右下的长笔画，和从中间斜向左下的短腿）',
@@ -864,6 +870,7 @@ const SET = {
     fx: [{ t: 'draw', on: ['axes'] }, { t: 'keys', on: [['d0'], ['d1'], ['d2']], by: true, stagger: 120, a: [0.15, 1], ms: 320 }]
   },
   'scale-3d': {
+    space: false, // the rings mark the ends of the axes
     label: '三维缩放', key: 'live',
     plan: '主体：L 形的两条轴和从原点斜出的一条轴；辅助：两条轴末端的拖动手柄（小圆环，比轴略轻）。L 形的分量在左下，整体放在右上',
     allow: { keyline: '两个手柄已到可用区域的上边和右边，左下的 L 形偏重，左边和下边各留 1' },
@@ -918,6 +925,16 @@ const canPts = {
     return L.map((l) => (l.n === 'can' ? { ...l, d: g.pl(pts, true) } : l));
   }
 };
+// The check leaves the middle arc whole, up to the side: in a style the side ends there with it, or a
+// short stub of it would hang below the arc.
+const toArc = (v) => ({
+  ...v,
+  draw(g, ctx) {
+    const L = v.draw(g, ctx), { x1 } = can(g), arc = L.find((l) => l.n === 'r2')?.d.match(/ (-?[\d.]+) (-?[\d.]+)$/);
+    if (!g.style || ctx?.variant === 'fill' || !arc || +arc[1] !== n(x1)) return L;
+    return L.map((l) => (l.n === 'can' ? { ...l, d: l.d.replace(new RegExp(`L${arc[1]} (-?[\\d.]+)$`), (all, y) => (+y > +arc[2] ? `L${arc[1]} ${n(+arc[2] + 0.1)}` : all)) } : l));
+  }
+});
 const noMid = (L, g) => L.filter((l) => l.n !== 'r2').map((l) => (l.n === 'r1' && g.s > 2 ? { ...l, tf: `translate(0 ${n(-(g.s - 2) * 1.6)})` } : l));
 
 // layers-plus, fill: the folds below keep their left arms only, each stopping a stroke outside
@@ -953,9 +970,9 @@ export default {
   'bug-off': off({ ...slash(lineFix(SET.bug, (L) => L.map((l) => (l.n === 'legs' ? { ...l, d: l.d.match(/M[^M]*/g).filter((_, i) => i !== 3 && i !== 5).join('') } : l))), { label: '调试关闭' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'bug', { t: 'keys', on: ['head', 'legs', 'body', 'seam'], o: [12, 14], s: [0.88], ms: 240 }),
   'database-plus': { ...tidy(notched(badge(canPts,  'plus', { label: '添加数据库' }), noMid)), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
   'database-minus': { ...tidy(notched(badge(canPts,  'minus', { label: '移除数据库' }), noMid)), fx: { t: 'draw', on: ['badge'] } },
-  'database-check': { ...tidy(notched(badge(canPts,  'check', { label: '数据库已连接' }), noMid)), fx: { t: 'draw', on: ['badge'] } },
+  'database-check': { ...toArc(tidy(notched(badge(canPts,  'check', { label: '数据库已连接' }), noMid))), fx: { t: 'draw', on: ['badge'] } },
   'layers-plus': { ...tidy(notched(badge(SET.layers, 'plus', { label: '添加图层' }), foldClear)), fx: { t: 'rotate', on: ['badge'], deg: 90, oBadge: true } },
-  'webhook-off': off({ ...slash(SET.webhook, { label: '网络钩子关闭' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'webhook', { t: 'keys', on: ['h0', 'h1', 'h2'], o: [12, 12.8], s: [0.9], ms: 240 }),
+  'webhook-off': off({ ...slash({ ...SET.webhook, bandLeast: 0.9 }, { label: '网络钩子关闭' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'webhook', { t: 'keys', on: ['h0', 'h1', 'h2'], o: [12, 12.8], s: [0.9], ms: 240 }),
   // the right eye lies along the slash: only a sliver of it would show, so it is left out; the left
   // eye starts lower as the stroke grows, so it keeps clear of the slash
   'bot-off': off({ ...slash(lineFix(SET.bot, (L, g) => L.map((l) => (l.n === 'eyes' ? { ...l, d: g.seg(9, 12.5 + Math.max(0, Math.SQRT2 * (g.s + clearOf(g.s)) - 3.5 + 0.05), 9, 15.5) } : l))), { label: '机器人关闭' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'bot', { t: 'keys', on: ['eyes'], o: [12, 14], sy: [0.1], ms: 260 }),

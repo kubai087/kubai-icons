@@ -60,16 +60,21 @@ export function SizeControl({ value, onChange, min, max, step = 1, decimals = fa
 }
 
 /**
- * The same value as a field, for toolbars with many other controls: its name, the number to type, and
- * the presets and slider in a panel. Focus shows on the edge of the whole field.
+ * The same value as a field, for toolbars with many other controls: its icon, the number to type, and
+ * the presets and slider in a panel. The icon keeps the field equally narrow in every language, with the
+ * name in its hint; on phones, which have the room and no hover, the name is written out. Focus shows on
+ * the edge of the whole field.
  */
-export function SizeField({ className, ...props }: Omit<React.ComponentProps<typeof SizeControl>, "stretch" | "bare">) {
+export function SizeField({ icon: Icon, className, ...props }: Omit<React.ComponentProps<typeof SizeControl>, "stretch" | "bare"> & { icon: React.ComponentType<{ className?: string }> }) {
   const id = useId();
   const { value, onChange, min, max, step, decimals, label, commonLabel, pixelsLabel } = props;
   return (
     <div className={cn("field flex h-8 min-w-0 items-center rounded-lg border border-input shadow-(--control-field-shadow) transition-[border-color] dark:bg-input/30 pointer-coarse:h-10", className)}>
-      <label htmlFor={id} className="min-w-0 truncate ps-2.5 text-control text-muted-foreground">{label}</label>
-      <NumberInput id={id} value={value} onChange={onChange} min={min} max={max} step={step} decimals={decimals} label={pixelsLabel} className="ms-auto h-full w-12 rounded-none border-0 bg-transparent px-1 text-end text-control shadow-none outline-none focus-visible:outline-none pointer-coarse:h-full dark:bg-transparent" />
+      <label htmlFor={id} className="flex h-full min-w-0 items-center text-control text-muted-foreground">
+        <span data-tip={label} className="grid h-full place-items-center ps-2.5 max-sm:hidden"><Icon className="size-4" /></span>
+        <span className="truncate ps-2.5 sm:hidden">{label}</span>
+      </label>
+      <NumberInput id={id} value={value} onChange={onChange} min={min} max={max} step={step} decimals={decimals} label={pixelsLabel} className="ms-auto h-full w-10 rounded-none border-0 bg-transparent px-1 text-end text-control shadow-none outline-none focus-visible:outline-none pointer-coarse:h-full max-sm:w-12 dark:bg-transparent" />
       <Popover>
         <PopoverTrigger aria-label={commonLabel} className="focus-inset grid h-full w-7 shrink-0 place-items-center rounded-e-(--radius-in-1) text-muted-foreground transition-colors hover:text-foreground aria-expanded:text-foreground pointer-coarse:w-9">
           <ChevronDownIcon aria-hidden className="size-4" />

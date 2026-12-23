@@ -166,6 +166,7 @@ const SET = {
     swap: { icon: 'lock-keyhole-open', act: true }
   },
   fingerprint: {
+    space: false, // the ridges keep one distance
     label: '指纹', key: 'square',
     light: [], // one object (GUIDE.md §4.2)
     plan: '主体：外圈纹线（拱形）；辅助：中间纹线；细节：中心短纹。三道纹线同心，两脚长短不一',
@@ -684,7 +685,7 @@ export default tidied({
   'shield-off': off({ ...slash(SHIELD, { label: '防护关闭' }), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'shield', { t: 'keys', on: ['shield'], o: [12, 12], s: [0.88], ms: 240 }),
   'lock-off': off({ ...offFill(slash(LOCK_PLAIN, { label: '取消锁定' })), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块', canvas: '斜线的间隙切到锁梁左脚，圆弧的两个端点高低差 0.05，弧顶比边线高出 0.02' } }, 'lock', { t: 'keys', on: ['shackle'], o: [17, 11], r: [12, 0], ms: 300 }),
   'password-check': { ...notch(corner(SET.password, 'check', { label: '密码已验证', drop: ['caret'] })), fx: MARK_FX.check },
-  'cctv-off': off({ ...offFill(slash(SET.cctv, { label: '监控关闭' })), allow: { keyline: '斜线按方框画，摄像头本身向右下移 1', clear: '镜头下端伸进斜线的间隙，被间隙切齐，看到的留空与斜线的间隙相同', sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'cctv', { t: 'keys', on: ['body', 'lens'], o: [12, 13], r: [12], ms: 260 }),
+  'cctv-off': off({ space: false, ...offFill(slash(SET.cctv, { label: '监控关闭' })), allow: { keyline: '斜线按方框画，摄像头本身向右下移 1', poke: '支架的上端压在斜线下面，看不到', clear: '镜头下端伸进斜线的间隙，被间隙切齐，看到的留空与斜线的间隙相同', sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' } }, 'cctv', { t: 'keys', on: ['body', 'lens'], o: [12, 13], r: [12], ms: 260 }),
   'key-square': { ...enclose(SET.key, 'square', { label: '密钥（方形）', k: 0.44 }), allow: { clear: '框内图标整体缩小，粗字重下钥匙杆离框较近（与收藏（方形）相同）' }, fx: { t: 'keys', on: ['bow', 'shaft'], x: [0.8, 0], y: [-0.8, 0], ms: 360 } },
   passkey: { ...notch(corner(USER, keyMark(0.45), { label: '通行密钥', at: [17.25, 17.25] })), fx: { t: 'keys', on: ['badge', 'badge1'], x: [0.6, 0], y: [-0.6, 0], ms: 360 } },
   // A flame burns at the wall's corner, flickering upward.

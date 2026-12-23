@@ -23,6 +23,8 @@
 //     optical  the optical centre (halfway between the box centre and the centre of the filled
 //              silhouette) more than 0.75 from the canvas centre; icons on a base (anchor:
 //              'base') only across. Variants follow their base icon and are not measured.
+//     bite     with flat line ends, a clear band takes one side of a stroke and leaves a thin strip
+//              of it, or shaves an edge it only just reaches (bite.mjs)
 //     stub     in the line variants, a cut leaves a scrap of a line or outline on its own
 //     poke     in the line variants, a line's round cap pokes through the stroke it ends on
 //     stray    in the line variants, a detail runs out past the outline it sits on (its centre
@@ -54,6 +56,8 @@
 //              there. A fit that leaves more than 0.4 between the ink and the room it was fitted
 //              into (canvas 1..23, or round's ink box) on every side is reported: it made the icon
 //              smaller than it had to.
+//     (parts the style draws closer, spacing.mjs, are taken off alike: from a side that falls
+//     short, half of it from the size, and half of what one side gives more from the centre)
 //     size     the least size is stroke + k x (LOOK.min - stroke) for an icon the fit scaled by k
 //              (the whole icon's scale times the smallest scale of a part)
 //     weight   against the share measured in round on the same page, not the planned weights
@@ -62,17 +66,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { render, layersOf, miterTips, WEIGHTS, STROKES, keyBox, clearOf, counterOf, LOOK, ROLE_NAME, activeStyle, withStyle, inkBoxOf, fitsOf } from './kit.mjs';
+import { render, layersOf, miterTips, WEIGHTS, STROKES, keyBox, clearOf, counterOf, LOOK, ROLE_NAME, activeStyle, withStyle, inkBoxOf, fitsOf, levelTips } from './kit.mjs';
 import { ALL } from './icons.mjs';
 import { audit } from './pixel.mjs';
 import { measure } from './optical.mjs';
 import { slivers } from './sliver.mjs';
 import { stubs } from './stub.mjs';
+import { bites } from './bite.mjs';
 import { pokes, strays } from './poke.mjs';
 import { heads, TURN } from './arrow.mjs';
 import { screenshot, evaluate } from './chrome.mjs';
 import { changed, record } from './passed.mjs';
 import { hasStyle } from './styles.mjs';
+import { spaced } from './spacing.mjs';
 import { handCorners } from './bends.mjs';
 import { tintLeaks } from './tint.mjs';
 
@@ -130,7 +136,7 @@ for (const n of names) for (const [w, s] of STEP) for (const v of ['outline', 'f
     // in a style, the same icon in round: its ink shares are what the style's are compared with
     base: styled && w === 'regular' && v === 'outline' && icon.weights ? render(icon, { s, size: 240, id: `b${jobs.length}`, roleColors, style: null }) : null,
     // where corners are mitered, the points they reach: the page reads joins as round
-    tips: miterTips(layersOf(icon, s, v).filter((l) => !(v === 'fill' && l.on)), s),
+    tips: [...miterTips(layersOf(icon, s, v).filter((l) => !(v === 'fill' && l.on)), s), ...levelTips(layersOf(icon, s, v).filter((l) => !(v === 'fill' && l.on)), s)],
     els: layersOf(icon, s, v).filter((l) => !l.ghost && !(v === 'fill' && l.on)).map((l) => ({ d: l.d, k: l.k, cap: l.cap ?? 'round', part: l.part ?? null, n: l.n ?? null, on: l.on ?? null, tf: l.tf ?? '', gap: !!(l.gap || l.occ || l.cutD) }))
   });
 }
@@ -143,6 +149,20 @@ const jobs = ${JSON.stringify(part.map(({ svg, role, base, ...j }) => ({ ...j, r
 const ROLE = ${JSON.stringify(ROLE_RGB)};
 const NS = 'http://www.w3.org/2000/svg', geo = document.getElementById('geo');
 const res = jobs.map(() => ({}));
+// Whether a line's end at point q is cut off by the clips its path has (kit.mjs levelEnds): the line is
+// drawn on past the cut there, into one of the pieces the clips take out.
+const cutOff = (p, q) => {
+  for (let at = p.getAttribute('clip-path'); at; ) {
+    const clip = p.ownerDocument.getElementById(at.slice(5, -1)), path = clip && clip.querySelector('path');
+    if (!path) return false;
+    for (const piece of path.getAttribute('d').split(/(?=M)/).slice(1)) {
+      const v = piece.match(/-?[0-9.]+/g).map(Number), pts = v.flatMap((x, i) => (i % 2 ? [] : [[x, v[i + 1]]]));
+      if (pts.filter(([x, y], i) => { const [x1, y1] = pts[(i + 1) % pts.length]; return y > q.y !== y1 > q.y && q.x < x + ((q.y - y) * (x1 - x)) / (y1 - y); }).length % 2) return true;
+    }
+    at = clip.getAttribute('clip-path');
+  }
+  return false;
+};
 jobs.forEach((job, i) => {
   // outer bounds of what is drawn, and the stroke widths used
   const svg = document.querySelector('[data-i="' + i + '"] svg'), box = svg.getBoundingClientRect(), u = 24 / box.width;
@@ -158,13 +178,17 @@ jobs.forEach((job, i) => {
     // each subpath by itself; sideways only within half a stroke of an open end, every way
     // elsewhere, as a join reaches.
     const subs = butt && half ? p.getAttribute('d').split(/(?=M)/).filter((d) => d.trim()) : [];
-    if (subs.length > 1 || (subs.length === 1 && /[LCA].*[LCA]/.test(subs[0]))) {
+    if (subs.length > 1 || (subs.length === 1 && p.hasAttribute('clip-path')) || (subs.length === 1 && /[LCA].*[LCA]/.test(subs[0]))) {
       const local = +p.getAttribute('stroke-width') / 2, to = (q) => [(M.a * q.x + M.c * q.y + M.e - box.left) * u, (M.b * q.x + M.d * q.y + M.f - box.top) * u];
       for (const d of subs) {
         const e = p.cloneNode(false); e.setAttribute('d', d); p.parentNode.appendChild(e);
         const len = e.getTotalLength(), open = d.trim().slice(-1).toUpperCase() !== 'Z';
+        const cutA = open && cutOff(p, e.getPointAtLength(0)), cutB = open && cutOff(p, e.getPointAtLength(len));
         for (let k = 0; k <= 160; k++) {
-          const s = len * k / 160, [x, y] = to(e.getPointAtLength(s));
+          const s = len * k / 160;
+          // (a level end is drawn on past its cut: its corners are in job.tips)
+          if ((cutA && s < 2.4 * local) || (cutB && len - s < 2.4 * local)) continue;
+          const [x, y] = to(e.getPointAtLength(s));
           let rx = half, ry = half;
           if (open && (s < local || len - s < local)) {
             const [x0, y0] = to(e.getPointAtLength(Math.max(0, s - 0.05))), [x1, y1] = to(e.getPointAtLength(Math.min(len, s + 0.05))), tl = Math.hypot(x1 - x0, y1 - y0) || 1;
@@ -257,14 +281,23 @@ for (let k = 0; k < jobs.length; k += PAGE) res.push(...measurePage(jobs.slice(k
 // (of the whole icon and of its parts) bring it in; slack, the least distance the fitted ink keeps
 // from the room it was fitted into (null where the whole icon was not scaled).
 const SIDE = [-1, -1, 1, 1];
+/** How much farther in, a number per side, the parts of an icon lie where the active style draws them closer (spacing.mjs). */
+function closer(icon, s) {
+  const as = spaced(icon), box = (v) => withStyle(null, () => inkBoxOf(layersOf(v, s, 'outline'), s, null));
+  if (as === icon) return [0, 0, 0, 0];
+  const A = box(icon), B = box(as);
+  return SIDE.map((g, k) => g * (A[k] - B[k]));
+}
 function styleRoom(icon, s) {
   const { corner, smooth, join, miter, ...rest } = styled, plain = { ...rest, fit: false }, unfit = { ...styled, fit: false };
   const V = inkBoxOf(withStyle(plain, () => layersOf(icon, s, 'outline')), s, plain), U = inkBoxOf(withStyle(unfit, () => layersOf(icon, s, 'outline')), s, unfit);
   const R = inkBoxOf(withStyle(null, () => layersOf(icon, s, 'outline')), s, null), B = inkBoxOf(layersOf(icon, s, 'outline'), s, styled);
+  // (closer parts: how much farther in the ink of the icon lies once they have moved, corners as designed)
+  const near = closer(icon, s);
   const whole = fitsOf(icon, s).whole, want = [Math.min(R[0], 1), Math.min(R[1], 1), Math.max(R[2], 23), Math.max(R[3], 23)];
   return {
     grow: SIDE.map((g, k) => Math.max(0, g * (U[k] - V[k]))),
-    took: SIDE.map((g, k) => Math.max(0, g * (U[k] - B[k]))),
+    took: SIDE.map((g, k) => Math.max(0, g * (U[k] - B[k])) + Math.max(0, near[k])),
     slack: whole && whole.k < 0.999 ? Math.min(...SIDE.map((g, k) => g * (want[k] - B[k]))) : null
   };
 }
@@ -315,17 +348,22 @@ const opt = own.length ? measure(own) : {};
 for (const n of own) {
   const { box, mass } = opt[n], icon = ALL[n];
   const o = [0, 1].map((k) => +(((box[k] + box[k + 2]) / 2 + mass[k]) / 2 - 12).toFixed(2));
-  const TOL = 0.75, off = icon.anchor === 'base' ? Math.abs(o[0]) > TOL : Math.abs(o[0]) > TOL || Math.abs(o[1]) > TOL;
+  // (parts drawn closer move the centre by half as much as the side they leave)
+  const near = styled ? closer(icon, WEIGHTS.regular) : [0, 0, 0, 0], TOL = [0, 1].map((k) => 0.75 + Math.abs(near[k] - near[k + 2]) / 2), off = icon.anchor === 'base' ? Math.abs(o[0]) > TOL[0] : Math.abs(o[0]) > TOL[0] || Math.abs(o[1]) > TOL[1];
   if (off && !(icon.allow || {}).optical) find.push(`- \`${n}\` **optical**: 光学中心偏离画布中心 ${o[0]}, ${o[1]}`);
   // how large it looks, and how narrow a long object may get (GUIDE.md §1.2.1)
   const w = box[2] - box[0], h = box[3] - box[1];
   const thin = icon.fit === 'y' ? w / h < LOOK.portrait - 0.02 : icon.fit === 'x' ? h / w < LOOK.landscape - 0.02 : false;
   // an icon the fit of a style scaled by k may look that much smaller (its lines scale, its stroke does not)
-  const fk = styled ? fitScale(icon, WEIGHTS.regular) : 1, least = WEIGHTS.regular + fk * (LOOK.min - WEIGHTS.regular);
+  const fk = styled ? fitScale(icon, WEIGHTS.regular) : 1, least = WEIGHTS.regular + fk * (LOOK.min - WEIGHTS.regular) - Math.max(0, near[0] + near[2], near[1] + near[3]) / 2;
   if ((opt[n].size < least - 0.05 || thin) && !(icon.allow || {}).size) find.push(`- \`${n}\` **size**: 视觉尺寸 ${opt[n].size}，外框 ${w.toFixed(1)}×${h.toFixed(1)}${fk < 0.999 ? `（适配比例 ${+fk.toFixed(3)}，下限 ${+least.toFixed(2)}）` : ''}`);
 }
 
 // scraps of a line or outline cut off on their own by a part in front (GUIDE.md §3.1)
+for (const f of activeStyle()?.cap === 'flat' ? bites(names, [1.5, 2, 2.5]) : []) {
+  if ((ALL[f.n].allow || {}).bite) continue;
+  find.push(`- \`${f.n}\` s${f.s}/outline **bite**: ${f.shave ? '留白削到了笔画的边' : '留白只切掉笔画的一侧，剩下一条细边'}，面积 ${f.area}，位置 ${f.at.join(', ')}`);
+}
 for (const f of stubs(names, STROKES)) {
   if ((ALL[f.n].allow || {}).stub) continue;
   find.push(`- \`${f.n}\` s${f.s}/outline **stub**: 切开后留下孤立的碎段，面积 ${f.area}，位置 ${f.at.join(', ')}`);

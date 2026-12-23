@@ -258,6 +258,7 @@ const set = {
     fx: { t: 'keys', on: [['w0'], ['w1'], ['w2']], by: true, stagger: 90, x: [1, -0.8, 0.2] }
   },
   planet: {
+    allow: { bite: '光环斜着压过星球，下半部露出的月牙两端本来就是尖的' },
     label: '行星', key: 'landscape', fit: 'x',
     plan: '主体：星球（圆环）；辅助：倾斜的光环（椭圆，后半圈被星球挡住，前半圈压在星球上）。光环压扁后与星球墨量相近',
     weights: { [P]: 0.52, [S]: 0.48 },
@@ -540,6 +541,7 @@ const set = {
   },
   trees: {
     anchor: 'base',
+    allow: { bite: '圆树冠的右侧沿着松树的斜边切开，切口两端是斜角' },
     label: '树林', key: 'live',
     plan: '主体：两棵树的树冠（左边圆形的树冠在后，右边两层的松树在前，挡住一部分）；辅助：两根树干',
     weights: { [P]: 0.84, [S]: 0.16 },
@@ -616,6 +618,7 @@ const set = {
     fx: { t: 'keys', on: 'all', o: [12, 12], r: [-3, 2.5, -1], y: [0.3, 0.1, 0], ms: 640 }
   },
   snail: {
+    level: ['feelers'],
     anchor: 'base',
     label: '蜗牛', key: 'landscape', fit: 'x',
     plan: '主体：螺壳（圆环）；辅助：身体（底线向右弯起成头）和两根触角；细节：壳里的螺纹（四分之三圈的圆弧）',
@@ -637,6 +640,7 @@ const set = {
   },
   turtle: {
     anchor: 'base',
+    tidy: { hook: 4.5 }, // (what the head's band leaves of the shell's front is a thin point)
     label: '乌龟', key: 'landscape', fit: 'x',
     plan: '主体：龟壳（半圆顶，底边平）；辅助：头（圆环，在右前方，挡住壳的一角）和两条腿',
     weights: { [P]: 0.54, [S]: 0.46 },

@@ -239,6 +239,7 @@ const plus = { t: 'rotate', on: ['badge'], deg: 90, oBadge: true }, drawBadge = 
 
 const COMMERCE = {
   basket: {
+    level: ['handle'],
     anchor: 'base',
     label: '购物篮', key: 'landscape',
     plan: '主体：篮身（上宽下窄，斜边是篮子需要的）和篮沿（宽出篮身）；辅助：两侧斜向上的提手（不相连，与购物袋、锁的拱形提手区分开）；细节：两条竖向篮条（上下接到篮沿和篮底）',
@@ -458,6 +459,7 @@ const COMMERCE = {
     fx: { t: 'wiggle', on: 'all', o: [7, 7], deg: 9, hz: 2.4 }
   },
   tags: {
+    allow: { bite: '最粗时前面价签的留白擦到后面价签的下沿，深 0.06' },
     label: '多个标签', key: 'live',
     plan: '主体：前面的价签（与“标签”同形，缩小）；辅助：后面的价签（被挡住）；细节：挂孔',
     weights: { [P]: 0.6, [S]: 0.34, [D]: 0.06 },
@@ -625,6 +627,7 @@ const COMMERCE = {
     allow: { keyline: '字高 19，与美元的 S 相近；字形本身窄，宽 17' }
   },
   'currency-rupee': {
+    trim: ['bowl'],
     nudge: [0, 1],
     label: '卢比', key: 'portrait', fit: 'y',
     plan: '主体：两条横笔、半圆的碗和斜向右下的腿。与美元同一套字形：字高 18，宽 16。横笔和碗在上，整体下移 1',
@@ -670,6 +673,7 @@ const COMMERCE = {
     allow: { keyline: '字形本身窄，宽 16，与美元相近' }
   },
   'currency-won': {
+    level: ['w'],
     label: '韩元', key: 'portrait', fit: 'y',
     plan: '主体：字母 W 和两条横笔。字高 18，W 比其他字形宽',
     weights: { [P]: 1 },
@@ -696,6 +700,7 @@ const COMMERCE = {
     allow: { keyline: '小写字母，宽约 14.5', size: '小写的 c 加一竖，比大写字母小一号，凸包到不了 16' }
   },
   'qr-code': {
+    space: false, // a grid of modules
     label: '二维码', key: 'square',
     plan: '主体：三个定位框（左上、右上、左下）；细节：右下角的三个小方块（实心，太小画不出线框）',
     weights: { [P]: 0.84, [D]: 0.16 },
@@ -864,7 +869,7 @@ const COMMERCE = {
     weights: { [P]: 0.36, [S]: 0.64 },
     draw(g) {
       // the pans hang from the beam's ends, their outer edges on the live area at every weight
-      const { h } = g, px = 4 + h, pan = (x, nm) => line(g.pl([[x - 3, 13], [x, 4], [x + 3, 13]]) + `M${n(x - 3)} 13A3 3 0 0 0 ${n(x + 3)} 13Z`, { n: nm, role: S });
+      const { h } = g, px = 4 + h, pan = (x, nm) => line(`M${n(x - 3)} 13L${n(x)} 4L${n(x + 3)} 13A3 3 0 0 1 ${n(x - 3)} 13Z` + g.seg(x - 3, 13, x + 3, 13), { n: nm, role: S });
       return [
         line(g.seg(12, 4, 12, 22 - h) + g.span(7, 22 - h, 17, 22 - h), { n: 'stand', role: P }),
         line(g.seg(px, 4, 24 - px, 4), { n: 'beam', role: P }),
@@ -918,6 +923,7 @@ const invoice = (mark, label) => notched(badge(COMMERCE.invoice, mark, { label, 
 // Clothing and accessories, then the shop counter, packing and money.
 const WEAR = {
   ad: {
+    level: ['a1'],
     label: '广告', key: 'landscape',
     light: ['a1', 'a2', 'd'],
     plan: '主体：框里的字母 AD（说明含义，与高清的字母同高同宽）；辅助：画框（与高清、字幕相同）。容器加符号，字母是关键部件，墨少但层级最高',
@@ -969,6 +975,7 @@ const WEAR = {
     fx: { t: 'wiggle', on: 'all', o: [12, 2], deg: 7, hz: 2.4 }
   },
   'currency-lira': {
+    level: ['bars'],
     nudge: [1, -1],
     label: '里拉', key: 'portrait', fit: 'y',
     plan: '主体：竖笔（下端向右弯起成碗）和两条斜着穿过竖笔的短横（土耳其里拉 ₺）。竖笔高 21，比美元的 S 高。分量在左下，整体向右上移 1',

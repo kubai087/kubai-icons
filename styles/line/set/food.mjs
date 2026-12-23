@@ -490,7 +490,7 @@ const F = {
     draw(g) {
       const { h } = g;
       return [
-        line(`M6 ${n(13 + h)}Q7.8 6.5 13.3 2.6M18 ${n(11.4 + h)}Q15.8 6.5 13.3 2.6`, { n: 'stems', role: S }),
+        line(`M6 ${n(13 + h)}Q7.8 6.5 13.3 2.6Q15.8 6.5 18 ${n(11.4 + h)}`, { n: 'stems', role: S }),
         solid(leafBy([13.9, 3], [20.8, 2.7], 1.6), { n: 'leaf', role: S }),
         shell(g.ring(6, 18, 5), { n: 'c0', role: P }),
         shell(g.ring(18, 16.4, 5), { n: 'c1', role: P })

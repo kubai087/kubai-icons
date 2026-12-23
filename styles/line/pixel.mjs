@@ -11,8 +11,10 @@
 //   - a layer the fit moved by half units without scaling it: an edge may also be on the grid
 //     where it was before the move (a move that is not in half units is reported);
 //   - an edge that is on the grid in round and sits off it by exactly the amount the style's
-//     spacing differs from round's (gapOf, clearOf, counterOf: 0.25 at stroke 2 in crisp and sharp).
-import { layersOf, fitsOf, withStyle, gapOf, clearOf, counterOf } from './kit.mjs';
+//     spacing differs from round's (gapOf, clearOf, counterOf: 0.5 at stroke 2 in crisp and sharp);
+//   - an edge of a part the style draws closer (spacing.mjs), on the grid before the part moved.
+import { layersOf, fitsOf, withStyle, gapOf, clearOf, counterOf, inkBoxOf } from './kit.mjs';
+import { spaced } from './spacing.mjs';
 
 /** Straight horizontal and vertical segments of a path, as [x1, y1, x2, y2]. */
 export function segments(d) {
@@ -43,8 +45,10 @@ export function audit(icon, s, style = null) {
   const fit = style ? fitsOf(icon, s) : null, round = style ? withStyle(null, () => layersOf(icon, s, 'outline')) : [];
   const steps = style ? [...new Set([gapOf, clearOf, counterOf].map((f) => +Math.abs(withStyle(null, () => f(s)) - f(s)).toFixed(3)))].filter((v) => v > 0.02) : [];
   const edgeOk = (l, v) => (l.k === 'solid' ? on(v) : on(v - h) || on(v + h));
+  const near = style ? spaced(icon) : icon, own = near === icon ? null : withStyle(null, () => [icon, near].map((v) => layersOf(v, s, 'outline').map((l) => (l.d && !l.tf ? inkBoxOf([l], 0, null) : null))));
   layersOf(icon, s, 'outline').forEach((l, i) => {
     if (l.tf) return;
+    const by = own && own[0][i] && own[1][i] ? [0, 1].map((k) => own[1][i][k] - own[0][i][k]) : [0, 0];
     let move = [0, 0], was = [];
     if (style) {
       const w = fit.whole ?? { k: 1, dx: 0, dy: 0 }, p = fit.parts?.get(l.n ?? `#${i}`) ?? { k: 1, dx: 0, dy: 0 };
@@ -57,7 +61,7 @@ export function audit(icon, s, style = null) {
     }
     for (const [a, b, c, e] of segments(l.d)) {
       const vert = Math.abs(a - c) < 0.01, v = vert ? a : b;
-      if (edgeOk(l, v) || edgeOk(l, v - move[vert ? 0 : 1])) continue;
+      if (edgeOk(l, v) || edgeOk(l, v - move[vert ? 0 : 1]) || edgeOk(l, v - move[vert ? 0 : 1] - by[vert ? 0 : 1])) continue;
       if (steps.some((d) => was.some((q) => q.vert === vert && Math.abs(Math.abs(q.v - v) - d) < 0.02))) continue;
       bad.push(`${l.n ?? '?'} ${vert ? 'x' : 'y'}=${+v.toFixed(3)}`);
     }

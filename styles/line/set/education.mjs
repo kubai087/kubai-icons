@@ -163,6 +163,7 @@ const SET = {
     fx: { t: 'wiggle', on: 'all', o: [12, 1], deg: 6, hz: 2.4 }
   },
   whiteboard: {
+    level: ['legs'],
     label: '白板', key: 'square',
     plan: '主体：板面；辅助：两条支脚（短线，只占一成多）；细节：板上两行字（同文档的字线：离边 2、行距 4，末行短）',
     weights: { [P]: 0.67, [S]: 0.12, [D]: 0.21 },
@@ -185,7 +186,8 @@ const SET = {
     plan: '主体：两本立着的书（共用一条边，一高一矮）；辅助：斜靠在右边的第三本书（压在矮书的上角前面）',
     weights: { [P]: 0.62, [S]: 0.38 },
     draw(g) {
-      const { h } = g, W = 6.5, H = 16.5, Pt = tilt([15.6, 22], -9.5), c = 2.25 - h;
+      // (with square corners the leaning book stands clear of the short one: its band would shave the whole of its side)
+      const { h } = g, flat = g.style?.cap === 'flat', W = flat ? 5.75 : 6.5, H = 16.5, Pt = tilt(flat ? [16.25, 22] : [15.6, 22], flat ? -6.5 : -9.5), c = 2.25 - h;
       return [
         // the two upright books share one straight edge: square corners where they meet, so no
         // rounded corner of one pokes into the other
@@ -297,6 +299,7 @@ const SET = {
     fx: { t: 'keys', on: ['pens'], y: [-1, 0.2], ms: 320 }
   },
   'globe-stand': {
+    space: false, // the arm stays round the globe's centre
     anchor: 'base',
     label: '地球仪',
     key: 'live',
@@ -344,6 +347,7 @@ Object.assign(SET, {
     allow: { pixel: '书页内高 11，两行字按间距居中，不落在整像素上' }
   },
   'book-a': {
+    level: ['letter'],
     label: '字典',
     key: 'portrait',
     plan: '主体：封面和底部书页（与书本相同，一个物体）；细节：封面上的字母 A（两条斜腿和横杠，一笔连成）',

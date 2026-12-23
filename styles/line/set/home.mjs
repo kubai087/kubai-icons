@@ -566,6 +566,7 @@ const H = {
     fx: { t: 'keys', on: ['dot'], y: [3, 0], ms: 420 }
   },
   'air-conditioner': {
+    level: ['a0', 'a1', 'a2'],
     label: '空调', key: 'landscape', fit: 'x',
     plan: '主体：室内机（横放的圆角矩形）；辅助：出风口下吹出的三道风；细节：机身上的出风口（横线，两端接到侧边）',
     weights: { [P]: 0.6, [S]: 0.22, [D]: 0.18 },
