@@ -62,6 +62,16 @@ If an icon uses a character the MyGo glyph table lacks, the generator stops; add
 
 Changes to the Go packages come as pull requests from forks, like any other, and are reviewed before they are merged.
 
+### The Rust package
+
+`packages/rust` draws the line icons and their motion as SVG strings for any Rust renderer. Its runtime is ported from `packages/go/flat`, so a change to the line motion there needs the same change here. Its icon data is packed from the MyGo package's, so generate that first. The tests compare every frame with the recorded web motion, as the Go tests do:
+
+```bash
+node packages/go/generate.mjs --target mygo
+node packages/rust/generate.mjs
+(cd packages/rust && cargo test)                   # with KUBAI_MOTION_REFERENCE set as above
+```
+
 Request an icon you need with the icon request form instead of a pull request if you don't plan to draw it. If you already have an icon but don't want to open a pull request, use the [submission page](https://icons.kubai.design/icons/submit/).
 
 ## The skill

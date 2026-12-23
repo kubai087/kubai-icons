@@ -134,8 +134,8 @@ jobs:
           out "gallery=$gallery" "duotone=$duotone" "skill=$skill"
           # the Swift package: its source, the two-tone icons and motion it draws, its tools
           out "swift=$(has '^(packages/swift/|icons/|badges/|icons-duotone/|icons-line/|packages/core/src/|tools/swift|tools/build\.mjs$|tools/registry\.mjs$)')"
-          # the Go packages: their generator and runtime, their source, and the icons they are generated from
-          out "go=$(has '^(packages/go/|packages/mygo/|packages/nsgo/|icons/|icons-line/|icons-duotone/|badges/|packages/core/src/|tools/(swift-reference|registry|chrome)\.mjs$)')"
+          # the Go packages: their generator and runtime, their source, and the icons they are generated from; and the Rust package, packed from MyGo's data
+          out "go=$(has '^(packages/go/|packages/mygo/|packages/nsgo/|packages/rust/|icons/|icons-line/|icons-duotone/|badges/|packages/core/src/|tools/(swift-reference|registry|chrome)\.mjs$)')"
 
   skill:
     name: Skill self-check
@@ -293,6 +293,16 @@ jobs:
         if: matrix.module == 'mygo'
         working-directory: packages/mygo
         run: go run ./gen/glyphs | diff -u ../go/glyphs.json -
+      - name: Test the Rust package
+        if: matrix.module == 'mygo'
+        working-directory: packages/rust
+        env:
+          KUBAI_MOTION_REFERENCE: ${{ runner.temp }}/go-motion
+        run: |
+          node generate.mjs
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
       - name: Test the NSGo package
         if: matrix.module == 'nsgo'
         working-directory: packages/nsgo
