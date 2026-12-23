@@ -159,7 +159,7 @@ function adLetters(g, fill) {
   // of ink between the legs below where the crossbar would be, more than a stroke wide
   const xl = a - h, xr = bb + h, top = t - h, bot = u + h, m = (xl + xr) / 2, wn = 0.8 * s + 0.2, yn = bot - 0.3 * (bot - top);
   const A = g.polygon([[xl, bot], [m, top], [xr, bot], [m + wn / 2, bot], [m + wn / 2, yn], [m - wn / 2, yn], [m - wn / 2, bot]], [0.5, 0.8, 0.5, 0, 0, 0, 0]);
-  return { A, D: g.rr(d, t, rc + rx, Hh, [rc, rx, rx, rc]) };
+  return { A, D: g.rr(d, t, rc + rx, Hh, [rc, g.form(rx), g.form(rx), rc]) };
 }
 // The shopping cart and the shopping bag of icons.mjs, as bases for the variants drawn here
 // (icons.mjs keeps the icons themselves).
@@ -170,8 +170,8 @@ const CART = {
   draw(g) {
     const { h } = g, fx = 5, bot = 16 - (g.s - 2) * 0.3, top = 5 + h, xr = 22 - h, c = 3 - h;
     return [
-      line(`M${n(2 + h)} ${n(2 + h)}H${n(fx - 1.5)}A1.5 1.5 0 0 1 ${n(fx)} ${n(3.5 + h)}V${n(bot - 1.9)}A1.9 1.9 0 0 0 ${n(fx + 1.9)} ${n(bot)}H${n(xr)}`, { n: 'frame', role: S }),
-      line(`M${n(fx)} ${n(top)}H${n(xr - c)}A${n(c)} ${n(c)} 0 0 1 ${n(xr)} ${n(top + c)}V${n(bot)}`, { n: 'basket', role: P, only: 'outline' }),
+      line(g.bent([[2 + h, 2 + h], [fx, 2 + h, g.arcOf(1.5)], [fx, bot, g.arcOf(1.9)], [xr, bot]]), { n: 'frame', role: S }),
+      line(g.bent([[fx, top], [xr, top, g.arcOf(c)], [xr, bot]]), { n: 'basket', role: P, only: 'outline' }),
       shell(g.rr(fx, top, xr - fx, bot - top, [0, c, 0, 0]), { n: 'basket', role: P, only: 'fill' }),
       solid(g.circ(8, 20.25, 1.75), { n: 'w1', role: D }),
       solid(g.circ(18.6, 20.25, 1.75), { n: 'w2', role: D })
@@ -232,7 +232,7 @@ function yuanSign(g, x0) {
   ];
 }
 // The top and right edges of the note or card behind banknotes and credit-cards (centre line).
-const back = (g) => { const { h } = g, c = 3 - h; return `M4 ${n(2 + h)}H${n(23 - h - c)}A${n(c)} ${n(c)} 0 0 1 ${n(23 - h)} ${n(2 + h + c)}V17`; };
+const back = (g) => { const { h } = g, c = 3 - h; return g.bent([[4, 2 + h], [23 - h, 2 + h, g.arcOf(c)], [23 - h, 17]]); };
 
 const SLASHED = { sliver:'斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块' };
 const plus = { t: 'rotate', on: ['badge'], deg: 90, oBadge: true }, drawBadge = { t: 'draw', on: ['badge'] };
@@ -265,7 +265,7 @@ const COMMERCE = {
     weights: { [P]: 0.54, [S]: 0.28, [D]: 0.18 },
     draw(g, ctx) {
       const { h } = g, x0 = 2 + h, x1 = 22 - h, top = 2 + h, base = 8, w = (x1 - x0) / 3, r = w / 2, yb = 22 - h, c = 4 - h;
-      let awn = `M${n(x0)} ${base}V${n(top + 2)}A2 2 0 0 1 ${n(x0 + 2)} ${n(top)}H${n(x1 - 2)}A2 2 0 0 1 ${n(x1)} ${n(top + 2)}V${base}`;
+      let awn = g.bent([[x0, base], [x0, top, g.arcOf(2)], [x1, top, g.arcOf(2)], [x1, base]]);
       for (let i = 0; i < 3; i++) awn += `A${n(r)} ${n(r)} 0 0 1 ${n(x1 - (i + 1) * w)} ${base}`;
       const wl = 5, wr = 19, wy = base + Math.sqrt(r * r - (x0 + r - wl) ** 2), dy = Math.max(16.5, base + r + h + gapOf(g.s) + g.s + 3);
       return [
@@ -318,7 +318,7 @@ const COMMERCE = {
       const dx = ctx?.variant === 'fill' ? (14 + h + 23) / 2 : (14 + h + 23 - g.s) / 2;
       return [
         shell(g.box(1, 3, 22, 18, 4.25), { n: 'body', role: P }),
-        line(`M14 ${n(top)}V11A3 3 0 0 0 17 14H${n(xr)}`, { n: 'flap', role: S, on: 'body' }),
+        line(g.bent([[14, top], [14, 14, g.arcOf(3)], [xr, 14]]), { n: 'flap', role: S, on: 'body' }),
         // the dot keeps clear of the flap and the wall as the stroke grows
         solid(g.circ(dx, 9, r), { n: 'dot', role: D, on: 'body' })
       ];
@@ -571,7 +571,7 @@ const COMMERCE = {
       const { h } = g;
       return [
         // the handle's legs end on the case's top centre line
-        line(`M9 ${n(7 + h)}V${n(4 + h)}A2 2 0 0 1 11 ${n(2 + h)}H13A2 2 0 0 1 15 ${n(4 + h)}V${n(7 + h)}`, { n: 'handle', role: S }),
+        line(g.bent([[9, 7 + h], [9, 2 + h, g.arcOf(2)], [15, 2 + h, g.arcOf(2)], [15, 7 + h]]), { n: 'handle', role: S }),
         shell(g.box(2, 7, 20, 15, 4), { n: 'case', role: P }),
         line(g.seg(2 + h, 13, 22 - h, 13), { n: 'seam', role: D, on: 'case' })
       ];

@@ -9,6 +9,7 @@ import { Code } from "@/components/docs/prose";
 import { JsonLd } from "@/components/json-ld";
 import { IconLinks } from "@/components/browser/icon-links";
 import { LineLookControls } from "@/components/browser/line-look";
+import { LineShapeControls } from "@/components/browser/line-shape-controls";
 import { Container, Heading } from "@/components/kit/layout";
 import { chip } from "@/components/kit/styles";
 import { buttonVariants } from "@/components/ui/button";
@@ -78,13 +79,16 @@ function StyleLinks({ current, hrefs, locale }: { current: SetStyle; hrefs: [Set
   );
 }
 
-/** The style links, and for the line style the variant and stroke width the icons are drawn at. */
+/** The style links, and for the line style the variant, stroke width and shape the icons are drawn at. */
 function StyleBar({ style, children }: { style: SetStyle; children: ReactNode }) {
   if (style !== "line") return children;
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-      {children}
-      <LineLookControls className="max-sm:w-full" />
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+        {children}
+        <LineLookControls className="max-sm:w-full" />
+      </div>
+      <LineShapeControls />
     </div>
   );
 }

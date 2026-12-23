@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // interface: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: check x plus minus filter sort star-half sparkles pin link-2 unlink paperclip circle-alert circle-help circle-minus triangle-alert ban checkbox toggle menu more-horizontal more-vertical maximize minimize zoom-in zoom-out loader command option cursor pointer mouse-pointer-click hand-grab
-import { n, P, S, D, heelThumb, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
+import { n, P, S, D, heelThumb, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, flatHead, shell, line, solid } from '../parts.mjs';
 import { slash, badge, enclose, counterOf, gapOf, circ } from '../kit.mjs';
 import { off, offFill, notched } from '../variants.mjs';
 import SHAPES, { ngon } from './shapes.mjs';
@@ -236,15 +236,15 @@ function headFill(g, [a, t, b], on) {
 }
 // The corners of a dashed rounded box (outer edge x, y, w, hh, corner c): four quarter arcs.
 function boxCorners(g, x, y, w, hh, c) {
-  const { h } = g, a = x + h, b = x + w - h, t = y + h, u = y + hh - h, r = n(c - h);
-  const q = (x0, y0, x1, y1) => `M${n(x0)} ${n(y0)}A${r} ${r} 0 0 1 ${n(x1)} ${n(y1)}`;
-  return q(a, t + r, a + r, t) + q(b - r, t, b, t + r) + q(b, u - r, b - r, u) + q(a + r, u, a, u - r);
+  const { h } = g, a = x + h, b = x + w - h, t = y + h, u = y + hh - h, r = c - h;
+  const q = (...p) => g.bent([p[0], [...p[1], g.arcOf(g.round(r))], p[2]]);
+  return q([a, t + r], [a, t], [a + r, t]) + q([b - r, t], [b, t], [b, t + r]) + q([b, u - r], [b, u], [b - r, u]) + q([a + r, u], [a, u], [a, u - r]);
 }
 // replace: the found text (a dashed box, top right) and the arrow that carries it down to the
 // left, into the box that replaces it; dx, dy move it with the rest of the drawing.
 function replaceArrow(g, dx = 0, dy = 0) {
   const t = [7 + dx, 10.5 + dy], L = 3;
-  return { d: `M${10.5 + dx} ${4 + dy}H${10 + dx}A3 3 0 0 0 ${7 + dx} ${7 + dy}V${t[1]}` + g.pl([[t[0] - L, t[1] - L], t, [t[0] + L, t[1] - L]]), head: [[t[0] - L, t[1] - L], t, [t[0] + L, t[1] - L]] };
+  return { d: g.bent([[10.5 + dx, 4 + dy], [7 + dx, 4 + dy, g.arcOf(3)], [7 + dx, t[1]]]) + g.pl([[t[0] - L, t[1] - L], t, [t[0] + L, t[1] - L]]), head: [[t[0] - L, t[1] - L], t, [t[0] + L, t[1] - L]] };
 }
 
 // The ampersand of Lucide on its 24 grid (lines, cubics and circular arcs), scaled by k about the
@@ -938,12 +938,14 @@ const SET = {
     label: '竖向调节', key: 'square',
     plan: '主体：两个滑钮；辅助：两条竖向滑轨（被滑钮切开）。调节转 90°',
     weights: { [P]: 0.7, [S]: 0.3 },
-    draw(g) {
+    draw(g, ctx) {
+      // (as sliders)
+      const y = ctx?.variant === 'fill' ? Math.max(16.5, 18.05 - g.g) : 16.5;
       return [
         line(g.span(6, 2, 6, 22), { n: 't1', role: S }),
         line(g.span(18, 2, 18, 22), { n: 't2', role: S }),
-        shell(g.ring(6, 7.5, 4), { n: 'k1', role: P, occ: true }),
-        shell(g.ring(18, 16.5, 4), { n: 'k2', role: P, occ: true })
+        shell(g.ring(6, 24 - y, 4), { n: 'k1', role: P, occ: true }),
+        shell(g.ring(18, y, 4), { n: 'k2', role: P, occ: true })
       ];
     },
     fx: [{ t: 'keys', on: ['k1'], y: [8.5, 8.5, 0] }, { t: 'keys', on: ['k2'], y: [-8.5, -8.5, 0] }]
@@ -986,7 +988,7 @@ const SET = {
     weights: { [P]: 0.84, [S]: 0.16 },
     draw(g) {
       const { h } = g, top = 2 + h, bot = 16 - h, tip = 22 - h;
-      return [line(g.span(6, 2, 6, 22), { n: 'pole', role: S }), shell(g.polygon([[6, top], [tip, (top + bot) / 2], [6, bot]], [0.75, 1.5, 0.75]), { n: 'cloth', role: P })];
+      return [line(g.span(6, 2, 6, 22), { n: 'pole', role: S }), shell(g.polygon([[6, top], [tip, (top + bot) / 2], [6, bot]], [0.75, g.blunt(1.5), 0.75]), { n: 'cloth', role: P })];
     },
     fx: { t: 'keys', on: ['cloth'], o: [6, 9], sx: [0.84, 1.05, 0.96] },
     allow: { keyline: '旗杆立在左侧 6 处，三角旗面向右展开', size: '三角旗只有一面三角形和一根杆，凸包本来就窄' }
@@ -1283,7 +1285,7 @@ Object.assign(SET, {
     draw(g) {
       const { h } = g, c = 5 - h, x0 = 2 + h, x1 = 22 - h, y0 = 2 + h, y1 = 22 - h, L = 4.5;
       return [
-        line(`M12 ${n(y0)}H${n(x0 + c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0)} ${n(y0 + c)}V${n(y1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x0 + c)} ${n(y1)}H${n(x1 - c)}A${n(c)} ${n(c)} 0 0 0 ${n(x1)} ${n(y1 - c)}V12`, { n: 'frame', role: S }),
+        line(g.bent([[12, y0], [x0, y0, g.arcOf(c)], [x0, y1, g.arcOf(c)], [x1, y1, g.arcOf(c)], [x1, 12]]), { n: 'frame', role: S }),
         shell(g.box(6, 10, 8, 8, 2), { n: 'box', role: P }),
         line(g.seg(15.5, 8.5, x1, y0) + g.pl([[x1 - L, y0], [x1, y0], [x1, y0 + L]]), { n: 'arrow', role: P })
       ];
@@ -1305,8 +1307,10 @@ Object.assign(SET, {
       const { h, s } = g, end = 22 - s - counterOf(s) - h, c = 11, r = 3, L = 3.5, hd = [[end - L, c - L], [end, c], [end - L, c + L]];
       return [
         shell(BOX(g), { n: 'box', role: S }),
-        line(`M8 ${n(end)}V${c + r}A${r} ${r} 0 0 1 ${8 + r} ${c}H${n(end)}` + g.pl(hd), { n: 'arrow', role: P, on: 'box' }),
-        ...(ctx?.variant === 'fill' ? [headFill(g, hd, 'box')] : [])
+        ...flatHead(ctx?.variant === 'fill' ? g : {}, [
+          line(g.bent([[8, end], [8, c, g.arcOf(r)], [end, c]]) + g.pl(hd), { n: 'arrow', role: P, on: 'box' }),
+          ...(ctx?.variant === 'fill' ? [headFill(g, hd, 'box')] : [])
+        ], hd)
       ];
     },
     // The arrow jumps the way it points, the way a shortcut takes you there, and springs back.

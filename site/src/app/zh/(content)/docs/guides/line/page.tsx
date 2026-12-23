@@ -42,6 +42,13 @@ import { Lock, Camera } from "kubai-icons-react/line";
       <h2>粗细</h2>
       <p><code>strokeWidth</code> 可取大于 0 的任意值，默认为 2；本站的图标库提供 0.25 到 3，初始为 1.75。建议与旁边文字的字重对应：细体用 1.5，常规用 2，中等用 2.25，粗体用 2.5。在 Vue 中写作 <code>:stroke-width</code>，在 Web Component 上写作 <code>stroke-width</code>。</p>
       <p>在 24 像素、粗细为 2 时，所有边缘都落在整像素上。外轮廓按外边缘定位，所以图标在任何粗细下都保持同样的尺寸，内部细节会随粗细调整位置以保持间距。1.5 到 2.5 之间的粗细逐个图标检查过，其他粗细按最接近的已校验粗细绘制。</p>
+      <h2>从圆润到锐利</h2>
+      <p>在<Link href="/zh/icons/?style=line">图标库</Link>中，用一个滑块就能把线性图标从圆润（默认）调到中性、利落，直到锐利，圆角、曲线、间距和线头会一起变化。需要单独调整其中一项时，点开<strong>分开设置</strong>。</p>
+      <p>调整风格时，每个图标都会重新绘制，而不只是改变拐角：部件之间保持间距，小细节不会糊在一起，平头线条与圆头线条的长度一致。</p>
+      <p>要在已经使用线性图标的项目里换成某种风格，在项目中运行下面的命令，需要 0.32.0 或更高版本：</p>
+      <Code lang="bash" code="npx kubai-icons@latest style 50" />
+      <p>数值从 0（圆润）到 100（锐利），也可以写名称：<code>round</code>、<code>neutral</code>、<code>crisp</code> 或 <code>sharp</code>。命令会把项目用到的图标按这个风格绘制，写入一个文件 <code>src/kubai-line</code>，并把对应的导入改到这个文件。组件名、属性和悬停动效都不变。</p>
+      <p>换风格时，用新的数值再运行一次；之后导入了新的线性图标，不带数值运行一次；要恢复默认，运行 <code>style round</code>。支持 React、Vue、Svelte、Solid 和原生 JavaScript。Web 组件以及 Swift、Go 包只有圆润风格。</p>
       <h2>变体</h2>
       <table>
         <thead><tr><th><code>variant</code></th><th>效果</th></tr></thead>

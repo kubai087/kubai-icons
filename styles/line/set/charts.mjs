@@ -16,6 +16,9 @@ const axis = (g) => line(g.span(2, 22 - g.h, 22, 22 - g.h), { n: 'axis', role: S
 // (centre line); the corner at the middle of a disc sector with fc when it is convex.
 function sector(g, { cx = 12, cy = 12, R = 11, r = 0, a0, a1, gap = 2, f = 1, fc = 0.75 }) {
   const { h } = g, o = gap / 2 + h, ro = R - h, ri = r > 0 ? r + h : 0;
+  // its corners are drawn as the style draws a corner of that radius (they lie between an edge
+  // and an arc, which no polygon can declare)
+  f = g.drawn(f); fc = fc && g.drawn(fc);
   const rad = (a) => (a * Math.PI) / 180, A0 = rad(a0), A1 = rad(a1);
   const d0 = [Math.cos(A0), Math.sin(A0)], d1 = [Math.cos(A1), Math.sin(A1)];
   // inward normals: edge a0 leans toward larger angles, edge a1 toward smaller ones
@@ -30,11 +33,12 @@ function sector(g, { cx = 12, cy = 12, R = 11, r = 0, a0, a1, gap = 2, f = 1, fc
   };
   const O0 = fillet(d0, n0, ro, true), O1 = fillet(d1, n1, ro, true);
   const turn = (p, q) => ((((ang(q) - ang(p)) * 180) / Math.PI) + 360) % 360;
-  const fa = `A${n(f)} ${n(f)} 0 0 1 `;
-  const outer = `L${pt(O0.L)}${fa}${pt(O0.C)}A${n(ro)} ${n(ro)} 0 ${turn(O0.C, O1.C) > 180 ? 1 : 0} 1 ${pt(O1.C)}${fa}${pt(O1.L)}`;
+  // (a corner of no radius is the point itself)
+  const fil = (P) => (f > 1e-6 ? `A${n(f)} ${n(f)} 0 0 1 ${pt(P)}` : '');
+  const outer = `L${pt(O0.L)}${fil(O0.C)}A${n(ro)} ${n(ro)} 0 ${turn(O0.C, O1.C) > 180 ? 1 : 0} 1 ${pt(O1.C)}${fil(O1.L)}`;
   if (ri) {
     const I0 = fillet(d0, n0, ri, false), I1 = fillet(d1, n1, ri, false);
-    return `M${pt(I0.L)}${outer}L${pt(I1.L)}${fa}${pt(I1.C)}A${n(ri)} ${n(ri)} 0 ${turn(I0.C, I1.C) > 180 ? 1 : 0} 0 ${pt(I0.C)}${fa}${pt(I0.L)}Z`;
+    return `M${pt(I0.L)}${outer}L${pt(I1.L)}${fil(I1.C)}A${n(ri)} ${n(ri)} 0 ${turn(I0.C, I1.C) > 180 ? 1 : 0} 0 ${pt(I0.C)}${fil(I0.L)}Z`;
   }
   // the corner where the two edges meet: t d0 + o n0 = u d1 + o n1
   const bx = o * (n1[0] - n0[0]), by = o * (n1[1] - n0[1]), det = d0[0] * -d1[1] - d0[1] * -d1[0];

@@ -165,6 +165,11 @@ if (targets.has('core') || targets.has('site')) {
   write(path.join(dist, 'line', 'icons.json'), JSON.stringify(lineMeta));
   const lineShared = { name: 'shared-line', setup: (b) => b.onResolve({ filter: /^(\.\.\/)+line\.js$/ }, () => ({ path: '../../element.js', external: true })) };
   await build({ ...cdn, outdir: path.join(dist, 'cdn/line/icons'), entryPoints: lineIcons.map((x) => path.join(dist, 'line', 'icons', `${x.def.name}.js`)), plugins: [lineShared] });
+  // The command line (npx kubai-icons style) and the engine it draws line icons in other shapes with.
+  // Nothing else imports them.
+  write(path.join(dist, 'cli.js'), await min(read(path.join(src, 'cli.js'))));
+  write(path.join(dist, 'bin.js'), "#!/usr/bin/env node\nimport { run } from './cli.js';\nrun(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exitCode = 1; });\n");
+  await build({ entryPoints: [path.join(src, 'line-engine.js')], outfile: path.join(dist, 'line-engine.js'), bundle: true, format: 'esm', minify: true, target: 'es2020', legalComments: 'none', logLevel: 'warning' });
   write(path.join(dist, 'icons.json'), JSON.stringify(meta));
   write(path.join(dist, 'categories.json'), JSON.stringify(publicCategories));
   const iconType = `import type { KubaiIconData } from './types.js';\n`;
@@ -386,6 +391,9 @@ if (targets.has('site')) {
   write(lineFile, `${lineIcons.map((x, i) => `import i${i} from ${JSON.stringify(path.join(core, 'dist', 'line', 'icons', `${x.def.name}.js`))};`).join('\n')}\nexport default [${lineIcons.map((_, i) => `i${i}`).join(',')}];\n`);
   entries.push({ in: lineFile, out: '_line' });
   await build({ entryPoints: entries, outdir: path.join(out, 'icons'), bundle: true, format: 'esm', minify: true, target: 'es2020', legalComments: 'none', logLevel: 'warning' });
+  // The line style's engine, which redraws a line icon with other corners, curves and spacing.
+  // It runs in a worker (site/src/lib/line-shape.ts) and loads when a visitor changes the shape.
+  await build({ entryPoints: { _shape: path.join(root, 'site/src/lib/line-shape.worker.js') }, outdir: path.join(out, 'icons'), bundle: true, format: 'iife', minify: true, target: 'es2020', legalComments: 'none', logLevel: 'warning' });
   clean(path.join(core, '.gen'));
   // Sketch search indexes: one prebuilt SKM1 file per style, base icons only. The browser
   // loads a style's file lazily the first time the sketch pad opens, so these stay out of
@@ -414,7 +422,7 @@ if (targets.has('site')) {
   }
   // The index the site searches. It is revalidated on every visit and carries a hash of each
   // module, which lets the modules themselves be cached indefinitely.
-  const hashes = Object.fromEntries([...chunks.keys(), '_duotone', '_line'].map((chunk) => [chunk, crypto.createHash('sha256').update(fs.readFileSync(path.join(out, 'icons', `${chunk}.js`))).digest('hex').slice(0, 10)]));
+  const hashes = Object.fromEntries([...chunks.keys(), '_duotone', '_line', '_shape'].map((chunk) => [chunk, crypto.createHash('sha256').update(fs.readFileSync(path.join(out, 'icons', `${chunk}.js`))).digest('hex').slice(0, 10)]));
   for (const style of ['layered', 'duotone', 'line']) {
     hashes[`sketch_${style}`] = crypto.createHash('sha256').update(fs.readFileSync(path.join(out, `sketch-${style}.bin`))).digest('hex').slice(0, 10);
   }
@@ -423,7 +431,11 @@ if (targets.has('site')) {
   const added = Object.keys(releases).sort(compareVersions);
   const fresh = added.length > 1 ? added[added.length - 1] : null;
   const siteMeta = meta.map((m) => (!m.since || m.since === fresh ? { ...m, new: true } : m));
-  write(path.join(out, 'index.json'), JSON.stringify({ version, count: icons.length, bases: icons.filter((i) => !i.base).length, categories, hashes, first: firstScreens.map((ic) => ic.name), showcase: showcaseNames, icons: siteMeta, duotone: duoMeta, line: lineMeta }));
+  // An icon's Chinese name comes from its search keywords. A two-tone or line icon without a
+  // layered twin has none, so it carries the name from its own file.
+  const allKeywords = JSON.parse(fs.readFileSync(path.join(root, 'icons', 'keywords.json'), 'utf8'));
+  const withZh = (metas, defs) => metas.map((m, i) => (allKeywords[m.base ?? m.name] || !HAN.test(defs[i].zh ?? '') ? m : { ...m, zh: defs[i].zh }));
+  write(path.join(out, 'index.json'), JSON.stringify({ version, count: icons.length, bases: icons.filter((i) => !i.base).length, categories, hashes, first: firstScreens.map((ic) => ic.name), showcase: showcaseNames, icons: siteMeta, duotone: withZh(duoMeta, duoDefs), line: withZh(lineMeta, lineDefs) }));
   // The markup behind /api/icon/<name>.svg, in one file per first two letters, so a
   // request reads only a small part of the set.
   const shards = new Map();
@@ -434,7 +446,6 @@ if (targets.has('site')) {
   }
   for (const [prefix, shard] of shards) write(path.join(out, 'templates', `${prefix}.json`), JSON.stringify(shard));
   // Search keywords load separately, so the grid does not wait for them.
-  const allKeywords = JSON.parse(fs.readFileSync(path.join(root, 'icons', 'keywords.json'), 'utf8'));
   write(path.join(out, 'keywords.json'), JSON.stringify(Object.fromEntries(icons.filter((i) => !i.base && allKeywords[i.name]).map((i) => [i.name, allKeywords[i.name]]))));
   // Each translated language's words for the icons, loaded only on that language's pages.
   const i18n = path.join(root, 'site/src/i18n');

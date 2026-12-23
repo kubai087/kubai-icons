@@ -410,7 +410,7 @@ const set = {
       return [
         shell(g.box(2, 2, 14, 20, 3.25), { n: 'body', role: P }),
         line(g.seg(2 + h, 8, 16 - h, 8), { n: 'screen', role: D, on: 'body' }),
-        line(`M${16 - h} 16H19A2 2 0 0 0 21 14V8L19 6`, { n: 'hose', role: S })
+        line(g.bent([[16 - h, 16], [21, 16, g.arcOf(2)], [21, 8], [19, 6]]), { n: 'hose', role: S })
       ];
     },
     // 加油: the nozzle is lifted off and hung back
@@ -429,7 +429,7 @@ const set = {
       return [
         shell(g.box(2, 2, 14, 20, 3.25), { n: 'body', role: P }),
         line(g.pl(bolt), { n: 'bolt', role: D, on: 'body' }),
-        line(`M${16 - h} 16H18A2 2 0 0 0 20 14V9.5`, { n: 'cable', role: S }),
+        line(g.bent([[16 - h, 16], [20, 16, g.arcOf(2)], [20, 9.5]]), { n: 'cable', role: S }),
         solid(g.area(18, 4, 4, 6, [1, 1, 0.75, 0.75]), { n: 'plug', role: S })
       ];
     },
@@ -809,7 +809,7 @@ Object.assign(set, {
     draw(g) {
       const { h } = g, yf = 23 - h;
       return [
-        line(`M3 10V4.5A1.5 1.5 0 0 1 4.5 3H10.5L12.5 ${n(10 + h)}` + g.seg(13 - h, 13, 18, 13), { n: 'mast', role: S }),
+        line(g.bent([[3, 10], [3, 3, g.arcOf(1.5)], [10.5, 3], [12.5, 10 + h]]) + g.seg(13 - h, 13, 18, 13), { n: 'mast', role: S }),
         line(g.seg(18, 2 + h, 18, yf), { n: 'rail', role: S }),
         line(g.seg(18, yf, 23 - h, yf), { n: 'forks', role: S }),
         shell(g.box(1, 10, 12, 8, 2.25), { n: 'body', role: P }),
@@ -832,7 +832,7 @@ Object.assign(set, {
         shell(g.ring(...c, R), { n: 'rear', role: S }),
         shell(g.ring(19, fy, fR), { n: 'front', role: S, part: 'tractor' }),
         solid(g.dot(...c, 0.85), { n: 'hub', role: D, on: 'rear' }),
-        line(`M5 ${n(c[1] - Math.sqrt(r * r - 2 ** 2))}V${n(2.5 + h)}A1.5 1.5 0 0 1 6.5 ${n(1 + h)}H11.5L13.5 10H${n(22 - h)}A1 1 0 0 1 ${n(23 - h)} 11V${yb}H${n(xAt(yb))}` + g.seg(19, 10, 19, 5.5), { n: 'body', role: P, part: 'tractor' })
+        line(g.bent([[5, c[1] - Math.sqrt(r * r - 2 ** 2)], [5, 1 + h, g.arcOf(1.5)], [11.5, 1 + h], [13.5, 10], [23 - h, 10, g.arcOf(1)], [23 - h, yb], [xAt(yb), yb]]) + g.seg(19, 10, 19, 5.5), { n: 'body', role: P, part: 'tractor' })
       ];
     },
     // 耕地: the tractor rocks forward over a furrow
@@ -843,7 +843,7 @@ Object.assign(set, {
     plan: '主体：机舱（圆角矩形）；辅助：顶上的旋翼和桅杆、向右的尾梁和尾桨、下面的起落架',
     weights: { [P]: 0.42, [S]: 0.58 },
     draw(g) {
-      const { h } = g, cabin = g.box(3, 8, 14, 10, 4.5);
+      const { h } = g, cabin = g.box(3, 8, 14, 10, g.form(4.5));
       return [
         line(g.span(1, 3, 19, 3) + g.seg(10, 3, 10, 8 + h), { n: 'rotor', role: S }),
         line(g.seg(17 - h, 13, 23 - h, 13) + g.seg(23 - h, 9.5, 23 - h, 16.5) + g.seg(7, lowAt(cabin, 7), 7, 21) + g.seg(13, lowAt(cabin, 13), 13, 21) + g.span(3, 21, 17, 21), { n: 'frame', role: S }),
@@ -926,7 +926,7 @@ Object.assign(set, {
     draw(g) {
       const { h } = g, top = 10;
       return [
-        line(`M7 ${n(top + h)}V8.5A1.5 1.5 0 0 1 8.5 7H12.5A1.5 1.5 0 0 1 14 8.5V${n(top + h)}` + g.seg(11, 7, 11, 4) + g.seg(11, 4, 13.5, 4) + g.seg(20 - h, 15, 23 - h, 15) + g.seg(23 - h, 12, 23 - h, 18), { n: 'tower', role: S }),
+        line(g.bent([[7, top + h], [7, 7, g.arcOf(1.5)], [14, 7, g.arcOf(1.5)], [14, top + h]]) + g.seg(11, 7, 11, 4) + g.seg(11, 4, 13.5, 4) + g.seg(20 - h, 15, 23 - h, 15) + g.seg(23 - h, 12, 23 - h, 18), { n: 'tower', role: S }),
         shell(g.box(1, top, 19, 10, 5), { n: 'hull', role: P }),
         solid(g.dot(7.5, 15, 0.6 - (g.s - 2) * 0.45) + g.dot(13, 15, 0.6 - (g.s - 2) * 0.45), { n: 'ports', role: D, on: 'hull' })
       ];

@@ -91,14 +91,14 @@ const SET = {
       const c = T([Uc, 0]), hw = w - h, ue = Uc - Math.sqrt(r * r - hw * hw);
       return [
         ctx?.variant === 'fill'
-          ? shell(g.polygon([[2, -hw], [Uc - 2, -hw], [Uc - 2, hw], [2, hw]].map(T), [hw, 0, 0, hw]), { n: 'handle', role: S })
+          ? shell(g.polygon([[2, -hw], [Uc - 2, -hw], [Uc - 2, hw], [2, hw]].map(T), [g.form(hw), 0, 0, g.form(hw)]), { n: 'handle', role: S })
           : line(`M${g.pt(...T([ue, -hw]))}L${g.pt(...T([e, -hw]))}A${n(hw)} ${n(hw)} 0 0 0 ${g.pt(...T([e, hw]))}L${g.pt(...T([ue, hw]))}`, { n: 'handle', role: S }),
         line(g.arc(c[0], c[1], r, -45 + open, 315 - open), { n: 'head', role: P })
       ];
     },
     area: (g) => {
       const { h } = g, T = diag(h), hw = 3.3 - h;
-      return [{ n: 'handle', d: g.polygon([[2, -hw], [17.65, -hw], [17.65, hw], [2, hw]].map(T), [hw, 0, 0, hw]) }];
+      return [{ n: 'handle', d: g.polygon([[2, -hw], [17.65, -hw], [17.65, hw], [2, hw]].map(T), [g.form(hw), 0, 0, g.form(hw)]) }];
     },
     // 拧: the wrench turns about the bolt in its jaw, then springs back
     fx: { t: 'keys', on: 'all', o: [15.6, 8.3], r: [7, -3], ms: 380 }
@@ -278,8 +278,8 @@ const SET = {
     draw(g) {
       const { h } = g, a = 6, b = 18, c = 2.25;
       return [
-        line(`M${a} ${n(2 + h)}V${b - c}A${c} ${c} 0 0 0 ${a + c} ${b}H${n(22 - h)}`, { n: 'c1', role: P }),
-        line(`M${n(2 + h)} ${a}H${b - c}A${c} ${c} 0 0 1 ${b} ${a + c}V${n(22 - h)}`, { n: 'c2', role: P })
+        line(g.bent([[a, 2 + h], [a, b, g.arcOf(c)], [22 - h, b]]), { n: 'c1', role: P }),
+        line(g.bent([[2 + h, a], [b, a, g.arcOf(c)], [b, 22 - h]]), { n: 'c2', role: P })
       ];
     },
     // 裁剪: the two corners close in on the frame and spring back
@@ -310,7 +310,7 @@ const SET = {
     plan: '主体：手电筒（斜放 45°，灯头宽、筒身窄，一个闭合形）；辅助：灯头前的三道光线；细节：筒身上的一道箍',
     weights: { [P]: 0.64, [S]: 0.26, [D]: 0.1 },
     draw(g) {
-      const { h } = g, T = diag(h), w = 3.3, W = 5.5, a = 9.9, b = 13.2, f = 17.05, t = 1.1, r0 = f + 2.85;
+      const { h } = g, T = diag(h), w = 3.3, W = 5.5, a = 9.9, b = 13.2, f = 17.05 - (g.back ?? 0), t = 1.1, r0 = 19.9;
       const body = [[t + h, -w + h], [a, -w + h], [b, -W + h], [f - h, -W + h], [f - h, W - h], [b, W - h], [a, w - h], [t + h, w - h]].map(T);
       const ray = (v0, u1, v1) => g.pl([[r0, v0], [u1, v1]].map(T));
       return [
@@ -475,7 +475,8 @@ const SET = {
     draw(g) {
       const { h } = g, T = diag(h, [-0.25, 0.25]), c = 11.55 - (h - 1) * 1.1, R = 13.2 - h, r = 9.9 + h;
       const head = [...arcPts(c, 0, R, -52, 52, 18), ...arcPts(c, 0, r, 44, -44, 14)].map(T);
-      const rad = head.map((_, i) => (i === 0 || i === 18 || i === 19 || i === head.length - 1 ? 0.7 : 0));
+      // the four corners of the head's two points are corners; the points between lie on its arcs
+      const rad = head.map((_, i) => (i === 0 || i === 18 || i === 19 || i === head.length - 1 ? g.round(0.7) : 0));
       return [
         line(g.pl([[0.8, 0], [c + r, 0]].map(T)), { n: 'handle', role: S }),
         shell(g.polygon(head, rad), { n: 'head', role: P })
@@ -494,7 +495,7 @@ const SET = {
     draw(g) {
       const { h } = g;
       return [
-        line(`M${n(19 - h)} 5H${n(21 - h)}A2 2 0 0 1 ${n(23 - h)} 7V10A2 2 0 0 1 ${n(21 - h)} 12H14A2 2 0 0 0 12 14V16`, { n: 'arm', role: S }),
+        line(g.bent([[19 - h, 5], [23 - h, 5, g.arcOf(2)], [23 - h, 12, g.arcOf(2)], [12, 12, g.arcOf(2)], [12, 16]]), { n: 'arm', role: S }),
         shell(g.box(10, 16, 4, 7, 2), { n: 'grip', role: S }),
         shell(g.box(1, 2, 18, 6, 2.75), { n: 'roller', role: P })
       ];
@@ -528,9 +529,9 @@ const SET = {
     draw(g) {
       const { h } = g;
       return [
-        line('M11 8.3L13.76 5.54A2.64 2.64 0 0 1 17.5 5.54L19.26 7.3A2.64 2.64 0 0 1 19.26 11.04L11 19.3', { n: 'card2', role: S }),
-        line(`M17.3 13H${n(22 - h - 2.25)}A2.25 2.25 0 0 1 ${n(22 - h)} 15.25V${n(22 - h - 2.25)}A2.25 2.25 0 0 1 ${n(22 - h - 2.25)} ${n(22 - h)}H10`, { n: 'card3', role: S }),
-        shell(g.box(2, 2, 10, 20, [2.75, 2.75, 5, 5]), { n: 'card1', role: P }),
+        line(g.bent([[11, 8.3], [15.63, 3.67, g.arcOf(g.round(2.64))], [21.13, 9.17, g.arcOf(g.round(2.64))], [11, 19.3]]), { n: 'card2', role: S }),
+        line(g.bent([[17.3, 13], [22 - h, 13, g.arcOf(2.25)], [22 - h, 22 - h, g.arcOf(2.25)], [10, 22 - h]]), { n: 'card3', role: S }),
+        shell(g.box(2, 2, 10, 20, [2.75, 2.75, g.round(5), g.round(5)]), { n: 'card1', role: P }),
         // the pin shrinks at heavy weights to keep its space from the card's sides
         solid(g.circ(7, 17, 1 - Math.max(0, g.s - 2) * 0.6), { n: 'hole', role: D, on: 'card1' })
       ];
@@ -583,7 +584,7 @@ const SET = {
     draw(g, ctx) {
       const { h } = g, k = 1 + Math.SQRT2;
       // the hole: each side parallel to the board's, d in from its centre line
-      const d = ctx?.variant === 'fill' ? 2 * g.s + 0.75 : g.s + counterOf(g.s), x0 = 3 + h + d, y1 = 21 - h - d;
+      const d = ctx?.variant === 'fill' ? Math.min(1.5 * g.s + 0.5, 4) : g.s + counterOf(g.s), x0 = 3 + h + d, y1 = 21 - h - d;
       // the sharp corners are drawn out by what their rounding takes back
       const e = 1.6 * (1 / Math.sin(Math.PI / 8) - 1) * 0.85;
       return [
@@ -889,9 +890,14 @@ const SET = {
 };
 
 // Variants made by rule (kit.mjs) of the icons above.
+// The torch that is off, fill: its flat front lies along the far edge of the slash's clear band.
+// Where a thinner stroke or a style narrows the band, the front draws back as much, so no thin
+// line of it shows past the band.
+const UNLIT = { ...SET.flashlight, draw: (g, ctx) => SET.flashlight.draw(ctx?.variant === 'fill' ? { ...g, back: 1.2 * Math.max(0, 2.75 - g.h - g.g) } : g, ctx) };
+
 export default {
   ...SET,
 
-  'flashlight-off': off({ ...offFill(slash(SET.flashlight, { label: '手电筒关闭' })), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块', stub: '斜线切过灯头的上角，留下的一角是灯头外形的一部分，只在 1.5 时略小于阈值' } }, 'flashlight', { t: 'keys', on: ['rays'], a: [0.1], ms: 260 }),
+  'flashlight-off': off({ ...offFill(slash(UNLIT, { label: '手电筒关闭' })), allow: { sliver: '斜线的间隙以 45° 切过外形，切口两侧是斜角，与线性变体的斜线一致；不是夹出来的碎块', stub: '斜线切过灯头的上角，留下的一角是灯头外形的一部分，只在 1.5 时略小于阈值' } }, 'flashlight', { t: 'keys', on: ['rays'], a: [0.1], ms: 260 }),
   //VAR
 };

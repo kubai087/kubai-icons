@@ -255,7 +255,7 @@ const SET = {
       return [
         line(`M${n(2 + h)} ${n(top + 3)}A3 3 0 0 1 ${n(5 + h)} ${n(top)}H${n(22 - h)}`, { n: 'bar', role: P }),
         line(g.seg(8, top, 8, foot), { n: 'leg1', role: P }),
-        line(`M16 ${n(top)}V${n(foot - 3)}A3 3 0 0 0 19 ${n(foot)}H${n(22 - h)}`, { n: 'leg2', role: P })
+        line(g.bent([[16, top], [16, foot, g.arcOf(3)], [22 - h, foot]]), { n: 'leg2', role: P })
       ];
     },
     // 书写: the strokes are written in order

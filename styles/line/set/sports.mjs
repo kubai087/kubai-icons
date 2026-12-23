@@ -151,7 +151,8 @@ const set = {
       const { h } = g, R = 8, cx = 9, cy = 13, r = R - h, T = cy - r, B = 12 - h, X = 23 - h, c = Math.max(2.25 - h, 0.5);
       const xi = cx + Math.sqrt(r * r - (B - cy) ** 2);
       return [
-        shell(`M${cx} ${n(T)}H${n(X - c)}A${n(c)} ${n(c)} 0 0 1 ${n(X)} ${n(T + c)}V${n(B - c)}A${n(c)} ${n(c)} 0 0 1 ${n(X - c)} ${n(B)}H${n(xi)}A${n(r)} ${n(r)} 0 1 1 ${cx} ${n(T)}Z`, { n: 'body', role: P }),
+        // the mouthpiece is a bent line with two corners; the chamber's arc closes the form
+        shell(g.bent([[cx, T], [X, T, g.arcOf(g.round(c))], [X, B, g.arcOf(g.round(c))], [xi, B]]) + `A${n(r)} ${n(r)} 0 1 1 ${cx} ${n(T)}Z`, { n: 'body', role: P }),
         shell(g.ring(cx, cy, 3.5), { n: 'pea', role: D, on: 'body' }),
         line(g.span(15, 1.25, 16, 3.25) + g.span(19, 1, 19, 3.25) + g.span(23, 1.25, 22, 3.25), { n: 'sound', role: S, ghost: true })
       ];

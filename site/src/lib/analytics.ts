@@ -45,6 +45,7 @@ export type EventName =
   | "filter_category"
   | "switch_style"
   | "install_copy"
+  | "shape_copy"
   | "request_icon"
   | "icon_submit"
   | "feedback_open"
