@@ -64,10 +64,9 @@ Changes to the Go packages come as pull requests from forks, like any other, and
 
 ### The Rust package
 
-`packages/rust` draws the line and two-tone icons and their motion as SVG strings for any Rust renderer. Its runtime is ported from `packages/go/flat`, so a change to either motion there needs the same change here. Its icon data is packed from the MyGo package's, so generate that first. The tests compare every frame with the recorded web motion, and the line icons' stroke widths and colours, as the Go tests do:
+`packages/rust` draws the line and two-tone icons and their motion as SVG strings for any Rust renderer. Its runtime is ported from `packages/go/flat`, so a change to either motion there needs the same change here. Its icon data comes from `packages/go/flat.mjs`, which the Go packages share. The tests compare every frame with the recorded web motion, and the line icons' stroke widths and colours, as the Go tests do:
 
 ```bash
-node packages/go/generate.mjs --target mygo
 node packages/rust/generate.mjs
 (cd packages/rust && cargo test)                   # with KUBAI_MOTION_REFERENCE set as above
 ```

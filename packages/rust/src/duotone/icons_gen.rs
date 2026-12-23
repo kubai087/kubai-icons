@@ -835,7 +835,7 @@ pub fn abacus() -> &'static Icon {
 
 /// The accessibility icon.
 pub fn accessibility() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vZLBboMwDIZfxfIZAkkaYKwgetuhe4E1PaDBgDWDClh3QLz7FIbaZmNXFMmK/cu/P8U5DNhdCgxxW0CW9qmtIompUhLj+4qr83Pal5BFEp8pBDsffHCB6iPMFIIXifBWKd2ZqKooe4lOvHUKw5Oanh7xBXDiix0lTMAUfgwf9HVRufbcD6zq09I4JjEZ2Hg/MgCPiKcNEbfuuqlzidD1bXPKr25zbn9VWV9q9KllLqqqzl/TcySxbT7rzBTem6q+KUk2sEdOxPgXj2s8voBH6ap8/B++jbmtiW0fTLvZC70GytaidEyQCYG609dYk0E/kFPEaOFHc8k7DAdkOrQYctfCBsNDYHlEHEcL+SzYv5RxPH4D"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vZExb4MwEIX/inUzEGzHhdI0SrYO7dqhIQMqFNy4dgRuOiD/99oUJbila4Q4+d3Tvfuk2/XQnWrIYFWjstBFKO5zKITIYT3txE4fC92g0qonjNJtghIUI+w+5kuUvuSA3rhwkxvB60bnsFivFrWXif3MmyhhiNqyxRFhaCg/gbfuOeucZ6YLuTzMrSPW6omZrkxtAHtYRuwyLZWsrOp0qw7VOW3U4RcvdePQh5GxKbisXoujbbfqU5a+8a64vDibsid3NGLmLx51eHQGD+Or8tF/+Jb+tQa2Z3eZR+aOgIltDRLHw5HItZhHVPtDAB/qVHWQ9UBcaSGjcQAKsl0aWN69CYCORvjLMWb/DQ=="));
     &ICON
 }
 
@@ -853,7 +853,7 @@ pub fn activity() -> &'static Icon {
 
 /// The adult-content icon.
 pub fn adult_content() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xZFBb4MwDIX/iuUzDRgRSGlB9L5dd2jTAxoMsmZQFdYeEP998rSWovW8KXKk9+w8fVZ2A3bnCmNcV1Dkfb6wicbcWo3pveOxPuZ9DUWi8ZlAbSKIwAPiI+cS1FYjvBnLLzNrqrrX6KZrt5plksZsoPE+NxASQuHLJykiCfKFaApq2qbUCF1/ag8lB5vmcNOLiyn6mkOFnExrmvI1PyYaT+1nU8wb761ppk5WDLSKRBSq8Tepz6T+jFQJxajBhkQAXD+7kwgf+dfx7R/u469ICRUseaF78FDC8hswBK4buHrkX8f/C5x/wq1SdPCjPZcdxgMSXxeMd55DDu1HB/3J8dgZx/0X"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vVDBboJAEP2VyZxxZQgLK1qj9/baA+KBFApbt4sRqgfCv3enqSKp52Yzm7w3b17ezK7H9lxhgqsKirzLZ+Ypw9yYDNf3jM/4mHc1FA69EKhtDDH4QPzkFIJKM4R3bXhyY3RVdxnO16t5NfEk1+xpuPcNhYRIBPJZiliCfCUajWxjS4fa7tQcSjbW9nDDs4suuppNhRxJo235lh8dfWq+bDFtfDTajp1N0dMyFnGkhr9JA04aTJIqoThquCURAtfv7iSiR/xVnrpBJ1j8CCLgug2qR/xVnv7jIYIlubzh4noJV+jhZ3MuW0x6JP4umOx8jzzaDx4GI+MzMwz7bw=="));
     &ICON
 }
 
@@ -913,7 +913,7 @@ pub fn ambulance() -> &'static Icon {
 
 /// The american-football icon.
 pub fn american_football() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("zVLLboMwEPyV1Z4aCRyWp6EhSu70BxrnYAVCaByIgKatEP9e4aKStL03B492Z7zr0cibDptLjhEucmhrWTb7qj7FAnWtZJs9cOAzaHZSZQ/ELO7MYNJMDiafCVwuckhlK00VC5RK/WCsoT/L9gBpLPDJZuS4QDbjDq1D5tgcvtACC2gUQN9aE7M90DCKDuO+Dw4jP/xjVvPjpV+z1+8+C4R9oQZ3K1Xkh1bgfLmY5ze+SeCqo/7au89cK4SQeSElGkEz07ayKjOB0LR1dcyG7UV5/O7NtyJtD8NmRp470aoos508xwLr6rVMb4WXqignZZV29Eg2syzq57fOLM8DzigIkoBx24GQha53B84CRuSDxoQzzl3QeAfOdFqgk0t0WqCT+zdnw/8bDxp4qi5Zg1GHNEDzjtHGJIO2BjYfU11htOEG3/Z9v/0E"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("bVDbboJAEP2VyT5JAivDdbDW6Dv+QMWHjSBSVzBAbRvCv3fZkqJtQ/Zk5lyyZ9l1rLnlbMGWObS1KJtjVV+eE6ZnKdpsRkAGNAchsxlym1wDJs0isMhI2EqlU9EKS6qokPIXYw/7VbQnSNW2dTi6HqDDycVNxF2H4Btt9eEogHZtkDs+aBhFl1MQgMsxiP7Jan40/cne3/uSMDgWcmi3lkV+ahM2Xy3n+UNvVGKH/X33gHt2pK70I4w1gmYUb/s+EMcwjENOjqs8kedvQ44YgMaYOJEHGrfaCToVayfo1NSqrMpMbU1bV+dsaFmU55/dei/S9jQ05Oh7Ey2LMjuIqxLq6q1MH4XXqignZZ12+KT+hW1jP758PMxkl+qWNWzRMRyg+WCLnYUm7k3WfE5zpUYyad/3/f4L"));
     &ICON
 }
 
@@ -925,7 +925,7 @@ pub fn anchor() -> &'static Icon {
 
 /// The angry icon.
 pub fn angry() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xZL/ToMwEMdf5XJ/Q2nZbp0IBP/XF3DdH40g1HVlGThNCO9uqnFYH0DTXNq7Sz/53o/dhMOlxQzzFmo96tgWCrW1CqtJWzuXP+NcYZmf9NhBXSh8ELC9kyCBg/CHQhe2jwrh2Vj/s7Km7UaFSZknbcAUIXPNJAGxlO4lbNhK0sJwvWsUwjCe+0PjmcYdrn78Zuqx8zyW0hK1xjVP+lQoPPevrg4TL71xS6aqfcG3xPhKzElQp2d+ibr5Z1G/mpeGzSNGIAQjnTICb/xzGAT8rwVLtqX1t+CkLTHCY39pBswmv13+esdsF3O2ibxdH3w/zxEeB8wk5/P+Aw=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vVHbTsMwDP0Vy89rlnTLUkqpyjv7AdY9RKS0YSGd1jKQqv47DhMrFe9TZNnn+Hbk7AbszjWmmNVgdK8j91Cidq7EYiA35n95XmKeHXXfgCG0FZA8KlDAQYQn5xCS5xLh1brQWThbN32Jyzxb1rOZYj5zzZQEyWL5pGDDVkpuhSB0oe4u1DTWt74i1PWn9lCFNdYfrjj6tKZvwgrqnVhnffWij8Sf2g9v5om31vopU5hwg3vJ+EqM/6XHc+mSSSCxUscUBOM/pyB/a8GKJXL9K5gMF/jenqsO0yH8bXBfmO4izjaLYNeA78eRaqlQcT7uvwE="));
     &ICON
 }
 
@@ -979,13 +979,13 @@ pub fn armchair() -> &'static Icon {
 
 /// The arrow-left-right icon.
 pub fn arrow_left_right() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xZDBboMwEER/ZbVnMKxbY0IDonf6A41zQIUCjWuiQNNKiH+vTJUCVc6pLFmaWe3s6O0G7M4VRritoMj73NWxwlxrhcnS8a0+5n0NRazwiSB8lCDBB7JPrCWEzwrhtdF2M9VNVfcKvWTrVatMUpgONC5zBQQZEQTzumlNqRC6/tQeShvXmMOvdj+boq9tFONidnVjypf8GCs8tR+mWA/e2sbMk7QY6GHDxF0wessiGyYF3DMppjrZJOXPkf8o9occt+T4ihwRkJ8JIP+WFfk1dgHjAkLLztbJJkl0Y3h8Dc+rEnTwvT2XHUYDkv2+MNr5TArH348O8ovlXrxx3H8D"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vY7BboMwDIZfxfIZaMwWoKyrulsP8AIrPUQNg6xZqArrJiHefUm3ro12n6JY+n7L9rcZsT81mOOiASkGEerHCoXWFS5vE+b4IIYWpKWSIHtKIQUG5B73EbLnCuFFaTe50qpphwpny8Ws8XaSbY403e7lkKyJynmUcri3pSCCpDhjGsX8utV0prbUD8duX7sryux/OfxQcmjdhe+Zn1QrU+/EwebH7t1Iv/HaKXPtrORID/OI3yXTX+/Yeceet9UktuZlYg9C5sS5DYozEv2zeeyb248BvnWnusd8RHLlE/MNs5oB204BxpcovGTTtP0C"));
     &ICON
 }
 
 /// The arrow-up-down icon.
 pub fn arrow_up_down() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xZBRT4MwFIX/ys19HqW3WmA4CL7jH3DdAxGEulqWgTOG8N9N1QmYPbs0aXLOzT335NsO2J1qjHFTQ1n0hWcShYUxCtO5w50+FH0DZaLwgSC6DyEEDuSeXEqIHhXCszZuMzO6bnqFfrrx60UmKcwGGue5ARDlAchp3ba2Ughdf2z3lYvTdv+rvXdd9o2LYkJOrtG2eioOicJj+2bL5eCl1XaaZOVAd2smb4LRnxe5ZaGEgAnp2uQhE9/qSr3+gBMOnFiAIw4yJw5E/1lRXEIXOXRrFv70ycld+DKuVM3R8+sUV/janqoO4wHJfR8Ybz3OQrniu3GF4uydrXHcfQI="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vY7BboMwDIZfxfIZKM4WoKyrujtce1jpARUGWbNQlazThPLuS7p1bbT7FCXK/1m2v82E46nDHBcdNLWuQ/lYYS1lhctbErt8qHUPjU0lQfaUQgoxkDvcj5A9VwgvQrrOlRRdryucLRezzptJtjiRuZ2bANGal/dRyiGJGC8S4EVqP+d0HaoG1do06uOwb90Sofa/OfwQje7dgu+eHyqFanf1wfLj8K4av/A6CHWtrJqJHuYRv0vMX23mtJmnTTHwNVGZOe+5fQpLiApyBmfwn+rMV7cXA3wbTu2I+YTknk/MN2FsvYJ4awJkF3ZBxmy/AA=="));
     &ICON
 }
 
@@ -1039,7 +1039,7 @@ pub fn badge_percent() -> &'static Icon {
 
 /// The badge-plus icon.
 pub fn badge_plus() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVPBboMwDP2VyOc2JWEpgXVVdy8/QOmBDUbZGFQt6w6If1/MypKqyXmKEsl+eX624+x6OF9KiGBVkjzrsnn9lEJW1ymsTY+H9jHrDiRXVsypIPJZqBO3Rxgu3+IcLyYx+yUwygUZjyvF6pw4jAY+YR6Vgbi/9EC5GzSYSRzSJcKchlYt5gQNYhIvaSCwRItcONpWSLOS2Md0HFJL6jsxg6eaQoPAVbZqiRMzeCoIsalY34JMmgIbZZe0Q5o1le5Tjzsqt0KadW0/p9zRfSvyx5lmwKpyHQErpmnTODpqHafRgWlekgJ5q2r8T5u6Kg9dCov1alHe/DSmwJ4N5m+Tih6IrcQH5EIHadqmUNa5O7UfBQZ9yfJSe+bfVd4dMCQV2llXTfGaHZX71H41+S3w3laNRjZ5zx7DYWHmgpkQuR0zIfI/csF+qQ0z+GwvxRmiHhgeJ4hCbwYtRDs5k/thGPY/"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("dVNNb4MwDP0rkc+tS8JSPtZV3W0XrjtQemCDUTYGVcu6A+K/L2GwUM0RSoT98vxix953cLkWEMKmYFnapsvqIYG0qhLYzj2Otk9pe2SZsiKBkvmPUu16OYzrzyWcw8E44r8EjkKyYRsppHPicPRcxh30Pfn/0B0KOzhjxlGAaw0LDEgtbgVnxDhaoyd1ioRcMNgkZFhx5OrrWKTW6FqxGU8VBT3PlrYqiRWb8VQQRqmQb8EmTakLRUvSkGFNqbvoCEvmJGRYY/kFCkv1SeSPM/UAqTK2AIkZ2tSOllyHbrRghhcnwN7KSs/TriqLY5vAartZFTeTxhXY8X4+bb6ie/JZPZ+Qkf5l/tNgmHh1U+fKurTn5iPX8V/SrDCe5XeZtUcdHaVxVmWdv6Yn5T43X3V2C7w3ZW2QXdbx+6Afr6sWLOCzueYXCDvgejtDGDgLaCDc+wv/0Pf94Qc="));
     &ICON
 }
 
@@ -1099,7 +1099,7 @@ pub fn barcode() -> &'static Icon {
 
 /// The barn icon.
 pub fn barn() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VXfb9pADP5XrNvLKoGJ7+y7CwPUKa+ZNmnqy5o+MEhp1iwgoNukiv99OhJ+tKOilaa1k/pAbGyf/dn+cjm/VYsfE9VVvXF+uRj0RmUx+zRcXkEx7mfqumh/Hc6r9khnCjaus6pYLvqZulnk88+z4Sj/WJ0t8kwNerNwMJz7YJFFg0brOXEYxQQatbHgULQDwtgQ+FomHtmZjQ3jKG5iYxT2dY6UGLXRIBhbkxCjcAwWyTMQo3MMFg3r8Md7BxZF4oQELDpngQQcRlJLNi4lCclDABEaccFDGsXYkEFbD2SCSMg0xuBeBzJQhALEqaxFYtCyCXaNbHkdgM7obYZt4m2tUDulGkpCDbQNVCQyG/yotd00hiy06Rid9fUovmSqM+h1Npt5cH3mietjDBPySS0jcRA0j+ItMLrYgEcdm0Qw8hYCGBEHPoAFn/rQUSOIU14P6rFQ+ZVp/zPT5InrcxiDT2N04BOKkNmEbUUYEweFUEeuIRvRloNrtSZmo/p0rRCnIeMBunXq+20C4+Fy2C77mRqWZcCyZ4leqfU81ILLogwLOC2LydWyXt3kzmro/mq8E5D3hKQF6mcU4EG81g95mjP75Yrq+lAxnanTW70KtkCgdqgbeDwv377ZfRJP/sWdeRDqPbgmwDVH4JoDcLcvza5ONa3yTMFiOZ9e53sbaSztn8V4nZxQy85aFlU+Gs76mZpPb6rxXce3aVHtPKfjW/OOPLKJV519QPXr3XT+fIAOzJfDfPnIfPnkj4tN/v7N9gRWSEAtR1DLy2GFvDRWyAFWdCYD1VLfpz/yhereKh0ei1+qex6haYUfXbTUVHXPGaVFdLFqKfOIGH4wJvTfBMnxoNXq4jc="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VVLb9pAEP4rq+2lkWDxPsa7m1JE5StRK0W5NOTggkPcuDbCJK2E+O+d8QOS1BFBqvqQcrDn6Z1v9ptdX254eb/gp3w4T67L0XCWpctP8fqGpfP3U36b9r/Eq7w/U1PO2tBFnq5LDN6Vyep8Gc+Sj/lFmUz5aLikD+m7s1AYUEyJ0JnIisBL1JUOmRWgLJPCa8lcLSMnjNWtT/jAN7legHH1GhNp0KUYCB/qCA0wnoVCOsPQsNagoY0iwzmLBoCPJKBibchQQQxQS6PtBBVcnBKkFBosRaQSgEWpUIjINIkIRe2kcJWIWiAw20ygEpEWodHkV8KEpkoQFqG2K+wW3tWi2hNZQ4lkA62FKqTULX6hVNg2hvsp246FRYTVVnye8sFoOGiZeZY+fSR9uMGI0kW1DBA1aU6AC1GzXqOuvI5ABOghMIA5jsAyN3HUUSNwo0y1US+Fal4n7X+eNDiSPis8jooXOD0R9muwQ0eNe2zPUSMqsM2wodHOYKXWg9moblIpuFu0Yse4Der7bcHm8TruZ1g7zjLC8sATvI7W3xktdp1mRMA4Sxc365q6xSNq5FNqnAUGH7CUAla/A4KHuEjvijTfPCyX5rddxfBvN96oLflogPpUl+Z4lb19s/8lnvyJO7MT6hO4muDqA3B1B9zdoTmrz1ZTdl81L3I8r6xcr4rb5AE/jaf/PZ1XpZBl2HuzNE9m8RL9q+Iunz8OfC3SfB8Zzzf6ncTDo/22uzlDzZkDzZmTX24V+P3XyhGUAKGGA6jhX6UEOijBh/f4t+I+Kfnphit6lT/46WUgdI8eedXjBdoIuCfl1bbH9QtyzLM51H+TBIeTtturnw=="));
     &ICON
 }
 
@@ -1111,7 +1111,7 @@ pub fn basket() -> &'static Icon {
 
 /// The basketball icon.
 pub fn basketball() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("zVPfb8IgEP5XyO1lS/oD7LCNaxt9d9mSxZeJD9hiZWW0KdVlMf3fF+qcqdnLnmYIkLvjvu+7A5YHMPsCJhDnYmPSOFOyfubtFsk8YVBKd81NKdo1V8rNCAN0OrDQsjUJg50RzUvNM/GkF0YwSOPaptvsR4KiWYhChBGxgw5NFL0y8NPYP0GmsX8UUaCct9xVCQOuFIPpgSvVDfz4z0xoI5XNnCpZbNsjczHAJBaz6Ct0LbStrlG3N5dduBtyR4jMI0TomUJXWjBApm2qUlhKqcsf2/2QeY9NvBE9e5XUIuN1wqCpdjofBt4qqc+RaW778UADDwdh51/0YW6rvwYtgUfRyBvPxl5IUb/g/kKsnwTe/VX0a/SrSIz6wP+qtK/ze4ID79VeGJgc7I+w2ydMlsRxsRdSB3vUwauu61Zf"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("lVHBbsIwDP0VK7tsEg1Nu1LEOgS3XdAmTXAY5RDaULJmadUUpgn13xcXWNVplylKHDvPz8/O+kTMMSMTEqViZ6ZRomT5wus9yPQxJrl0ttzkot5ypZyExQSugKWWtbGQgxHVa8kT8ayXRsRkGpWYjtkLBuN5CCG4wHAFfRfGbzEZTqPhldJezyIySHnNHWU5bN2YzE7WNL24++9KsJMKM2dKZvv6XDnrcTLkzNoOHaTG7ip1e/N7Cnf92mNgKxaghCdrfBqAR0fzEQ0DaA+3lYFx5tP7BfP+RFiMd4F0WnWh7UjB1FWRC9Qudf7jO58ybUUy6gVdVEktEl7aeFUcdNp/eC+k7l5mKQ72IfCp64fNZSCXTQbkozgKQyYn/AQ0X2SyZgPHtZIHLrV70zTN5hs="));
     &ICON
 }
 
@@ -1201,13 +1201,13 @@ pub fn bell_off() -> &'static Icon {
 
 /// The bell-plus icon.
 pub fn bell_plus() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("5VPdb9owEP9XLPeFSCTYDkkdxlAqXqn2MLUPLX1wiRMyTILi0DEh/vf5IyyBlVV9qDZpQvh+d+fzfeR3j3soXzI4guOEp3IyXjO5AnnyeQ5XufvMhXA3YivdHZpDoH13RV5L5d1KXn3dsAX/UtxJrpw7ZXSJAj+O4Hue1EulEB275Hm2rBttMq74on5XCEhzIRS+StN0DgeT8YbVS6DrvL32Aj8CGHvExze+F0YE2BMBrH9DLyL+ZX83/KGTCCFkEg102xcHk+F/bTAZSFjNXG3D+sV2UKF3HajWSXCjmg2AOewMIg1f9fyK+W00QNZVueLnunssFXt0GLZmkRf8W5kXylOV2yKxs83emu8O/+/EG9jFzEBdsUKmZbVWlwwWrOY9CqgD5IIJ3sMeor4DWp9LgUsd3XaHFEwIa9HP64FWond1xunzGPRGxA45p1RTbSMvuKcsAJpJpmEl7rX14ZYY79QIRENAPN8PFQkV1Yg+NJphzToDpwqG4dBewMNjlEXqopVTKyMt7H1syWzeMXhmXjdwanPaK+QYaAvrfIxYaCq0XG3+5zv2p9Fg52O2MM6L1UlhnaIUpeM9OXTTWp6pHDgYzhpFjcZHtH2yKAveXez4mSUZf221fRqcrvaCbdrNvrzzcbInn6jOejhZJVNWswszW1aj/b3qOh8c9uG6fOESjvaQ6KOCowj1YQlHj7bMvhVPh8Ph6Sc="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("5VRLj9owEP4rlvdCJBJsh2QdSlFWXHpY1EO1HHbZg5c4IcUkKA5bKpT/Xj+gCXTpqodKlSqEZzwPz8zHNzwdoHzN4AiOE57KyXjD5BrkyccFXOfuCxfC3YqddPdoAYH2PRR5LZV3J3n1ZcuW/HPxILly7pXRJUr5flK+5Um9Uheic1c8z1b18TYZV3xZ/1EKSHMhlH6TpukCDibjLatXQPc5u/UCPwIYe8THd74XRgTYEwGsP0MvIv51fzf9sVMIIWQKDfTYV4HJ8L8GTAYSVjNX27B+sQUq9G4DNToJ7tSwATCHxSDS6puenzm/QANkXZVrfnl3T61ijw7D1izygn8t80J5qnJXJBbb7D189/h/J97ALmYG6ooVMi2rjQoyumA171FAHSCXTPAe9hD1HdD6XApc6uixO6RgQliLfl4DWonezQWnL3PQOxl75JxTTY2NvGBOWQA0k8zASsy19XFGjHdqBKIhIJ7vh4qEimpEH1q7x5p1Rp0qNQyHNgAPT1lWU4FWTq2MtLDx2JLZvGP0e/O6Uae2pg0hp0TbWOfHiIWmQsvV4/dyx34HDXb+zhbGebE+a6zTlKJ0fCBNt6zlmaqBg+FcYeIjOjOXIwM/WVv7flEWvLvl8QtLMv7Wnvs0ON/zJdu2a379DyBODuQD1VWbc3xhH27KVy7h6ACJPio4ilAflnD0ZLvtW/HcNM3zDw=="));
     &ICON
 }
 
 /// The bell-ring icon.
 pub fn bell_ring() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VNNb5tAEP0ro80lkWC9swvrxQXkiKujHqrkEOMDtTGmJhABSVtZ/u/VshBI0lbtqZceGL2dj93HvJn1iTTPGVkQf5fum9B/SJoj5LsgJsfc/pwWhV3nZWZnGBPQsdsyb5sgJk9NWn96TLbpx/K2SWMC34KY2Dwm8H0AX/NdewhiwllM4JDm2aHtT6Ffp9v2r0pgnxdFEJOL/X4fk1noZ7BL2sTWPozJ8oTn0H9M2gNo7jeSzl0QdO5eI+UudIYBAoKn4U8jLzX3N7ILcSqFFw3Y4Q7IziLXLqmjBq88KiQaHHnUncs+x9NX9rUDlsJbTXBksKDC0+TQQUAHFBXKA3RWcypReyJJlas9YPiY/AnP+0mPGNMda9q6OqZvz/bQY6TKkaO7yMv0S5WXQUzq6qncdU2eZaE/07KH/szMRwZtnZTNvqofgph0uEja9FKBuoJmmxTpJVKmxBWMMVuBra607BPRkqIwHn29Hqi6uLx4M3Nva5gWmr0SWlAXkFH3TiUOdUF/rNPTA3anA/c3vE+JesCUBE6VkEYSMQi1Qq7PGkYoKMpBMzHWDdhdvaBoQB460Nch9sLoco1X3SsdjMzbJoWPpQPNiZDLQm/AqET2f+x/M/bLvDy+9GrSJ677xF/1SQuj9LB48lqav+LD4HRe6DLGu8uqTKcrZd56v1JCua9Xaps8jhv1611b7k78g0u5mJ9nU6KI1GGOYfOOKQrKHW4I/yuqw1zOspBY5KF6ThuyOBGmTU0W67llS8uxbG6xjUUqslgri1N3c7YI/kEO1zkJWawZ5RZaxuLmfD5vfgA="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VNNb5tAEP0rq80lkWCzH7BeUtdyxNVWD1VySOIDtdeYmoAFJG1l+b93hoVAkrZq75XF8mbmzTKeN3N/pPVzSq/odGO39Wz6mNR7km0+PtB95n+xee5XWZH6qXigBGM3RdbUEH2qbfX5kKztp+KmthD8Dk5fAvjRg2/ZptmBITkYO5ulu6azZtPKrpt/SiHbLM8Bn2232wd6OZumZJM0iY8+qG1+FKfZ9JA0O4K1LzWbhETBcS2YDEl7cCLgFyH8ZeQl5w7SMSSZVlHc40AGQMETDHBpjDq8iJjSwuE4YuFEd5wIr+xyewxZixGOHVZMRVicCOCegBimDFweLCZMC/RAGSZED3H1OP6ozrtRjzjHjtVNVe7tW9vveyyYCfTgzrPCfi2zAiJV+VRs2iZfpvCg7PBy85GSpkqKeltWj8BscZ409twQc0HqdZLbc8G4URdkiPmG+OYCZR+JluS58+D1OFBVfn72Zube5nAUmr8SWjFoAGfhrUkCgPjwVs+I8FsM3C1lR4k7wI0mkhmlnSSqF2oBjZw4GEN/he41U0Nej4Hco7hHEYjT5QnRCYPpiBftV1oYu287ihxS+zJHQs5z3IBBifT/2P9h7OdZsX/p1ahPEvskX/UJhTE4LJG+1u5fyX5wWi9pGUsQKeCBM94RoRgZSMcfqijKwo6Xz1X1fvmUCV8v3zo5DLv3+62cb47yQ8ikmpxGYwEP9ehj+WxrenWkHI+KXt1PPF97gedLj688WoLHeDBoq5NHxV9wJHIS8HAmPeG5U6xOp9PqJw=="));
     &ICON
 }
 
@@ -1291,7 +1291,7 @@ pub fn book() -> &'static Icon {
 
 /// The bookmark-plus icon.
 pub fn bookmark_plus() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("zVNLb5tAEP4rq82llcyaGbM2dl3LEVeqHqpcEudAzMMUDBbgNJXFf+8MD4HbtGqlSq0wu/P8Zubz8HCR5XMkV3LtB2G5WR+9MhGx/34nk9h4yvPk6BWJcUrPpfFi7qRg/10WVyVFnMug+HTy9sHH7K4MyPlCRgNJ+NoLX2K/OpCCnHsI4uhQddpmXQT76o9SRBinKck3YRju5HSzPnnVQXCvHxYC8NYSljAF8KOvdXbfjwBM02wApjzOr4eG/3hopYWt9C1P2M65/MHSxbw2/N9ib9puTiR8r/IMjvDSlGcdWcxW5wTmsEjf3LyyX285amgLhaXmDoqZArAEClSw4FPbcwF8OrPGAhTHESC0Io8LpiLFAVA2R1L3ykabhZmyOK7JZcg23eoq0I8KuiyBsjiAMxnC4tQGo0Ow+HJ6YC36WiQ1xbXbtKKdrjMtulZ133+LgD0w9rWwKT6ie5vyNrSER+07IhZ+h1j4jti5WuiWJxxu2hK3cVyvyzbOkp8Vp83dXrAeQwMv4UK7dNOIqAegLM/4cymrIk8CBn7y/GiwGP0nQP/OYEzjLNh7JzIX+Tnzrx2f8zgbPFv/gu+W9dVi282g6BLJPCn+i2463uREHvPnoJSri0Q+CrlamhOZy9UDwATwsa7rx28="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("zVNLb5tAEP4rq82llcyaGbM2dl3LEZceHPVQpYfGORDzMAWDBThNZfHfM8ND4CapWqmHCljm+c18w3B3lsVjKBdy6flBsVoe3CIWkfdxK+PIeMiy+ODmsXFMToXxZG6lYP9tGpUFRZwKP/9ydHf+5/S28Mn5REYDSfjZCT8ir9yTgpy796NwX7baapn7u/KvUkQQJQnJV0EQbOV4tTy65V5wrzczAXhtCUuYAvjSlzq7vw0ATNOsAcZM5/ek4T8mrbSwlb5mhg3P+QtLG/Ma+X81vXGzOaHw3NI1OMJNEuY6sJiNzgk8wzx5d/XKfr3nqL4tFJaaOigmCsASKFDBjE9tTwXw6UxqC1AcR4DQijwbMBUpDoCyOZK6VzbaLEyUxXF1LkM26VZbgW4quGEJlMUBnMkQFqfWGC2CxS+nA9aiq0VSXVxv6la003amRduq7vpvELADxq4W1sUH414nvA3NwMPmGQwW/mSw8Mtgp2qmmzlh/6Yt2dSOy3VZR2n8VnHa3PUZqyE08BLO9Ffih/rGrgvhJyKJusdMs5T/nKLMs9jnGg+uF/YWo/sb6EP1xiRK/Z17JHOenVLv0vE9i9Les/bO+GFe9U3LkTxkj34hF2eJfORyMTdHMpOLO4AR4H1VVffP"));
     &ICON
 }
 
@@ -1309,7 +1309,7 @@ pub fn bot() -> &'static Icon {
 
 /// The bottle icon.
 pub fn bottle() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VRNb9swDP0rhHbZAIcRJdMfWRIU8NXDBgy9NM7BS9zUq+cEsbsPFPnvAyXHTYaet8su1DMpPlKPllbPqvu+UzM131b33XK+aerDp7J/gHq7KNRjPfmy7/ummmxMoeAcvG3rvlsU6qmrjp8P5ab62N52VaGW84OkSuYHDSnGnFM0rmSQc+2Wu0JNl/PpmW85n/rqO9iWfTlpFoUqm0YILzy6UDfP+nRZhJHBoOHMA80xCCLkJALGOLVAaFKbRaiTCAgiZI7dGjNQnqJhoCzFMLRAkGJKIRCQRqPjIZX0yOigLzNAw/mIsgE5Lg8dnSezYjNfwSKDr+mRYQG5a8oiZ75Lifm+BfnTeBYeyXmseJbirlBwXzci2E3dPnqhd1dC0vWkLKTImYUEiVIInfU6xvmLjdC6uux680iPKodiB5VDt1t2CYpRopwn6L4HrUN3bjmBoEEiT+Kk89wD5LPeEVovdzwsGREmCUEMdO6f3HFyskCUiTVo2cXJIlv3G5ooAQplEQLndE24jQwpEOeCMsZIhskQYhiFAizG1pyTR86xjFS9nEBT7x7612Zg/M8tN2Aio5DbdGzevrm8ce/+z+lvzenypvwxqdK9O+X1wyOPQyzFDcb8wtPu26pQ0PXH/WN1Mf/BM/lRb92otc8avE3dVpvysCjUcf/Ubq8DX/d1+xK52T6X+r05TS+bSd0DFXOeujfgXzU0aKcC9W3/verU7FlpMb/UbDXRyMFEqni7PgWqdNFj1fWylmqmxalmKwoo0Ovg9cRAdT/FL5toHai9mq2SQF6+9el0Wv8G"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VRLb9swDP4rgnbZAFvVw/Ijy4IAvrrYgKE7rMnBi93Ui2cHsdttCPzfR0qy4ww999QL+YmkyE+kpPsz7Z73dEGXRfnQrZa7ujp+yftHUhWfNvRQ+T/avq9Lfyc3lIzOu6bqO3A/deXp6zHflZ+bu67c0NXyiFtx5y0nCYt0JsJJC8l0xo36vqE3q+XNmA+grb4nRd7nfg0J8rrGhDML39D1mQ/zIpppIpnUqQVcRwSRYDoOAUWJAiwTlYaMg0WQkGmIQR1BWJbAXiLShAUBRALTRASgBWeSR24rLMaMBtoyDko42YhSh0wuC006m0yhTG0FBU5b0yIgASAzpACkliX6LG9E9jQ2i56S66ni2ApoLXmoamzYumoOttH7q0aK60kpYKBTRWImREICI20fo+wiQ6ZMXW24WcSnLgcoXZcDE41RiCKGXp3FzKxdrwNzbjwBItcim8S0zuZ2UI/9Bg623ZFTqRAsjgXQFSN/YY6TgRIiRSmZ0sYvoI3KXEMZxkQEqDCBMRoSJhCIgcgQwYFDHKYGakEYIFAsUnLcPOWcymDV+QTqav/YvzQDaS83vgAfR4Gv6VS/fzd/cR/e5vRac5q/lP8mlZt/J7/+ePBziPQ3CeI2Mf+DW11yNm0DXyLp+lN7KGd3wVn831Vhxs7tLmetq6bc5Uewn9qnprh2/Gyr5uJZF8DqoxwutKlHf7XPZUcXZ8pR/KWLex8m4PlYxcrt4MGZ0Hsqux51ThccjRAsPOHxrffyRo92f9COQQJWLSxiDz+d7TAM238="));
     &ICON
 }
 
@@ -1471,7 +1471,7 @@ pub fn calendar_days() -> &'static Icon {
 
 /// The calendar-plus icon.
 pub fn calendar_plus() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VTBcpswEP0VjXJJZoKCJATCdT2e4epMD51cGudAjYypCXgAp+14/O/dlcCQTHroodNLD9K+lVZPj10tjyfavuR0RueZ2baL+XPa7kmRfVzTfeFt0tJUWdp4h/LYejlfU4L7D1XRtRBxbE3z+ZBuzKfqoTWw+QMWPQHg5wC+F1m3A0f44OxMke+63lvMG7Pp/ugI2RZlCfhqu92u6d1inpMs7VIP1zgyHtJuR1D7fcB0pIhgoVDJgIUminEFECzMKzsniukA10LGRR82QDi9cjhgMlLJgCNkwFPKMinLpBLHjgF4oQ0bIJz+ch9PRMWjKO73qgCgLGcSME4Y56OyC0ZpveO0XZzIEjl1lko5RpX0FykSjwLjicBJhn0f8912Tb03b31vqBCHW8JxuSwq860uKthp6mOV2RLd5TDw0YBxLywnXZNW7bZuniHS4jLtzLUm+oa0+OSuOfO1vCHjnqeJp2+wxJOSp2XpVpAen2NTXl+982rfnvNfPxVBdGKrH0iCBYvDAPIbScRCikSyAFYkwyyFEIMohAF2FTuLyZcqsltcMCVDByUToe5peNBzA3CXAdArmGIkCEjPgchR9MedSYbFaSBez4NVaE3i5HHUGrh73Gf0BGLgFQMDVn9a9WWJzTaWLf/fYX+tw5ZFtb9kepJl+AMuT+I8zbQmEdRNr6y2MBYjSVVXZtqmy69plpv3GlVq9bpRN+lh7NPfd/AyO4kPmklfn++mmhSLhYRPC7n9dj+KnPPvtA0vFga9pc/1i2np7EQFTg2dxf4trensUd9anU/n8/npFw=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VTBjpswEP0Vy3tJpMWLbQwmTaNIXHpI1EO1PXSzBxocQkMgAnbbKsq/7wyGwK62hx566wHP83j85mXGk4czrZ9TOqPzxOzqxfwY1weSJR839JA52zg3RRJXzil/qp2UbyjB8/sia2qIeKpN9eUUb83n4r42cPgLnI4A8LsHP7Ok2cNGuLDZmyzdN91uMa/MtvmrK2SX5Tngm91ut6F3i3lKkriJHfRxZDzFzZ6g9rXHdKCIYL5QUY+FJopxBRAsrKt2jRTTHvp8xkUX1kO4vbLYYzJQUY8DZMBbqmVSLZOKLDsGYMI2rIdw+9s6HIkKB1Hc7VQBQFnWRGCsMM4HZVeM0rqN1XbdBC2RVddSKcuooi6RIuEgMBwJHFXYdbHedVOVB/N27/Qd4pDFH9x5VpgfZVbASVU+FUnborsUPnw0YOwLS0lTxUW9K6sjRLY4jxsz0URPSY1PbsKZq+WUDGeOJo6eYotHLY/z3HqQHp9jlU9u3nm1b++5r5+KIDpqu+9Jgg0LfQ/qG0jEQopIMg88kmGVfIhB5MMHdhVai8WXKmiPuGBK+hZKJnzd0XCv4wZgkwHQK1hCJPBIx4HIUnTXrYl65zgQ03Nv5bcmsvI4avVsHvszOgLR84qeAbs/7voyx2Eb2pb+n7B/NmHLrDhcKz2qMvwDLs/iMq60JgH0TX+F/H4o1oqFQgKrz9UnyOcGwcBalIUZz+3ye5yk5r3JlVq9ntxtfBoG988jvUzO4oNm0tWX0TOBj97SY/lsajo7U4FLRWehe0tLOnvQt63cx8vl8vgC"));
     &ICON
 }
 
@@ -1483,7 +1483,7 @@ pub fn calendar_range() -> &'static Icon {
 
 /// The calendar-x icon.
 pub fn calendar_x() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VRNj5swEP0rlveSSIuDbQwmTaNIXLPqodpLN3ugwSE0BCJgt1tF+e+dwRDYqD30UPXSA57n8fj5ZT7ydKb1a0rndJGYXb1cHOP6QLLk44YeMmcb56ZI4sp5c1K+oQQPH4usqeH4pTbV51O8NZ+Kx9rA4Rs4HQHgRw++Z0mzh41wYbM3Wbpvut1yUZlt80dXyC7Lc8B3u91uQ2fLRUqSuIkd9HFkPMXNnqDwB4/pQBHBfKGiHgtNFOMKIFhY1+0aKaY99PmMiy6sh3B7bbHHZKCiHgfIgLdUy6RaJhVZdgzAB9uwHsLtLw/hSFQ4iOJupwoAyrImAmOFcT4ou2KU1m2stusmaImsupZKWUYVdQ8pEg4Cw5HAUYZdF/NdN1V5MLd7p68Qh1f8wZ1nhflWZgWcVOVLkbQlmqXwYdOAse2VkqaKi3pXVkeIbHEeN2aiiZ6SGvttwpmr5ZQMZ44mjp5iiUclj/PcepAe27HKJ3e3LXt7yX3fJ4LoqC29JwlWK/Q9SG4gEQspIsk88EiGKfIhBpEPH9h1aC1mXqqgPeKCKelbKJnwdUfDvY4bgH0MgF7DEiKBRzoORJaiu25N1DvHgfg899Z+ayIrj6NWz75jf0ZHIHpe0TNg6cclX+U4aUPN0v/j9dfGa5UVh2umR1mGv7/VWVzGmfaZ1ApaJWQ+V6hPSD4QFWVhxnO6+honqfnVpALL+0ndxqdhUH8/wqvkLD6EjMvgMhvrsnr02ur717r6joWP3tNj+WpqOj9TgUtF56F7T0s6f9L3rezny+Xy/BM="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VRNj5swEP0rlveSSMGLbQwmTaNIXBP1UO1lN3ugwSE0BCJgt1tF+e+dwbCwUXvoobce8DyPPc8v85GnC61fUzqni8Ts6+XiFNdHkiWft/SYObs4N0USV86bk/ItJXj4UGRNDccvtam+nuOd+VI81AYO38DpCAA/e/AjS5oDbIQLm4PJ0kPT7ZaLyuyavwoh+yzPAd/t9/stvV8uUpLETeygjyPjOW4OBIVvPKYDRQTzhYp6LDRRjCuAYGFdt2ukmPbQ5zMuums9hOi1xR6TgYp6HCADRqmWSbVMKrLseAEfbK/1EKIfN+FIVDiI4m6nCgDKsiYCY4VxPih7xyit21ht75ugJbLqWiplGVXUPaRIOAgMRwJHGXZdzHfdVOXR3O6dvkIcXvEHd54V5nuZFXBSlS9F0pboPoUPmwaMba+UNFVc1PuyOsHNFudxYyaa6Cmpsd8mnLlaTslw5mji6CmWeFTyOM+tB+mxHat8cnfbsrdB7sc+EURHbek9SbBaoe9BcgOJWEgRSeaBRzJMkQ93EPnwgV2H1mLmpQraIy6Ykr6FkglfdzTc67gB2McA6DUsIRJ4pONAZCm6cGui3jm+iM9zb+23JrLyOGr17Dv2Z3QEoucVPQOWflzyVY6TNtQs/T9e/2y8VllxfM/0KMvw97e6iOs40z6TWkGrhMznCvUJyTd2o9f20DoH9qIszHh4V9/iJDW/G1+I/ji+u/g8TO+f53qVXMSnkHEZXEftAh+d0VP5amo6v1CBS0XnoTujJZ0/6Vkr+/l6vT7/Ag=="));
     &ICON
 }
 
@@ -1507,7 +1507,7 @@ pub fn camera_retro() -> &'static Icon {
 
 /// The camera icon.
 pub fn camera() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVNNj5swEP0rI+9lI4HjMTYfaYi24krVQ7WXxjlYCUloCKyA3W4V8d+rIZCPbS899YA9fjPz/IYZL0+seduxGZtvsm2zmB9tc4B8Ext2yN21PWa1dd/RMCDHc5m3TWzYa5PV317sOvtaPjeZYfAeG+ZKw+DXaPzMN+0+NkwKw2Cf5bt9O5wW8zpbt/+UAtu8KGLDHrbbrWHTxfzFtnsgkV98riH6jFwDfQIQEKK/YH3c9xsqIURPNaXCFvPpufwdtLUtm21VH2PDeruwbfYYQjiBZm2L7BG5CL0JXH1uCG44ocJ2sLGtdYnfFsUHpC/9KlxCkEjwua88kKC58hVIHngSFK2J1yMKVB+hQINKhy/R4HEd+qBB8jCIKNuLQNKa6B4hZh1qkBCATCOQScQV0hkFR4lnQ/s4ZCEOVIgDNyKo9LIkiNzTAShAybXnk+Fx6YeDWlRDCaiGmlBBkKKiZpB3yMcLwZB+3pIRvA2kNqJK/X5L1Mjqjfec/9ZAIEdeOTJIIrjp+FNBE3Xu+e6uM2jY0wk7wmgYaMDr4vHh9gFM7punuaQRkzygFgTjkKEg+0/8HH6rJS8PFyUf1FhBcqzobi+k4nrGtLeQ6ytZWZX0Bpu2rg7ZhXw4u+OrQo5aXeEiL7O1fYkNq6vXcnPv+FHl5dXztDlZ8Uly31fd3dtDj9MkSp2i6uXJ/6dq/JHT3YI57Fi9ZQ2bnRjS0rDZUvBQOsjRwZXDKjZbhk606hxmBUXUWdPSbtlMEMhmS3TQEauu61a/AQ=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("lVNLb9swDP4rgnpJAFuVZMmPLAsy+Jpih6E7rMlBiJXEi2MHttt1CPzfR/qROEUvgyGK/Eh9Ik3q5UKrtz2d0Xlid9VifjLVkaTJ1zU9pu7WnGxp3HexpgQdz3laV+B6rWz542y29nv+XFlwvgPoSlD+DsqfNKkPYEgOxsGm+0PdW4t5abf1fx0huzTLQH/Y7XZr+riYn019IJjkk880ib4JkLg4EfBFn2Bt3K8RFee8pXrEwmDryt+TujR5tSvKEwS1emZqOwlJOCXV1mR2IhgPvSm5+dyQuOEUC9uTxNTGRX6TZR+QtvRb4pIEsYS0fOURSTRTviKSBZ4kCmXstQh8bYQimqhVv2JNPKZDHzDJwiDC014EOshYtwgy6xD8JCByBXYcMSXQFpwJKTpF+6I/JURPBUrHDYpaXQUEME8HkIeQTHs+Kh6TfthnK1RfAihdTaAEKxDQDPT258WVoD/ebfEAjgOxjUKt/HaL1cDqDfd0f6snkAOvHBgkEow6vsxworqe7+86A+O9vIgGMRwGHPAymzyMH8D0vnmaSRwxyABbEAxDBr80+Azvwse5pPnxmsmHbAzHdAxvxhdicS3jTxjpJ6gZR0Bq+MEtLvWNOy9yfJJVXRZHe72rt93hkQkmtLrBWZrbrTmDoyxe8+Te8btI85tnmUByXyTzfdWMKoBFHXoq3mxFZxcqUID2wlkoHbjNERuHFgCETrRpHCgTI0pb1bgbOuMIgh8iHb5pmmbzDw=="));
     &ICON
 }
 
@@ -1705,7 +1705,7 @@ pub fn chef_hat() -> &'static Icon {
 
 /// The cherry icon.
 pub fn cherry() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("zZNNb6MwEIb/ijW9JBIfNgmtSwFl71vtYdVL4xwsMOCNYyLb7W4V8d9XJu1Cq82htx4w9gxjv37eYXsC+9xCBnktGlvmB273SNYFg70Mq04Y8xK2hAHyiQctnS0YPFlhfh55JX7oBysYoD8FgzBhgF7eJr9l7bqCQYIZoE7ItnOvqzI3onKfKkGNVKpgcNU0DYO4zFtUc8dDHyN+xyN3HfKi7xNESJSk35LoJkXjgBFBBN1E6YXMa8XjPb34CVlfSPwreZyJxNhLts70e/FxHb5dkkR0fT2FldTiVy91wcD0T7oebxm3ZR577mUen91pkTNc26Y3h4LBOFfciQVFdIlsxZVYkAjT1RJNuZCikC49pRk1rhSDzYkrNfi4P8T7atTiau77xzL8Hvbak7iN0u+3UXLmMmHQvRZzDBup9//DsKLpewwVP04ULvPZ1F79HUkjkq6GeC5rdOTL6BpdbL92z26U/9umpjs/EMChfxYWspNvGP8ykG2vgzANkgDvAugh23rGgd9/NwwBHCxkFONh9xc="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("zZJNb+IwEIb/iuVeQEpSO5DWUBax96I9rHpp4WAlTuJiHGS77VYo/31n0tIAKoe9rSJnPl6PP57x057614pO6axQpZ/PttJviC5+rOhGx3mtnHuPK76iBIUHq4MH6cUr93snc/XLPngF4h9Ixik47wfnTRehhiBlENRKV3X4jOYzp/LwTyWk1MaAf1WW5Ypez2cVKWSQMeY4rriToSZ46GVKOE/S7Gea3Gak+zHC4btNsgvKZ8XjUlycwscXhK+Sx6NDMoZH9sE1G3Uex4dL8kSMb/q00VY9N9qC4poXW3S3vK5gIHcwH92pSHDS+rJxW5jZ+UYGNRBEDInPpVEDnjAxGpJeiwWJxRApHVGTxqzoYg+mxTxugn11ZnB13PfzMnYKe4wkJkl2PwEEHZdlR+M016OxjVXHaBbabr5DMxLZKZpc7noyl5ktCrzRHc8Sno3aA8Hq/34vC4MvvW/4x6AR3TavytPpHpuFxtHp000UZ1EasXVEGwiRcYTrr9sWCmC2YKxd/wU="));
     &ICON
 }
 
@@ -1729,25 +1729,25 @@ pub fn circle_alert() -> &'static Icon {
 
 /// The circle-arrow-down icon.
 pub fn circle_arrow_down() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xZBBasMwEEWvMsw6kT0mQsKNjbNPL9AoC1G5shpVDrGTUozuXtRFbJ+gDAz8/5nHZ04TDg+LJe4tGD3qra8Uau8V1ksnT/qqxw5MpfCVQB4ECMiB0vC1BPmmED6cT5eNd7YbFWb1PrMrJilsJopLroQdE/wogYgVfIaEPrQKYRhv/aVNUBcuT739dmbsEpDx2fQutO/6Wim89fdg1sFn78KcNGaiF9qxQsiYLetwVnCQ7FnoSDkTf84/VUsfzGyNG/zqH+2A5YSU1g+WJ9rk5xjj+Rc="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("VY5PC8IwDMW/SshZ5yKWlfkHvevVg85DsXOr1lZcVWT0u9uKqCMk8HuPvGTbYnOvMMdJBVI40dfTAoXWBc7+lTTyRbgaZKAVAV9kkEEKFIt1EfimQDgoHTfnWlW1K3AwmwyqTiYFsyX/n8thlGRsTZQM2YqFATxhSw5vYUlpMKPySzfWlIEad7WnMl5T5vTl/kNJV8dL75WPqJUp9+IS5Ku9Gdk1jlaZnzOXLY1plAwz7j//h8Yenu29bDBvkeJ4Yr6lXrrz3u9e"));
     &ICON
 }
 
 /// The circle-arrow-left icon.
 pub fn circle_arrow_left() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xZBRasMwEESvsux3LFsmQsKNjfufXKBRPkTlykpUKcRKWjC6exGUOj5BWViYGfYx7HHG6WGwwZ0BraIqXCtROSexe3aqrK8qjqBbiQcK4pUDhwpoHraWIN4kwod1+bJ31oxRYtntSrNiUon9TNOKS0nNQOy3hDMQC8QHP0iEKd7CZchQ6y9/uviyOo4ZSNhiOuuHd3VtJd7C3et1cA7WL0mvZ/pCt6TmIpXPdThhwEjNfvvss6YV4eyfmuUHlqbDDX6GxzBhMyPN6xubY0E31SmldPoB"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("VY7RjsIgEEV/ZTLPFjtGQlOr0Tcf9Ae0PhCpLSsLxrKuScO/LySb7TYTJpx7w72cB+xfLZZYtaCkl5lZ1yiNqXHzX8kTP6TvQEU6EhQ7AQJyoDR8ilCcaoSbNunl1ui28zXON9W8nWRSNAcKk1xiixi2XzLBj4Jx4JEPiaA4JKY83sdw62wTqfdPd29Smbb3P86+tfJdKmJ8FI22zVU+ovx0X1ZNjQ+n7ehs1UArWrKFKMLv9+PBGX66V9NjOSCl9cbynNEsv4QQLj8="));
     &ICON
 }
 
 /// The circle-arrow-right icon.
 pub fn circle_arrow_right() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xZBBasMwEEWvMsw6kT0mQsKNjbtPLtAoC1G5shJVDrGTFozuXrRobZ+gDAz8/5nHZ04TDk+LJe4tGD3qra8Uau8V1ksnT/qmxw5MpfBIIF8FCMiB0vC1BPmmED6cT5eNd7YbFWb1PrMrJilsJopL7o4JDvJAxAoOcoaEPrQKYRjv/bVNUBeuf3r75czYJSDjs+ldaN/1rVJ47x/BrINL78KcNGaiF9qxQsiYLetIxoGzgv8WOiSDcib4P1VLH8xsjRv87J/tgOWElNY3lifa5OcY4/kH"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("VY7RjsIgEEV/ZTLPih0jKanV6JsP+gNaH4jUlpUFY1nXpOHfFzabrQ0Zwrl3uDOnHrtngwWWDSjp5dSsKpTGVLh+V7LEd+lbUJEOBGKbQw4ZUDp8jCCOFcJVm/RzY3TT+gpn63LWjDIpmj2F99wFy2PWjojN+UEwDjw+9r8IYp8EymLLkG6drSN1/uFudZqm7e2fp99a+TZNYnwQjbb1Rd6j/HBfVo2ND6ft4GxUT0tasHkuwt/+sXCCn+5Zd1j0SOl6YXGiSXYOIZx/AA=="));
     &ICON
 }
 
 /// The circle-arrow-up icon.
 pub fn circle_arrow_up() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xZBRasMwEESvsux3LHtNhIQbG/c/vUCjfIjaldWocojVlGJ096JCa/sEZWFhZtjHsKcZp7vBCg8GOh105mqF2jmFzdopkr7qMEBXK3wikI8CBBRAafhWgnxWCK/WpcvWWTMEhXlzyM2GSQrbmeKaK4GIlfwoYc8EXyB+9L1CmMJtvPQJav3lT2eftgtDAjK+mM76/kVfa4W38cN32+BttH5J2m6mB9qzUsiYr+twVnIQ7LfPkQomfox/apYemJsGd/g+3vsJqxkprS+sThntinOM8fwN"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("VY5Bb8IwDIX/iuUzLTUiSlQ6BHe4chjlEJHSZoQE0cA0VfnvSyY0qCxb+d6Tn7MfsH+0WGLVgpJeZuajRmlMjct3pUh8lb4DFWlLINYcOBRAqdgYQXzWCCdt0ubK6LbzNU6X1bQdZVI0BwrvuQKI8hnbzXPOtiy+gOdsIyDxhoo4k/AKt842kXp/c+cmHdP2/M/Zt1a+S4f+Vp6i0bY5ymuUb+5u1dj4ctq+nJUaaEHzfMZFeH4/Nk7w4h5Nj+WAlMYPlvuMJsUhhHD4BQ=="));
     &ICON
 }
 
@@ -1825,19 +1825,19 @@ pub fn clipboard_check() -> &'static Icon {
 
 /// The clipboard-paste icon.
 pub fn clipboard_paste() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VPBjtpADP0Va3ppJRjiyTgJFBBSrql6qPZSwiGFEFKyCSLZ7a4Q/155ZiCw6h566qUXz5uR/ex5tpcn0T4XYiKmm3zbzqePWbuHcjNLxb4crqvy8KPJjpvhIWu7fFhgKoA9Huqya2epeGrz47dDts6/1g9tngp4maViqFIBrxfwq9x0u1kqlJcK2OVlsevcbT495uvur0JgW1bVLBUfttttKkbzaQGbrMuG/IbMeMi6HXD1XwiUpJitRyEQoKQoAJJq7AOyjcm8IATGg08CTMZs47Ecax8Q0JMatQWhF7pIREeH6PgNoMQesTkMAYJvCWy4zzZ2pBpsFj4JdML5dWyr0WCr065iG0iOjRy9+eP3G1k8j0Vqu2Ozz9/eh1dZ+6eqrPOfTVnPUnFsnuqN0XRUzKcj7vJ8OrJDcaNyVlWsc2HGgCfgWH388MdR+WT9rpHefX8UBBJjBVoGqEGBL4NQ8X+iAHzpRUHsS7QvoCWyjyQgGVihPamd1DKKzBugkpGKLLQ6WR4DmJw1N9lQc/KEEUrNDhzL/dQcyiyOATUfsaNGApePEZeAlHBJSLGtEblFXDaS+4tjUBdidcmlTPKb7i0qnvS+BcX/8b4f70VZ76/y3EijUrE4qfOtPBGQDCmJYCxD6hnqps5vF8Qyvl0QlHS/Iuvs0G/I+7uz2JzU57EMKDyPbosJIOyLSdAz139T1BvlfFbOv1OOpB3ykGIHyWcxI4aKeHEUWZyM2c1i7rpSzge9a+QFRubnPbfFysTYSN5bR8iz5vKYKTfZ7fpfgvoy3xuQUTEXA/HYPOetmJyEYvMqJksceKvzQPh8b1/EZOkNcDUQjZgso4GlXJ3P59Vv"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VNNb9swDP0rgnrZgFi1ZMsfWRYE8DXFDkN3WJODFzuOF9cOYrdrEfi/jxTlOOnWw+4DYulJIR/JR+rhxNvngk/5LMu37Xz2mLZ7VmafV3xfOpuqPPxo0mPmHNK2y51CrjhDi/u67FqweWrz49dDusm/1PdtDn++wKWjALwO4FeZdTs4KBcOu7wsdp09zWfHfNP9kwvbllUF+Ga73a747XxWsCztUgfvJDIe0m7HMPs7zZTQCa6uDplmUugoYFqo2AMMa6LNjWSBscAdrJYxrkksYh/smHSFL30CoRtaTyktHQDiN0AvaUvMZggk84iA3D1cE0vqM4qCu2b+EuP7CWXjM8rOtxmTo7Zs2tKbGr9fyOK6KFLbHZt9/vbsnGUdr6qyzn82ZQ23x+apzoymtwV82GXYaCguVE6rCnUuzBjgBByrDzd/HZWPZHf2dK/7o0BvmSjmiwAqUlBZECqsB6r2hBsFiSck3YCNRBtAWgQkNEhopRZRZO6YVCJSEUHSiXgMQHLU3ESDHwRfIpLCRwP0xX766IoslkH6uCWWWmpm4yHCFKReYkpSJ5SjxBZh2lLbWiyDGojVEEuZ4BfdW1Q46WMLiv/jfT3ei7Len+W5kAYGenFS/aU8ERCH+lsMy13AQtiWEcMTTI45jqx1U+eXj4aivH00IMj1s9mkh/HVvP+eFtlJfYpFoMP+z8Q9TNy7SlwLmrFQJxZqD2uJECqNc6s0YeglmBFG0ZWyNoAHzwFGpvKRm7AyPuSJz8YSYqttHDNkJjq9vsFpTPO9/sDHJ/yxec5bPj1xhcsrnz7IibvuJ9zDc/sCF+5Erie8ARRNiHLd9/36Nw=="));
     &ICON
 }
 
 /// The clipboard-plus icon.
 pub fn clipboard_plus() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VNNb9swDP0rgnrZgFixFMkfWRYE8NXDDkMva3pwY9nx4tqB7XQbgvz3kZKSOGt32GmXAYlI0eQj+Ug9HGn/UtI5XeS66JeL56zfkSr/uKa7ytvU1f6pzbrc29eH3iv5mhJ0uG+qoQeXQ6+7L/tsoz83972Gjz/A6AlQfp6V71U+bOEifLhsdVVuB3dbLjq9Gf4qhBRVXYN+VxTFmk6Xi5Lk2ZB5aOOIuM+GLcHiPykimErw9FVIFOFMRQFRTMQz0OFMlLFwEhgPlOCVxngmMYsl+BHuM8mlVUI/dJGcOzhQLL5RVGpFYoQB4GRmAWz4DM/EgUpis6BURKaYXya2GklsddJVbAOVQ1MO3vT4dUSL7yNJ/dC1O/373bvQejXVVaO/tVUD1q49NLnhdFrCH6cMwu7EiOWsrpHn0qwBbkBXv7t7a1PeW7dLoH87HgF080QQyQJoSEBjQSiwHWh6xvwoSGaMWwv4cPQBTbHA8gwMOqZZFBkb4YJFIrKqpcniGAXBkXKTDX6QPEWNM4kOGIvjlBiKKA6BSxSJg+aKuHyoYQlcpVgSV4mtkeOEsGyuXC8OQZyBxTmXMMlHw1vVuOjXCZT/t/t2u1dVs7vQM6IG9nl1FKcxPREJmVBphByH6grRtI0eP5DVU5aX+vUTgf5vH8km21/fyJ9fzyo/ig/xaXozKqgAOcClFUb7F/W4laIT+ty+6J7Oj1Tg0dF57E9oS+cP0QRqezydTo+/AA=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VNNb9swDP0rgnrZgFi1FMkfWRYE8GUHFzsM3WFND26sOF5cO7CdbkOQ/z5SUmJnaw+7D0hIiiYfqUfq4Ui7l4LO6DzXm24xf866HSnzjyu6K711Ve6fmqzNvX116LyCryjBgPu67DsIOXS6/bLP1vpzfd9p+PgTnJ4A49fZ+FHm/RYOwofDVpfFtnenxbzV6/6fUsimrCqwbzabzYreLuYFybM+89DHEXGf9VuCzd8pIphKUPoqJIpwpqKAKCbiKdggE2U8nAQmAjVEpTHKJGaxhDjCfSa5tEbohy6TcwcHhsU3hkqtSowyAJxMLYBNn6JMHKgktgpqRWSK9WViu5HEdiddxzZROTTl4M0dv41o8X0kqevbZqf/PHsXWgdXVdb6e1PW4G2bQ50bTm8L+OOUQdmdGLGcVRXyXJg1wA1oq3c3r23Kext2SfSvxyOAbp4IIlkAFxJwsSAUeB249JT5UZBMGbceiOEYA5ZigeUZGHRMsygyPsIFi0RkTUuTxTEGgiPlphr8oHiKFmcSAzAXxykxFVEcApeoEgfNFXH10MIWuEqxJa4S2yPHCWHbXLm7OARxBhbnWsIUHw1vWeGiDxMo/m/39XYvy3p3oWdEDezz8ihOY3oiEjKhvgLDobpTILCJT9CZUANe3dR6/FqWT1le6L/fC5Bx/WLW2X54MG8/pWV+FB/i0zBPOqHPzYvu6OxIBYqWzmJ/Qhs6e4gm0OHj6XR6/A0="));
     &ICON
 }
 
 /// The clipboard-x icon.
 pub fn clipboard_x() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VNNb9swDP0rgnrZgFixFMkfWRYY8DXDDkMvbXpwY9nx4tqB7XYdgvz3kZKSOCt26KmXAYlI0eQj+UjdH2j/UtI5XeS66JeLp6zfkSr/uqa7ytvU1f6xzbrce/VKvqYEv9421dDD9+dedz/22UZ/b257DR9fwegJUH6flF9VPmzhIny4bHVVbgd3Wy46vRneFUKKqq5BvymKYk2ny0VJ8mzIPLRxRNxnw5Zg5d8UEUylePoqJIpwpqKAKCbiGehwpspYOAmMB0rwWsV4pjGLJfgR7jPJpVVCP3SRnDs4UCy+UdTKitQIA8DJzALY8BmeqQOVxGZBqYhcYX6Z2moksdVJV7ENVA5NOXjT492IFt9Hkvqha3f677t3pvViqqtG/2yrBqxd+9zkhtNpCX+cMgi7ECOWs7pGnkuzBrgBXf3p5s2afLY+5yj/ejYCuOapIJIF0I2AroJQYC/Q8Yz5UZDOGLcW8OHoA5pigSUZ6HM0sygyNsIFi0RkVcuRxTEKgiPfJhv8IPkKNc4kOmAszlJiKKI4BC5RpA6aK+LyoYYlcLXCkrhKbY0cx4Nlc+V6cQjiBCxOuYRJPppcUuOWX+gv/6/29WonVbM70zOiBpY5OYjjmJ6ACUVCFipoODRTE+oC1LSNHr+R5DHLS/32lQAL1+9kk+0vz+TfDyjJD+JLzKI4Pk7HVZlaTFWmvg+tyq0YndCn9kX3dH6gAo+OzmN/Qls6v48mMLmH4/H48Ac="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VNNb9swDP0rgnrZgFi1FMkfWRYY8NXFDkMvbXpwY8Xx4tqB7XYdgvz3kZISOyt22H2ALVEU+Ug+Uo9H2r+VdEGXhd72q+VL3u9JVXxd033lberq8NzmXeG9eyVfU4K390019HD/2uvu+yHf6G/Nfa/h8h2UngDh11n4WRXDDg7Ch8NOV+VucKfVstOb4Z9cyLaqa5Bvttvtmt6uliUp8iH3UMcR8ZAPO4KZ3ykimEpx9VVIFOFMRQFRTMRzkGFNldFwEhgL3MEqi3FNYxZLsCPcZ5JLK4R+6Dw5d3AgWHwjqMxuqdkMACdzC2Dd57imDlQSGwV3RWSG8WVqs5HEZiddxtZROTTl4E2NDxNafB9J6oeu3es/z96F1lFVV43+0VYNaLv2tSkMp7cl/Nhl2OxATFjO6xp5Ls0Y4AR09aebD2Py2dpcvPzr3gjgmqeCSBZANQKqCkKBtUDFc+ZHQTpn3GrAhqMNSIoFlmSgz9HMosjoCBcsEpEVLUcWxwgIjnybaPBB8AwlziQaoC/2UqIrojgELnFLHTRXxMVDCVPgKsOUuEptjhzbg2lz5WpxCOIMLM6xhAk+6VxS45SP9Jf/R/t6tJOq2V/omVADw5wcxWlKT8CEIiELFRQcmq4JdWdEozTXRjmiN22jpw8nec6LUn98OkDN9ePZ5Ifx7fz9VSXFUXyJWRTHp7HDdEZf2jfd08WRClw6uoj9GW3p4jGaAXFPp9Pp6Tc="));
     &ICON
 }
 
@@ -1885,7 +1885,7 @@ pub fn cloud_cog() -> &'static Icon {
 
 /// The cloud-download icon.
 pub fn cloud_download() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("zVJLb5tAEP4ro8mlkcyyA14TO4Ac+UrUQ5VLsjkg8zAxAQtw0sjiv1ez2CZVeqnUKNVKs/Peb+ebhwO2Lzku0E/SrA3957jdQpEEGreFtS7rfWIl9WtV1nFi5aQROOGuKro20Lhv0+bHLl6n36u7NtUIPwONlqMR3k7Ka5F0m0CjIzXCJi3yTXe0Qr9J191flUBWlGWg8SLLMo126OeQxF1ssY80Lg/Uh/4u7jbAH7i9grnwVHQF5ApPjeVVXTHYtmvqbcrtpJRn2zo97wo1OsuiStfxLtDY1Psq+T3wVBfVGFkmB7omKdzZtLffw1HCU0AkzogiksIZXF8Ezs5D32ZGQ98e+H830bgsmaXcUM5sN+W3iz9txeWQdi405I7/JvCEulGgQALx+eBg+/7WEQrmK5aekDMPpkYqoWDGMuI5sbIiV0xd10TolEwK5hGLFSkgKeauC8c84pammLVoZq7V0N3ETHwoMRjuRzaWJa+f2TUzq/xf7dyyqLYfaaX/Y+c+FdxxjjjB5/olbXFxQGLxhosHEo6aWIxwIh/7vn/8BQ=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vVHJbsIwEP0Vy720EgkxIWFpGlFxDeqhogeWQ4Sd4GIclAQoQvn3zjgsreilUlVFeZ7VnnlveqTFLqV9GnCRFGGwjosVkfxpRlfSWqhsyy2e7bXKYm6lbEYJFoy1LAso2RYif93EC/Gix4WA5AcErRYYh7Oxl7xcgtNywFkKmS7LkxcGuViUv2ohiVQK7LskSWa0GQYp4XEZWxiD2QZHVoXBJi6XBBcYdUnP7nhvzAUceQCEMduLusREIubYrTp0vVlnGvcoyjxbCXzJcZyLb50nc03LKaikFot4A+E822r+PfGeSX3NDPiRPcKzrt+uYPpmCj/yCUfN/pd9YqWQo9QQjlzn6v7uJ00e6rJLo6H2SgIjHdt79ohHHMLwuwmgPxm1bI/0hogd2/E7pG3QA99HjJAnNIZAXtt1TYadi8HoRQhDAFiwBwWnOoZXmma0It8cw/p2kzP5usXMMLmqMVAovlHacJX+g+IDqVe3irM/VDwNaYOus50oaP9IGcKB9qcMZmtYOGHDmVdVNf8E"));
     &ICON
 }
 
@@ -1951,13 +1951,13 @@ pub fn cloud_sync() -> &'static Icon {
 
 /// The cloud-upload icon.
 pub fn cloud_upload() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVLJbqNAEP2VUuUykULTBW4TewA58pUoh1EuSeeAzOKOCViAs8ji30fVtkNGPo00owjpUTuPevW4x+61xDmGWV50cfiSdhswWaRxY5xV1ewyZ7etmjRzStIInL6vTd9FGndd3v7apqv8rr7vco3wHml0PI3wcTLeTNavI42e1Ajr3JTr/ujFYZuv+r9qgcJUVaTxoigKjW4clpClfepwjDQu9jTE4Tbt18D0b6+BfBGo5BpmIlBje93UTLbr22aT8zgp5afvnD7vCzUGK1Pnq3QbaWybXZ39mXhuTD1mFtmefpIU/nQyuF/pKBEoIO9IJyEpPPa/iZdbxqHLYsahexD+yzLTqmKBSqs2C91WPy7Oz+HyUPTZZlUdf5ggEOpGgQIJxM9ZgP2HW08omC0ZAyGnAUwsKqFgypgQCcXGknwx8X2boVMxKZglDEtSQFLMfB+OdcQjbTNbydS+lofpNmfzhxbL4WHUYlHx3dkjs5sq/9WxLUy9OReVvv3Y/iuv4wrxCl+a17zD+R6J4QPnjw4JT11JC0/DMDz9Bg=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("tVFLb4JAEP4rm/XSJoIsCD5KCY1XTA+NPag9EFlw6wqGh60h/PfOLCptPDVpQ/h2vnnsznyzqmlxTOiUuhGPC8/dh8WOiOhxTXdC28isirTqILMw0hK2pgTDi1SUBSRUBc9fDuGGP6eLgkPwE5yaCcbpYnyIqNwCMQ0gWy6SbXlmnpvzTfmrEhILKcHuxXG8pgPPTUgUlqGGPujNr1njuYew3BJsfz4mzNJH9usEYG4DEGYGY4I0YIZuIu8uTbMURyjKPNtxfMQwjCvXLk1Zut05pUj5JjyAO8+qNPoZeM9E2kX8qGYP8KjlDBtofJDAj1LC0cr+bZRQSpQnUVqjzLm8690u475NupYpTbvpGRnp9pNNbGIQht+NA/lybuo2mcwQR7rhjMhQoQ3cQQwYAxOMGYg5tCwVYZdkMCYBwgwAxptAwjmP4ZWqGK3AUcesvV3FVLwtUT0su134EreuVqyUSv531b5Id7erZn+46sSjfbrPjryg05oyhBOdrjQGrfUNBW9N07x9AQ=="));
     &ICON
 }
 
 /// The cloud-x icon.
 pub fn cloud_x() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVLBTuNADP0Vy1wWqZmMG6Yh3STqqtcgDisuMByiZpKGhqRKUhZU5d9XnrQUxAkJhEby2H5j642f7/bYPRU4xzAzeReHj2m3gTKLNG5KZ1U1u8x5dgrSCIzc1GXfRRp3nWn/btOVua5vOqMRniONzlQjvBydf2XWryONU6kR1qYs1v0hisPWrPpPlUBeVlWk8SzPc41uHBaQpX3qcI40LvY0xOE27dfAzK9mYqqAZBIIXwF5Qp061E3NfLu+bTaGO0opX2PnyGAsOSSrsjardBtpbJtdnb0HHpqyPiGLbE+/A3EZBIP7ltBIRCYjsR8j5BZx6LKOceiOcr+ZY1pVrE1hhWaN2+rX2bslOB/x1wqr5emTBL5QfxQokEB8PiQ4vr2aCgXBkq0v5MyHC2uVUDBjmxAJxc6SPHHheRah42NSECRslsQTFYHnweEdcUtbzF4ys9dy7G4xi48llsPtSYVFxdtmV8sOqfjCFVuU9eajovRzK/adhA7Twwk+Nk+mw/keiU2L80BOsMH53eWESPjqfhiG+/8="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("tVFNb4JAEP0rm/XSJoK7KFIoJTReMT00Xvw4EFhwK4IBtDaG/96ZRaXGU5M2ZGffzNtZZt9bnGh1SKlD3Vgkleduw2pDZPyypBupRVmxj7WjlvIlJcjMcllXwO0rUb7vwki85bNKAHmEomYA+LqATxnXa0gMBslayHRdnzPPLUVU/6qFJDLLAPeSJFnSgeemJA7rUMMazOafeOO5u7BeE5x8OtYNk3AW2LoF+1A3py1iQctApbszL3J8QVWXxUbgPxhj11y7zNS2nIuZzEUU7qBcFvs8viU+Cpl3jB+f+LOtP9l2A2MPUlgoJGyt3j8eEmYZipMqpVHkMnvo3bjw2PLXDiVm92xOLN18NYlJGOH43RUwn08N3ST2BKOls7FFRiqakI8xBpwDBDABoUbDoWL45TAAO8Aw4aiobsOB8zmOV6pmRMFYbZP2dsUpvm1RM8w7F/wM7VbeKpHSf/XYl/nm3mP+dx6nHu3TbXEQFXVOlGMoqWOzPi2os3jqg0qWuWqaZvUN"));
     &ICON
 }
 
@@ -2089,13 +2089,13 @@ pub fn copy() -> &'static Icon {
 
 /// The corner-down-right icon.
 pub fn corner_down_right() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVDbToNAEP2VyTzZxE6ZvbHU1tTwij+g2wciSFEEU/CSNPy7WcBe/AGz2dmZc3bOnMzjAdvPApe4KqDbp3X73Ozf1g6HvEq7/MqCnUH7lFb5FVNg5QxO3NzC3M4c3q4KyNIunVdrh2lV/UECX7+n3Q6ytcN7AYZ0LECRURIESFJGgaBQijHGE3L8YUiDSCIfY2aSOgQBLEhL4xNJwtipldWkx2pqZ+X7E1YQkfb8pOCzUWISGJ/4Fzz/6EezSszwxEfd46TR/CRwbu3XbET6wSE8l5VfyKYqi13ncHG7WhQXq2KHmwP35+tSZFnCEJMxD0kbeSdAQDAcM6CRRxNmYmvH4jSwburcIbTdvnnNvYGyfj3W868y63Z+OEmrT3BV1vlT+r52uG8+6uySeGnK+sRssgPfsCJrZL84Nz/4gJAiaS+sJSMxQv/m0y9/uniNb81n3uLygOzDNy4fAwr1dbDt+377Aw=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("XVBNj4IwEP0rTU+aSKUtLdV1jRsue9DrHlY8EEFkRTDAupsQ/vtObQXdEDoz7828+di2uL6meI4XKWqqqKgPZXV+DfHNz6MmGSmkxqjeR3kyosRVfIwGzlHIUeMQL6E6jprIyaE0yvN/iKvjS9QcUQzRhiFJRMCQR6THEUOceNJDjPicmTewSJ8B+YitZ/oNKCVc+ABSRgSX2uGESWVLqWf1wDHl4ED9GgwIaN4qaM9IWAFjgjv4mKhbU28tbybodftOZngr8DjafVgQ+AwxOmS5Psgqz9JjE+LpcjFNn05FgWxp93gujyjKBDLmwydCMvEGl0Lu7ZOGnt3wd2hIlS82JkQ+mXEfdjeoTVpb0qLDWEVZJBDVTVWeEj1mVpz62PnJ4uaoRyRciQHOsyLZRxcgqvK7iJ+JrzIrBmYVt/SFwiKSd3Z1++MJPpfXpMbzFlP9/OL51iW+mLi7rut2fw=="));
     &ICON
 }
 
 /// The corner-up-left icon.
 pub fn corner_up_left() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVDbboMwDP0Vy0+rVFychDTt2qkTr+wHtuwBDUZZGUyFXaSKf58CWcv2A1MUX47t4yM/nLD9KHCNmwK6Y1q3z83xdWtxiKu0y68MmBm0T2mVXzGFRs7gUgsMBGZm8WZTQJZ2aVBtLaZV9QcJXf6WdnvIthbvBGiKYgGKtJIgQJLSCgQtpRht7JFzh6YIRLJyNmYmGS1BAAuKpHaBJKGNH2Xl+Vj5cVZuPmEFK4pc3TO4aKTwBKOLf8Bpo1vNKtGDi8+8502jeE8wlfYjdkXRvUV4Lit3kF1VFvvO4uJmsyh+nYot7k7cT8/FTGwMjC7xmSElza0AAeHwVgOqHZooMizH+LKyburcIrTdsTnkTkJZH8558Flm3d6tJ2miC1yVdf6Uvm0tHpv3OvtdeGnK+lLZZSe+ZkVGy34xlT/oAEOhllNlyYgPyL+pdMf3H+f42nzkLa5PyM584fohCGkZzcPHvu8fvwE="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("XVBNj4IwEP0rTU+aSKUtLdV1jRsue8DrHlY8NILKimCAdTch/Ped2vq1IZ2P92beDLPqcHPe4Sme7VBb67LZVvXxNcGXuNBtNlBIDVGz0UU2oMRXfIjunKeQp4YJnkN3qlvtFdCqi+If4pv8pNs9SiFbMiSJiBgKiAw4YoiTQAaIkZAzayOH3CqgHrF4YmxEKeEiBJAyIrg0ASdMKtdKA6cHgW2HAPpjcCBgeKdgIivhBKyLruBjoRlNg1heXHTTvU2yyzuBx9Wuy4LAZ4LRNi/MQRZFvtu3CR7PZ+Pd06kokB3tH88FGlSFAjn/oUjAQ/EGt0L+5ZtYXl7w94AoysTSZkgRXzIRW9CVxI6z4H2rsiozyJq2rg6Z2TIvD7fc+8nTdm82JFyJO1zkZbbRJyDq6rtMn4mvKi/vzCLt6AuFqZL37s/dwyN8rM5Zg6cdpsb84unK80koRv667/v1Hw=="));
     &ICON
 }
 
@@ -2107,7 +2107,7 @@ pub fn cpu() -> &'static Icon {
 
 /// The cream-jar icon.
 pub fn cream_jar() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVJdj9owEPwr1j6HxeuPOE4BIeU1/QMlPESFQu5yyQnSayuU/16tnQiQ2ud7YHc068ysB+9ucP04QQ6rkzjUQ71o1xXUbVvB5pGRFWxvctys3uvhLA7rCr6SMGgLrjKzgoRG7bwgNNoLhV77gjBzjC3/sjQgzbWk0ArSaChMBRkkRTO0Kc0adha2sxMDW8ZWhOYp0BZTRfPnKcqUikk2ZdloFiG3MtQi7hbosG9EfItJYtadjdj3WwXiR9NyNNume61guVktT0+REUd4j0sJj7pQIkNrneAuQyTKa+HQeT0t4jgklNZNKONekkLFoCCF3ugwCxcyM3TSTTpkJvEA2I0Mm5eheZ4ToY4HSKFW2azF6mTYJIuk5aMZHw1YogmotBipwiBR5IRGcirCeJVJTc0mavblLPxjhG1zOg//CrEOD69+fnkGrTAlV3vX6PruWIG4Dpf+9figOTGLX81hOPNLRmfvbNt0x+/1+7qCS/+zOzwPXvqmu0+2h1stv+hx+biKE6Z0n7+GD4n4z0uE/7blaQMJvPUfxyvkN5Bc/kC+W7BBsiBUU92PCdRhfDleB+415JJJyHeUUCL3yX++TOD6mwd8ivYJ9JDvssSg3Y/juP8L"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("dVLBjpswEP0Vy2fi9dgY4zSNInFlrz10yQEtNKFLYRXotlXEv3fGxkoitQdmnmeG98ZPfrny6ePEt3x3Yk0915v+c8Xrvq/4/r4iK364ymW/e6/nM2uw8gwsFaagKHPDgGmhrWMgUu2YEk67AkRuCRv68swjTbEEnwrQIgXfZZAKUBChySBymEhsohIBpDBBn5IDXzYiQ4r190zIDIqVNiPaIBYgpdLHIuzmy37fgOgWK0XkjUKk+7Xi7FvXkzWHbnir+NN+93R6sAzIwptdijmhC8VyYYxllKW3RDnNrLBOr4tYMklInAkop1wCDhIoELhU+56/UBqhlXblwVog94DUEKB46ZOjPoDQYQD5tMojF7FDSiJ5KBoazWnUYylSj0q0xIMC/YVQw13BqgDDVVY2FUVU1CUv3L2FfXc6z/8ysfYPr358eeg/S7+YZ+ujC6cb2zAOLZ6m+TK+tXfsa2Xzq2vmM71pYc2t2ndD+1q/Y/0y/hyax8b3sRtunUODG33Sy7oufjzhP8aPduLbK5cU/vDty4YEkg0ItcbjkuCFqH1pp5lyzbeSijgNCSTymPznz4RPv6lBU4CnEQ95gkYcl2U5/gU="));
     &ICON
 }
 
@@ -2161,7 +2161,7 @@ pub fn currency_dollar() -> &'static Icon {
 
 /// The currency-yuan icon.
 pub fn currency_yuan() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xZLRToQwEEV/ZTLPUBhiKSIQfF9/wO0+NIJQt5bNgqsJ4d9NiZGtH+CmDzdzJ705vel+xvHSYY5FB42aVGhKicoYifWsjFmqaz+WWBUnNfXQlBKfCLJHAQJiIHe4P0L2LBFetXE3a6O7fpIYVUXUeZnkZ3ImONwxvstAMMF3FLNkNbYsO9hWIozTeTi2Llvb4+8cfupm6l0uS/jmGm3bF3UqJZ6HD9v4i7dB221TN+7hD0TsPk6X6BruhykDIiZuSPSnwsSvMIWMJa65Vf+bMvMrS4FitsI4vQmMayvqKgzwfbi0I+az++BOxi/M9yEFFNBhWZbDNw=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vVFBTsMwEPzKas9NalekCSFE4cahvXKg7sGqQ2JqnKoxBSny31mDIFjckWXvzqw8M7J3E46XDkusOlDSycTcCpTGCGwmKr7+zTOBdXWSrgdFaMuhuMshBwY8rCyGUDwKhCdtws3G6K53Apd1tewiTR5rZmmewVWabQrIqd1wlq4+ie0X8cA5nbOwHWxLaHTn4dgGI22PPzh508r1wYREZtZo2x7kifjz8GpVPHgetJ0njQqvcEOm12zt/6ZfxenXUJDTPWfUUfLQ/XfU4jslbVzgy3BpRyyn8KehjO9Y7hK+oLX33u8/AA=="));
     &ICON
 }
 
@@ -2173,7 +2173,7 @@ pub fn cursor() -> &'static Icon {
 
 /// The database-plus icon.
 pub fn database_plus() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VRLb5tAEP4rq82lkcyaWbM2dqnlyFdXrVTlkjgHAgumJmABTlNZ/u+Z4RFDhKM+DumhApZ5z7czO3t74PljyGfc8XWQz50HN9+yyP+05tvI8N3CvXdzbezifW48mWvOSH+dREWOFvtcZ992rqe/JNe5RuUTCg2JxM+G+BH5xQYZSb4bHYWboubmTqa94rdcWBDFMdIXQRCs+XDu7NxiwwjrZ2CWGEt1BbZQrFzM8gFVKU7OSZoQ1LzI0q2mYKZpvvBGkxxOojhKtOfuUJil+8TvKr6nUXLSvII0PQdp+k6QJgzklcUsQkGP6vKkvmmVuYSBAYbU9LnjxdHuK8XqPx4eAWxszh2RNhoDTGaAFFQiLFANQo57hC+mNxWgJs3b5xX+3fP6d50YVrMaMtqwQRZuHBPElsSseHKgrWfxh4ueib7stkTStCwlGwkAi0kmBUxoVfaYAa3LUSmhcSMLYEqgZgWmQGYJIGyyRPTCljYRI2GRXelLISt3q86ALyZcEQXCIgPypBAWuZYx6ggW/ZZNYMWaXEiVydWqhKKWNTLFaqiqwV9FkE1g2eSSZfJWuRcxNbEqeFh9rcLCrxQWLisrOqgG1fesqQf/e9DXgyjZdjrwqgs4eYuDPHYuXLpxJ2qFf8zz1gW7uHf9UPdcsUL90SW78A/y4/TYmXAboeDuVrhTScR7oKnrxgf8IX3UOZ8duKQl47OpOeApn90CDEDeHY/Hu2c="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VRLb5tAEP4rq82lkcyaWbM2dqnliEsPjhqpSg+JcyCwYGoCCHCayuK/d4dHDBGOkvbQHirsZZ7ffMzs7u2B5o8BXVDLk36+tB6cfEdC79OG7kLNcwrn3smllkb7XHvSN5Sg/zoOi1xF7HOZfU0dV36Jr3OpnE/KqHEl/GyFH6FXbJXCMXcrw2BbNNrSyqRbvCuF+GEUKfnM9/0NHS+t1Cm2BLleAjHYlIsLMJkg1aJXD4jacUyOkxip5kWW7CSC6br+rGttcTiaojCWrpMqY5bsY6/v+J6E8dHzgtL8FKX5X6I0I8AvDGIgC3xEX0f3TafNFQ0FMMahLy03CtMrxBreHi4SbGNObZEuGw10ogFn2CLVoIYEnw4Yn0NvakJtmdf3K/y7+/XPJjGuz2pA8IM1jHCiCCl2LHqtYwJ+ehZ9OBs40ef9kXA8LTYnEwZgEE44gxmuwpwSwNWeVBY8bhgBRDDlWYPOlGIDMBMjFXtmchOFCTMwrspFyDrdaCqonyq4RgmYgQGYiRAGplYYDYKBL7sFFqStpaSquFhXVITdMBOkoSpa/jUCb4F5W4tXxTvtXkU4xLrhQf3vNBbe0lg4r6Nwo2rY35OhLvyfwdAMwnjXm8CLKaiTtzrwsnfh4o07E99UES4uTSUq9M+q0mt37ere8QI5cNsy8Vv37co78I/z8kicjuhD8ihzujhQjktGF3N9RBO6uAUYAb8ry/LuFw=="));
     &ICON
 }
 
@@ -2341,7 +2341,7 @@ pub fn eject() -> &'static Icon {
 
 /// The equalizer icon.
 pub fn equalizer() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VZNb9NAEP0ro+XSSPVmP73rKokq+WrEAfUC5mAlTmLiOsV2C6XKf0c7u1bSFtqCgPbQQzzj/Zh5fu/F6483pLtakRMyWZTLbjY5L7oNVItpTjZVVH65LOrqe9lGK54TcHNnTdV305xcdmX7/qKYl++as67MCXyb5iQSOYHrIflaLfr1NCeC5QTWZbVa9+FuNmnLef9bW2BZ1fU0J2+Wy2VOxrPJChZFX0RujOfk9IbvZpOLol+Dw/5WQEKFTl1g2oAAS7WNQVCRSLDumgocsSBxhYtCg80UNRpsqmiiJFjQVHGF0TATdsahWhyqx9gs8yF1QSmJowlXYSdnVDCT+nKcUQ2+Q0iNxixDEC5LPSyc9khD6h4gFBOhgwgd/UN/OCCLMUdd17fbTXn3PhrI5tSqeD9cV035eVs105y028tmgWyPV7PJ2On/a4eIF+wQ4RwibjkkBuXVUkFD6TVFgqXXGUckGFzhotAgM+vUkqlF/aTjniuMTme/k7NQjrNQHxOhsxBTjAoN4JzAVdivUVlfU1MNvovPjHZJhjA01anH5eY8Up85/L5KHCrHoZV/5Ofyh3zB/pDOH/KWPzgDQw0KZaj2ChrK/B/RcRxTg0oH22jg3DvJpwJVybhwssVUp1yglDgtUd+QOtlDMTW0UENThSiyEP0KfG8osP5dIsObyTCThsIJhGaYGA1J5hElaQCZQACeDI8TCrChLBsaeR7+tWvG/vhZQd8WTbfctufTnGBeF315ZMGOoJsXdXnEKbNyBPu5yEJkR84TB4oWde1HXHnntrY+enPHkKPHVohHV/C7fdGbexcpkJnTaM9es23KQ/ZOa+fRJ/E3Ly729D1I7B6AdS+s5wTABciMi/8PAc118Ps7Vnj96Hjso+O0ajb3BHgK+a+n9cOn9T1iXw+wPzvAfuZQckzOt1dlR05uCHeXa3ISyd0xEeFG7Y6JHCYE1bvd7tMP"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VVNb5tAEP0rK3KJpUBgd4Elcq1IXIl6qNJDmh6QvbapCU6BpE0j//fOxyI7SVunVavmkAPM253dmWHeY/fDvdfdLrwTbzyz824yviq7lahmby69VeXbzzdlXX2zrb+ILj2BvvOm6jvw3nS2fXddTu3b5ryz4PwKk74EcDeAL9WsX8JAhjBY2mqx7N1oMm7ttP+tLWJe1TXgg/l8fukdT8YLMSv70sc5qO30PtpMxtdlvxRY+5kUWSDjHE0Yp0IKE8QmETKQmQIM71zSjBGKVqCVsTCFDlIwuQ4yDStFHOhIk03D1O1MXLTERU8oWcEmR6NhL9oM9vLOKAxkmOYcDgax4AwOQk5EBRWBKOeyyM2VOogf4IJJl0G6jPzRFzvNCkNsXde365V9PPaHZkeB0cl2uq4a+2ldNeBp1zfNjLp9vIAH+f+5QuQLVohEhcgHCkmg68SWdhwq5pQarJhnmlEipRVogRxVGGRL5Yb4U9h74AAt8sw7o9CFA6AdkZSvcDYnq0kAqASIwPtjYpZjxkA4Z2EEaQEUVAaAnOtCH1fKCOvnKImLnLhU/Mn/Sx/qBetDoT7UA30ALyl0PCcbM4PQcP4RscdJkBLTTjbw20asJIaSWCkiibQBygEhleRWxK+DSLsLpocUekiqqYrCWV5B5wYcSnyWKHcywTt3gTPhkhGA/FnBFWW5KzITrvBs+BwXIBzChkMi7sO/Vs0xXz8L0bdl083X7RWsJFyXvT00woxENy1rewgfYNRIbH2+Eb4ZoSZ2GC3rmmcwPKqtrQ8PHglytG+F3LsiepyXtLlVERwM7yN1ZthEkuy2lc26sbutPK1RsM9q5rS83vZyf5d3nr/Tk9fbd9/te1o1qycEPKf5r9fWr6+tJ419Pcn/7CT/kUK9I+9qfWs77+Tei/B15534anPkSTfQgNXggJ9js9l8/A4="));
     &ICON
 }
 
@@ -2365,7 +2365,7 @@ pub fn ev_charger() -> &'static Icon {
 
 /// The expand icon.
 pub fn expand() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVDbboJAEP2VyTxpAqOz7AJabUx4pT9Q1wciFGkRjNBbDP/erCBe2uf6sLNnbmdOzvKA1UeKU5ylUO+jonop99u5xiPOozoZ+OAPoVpHeTJgGvvOEM492wfbH2p8nKUQR3Vk53ONUZ7fVMYm30X1BuK5xicBLqlAgCRXOiDAIelKEOQ5oo1BV+knXFIgwomJATM5ygMBLEg5rgEOCdfvVll2fCy7dZZmP2QJE1Km3zEY1FJ0BO0XnIqXg+Y0y9A9fkHP219qxXcEl9JOYieknjXCS5YbQxZ5lm5qjaPH2Si9soo1Lg7cXNrlgx8ygzqvF2WRaISq3pdviaHLirc+tz+zuN4YKmIlz+U8K5J1tJtr3JfvRXzdeC2z4txZxAd+4DEJ6TSjKykkFEjyVMh8Az3y7qfwxkRhTBS/TFTA/K8SxZ8mGtPAOBke0dG+0Ovh3RQaE7uHFm7Lj6TC6QHZhC+cLtkak1pZ+I3Tpc2WbbLGQnHqn2rtRDvdNM3qBw=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vVHBcoIwEP2VTE46A5FNCFBrHWe4eMCrh4oHRhCpCA5Q2w7Dv3cjIFrvPZC83bf79mXZ1LS8xHRKZzGpiiAr93lxevPpFadBFY0c4oxJuQvSaATMcMSYDJzuEN0Z+3SO3WFQBXqKrUGa/skYKj4H1YGEGK04sZh0OTGZZQrCiWCmZRLObMHb0+0ytwqsJ9x7UacLwIS0MQmcSWEpIBi3nK4VzE4PQduOAPs9vFBA8Z2CQq1EJ9Bebp+8L1SjwfSs6+XedG+TWvOdwL213iwKvPuU7JNULWSRJvGh8ulkPpvED6sCJGto7teFP8ADIHLlMC7xTbZcoiyXaxvhoJnlWYRRWRX5MVIzkux4i/WvJKwOSp+BNId0mmTRLjgjUeSfWfhIfORJNjCLsIZXMBg3RfPsmyvf/Mk3rgtWyjJR5tdX38t/983/+O4+qtFTfolKOq0pqOObTjegGUxuNfqDWAdNV1GjUd7zfa6taKubptn+Ag=="));
     &ICON
 }
 
@@ -2437,13 +2437,13 @@ pub fn file_code() -> &'static Icon {
 
 /// The file-diff icon.
 pub fn file_diff() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vVBLboMwEL3KaNbEMMamVj4oEpsu6AUaZ4EKJTQUooQmC8Tdq3GgSXqAbMb287yP3qbH07nEOS5LyLMum9Uri1ldW4zvkYDfh6zbQb6y+CZBiSiREAoiBRKkoBee2kRAPJPQIQTKbRBoEQGlFAgFlBAJw5tAUhhp+BIKxXuOy5JXuhodSLFhyjcSiheYyRKKqU5jVFB8JJOwhslLw9Vcpy6KTsZkGsaoesp/VZCTsJy8pDN/twifVc2lrOuq3HUW/Xjplw91kcV1T8N9ZQaU0KkBI/RNoWmbwiKcumO7L1ixavZ/79mlyrsdqznKCNZVU3xkh5XFY/vT5I8fX23V3H7WeU8LM/j3MSKIhE4p4OP5Of7VJLkmOTzmI3ql4InR5EJN0fwyRg+/23NxwnmPxOOC803gkUfbwUN5QwJGhmH7Cw=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vVDBboMwDP2VyGea4pCwiHZVJS47tNcdVnpAgwErg6pl7QHx77MpjFa7T4LEfrbfe/GuhfMlgwCWmUjiJp6VzxHEZRnB6h5xOT/GTS4SyrZKaOmHSngSUQsllMQnPo31BfIZej2C1McdKIykygZdSUmIKC13ClTSKsuBJzX39bNMeRvXgwJ9JLjhCKXmBp5kCs2jPcfAoPkKR2IjRi2KenGz6a2YcHBmxGDVjP5vDGokVqOW6sXfIhAfRclLWZdFljcRzFfLefawLqRii939yiy9wLxaaba+8KV5QXciquoqpezcnOpDysRFdfjNZ9ciaXImlWYCy6JK3+Mjwaf6u0oeC591UU2VddLiwnZ/XSp2qR5c0vPxf62phR6t0Q8OfNWX9AxBC8jHFYKd66CD+84BNSEuI123/wE="));
     &ICON
 }
 
 /// The file-down icon.
 pub fn file_down() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VRNb9swDP0rhHbZgJoRKckfWRIU8NXDBgy9tO7BiJ3Ui2cHcdpiCPLfB8pxk/QHdJddaJqUnh7fE/RwUP3LWk3VrKxW/WK2bOrtj2L/BHU5z9WmDlZ1UwVl99oGS8oVjP27tt7381w999Xu57ZYVt/bu77K1WK2ld2y+RtpCCij8BRdRoQxuJQItYvAAWl0cTgknBiwGOkoJQ0WLVkgDQYTa4aE73M1WcwmI4PFbDJQXkNZ7IugmeeqaBqhcFHR15QYLIYpg0EiCwyMFEkUGiQxNb5CYP0KAochUJYgOwuUJuhC6SYYxc5/kzAGQh2FKWkkx0BD1GgIyAeNjiOB5ygjgzaSSW1kUjIYJsIoATIY2xisj2QwYQsOteGUJGFy4BNr4iGJbJgJQUIrS4gxlhmsR2KP4TX0UqbSlqKTDX6hF90CucxP6NLTwA5OCrhRlgGBR2Aez2J/+H2uYFU3ovVtU6+f9oNL6ysXaHBFrAvEDLk4u+bzp3f368t/sz7OrLrdvFn1zi7O1e2Bj5dexDKFy2KBYXeGabu2yhX0+123qd5gT//Ba116swndudjUbbUstvNc7brntrxu/Orq9ty5LQ/8VUQI7XFySUfIQDLSyeT9cJD8I1onBdWN+t29VL2aHhRL+KOmD0LvRj8ej8fHvw=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VTNbtswDH4VQbt0QK2atGRZaRYU8NXFBgzdYU0PRuymWjw7iN0WQ5B3HynHTdMH2GkXmv/8yE/J/V72L2s5k/OqfuwX81Xjt9/K4Un46stSbnz06Js6qrrXNlrBUoopftf6oaeM577efd+Wq/pre9fXS7mYb7mai28hFhEUkB6lKQBUJkxOn9hYYQTEymTpqKBLhFY2tjmVaaVBk1ckyulkVPDnUl4t5lcTAlJHyGtRlUMZNTSybBqG8M4Tn0NCap3mSO2ABqBABZYlwwCWeRI8QHmcAcIoihROoSErd8qkHHXKZiZ8XZpRZWxTwq3AUHCUsUqAdBa0JVpuj7aARGnLm5LMyUgdI3KC1ExnpLMkw6Gm0XGCObCCQNNY0Uk2KlanBQMEpTkFUGW8gw6dMPQINwynzDnMTsMFITEcneKmCBua/LiwEccLmOksYwecGuM0C8NwYkXQG+Fb3zR+/TSMLK3PWICRFaYuYjL44eyai08f3tfn/2T9O7J8u3mj6gNdSOE9Ht5zkfEW5gc1QXPLqnBFJoJZ8K+X7FPvtmvpr0D0w67b1G+zjnb06qvwAujGJ2fj23pVbsm9657b6jzwq/PtKXJT7fGaL5Pqwwm/vJS/u5e6l7O9RBZ/5Oye4V3GD4fD4eEv"));
     &ICON
 }
 
@@ -2467,13 +2467,13 @@ pub fn file_minus() -> &'static Icon {
 
 /// The file-plus icon.
 pub fn file_plus() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VTNjtowEH4Vy720EjGZiR3blKKVck3VStVedtlDSrJsSpogAtsD4t0745AC+wDtpZfxeH6++fmcPB5l/7qWMzkvq+d+MV819fZrsX8RdflpKTd19Fw3VbRtDn20gqUUo/++rfc9RRz6avdtW6yqL+19Xy3lYr7lbE7+DLGIIIf0LE0OoJwwGR2xscIIiJVx6aCgT4RWNrYZpWmlQZNVJMrrZFDwYSmni/l07IDUoeW1KIt9ETVUsmgabuHKEt+2hASdZkhwQAVQoALLktsAllkSLEBxHAHCKPLkXqGhW+aVSdnrlXUmnD51lBnblPpWYMg5yFglQDoLmhItw6PNIVHa8qQkM7qknjvyglSnHeks6eJRU+k4wQxYQaBqrOjEDYrVac4NgtIcAqgcz6ADEgaMsMOwyozdbDScEALD0slv8jChyc4DG3HegBnXMiDgCIxjLQzFiRVBb4R3fdfU65f9wNL6hgUYWGHqIiaDH86uef/uzfv68J+sv0dW3W7+UPWGLiT3EU/XXDiRKmtyxzBoLjBt19JXL/r9rttUDPu9KNcXS/SrLgPdtNCLsanbalVsybzrDm156/jR1e3Fc1ce8aM/Ta97oX0a4XP+adD5L3o570xO5M/uterl7CiRxU7OfDyRnZw9uol/Op1OT78B"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VTNbptAEH6V1fbSSmbDDLss67pWJC49ELVSlB4S50ANcagpILDTg+V378xi6jgPkFMvs9/O/8y38HCQw8tGzuWiKJ+G5WJdV933fPcsquLLSm6r4Kmqy6Cr90OwhpUUk/2uqXYDeeyHsr/t8nX5rbkbypVcLjqO5uAbCEUAGcQnaTIAlQiT0hEaK4yAUJkkHgG6SGhlQ5tSmFYaNGlFpJyORoD3K3m1XFxNHRAcW96IIt/lQU0l87rmFl5pwsuWkFLHKVI6oAIoUIFlyW0AyzTyGiA/9gBhFFkyp9DQLXXKxGx1yibGny5OKDK0MfWtwJBxlKGKgDALmhItp0ebQaS05UlJpnSJHXfkBMFEJ4RZ0sWhptJhhCkwQKBqDHSUjMDqOOMGQWl2AVQJz6B9JvQ5/A79KlM2s9JwgHf0Sye7yfyEJj0NbMRpA2Zay5gBp8Q41UJfnFgR9EZ419d1tXnejSxtLliAkRWmLmAy+OH09ccPb97Xp/9kvR9ZVbP9R9UbupDMBzy+5iIRsbLmByVBc0MDGeG+8ldrzhmbtqEfgBh2fbstucLPvNicNcGfqvDM027PyrpqynXekbpv901xafjVVs3Zcl0c8LM7nluWM/m7fSkHOT9IZNHLuQtnspXzh2TmHo/H4+Nf"));
     &ICON
 }
 
 /// The file-search icon.
 pub fn file_search() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VTBjtpADP0Va3ppJWLGnplMQgFR5UrVSqu9LNlDBAFS0oAIu22F+PfKE9iFVr22l14exp6xn98bZXZU7fNKDdRwUS7b8XBeV7vPxWEN1WKUq00VLau6jNqy2M/X0ZxyBZcT9011aEe5emrL/d2umJefmvu2zNV4uJP7cv0jaYhoSvEZ3ZQIE3AZEWrnwQFpdEncBZwasOi1z0iDRUsWSIPB1Jou4Idc9cfD/oXBeNjvSK9gURyKqB7lqqhroXCV0beUGCzGGYNBIgsMjOQFhQYJZiZkCGw4QeAwBpqmyM4CZSm6WKop+sSF3zROgFD7OCON5BioQ42GgAJodOylPfspGbReNrXeZGQwToVRCmQwsQnYgGQwZQsOteGMJGByEAJrki7wNp4KQUIrR4gxkR1s6MShR9AwSJlJWZJOLoSDQXQL5KZhQ5edF3ZwVsBdZOk68KUxX2ZxGP6QK1hWtWg9qavV+tC5tLpxgTpXxLpIzJCHs6/fvvnthb37b9ffs6tqNi9m/WIY52py5NO1Fw4SZPeBkWUUO9BAQdI/FLr01bxm25S5gvaw327Kl/nn/9G3ahHeBaF7TdZVU86L3ShX++1Ts7gtfNlWzWtlsjjye/JoKD31r3knmFihmViSD5BOSRTRKf0jZme1VU993T6XrRocFQt8V4NZpNG7XoBIo+3px576oQYzjSEhJdPTj6fT6fEn"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VTBbtswDP0VQbtsQKyKtGRZWRZ08NXFBgy9tOnBiN3Ei2cHdtptCPLvI+WkaTbsutMuzxRJkY98gu/3cnheyamcldXjMJ8tm3r7uditRV1+WMhNHT3WTRUNVdEv19ESFlKcMm7bejdQztNQ9V+2xbL61N4O1ULOZ1u+z9dvQIsIckiOaHMAlQqb0UdbJ6wArWyajAb6WBjltMvomlEGDHlFrLyJRwPvFvJqPrs6MSBzJL0SZbErooZaFk3DFF559CUlpNJJhlQOqAEKVOAYmQYwZnHwAOVxBgirKJJ7hZZOmVc24ahXLrXh65OUbmqXEG8FloIjahUD2Qw0JToujy6HWBnHkxJmdEg8M/KCzNSkZDPSwaOh1jrGDNhAoG5smDgdDWeSnAmCMpwCqFKewYRKGGqEHYZVZhxmp+ULITEsneI2DxPa7DiwFccN2NNaxgp4KoynXhiakyqCXgnv+rqpV+vdqNLqQgUYVWHpIhaDH07fvH3zxwt791+ufydX3W5exPpNMKTwHg+vtbAipa1+RAIRQNNCeaV/CYzuu5uUdsRphPwD0B6YEX3OTNqupV+HGHZ9t6lemB3P0fe6DC+GFDk7m7qtlsWW3H331JaXga9d3Z4j1+Ue34Mjbf3hPK2cyG/dczXI6V4iww85vY+0cnYSgEwz0Q8T+ZP89CTYwaGYnIfD4eEX"));
     &ICON
 }
 
@@ -2491,7 +2491,7 @@ pub fn file_text() -> &'static Icon {
 
 /// The file-up icon.
 pub fn file_up() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VTBjtpADP0Va3pppY0Ze2aSCQWElGuqVqr2sps9RCSwKWlAhN2qQvx75QkssB/QXnp5ceyx5/m9KI8H1b+u1FhNqnrZzyaLttl+K/fP0FTTQq2baNm0dfSyjRZUKDhX77tm308L9dLXu+/bclF/7e77ulCzyVZ6pfULaYgop/iELidCDy4jQu0ScEAanY+HgFMDFhOdZKTBoiULpMFgas0Q8EOhRrPJ6MxgNhkNhFdQlfsyaqeFKttWKFxl9C0lBotxxmCQyAIDIyWCQoMEMxMyBDacIHAYA+UpsrNAWYoulmqKiXfhmcYeCHUSZ6SRHAMNqNEQUACNjhMZz0lOBm0im9rEZGQwToVRCmTQWw82IBlM2YJDbTgjCZgchMAaPwSJjXMhSGjlCDF62cGGSRxmBA2DlJmUJemkIRwMolsgl4cNXXZa2MFJAXeWZZjA58F8vovD5Q+FgmXTitbztlk97weXVjcu0OCKWBeJGfLh7NqPH26+rk//rfp7VjXd+s2od2ZxoeYHPl574aWfXe5lG3cZ0226ulDQ73ebdf029vQe/WqqYDWhuyTbpqsX5XZaqN3mpatuCz82TXepzKsDfxYRYnscXdMREuBPbHL5eTjw/4jVSUB1p35uXutejQ+KBX6r8WMkot3pp+Px+PQH"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VTNbptAEH6V1faSSmHDDLvs4rpWJK5ErVSlh8Y5IEMcagrI4FSVxbt3ZjFx3AfoKZdhZr6d32+Xh6PsX7ZyIZdF+dSvlpu66r7mw7Oois9ruauCp6oug0MXbGAtxYzeN9XQE37oy/23Lt+UX5r7vlzL1bLjWA69g1AEkEF8kiYDUE6YlD6hscIICJVx8aRgEgmtbGhTCtNKgyaviFSio0nBH2t5s1rezB2QOjW8FUU+5EFNJfO65hbeeMLLlpBSxylSOqACKFCBZcltAMs08h6gc3wChFGEZIlCQ1aaKBMzmijrjP8msaPI0MbUtwJD4CRDFQHpLGhKtJwebQaR0pYnJZmSESfcUSJIddqRzpKMBDWVDiNMgRUEqsaKjtykWB1n3CAozUcAleMZtM+EPoffoV9lyjA7DQf4g37phJvMT2jS08BGnDZg5rVMGXBOjHMt9MWJFUE3hHd9W1fb52FiaXvBAkysMHUBk8EXZ19ffbi4XR/fqfp/VFXN7pWof8hCgo84vuXCcTya7zSLuWMhXOZ4MnrT9HTJPKdu2ob+A6If9u2ufC11soPfVeHppxWfnXXVlJu8I/e+PTTFJfCzrZozclsc8RMvJtbjuX15LX+1L2UvF0eJLP7IxUPALV+Hj+M4Pv4F"));
     &ICON
 }
 
@@ -2509,7 +2509,7 @@ pub fn file_warning() -> &'static Icon {
 
 /// The file-x icon.
 pub fn file_x() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VPBbtswDP0VQbtsQKyYtGRZWRYU8NXDBgy9tOnBi93Ui2cHsdsNCPzvI+V4SfYB7WUXmiJF8vE9+f4ou5etXMhlUT52q+WmrvZf8/5JVMWntdxVwWNVl8HvYANrKabkbVP1HaWfu/LwbZ9vyi/NbVeu5Wq551Ku/AyhCCCD+GRNBqASYVL6hMYKIyBUJolHB10ktLKhTalMKw2aoiJSTkejg3drOV8t5xMCcke8W1HkfR7UNDKva4ZwEQmvISG1jlOkdkADUKACy5ZhANs08hGge3wDhFGUyZxCQ6fUKRNz1imbGP91cUKVoY0JtwJDydGGKgLy2dCWaLk92gwipS1vSjalQ+wYkRPkJjohny0dHGoaHUaYAjsINI0dHSWjY3WcMUBQmq8AqoR30L4T+h6eQ09lymkOGi7wFz3plDeZ39Ckp4WNODFgJlrGDjg1xmkW+uGkiqAHwlzf1NX2qR9V2l6pAKMqLF3AYvDDOdTv310+rg//lXo9papm91enf7RCSh9xuNQiJk6FJUPsWg/HmnOzpm3oxxddf2h3JTf/nhfbcyT4VRVecaL1HKyrptzkewof2uemuE78aKvmnLkpjvjRqcS5YX6JymPxqDy+N0V14lHO5M/2pezk4iiRzUEuXDiTrVzcJzP3MAzDwx8="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VRNj5swEP0rlntppeBlBhvjNI1W4sqqlaq97GYPNLAsDYUI2G2liP/eGZM0SX9AT70Mz/M8n8/i8SCHt0ou5aoon4f1atvU+y/5+CLq4tNG7urguW7K4FewhY0UJ/K+rceB6Neh7L/u8235ub0fyo1cr/YcypF3EIoAMoiP1mQAKhEmpU9orDACQmWSeAboIqGVDW1KYVpp0OQVkXI6mgE+bOTNenVz6oDg3G8linzMg4ZK5k3DLVx4wuuWkFLHKVI6oAIoUIFly20A2zTyHqB7fAOEUcRkTqGhU+qUiZl1yibGf12cUGRoY+pbgSFytqGKgDAbmhItp0ebQaS05UnJpnSIHXfkBMFEJ4TZ0sGhptJhhCkwQKBqDHSUzMDqOOMGQWm+AqgSnkH7TOhz+B36VaZMs9NwgL/ol068yfyEJj0ObMRxA+a0ljkDnhLjqRb64qSKoAfCu75t6uplnFWqrlSAWRWWLmAx+OH0zft3l4/rw3+l/p1Sdbv7o9NfWiHRB5wutYhpp8KSoe1a3441dx56p6e981yh7Vr6G4hh7LtdyRW/5UV19gQ/68I/A9r12dnUbbnN9+Tuu9e2uCa+d3V7Zm6LA350KnFuOo8hF/JH91YOcnmQyKaXSxcuZCeXj8nCPU3T9PQb"));
     &ICON
 }
 
@@ -2557,7 +2557,7 @@ pub fn fingerprint() -> &'static Icon {
 
 /// The fire-hydrant icon.
 pub fn fire_hydrant() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVSxctswDP0VHGcZJkhAFN3El55WZegay4Oudh03rp2L3WTw6d97oKg4vnbI1gV4BMGHR0DU4myOrxszMzcbWHWnbrK7bU2327Vm/jFiW3N3tv385rk7PcLqtjX3AlwLOPTsoUyWoAJqKqA6YikBCIhyAhFwk4wAP7QGfmx3ynu33T+1Zjq/mW6u6pHW/1irxKpWayWAgKBUJQi66Adb58h7RokVSBPRgdQRI3sQIItMPIBgQz5JlOmI8ukEKpVLHqWR5B7uPQoQo6sT8BiihwzZR/AYnGKnCdFHIA+cFCYQgHxDhLqsiZIA8kAObUkZuSoTkLvwjljLDZjRNe+oHhFr+YwTuUMvrKtKWLOcBgWIMGpqQhppWEVJzWhd1HiupaDkcmTwF2p/qTg25eNMd9vN4+lfU3XXU3UQawcVigRQb6sSXOpYUAW1S2MJqEJ0LgMS9Q1nSxalSSIsSj3kKYThcIZpClY7UDuIGIlBPbNX/3BPLtGl9gUU7ZZ+MiFPgXiEevtBHHFWnIBegRhio0b3BvIEtFo+mjVkziQulxrxcJGGXPKfeCn+uqclBoH4ldAJJGP1GUJU+Hd4yP5ElS79ALrrPwChQIVBvtlEA8npRyUXwv1hv24NHE8vh6f1e4G8nrxtV6dHfe7o5BLdbffr793zbWteDr/3q+uNn4ft/rJztzp39kuJzP30ShqP2kjS1WHw/1OdtnS6mZvC/Dq8ro9mdjZWzYuZLSZVURZ2WZiDmS2qwi/7wnTD7vp4Uv9mZrYv1C1sYQta9n2//AM="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("jVTJkhoxDP0Vl8+Nx2svhFCk+toccmU5dAUCnenAFJCZA8W/50k2W9Uc5oD0LMt6z5Lp+Vke3zdyKEcbsWpP7aD/vpBt3y/k+DGiF3Jy1pfx6K09bcUKkWkQvg7CKuedyNkaUQrT4FdXKg8F1sakBADfsMGx2UKK311PdSfd7nUhX8ajl80TnyH+R65clTVZjbpBBBXKHNZWLto6RW4ZyBehqZQVAWoqSAjCaOWNj6DQRToJVfEwQDzNoCS5xqkAxeRmUxhhvLI1A6cKkCfoXQVYWMKWEioEjBOeFTJAWYeSipbgZAHYMFbp3CRky1QA+Fb3iokuYlRtbqi+Ik/0CXNxdD54WpXBU5alILaNqiiVEUUaT6JC7ZW2FcUTF4Hc59cK7l7a3RmvTXmcad9ttqfPpmqfp2pFVVtRqoCek9cYguWOFaSgtjyWQpEQmktEgXzjk8UoQ8MiAOqYR1DEwwnyFDR1AIR4DngF5D2eBfxsaiyX4/YBULfoyRRpCsZfId0+ikMsKmZAVwCoGjK0F4szILZ0NGlINVlcorrieBEoYf+Ff4p77mmuiiCqH0ZZVCKj6W8IFfazcMz+AkvLH4D2+QtgoLZEhZ+aywh29KjCFE8i7ZnA1CJ63r3T7fa7NVbH02H/ur7Rp/Xgo1udtvQxwMl7tO9261/tG+KH/b/d6nnjz77b3XcmK0j+lmMUl3Ql/GQm/+7f10c5PEtN5iCH80GZ5ZleZnKPRZm55SXDnXl3fTyR/5BDjSDcXGc6M8vL5bL8Dw=="));
     &ICON
 }
 
@@ -2671,19 +2671,19 @@ pub fn folder_open() -> &'static Icon {
 
 /// The folder-plus icon.
 pub fn folder_plus() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VNNj5swEP0rlnsNDmNsPtJsFIkrqx6qvXSzBxoMoWEhwmS7q4j/3hmWEtpqD3uoeqmEmTcz9pvBb7i/cPtU8BVfZya3m/Vjao+szG52/Fg6eVNlpnVO1dk6hbvjjLJ3ddlZzJ+taT+f0r35VN9Zg8lnDDoSwctP8L3MugM6ks4eTFkcutHbrFuz7951hOVlVSH+kOf5ji8364JlaZc6FBsYT2l3YNT5LTAlghiYJ3ToM2BShEHEQCgvQozvGIaIRI92SNwZMJloJmMtFKBlvgAJg9U+jKeCkSkYmQOmElrgCs1UDFJ4Gn0GmPZ8AkpIP6RuPBkjLZL7GNXI6iuPQCh0giYSmvIAAwMhOVCMBEiIJh55QbGxFCGqDSrRg4m9V2JFHVMpfKj4xDART7Wo9pfZ9bouXbbt2uZofvedSZ5rqCpr860pa4y2zbnOBm2WBS6aFjSvgzVTK60q0uu/fn9Dv21F/8wkwuySAZMX6OcXHeKHBDoJiUzqK0nd1GY+BNuvaVaYP8cAhP51EPbp6ToHb0/INrvAx6hfznvR2AmLSAuJ9l/0MgxtseEL/tg8GctXFw70avkqche84av7cBE99H3/8AM="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VNNj5tADP0r1vQaZvEww0eaRpG49JBVD9X2sJs90DAQGhYiINtWEf+9NssS2qqHHnqrxOBne+bZjB8PF9E+52IpVqnN2vXqKWmPUKTvduJYOFldprZxTuW5dXJ3J4Czd1XRtZQ/t7b5eEr29kN111pKfqOgowh8fwVfi7Q7kKP47MEW+aEbvfWqsfvur45AVpQl4TdZlu3EzXqVQ5p0icOxgfGUdAfgzm8RtAxiBE+a0AcEJcMgApTaiwjTO8YhosjjHYp2BqC2BlRspEay4EtUOFjj43gqGJmCkTkAveWFrjSgY1TSM+QDUtrzGWip/JC78VRMtETuU9QQq689BqE0WzKRNJxHHBgYqYFiJCBCMvHIixrGUoy4NuqtGUzsvRBr7phL0cPFJ4aJeKrFte9n1+u6fNlt19RH+6vvTOO5hsqisl/qoqJoU5+rdJjNTU6L1ULmRVizaSVlyfP6P79/Mb9Nyf/MNITZJSMlL9jPLzqkDwnMJ6JS5tYQhOg9NaTMla+qKzvXw+Zzkub2d0WgND9rYp+crpL4s1g26QXfRv2rZvK1WIin+tm2YnkRyK9GLCN3IWqxfAgX0WPf948/AA=="));
     &ICON
 }
 
 /// The folder-search icon.
 pub fn folder_search() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VNNb5tAEP0ro+3VrJn9YLELyBVXVz1UudT4gMyCqQlEQNJElv97NRvikH4ceqh66YHZ2RnmzTDvsTuz4aFiaxYVthyS6DYfTlAXccZOtVd2TWF7b7B5fzh6lZ8xoPxNW49DnLH7wfaf7/KD/dTeDDZj8BhnzBMZg6cX51tdjMc4Y4Jqj7aujuN0S6LeHsY/KoGybpo4Y+/KsszYMokqKPIx9yjmEO/y8Qg0+0cExU2KILkOA0AQPDQrQK7kCgTZFF1EgHBvCJDcgNhqEKnmCjUICDgKdKcOcKoyE5KZkA2oLT3ocw0qRcGlNqAAJdcyIEdxEYQ0jRQpatBcBQpQQ8ADJckJud6ihhXXlEd0COQJBzEBoKQjnXBRwdSKPOqNaqvdkcpnYEUTUysFSM2vCFfgay/q/WW2Xt+nZQ9j353sj3fvSs9rqKlb+7Wr2zhjfXffFo6bZZVES1JLEi2fpTVjK28a4us/f3+Dv01D/8yVhNmSMWObM17mi9bcuE/4gOQ44xM0rLj4deKlYtax7Vo7V8ymbk8/Kwa5fquZQ373Kpnfi2lTnPE9Sq7MZTkfPeRGGliRJf5UaGgjKjT/ZjAn+CphC3bbPdiBrc8MyTyy9c7zudELZzyfq4W/X7Antt753AUoJRf+/nK57L8D"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VNNb9swDP0rgnaNVVOWLCfLggy+pthh6KVND0YsfyyuHdhu1yLwfx+pOk66tYcddhtgk4+k9EiT9N2Rd085X/BlarNutXxIuj0r0y9bvi+9rKlS23qdTdpd4eX+ljOK39Rl3+GJx8623w/Jzn6rbzqLwWd0ehLBywn8LNO+QEPS3cKWedGP1mrZ2l3/V1dYVlYV4k9Zlm351WqZszTpE498jvGQ9AWj2q+BKWFiYIHQUciASRGZOQOhgjlilDE4j0SLTkg8aZjcaCZjLRSgZqEACU7rEMZbZmQyI7NhakMv+EIzFYMUgUabAYaDkIASMoyomkDGSIvkIXo1soYqIBAJvUE1F5riAI6BkHQUIwESoopHXlBsTEWIcoPaaKfi4JVYUcWUCh9KPjFMxFMuyn170V7fp2Z3fdvs7e+2N43n7KrK2v5oyhq9bfNYp242Vzm+tC2oXlfrYlpJVdG8/s/vX8xvXdE/Mw3hosmAwSMMl43WwrhP+AoEnPCJGjnl+4HTjdvrCOsyeBAlNVBFhkpCda6lbmp7uUvrst7/uUsg9Ntt2iWH8zJ9vGbr9AifsS/KDKeNy1d8xh+aJ9vxxZEDiWe+uPN8rHrmBEI18+9n/AX92HpyUChA5zAM978A"));
     &ICON
 }
 
 /// The folder-x icon.
 pub fn folder_x() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VNNb5wwEP0rlntdvIyx+dhuVitxpeqhyqXZHMhiWLIEVkDSVCv+e2ccwtJWOfRQ5RIJe77sN0+ex82Zd08FX/F1ZvJus35IuyMrs6sdP5ZO3lSZaZ1np3B3nFHpui77DouPnWm/ndK9+VpfdwaLz5h0JDo/X50fZdYfMJB092DK4tCP0Wbdmn3/T1dYXlYV+p/yPN/x5WZdsCztU4dyFvGU9gdGtL8AUyKIgXlChz4DJkUYRAyE8iL0cY/BZiRGdELiyYDJRDMZa6EALfMFSLBW+zDeCkakYEQOmEpogSs0UzFI4WmMGWDZ88lRQvohsfFkjLAI7mNWI6qvPHJCoRM0kdBUB7AI5EkLMQIgIJp4xAXFxlbkUW9QibYm9l6AFTGmVvhR8wlhAp56Ue/vs+d1XXrsrm+bo/kzdqbxXFJVWZv7pqwx2zaPdWZnsyxwkVrQvKhqNq20qmheH/P7H/PbVvTPTEOYPTJg8QzD/KF9ITULcEsiEWjiEugLVN3UZi6F7V2aFeZvMYDQv8thn54uanhbJ9vsDJ8jEUbRsJyzslwsK8vvXVlZIRcbvuAPzZPp+OrMgbaWryJ3wRu+ugkX0e0wDLe/AA=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VPBjpswEP0Vy70GL2NswGkaReLKqodqL93sgQZDaFiIgN1uFfHvnfGyhLbqoYfeKmHPmxn7zcjzuL/w/rnka77JbdFvN49Zf2JV/mHPT5VXtHVuO+/FK/09Z5S6a6qhx+RTb7tP5+xgPzZ3vcXkCwY9ieD7G/hW5cMRHUl3j7Yqj8PkbTedPQx/dYUVVV0jflcUxZ7fbDcly7Mh8yjmGM/ZcGTU9i0wJaIEWCB0HDJgUsSRYSBUYBDjnoCLSPTohMSTEZOpZjLRQgFaFgqQ4KwOYboVTUzRxBwxldICX2imEpAi0OgzwHQQElBChjF1E8gEaZE8xKhG1lAFBGKhUzRGaMoDOAZC0lFMBEiIJpl4QbGpFCGqDSrVziTBK7GijqkUflR8ZpiJ51pU+/PieX2fHrsfuvZkf/W9eTzXUF019mtbNRjt2qcmd7O5KXGRWtC8qmoxrayuaV7/5/cv5rer6Z+Zh7B4ZMDkBcblQ4dCahbhlhoRaeol0rcOuqBLu+CVv2kbu9TH7kuWl/Z3hYDQP2vkkJ2vEvmzeHb5Bd4bERszvumo3PIVf2yfbc/XFw60dXxt/BVv+fo+XpmHcRwffgA="));
     &ICON
 }
 
@@ -2797,7 +2797,7 @@ pub fn ghost() -> &'static Icon {
 
 /// The gift icon.
 pub fn gift() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVPJbtswEP2VAU8JIDEaLiLpxkEKXdUfaOSDEDuOG0UKbDVFYfjfixnSdtzUgG89iPM4y5uNetiKzftSTMTtEsZ122+ehvXrtBGMu3ZcXHnw17B5bLvFFcrC62s42nIPub9uxN3tEubt2ObdtBFt1/2lKRpxvy12d7dv7fgM82kjvhlZKgtaOvsVJSoL8SwAAaGU3p01HiO/NwKeVh1l6Id+0QjYjOvhZTFtxP2qfznc81+r+fg8bQRKtOao7lb94rF9mzZiPfzs56eGH8OqP1ru59viCxqJ2u1uPvYRuLIzpSJKfb6RY+j/a+RmebIopEXhyaKcVBZMxUJL60twfGpSeBZ1FJWXBk0ySLd3Z2jqKKQjN2fBSiwNxAgriclKIrLSVjEBaTlrdI11nA4rDudzG4raUCdtKHCUm4S1DkgWvgQlVdBQShd0pThtKanwwrqElCVQo6KqS2krVDIYzVbUXH+CrnCJCU2iZ0D5GDhbJxk9iAb3Q0gEns4qEQdIyRg4C6HmgkIVKwwQaw6pjxisEqNKKWLrH8fWrZbP478Gp+nHPQ5N0wsuKxaUTwMW++UHvqigq7hmLMCwEwO614jSABYVYmy1oC64V0bUbqLAAzMekkVU1kmyD4VbtmiJCklhS6SbLZE2w0pDAexIqagWU1sqxVRGWs96Lb0LERgd9gwH4kOumPyi4Rl6debzz0PPx6fXE0Go2RAueMr2dCMch0WkOUgT+dCcI0yfyMTr8L7YiMlWFHT8FpOHHLMcZ5lYEzZZbmaZGMTkwWf0bGa7TODlrupyV3Op6243+wM="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("jVPbbuIwEP0Vy09FIq4ndi5mWcQqr+kPtPAQlRTYpkkF2a5WiH/fmbGBZrtICDFzPJczFztPB7n/WMuJnK5Fv6va/Uu3e/u+kIybqq/vcpGPxP65auo7UDo3I3HxRbmI8tFCzjB7VfVV1GBq1TT/WPRCzg/6OJu+V/1GrNDyYFUaJ8KoLPkBChB6qQXgL1V5dtV5yXx8cGy/EgigzHWaS+rjQoqXbUONtl1b42nf77rXGs/zbft6Pke/t6t+g1akSezF3Gzb+rl6R8eu+9Wuho6f3ba9eOarg/4GVoHJjvez6f16sCagNcFgTZnCJm3ByqgkT0XG0pAhZ1V6VeTKgg0OlZ3CGdrSKxQFo0RBaoXPSBQxoSxZFr4AWbmqD/V9DJfll/N1jJjGiAdjxEiAtUklSSZIaywSq9gZvO3MmSLmsqmixjXGeIRVEZQQU9eICkTOGvaC4f4DzHQWmMAGegZUj0GGNF77CKKB0xICQU6yCMROhGIMsL4ruSFX+A6d8D27MIdPjgNjHEr40T+vrdmuN/3/Fmfos7kszdALTgtWVA+BPl2+4wOqwl8zaLwdCmJA5xKzcC5doOZRNU3BszKicQMFnJnhXMyjtAyaYyg9YY/BjwfIkKRAJ1R0M2y0lMCBVIp6sWVCrdjCYhG2G/zAnQfWuBPDmfhcyxe/aXmWXp39+vHQ88nD6/HAlexwNzzlZHgjnIerZZqztp4P7DXC8Jdj+dZ91Hs5OUhN4o+cPEUwjmA5ljvCdhxZxB3ifEzPZnkcS7g9NL491N4aejwu/wI="));
     &ICON
 }
 
@@ -2821,7 +2821,7 @@ pub fn git_compare() -> &'static Icon {
 
 /// The git-fork icon.
 pub fn git_fork() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("zZTBbqMwEIZfZTS9JBIY26lZmgJK76n2sOqlcQ4oGMJCIMK03VXEu6/sNkuSptruoWqFwOPfxv79zcBih/oxxymGqcp0HG4SXUKRRhLLws2Lzs2atnRzJhHM0F1ddDqS+KBV+2ObrNT3+k4rifArkuhyifB7HzwVabeOJHIqEdaqyNfdSy8OW7Xq/usVyIqqiiReZFkm0YvDHNKkS1yjMbPiNunWYGzf+kQA40TcMBMQARQYMLg6L+9n3x/sQanZUXdtU6rTvrv3yEhw6Q9yVdTqZ1PUkcS2eahTa9LL49Az2N7kyr8wVy5xtuP9IVsOk1cExRnNzru/ZezMGLs8J9qZH50E77nGc+japNZZ024iiTaukk6NAgjGoFdJpUaM0GAyhmHMDcANxobxAaGkqp4Vs7zJXluNLo7zO/7HBHa6JjXU6RH1wFboPDA1fMOBA7WXD9+ImAsiTPtXtyBBEDE37YSIgWnd1OqQ6awylfAuqqtkO0B9G/cs3dFrTonw/d47PsLVkUdGrXlGT9xTe1Rr3waf69+Wzsv9jiR/2B9pVtTlUMv51/lKXxnz8hgd3DSPSuN0h9Q8nnC6oA5z2LJ3kBtFW4U6bOlgg9NF4EyIWPZ9v/wD"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("zVNNT+MwEP0rlrm0UpLahmRD6Vblthe0B0QP0B6sxkm9cZ0qNrCrKv+dsSFKSlstHJCQNcnMmw+P3owfdtg8FXiMJ5nIzXSy4aZEMvu5wKUMC2nDvKrLsKALjJzrTktrwPloRH275SvxW98ZAc6/AIYMlH+t8iwzuwaDETDWQhZr+2ZNJ7VY2U+loFwqBfpZnucLPJpOCpRxy0OHUVdxy+0aubZvkihGlEXxNXUKCEEUzuVxuI2+791BiLvR2LoqxXs7bHukUXqRdLCSWvyppAZPXT3qzDc5KkAcbSd5Zd+YV8ic7VjT55ah8wMG4yOYj7u/ofSIj14cA33kVw9h9LrjBbI11wYmsIFIrytuxSBF6RCZFVdiQCOSng9R5wtTFKZDx3GPIa7UK+LKu+nVanC2P9/hfwLo+5rEsU72WE/9hs5hg68ZUEv8SdCPKP4V9zBPIQJkDn9IutzzUeITKNmr4gq3KR35utKiT/5MuZX5EP0rvu3YPz2XWbYjVwx6SZKmndGbfIDNL3v6M6nLbmmK7/McDhoDwQHeVE/C4PEOE/d5xuMHEtCALpsAM4cYjwC2DHAFehpA2WXTNMsX"));
     &ICON
 }
 
@@ -2881,7 +2881,7 @@ pub fn graphics_card() -> &'static Icon {
 
 /// The grid-3x3 icon.
 pub fn grid_3x3() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7ZRBb5swFMe/ypN3SaTg+NngkixEkbgybdLUS+seEBDqxYUIaDsp4rtPDhCSTJqqHtZLD9jmPb//+/Ozxf2B1C85WZJVmm3r9Soxev8jbh5Bp4EiO+3klU4d8Vs4CSoCQ/q20E0dKPJcZ9XPfZxk34vbOlNkvdrbYlv7jYOkXsjBpdIVwEFQV7rA6Y3g3Rj2kdMOST3g0cKOISIV3g1wQE49Ie1CUC79vhTdXg/dvhxdWx+hCwvq2XyvYFedRC/QTeEQPN9oW6MbyeMUnnRPnTrzvcC5tcHsgnp3iszXq/lA6p9I+SfSdyGdd5c1h6aKi3pbVk+BIse1iZts4oM/hTqJTTZBynwxhTHn+OD4U4s1hzRuYscEisTGXEXYJ/gOPGy1sUA2RuePTXcQ+QUqVGRzwNbG7Ak5lpq9x5WZfLn8gUwvoUpgkQSUY5OiLDJFoG6qcpfZprrYnd6dV50elZGi545ho4ssifeBIlX5XKSXiV+lLsbMJj3gV8Hb+bkNZMAiZB9lxNK8IsotUf4GovyKKAMZoYT/+yH8L6IMkFkfyD7EyEC0f8iMPJUvWU2WB4J2eCXLezbDGT60M8LHCLORtn34Aw=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VTLbuIwFP2VK88GJGL8CG7KUISUTRdUM9Kos5jShZWY1IProDh9SCj/PjYJpLAYVV101UV8b+7jXJ9jy3c75J4LNEWzXK3dfJYZvf0p6wfQ+dUKbXRUVDqP+CuPMrpCcEjfWl07X/DkVPVrKzP1w946tULz2TY0h94bBgJPUgYxFjEHBhzHIgaGLzhr17SLHCt8PbDlZVhTSjGfXPggZXjCRXA4ZiLpWmnc4XmnbfeO71964wFCvkMIXgvRAbQmPQTfFobRNF6KvUmPuMdJ7eY7gLdbO2zWA/xZofF8Nj4o9V9J2ZekH5J03F7WAupKWrcuq0evzt43slaDBJIhuEwaNaCYJHwIfS5KIEqGQdYCclnLyPhWacxZhHwJ3woPa22CIAuji4e6PYjiRCr/Lix2tAmxcEJRUC3c48oMvp0+IMNTUQWQ31TcULK3/ShbWn/vwdVVuVFhtLab43/0ovM9PsV0Evdho63K5NYnqvLJ5qeJv6W2fWaR7+h3zpqOyhkdFuiwd9BhZ3QIiGtPhwAl159Mh53R6T40Qo/ls3JoukM0LC9oekdGdETvmxFifYSESNPc/wM="));
     &ICON
 }
 
@@ -2947,13 +2947,13 @@ pub fn hard_hat() -> &'static Icon {
 
 /// The hash icon.
 pub fn hash() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xZDBboMwEER/ZbVnB1hLTgINiNzTH2icAyoE3DgmCm5yQPx7ta1aoL03srTWzGpHT7PvsbvVmOCmhrLwxcKmGgtrNWZTJ2J9KXwDZarxmWC9XcEKIiB+ai5h/aIRjsbyZW5N3XiNYbYJ61kmacx7Gqa5y0CB2vEkGiNc6yqN0Plre6o40rjTj17cTekbjgukGl1rXPVaXFKN1/bdlfPFW2vcuMnLnp5IDuGUJP4kiR9G8qsryV3JWVcKloHaEfH3n4TyT1cK4i+S+DEk3FVYZyjw3N6qDpMeiccdk30kSNBhECi/HRIRO8Nw+AA="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vY7NbsIwEIRfZbVnA1lLLhB+RG+9cOUA4WDVITEYGxEXDpHfvXbVNol6r1Ze7czIo+/QYvOoMMdlBUp6OTKrAqUxBa77Tpb0TfoaVFRbgtnrFKaQAaURQwmzfYFw0ib93Bhd1b7AyXo5qQadFMOWQr/3ZSxA7Ii28++j67HOllE1/u4uZerV9vKrR0+tfJ06x1x0rtG2fJe36N/dh1XD4Oy07ZKNamlBPPzF5AmTDzAFRNC3iClg/nX8JybvYcaHDK/uUTaYt0hpPTE/ZIwYHQND/uMQy5ITwvET"));
     &ICON
 }
 
 /// The heading-1 icon.
 pub fn heading_1() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("zVHBbqNADP0Vy6dGIg42MzBJkyoSV/a6h+30gAolbClUgW0PEf++GiAk6Qd09zAez7P95un58YTtR4Eb3BbQHdO6fWmObzuLQ16lXX5nwCygfU6r/I7JN8ECLrWlgaVZWHzYFpClXbqsdhbTqvqC+O79nnYHyHYWfwiEpGMBRaEKQCAgFSoQigIZYzwhc0dIGiRZuxgzU6AjEGAhHYQuCUhCM42ymvhYTeOs3HzCCtakXX1icNlIMRGMV3wGrxvd16yScLjimXf+aRQ/EVxLO4tdk/5lEV7Kyhmyr8ri0FlcPWxXxY1VbHF/4v7aLkWRBheSIWMm0Requqlzi9B2x+Y1d9Rl/Tq/l59l1h0cLbFWF7gq6/w5fd9ZPDZ/6uy28Lsp60tln534nsN+dS0pmiVF/4ukwRsz6jH/RMuXTYrbpNxskn0SDYZEJ4NlEJHon9/vntxrUqzOoqeDHr41H3mLmxOyC5+4efQ99vip91DOCHu+Q/r+6S8="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vVBNc4IwEP0rmZx0BiIbwkfVOs5w6QGvPVQ8MIJIjeAA1QPDf+8GENTee8hm973dty/Z1rS8JnROlwmpijArD3lxfg9om8uwiicucaek3IcyngAzXHNKRk53ie5OA7rC6SisQl3iaCjlC2Ko+hJWRxJhteHEZpbHiWC2MAknJhO2IJw5Ju+i1yNDB/YT7r+p6AEw03IQBM4s01aJybjt9qMgej1MunFMcN7HCwUU3yuorJPoBbrLu4OPjWo1CN9uL2/QHTZ15nuBR2t3syjwFVBySKX6kLVMk2MV0NlqOUuevgqQrKF5/C7BHIuo8Ilq3No4L3XLux8KHjdkeRZjVVZFforVxjQ7DbV+S6PqqLYxsMQIyzSL9+EFiSL/yaJn4jtPs5FZRzUswG7+voCrF/CnF4CBPomLwW8tEwdD5/5fHfOFxQSIu+n+UI2e82tc0nlNQYUbnW8NDTTYNRrldwQ0QyFNs/sF"));
     &ICON
 }
 
@@ -3055,7 +3055,7 @@ pub fn hot_air_balloon() -> &'static Icon {
 
 /// The hotel icon.
 pub fn hotel() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("zVLbbqMwEP2V0Tw1UjJhfAEnm1SReGV/YOs+oEIJWwJVYLsPEf++snET0h/oPjA+nvEcH8bn6YL9R4Vb3FUwnPO2f+3Op71Fj5t8KB8MmAX0L3lTPjBFRi7gVlsZWJmFxcddBUU+5KtmbzFvmi+ZyO3f8+EIxd7iTwEx6VSAolhJECBJxQoEJVJMMQ2Z64mYNIhs42LKTFInIIAFaRk7IEnEJrSyCnysQjsr15+xgg1pVw8MDk0UgWBa0s/k/KC7mlUW+yW98l5vmsQHgrm0T7Eb0r8swmvduIEcmro6DhbXj7t1dTcqtni48Dgfl6ZEgyKhM48MJfrG1HZtaRH64dy9lY65bt+u+9XfuhiOjpWk0bd0U7flS/6+t3ju/rTFfeF3V7e3yqG48A+WpMf1XBNHJIKoCf4Xqvx8/Ft7TTF9l6Qvjyru/e9dJEinHjDFiYCEOHF2AQPMmQupISMcmMw3HduE1uzOkHNn+d8KEsKHSzx1H2WP2wuyCzlunyKSS176+DyOSzz1uDVRND7/Aw=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("ZVFNc4IwEP0rmZx0RiJJ+IjWOs5w6QGvPbR4yAgiNYID1B4Y/ns3EAXaA5u3+/bz8dng6p7iNd6kqC5lXp2K8voa4Q4rWSczgcQcVUepkhkltuBzNHCWQJaYR3gL1bGspaWgVCr1J2Jr/ybrM4rB2zPkETdgyCGewxFDnDiegxjxOettYCLPDMhHLFxpG1BKuOtDkDLick8DTpgnTCl1TD8AfTkAqA/hgQaaNx006luYBv0TPILjRD2aOqHXPcGz73NSv7xpMF7tsSw0+IgwOmVKC7JTWXquI7zcbpbpRCoKZEPbsVwu8V04hbnvAtCe2gBHfkfDYm8dMczIizwBr6rL4pLomVl+efrWTxbXZz2PcOEOYZXlyVHegCiL7zyeEl9Flg/MLm7oC1zstv+vYNMf3skGkgQdoMTzGfIJ9bU+CHSnoTaBIIJp0Kvdp61MaTj5A2Mpu7PMCubDC3wt7kmF1w2m2ki8/rQJX9BFZw9tCxlAC9tuD78="));
     &ICON
 }
 
@@ -3103,7 +3103,7 @@ pub fn image_off() -> &'static Icon {
 
 /// The image-plus icon.
 pub fn image_plus() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VNLb5tAEP4rq82lkQxm1jyMSy1HXKlaqcolcQ6Ul7fGYAFOU1n898ywEBsrTdRTpapCwOw8vvnmsfdHXj9mfMG9OEnrpbcL6y2T8ac130pN7sIs0fb5odaejDVnZLwtZFOj+VAn1bd9GCVfits6QeMTKjWBwq9B+CnjZoMHQbGbRGabpj8tvSqJmj8KYanMc5Sv0jRd8+nS24fNhhHRz3MGcGMykxkM6LHHZzLfnQEYhtEBTKmcpRflcv+VsF6pOgKMGxx+V/k5FWCObvrALB0cyj3THcthoM8dlwn6+qLTCGZ2HoLZuslE4Oo2Ez6go0BHBjNdmDMS0E1AHwrWgGcNCSzKF+BvrttkB6NDIEl0ED0AAuLP73HBZH0qlCg1mAHxANNXtFCteJJnR34AeMF9SUWp71RDh069sUbwr67RVN2fjMVhE2rkEeY5UTzTGOpMAVR6lX+4urxl1//3Se3T0OdVTtNTnc7Ue9ZReLejcK1caDc1auzrfhFcdN7QsWb7xmb2sA/iUqNczrnKYjtiesEWV3N1FO1owALrdawA1JCsE1hRFnQf6qYqtwmBfw/j7KTRhh0H3Topc1kkUbhHdVUeinhs+FHK4mRZxUfx0W1HV8BFKjjKAKcsSPgbbPq+8QnflY9JzRdHLuhT8YVrTHjJF/cgJgAPbds+PAM="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VNLb5tAEP4rq82lkcyaWfMwLrUccenBUSNV6SFxDpSXt8aAAKepLP57Z3gE20pb9VpVlmF2Ht988zH7eOTVc8IX3A2juFq6e7/aMRV+2PCd0tTeTyKtSA+V9qJvOKPgfabqCsOHKio/F34QfcruqwiDL+jUJBo/BuO7CustHiTVbiOVbOv+tHTLKKj/qoTFKk3RvorjeMOnS7fw6y0jordzBnBjMIPpDOhnnZ8p/HACoOt6CzClcZZukKrijrDemDoArBsSfjX5KRVgtjA8YKYAm3rPhG3aDMTcdpikpydbj2RGmyGZJQwm146wmPQAEyUmMpgJaczIwDQJfSmYA545NDCp3xpfc2FRHPQWgSzZQvQACIgvr8cFg/Wt0KLWYKyJBxheRwvdHU/KbMkPAK+4r62o9UMn6KDUb9YI/tU1mnb3J2GhX/saZfhpShRPPHp3pgIavUzfXV3esuv/+9Tt06DzKqWv1ymddP8TReGPisJ1l0K7qZGwb+cFcKG8LnBm68Zi1rAP8tLTpZxyVdnujOkFW1zN1VE2Zx9Y4ry2+YWUNG8dNFHKj6iyNEfcLM/oalR1me8i6vPVD5PRow3rDsIcnanKosAv0F3mhyw8D3zLVTZGVuFRvneakTif8H3+HFV8ceSSHiVfOPqE53zxCHIC8NQ0zdNP"));
     &ICON
 }
 
@@ -3127,7 +3127,7 @@ pub fn images() -> &'static Icon {
 
 /// The inbox-arrow-down icon.
 pub fn inbox_arrow_down() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VNNj5swEP0rI/fSSsFhJp5AUhJF4krVStVedtkDDWzWDYUIsptWUf57NQbysdp7L73M2J7hvTcP++Go2teNmqsoL57aZbQu7e5btn8Gmy9StbWerX7Uv72saeqDl9eHyltjqmBou6vsvl2k6qUtmu+7bF18re7aIlXLaCcggvHFQwg1J0ZibDQzyQoYQj0zITDMNCcuxgzoa58JWBsTyoZh6lKCvsuxBKauhDj0IzqULsWIPTaiwxE6dKwJBkPCIPEQMLhP1XgZjYeJltG4c2IDebbPvHKRqqwsZaSrE/92RIRAmxiBNQYICBMdcACow2AGJDEmd0JgXAfBVBugZKanQDGiDmkGBDjRZCayMBoJ+0+RBzweCFj4EhQLp1JH3yHIihxED4ATSXGPiwZ6KjQg1GgS0YEm7mShgU6ndDrxA8AZ90wl1PepgidbiiGr0m6e952VmxursLNO/PXEMbktTfnxw/t369N/Y98Ya6vt2dY31lKqVkc6XRsWgknkwgd8gajqqkgVtPum3hZnyH7vHWzufgpqvhyWtirW2W6RqqZ+qfLbws/aVpfKKj/SZzc+nsbXUlgerybu9STda9b0r5T1BqqR+lW/Fq2aHxVJ+KPmDzjyfE088h9Pp9PjXw=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VPBbtswDP0VQrtsQKyaihQ7WRYU8NXFBgzdYU0PbuymWjw5sN1mQ+B/HynbSVPsE3ohaZJ57+lFujuK5mUrFmKZF4/Narkp7f5b1j6Bzb+sxc4G1j1Uf4KsrqtDkFcHF2xwLWBcu3W2bWjxuSnq7/tsU3x1t02xFqvlnkEY4yZAiKVJNcdES2MUV2AoznVMeU5THxMDGMqQFozUNKIPAzOfUgx9TjjQgh8hjvtUMUqfEsQBG9HjMB161hSjMWGUkjKMfq7F1Wp5NZ6Iyt6JLeRZmwUlHSErSz7Sq054eUSESOoESTZGhAlTGRlikHE0B8UxUb6jQPsNBTOpQaVzOQNFcmWsaBFwKpWeckFrCoefohnxzEhgmC9FtnDGc3KBEbhSHmIAIEBKyYCLGgYqqpgadco6UCe9LGr3OnnTix8BTrgnKqYm6+DRlmzIdWm3T21v5fbCKuytY38DdoxvS11+/PD/u/Xp3dg3xlq3O9n6xlpF46PqXhsWg/4RE9WN4acjlUn5+kf8fobGGdpVjp4qNG1d7YoT1fAdHGzu/yyU5twsrSs22Z7adfXs8svBr8q68+Q6P6rP3hbszvLFRPyuXopGLI5CcfgrFnc4CUJSNgnvu667/wc="));
     &ICON
 }
 
@@ -3139,7 +3139,7 @@ pub fn inbox() -> &'static Icon {
 
 /// The indent icon.
 pub fn indent() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xdCxbsIwEAbgV7FuBid24yakOMrIkD4BZrBw6ri4NiIuVIr87pWXQlqpAwvLSff/N3y67QTjWUMNa42UDHJpuQBprYDmNsnTfpRhQIoLeKXoCbMNKQSgN2PTgfOuF4DGcPKHngtordFD+EmWF6PCwAXQa2SN6/fyyAWc/KdT8+LdG3dtsmad6RmI/AYR+mARFdBONM5UmKFnTFlXYMpQ1aV9hUv2D9K4w18iwewuZKsm+kIIXrGY3bpKVHWkQNVjHOlvmW5gAR/+3I9QT0DT+IJ6m+OSLfJdjHH3DQ=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xY6xbsIwEEB/xbqZmNjEBVJAGRngCwiDVYfEjbERMaFS5H/vRapKUyQGFgaf9N6drLfroGlLSGFREiW9jMwyB2lMDqu/Ju75JH1FFNKWkwkVa5bkQA7a9AfW2QKp8WdXF8iZ0WXlf0101cpX6PlNGW2LD3lCeXYXq4aLT6ftbTNeLcblIIj9D2L8xUX4T9bxMKiigrxRLjYJDjLb9DynU7GdktnjVm3r+1JGxVOtmer4O2N0LsJPNj4YwdG1RQNpB7wfX5DuYowbxfsQwv4b"));
     &ICON
 }
 
@@ -3169,7 +3169,7 @@ pub fn iron() -> &'static Icon {
 
 /// The italic icon.
 pub fn italic() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("zVHLbsIwEPyV1Z6KBEvWj8RQQEi50h8o5hCREFJCgkgKB5R/r0zCqz/QHrwe72M8Hi8vWJ1SHOMkhfoYFdWmPO6nFq84j+rkzYDpQbWO8uSNyTOyB4/awMDA9CzOJinEUR0N8qnFKM9/ZTx3PkT1FuKpxQ8BPulQgCJfSRAgSfkKBAVStDHsMvcOnzSIxcjFkJmkDkAAC9LSd0CS8E03yqrjY9WNs3LzC1YwIu3qHYNDLUVH0G7hLfnc6K5mtfCvW3jnvd/Uiu8InqXdxI5If1qETZY7Q+Z5lm5ri8PZZJi+WMUW5xdunu0KSGhQ7gUeXcGDpyiLxCJU9bHcJY43K3b38+CcxfXWcZI0+pHOsyJZR4epxWP5XcSvha8yKx6VeXzhd5YUsG6Gz5q0M4JJLwwFLfoHogyZoHUqIBZ/LMv9a7ewj/vylFQ4viC7cMbx0uvzqmma1Q8="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("XVBNj4IwEP0rTU+aSKUtha7rGhMue8A/sOKhEUTWCgZYPRD++06lgnro9M28mTcf2xbX1wwv8DJDTaWK+lBW568Y37FWTTqRSE5RvVc6nVDiSj5FI+dI5MhpjFdQnahGORpKldZvEdf4F9UcUQLehiGfiJAhj/geRwxx4vkeYiTgrLehjQwZkI9Y9GFsSCnhIoAgZURw3wBOmC9tKfWsHoC+HADUR/CBgOGtgkG9hBXov/ARfE40rakX+fcvHHSHTv3wVuB5tMewIPATY3TItTnIWufZsYnxfLWcZy+nokC2tHs+V0CYgFXEN3WJ2AgzAgVPkkBsJJHBnYwCQlnPjG2KskjBq5uqPKWmbV6cBt+55UlzNC0Jl2IM67xI9+oCRFX+Fckr8Vvmxcisk5Z+wtIBFZ1dxT48w+fymtZ40WJqzA0vtu6M7rqu2/0D"));
     &ICON
 }
 
@@ -3331,7 +3331,7 @@ pub fn lighthouse() -> &'static Icon {
 
 /// The link icon.
 pub fn link() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVDLboMwEPyV1Z4JeB1bPBoQFVf6A41zQIUAjQtRoGklxL9XJijAF1RrzWFm1pqd44DdvcQADyXkWZ/tdKgw01phtGaYwnhgY3S4Zn0FeajwTdquBJlKkK972AObRgJROilECuFca7PdtE2hELr+1l6KUGGs67Lqn8zup877KlTIF0rXTfGRXUOFt/a7ybfCZ1s3ixLnA3vhZHvCH511QmI2NxGJVhkJyLz0If5bSqfc9EumX9r0K8BLBLi2EB6ICV2Q4Jpr3ITIlpKDC8RnC3HwUgOJgUmdTb652E8l+MnjHx/E7BDgvS8FxHVzUTiHc8oILfxq70WHwYDMQPeLwZFs5ll0Gi2kJ8cMMY6nPw=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("VZDdboMwDIVfxfI1TWOajJ8xhMRNL+gLrPQCDQasLFSFdZMQ776EIRiKcmx/x7LinAfsHiX6GJSQZ322a15SzJomxfA/4SlGAx/D4Jb1FeSanCRzJMijzA5wAD6fp6PBJ+LMNibR4tLkTkaK8F43ZqxqVaGrrr+310LXUVOXVb+Q3Xed95Xm9oqaWhVv2U3De/ul8q3x0dZqdaJ84M82MVd44z4M9uVmJTIr0WYlAW4swGFCuCAmdUCCkxCBExMxKW1NyJ5bdOImRmIjkzs3eToBL5HgxX9zPBBzh46v6wdEtbqmOD9OX7Tws30UHfoDciPdD/pnYty16DJaSAvjBozj5Rc="));
     &ICON
 }
 
@@ -3367,7 +3367,7 @@ pub fn list() -> &'static Icon {
 
 /// The live icon.
 pub fn live() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xZPfboIwFMZf5eRcY+0pAQsOow+wFxjlohmITAZGmLsgffelYKao2YVxW5qept/pn1+/tnGHzSHHEJ9ySHWrJ2WkUJelwsW5wm1/p9sNpJHCZ5cFXILLfBIrH3zgfRlUEsyVUiGsi9JOreoqUwhNu6+3WaRwWRb5pv1WJp9F2m4iheIklUWVvepdpHBff1TpOPFWF9UpMz3HIsF4IC64CI7yn4NN85GHpHDZkTkH9tiMC+jjymXCgz4Mbg454kwEP0EX1fYamZh3F/Qy7WhutyQzNranuAlKR8R/Jb1wWoxfq888kCtiHtjaI0NwQ+vHvZxOMBBfL6+5vUnNzcO+xE1rxL3GaD6ngPlyZh75O36R0fo7zRfo4Ht9yBoMOyQbGgxjYuQ5lDhYYxhLRybGQc1tdp81rW01htyKGMbcocQYk3wB"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vVJBboMwEPyK5TNxvEYQQ9IoPCAfaOBgFQo0FCKg6QH5710DLaFBPeRQWd5lZ0dez5hTR5trSn26S0msWrUqnkKqiiKk+1uEm/qi2ozEWB1t5nFJbOaCCFziEt6vAQXBbCmPmLgnfnGAjPBACil5zQtzflmVCVZNW1fnBOtDkadZ+4OsPvO4zRAXE1TkZfKiLgjW1UcZzxtvVV5OnfV+t05negBHdKBvNTlswwXpY2Az4ZA+DMqGHnAmPFTWp0UmjJwx/aEvL8/36oA5D+k7xB1szUjQ91LF/Olc5hAZ4CRidn9l4i1gPe95UjDc+P54xY2Viuv//T8W/ROPuqf4Fjzmys23f7ipRd+ra9JQv6NgAn6dgIFjQWTRCgtpyUhb6IDp1knTmqyozw2IfY5MrXX0BQ=="));
     &ICON
 }
 
@@ -3409,7 +3409,7 @@ pub fn lock() -> &'static Icon {
 
 /// The locker icon.
 pub fn locker() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("zVTBcpswEP2VnT1jmZWQkKnt8QxX+gMxPjDFxSQEMjFNm/Hw752VkGO3H5BcpKfd1XuPlcT+gue3BjNcN1BXY7XoNiVWXVfi7lJ13bS9jcclbtcv1XiCelPidwWJMLkCJYgSUCAFpRKU0NYA8ZgnLkKgXQWBEQaoWIkEKKdYWC4EImGlZSBFwmVuKwU+CgLk9ApSvCPhApKeQgEpzzEzJDzlgVhD0NLgtHXhjOh89qVhNqqDe09w5b1Kee2HEuFn23FLdl3bnMYSl9v1srlrFt03ywgjmd5IXayESmf8wdQP/bFEOI+vw9ORmdv+6bpe/G7r8cSswu2Zo13bH39UL5sSX4dffX2feBza/iOzq/k8v1kh9bT835gWNg3GHP4qxqyga8cc/ixj/xyv5Bcip1vDK+FuWqrzGSllYCWsMkAxryVHiwD4BRiTuByFco9SXZB7D1LnHvhCP6nApQKXymcZBU7a189Q6tv76no0f86y2WKEz8Pb8YzZBSUP75jtF+wg8mN8mCL+IXDu/AezPUWxMDqiQ4QDZnsV2cM0TYe/"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("ZVLNcoIwEH6VTM4Y3YRAtNZxhksP9AVaPDDFKpWCI9S24/Du3U2IyvTA/u/3bXZ5vfD2vOMLvtyxIu/ySfWY8byqMr6+oOpX9/FZxlfLY97tWYHes2KhiBLFlAAImWJSQCzR0yZiQDIJbQSYthXAIoGZdC7QTmAmDBUyAGGkIUOKkMpsK3g88ARg+VJU2BFSATZYCLSUwxgQQlKJB9bMc2lmuXVqB9HJMJdmw6DaT+8ArrhXKsf9knH2Xla0knVV7vZdxqer5XQ3WhaMl4WMkuBRPs2FivUQ0cLE44gR4GtuPHVTb9Fru1Nz2BJvWR+u/uS7LLo9cQqpb9GqrLdv+RHjp+arLsaJj6asb5l1Qdd+MNjf/3+KpL9B9vfPmQu71Vgng6VUhMs1KGFGvqRo6g26dhSFNge+3FmxTsHeXurEGa7QKeWxlMdSyUCjmKV29YMp9f1t7I6G5+DHA/7ZnLctX1y4JPHLF68TmiBwcrbpA/r5Kdf+YBICHEMHsAl4g64KzKbv+80f"));
     &ICON
 }
 
@@ -3445,7 +3445,7 @@ pub fn mail_check() -> &'static Icon {
 
 /// The mail-plus icon.
 pub fn mail_plus() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VXfb5swEP5XLPellYKDDYaQZVGqvGbapKkvbfpAwSFeCERAuk5R/vfeYcjPRdGeNk19wHy+s+/O353PTxtavia0TwexmpXDwTIsF0THn6d0oa1lqFNrla5LK7GnlKDuIdNVCdp1qYrvqzBSX7OHUoHyDYSWAPCrBT91XM1hInDvXOlkXjWz4aBQUfVHW8hMpyngm9lsNqXd4SAhcViFFspqi6uwmhOM+wsn/pgTybjrEE4cFngu4cx3BGDhiLFgLkgEkzD3YA0iCR/8J9w2YMwFc6Rf67jDpOMZ6DLh9Ro7XLbGZetNEn8CQ4A6MNUDC4gEs8FAsxlmvtcbN1bxRxpnBtuNy4lswNiEWWtN7GZhfaTW2s7Jzi8JHg9os20ksayKfKFO59aO9r0o1Zn6kesMpEW+zuKa824CH1bBxTp5++fqZF8XvZrbe5e4xEaeCPdOJWbJGW/d3bGjVK++ocXzo0cctrX6S8c/jMeymS9JPd73ENZDG9pl3cG+RxNb6/VyWvj/nZauaV4HPSFMUwz0tEskNQtIQJHe3pyU7t1HH7nWR0YpJnXfDJIjivk1ivmdWYEFayHTv10W8Y9MXM+EzhZHeTjJBdzH0UZsj2gU0EYEUGKcyL2xLM/U4fMwegnjRJ0/EJzJ4yciClf7F+Ly2zGKN+JTsD269wF2MeRmgjQa+DciarijHbrMX1VJ+xsqcChoP7A7NKf9Jy46GN3zdrt9fgc="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VVLb9swDP4rgnpZgVixZMuOsyxIkcsOKVZg6A5tevBsxdHi2IHtdB0C//eRfsR5LAh2G4YeJH8iJZL6SFPPO5q/RnRIR6Fa5OPR2s9XRIef5nSljbWvY2MTb3MjMueUoO4x0UUO2m2usq8bP1BfksdcgfINhIYA8KsFP3VYLGEh8OxS6WhZNKvxKFNB8VdHyELHMeCbxWIxp/3xKCKhX/gGyiqLG79YEoz7nhN3yolk3LYIJxbzHJtw5loCsLDEVDAbJIJJWDuwB5GEAd8ZN2sw5YJZ0q103GLScmpoM+EMGjtctsZl600SdwaThzowNQALiAQzwUBzGFauM5g2VvFDGmc1NhuXM9mAaR1mpa1jrzdWV2qt7Z3s/RLv6YA200QS8yJLV+p0bexp70SxTtSPVCcgzdJtElac9yMYWAUX6+Ttn6uTri4GFbd3NrGJiTwR7pxK6i1nvPX31w5ivXlAi+dXDzgca/WXrn8Yj2EyV5JqvhsgrKY2tMu6g3NPdWyt18tp4f93Wvp18zroCX4cY6CnXSKqWEACsvjDzUnp3r73kWt9ZBJjUrtmEB1RzK9RzG/rHViwBjL9x20Bf8/E9UzoZHWUh5NcwP842YnyiEYBbUTIb+hB3nvYRTC2z3gN2VlO0kQdvhWT734YqfPXgjN5/F4E/qZ7Li4/JJNwJz56ZRc67dF1+qpyOtxRgVNGh57ZoykdPnPRwxhfyrJ8+Q0="));
     &ICON
 }
 
@@ -3475,7 +3475,7 @@ pub fn map_pin_check() -> &'static Icon {
 
 /// The map-pin-plus icon.
 pub fn map_pin_plus() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7ZPBjpswEIZfxfJetlIg4ODAZtMoFVdWPVR7yWYPNBhCQwAB2baK8u6dsQ04jXrooeplFWF+G3v8zWT+lzNt3zK6oMtEpO1qeYzbA8mTj1t6yK1jXFt1Xlp1cWqtzN1Sgp+fy7xrYcOpFc2XOt6Jz+VzK+DjD1i0GIifvfieJ90eJsyByV7k2b7Ts9WyEbvur46QNC8K0Hdpmm7pdLXMSBJ3sYVrLkas425PEP3Jtxknru3zUKvZbE58mwdz4pKAuBE8YWB7rodz2Ke3aOnzSKoZHA61ms89ok7Am3gQwQtVRI/IS9QWLRnfaAg2UjATgyEHQxDWkzB9PzNY2ADjegMNyBHH5RiJYySuiWBJ3eiNTPL45gnSDd2eQfPoWkkVIbtUoZGQR/pUgwiesL+7L4uulVSRjIUqNItKhnIDBEMKNpTC4GADiARWJFd5cDIkGUQ4hDio4N7Io44rIDYSXdWWjIXfGP3lONhtbddUB/H73Br6c1wq8lJ8q/ISVpvqVCayOacZPGgXeClrGe0aFwU2bCb9hFZqivu7W8N9UJuGY851l6u0PnFMVA4OlBd+6q+4WVfbjUTXBbprpM3eLfVuqX9iqXVeHoY+M3oMTLQ+s4vZZwG0rC9L78BtY4iyKoXpyvXXOMnErS9dm187cxfXozH/bNl1cmaPD5epycJlkpEkIcH/YNG+pBN6rN5ESxdnynBo6OLBmdCKLl6CSfB6uVxefwE="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7ZNNj5swEIb/iuW9tFLIYgcHNk0jKi49EPVQbQ/Z7IEGQ2gIICDbVlH++44/wE6jHnrobRVhXht7/Mxk3qcz7l5yvMDLlGfdanlMugMq0o9bfCicY9I4TVE5TXnqnJxsMRKfH6ui72DDqePt1ybZ8S/VY8fh4y9YdCiI34P4WaT9HibUhcmeF/m+17PVsuW7/p+OoKwoS9B3WZZt8f1qmaM06RNHrBERsUn6PRLoa39KGSJTn0VazWZz5E9ZMEcEBYjE8ETB1COemMM+vUVLn8VSzeBwpNV87iF1At7IgwhepCJ6SF6itmhJ2UZDUENBbQwqOKgAoQMJ1fdTi4WOMMQbaUAaHMJEJCYiMU0ES+pGzzDJ45s1pBuRgUHz6FpJFQt2qSIrIQ8NqQYxPNFw91AWXSupYhlLqMguKhrLDRBUUNCxFBYHHUEksCK5yoOhMckgFkMkBhXcMzzquAKihuiqtsgUfmP1l+uKbuv6tj7wP+fO2J9mqSwq/qMuKlht61OVyua8z+ERdoGXspbVrklZiobNpZ+Eldry3d2t4d6rTeMx97rLVVqfmEhUDi6UF37qr7hZV9utRMNSuMvQ5m+WerPUf7FUWFSHsc+sHgMThWd6sfssgJb12Tfiwl1rJm/5LCcmWlVX3DZo+D1Jc35rUTJl1ybdJY3x6N/dG6Zn+uHhYmyBJ/hYv/AOL86YiqHFiwd3gmu8eAomwfPlcnl+BQ=="));
     &ICON
 }
 
@@ -3553,7 +3553,7 @@ pub fn message_circle() -> &'static Icon {
 
 /// The message-square-plus icon.
 pub fn message_square_plus() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVBBboNADPyK5XOy4A0LC02jSFzpBxpyoIUSWgpRQtMD4u+1ERHkBT2s1x57Z8Z76PF6KzHCbQl51mXr+jnFrK5T3C0RV+pz1p0g5+qFIFBeTGAUBQQEGxWYAEjZIAQtMdYjosEbJzT4ygOdhMoHHRMPah4E2ijtbSThMU3TUzJ3PnMXMKKX8GWVL31yRwbJ9EgxETAhX/HESx5MUpyJNDEHh9cU4aOqZa99XZWnLkVnt3XKh42Jmz0Ny60t2wlMYkVem5mkaZuCq2t3ab8KIX3L8nJG1r9V3p2EUpkZrKumeM/ODF/anyZ/bHy2VTN39nlPT+HgLL2IE7DJ6ATsf3iR/+KDK/xub8UVox5JwgWj0F1hi9HBruxxGIbjHw=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("VY9Nb4MwDIb/iuVzm+JA+FpXVeKyQ3vdYaWHbDBgy6AC1h0Q/30OoqI9xLFfO88bnwbsrgXGuC0g071em+cUtTEp7u4Vx9YX3ZeQcXUkCISXEChBAQGBKwIVAIkwiEDamMhJkeBNExJ84YE8RMIHmRAPSh4EcoX0XJvwmKT5KakbT90MlPU78BUK3/bJmQg2kxNiBjCQr2TmkgezFWfWmpjB4S1F+KyM3WtvqqLsU9zstpviYWPi5kDj/dYhfydQr2wu1dGmEL5MxcKrmzrnquvb5ju3/HedFYuy/quyvrR0oRbRVHX+oS8st81vnT02vpqqXjr7bKCnaJy/ywdX+NNc8w7jAcmGFuPIWWGD8SlchedxHM//"));
     &ICON
 }
 
@@ -3685,7 +3685,7 @@ pub fn mouse() -> &'static Icon {
 
 /// The move icon.
 pub fn move_() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vZLNboMwEIRfZbVnwo/BsqEhonf6Ao1zQIUCDYUo0LQV4t2rJSXgVrkiS5Zm1h59GnvfY3vJMcBtDmnSJZsqVJhUlcLd0rFJn5KugDRU+OSAfBQgwAaHFtclyGeF8FpWdDOqyrzoFFq7rZVrmY6eKcEzGY8lOI4p+BxQN3WmENru3BwzCizr401vPsu0KyjMZHx2q7LOXpJTqPDcfNSpPnhrynqeWEsGIgAZjwQg12T40w1TGPVsWLIJ4Nd+xpr8Ua1GGKU9e2CmZHL4D+sSrKvBOjY1KKYm46v21+R17/J6xOtpvD6MhNPvi8VVr8nr3eXlxMs1Xnp88OPf/zoqsSYs12GtfIcGvjeXrMWgR0bbNwb7DZVo2IfBQJe8Lwz2s+VNx2aLT6duN4fh8AM="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vZJBb4JAEIX/ymTOgLCw2cVaY289rNceKh6IUKRSMEJtG8J/7w5EcWO8kg2bfW9nHl8GNi3W5wznuMggiZvYLp4jjIsiwuWt45I+xs0eEq3WHsgXAQJc8GhxU4J8jxA+8oI6V0We7ZsIZ8vFLDMyPTNTQuAw/uZ5juBrOoJ87cWYVVZlqlXdnKpDStl5ebhq+ydPmj3l6t7RLfIy3cVH7Z+q7zIxLz6rvBxv7hGZfkfLultMAVznq4FWhb2ajHCVtOyJOZLJ7h7WJ1jfgPVcPT8Qqp8jSDXocEpe/yFvQLyBwRtCT6in2xMrMegpeYOHvJx4ucFLHx9CNfytqldiSlhuwuoHLfyqzmmN8xYZbX8439g0RMvddhb65P1qb7SCS9lo8UvVtbPrtv8="));
     &ICON
 }
 
@@ -3757,7 +3757,7 @@ pub fn navigation() -> &'static Icon {
 
 /// The network icon.
 pub fn network() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xZNNj5swEIb/ijV7SSQ+bJa0KAWUvTfqodpL4hysYAiFmAh7d1tF/PdqTGjINtHuHqoKaWTmg3nnGbw+gn4uYA5xJnOdxnuhK1JmCYeqdJU0L01buUXAgWDkUZVGJxyetGy/H8RWflOPWnIgPxMOLmb9Gg4vZWZ2CYeAciA7WRY7c3pL41ZuzYdKSF7WdcLhLs9zDn4aFyQTRrjoC/CLB2F2BFUvZ97nGYkeAi+YEWsoYfhQPP/t79NXoxaUYkNt2qaSr9/dQSLzovDT2V2XSv5oSpVwaJsnlVmNfpHGPlJLY7+HWxDTCqXzpt0nHOy5FkZOIhJNid6KWk6YR6P7KTnH3Ii40RRnHM0s6rr34OdxH209ubtY2OsKymFxpN2Y1D2OjuYrs0CsPYNQjZJjEIsaF/IuFFtxOJO4zWiRHemXIPRoGHT+WFmvx0qzIv+3MrvJ4kO8GfJmF7wDO9EDsxOhGf7A2fVAn79aMnorg4U3/EPFahn08K52vR45VZz6Xs9h4a3An5rRlRr2c0HyX93fRamqi1Z+kYID++ZZapgfgaLRMF/jTXN6s3Gggfk6cqJN5wB7I6PrNr8B"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("tVNRb9owEP4rlvsCUpLaKaxWyxB9H9rD1BcKDxZxghfjoNhtN6H89905ZIQWtPWhQjnu7rvL+fvOedpT91LQOzrJVO6mk610JdHZ1yUtdWyVf63qMi7SJSWIPFrtHWDPTtU/dnKtvttHpwD8BckYq353zqvO/AaClEGwUbrY+EM0ndRq7T/UQnJtDPhXeZ4v6fV0UpBMehljLsU37qTfEDz1fJzcjol4SJN0TIJhhOOPof8+35YveiMYw4HO11Wp3sZxd0SeiNGXY9poq35W2gJSV882C2e8LuBB1eCvFbcgvpbW5VW9hcrgG+nVQBAxJG4tjRrwhImbITlisSCxGCLHHmdpTJvB1+M+ajO4OlnY2w7gMNuzpq/UDVJH840HQYKdt35Ih4IQH+WxlVV9eWYG1/RfAq3l7qjPZeVm2Z7dp6OEjdKmU7H4EFeOXPkJ1zQweuCBEZpu++PzQFu/mMO1uVDBRxfyXccChgbxzk49jxw6DnPP18DgC8Dfnt517vZzouRnfTszbcuTUfDQiG6rF+Xo3Z4yNOA94S2PWrOKaAUZEYlVE1H+j4qmWf0B"));
     &ICON
 }
 
@@ -3829,7 +3829,7 @@ pub fn orbit() -> &'static Icon {
 
 /// The outdent icon.
 pub fn outdent() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xdCxTsMwEAbgV7Fubpz4iEka6igjQ3iCuoNFUsfU2FVjClLkd0dhoClIDCxdTrr/v+HTbScYzxoq2GjSqaASKyQoayXUyySb96MKA+mEhCckd5Q/slwC2Rs7HzjveglkDCd/6IWExho9hO8keTddGIQEvETWuP5ZHYWEk39z3XXx4o27NGm9SfUViP0EMbyxCCU0E8alKqfIyT1F3iLlpGy/9jUt+B9K4w6/jYzyfymbbsIHxuiax3QJK0jZspyUt3HMj0t1DSt49ed+hGoCnMcHVNskowVfZbsY4+4T"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xY7LbsIwEAB/xdozMbHBPEJAOfYAX0A4WHVIDMaOiKGVIv97NwgVaCUOXDh4pZldWbNuoTmXkEBaEiW9jMw8B2lMDot7E3dcS18RhbTiZEDFBxvmQLbadAfW2QKp8Ue3L5Azo8vK/5roSytfoec3ZbQtPmWN8uhOVj0udk7b26a/SPvlQxD7G8T4m4vwn6zl4b5qSLkgIxxLjCOT5YWndCxWYzJ5Hqvt/n8qo+Kl2Ey1fMYYnYpw7cYHPTi4c9FA0gLvxjck6yjGul68CSFsfgA="));
     &ICON
 }
 
@@ -3889,7 +3889,7 @@ pub fn panel_right() -> &'static Icon {
 
 /// The paper-shredder icon.
 pub fn paper_shredder() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VPBbptAEP2V0eaSSGa9s+yajWssS1ypeqhyqfEBmTWmJmABSRtZ/vdqFlyTtDn01B56mRmGmTfDm8f6xNrnnM3ZIrO7drl4TNsDFFmYsEPhHdOjbbx239gss42XY8KACh6qomvDhD21tvl8TLf2U/XQ2oTB9zBhnkwYvFyCb0XW7cOESZEw2Nsi33fD03LR2G33Ry2wK8oyTNjNbrdL2HS5yCFLu9SjHBLiMe32QMt/lBBwHZFFVCBhxjGQILk2M9BkI99lNChXQV6DjhHJRYjcUCWg5EYaCnyuqM71ohoAUQ0TXKDj3kXOEQAqMA5gaL8nGw2gKGCY00caUMTKuajfCgX0a6IYdu8B5IAqhzHua7+MCBKC6Gq7pj7Yt8/ehWDkRs2u6bKo7Ne6qMKENfVTlTmGp/lyMaWbLxfTXiE5dE1atbu6eQwT5uIy7eytAXMH7TYt7S1yYfw7uL7zDHjmji40ulhaln2G4ElNTXl78zvVvW0UCVudxHl8bgU+NxFZoQNQA1mKy3sfJNlIuYwE7SrIG5AxCi5BRij4vfJB0hWU0wsiD0Qw9OJFOSiHCS4wMUoIYgXBiPpVUR2uzOX/NfqeRlcl/dk/qRrRJOm+8tV9Nc2eSR27j/QDfcWp6sqOtd4f4Feto1avtb5Nj1epv/8TrLKT/KC51OfpeCNz2cj8KxshXlai6G/udJH+NF+yCXusn23L5icmyLyw+VrwQE/IbM4TJinb9ml/gpsJq9l8bSaIm/P5vPkB"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VNNj5swEP0rlveSSIG1DQ5Omq4icc2qh2r30E0OKBhCQyDC7LariP/eGZs0JO0eeu+BmefxfJg3My8nat5yOqeLVGfmYXFIzJ4U6ec13RfeMTnqxjO7RqcpgJyvKUGHp6poDbi8Gt18PSZb/aV6Mhouf4LREwDez+BHkbY7OAgGh50u8l3bnx4Wjd62/xRCsqIsAd9lWbam9w+LnKRJm3ho45jxmLQ7go9/FCTyZYyS85AIMvV5JIjwpZoSiTIOrEWS0HqglkSuOEcVg1LoSbjwlVAIAj9EPxsLwCUE4CpYAOFWxVZhAgDKJujDZyjjPilnpK/jEBRhq9Cq2L0K7O6ZANzbXQLRZxV9Gfu33wYEMYZ0mbap9/r27J0Jhtrh9GIui0p/r4sKbpr6tUotw/c5fNhzUG5CctI2SWWyujmAp8Vl0uqRImpMzDYp9Yj7TAVjcrnzFPHUGDs06FhSls6C6XGamnJ097epuw2EX1meWDdsdwg8qRglkxEJe7JCX8wCwCCBUGmJktYDNdC34syHqYhBzULwxC6Edl4ARCzqY/l5cgC4ChaoFahoBb0eUL8sqv2Fufz/jH40o8sSN/s3VQOaBPZXXPVXYu2pkM/wxiCSj+rmzPm14VKmqis9XAXXnz9XgcvwehW2yfGyCR/vyDI9iU/SF7Ib9Bw+OqGH+k0bOj9RhuKdzl+YH8kJik03oQKtxpmDCd9MaA1YTTjfdF23+QU="));
     &ICON
 }
 
@@ -4003,7 +4003,7 @@ pub fn phone_vibrate() -> &'static Icon {
 
 /// The phone icon.
 pub fn phone() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVPBjpswEP2Vkc/E8diMDTSJIvnK/sCGHFCTJnRZskro9pDy79XYQDZS7xWSedhv3nsem91d3D5PohCrExzqvl6060rUbVuJ7b1u22HzdV5VYrP6qPszHNaVeDFAkrwBI21qwICWqU3BSGc0II8+DTMIFBgIThJgmfHoUUlDDhAQJRnLQEtts7EUJz2cDDD4lWgAlSQmoI4SvBY1RoWUX34SJpi8CII3lSEI+TEXwRiUpvRRYNadraL3ayXgR9NyS7Ztczr3lVhuVsvTU7PwuVlWsrjV5CPSGVjpMjDgJGoCU2YycwTG51JrMJBPtHyqLGfkI8odBHIqNe+MyxmWUZGhDx5h3U4lc5LXl9Ax48gHoAxYNkSUjvlWU8RlzqSIfS6dHimoxrIIjKNyRj4ipyEW8IaCiClHZeOjmwE7Mqc4X/vbdG//6m6twg1Vw9ceY7wg4YweEt2lO1YCbv318nacJcfvxe/m0J/5uELJONk23fF7/bGuxPXyqzs8L/y8NN1jZXu41+pP3bbfUA3LpzQU49B/zcN9W542IhHvl8/jTRR3/r35dRXFboE6QZ0sUCWokoVNbKL2QyJqFRjHWx8KRKF4UhQ7TB6P2g9DIt5vosiVGvZ/AQ=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("bVNNj5swEP0rls/g9Qe2IU2jSL6Saw+77AEtNKHLwiqh20PKf++MbUgiVSH28/jNe+MxvFzp5etIN3R7JE091Wn/vaJ131d0f4Vp3t3HeUV32896OpEGVgdFNNNOEcVMBiORLDMZrKySRODoMh8RwEOGIJZpIsocRyc4U9pCUAimlUEgmTR5TBWLnlgMhPcrYYJUjQRI8BK4FzSiQoaTW4Q1Wbw08d669IVoF+vSJBaql+qDwKq7WgXv54qSn12PLdn33fE0VfRpt306PjRLPDbLMBQ3UruAZE4MszkoWiYkRKAtuYXZFUxKCBcLrVgyyxW5gApLPBmqxZNhOsIyKCJ03sPvmyVlreT54DumLNAQcAV7YAh9s8gHSsBgDKSAwdrKSBE8pgUAnHJFLiDghgQ8kBdRZVRWLriBa2Qu5dz3txve/9fdmvs3lM/3PcYXTf/AGzrAVS74JjaMQwury3Qe39tVPK7TP10znfDifEoM9t3QvtWfED6Pv4fmcePX2A23nX0D9fyFj+ab4HOsGP40oR/jV3uhmyt+WDid6eYlFTKBJxU8gSc1iUn465zAwTyjvUw+gW44BiFBJLcfMCH6AZoF5/PrPw=="));
     &ICON
 }
 
@@ -4015,7 +4015,7 @@ pub fn photo_frame() -> &'static Icon {
 
 /// The pi icon.
 pub fn pi() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xZDPjoJADMZfpelJE6x0mEH8GxMue3BfYB0PRBBZEYywejC8+2YARXfvu4fpdL623/zS9Q2LS4wTnMVQnoOs2OXn41xjnadBGfU88PpQbIM06jHZntOHrjbwYOD1NS5mMYRBGQzSucYgTX8otnmfgnIP4VzjuwCXlC9AkisdEOCQdCUIGjmiiX6rPDpcUiBWYxN9ZnLUCASwIOW4JnFIuF47yrL1Y9mOszTzK5YwJmXqrYPJGovWoLn8u/jcaL5muXLry3/4Pn5q4FuDZ7Q77JjUh0bYJalZyDJN4n2pcbiYDeOXVbHG5Y2r53VJUiBJvTGT6iyyPIs0QlGe80NkLJPs8HgPrklY7o0dOZ7q5DTJom1wmms8519Z+Fr4zJOsqyzDG09H1W9CYQjFC6FLokZc1cmfc4opSwPaAY1p1ADVyb8Bmc21By085peowMkN2YQrTta2xRZvKgtFp9hGqarNNw=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vVBNj4IwEP0rTU+aQKUfFPxYY8JlD3rdw4qHRhBZKxhg9UD47zsVBN2976HTmfdm3rzMtsblNcEzvEhQVaisPOTF+S3E91yrKh75yB+jcq90PKLE8fkYDZztI9sfh3gJ05GqlK1hVGn9C3FMfVHVEUVQbRiSxA0YEkQKjhjiREiBGPE4a2PQIX0H9CO2npoYUEq46wFIGXG5NAknTPrdKBWdHiTtOCQwv4YPBAzfKZislegE2i94gM+NZjUVa3n/gl6339Sa7wSerT3MgsBniNEh1eYgK50mxyrEk+VikrycigJZ0+b5XAKWwnsHLXeQyPIshqqsivwUG8k0O/W1fUuj6mjkCPfdAdZpFu/VBYgi/86iV+IrT7OBWUU1nXvNX4fMOGQvDiVhd4sfxuJmSryh+lfDbE7Fw3H3sIXP+TUu8azG1IQbnm0di1p011iYDYhjkKbZ/QA="));
     &ICON
 }
 
@@ -4051,7 +4051,7 @@ pub fn pill() -> &'static Icon {
 
 /// The pills icon.
 pub fn pills() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("zVXLjhoxEPwVy+fBTNtue4bsopV8nfxAGA6jQFiyBFYLeQnx71F32wNIe8gtubir/agqd89jcdbHHxs90w8btRpOw2T32Otht+v1/Ham7vXTub7MH16H07NaPfb6o1fWYKLRWVBegYnOKm9cCApoTJ5nQCHvoIgKOqgpJKhNiK0CBWBsaAQE5/NZsJkQbFZggJ2ExIEJrHJCIMcdjSmTepVlGKDyHXnwCbNnceizaznqM5/PAnzPT71WX7Y7KsXTdv/S6+n8Ybq5KxFQya7lcao1mJyKJninnArGB6ImQaQxeZ5BhbwDVTSosGtopOo4jArpVugCAcuu5CgUPigCwHodOL4obQDLFIQcc2QG8BRSJgZUWQtQkTZgFzkk8QWoxChgdp8JRt5RSrRvS7Xbbp5P7xXL3hcrGrAkHyymgtHT3QRD06ponKcitTFFg8GraCLn0AiU0ElIjakbmxeMd6HAgJmkMU0s3AWTZsHBUjMIt+Sia40rOLXGYxSsWtMAZAy1qakRznMLeZWsFkxeBUPdFZAKYMdjQp6Fj55hJFESgjp7IgdjQtYkyZ7vE6ANaUzo6JgQqZQFrKldkmrRw0JVYEuCJXY5Jqm8rElDCqY+CZf0L4uMCcmPiYv0wOXikeVAlc9JCtySfM3AvcoJmjaWyqCJY8kKJuMZdznKPulChmSbmaRnoiC9FOmCgy3PQcxdB/s3X4WBv5zD/aczcIsNX9bSa2XxyrQ/7Ne9VsfT2+FlffMS5ZnJz+3q9EyfZBPxOrvb7tefh9fHXr8dvu9X9wtfD9v9deVpdR7qD97gZXpril9+foHM/2JJfhXkidG/NEVtnW7mutLfDj/WRz0765qG33q2mNQGqwnpyLi8VHrg1bf18URx0LOaJvVsARVU9bJ6/2Clj79onjbBstIHPVs0lTW4vFwuyz8="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("jVRNbxoxEP0rls+Ls15/7ELTKJKvm2sPDRxWhRIaClGgaauI/955nvECUg49MPNmbL95nln8+K4Pb2s907drtRyOw2T7ea6H7Xau7y4z9Vzfv9enu9uX4fiklpR58KoxIcG6xiqvrGldo7xxMRImm3zOWBXyDvigbG9ruEQutlPKWmua2DGIzstZ2wghAa6QQejZpewyQaMcE/BxB5uElNi4TAZB+R4afAqimRV6Uc1HvfB5KZDv+XWu1ffNFq243+ye5/rm7vZmfdUii5ad2+PUlGQ61ZronXIqGh9BjYIBltqDTKAIOwLtJNx3sOiOCy0l6SLBRYAmq+KjtvDZUsDmej05XBQb6AAogFzmEAbr4ZIQ26CkFiHUtqFvs0usi9IslACrF4KRdyzFtS9btd2sn44fNau5blZrbIPysQmp4OBxN8a2mxJ2Hk2atrQlkKDWtDm2HUN2PbvUmbprZMF4kikwBiHpTNcW7oJRs2DS0jOeQkU/Na7gNDWe7psx2c5awXT/GoMgpRhhXoXUgqGVsa37AlIBWfEYQDPz4RsOKIpCFLAmKBgDSONANF8HFhvSGODoGICU20JjrF3ibuFjQReyJMbse/GJO89rPJCCMSfm4vlJkTFA+TEgYX1bmgfJEZ2XIMU8ErlmzLOSINAMS2eCaceWFQzhgnvxvI+nIBCyMxPPjCvwLLl0wbEp30ErUyf7H6/CkF/O4frpjHnEpOALPTXhIf/txojfxxKeK+z2uxVFh+Pr/nl18eeSzOT3Znl8wlNNR8/Z7Wa3+ja8UP51/2u3vF74sd/sziv3S9L5yZtwkmvQT1f65/5tddCzd13D/NWzxwkprCaow3ZxquieWH1dHY7wg57VSNJmW9mqXlQfH6z04Q/y2GQp2lPQVfTeLk6n0+If"));
     &ICON
 }
 
@@ -4177,7 +4177,7 @@ pub fn power_bank() -> &'static Icon {
 
 /// The power icon.
 pub fn power() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVHRboMwDPwVy880xB0pKQNE37cfWNOHaDDImoWqsPaB5d+nbNKAL5gsWfKdfHeyjxMOtxYzzFuo9ag3tlCorVVYTdpaXy5xrrDML3rsoC4UPhPIQwopcKBQYj2CfFEIb8aGzcqathsVxmUetytNCk7kl7qCCYIdox0dHthWwE8LqhyIs2T/y83irneNQhjGa39ugplx5795czf12AUjJmbQGte86kuh8Np/unpNvPfGzUxVT/SlrX0kybZJ6uNlVAkJE08S5D+mCQeN2xIj/OhvzYDZhBTaHbMjj+jko/DQgAwBYVJGxHgSGO9P3w=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("VVDBboMwDP0Vy2ea4o6UlDFEP6DXHVZ6QINB2jRUhbUHln9fvE2jyLKj957ynuz9iP2twQTTBqpyKBfmpcDSmALz0T8ue+TDArP0Ug4tVB7tCNQ2hhhCIC45h6DeCoQPbfhnbnTTDgUus3TZzDyJk8g9+kohCdaC1rR9EisJP4NdfYci2vxqOwWRkK9qCrGdrT3qh2t3qjlU29M/Xtx1NbQcKOREGm3r9/Li6Wv3aau5cOy0nZS8GunLn+SZlFhFsftbxTcGeO5udY/JiMTjjsk+DOjgAj4lMz0zQqmARBix4tzhGw=="));
     &ICON
 }
 
@@ -4255,7 +4255,7 @@ pub fn radiation() -> &'static Icon {
 
 /// The radio-tower icon.
 pub fn radio_tower() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVNNb+IwEP0rI5+KBIPH448xhQrElf0D23CICgW2aVJBtntA+e8rh3QplPNWlscz8+yZ5+fk8agO7xs1UuMN1Pu8PDxX+9dJplq/yOv1nYD04PCUF+s7Qi3cgzM2EBhIL1MP4w2s8jofFJNM5UVxldEpfsvrLawmmfrh0TGBoBM79+hN8tkyePTCIEhBwKOQAUEtce4xWhAISOTblYMFWQh640HmgiIJj6h9u5BIdzIiU+gqRuQQu04RrY8nBgvS6ESACJ2XOWmM3gIZdMGkJIUAxEgcgTRKiClyYd4eIyALEWNwyRGMmoHsIqCOASjdTpsWcmgpnhwy1JWwKIY/ijvU7D/6pu2mo/QzU/C8K5KO02K32daZGj6Mh5sLhSlT0yM1lyoLOAxuRmggTQ0EBBHNrfTH7s/dduXLrV4m9TIXvVxSEixqJzOD0UFrdDscWpPeTs6Vy6pcZwoO9b56Wf/r1MWDP7tVvU13QhZ3The7cv2Uv00yta9+l6tL4Fe1K8/IdHU09x5dbIafWZJGS/4mTYL2Pb+T55XKnFTmC5UZHXsw6I2dObQOWnNSmdFw+nc4mv/Kn+/JIAV3pbRB6+1NqpS+8eDDN3NNandT9dVr9b4+qNFRUTK5Gj1q5D6lsWz6ypyz5Pqt6RD+ipzgZdM0y78="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vVLbbuIwEP0Vy09FgqnHl3hMLyriFX5gCw9RSSHbNKkg7T6g/PuOnbAsW55XUeyZOXM7M34+ysPXVk7l/Va0+7w+vDb794eVTHKVt8UNCRqJw0teFTcIisxInLEJiQmNVvKRozd5m08qDs2r6h+LivpH3u7EhrVlBs6gIHBk5xlkOsrGGsEyGZbRE8uEmmVFgX2CFSQ8IGbpNp71BXEo63MCoogHUFm6kGiIDGDQDxlZ9mGoFMBmoe9ggYovEojgMpqzFjIrUIPzOhrRe4EG0ATBGHEK1pyfpzAUaDlZ8C4KBEEZFhYeVOCoyE7pBDmwGHoBmW+fwgJpc0ruQJnsVDe666GlHyspXssqzvGpKre7diVvH+9vtxcTRgaP2F1OmTiPdzMETsW/ElyYu9XXzCfvv6uV9du1WjrW0he1XJyksKAczTQEJ9Kh0sdcdNwdLXlkljd4zQ1FmmfyO3dQN3XB2qHdN2/Fn44GffKr3LS7yB0MubO5KuviJf9gYN981ptL4GdT1mfkaXPUd/waQ/edpYkszQVLXhqvSPOzszNm5UQ6epYGtIlv1wS95CVafkPXHDFu2Ge+9/yvTM0dl0bvTlyHX47le/NVHOT0KDEeuZw+KzBjjN+6G0t9tqIbp2NAzHekh9dd161/Aw=="));
     &ICON
 }
 
@@ -4285,7 +4285,7 @@ pub fn redo() -> &'static Icon {
 
 /// The regex icon.
 pub fn regex() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("zZHLbtswEEV/ZcBVDNhjDl+iXDswwK36A7W8EGLFVqNIga2mC8P/XvAhP4Lu24V4Lznk4eVoc2anzz1bsOUehmPVnV774/uqZMG31VA/WbATOL1Ubf1EyK2cwK02szCzk5I9L/ewq4Zq1q5KVrXtlxXu5x/VcIDdqmTfBRjUToBCoyQIkKiMAoGZFHF0aeW6w6AGUeR+dEQodQYCSKCWxhuJwth0lFTikUrHSfnzBSnIUft6IngXEQkQxY2L9xv91aQKE8RdudebYvgEuI82hs1R/ygZvDatb8i6bfaHoWTz5+V8/9AqemyVwkwDcRc0R60kJEs2B4V5BhbzzOkwt76kw65gTZAiijOodJYKaImizZDLyMhQjOBkPShY4kVSlzSwRu9hgUOEXLpIJ/LVeGnyUYukLiaNtfiA6MOzIiq9PwBH74HJ37e06d7+1lBRsvVZXO6bShyUz0E8tODG6PquLhmchmP/Vl+ZaT773eyGg/9FKK2+LbdNV79UH6uSHftf3e6x8LNvultlvTuLbyRRc32Z3yeyyH0LZKYLIsz9XzHivwkWwqRgIeQ/C+b/bfrYlL33n/WJLc5M+OHIFhvDp4Zvp6xniw3xqUG9vVwu2z8="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("bZJLb9swDMe/iqBTAySqHpasZF1RQFf3usOaHIzaTby6dmF73SHwdx8pMa9hh4g/8fGnyPjlyMevPd/whz2bhrIb3/rh4/uWR27Lqb7zzC/Y+Fq29Z0S0psFu8RWnq38Yssfoboqp3LVQmnZtv94JN4/y+nAKrg9a+aEDZplwmWGaWZE5jKmRW50OgN5zhmQz3SxxjMoJYzNwam0sMYhGKGdp1KVkR5AKgeA+gIMCGCcFJCSBAkkE07O60RsrbLCRRPOuudO6fEkcP2002NB4OeWs7emxYU8tc3+MG35/ePD/f5mVep2VZnIoaMM0YIGtCVUfg24zpmHI9h49xiyMSuii6ZIJjiR2ZwCwiuVMBfSJI1c6JMwIQpFVLIgG8hGrROjWNSBcaUJSR1YYydMJE62IBvSS1MsDZA4jpWkaP4oeGIUJL5eadO9/2+hGkJHPV8vVUmo1/YHzv/shcTuBvYELde4EKfJHZHcMeXSruu7Gm7jNPTv9bk93Vd/mmo64L8pjLcXd9t09Wv5CYGh/91Vt4FffdNdIk/VUX+D78lKO9NQ9ONL/tF/1SPfHLnGY+CbFyeXTu6WvAdWwMLu5nne/QU="));
     &ICON
 }
 
@@ -4297,7 +4297,7 @@ pub fn remote() -> &'static Icon {
 
 /// The remove-formatting icon.
 pub fn remove_formatting() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("5VNLj5swEP4rlveSSAvBDwikaZSKSw+peqj20s0e3GCIGwIReB9VxH/vDJCEXXX7kKpeKmR7PM9vPg+3R1o/ZHRG54lO68V8r+odMcnbNd0Zp9L78kE7aVntlbWmyJwnb00J+twUxtbgdV/r6tNBbfTH4qbWYHwCpcNB+HYSHk1it3DhGLvVJtva/raYV3pj/yiEpCbPQb5K03RNJ4v5QdktQbwfpq4vIsKYywV7J9wg4qTbPcLwk27Exev2YfjnQSHP89pCE2z71wSx/52gSTdIGbGVKmqkBpxaOVdWj0ISjkm9UbkeMdcLxZhcbE5InHCMbWckUVY5mF/l+QuN192xHBJc5aOrV4a1zXUhgJPA9WNOpBtIQbA7GUjC3ang3R73mrMH+BO+inCPoXPhT0HJODARoCBcHoR9KJN9PhC6cBAgfgUHJEB7nwGlLkWfoDvik3LoiKWZXAXtEZ/znit14PsEQ2gnsJBg8FjLHEele66sWwNi2e8Sy14QKwEerJYoOC/1irLAma9tVe401jfF7nx3TlMMWEP/os5NoTfqAIaqvC+S54avpSkulufz3WKYYsv/FMEPmIR/dHnkzRBd5DJf9r/Pe3gw4YU/QflFJZn+mziXyZG/kYihGUCGRa8pvm9NZ0fKcXuks1vvmt01TXP3HQ=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("5VNdb9owFP0rlvsCUmNiJ4SEMcSUlz5Q7WHqHlb64BEneIQExe7HhPLfey8JJKvabpP2NiHbx/fz+ORye6DmIaNTOktUauaznTRbopOPK7rVTqV25YNy0rLaSWt1kTlP7ooSjLkptDUQdW9U9WUv1+pzcWMUOJ/A6AgAP0/gUSd2AxeBuRuls41tb/NZpdb2r1JIqvMc8EWapis6ms/20m4I8r2esLEXEc6Z8PgnjwWRIM3uEo4/n0XCe9vfT//Wa+S67rHRCJ/9e4H4/y7QqBmkjNhKFgalgaAjzqVVg5CEQ2LWMlcDztzQG5LO54TECYf47Iwk0koH68s8f2Fxmzu2Q4GrfHDxxrAea3UCCBKwcSyIzwLfI/g6P/CJYBNPNHvcWs4REE/EMsI9hpd74wkYuQAlAgQeE0HYpnK/rQegSQcA+Us4oAD62wqImhJtgeaIT8Z+ILbm/jI4HvG57rlTQ74t0Kd2IgsFeh9rkeOoNJ8ra1ZPWP6nwvIXwvpAD9YVNLueIPoKqOtalAVOvrFVuVXIQhfb8905zTIwDsedOdeFWss9OKryvkh+dfwoddF5Xn8N/E8WB1H3eUaMj/12hK9ANM8N32H5XSaZ+pc8F8lBfPCRQ92jDIteUtTY0OmBCtwe6fTWveR3dV3fPQM="));
     &ICON
 }
 
@@ -4435,31 +4435,31 @@ pub fn saw() -> &'static Icon {
 
 /// The scale icon.
 pub fn scale() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVTBbuIwEP2VkU9FSozHHoNhASH56v5ACYeopJBtmlSQ7WqF+PeVk7gk7Lba01aKZ+y88fjNPCebMzu97dmcLfZQH9Py9FQdX5YJa+ZFWmd3BswITo9pkd0hF0aN4IrFBmIzSthqsYddWqdxsUxYWhQ3b0TC1mdxWS1e0/oAu2XC7iUoK0FyIhMsKJAOFUiLimstQQJSByKBct5Ybxq0CyJABeQUkG1DyWfq9quHhMFTXngS6yLfH+qEjVeL8X5ADz3dK7UpkJs1A6WbAsqHe3+IJcDuhJaSBO0jEAGlRWxJdU+IQOUaa/GdcIgk8DvJaUCyFKqkfl3/xF765spBcxWXGgzXjkDzidTXNGVVZgmDU32snjOfNi+f39fxz3xXH3xDOGq6vi7yMntMX5cJO1Y/yt0Q+F7l5RVZ787ym+Yzkpdxn1FHxBGfNsy+itFN75Tvnbq5mIZPtZv0nZ3AjButQXMUGlD4Kqj1rvNWcjMLmOzi22R9GZvq/iRCnggNiCAGFf1N++8y0t9kDEwcyq8Qkj4UUvv+6WH/RCsh0sD7H0grDqqemv77bOQME4uiJyiKsEl8Kmk3WMReqrfsxOZnJrw5svnGRDFFehuxqlmo7SVi0oO/2HwTC64nkeDSRLHgSntQfQZSABssbsCA6Q+xy2X7Gw=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVPbbqMwEP0Vy0+NBK6viZPNRpH8Sn6gJQ+o0IQthQrYrlYR/74zYEpo1apvK+GZsc/M+PjY3F9o83qiG7o9kbZOyuaxqp9/xrSPi6TNbiyxC9I8JEV2Ixi3akEmLLQktIuY7qA6TdokLKA0KYp3Kzym+wvvdtuXpD2TFFYOkigniWRa29ESRWQkwDihmDGAEqE9CIGK0Dg0PeqTNARERzDckKqxk69XdzElj3mBJPZFfjq3Mb3dbW9PM3oC6U7UVtBu3Q8hoxWYuwNu4sD4HQZKkhjMEAKsE2Ig5b8xQwBrtE68ER4zoR1U6giaaKfHU+rrc32LvURx5UxcxaQhlplIE8OW0hy8jzRb9cDUt6zKDGZNW1dPGe6Tl09v8/BPnrZnVIgJo6flIi+zh+QFgLr6XaZz4FeVlxOyTy/yh2FrLbuP1BVSV+/ehQWO0fLauSVZM2sMHEJwkIvjKfTgI+/h8u16xKTPH5pdq9if7iMRjUT0jAhckxcRL7pXcQxg5X/oqD/V0SB9M6fPBwXhSV17/H0GbeCZTWLi6+zVHAMHdtITmvki/qWiftCAPlevWUM3F8rR1HRzb4NQB+YY0KqfqGMXUIngX5iHnJllwJmELM6UQVB9BeoR7LGwB0fMfIp13fEf"));
     &ICON
 }
 
 /// The scan-barcode icon.
 pub fn scan_barcode() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("1VbBbtswDP0VQr20gKNIsiVZWRJk8NXDDkMvq3vwEif14jqF7XYrivz7QElOnBYD2mHAuov0JIvk4xPF5OqJtA8bMiHTVbFu59PbvN1CuZplZFuO2mVej77lzXK3KkabKCOAny/rsmtnGblvi+bLXb4sPteXbZER+DnLyEhkBB578KNcdTezjAiWEbgpys1N51fzaVMsuzeZwLqsqllGztbrdUbG8+kGVnmXj3AvZxlZPOVsP5/e5d0NYAKfJMhEQkS1iEBSISKIqARJcU+mnDmQcEa1VvYb5/445yBTHBIcqNAK/DE0t6aSylS6OXHe7cqfliC/Digzhgm0XbPbFs/Xoz5lTuNIHbersi6+78p6lpFmd1+vbM7jzXw6xluYT8fuxjbQNXndrnfN7SwjFld5V5zHEF9Au8yr4pxTFocXcPw2imEUX+AtDDWsKreD7vF+m+r87GUVPDezyp8KH4KiMg1BfhQggAEDDhLCVFEJ4VGVelcXQ1UWFd72q3RZ5ndHWX4v2GL1xD6IiEql9uMhQ4NM8ILDAUUe4qVb8u+CJA/BUMuI8yFNZJpiBvx9iKkslRSHAU1kndoM/iFJ+1w2by9qjuuTTkI1NhNJpTDukZsQJOWRcmPidwYntATsENq2IWo0vgFFBdN2DmXkLRXt/TmE9g5paZ8MZ1TIxKNIC/BQM+0dcUZjGSXOu+1YGM4CjV0t9XPivLueZkIHMAfv4OD2EMpHH/SyRVlvj63oD7QVp9pqGmoURAmZ9BhJ9hh5aioFB2Xl0lSpGBRoalgECmJQaQwqiSkzGtc0DIWdI228TYzeva8eY4weKyFThw1GTXqMCvQYZXE+jdXKxeEMXGAEwFmKQ+K4cQaOrAWYgbN0mTmPPcZIPQ71X9U7PNXb+NJKzKHazKECDVWHijZU24rmjDIR95UA9pcT52RYIoeiiQ91fVplh7rT9ofV1bQD6MQh9OJ9+IrsN58dFLaqe5B4ihwV1i6iy8R7MccHY47PyNBXVff/8ifjBfXxZk4Ccrt7KFoyeSIMh5ZMGDVRQHZkchUH8fU+ILn90hRth3NOJgw3yeSKBzxg1wF5JJMrFqhAXe/3++tf"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("1VVRb5swEP4rFn1pJXCNARt3WZSJlz5Q7WFqHtbmgSUkYaFQAe02Rfnvu7MNIa0mtdNepoq7z3f22ff5c3q3d9rnjXPlTFb5up1OHrJ2R4rVx3tnV3jtMqu8b1mzrFe5twnvHYLp26roWpjw1ObNl8dsmX+ubtsckj8h6HEAv3rwo1h1WxhwBoNtXmy2nR1NJ02+7N61hKyLsgR8tl6v753L6WRDVlmXeRjLID/bZ+wwnTxm3ZZgAzcRiZKIhFTykESUgw0pxCjGotRnBiQApBQ65/t2OgCYASZBQznk7TRcrpcCSCPjE1Ndj+xs8F9HR2YMG2i7pt7lL8de37JP41Acw2VR5d/rooJMUz9VK93z5QY+vAVw5sY2pGuyql3XzQPM1LjMuvw8JvEFgRss83Ofsji4IMecFxMvvsBbGHNYliaC5fF+m/L87LUKXi7TzJ8SHxBBo3n0iRNOGPwBhSS4htiNooh8f5TyAxLNMQcA0vPTJOavIXwjkPfgelw0gPQcckeeq7rKxzzPStTPm5heZo9Hov98BbPVnn3goBUhDv11bN5Pmo/jE6VSiWIFCXFlRKSAF+qHwtjERkYzJJjUOMgqiSwLypnUPohCu1LQvp5BuN4gGaXCyJlHiUWh5MRCCaVMIRjEUZiY6vpF4HYaSHw1qfWJqW7ejAoMwB5sgaHssJXdffRWZkW1O0r9L7jlp9xKGkgkRECPPcZD9hjPKSHiA0a6JBUiJgJiioXgAafwJTFlSuKYBgHXPpTKromxuq3VY9yjx2BTgxXumvQYGegx0mJqKs2V2cdnxGyMAEyKJjFng5A5rAbYgVlpOjMVe4w79Rjsv+Q7OOVbWWklalCbGhSoqBgUDQfUigYBMB73SiD6lxl9MpbIIJp40PWpygbdSf3DbTRtABYxCKvYGlaRffDFRK5V3YPEHtFHhqXZ0XRiq6jjg1HHZ6Tom9T9v/wTe3V0+BzXeaif89a52jsMDSBGVeg6tXN1F7vx4uBCX5hp8rZDn8EMDELed32XLVznF2DmClcsDofD4jc="));
     &ICON
 }
 
 /// The scan-face icon.
 pub fn scan_face() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("1VVRb5swEP4rJ++llcCxDTYkgygTr1R7mPrSkAcrIYSFkgpotyrKf5/OOIO02rTuZd2L/fl8Z393nzmWR9I+FWRGok2+befRvW73UG7ijOxLt13r2t3qde4WXkYA927rsmvjjDy2efPlQa/zz/Vtm2cEvscZcUVG4PkMvpWbbhdnRLCMwC4vi11nV/Ooydfdm0JgW1ZVnJEP2+02I5N5VMBGd9pFm2YZWRw1O82jB93tANnfSJCJBJ8GwgdJhfDBpxIkRZtMOetBwhkNAmX2OLfunINMcUhwoCJQYN0w3IRKKlPZz0l/ullZbwnybkSZMUyg7ZrDPn+5ds8pcxr6ajBXZZ1/PZR1nJHm8FhvTM6TYh5NUIV5NOnlKqBrdN1uD819nBGDK93lVyGE19CudZVfccpC7xqGPTcEN7xGFcY1rKregsejvk119eHFE3gZY8p+WXUPFJWpB/KTAAEMGHCQ4KWKSvCGktSHOh+XZFGh1H9UlLV+GGry62otNkf2UfhUKnWajBlOkQmq640ocg8VN+TfBUnuwZQaRpyPaSLTFDPg76OYylBJcRjRRNapyeAfkjTfSvHGF81xfdFDqBLYRyQVoR16G+D3b+ZE0mkAEhQV1s8iJWRqoKJcyMRCPwAToGhwPgphOsDEHoL7NqA/4u5m+jMosVCE2JCYB6YxeWhLz8A0NwGms/We3NLi3JIywA+g9zR32mhDaoST/hrjYu42cRYhuUHrRVnvh371Vg3EpQYKQhoM7YQBZ8bym6dlrn/9sLj0/+phXSTyv/x0XmkwKebEIfeHp7wlsyNhOLRkxujUd8iBzJahE65ODtFmp8nbDmdNZgyNZLbkDnfYyiHPZLZkjnLU6nQ6rX4A"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("1VTLbtswEPwVQrkkgMSQetBK6houdMnBQQ9FfEjig2BTsmpFCiQlbWD43zNL0ZWdoEXTW2GIHO7sLsndoe+2TvucO5fOeKWzdjJ+SNsNK1af751N4bXLtPKydKm9PLh3GHE3VdG1YJ9a3Xx7BPW1umk1yJ8wej7Ayx78KFbdGgtfYLHWRb7u7GoybvSy+1AIy4qyBD7JsuzeOZ+Mc7ZKu9QjWwp+uk3FbjJ+TLs1o9NfRyxKIhbykR+yiPsYQw4bJ1s0k6IHCcBopAwnpXUHgAeGhAbug7duFG5CAWZRPyd9drOy3phvD44sBF2g7Zp6o9+uvf2VJY9DNZjLotLf66IC09RP1crc+TzHR13A1LcrZ12TVm1WNw/wNLhMO30as/iMoX2lPpVcxMEZGzgvZl58Rl04rGFZ9hZKT/1tytOTNxJ4G2PKflz1gCkezaMvPvOZwA/1Y8EVbNcXnJCUB5QMWDQnDgD0/Jgk/grma0VFD64Okwag5+CGIld1pQ+LPC1JPH9V5mX6OFT59/Wfrrbikw+hKLXb9yL/YMUkrY80ypVPOoVuYjv0Nkb6MjP0dTGCWXHf+lkEdmag4hJJLAzhSwGKj/apCM4GmNgkxNuAPsUtmrQPSiyEJwQv0CmaA7LN9sA8Hp+Zl9N7SnssgP5QBmCH3tPsaaPNoQ5w0m9jXMzeJs4iOtzQ62lRbYb38NEe+Mc9UCzGHr+0BXUJY/mDtMz274Ulo/CfhHV0kf/lT+1dD/A5rvNQP+vWudw6ggYgwS9C16mdy7vYjRc7F/ciptFtR3MKDzKCl650xcJ1XoCFq1y12O12i1c="));
     &ICON
 }
 
 /// The scan-qr icon.
 pub fn scan_qr() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("1VbBbuM2EP2VAfeSADZDUqZIeeMgC10V9FDsJVEOgi07ahQ5lbTbLAL/ezFDUpKzSducmj2YHJLDmffekJRvnln3fceW7HxTbruL84eiu4dqs8rZfTXv1kUz/7OdP8mcAa58baq+W+XsW1e2vz8W6/K35mtX5gyeVjmbq5zBj2D8VW36u1XOlMgZ3JXV7q73o4vztlz379oC26quVzn7tN1uc3Z2cf5Y9HeAKK80NxpirvQXwTXQDyRIiN+YH/yvrxKuXnWR4o2FYcO1S5tw82raV+YH/+sJGyEEsTlDbd/Qfhd9NO13sCn6Yo5zhcjZ5XMhDkcVAZ1qWHCjFqC5UgtYcA2a45zOpHBGKgU3JqY1Kb27lKAzbFJsuDIxeDfcTls115l2feqi08h7a/hZYOj6dn9fvhzPA2XJ7SIep+uqKf/YV80qZ+3+W7NxFdoNVTpzF2UHfVs03XbfPqxyRnZd9OWJBXsK3bqoyxPJhY1OYVybW5jbU6zCVMO6djMYHuvb1iefjg7Ayx0k+rHmEcRcZxHoLwoUCDp0GqIs5hqiUZBm35RTQS5rLPR/kmRdPI6KvK3V5eZZfFYLruP4cHRPE0SCtY0mEGWE9SbwHwKkjCDhhEjKKUxEmiED+THEjAlKhs0EJqLOiMH/CJJuyu5d51n+4/l/kuQ/fV/wCU7xypskoqu/iBJ6aqhJ/XhYR3fQmevSmBthQIPhIpbUK+v2GR5iOQt3o4Ubs2CkzsAYaLkoFAObNIynPpTYcI/A0MMVYk/zKeVijNgCVvfNsQGCHeDZIYTlxtO3PCH6CVdEH786oDPX4bOrKCa+ppQEX1ivAL26GI0MTCClo+/7lHoEJaVH6bYTcB/SuLdaefqUGOkHI3XIcM1hdZbx9O0gqx1kDNSvr1y8dKTn6aJ6GCMNckwlIuFtqIDl4RQcp6IqUoxjaCNcTJ0FI33Bc2CvrBPFH4apZJRfysz36SDyRHal/PbjGrmqvfgLcVk19+MH6v1XTx1fLRuo2YG2HaSgCpE8YTz1oeLaUGXLh5NmR2m8abzKUvrIUvpAZBg6bQRDysDcWXo4b06hMDV1o/xSZr5Ph8hDLiLiAvwMLkD+N6F/nX9Br50RNmMP++9lx5bPTGDTsaXgyWLG9mx5Y2f29jBjBa20ZddjX7ClwEm2vJEzORO3M/aDLW/ELJ7Ft4fD4fZv"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("1VVLT9tAEP4rK/cCkmO8dmxvaIqC9sIhqIeKHIAcrMRJ3BiH2oaCUP57Z2YfdkLSllsrxO63M7Pz+GbWuXtz6uelc+4M59mivhg+pPWa5fMv984679WztOz9qHov/N5hqLkp86YG3VOdVd8e01n2tbypM1C+gLAXAHg14Gc+b1ZwCHw4rLJ8uWr06WJYZbPmQ1fYIi8KwJ8Wi8W9c3YxfEybFcMsryMviVjsBdGl70WM/hmHv/iI3NrfXg9gPWTC/SMKe+FWhR3AcijsAbm1v+1U4/s+VXOG3B7hfhn+a9wv2Txt0h7KUtCP3lJ/u9MRFsmI9b0k6EPZAax9oCHyUBaNua+ABJAkMek41+YAwAIWiYsXgF6b4XW6CmAcqV0q73TS1rC/I5jVTbVZZ/vnnimZe6Ift+IiL7Pvm7wETbV5KueqQ0vbpTP1UJasqdKyXmyqB7AkXKRNdiKYOGXQvCI74Z4vwlPW6nqC9cQpdqHLYVEoCbrH/lbFyaedAdi/QaTvch7C4EWT6DJgAQwcjlzEwiuQwZAj4ryj4iGLJqgDAOrJrhL1VyC+jpHy8KrrNAT1BHQtxeWmzLoUjwocnb8ieZY+thwfZ380f/M/BzAmcbw1nVh+iC/+W35fONl35xefuMSRSgYhjVY/HNAo0yL12erRHOZWbRK+AH4C0sTzY057INS9xDO+FMLbiPDi2ACpAPpApLyQD1ykOXdtKDCAsQGy9d2NB/mTjzY3k6v6pgmTgrDpCetCwANVZQhvQOXD15DKx68alK82fNYB+cTXSkHwBWsG6FWjNwIYgHNVvt4l7ZgU5zpLdZ0S1y4T9S0IdPkUGMs3QKrMUKdyVSjR5QtLq7A0mtLhw07+ZFueLhfZQx/S0NGliIgXpgMAZOu2DUVdJB+7qbXpYuixAXKvTls9eCFS9DB0KaP4nI/1Li3JHdqhEHV9t0eqa3s/UaO8XLcfwI8/vWD3aQlTmrBlC0sFdYjoMeeuDTVXmC4Lz06aaKnRMNEsc649c64dEUho2igNzk3lCkV23hRDRtQ1o/hAsd6l9WxjUSHKwfvkTMp/Ivr/+ZU9NCOO6zxsnrPaOX9zfFwA+d6g7zob5/xOuGK6daEu1FRZ3eCeggUKQc9d7vpT13kF7LuxG0+32+30Fw=="));
     &ICON
 }
 
 /// The scan-text icon.
 pub fn scan_text() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("1VVdb5swFP0rV95LKxHHH9g4WRJl4pVpD1NfFvKAEkJYKKmAdq2i/Pfp2lBoo02rNGmdIjnH94tzzzVmdSL1Q0amZLZNd/VidpvUB8i385gc8lG9ScpRkz42o8yPCaDvpsybeh6T+zqtvt4lm/RLeVOnMYHHeUxGIibw1IEf+bbZz2MiWExgn+bZvml3i1mVbpo3pcAuL4p5TD7sdruYjBezDLZJk4zQlrCYLE8JOy9md0mzB2T/WYEKFfg0ED4oKoQPPlWgKNpUxJkDIWc0CLT1cd6Gcw4qwiXEhYpAQxuG6TZVURUp9x+66nbXRitQ3waUGcMG6qY6HtLX+1HXMqfG1725yMv0+zEv5zGpjvfl1vY8zhazMU5hMRu7cWXQVElZ747V7TwmFhdJk14ZMNdQb5IiveKUGXkNvW9kYGSucQpDDYvCWbA8zrcqrj68OgKvc6zsL1WXoKmKJKhPAgQwYMBBgYw0VSB7ScpjmQ4lWRY46j8SZZPc9Zr8Wq3l9sQ+Cp8qrc/jIcMJMsHpygFFLnHilvy7IMklTKhlxPmQJjKNsAP+PsTUlkqEy4Amso5sB/+QpH1XsjeeaI4nmr+8R2iAr7UW+KJbKAxoyiQo0FSiJZqgG1Q4oZMA7A0h2sAOamHvnA6HHZ4EYJM0bl0ZhJGrjDC0z9IuPGhzelKDe2aZl4f+mnhr6wJbF5etG9d2QLVSru+g5SatWQZd/xY7DVyIa9JlOmxaEUwrgKHSV04BY2u4Sha3GljsRHAhjpVNdPCvSSBRAnkpAWe2sw7bcTA8388yIIwM5cLB0FA/cH7TJ5m+VjTAYYcDATaPc3ClOG814NwJYD9Hz8EDbr+X4H/5UF5QH2cL4pHb40Nak+mJMFxqMmV04nvkSKYr45n12SMcHQmZrvBQedz90CFeOHov+uSlrwtAd2KfVqV108YxNJLpqi3vsbVHnjDdE5jmU+VpGrhlfT6f1z8B"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("1VRNb5tAEP0rq80lkWCzu3ytU9dyxSUHoh6q+NDEB2RjTE0gApImsvzfO7O7BByrVSP1UiGWt/Nmhp03A3d72j7n9IpO19mmnU0f0nZHivXne7or3HaVVm6XvXRu7t9TgtxtVXQtsE9t1nx7TFfZ1+q2zYB8AaMrAbz24Gex7rawkRw226zIt53dzaZNtuo+FEI2RVkCPttsNvf0cjbNyTrtUhdtKfDzfcoPs+lj2m0Jnv4mIEEcEJ9F0icBk7D6DGwMbUEiuAExgCgKNSeEdQcAHrDEuDAJvHXDcB0KIAnMMzbZ9c56w/P76MicYwFt19S77P3e7UsWTPnhYC6LKvtRFxUwTf1UrXXNlznc2AV4mHblpGvSqt3UzQN4alymXXauiLog0L4yOxeMK++CDJyriKsusAtjDcvSWDA99rcpz8/ejcD7GC37seoeCVmwCL5IIgmHC/Qj3jXYbiYMkRAjSngkWCAHAOjFMYn8NZhvQhTdux4n9YBeADeIXNVVNhZ5XuLw/JXMq/RxUPn3+s/Xe/5JwqCE4aHvRf5BxQQqJo7nlEU4NqHEQdJQKhCRgzbw8NCSTJCGcZywSUT0BErr2EPgkxGOewz+OijErUmDMDGZEcb6XaFxj2zMcKjRHM+LajeM4UdLl1i6PC1dmbIjFgaBqTuyZ/O0GVZbv8ZGA+NiijSRBisrgrICKOb5gVFA6Rwmk8ZWA42NCMbFnEoHGvjPJPBQAu9UAjgrVtZj3Q6On8SbDAgTxYQ0MFbMjwyvhiA15EpGOO5xJImOgy/LpBLCaiCEEUD/7t6cR2f7swT/y4/45OhwU4c+1M9ZS6/2lOMCiLOJ79CaXt0pRy0PDhVIpLDHoXKEuZCQR8TAIuedcr0D0ql+W5O1nfXjaAR3m97hS4e+YrgjMQyEcULoiF6Wh8Nh+Qs="));
     &ICON
 }
 
@@ -4597,7 +4597,7 @@ pub fn shield_off() -> &'static Icon {
 
 /// The shield-plus icon.
 pub fn shield_plus() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVDbcoJADP2VnTxrJCsLC7WOjq/0Byo+0EKBloKj1D4w/HsTdAp+gcOS3eTknFz2HZwvOYSwylWatMm8eo4hqaoY1tOII/4xaQuVsveilcHAs5FWLno7rZZI5CqtNJIv1lhPkdjdcogQ50kGMY+RiBxkZ0eEVjIVabTaymOJruQNXJG80t1bBT5cMOJrqL8lR/GRj5RF47OAi9bTW0Jt1GCuoI+uDv7BCes2yWsM6qOsZNRNVeZFG8NivVrkd0sgBjvqp4uwTNcmsipA34wadVNn7J3bU/OVieZbkuZjZP5bpm0himjGYFXW2Xty5PCp+anTe+CzKesR2aQdPQX9YtqK4Q54TiPL1cPrEf3IyviHGXw3l+wMYQck5gRh4MyggXBvZ9zboe/7wx8="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("VVDBcoJADP2VnZw1kpWFhVpHx0sPeu2h4gELRVoKDlB7YPj3JugUnd19kPfyks3uO2guGYSwyFQSt/G0eI4gLooIlveMI/E5bk8q4WinlcHAs1utXPQ2Ws2RyFVaaSRf0FhPkeBmPjDEeZJB7GNlSw5ysCFCK5mKNFpt5WeOruQNXil5tbu3Dry54ZY/Q/81OYq3LFIWjc8FXLSeXhNqowa4ij66OvgX71y3Sd4iUB95IaOuijw7tRHMlotZ9vAIxGJH/f1DWLZr8xqgb3aGgRuZF55Om7FgWZUpR01bV1+pNDjGSTYy0988aU9SHs1IFnmZvsdnpuvqp0wehc8qL0dllXT0FPS3+/KBCXxXl7SBsAMSqCEMnAlUEO7thG946Pv+8Ac="));
     &ICON
 }
 
@@ -4609,7 +4609,7 @@ pub fn shield_user() -> &'static Icon {
 
 /// The shield-x icon.
 pub fn shield_x() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVDBcoJADP2VzJ41kpWFXWodHa/0Byo90EKRloKj1B4Y/r0JOgW/oMPyIO8lL9nsO3W+FCpSqwKytE3n1WOi0qpK1HrKeBIf0/YAGUdPGgy6wMYafAx2GpZI5IMGjRQKGhsACe6WA0OcJxnEdazE5CEHOyK0kgmk0WorP0v0JW+oFctruX/rwIcbxvwZ+m/JAz7yEFg0IRv4aAO9JdQGBriKIfra/YmTqttNnhMF72UlV91UZXFoE7VYrxbF3RKIxY766SICaWEwNLFjAMfh6FQ3dc7RuT01n7k4v6ZZMTLznzJrD+KLZiSrss7f0iPTp+a7zu6Fj6asR2WTdfTg0DrXL6ZDDaMMQw3j/edQskF+1Ux9NZf8rKJOkcBJRc6bqUZFezsL0bz0ff/yCw=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("VVDBcoIwEP2VnZx1ZSOBhFpHxyv+QMUDFoq0FByl9sDw791Fp+gkecm+t7tvNrtOXa6FitSigCxt02n1mqi0qhK1fGQ8iU9pe4SMo60Ggy6wsQYfg42GORL5oEEjhYLGBkCCm/nAEOdJBnEdKzF5yMGGCK1kAmm02spjjr7kDbXS8lbu3x14s2HM1+C/Jg94yyKwaEJu4KMN9JpQGxjgJoboa/cvPlTdJ3lLFHyUlYy6qsri2CZqtlzMiqdPIBY76h8/IhALg6GJHQM4DrfDa+AGVbixe93UOUeX9tx85eJ2SLNiZKa/ZdYexQvNSFZlnb+nJ6bPzU+dPQufTVmPyirr6MWhda6/D8BHTdR3c80vKuoUCZxV5LyJalS0s5MQzb7v+/0f"));
     &ICON
 }
 
@@ -4651,7 +4651,7 @@ pub fn shopping_cart_check() -> &'static Icon {
 
 /// The shopping-cart-plus icon.
 pub fn shopping_cart_plus() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVLBbtswDP0VQacGSBRRsiw564oEvvSQXndo04NWu45X1y5srzsE/veRltEk7brTgMEw9UiK5OOz7w68ey34il8WrG993T027fPXHR9x5fv8wjE3Y92Dr/ILENLpGTvmFo4t3GzHr7A6871fVFjqq+pdRJL/4vs9y9C7iVksTBozI2KIWMwiEVtFMUdYuji1AjCihWFOAN4hlJDdAtCRAgiHtykOSjjlAtQiwtuhxwioMYIwiYZRi/GgvBUamyBwQmOLqdyJBKJ0aptQ2zAsQDq2Cdk0cKNw4EsobBFaxFPfeBo07n274+yxrEiWdVUW+37Hl1eXy+JMMDgXTAlrGJlrLZTZAAMm8QFcUBnc3JpvVpgNgdEbs5I5Yq7MNejjzLqpc/S6vm2ecuJQ1k9v/uJXmfV7mo98zTFclXX+4F8w0TY/6+w88aMp62Pm4y7q/ccH2mRDzNhoaBFAqcwnmani9ga3+ewOfd0/J95qToUfl/5IFXVaH/RwShckihwpvUWAFK39i5TffVbk/1LMdXbQX/Afkm5YnpKyIlE6/MtKSGsJ/j9eJOL08jl/bl7zjq8OXJNp+SqRc97w1R3IOdK8H4bh/jc="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("rVJNU+MwDP0rHp/oTGssO/5IYZl2cumBXjlAOXhJSAMhYZIse+jkv6+UZCiFZU87ncpPkvX0JOfuwNu3nC/5Zc66JlTtY928/NjxAZehy8488zPWPoQyOwMhvZ6xY27h2cLPdvwKq9PQhUWJpaEsP0Uk+a+h27MUva1lVpjEMiMsRMyySFinKOYJS28TJwAjWhjmBeAdQjHZawA6EgDh8TbFQQmv/Ai1iPD2yDEAIkYwdqJmRDEclHdCIwkCLzRSTOVexBAlE21MtGOzEdJxHZNNRm0UHvUSGqcYKezEa6dGw9y3O84ei5LWsiqLfN/t+PnV5Xl+sjA4XZgSzjAyGy2UWQMDJvEHOKAyOLkzN06YNYHBG7KSeVKuzAb0sWdVVxl6bdfUzxlpKKrnd3/xu0i7PfVHveYYLosqewivmGjqX1V6mniqi+qY+TqL+vz4QJOsSRkbDA0CuCrzTWaquN3iNN/dodf9e+K95uPih6G/SsU9rQ66/ygXJC45UvoG9Tm3dSJWmp5xg5zSuX8s9mdI8+x/rnaVHvQFflHS95P06c/n/KV+y1q+PHBNpuHLWM55zZd3IOeo9r7v+/s/"));
     &ICON
 }
 
@@ -4705,7 +4705,7 @@ pub fn signal() -> &'static Icon {
 
 /// The signature icon.
 pub fn signature() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVTNbtswDH4VQueUESXTipMmyOCr9wKrexAWz/HqOUXitYcg7z5QslOn7bm7WPwRP34kRT+c1emlVkt1X8PO9/6uXZfKt22pNlOLFv3Z93vYrUv1ncDlBIyUWCCwmKUJEDprwKKxJjeYpAkYZLCYJjZIjCxnQToKORm07IKPLLJNo5igSRcDDvEIzmM2BlcQQyY+0rhgJzYyqG06BpNBly7yAVUOGJJFWQ8pCx6EPNIM3sg9XgwljWjXJNe8kP0oFfxqWmnRtm3qfV+q+eZ+Xt80j0q1PdNl2kCLTioyQsExODT8htQduqpUcOqPh6dKkJvu6arfvTa7fi+oMWawtk1X/fTP61IdD3+73a3j96Hp3jzb3ZlWjCm7y3zKia+c7H/m9K5/RvpnbvrnhGGKhr8RkpFJyVeDDtP53KNlgCaGfWVhZuVQp9knhdnbrbLCjrQQzoOcoZNNYAtZWKWFExsXZEJRWVyixAW3PNMhJIoRqZgq+VVJHMRQ0sESEYNSxERBzkP2eGeklziYMJ1uQGjdxzK9lgF6/W4DZBJcJChPjQuZSnh9Xzkar1fyx+BxNvN6o2bqz+GlOqnlWZF8vFo+6Jl+vMyUEf016CS612I4Vqd+uKjFOPovl8d/"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vVPdUqswEH6VTK5rzCaEQKuOZ7jFF9B6kRFOyxHBaTl60eHd3U0CUvXaYQjf7mZ3v/3h4cSPbzu+5lc7VrnBXbTXW+7adstvlhpJ8qsb9qxC6Q6YLYAZAYlmwLTI04SBsFohVloVSiSoUcKgnOIdQgZf/JYgAyhACW2st4EWRqcBJkKlWYwDZgpupmyG2RKPnGwYKsMIhJSQGCA6o2TTrIhR6cNisoBlTFmaCIpA01sD93DRlzRFm5PMeVl+v+Xsb9NSi27bZrcftvzy5upyd9Y8QOMJxmUDtbBUkSIKiCyiOzPr9KT7jN71XY3ScTj0zzVla7rnWb54b6phT5mCT9S2TVc/uVfUH/r/XXVu+Nc33afltjrBxojU2PE7f0X81Rl/SwxTzPYHBCjqFJ0SH+rOzxZJDVTB7TcLUxsrZJr/UJg+32pN7HC2SLjwOBeWNtFoRLSJmSUdrrDyReVhiRPrzbQm0SXAEKlcCsUsoFNwRWy9M4Tklsaf2YgLnz3cmeih04LpcgN9676X6SQN0MkvG0iTMGUiaNVMSVPx2/ebo3FyQ3+smWaDL1/xl/6tPvL1iQMdjq8f5Eo+jiuuSH73MpDsJCkO9XGIFyUpJ/s4Pn4A"));
     &ICON
 }
 
@@ -4729,7 +4729,7 @@ pub fn siren() -> &'static Icon {
 
 /// The sitemap icon.
 pub fn sitemap() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVXbbhoxEP0Vy0+NBBNfxpdFoYrk1+0PNJuHVSCEZgMR0PQh4t8re2zv0pv61AoBZ9bDmXPO7Iq7d3582/AFv9mw06HfHR/3h5dlxxMe+tP6g2f+ih0f+mH9QYLw+oqNZ3PP5v6q4x9vNmzVn/r5sOx4Pww/XBGxfu1PT2y17PgnzxxIZVrPfMfZ43aIPbv9bt1xdjwd9s/rZcdvt7vnWs+/bVenp2XHJUiD4+Vhu1s/9K/Ljh/2X3ery4Mv++1uPLmeKtBgrWMevDNtxq1UoLWegHj6n/R55mM6/1zB9eZib/JybwYM0+BMICCMYxEpMN4yA67RTIFqdLAgvGWKWTDGMcUcKMNU68EZpkIDiJop1kAjkSkmBSjh8k+lqIwJ0pgMnWkrok5MXBlGukxm4megCVEjzYwoiTBg2iTKgAmkMp6R7ojIDbGYSm7qxBLF53E9tI6fQ1Qdv31X52mQikkF0tqgmJQ5IykptJhCdOEaHX6XQ7xhI2xHGBCUsyUJh7nXgMDCZtJtnefUgrynImlqa6E1hlo0yXQqNGDKIjJrcMKFPBBZFoFFIxaFGLIBLMvFYpUoVOFVZZrKGqYRD9vN0+lXIesYsr4I2U5MBTu1a6dBWLDKlogsNLKh5BzojDxlTV/BgxX5oAHhC9Kubq0Ba22hr0UcnAvKuRYx51pE57mgPDI1pUQTkWURGLVhVIaB9CLLFrAYox/a6ersdKl2su6/ihpj1HgRtRS0Zcq6VOR5rATdy01NW0pQJj+9UoJTmHESQ6lPcMiKqYesFOyEq6xYh2EVgSV1QjFyQokQK11motDKxYvGrAerMgxFexqXHGExmolyBlVzTiu7ydUfF5DffMZf9m/rI1+8cxU/jnxxJ2Yyvu5nfM8Xd+mJm0kFytyfZ1yPXWLS5ccOnHaI2kF/g6XtfL7/Dg=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("jVVNT+MwEP0rVk4gtSaxx46DWLSSL3soVw4LHCJaSpeQoDbLHlD/+449YyfdL62qtu/Z45n3nlP17qM4vG+Ly+JqK8Z92x+ehv3rp/si4q4dN2dOuHNxeGy7zVklS6fPxbS3dGLpzu+Lazy9bsd22eHRtut+WSkDf2vHZ7FGduNELStlbt2NltbWwklXI/tSKam1vo0Uixyh+0I87brQph/6DbLDuB9eNsg/7/qXzJc/duvxGVcrWRmYlrtdv3ls33BjP3zv16cb34ZdP+1cXF9dbE+EV6fCjTRCy9p4AqWpRUBKGmcR1Y1GrBrtLQZlhRJWGqxR6Fdh2crhWaF8IwGwUjSyqQC/q1KqsuajSFLHCGkMw9qsMqJKiL0YhnbczIRPTxOCRpoZUBSBYBVFIfCkMuyR7oDIDXUxubnJE1MUX6froev4PUSFWx/qOA8SPStZWesRVJxRVVFoIYXgAuf7v+UQnpoAVxP0IFVtUxI1cK2RJaRuJjxeaU4m5D2SqGmVidbgM2mi6Ui0hJhF6IwZYEI8EASLgKQRkkLwbADS5UKySi1U6qvSNMUa5hF3u+3z+KeQdQhZn4RsZ6a8ndu18yCstMqmiCxec0PJ1VIzcpQ1fXknbckbDTZISNf51hq0bFP7TMJgJpRzJiHnTIJzJpQHt6aUaCIIFgFBGwRl4EkvCLYAyRgdtPOrs/NLtbPr/q+oIUQNJ1Gj8XjLlHVi5HliJT3LTU4b15ThXy/iWgHjKIZSn2HPiqmGrCSMHnNXyMMgi4CUOqEQOaHYEHI77kShpcWTQtYDWRn4pD2Oi44gGeVGnEHWzGmxG2b/vAB+F4vidXjfHIrLj0KFD0R35aIKr4dFMSCLv7gF9lPm4bgo9FRVzqrcVAHzijJX0N9RKjseH34C"));
     &ICON
 }
 
@@ -4801,7 +4801,7 @@ pub fn smile() -> &'static Icon {
 
 /// The snowflake icon.
 pub fn snowflake() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7ZZPb9MwGMa/iuVdQKJv4//2aKtKuQZxQLtAOERrmoZm6dRkG2jqd0ev34SWSQhxIoed8sR9bf/89LHjL8+8e6z4NV9sym23WtwV3Z7Vm2XO9/Wsaw9P26bYl7NK5Jzhbzdt3XfLnD905fHTfXFbfmxvujLn7Psy5zOZc/ZjFE/1pt8tcy6TnLNdWVe7fnhbLY7lbf9PXdi2bpplzq+2223O56tFxTZFX8ywTeCI90W/Y8j9IYDTzIExaQCvHXPglGUBglTMgbej9unwBKE0o1oP0qJ2mnnQJgsgsVx6mQYQRrEA2noWIHGOBTDBMw/BChbAWpN68NpgdyWZBxvOWnuSmQMjSaYOVDJWOBDmrBMVhhFtRKSZbEQkAouIESyzyIi0qY2ItAYbEWltg07pSR5QLXkTR0DHsjisBSewGGezYJRkRGFBJyOdBaVMStTY3TNazaiNJJnFpUeZkiNUQU6NGh2kEclZmokcJ4L4R0SwzxdhSBKMRtcfD/vy5fvsV5jOTU3dlt8OdbvM+fHw0G5ikubVajHHbK8Wc9oEF9kqmibn6+eiaU7YjmWY/mPz5urFBnmLKbzomfyeSs985pk8w7eHtryEXzcY97/i3xb3Z/o/r2u9Qeb3xoML5jS/JLFgtGEKpAuZZxow5doMLRPgQ6eEAhEsMxPAEQKUFUyDciETAhKFWZUmExK8wFBOzDQhpuAamRNAjJ4FcCYbzBQCrBQTsc0zoSeAQptQSHBSIJMAPI5xq1LbRNyS4BM9jYxpsCoMWco0BBsoZAqEx4/jtCybwllGzlgIg13xHCMb4/n23xDjN7h6vdW93upyvq7b/fliVq34O353eCw7fv2M1zF8HPm1TU6n09ef"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VRLb5tAEP4riFxaqd6wT3Zd17LEFauHKpfWPaDwMDUBy5CkleX/3pkdKE6kquo9B9hvhm9nv3ks385h/1SFy3CVF2W/Xj1k/SGo80+78FAv+rZ7LpvsUCwqvgsD/HbX1kMPXx/74vTlmN0Xn9u7voCPP8G5EAB+TeC5zoc9GCICY1/U1X4YrfXqVNwP/7UlKOumAXxTluUuvF2vqiDPhmyBPo4Rj9mwD1D31rFYBTHTOnHMqhhgLE3gmBMSsDUTtsm4Mi5VQFzLhEEMESxTOnVggymsADLXErAyFt5RHMNbOws8ZzhgY3RiIYjG7VKA37gZK0swBWGCYBIzGU2MGKLPOJJujGi8RDrJeImkwKBELyw1qBHVAhklUg7GS6TcRpzQSjUgLtXGR8CKpT4svDiS8TTDNCgiFYapaFJnmJQ6IdW43QaUzYS1IJj61D1MqCLEoEpNGCtIEamydBJVnBT4RnhhX6+GIYpwNPrh1B2K1/bizzDNrqZuix9d3YL31D22uZ+k2woenG1Y6BJczVbWNLtwc4blgn6k4fSfmnc3ry7Ie5zCq53Ry6mENFMbiC2kA4lLJmIHtmI4Y0qPHs/iknFnAr3lnEkojGISuGBEEqskdMoFsxzL8WID59vxAxRu4sNE6XQMBIsRfFTC1ZYOhj2x4OjhDAcA5ZHPMyFipDC2Ygb6TjFSBS1zFBwOtziK13S9JS8oHKleN4Xw+cxNbLu2uG7ipsFr/8823mfHuYt/7+8mx9591JbFTl+mbldv/4+3/wcMR90e5l9AtQ4/hA/dU9GHyzNefFxO4dJEl8vl+28="));
     &ICON
 }
 
@@ -4837,7 +4837,7 @@ pub fn sofa() -> &'static Icon {
 
 /// The sort icon.
 pub fn sort() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xdC9boMwEMDxV7FuJsY+Y9HyJUaG9AliBlQouHEhCjRRhXj3yqnaQBp1yJDKkmX9z8NPtxmhP9QQQFSTshiKlYkVFMYoSOaFKUhHNiXRrhgaUsYKnpAIKrNH6ksF5EUb+63t2koB6Yd9t61iBanRdTP8lNVRl0MTK8BzMrqtnotdrGDfvbflcvDa6fY8ScuRhT715eQmkVsvgNwC+QXwIfMp3pPHQ0nxGg8tDy94HKnMvPsuEEO8vkBhhWIhtD4iKMr16cXxb6put7+hnMpbqSLkHvVO1pmJUV8SzmekNfco2vY/NrtHt07AgbfuUPUQjMDsdYRgwxxuTz45wM+NfTecN/bVhG0ftlFfOiyfpin/BA=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vZGxboMwEIZfBd1MiM+AaIEixgzJ2iUwoELBjWOiQBJVyO/ec6qGkEYdOkTIlvwd1n3/eT1Ad6whhLi2yqIvZvIlg0LKDJJrwjJIB6aTeFf0jVUSWXHLdfzFsxP4GVjvQprfVKsqOnX9vt1UdE6lqJv+QmYnUfYNcT4iKVT1VuwI7tuDKqeFj1aosZKWA4sCaqjnSTyvJ4JoBPFG8GkROPyRehj51PCOHjd6/EYPOQ3Qe+wAecTvD9A1hu7E0PjRI3P/Fc2lFTLaLcTluXBmS/SoTuyPCEJtfgdAx/9vBDeipt4lAy2wYdseqw7CAZjZThCumY3my7UNODL2w/g1Y9/MNezTMIpms1xrnX8B"));
     &ICON
 }
 
@@ -4873,7 +4873,7 @@ pub fn speaker() -> &'static Icon {
 
 /// The spell-check icon.
 pub fn spell_check() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVFNb5tAEP0roznFEox3lt0FHDtyxNX9AzU+oEAwDYHI0FSVxX+vFjDGltJje2B29s3He/vYn7H5zHGF6xzaU1I1r/XpfRNjn5dJmz0EECygeUnK7IFJBN4CrjU3ADdYxPi0ziFN2sQtNzEmZXmHCHv/SNojpJsYv0kwpCMJiozyQIJHyiiQ5HtyiNGITB2GNMhdaGPETJ72QQJL0p6xiUfSBOMoq3Efq3GclZ3fsYKQtK2PG2w2rBgXDEd0AeeNlprVzvRHNO2dmAbx44K5tIvYkPT3GOG1KK0h27LIj22My6f1Mr+ximPcnrmb22VJzTNbatIggIF7PfdY3zcjqeoqixGa9lS/ZZa0qN6mu/urSNujJSTW6gqXRZW9JB+bGE/1zyq9Lfyoi+pa2aZnfmRJSupuORdsxSnS/f/ySf83RXfWSmutvLFWWQMFGamfBQW+hjH2jhqSX1YFBF8PhuT/ZZB5Iv2nzshHFhSG5uLM+KGD7/Vn1uDqjGzDb1ztXXaEIw6dg9JCzQUj7fDBwRpX+8AZ3nDouu7wBw=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vVBNb4JAEP0rmz1pAiuz7C6LWqPhqtceWj0QQaUiGKE2jeG/d1YQta09NoTZmfdm3ny8nmhxXNM+Ha5JeQizYpUfdk9zevbTsIw7muguKZZhGneAOdrtkitna2Lr7pyOsDoKy9BOsTRM02+IY+J9WG5IhNGME8VkwIlgSriEE5cJJQhnnstrGzRIm4H5hE99YwMA5koPQeBMuso4LuNKN6UgGj106nJ0sH6KDwoYvlEwXi3RCNRPcAFvE01rEFN1foJWt+1UD98I3I52GRYFXuaUrJLUHGScJutNOae90bC3vjsVIHmC6vZcpqmagGmNv0MAP/8X7Jz3MjOUYPLZY/LaMMuzGKOiPOTb2AyQZNs2tj+SqNyY5gykuMJpksXLcI/EIX/PonviLU+yKzOOTjDArQWX1c+luFmK3y0lzOgOU1xOHKY93KG2510U4w9Zh+jHhT7z/igEaJv+62X4AJv6vrpcpvmpRXf5MS5o/0TBmE/af7XBcixnUVmUG6i4YExasLBojqG26h0WVVUtvgA="));
     &ICON
 }
 
@@ -4903,31 +4903,31 @@ pub fn sprout() -> &'static Icon {
 
 /// The square-arrow-down icon.
 pub fn square_arrow_down() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xZDBjoIwEIZfZTInTWSkpYXqijHhyr7AWg9EEFkRDLBuNoR331QRcV9gD51O/5n5+me2LdbXFJe4SqGpoqI+lNXZ13jL86hJJgrUFOp9lCcTRrZypvCsWQosNdW4XqUQR01k5b7GKM//KLZ5X6LmCLGv8Z2DSzLgIMgVDnBwSLgCOHkOv8egV4YOlyTwcGFiwBg50gMOjJN0XJM4xF3VjzLR85jox5kw8yETsCBp6j3BZHdED7hfwUMcN5qvmQjd2xUM3OGnu/keMLb2MLsg+aERDlluFrLJs/TYaJyvV/P0ZVVM46Zl3XhdCgR5MlQGxuUTUpRFohHqpipPiYFmxWl4W99Z3BwNkBwln3KeFck+uvgaq/KriF8Ln2VWPCubuGVvTBD3VDcfG5LEJSgaLIXMJu+m/Js5s8X+4AzP5TWpcdkiM+EHl1s2s3dd1+1+AQ=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("XVBNb8IwDP0rVk4g0dAk/cgYQ0i9lusOAw4RLaUjtKjtmKaq/30OzVrYIY79nv38sW1JfcvIgiwzaCpV1MeyurztyN3XqkknEuQU6oPS6YRRV4opjJwjwZHTHVlhdaIa5WgsVVr/Q1wTX1VzggSjDYeA+hEHjwaeAA6CeoEHnIaC9zayyJCB+cDjF2MjxqjwQwQZp74IjCMoD6QtZZ7VQ6cvRwfrY/xQwPBWwXi9hBXov+gPfEw0rZkXB/cvGnSHTv3wVuBxtL9hUeBjR+CYa3OQtc6zU7Mj89Vynj2diiHZsu7xXBL3CP13lOL+xkcDEteRcAdi5iJpkFG9KIsUo7qpynNquuXFeYid7zxpTqYTFdIfYZ0X6UFdkajKryJ5Jj7LvBiZddKyV+ZRHsrObmAfmZFLeUtrsmgJM+aHLLZs5u67rtv/Ag=="));
     &ICON
 }
 
 /// The square-arrow-left icon.
 pub fn square_arrow_left() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xZBLbsIwEIavMpoVSGRgHDsxFBBStukFillEJISUkCCS0kood68M5tULdOHxPL/5NcszNqccJzjNoT0mVbOpj/uZwYtfJm3W06D70KyTMusxjbTfh0fN0+DpvsH5NIc0aROvnBlMyvJPZmTjQ9JuIZ0ZfBcQkIoESAqkDwJ8koEEQaEvrjZymXtHQApEPLY2YiZfhSCABSk/sI5PItBulKXjsXTjLO18zBLGpGzdEax3RTjA9YtuyedGu5plHFy+6M69b7qKd4BnaTexY1IfBmFTlPYgi7LIt63B4Xw6zF9OxQYXZ+6ez8VMQoGOJYUK9ANS1VVmEJr2WO8yCy2q3T32vou03Vog+Vo90mVRZevkMDN4rL+q9LXwWRfVo7JIz/zGkkSou+GzoJAUKBLKKYptzCMK1b9ps0d0Dwe4r09Zg5MzsjU/OFl6PBituq5b/QI="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("XVBNj4IwEP0rTU+aSKUfQNd1jQmXPeAfWPHQCCJrBQOsuwnhv+9UKqgHZt6bN/Nm6LbF9TXDC7zMUFOpoj6U1fkjxjesVZNOJJJTVO+VTieUuJJP0ag5EjlyGuMVTCeqUY6GUaX1S8U1/KKaI0qAbRjyiRcyJIgvOGKIE+ELxEjAWR9DWxk6oB+x6M3EkFLCvQCKlBGP+wZwwnxpR6mwfgD6cQAwH0ECA6NbB4N6C2vQp/BefGw0q6mI/FsKB99hU3+8NXg87X4sGHzFGB1ybR5krfPs2MR4vlrOs6enoiC2tHt8LvBgHpKfggTeJoALPOCRYUhGhlMX8GhelEUKrG6q8pSaZXlxGrjzmyfN0SwiXHpjWedFulcXEKryp0iehe8yL0ZlnbT0nQrCAtnZH7AfnuFzeU1rvGgxNeEPL7YOnbm7rut2/w=="));
     &ICON
 }
 
 /// The square-arrow-right icon.
 pub fn square_arrow_right() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xZDBbsIwDIZfxfIJJGpwmrSBAULqtXuBEQ4VLaWjtKjt2CTUd58CBcpeYIc4zm/7yy+vL1ifU5zhPIWmiop6V1bHhcFrnkdNMtCgh1BvozwZME20O4RnzdHg6KHB5TyFOGoiJ18YjPL8jzKx71PU7CFeGHwX4JEKBEjypAsCXJKeBEG+K24x6JRHh0cKRDi1MWAmV/kggAUp17OJS8LT3SjLjseyG2dp50OWMCVl6x3BZjdEB7hdwV3sN9qvWYbe9Qoe3MdPN/MdoG/tbnZK6sMg7LLcLmSVZ+m+MThezsfpy6rY4OrCbX9dknwFOmQmoUA/IUVZJAahbqrykFhoVhweb+c7i5u9BZKr1VPOsyLZRqeFwar8KuLXwmeZFc/KKr7wG0sSvm7HfUOaFCgS6m4ptAJPyFf/Zs5usTs4wmN5TmqcXZBt+MHZmkeTTdu2m18="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("XVBNj4IwEP0rTU+aSKUfQNd1jQmXPeAfWPHQCCJrBQOsuwnhv+9UKqgHZt68N/Nm6LbF9TXDC7zMUFOpoj6U1fkjxjesVZNOJJJTVO+VTieUuJJP0ag5EjlyGuMVTCeqUY6GUaX1C+Oa+qKaI0qg2jDkEy9kSBBfcMQQJ8IXiJGAsz6Glhk6oB+x6M3EkFLCvQBIyojHfQM4Yb60o1RYPwD9OACYjyCBgdGtg0G9hTXoU3gnHxvNaioi/5bCwXfY1B9vDR5Pux8LBl8xRodcmwdZ6zw7NjGer5bz7OmpKIgt7R6fS5DAQ/ITrJi3kXCBByC6lUhGhqAutIzuRVmkUNVNVZ5Ssy0vTkPt/OZJczSbCJfeSOu8SPfqAkJV/hTJs/Bd5sWorJOWvlNBWCA7+wf2wzN8Lq9pjRctpib84cWWztxd13W7fw=="));
     &ICON
 }
 
 /// The square-arrow-up-right icon.
 pub fn square_arrow_up_right() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xZBdboJAEMevMpknTWRkl90VrRgTXukF6vaBCCIVwQC1bQx3b1ZXwV6gDzs7n7/5ZzYXbM4ZLnCZQVvHZbOr6mOg8eoXcZuOfPDH0GzjIh0xcn1vDH3N8cHxxxpXywySuI2dItAYF8WfjGviU9zuIQk0vnJQJEMOgpTwgINHQgngNPP4zYY28+hQJIFHc2NDxsiTM+DAOElPGccjrnw7yoTlMWHHmTDzERMwJ2nqlmC8G8ICbl94Tw4bzWomInX9wgf3sekm3gKG0u5i5yTfNMIuL8xB1kWe7VuN09Vymj2dimlcX1g3PJckLoG5NJMRc0mCJNmTyqpMNULT1tUhNeS8PDxi5ytP2r2hkufLPl3kZbqNT4HGuvosk+fCR5WXfWWdXNgLUyS47KZDVcqoMtKiq7ShO6fZ/yk097QPJ3iszmmDiwsyY75xsTEKJ+77BH9wsXFs1HXd+y8="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("XVDBcoIwEP2VTE46I5EkJKC1jjNcetBrDxUPGUGkRnCA2nYY/r0biaA9ZHffvt23m902uLqmeI4XKapLlVeHojy/RvgWa1UnowAFY1TtlU5GlLgBH6OBcwLkBOMIL6E7VrVyNLQqrf9lXIMvqj6iGNCGIUlEyJBHpMcRQ5x40kOM+Jx1NrSZvgLqEVvPjA0pJVz4kKSMCC5NwAmTgW2lntWDoGuHAPrX4EDA8FbBRJ2EFehceE8+FprR1FvLmwt73X5St7wVeFztviwIfEQYHTJtDrLSWXqsIzxdLqbp06kokA1tH88lCIOpLvHhDy4sIIjYSJMzxNuNeJ+BGeTzIk8AVXVZnBIzLstPPXa+s7g+mlGEB2JI6yxP9uoCRFl85fEz8Vlk+cCs4oa+UEk8Jlr7BfvwBJ+La1LheYOpMT94vjUbTtzdBP8CcCxq23b3Bw=="));
     &ICON
 }
 
 /// The square-arrow-up icon.
 pub fn square_arrow_up() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xZDBjoIwEIZfZTInTWSkpYXqijHhyr7AWg+NILIiGGDdbAzvvqmi4r7AHjqd/jPz9c+sL9icM5zjIoO2NmWzq+pjqPGaF6ZNRwrUGJqtKdIRI1d5Y3jWHAWOGmtcLjJITGucItRoiuKP4tr3ybR7SEKN7xx8khEHQb7wgINHwhfAKfD4LUa98ujwSQKPZzZGjJEnA+DAOEnPt4lH3Ff9KBM9j4l+nAk7HzMBM5K23hNsdkP0gNsV3cVho/2aidi/XtGD+/jpZr4HDK3dzc5IfmiEXV7YhayKPNu3GqfLxTR7WRXTuLqwbrguZSlcxgoEBfIJKasy1QhNW1eH1ELz8vB4O9950u4tkDwln3KRl+nWnEKNdfVVJq+Fzyovn5VVcmFvTBAPVDcdGpLEJQR0dxQzl4Kr8G/e7BL7gxM8Vue0wfkFmQ0/OF87bOJuuq7b/AI="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("XVBNj4IwEP0rTU+aSKUfQNd1jQlXvO5hxUMjiKwVDLBuNoT/vlOpoB468+bNzJvpbFtcXzO8wMsMNZUq6kNZnT9ifMNaNelEIjlF9V7pdEKJK/kUjTlHIkdOY7yC7kQ1ytHQqrR+YVwTX1RzRAlEG4Z84oUMCeILjhjiRPgCMRJw1tvQMkMF1CMWvRkbUkq4FwBJGfG4bwAnzJe2lQqrB6BvBwD9ETgQMHmrYFAvYQV6F97Jx0IzmorIv7lw0B0m9ctbgcfV7suCwFeM0SHX5iBrnWfHJsbz1XKePZ2KQrKl3eO5pFFh3qcggbfxAKEAviORiSPqgjXEKF6URQpR3VTlKTXD8uI0xM5vnjRHM4hw6Y20zot0ry6QqMqfInlOfJd5MWbWSUvfqSAskJ39gH14hs/lNa3xosXUmD+82Dp05u66rtv9Aw=="));
     &ICON
 }
 
@@ -4993,7 +4993,7 @@ pub fn steering_wheel() -> &'static Icon {
 
 /// The stethoscope icon.
 pub fn stethoscope() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VXfb5swEP5XTu5LIgUHbH7YVYhS5ZVqD1NfVvcBJYawEIgw7VJF+d8nYwhp02WdNm19mCzwnc8+Pr77OO73SD2l6BpNljJR08kmVmvIlqFA68xStaxXpVqUW2mljkCgo3dFVqtQoEclq8/beCE/FXdKCgS7UCCLCATPnfEtW9arUCBiCwQrmaWruvWmk0ou6l86AkmW56FAV0mSCDSeTlJYxnVs6TVHZ9zG9Qo08luCiQcEB968tSj1gWCP+UCAAokokDnFruNqHwfdltYMvKixKPbmrcEdF8wBV2ekzRSZaW4yu+ZRpNvemt6XW3aEw3o4rIXDgUQcyJy3cHgPhx/h8A4O7+HwHg43cMw0Zz0c1sNhHZwTJm1b86rqqlzL177VVcLBzPX75Twr5NcyK0KBqvKxWDalGKfTyViL45KAyAcWEBFotieHUxFx7EGAvRtyrKsNjh7um8vt9n9G7+7D0dtT6diYBYZNY7V3wyfBPvlh8HjyjNjxkZOxaV0p1FVcqKSsNqFAjZ3HtRwwYENQiziXAwfbjA6hj1kMLDbU73sihjjPzYpOr5ms8sHVmZqHP9/jvM5sv+xTVH+QEQUfezcUKNjN4NqPuI7171yUhTwV0yzX1L9LTot426vpos56ZLr5eJGv+XeIFjtrWpEpjB6OozuRCUfG0b3pLwNuPoz2el+5/v8yfuuXMcuK9Qvm3+qhFyuxM5X4g332DFN7oRHalE9Soes9Ivq2Q9f3lo29kf0wQs/GCbR3OBwevgM="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VTPb9owFP5XLPcCEjGxk4CNGGLKFbTDVA4rPUTghIyQoDjtqCr+9z1jg2np2k6btB4my/b7Zefz917ezSNW9xke4OFSpmo03CRqjfLlpzle555qZLOq1KLaSi+jc4y097rMGwX+OyXrr9tkIb+U10qCcwdGj4HwcBR+5MtmBQrzQVnJPFs1VhsNa7lofusISvOiAPkqTdM57o6GGVomTeJpG9U3bpNmhTTyKSMsQoz0o9hKQdCDNeKwogCxCcw4ICENtQ5xNsSK/WhykAISxVYQEGoOhPrG4LBNzBabm0PzKXYMt2L0bcpPcLiDwy0cAXBgxsLCEQ6OOMERRzjCwREOjjBwzBZzB4c7OPwI54xJ39e8qqau1vK57h0zQQkPe85c5KX8XuUleOrqrlweUtHNYOrieK2A2AcuIDg5fmT78yISJEJ9En1mp7z6iOoRvmi24f+M3t2Ho9dRSX3C+4ZNI9nV8MlIj/3SeTp5QWz3xEnXtK4MNXVSqrSqNxB0kIukkS2OeBupRVLIFiU+D9rI+TyOPN7W7z0rhqQojEVfr5msi9bVRTW3346hz2/2n/apQP+Qsx68HCR4sR4CgT4D+1Q3gGgGDFCmy40fmoGhRg9KdS8w7pnuC46gsirleeWNC52nd9XeItm60nu7KO18H1X/2/UftetxXq6fMP9S/3o1EzuTib/Y4y4w2Yk7eFPdS4UHj5jpZYcHN55Poo5/28EPRulrbb/f3/4E"));
     &ICON
 }
 
@@ -5083,19 +5083,19 @@ pub fn sun() -> &'static Icon {
 
 /// The sunrise icon.
 pub fn sunrise() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("zVPNb6JAFP9XXqYXTWSYx4CgC8TGq80eNr200wORAVkRDEO72xj/981DrWjjJj3tXn68z3m/98Hzjpm3nE1ZmOrMxOEmMWso0kixdWGZ16opjLZyRzEgz2NVtCZS7NXo5sc2Werv1aPRisHvSDGLot5Pwq8ibVeRYo5QDFa6yFftUYvDRi/bL6VAVpRlpNhdlmWK2XGYQ5q0iUU2h17cJu0KiPWDAyjnDqDDXTeAA6IDEtBZIOEcJfc8igB0T3EkyUWH8w4PIccPGQDdBcH8I+HDT8JTj6QQRNm0Tb3W17p1ahJ54I7P5rKo9M+6qCLFmvq1Srsu7TwObZp7HNqH9eTQNkllsrrZRIp1cpm0ehBAMASzTEo9QC4COYSzzwrACoY0pd7UkrI8WOh52mhTDu4uVn6dIRSb7cS+P2uX+x4g3kvueNCBAAEIiCQj9oYyK2md567yL9VGqo0XtSX3BILPpT++FzzwPTgi1QePO95tby/36QEF993JzVg6kMlf3L3sfrtFtb5q9v892Kvd9KhKmru8mHsA4wXR9L3zA1Vd6f7FH7r/fPEy8C4vfplszwd/+1eYpTv5LeAT4e/tPpcx0AUe6SxQdOq/onXatJ3HbMQ29Zs2bLpjguCdTZ8d7o3Ey37E8JNFnixiZAnud9b9/uUP"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("zVNNb+IwEP0rlnsBibh2nBDDsoiKK2gPq/bQ0kNEnJAlJCgO3a1Q/vvOJNAYKlbqbRXleTwf9swbz8uRmreEjukk0rGZTnah2ZI0+r6i29Qxh7xMjXYSd0UJWh7ztDJgOxhd/tyHa/0jfzQajH9A6aDX+1n4nUbVBjYuh81Gp8mmOu2mk1Kvqy+FkDjNMpDv4jhe0fvpJCFRWIUO6lw8cR9WG4JZL10i5BzAZZ6nSIvCJRJgIRDnQjLfRw8ivLMfSnLR4LzB1uW0oAJwgTD/CPiwo/BsJck5pmyqstjq671zLlIw5Q07dZbm+leR5mApi0MeNVXeJ/Aj77C07UlIVYa5iYtyB56NnIWV7imi+sSsw0z3BONK9klncxRxVB9ZslgLs6zV4PHY0TLr3V20/DoCapgdeW1z7bHAJ0I8SOb6pAEOnwAVykJYpMwybGdXVfKluwXeLS7uBuq5IAGTwfCBMwWJnBDvJz4kcNtqxT4vBWeBN7rpiw9k9A+zFW2Xm+bbq2L/3wd71RsrVYm8ywveFRk+udD35ZBg+xeYMiyCN9vu0LzItT0FLSOfp0Aq/3IK1uG+G4Lb4zGLjvKbYiMe1BbN8NMB3RVv2tDxkXKEdzp+cZk/4K/1gIpPGnnW8IEDzWy0df36Fw=="));
     &ICON
 }
 
 /// The sunset icon.
 pub fn sunset() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("zVNNb5tAEP0ro83FlsKyw4LBLiBHvjrqocol2RyQWTA1BovFaSPL/70aY8fYrSvl1B54DG9mdt988LJj5i1nExamOjNxuE7MCoo0UmxVWGZbGd1auaMYkOOpKloTKbY1uvm2SRb6a/VktGLwM1LMoqj3k/GjSNtlpJgjFIOlLvJle/yKw0Yv2k+lQFaUZaTYXZZlitlxmEOatIlFnEMnbpJ2CST60QGUMwfQ4a4bQIfogAR05kg4Q8k9jyIA3VMcWXJ+wNkBu5DjiwhAd04w+0j48JPx3BMpBEk2bVOv9PW3dSoSeeCOznRZVPp7XVSRYk29rdJDlXYehzb1PQ7tbjo5tE1Smaxu1pFiB7tMWj0IIBiCWSSlHiAXgRzC2WcFYAVD6lKva0lZdgwdTxNtysFdf+LXCUKx6U7s+612ue8B4oPkjgcHECAAAZFsxF5PpiVN81xU/pmrka7Gi6sl9wSCz6U/ehA88D04Il0PHne8295e7vMjCu6745uxtB7jv7h72f1qi2p1Vev/u65Xo+lJldR3edF3kuh78wBG5wOqutL9fe+q/33fZeBd7vsi2ZzX/faPME138kvAx8Lf230tI3BJyBwFuP9KzWnAdh6ze7au37Rhkx0TBO9s8uJw754e8bq/Z/hHVp5YQUzH7vevvwA="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("zVNLj9owEP4rI+8FJOK14zwMpYgV16Aeqt3DLnuIiBNSQoLisO0K5b/XQ2AxtFTaW4X8ZfzNjOfJy57ot4yMyDhRqZ6MN7FeQ558XZB17uhdqVXjZO6CACoey7zRRrXTqv6+jZfqW/molVH+MqSDVu8n4WeeNCtzcZm5rFSerZrjbTKu1bL5lAukeVEY+S5N0wW5n4wzSOImdpBz8cVt3KwAk567wMXMgEs9T0KH3AVhIOKIMy6o76MFcO9kh5KIDjg7YGdy/CBhMEKYfTh86FF4tpJkDFPWTV2t1fXdORXJqfSCM13kpfpR5aXR1NWuTA5V3mfmYN/Np5tOBk0dlzqt6o2xPMhF3KieBNkHvYwL1eOUSdGHs86R4Mg+dsnqWlwUHYPP40TrondnT/zawZQw3bPWbrVHQx84fxDU9eEAzPy4oVDm3OrJtMBpnovKPhOaY2h+Edo0nnEIqQiDB0alyeOIGB58E/+21vJ9nnNGQ2940xbXY/gPteVtV5uX66ta/991vRqNlarAvouLvmOKof8UzAPwIglBxBl457fKqlT26neN+HP1hfQvV38Zb8+bf/s/MU324oukQxa2VnfNIQOyqd6UJqM9YQjvZPTiUn+Ah722A8L/yooTy5Dp2LZ9/Q0="));
     &ICON
 }
 
 /// The superscript icon.
 pub fn superscript() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVDbbtswDP0Vgk8NUDMmLcl2lhQZ/LIH7wdW9cGoXceraxex12EI/O+DYuXWD9gedEjxkEdHfDzg8FHjCtc1jPuiG176/dvG4jFvi7G6SyBZwPBctNUdU5hEC7hwQQJBsrD4sK6hLMYiaDcWi7b9VAnd/b0Yd1BuLH4XMKQzAUVGRSAQkTIKhOJIZsx85dxhSIPkqcOMmSIdgwAL6ci4JCIxiR9l5fVY+XFWbj5nBSlpx3sFl80SXmAO2al43eieZpWbY8jOuueXZvNe4NrayWxK+odFeGlat5Bt29S70eLyYb2sb1bFt6tSJBriPHaBw4tA13eVRRjGff9aOcGmez3fg99NOe6cGLFWl3LbdNVz8b6xuO9/deUt8bNvuguzvDYRzybUfzDxaTticXuQ6dpc6lxpivVXBoYQHDITgyHR+ZFNvjGT6H9nfFse5EtCYtLJ/8EfvMe3/qMacHVAcfAHV48hxfo+OKF+mqbp6S8="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vVFNc4IwEP0rOznpjEQSEojWOna49IB/oMUDI4hUBAeonQ7Df+9Gomh774H9eLv79mV5b0l9TsmcLFJoqqiod2V1fA7JJc6jJhkpUGOot1GejBi1lTOGoWYpsNQ4JEucjqMmsnIcjfL8F2Lr/BQ1e4gxW3NwqfQ5COoKBzg4VLgCOPUc3lvfILcO7AcezLT1GaOO9BBknErH1YFDuavMKBOGD4N+HAOcD9Ahga4bBh31FIagd/4VvG/Uq5kI3Ivzb7y3Tb14Q3Av7SoWCd5CArss1wdZ5Vm6b0IyXS6m6cOp2OOpBOUSvMDTjtlrr09Fnw58RVkkmNVNVR4SzZ8Vh1tufWVxs9fclEkxwHlWJNvohIWq/Czix8JHmRVD5a9Ojkta3t1rnWlVknryhQEDG7TF9zO8PpfBpapeEeDy/4Sv4pY/Kfwrs868wXxkQo7lOanJvCVcm28yf7dR/MS6Wrnpum7zAw=="));
     &ICON
 }
 
@@ -5167,13 +5167,13 @@ pub fn taxi() -> &'static Icon {
 
 /// The telescope icon.
 pub fn telescope() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7ZVNb9pAEIb/ymh7CRIePLOfRoAicaVqpSqXxDlYYMDFMQg7aauI/16NCYXQNFIvbQ452Np3d2f33X1m7JtHVT8sVF8NZvm8Hg3usnoFxWyYqlURNXmZ19P1Jo8WlCqQsauqaOphqu7rfPtlk03zT9VVnacKvg9TFXGq4Meh8a2YNcthqjhOFSzzYrFsntRosM2nzV+FwLwoy2GqPszn81T1RoMFzLImi6SPUnX5SLvRYJM1SxDvHxnZECRovR0zkg2QoNEMhCG2EDBIM3EOAjLLDPbg0TEwep2AR3YOGENg8EjBTIhQuwCMHMyYCC2RiJiBJFrLyiaI8KyBMY6TMWnUrSAPpNF5L8vL1hq9TYAxYTs5FRISDIPG2AUgg5RY0Lhvx9qAQQ7tJK/BYAiyFDsCi6yNCKIAFjW5iUEnB46RyY0NmpC0Igkg4V6Es7IV74VJaMytSYpRi20xn6Cn9tiH67w+YRHHQqZututVfq6jA0u5GHfsLosq/7ouqmGqtuv7atbC7C1Gg56k12gwLYvNZ+H4exJOJUUO439KxNMsSNA4AzH64NprTgxEhJ7MhHyrLLII3c7zMnK993PYZTTo7etiAc02q+r5ens3TFXbLrMmvwgQOlBPszK/IIyD7sBxLAoQhY5YOknWrCz3PXJc8b8tLz6c1dp5TPz8WAEC2olBb1v89kikWlf5KZHLolq9REQH+5zINNscgbyK6twGEfJb8BH+g4c2bRfv36I38C26LOVn8YvKCREWIryTPqnqSMC8WHdT7jyvs3dw/wJcW5YnxfT0qK66Wz/kteo/KpLXVvVvItfV3fi2q9aqfxO6Hu3trqv4teHd7vYn"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VRNb9swDP0rgntpgFiVqE8XWVAg1w4bMLSHfhwMR3G8uHZgu92GIv99pJMsTtdt2GXYoQcH75GiSPGRuX2O2qc8Oo8m87Bop5OHtF2xYv7uLloVcRfK0Gb1OsS5vIsY+a6qomvR+9iG5tM6zcKH6qoN6PyKxhgQfNuDL8W8WyIBgWQZinzZ7dh00oSs+6sQtijKEvHJYrG4i86mk5zN0y6NyYa1XTzLzXSyTrslo9rfAwctWcKNMzPg0njEWgGT3AvDPPcEE2sRAtAJcMxxCwy4UwlCQB9wj+ccl15fSsmV9WgCr2dIjJREBN5D0Ypu1p6IQwJciGQmFVc9kY4hts7R9ZRacWcSJAmYyyGhEK+BKS4wmdRcJgbJFgulmcb8/SGnEHtPV4GVzHBALxIpPRIl7aXmlh4sOEg701z7pCeJZxTuiFhDqWBLdCKxEXZLFJVNxSfcyf7Z+3beDLQQgpRpu6ZehZc83mtJjbEHc1lU4XNdVOhp6sdq3ot5luNH4zWdZGWx/kg6/jyEGY3I3v+rQRxOAWpuNRPYc9u3OdEslvgglNP1DNtGRPXnHHlutvXssyDc7kXOuiat2kXdPODNPS7TLpx65keszdIynEouvBqxgy/2LPYjKmkwrGlZbi30XKq/KU9PXuzayxhx/CzMyQ3q60wvv9kZcCrhyHLd44NeVV2FoV4XRbV6TS/lzbFeWbo+yPVnIfO37fwPtvOipL/PH6oMFAFSBDZkozmPSZhXJzGD0fHkvQn3L4Tr13KwTLsvGkcP9VNoo/PnSNJPE53fxnasxuJ+HNVI/Nhxc78ZR/A792Zz/x0="));
     &ICON
 }
 
 /// The tennis-ball icon.
 pub fn tennis_ball() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVHBbsIwDP0Vy7tsUtMmhQLr2go+YNqkicsIh6wNJSNLq6YwTaj/PgXGqorTTlNkRbbj955fVke0hxJjTAq5sVmSa1U/i3YLqkg57hRppTHKkjehNckZR7i8WBrV2pTj3srmpRa5fDJLKzlmSe3m3fgjg9liClOgwNyJhinMXjkGWRJcILMkOKsooRCtIDrlKLTmOD8KrbtBnf6ZCTZKu8m5VuW2PTOXA0zmMMvThsRBu+0afXtzZcPdkDyEkR9Gi4kfgQt6og2Bhf406nlNZSRHsG1T7aTToczuNyefqjgRMj/qi1oZmYs65dhUe1MMG++VMn1nXjiPHkLmj+ikCwbejK/1UWDjfxbozP8J9PCjOkiL8dF9uLu+MF4R5lE/8ujawwbj1T312IR6bEbXXdetvwE="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("lVDbbsIwDP0Vy3vZpKYkhbaMdQg+AG3SxMtoH7I2lIwsrZrCNKH++xIuQxVPU2Q59rHPsb06oNmXOMGkEGszTXIl61febkAWzyluJWmF1tKQD64UyVmKcKlYatkaW7MzonmreS5e9NKIFKdJ7fpd+4LBeB5DDBSYe2E/hPF7ioNpMrhQ2u9pihIK3nKiLIfVTXF2sK7r5em/lWAtleucKVlu2pNy2eNkjrM8bkgctduuUfd3N2d46IsHMPSDcB75ITijR9kAWODH4YKNblGLj07wdSxdaXs9MG1TbYUbU+rtX0y+ZXGch/nhNamkFjmvbbqpdrroA5+V1FdkVrgTPgXMH9KoO69+NvTwq9oLg5ODO7dzPzhZEeZRP/Ro5mFjw0fqscjamGZd12W/"));
     &ICON
 }
 
@@ -5203,7 +5203,7 @@ pub fn test_tubes() -> &'static Icon {
 
 /// The text-cursor icon.
 pub fn text_cursor() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("zZLNbtswDMdfhdA5ZUxJlOysCQL46r3A6h6MOXPcunbReN2AwO8+ULLzAey+XcSfROrPD+nprE6fjdqoxwbqaqweum2pqq4r1e72JJH9ezUeod6W6iuBzwkYyRogMJg5C4TeaDCojc41WmdBI4NBZ00gRhZbUBIhJ42GffCRQTYuokXt0lmHeBHnJRuDL4ghEx8lmLKXM9KYGLdcJo3epfmsKgbmZJGTOWXBM+SxzOCNtcfA0NKidklyyQvZt1LBj7aTEe27tjmOpVrvHtfN3fCoVPszTbcDNKgZ0jwYj46lTzbg0XjB1HPkwiHpmXOH1s8hDv1yMWBaRJNHg8aKw3pI0WlBUQlcRPXAeUgaQ2JF4WLE29ba/vVvjWlpTN81lgGj5iKTGXm+SvRDfygVnMaP4fVwkZz3D7/aejzKpJCvh13bH75X79tSfQw/+/re8TK0/dWzr8/6CxHytL4txodvp+c/J/QfFBQGEyv6dzOSh1w3O7VSb8Pn4aQ2Z0WynH6rDaHVKXu6rG6lBrV5km+xSp+nldISGiJ5mqbnPw=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("bVG5bsMwDP0VQXOqRJQpOemBAlo6OGuHJhmMOk3cunbRuAcQ+N9LSsoFdJD4Ho9HkVrs5e57I2fyZiOqsi+vmtulLJtmKe/OPRPmH2W/FRWxuRbOa4FKZ0ZoYdTUZkIrZ4AwGPCgMvKAQuKWchghHbKFnkTgNSiDLsS0UWhshJkCmycdjQdxPHRD4Qq6phwjqZwUGIGakEAqJuZs7pMqG5GaRTxJLQtMwMdnhmh8e0wMIx3Ujk2OfcX0aSnFS93wiu6berPtl3J8dzPeXCxPU3Cvh/MF0ngoch+MUxZ5TjQEjWOYO4y4sEpDwt6qzKUUq9yhMMC8iMZHo0zGAUrPlQWGrBJwEdUD9qFpTIkvCoURno9Wt2//DQY8GFwMNqV/AnykDTmcu/DtgA+88cCCP9CTetu1a2K7/rN7Wx+7JX71U1f9lpcYSpKzqdv1c/lB7s/uq60uA69d3Z4i99UerjVVD+n9dORIvnff652c7aXma/crZ1plQL+qj7cdyU7OFryNUb4aRhI4NWTiMAyrPw=="));
     &ICON
 }
 
@@ -5215,7 +5215,7 @@ pub fn text_quote() -> &'static Icon {
 
 /// The text-size icon.
 pub fn text_size() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vZBLjoJAEIavUqnVmGhJN908HDUmbJkLjO2CCCIjghHGWRjuPilARQ/ggup6dP398a+vWF1SnOE8hfocFdWuPB8XBts8j+rkwwNvBNU2ypMPQZZnj+Axm3gw8UYGl/MU4qiOJvnCYJTnLx2L61NU7yFeGPyS4JAOJChylA0SbFKOAkmuLbsY9J37DYc0yNDnGAhBtnZBgpCkbYcTm6Tj9atC9XpC9etC8X4oFPiked4rcNZJ9ALdEdyaw4v8tFCh0x7BXff+UgffCwzRbrA+6W+DsMtyNmSVZ+m+Njhdzqfpk1Xi2SpFrgYOoU+yyx4qRVkkBqGqz+UhYdWsONzryV8W13tWJNvTj3aeFck2Oi0MnsvfIn4e/JRZ8ZhMhyRuh+HyL8n3QrxYJA2urrIZwvlsk0dShy1dm74PcRVf5aci3TwZJiy6MXH2ZtuGTOxf/+EYj+UlqXB2RcmhwtmaycZiM8aSC4v0uIXdNE2z+Qc="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vZDLcoIwFIZfJZOVzkA0N0BrHWfYuNBtFy0uMoJIjeAAtQuGd+8JRNR230VO/nP7800+GlxdUzzHixTVpcqrQ1GeXyPcaa3qZBSgYIyqvdLJiJJpwMfo3nMD5AbjCC9hO1a1cjWsKq1/VaYmv6j6iGLItgx5RIYMCeIJjhjiRHgCMeJz1sfQVoYJmEdsMzMxpJRw6UORMiK5ZwQnzAvsKhXWD0S/DgL2N3CBgelbB6N6C2vQX+Gt+DhonqZi43VXOPgOL/Xw1uAR7QYLBu8RRodMmw9Z6Sw91hGeLBeT9Omr6PNXCeJLZMJ6Rpjc+p1+A1cm7255kSeQVXVZnBLjnuWnIXe/s7g+GmfCA3kv6yxP9uoCjbL4yuPnxmeR5ffOX0oGjzSsfSSdGdIAuNYd3ZZOSZ//N+0qbtiLILK12PZgB5+La1LheYOZCaA+DJlDdw4uTALETge7a9t29wM="));
     &ICON
 }
 
@@ -5389,7 +5389,7 @@ pub fn triangle_ruler() -> &'static Icon {
 
 /// The trophy icon.
 pub fn trophy() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7VVNb+M2EP0rBPeSANaY3x+pbaTQVUUPxV42ykGIZVuNIgeSdtsg8H8vhqQsbdoeeipQFAY0j6Q08/jmkX54p8O3I72jm319GHabl2p4Js1+W9LnJhv78+vpLTvykhJc+Nw147At6deh7n95rZ7qn7vPQ11S8vu2pJkoKXmbwG/NfjxtSypYScmpbo6nMY12m75+Gv/RJ+TQtO22pJ8Oh0NJ17vNkeyrscpwjmPG12o8EST9kwJNJLg8RqYtQSRAO0MUWC+JAOFlroE5QwTRoLUlghiQRBQeLBE5Z6CUJIJwBp4rBBwEs+lTzq8ZA4xlEnRFAAq0yBPyQsVVDUJIhEoSDcpxfENqTzRY6WMRRzR4HzIzJpGW0oUHzSxx4JzLPUhmiQchPPHAtSYelDPEgReIDXe5A+MV8WA1cSC9TjCEIobcgmFpwYJkZoLMTlkMODVlN2C8TFUNKC8jm0KB9zayzFFekegrMIqnfSnQNu1XXVVQV2lUkuvLos+MYdeHsT8/1x/H2eQTDk6ZebptuvrXc9NtS9qfv3b7YJT1cbdZo3V3m3U0+JGMfdUNh3P/si1pwG011jeOuFsyPFVtfcOBOXlL5rXMkczdotEWxqvatqT371XbXnAei+DR6NubT8uj8/Ez9r1fNbqmCG79kWMHwoOFH84a0IWOcdanO3f1Up/7pnv+K32k09/r81S9zvL8vXD3e9zWDxy7ay7rJV/OAuHo9g+MebQ5Ug6v/bucQ+uP/98V//G74r7FP4rrYV90W/y521wCFzpPkKmYmwswDmtbgVjZXIFHkQWIwMHLK5ZWR1xYnFhCDqhURMI6MmEsY0Fioxg4b3ILWkkcBBGt9Qm7GIsUcwdCiGkNFBonYcPUlMyFIxirTBirT1gXEQWinIGZWKN1LbNpZ5jB8HkgXJIiuDEpFHEUbsIc0844nzCegQlrw6ecEqzLp2JhE4FDQIGaKpLIKk/KY9tDO1RqUcih5tRqrjg3eWmRcNUsroT1cUdX9OX8rR7o3Tve5Bje6N1DxlcZahyfjyva46ReqRV7XNEzvXtwK64eL5fL4x8="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("7ZRNb9swDIb/iuFeWiBWJVmfXVZk8KWHFDsMvazpwUicxIvrBLbbrSjy30fKUux222HXYQhiPZRkknpJ+f41bp838VU8XRXr9nr6mLe7qFx9XMS7Muma/WH7kmzYIo5w4a4uuxaWntqi+XLIl8Xn+q4tYPEHTCYc4CXA93LVbcHgFIxtUW62nbeup02x7P7qlWhdVhXw2Xq9XsSX19NNtMq7PME5hh4PebeNMOlbQWSUEpP1I5U6QuJEGgWkbQrMbZpJQmGGR5JI2MMjRWBlbglwxigRAswIwDKBwAin2r8KRvDosA/j0cwdQFCeebJc9KuScJ4ignNJhGG4I5UWDJ3aPogBw1rnmdIU0xIS0pIQ3RBjTGZJCmzBlYUnkxKeAlIxEAdZMZMZoqwA1hKmUys9umHeD5kmivoFDS5VQKqDF0WMCN4VeEx9VEUEsMtmDqezus8yQ3m5T18QJZg/F2ih/XnFSQVxkkZ4ub6O6kwpVr2F/tsV7+0k9AmD/NQwXZV18W1f1rDS7J/qlWuUyw38sXVh6Bt8E3VNXrfrffMIOx1XeVecm8hcRO0yr4pzkN6kF9GwlpgoMRfYaKPGy6tqEc9eYTjiPAbBq9FU52fjq/P+Nfq2XyV2zQ2c/xND/d2Duh/qooi8gR230Ii4Dbvo3T7WtxZuxE2DhvW+LsYazsp69zsNUyPfarjMD4OEfxZ3tsKjf2DYAeoYpN78v5v/+N2cVfhhPl2uUbX5r9VmKWFcZh6p6H0zTpTB2JojCw0bLIoMNXQ5wBECp1r2PNc4MUYoWxaIaxMFxjAgGxaKEmMVbJIwBYYTUWvr2fTj3I9QGs55WCMCG8ezoiI4M+769VECY/TA4I6ccoZ3VMgaW1dDe/QnQw+KDQY3XgrXjV6hnnvhAjN0O3AWGO9AYKlY8JkSbbIQzB3C5eDIpSbmXmSReeWx7K4cwpfI+RCDazFEHIo8bhH3qRl9EuAfT+LH/XPRxlev+OXE4SW+uk/YJEGN++fDJG5wUk7EhIKxB8NMmHg4Ho8PPwE="));
     &ICON
 }
 
@@ -5449,7 +5449,7 @@ pub fn undo() -> &'static Icon {
 
 /// The unlink icon.
 pub fn unlink() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vZJRb4IwEMe/SlNftkSQVgjiGGHx1WUPiy9TH5iUwkAwgLrF8N13hyg6swcXs5Be2/u3zf9+3HRHi42kQ2r7Iigce+kVMYn8xxmNI2WdJlEaK5LPKEFhkkZlAdK6EPnryluIl3RSCBA/Iangqa/DYhv5ZQgbrsEmFJEMy2bn2LlYlFddIUGUJLDuBEEwoz3HlsT3Sk/BHNx0d7xy7JVXhgSNP+uqaRAMY8ZUbpA6tq+kWYqeizLPYoGvapp23CsHF33VaJOAQSy8FaTzbJ3658JHFqWt4vo7/mCpzOIVGO1JGIgOpj3gE+tekiAOWbNFrHly1znFfr+Xjxdqem2dBtZpjGE89UmfaPWH5Y5rhbHfa3YTxHtZNf9Tzb1TV0xD5sj+xBcDN2hsL/6rs/oXyGsws3PMOhmMdGKquj6ArsJoAmUTCzRH0FuGwSHDeHMEFoMxhhGGWm0OWQjBgv9ljfbvWERvTsD81jJxwdcP7zfsd/fd86W4JMxu1/HSoV26zDaioMMd5Ri2dDjVumxeVdX8Gw=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("rZJNT4NAEIb/ymS9aCLIblkpFQlJLz3UeDC9aD2sZdliERqgfqThvztDafEjHjSGMDsz7+xm5tm927Lq2bARC2KdVGHwpKoVpPHlnK1Sa5Nnab6yjJgzIGGWp3WF0qbS5c1aLfR1Pqs0iq+YtKjqbe+8pHG9xEA4GCx1apZ1F4VBqRf1r7ZAkmYZ+kdJkszZWRgYiFWtLMrhzmgrmjBYq3oJ1PiVa3sSyEw5t4WE1van5EVOPVd1Waw0neo4ziG29l0MbNknEYNeqDWmy2KTx5+FxyLNeyWKt+LCt7kvGmz0zOBP6HDZAf7QusoywmFatoS1zI6PPmI/2cmHDS29fk5Jc8qJVAMYgNN95xNKX3GHJpcTzg8qb9VW+BlGlBH37zjEn2DsCZjfTMk/T+nCcOyCZ7vuEC+VrAcSPLxb8MZ4tVIKzHDRlaAznJIZk2nVrshHB/ypBH+8O8cHt6vA9bZnEmFfX3r/x+cWPajY6O+E+f89OBOyU/ZUPOuKjbZMkHlhozvnlN83TXP/Dg=="));
     &ICON
 }
 
@@ -5521,7 +5521,7 @@ pub fn van() -> &'static Icon {
 
 /// The variable icon.
 pub fn variable() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVBdT4NAEPwrm32yCWzZ4w6utTU1vNY/YK8PRJCiCKbgR9Lw380B0mJ81hDm9nZuZyezO2H9nuESVxk0x7isH6vjy9pgVxdxk15p0DOoH+IivWLytD+DM+dqcPXM4M0qgyRuYrdYG4yL4kfHs/fXuDlAsjZ4JyAgFQmQFEgfBPgkAwmCQl/0GA2d8UVACsR2YTFiJl+FIIAFKT+whU8i0MMoy0GP5TDO0s5vWcKClOUHBVv1EoNAf0TfzcuHdjXLbdAd0ag7burNDwKX1r7NLkjdG4THvLCBbIo8OzQG5zereTaJig1uTtxexqUoVCApVLeKQg0deN3XMcwk1Fm6rMrUINTNsXpO7aq8fB7v7keeNAe7hljJc7vIy/Qhfl0bPFZvZTIlnqq8PDOb5MTX7JP2gnZ+aZM9Er/6ZOip/zX6I2dhcxaTnENioaDDrSYdKujwTx2La0kLNQ2299L76j3+py+b4/Cjgy/Ve1rj8oRsof7E5Y5JOLx3sMLlTjt63zooRtLlKde2+y8="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("vVDbboMwDP2VKE+tBCkJBNLLqk680h9Y2wdUKGWlUAHrJiH+fU5CoWx7nhD2sY99YnvX4Oqe4AVeJaguw7w6FeX1ZY8VzsI6nggkpqg6hlk8ocQS9hQNnCmQKaZ7vIbuKKxDM4PWMMt+ZCwZ38L6jCKItgy5hPsMOcR1bMSQTRzXQYx4NtPW7zJ9BdQjFsyl9SklNvcgSRnhtiuBTZgrulbqdHoAdDsA6A/AgYDkOwWJtEQnoJ3/SD4XyqepE7jK+b1u/5IevhN4Hu0xLAi87TE6pZk8yCZLk3O9x7P1apaMTkWBbGj7fC5OPA6rePwVkEDKWOpTDDzB+JZaYP+qokhTqmyYIC/yGKKqLotLLCdK80sfm59pVJ/lNIRyZ0hnaR4fwxsQZfGRR2PivUjzgdlEDV3CPYTltr+3ZHJLNtrSIxSmVDYQRMBiym411nldozL/uglbOmTOH3t0PzbwtbjHFV40mEpTfeHFDq5s0IOBC8DCEIfWwKwnTTrm2vbwDQ=="));
     &ICON
 }
 
@@ -5557,7 +5557,7 @@ pub fn video() -> &'static Icon {
 
 /// The vinyl icon.
 pub fn vinyl() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVJPb4IwFP8qzfOyJYK0yCAMiH6AZYfFy1YPRAp0YDGATkP47kspCuhpp11e+v709+e1Xw1UpwRc8CIWV4G3D6sM8cinkHHtxMUl186YApL1jeB15VM4Vqz8OIQ79i42FaOAzj4FjVBAl+vhh0d16lMgBgWUMp6kdZ8FXsl29Z+uoJjnuU9hFscxhUXgHcI6RVLjm60TCzlrQ7ctpALCCCNHHh/LavpzhGgYRoe4kP4Cb6GWkKAorENNToR5LjWPKp2HQQFGztpGds+ArWk6YVvl0pTiSyaYWHFIEXK/Zf40G63/ecpoKXNEmulCz2WoXdzX1fhYBhfZTcSdEEJh1ZB2TGcquqVEXCpYCewg2RhQRSHkV6jqssjYjaXPtevjYp1YQzXngu3Cg0+hLI4imja+Cy6GzipqyCs2ddMi7eQHYKJsP+rrOv8lsN8tzGFfnFgFbgNEhhJc88WYQwHulzN3tm3bbn8B"));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("lVLRboIwFP2Vpr5siSgUGYQxox9g9rD4MvWBSIGOWgxFpyH8+3opCujTQlLuPae959zbbioszwn2cRDRWM6DQygzxKKPLc6YcWbiyo2LtcUI8LVgpVTMSdLi6xju6adYS6rIiwINooLrLfhlUZmqhJgqSSlL0rLN5kFB9+W/jqCYca7iURzHWzydB8ewTBF4XLkT4iBvaU5cB+kFWerzIHyG9e7vXkXTNJuKU+hP/fQQEhSFZWjAjpBz8NxDmh46B0ps6SK3VbCcYTpQW3BoSuslg5qW1gATMN+Cv4x6438dKjq6OQLNNEurZepZPOJ6e98GE9ndxIMRdRGLitR9OVvLzaDiTJeFwh4CYmURrfpMN0ynKnIBT0WWRZ7Ru4s2N26Xb+kzLcqZoPvwqPAiP4loSPzkTHTMIqrIu2VPbIfUXWt4jA/5mUrsV5jAUmDffjPHOMf+xht7u7qud38="));
     &ICON
 }
 
@@ -5749,7 +5749,7 @@ pub fn zap() -> &'static Icon {
 
 /// The zoom-in icon.
 pub fn zoom_in() -> &'static Icon {
-    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("xVJLc4IwEP4rmXhpZySS8FCsdeh4tdNDx0vVA5UAqRgcQPtw+O9NIiBYPfTQ6TDsM7v77WN+gNk+hEM48mmQjUcbL1sD5t8v4JppX0my0RjXQryAQHpmnOWZ8O0ymj5vvRV94rOMCueHMGpECJ+V8M78PBIK0YUSURZGeamNRyld5b8KAQGLYyF3giBYwN54FALfyz1N2rDMuPXyCEjUjxjYqG89WIIARXSA5UeQdcWjzC+NIrouS2Z5mqzpua7VIE+mmHH6ljAurGmy475C2AvFL2cm2HG0DcxeHEvUoRqqnGca33RaA789+usI/axLHRl9BxzZRLCB3QcOGjiiH4xsa1ApBGHTLt9NsYlsoowDy5xgC2Fd5DCQYRJQaSbChgGql4pNW9qkenIxXKWu40qUCsTkErwj8FY3jU24jK9Pwwz/du1uLA+uLtcoJVbtHkjRLCdjgYmsqRKcUxaecNo8HvfV80P683wwstoHtPK2p/u5flmufyB3TtFrgjHLHqeOYv8BplwQ7MJNsqcZHB4gkSSFQ0fvwgQO5xJaV5JlURTLbw=="));
+    static ICON: LazyLock<Icon> = LazyLock::new(|| unpack("tVJLc4IwEP4rmXhpZySS8FCsdehw6UGnh449VD1QCZiCwQG0D4f/3iSKoNVDDx2G3exudvfLtzvdwXwbwT4cBDTMh4OVn8eABfczGDPtO01XGuNahGcQyMiEsyIXsU1Os+e1v6BPfJJTEfwUTo2Iw1d1+GBBsRQG0YWxpCxaFgdrOMjoovhTCghZkohzKwzDGewMBxEI/MLXpA/Limu/WAKJeoyBjbrWgyUEUEIHWH4EWVciyv3aaKLrsmVeZGlMz23tCLJ2JYzT95Rx4c3SDQ8Uwk4kfsmZUHtqG5j9JJGoI0Wq5DNLblonhN/u48cM/eyVOjK6DtgrT6ie3QUO6jniPRjZVq8yCMKmfbg3wiayiXL2LNPDFsK6qGEgwySgskyEDQNUN5UanVhedeViuip9zDugVCC8S/D2wE9e05iEy3hckxn979jdRC7csV2jlRi1uyNls53MBSayXpyxeejw6NS1eMppc4XcNz+I6O8lwsg6XaOFv6636Pp+ucGO3DllzQxsw1W6pTns7yCRIoN9R2/DFPanElxbinlZlvMf"));
     &ICON
 }
 

@@ -41,6 +41,6 @@ The crate does not read the system's setting for less motion. When it is on, kee
 
 ## Renderers
 
-Some icons cut a gap with an SVG `<mask>`, so the renderer has to support masks. `resvg` does.
+Some icons cut a gap with an SVG `<mask>`, so the renderer has to support masks. While a stroke is being drawn, its dashes have to start again at each subpath, as SVG 2 says. `resvg` does both.
 
 The layered style is not in this package yet.

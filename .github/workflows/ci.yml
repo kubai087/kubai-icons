@@ -134,7 +134,7 @@ jobs:
           out "gallery=$gallery" "duotone=$duotone" "skill=$skill"
           # the Swift package: its source, the two-tone icons and motion it draws, its tools
           out "swift=$(has '^(packages/swift/|icons/|badges/|icons-duotone/|icons-line/|packages/core/src/|tools/swift|tools/build\.mjs$|tools/registry\.mjs$)')"
-          # the Go packages: their generator and runtime, their source, and the icons they are generated from; and the Rust package, packed from MyGo's data
+          # the Go packages: their generator and runtime, their source, and the icons they are generated from; and the Rust package, whose generator shares the Go packages'
           out "go=$(has '^(packages/go/|packages/mygo/|packages/nsgo/|packages/rust/|icons/|icons-line/|icons-duotone/|badges/|packages/core/src/|tools/(swift-reference|registry|chrome)\.mjs$)')"
 
   skill:
