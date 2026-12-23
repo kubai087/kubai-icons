@@ -1,5 +1,11 @@
 # kubai-icons
 
+## 0.33.0
+
+### Patch Changes
+
+- `video-off` (line): the lens no longer has a small step on its left side. ([#317](https://github.com/kubai087/kubai-icons/pull/317))
+
 ## 0.32.1
 
 ### Patch Changes

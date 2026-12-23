@@ -1,5 +1,9 @@
 # kubai-icons-static
 
+## 0.33.0
+
+No changes in this release.
+
 ## 0.32.1
 
 ### Patch Changes
