@@ -864,7 +864,7 @@ const COMMERCE = {
     weights: { [P]: 0.36, [S]: 0.64 },
     draw(g) {
       // the pans hang from the beam's ends, their outer edges on the live area at every weight
-      const { h } = g, px = 4 + h, pan = (x, nm) => line(g.pl([[x - 3, 13], [x, 4], [x + 3, 13]]) + `M${n(x - 3)} 13A3 3 0 0 0 ${n(x + 3)} 13Z`, { n: nm, role: S });
+      const { h } = g, px = 4 + h, pan = (x, nm) => line(`M${n(x - 3)} 13L${n(x)} 4L${n(x + 3)} 13A3 3 0 0 1 ${n(x - 3)} 13Z` + g.seg(x - 3, 13, x + 3, 13), { n: nm, role: S });
       return [
         line(g.seg(12, 4, 12, 22 - h) + g.span(7, 22 - h, 17, 22 - h), { n: 'stand', role: P }),
         line(g.seg(px, 4, 24 - px, 4), { n: 'beam', role: P }),

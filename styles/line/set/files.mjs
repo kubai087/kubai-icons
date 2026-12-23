@@ -570,10 +570,10 @@ Object.assign(more, {
   ], 0.14, { t: 'keys', on: ['cursor'], a: [0.15, 1, 0.15], ms: 720 }),
   'file-pie-chart': fileWith('分析报告', '饼图（圆挖空，两条半径把右上的一块分出来）', (g) => [
     shell(g.ring(12, 12, 4.75), { n: 'pie', role: D, on: 'page' }),
-    // one layer per radius, so the lower one can turn on its own
-    line(g.seg(12, 8.25, 12, 12), { n: 'r1', role: D, on: 'pie', part: 'slice' }),
-    line(g.seg(12, 12, 15.75, 12), { n: 'r2', role: D, on: 'pie', part: 'slice' })
-  ], 0.24, { t: 'keys', on: ['r2'], o: [12, 12], r: [60, 60], ms: 420 }), // the slice grows to a larger share and springs back
+    // one layer per radius, so the lower one can turn on its own; they end on the ring's centre line at most
+    line(g.seg(12, Math.max(8.25, 7.25 + g.h), 12, 12), { n: 'r1', role: D, on: 'pie', part: 'slice', free: [false, true] }),
+    line(g.seg(12, 12, Math.min(15.75, 16.75 - g.h), 12), { n: 'r2', role: D, on: 'pie', part: 'slice' })
+  ], 0.24, { t: 'keys', on: ['r2'], o: [12, 12], r: [60, 60], ms: 420 }, { allow: { poke: '两条半径在圆心接成直角；下面一条转开时，上面一条的平头在圆心露出一角' } }), // the slice grows to a larger share and springs back
   contract: fileWith('合同', '一行条款和下方的一笔签名', (g) => [
     line(g.seg(8, 7, 16, 7), { n: 'l1', role: D, on: 'page' }),
     line(`M8 15.5C10.25 12 13.75 18.5 16 14`, { n: 'sign', role: D, on: 'page' })

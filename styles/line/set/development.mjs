@@ -84,6 +84,8 @@ const eastToEquator = (v) => ({
     if (ctx?.variant === 'fill') return L;
     const west = L.find((l) => l.n === 'west'), foot = west && west.d.match(/(\S+) (\S+)$/).slice(1).map(Number);
     return L.map((l) => {
+      // where strokes meet at a point the equator runs on to the rim's end, and the two make a corner
+      if (l.n === 'equator' && g.style?.join === 'miter') return { ...l, d: g.seg(1.25 + g.h, 12, 23 - g.h, 12) };
       if (l.n === 'ring' && l.k === 'line') {
         const [, x0, y0] = l.d.match(/^M([\d.-]+)[ ,]([\d.-]+)/).map(Number), arcs = l.d.match(/A[^A]+/g), r = parseFloat(arcs[0].slice(1));
         const deg = (x, y) => (Math.atan2(y - 12, x - 12) * 180) / Math.PI;

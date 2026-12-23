@@ -603,9 +603,11 @@ const SET = {
     weights: { [P]: 0.66, [D]: 0.34 },
     draw(g) {
       const { h } = g, cy = 17, R = 11 - h, r = 2.5;
+      // the flat edge's centre line lies above the arc's centre at heavy strokes: the arc then ends on it
+      const y = cy + 1 - h, x = Math.sqrt(R * R - Math.min(0, y - cy) ** 2), foot = y > cy ? cy : y;
       const tick = (deg) => { const a = (deg * Math.PI) / 180; return g.seg(12 + R * Math.cos(a), cy + R * Math.sin(a), 12 + (R - 2.2) * Math.cos(a), cy + (R - 2.2) * Math.sin(a)); };
       return [
-        shell(`M${n(1 + h)} ${n(cy + 1 - h)}V${cy}A${n(R)} ${n(R)} 0 0 1 ${n(23 - h)} ${cy}V${n(cy + 1 - h)}Z`, { n: 'body', role: P }),
+        shell(`M${n(12 - x)} ${n(y)}V${n(foot)}A${n(R)} ${n(R)} 0 0 1 ${n(12 + x)} ${n(foot)}V${n(y)}Z`, { n: 'body', role: P }),
         line(g.arc(12, cy + 1 - h, r + h, 180, 360), { n: 'hole', role: D, on: 'body', only: 'outline' }), // its ends on the flat edge's centre line
         // filled, the hole is cut out whole, through the flat edge
         shell(`M${n(12 - r)} ${n(cy + 1 + g.s)}V${cy + 1}A${r} ${r} 0 0 1 ${n(12 + r)} ${cy + 1}V${n(cy + 1 + g.s)}Z`, { n: 'hole', role: D, on: 'body', only: 'fill' }),

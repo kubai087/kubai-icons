@@ -48,7 +48,7 @@ const set = {
       const { h, s } = g, L = 20.35, W = 9.35, o = [11.6, 11.75], Pt = tilt(o, -45), dv = W / 2 - h;
       const foot = Pt([-L / 2 + 0.73, W / 2 - 0.73]);
       return [
-        line(g.seg(foot[0], 22 - h, 22 - h, 22 - h), { n: 'paper', role: S }),
+        line(g.seg(foot[0], 22 - h, 22 - h, 22 - h), { n: 'paper', role: S, free: [false, true] }), // it starts under the eraser's corner
         shell(g.rot(o[0], o[1], L - s, W - s, -45, 2.25 - h), { n: 'eraser', role: P }),
         line(g.pl([Pt([-2.75, -dv]), Pt([-2.75, dv])]), { n: 'band', role: D, on: 'eraser' })
       ];

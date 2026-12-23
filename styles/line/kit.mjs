@@ -91,12 +91,12 @@ function nearestOn([px, py], q) {
   }
   return at;
 }
-export function freeEnds(L, s, apart = null) {
+export function freeEnds(L, s, apart = null, fill = false) {
   const h = s / 2, live = L.filter((l) => !l.ghost);
   // an elliptical arc is flattened to its chord (ends.mjs), which does not tell how it leaves its end
   const oval = (d) => [...d.matchAll(/A\s*(-?[\d.]+)[\s,]+(-?[\d.]+)/g)].some((m) => Math.abs(m[1] - m[2]) > 1e-6);
   const lines = live.map((l) => ({ l, subs: (l.d || '').split(/(?=M)/).filter((d) => d.trim()).map((d) => Object.assign(flatten(d)[0] ?? [], { oval: oval(d) })).filter((p) => p?.length) }));
-  const out = new Map(), limit = activeStyle()?.join === 'miter' ? activeStyle().miter ?? 2 : 0;
+  const out = new Map(), corners = [], limit = activeStyle()?.join === 'miter' ? activeStyle().miter ?? 2 : 0;
   // the way a line leaves its end p (the first point of pts, or the last)
   const away = (pts, last) => {
     const p = last ? pts.at(-1) : pts[0], q = (last ? [...pts].reverse() : pts).find((v) => Math.hypot(v[0] - p[0], v[1] - p[1]) > 1e-4);
@@ -122,7 +122,9 @@ export function freeEnds(L, s, apart = null) {
       const c = nearestOn(p, q), w = [p[0] - c[0], p[1] - c[1]], d = Math.hypot(w[0], w[1]);
       return !!a && d >= OVERHANG.by * r - 1e-3 && -(w[0] * a[0] + w[1] * a[1]) >= OVERHANG.across * d;
     };
-    const hit = (p, own, a) => lines.flatMap(({ l: m, subs: other }) => ((m.tf ?? '') !== (l.tf ?? '') ? [] : m.k === 'solid'
+    // (a part in front that clears a band round itself does not join what it is cleared from: a badge's plus)
+    const clears = (m) => (l.cutD || l.gap || l.occ) && live.indexOf(m) < live.indexOf(l) && (m.part ?? m) !== (l.part ?? l) && !l.on;
+    const hit = (p, own, a) => lines.flatMap(({ l: m, subs: other }) => ((m.tf ?? '') !== (l.tf ?? '') || clears(m) ? [] : m.k === 'solid'
       ? other.filter((q) => inside(p, [q])).map(() => ({ m }))
       : other.filter((q) => q !== own && q.length > 1 && distance(p, [q]) <= h / (m.sc ?? 1) + 1e-3 && !over(p, a, q, h / (m.sc ?? 1))).map((q) => ({ m, q }))));
     const end = (pts, last) => {
@@ -141,8 +143,75 @@ export function freeEnds(L, s, apart = null) {
       return apart?.(l, m) && 1 / Math.tan(half) > JOINT_APART ? false : 1 / Math.tan(half);
     };
     out.set(l.d, subs.map((pts) => told ?? [end(pts, false), end(pts, true)]));
+    if (!told && limit && l.cap !== 'butt' && l.part !== 'slash') subs.forEach((pts, i) => [false, true].forEach((last) => {
+      const p = last ? pts.at(-1) : pts[0], a = away(pts, last);
+      if (out.get(l.d)[i][+last] === false && a && !cut(p) && !behind(p)) corners.push({ l, i, pts, last, p, a, hits: hit(p, pts, a) });
+    }));
   }
+  coverCorners(corners, lines, h, limit, apart, fill, out);
   return out;
+}
+/**
+ * An end that joins another stroke stops at its end point, which leaves no hole where that stroke
+ * runs on past it. Where the other stroke turns or ends there too, at a corner no single path
+ * draws (a scale's beam on the points its pans hang from, the foot of a 2, a bell's rim), the
+ * outside of the corner stays empty: a notch the round end filled. Such an end runs on like a free
+ * one. Lines along an axis go first, as their flat ends close a corner square, and an end that
+ * another one has covered by then stays. A line a motion takes away from the other stays too.
+ */
+const COVER = 24, COVERED = 2;
+function coverCorners(corners, lines, h, limit, apart, fill, out) {
+  if (!corners.length) return;
+  const onAxis = ({ a }) => (Math.min(Math.abs(a[0]), Math.abs(a[1])) < 0.02 ? 0 : 1);
+  const same = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 1e-6;
+  // whether q lies in the ink of polyline pts stroked r to each side, its ends flat (run: how far each is carried on)
+  const inked = (q, pts, r, run) => {
+    const P = pts.filter((v, k) => !k || !same(v, pts[k - 1])), N = P.length, shut = N > 2 && same(P[0], P[N - 1]);
+    for (let k = 1; k < N; k++) {
+      const [ax, ay] = P[k - 1], [bx, by] = P[k], len = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / len, uy = (by - ay) / len;
+      const t = (q[0] - ax) * ux + (q[1] - ay) * uy, w = Math.abs((q[0] - ax) * uy - (q[1] - ay) * ux);
+      if (w <= r && t >= (k === 1 && !shut ? -run[0] : 0) && t <= len + (k === N - 1 && !shut ? run[1] : 0)) return true;
+      // the join at the end of this piece: a point covers the round one, a bevel only up to its face
+      const next = k < N - 1 ? P[k + 1] : shut ? P[1] : null;
+      if (!next || Math.hypot(q[0] - bx, q[1] - by) > r) continue;
+      const l2 = Math.hypot(next[0] - bx, next[1] - by), vx = (next[0] - bx) / l2, vy = (next[1] - by) / l2;
+      const sin = Math.sqrt(Math.max(0, (1 - (-ux * vx - uy * vy)) / 2));
+      if (sin * limit >= 1) return true;
+      const ox = ux - vx, oy = uy - vy, ol = Math.hypot(ox, oy) || 1;
+      if (((q[0] - bx) * ox + (q[1] - by) * oy) / ol <= r * sin) return true;
+    }
+    return false;
+  };
+  // whether polyline q goes on at least r to both sides of the point nearest p without a corner
+  // (an end that leaves along that stroke, a letter's stem on its bowl, is not square on it)
+  const runsOn = (q, p, a, r) => {
+    const P = q.filter((v, k) => !k || !same(v, q[k - 1])), N = P.length, shut = N > 2 && same(P[0], P[N - 1]);
+    const turns = P.filter((v, k) => {
+      const A = k ? P[k - 1] : shut ? P[N - 2] : null, B = k < N - 1 ? P[k + 1] : shut ? P[1] : null;
+      if (!A || !B) return true;
+      const u = [v[0] - A[0], v[1] - A[1]], w = [B[0] - v[0], B[1] - v[1]];
+      return u[0] * w[0] + u[1] * w[1] < 0.9 * Math.hypot(...u) * Math.hypot(...w);
+    });
+    const c = nearestOn(p, P), k = P.findIndex((v, j) => j && Math.abs(Math.hypot(v[0] - c[0], v[1] - c[1]) + Math.hypot(P[j - 1][0] - c[0], P[j - 1][1] - c[1]) - Math.hypot(v[0] - P[j - 1][0], v[1] - P[j - 1][1])) < 1e-6);
+    if (k > 0 && Math.abs((P[k][0] - P[k - 1][0]) * a[0] + (P[k][1] - P[k - 1][1]) * a[1]) > 0.7 * Math.hypot(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1])) return false;
+    return turns.every((v) => Math.hypot(v[0] - c[0], v[1] - c[1]) > r);
+  };
+  const runOf = (f, r) => (typeof f === 'number' ? f * r : f === true ? r : f ? f.k * r : 0);
+  for (const { l, i, pts, last, p, a, hits } of corners.sort((x, y) => onAxis(x) - onAxis(y))) {
+    // a hole in the filled variant keeps its length: longer, it would eat into the rim beside it
+    if (fill && l.on) continue;
+    if (hits.some(({ m }) => apart?.(l, m, true))) continue;
+    // on a dot, or square on a stroke that runs on past it, there is no corner to close
+    if (hits.some(({ m, q }) => m.k === 'solid' || !q || runsOn(q, p, a, h / (m.sc ?? 1)))) continue;
+    const r = h / (l.sc ?? 1), near = lines.filter(({ l: m }) => (m.tf ?? '') === (l.tf ?? '') && !(fill && m.on));
+    let bare = 0;
+    for (let k = 0; k < COVER; k++) {
+      const t = (2 * Math.PI * k) / COVER, q = [p[0] + 0.9 * r * Math.cos(t), p[1] + 0.9 * r * Math.sin(t)];
+      if (!near.some(({ l: m, subs }) => ((m.k === 'solid' || (fill && m.k === 'shell')) && inside(q, subs))
+        || (m.k !== 'solid' && subs.some((o, j) => { const f = out.get(m.d)?.[j] ?? [false, false]; return inked(q, o, h / (m.sc ?? 1), [runOf(f[0], r), runOf(f[1], r)]); })))) bare++;
+    }
+    if (bare >= COVERED) out.get(l.d)[i][+last] = true;
+  }
 }
 /**
  * Free ends that would run into another part once flat, held back: the corners of a flat end lie
@@ -221,6 +290,69 @@ export function flatEnds(d, free = [], reach, more = 0, box = null) {
     if (!u || !v) { const e = reach + more; return e > 0 ? `M${n(a[0] - e)} ${n(a[1])}L${n(a[0] + e)} ${n(a[1])}` : sub; }
     const [f0, f1] = free[i] ?? [true, true], e0 = ext(f0, a, u), e1 = ext(f1, b, v);
     return (e0 > 0 ? `M${n(a[0] + u[0] * e0)} ${n(a[1] + u[1] * e0)}L${sub.replace(/^M\s*/, '')}` : sub) + (e1 > 0 ? `L${n(b[0] + v[0] * e1)} ${n(b[1] + v[1] * e1)}` : '');
+  }).join('');
+}
+/**
+ * d without the straight pieces of no length some icons have at one stroke width (a side as long as
+ * the stroke is thick). A piece of no length has no direction, so the point where strokes meet in a
+ * miter goes missing beside it. A subpath that is nothing else (a dot drawn by its cap) stays.
+ */
+export function dropEmpty(d) {
+  if (!d || !/[LHV]/.test(d) || /[a-y]/.test(d)) return d;
+  return d.split(/(?=M)/).map((sub) => {
+    const cmds = sub.match(/[A-Z][^A-Z]*/g) ?? [], keep = []; let x = NaN, y = NaN, gone = false;
+    for (const c of cmds) {
+      const v = (c.match(/-?\d*\.?\d+(?:e-?\d+)?/g) ?? []).map(Number), k = c[0];
+      const to = k === 'H' ? [v.at(-1), y] : k === 'V' ? [x, v.at(-1)] : k === 'Z' ? [x, y] : v.slice(-2);
+      if ('LHV'.includes(k) && v.length <= 2 && Math.abs(to[0] - x) < 1e-6 && Math.abs(to[1] - y) < 1e-6) { gone = true; continue; }
+      keep.push(c); [x, y] = to;
+    }
+    return gone && keep.some((c) => !'MZ'.includes(c[0])) ? keep.join('') : sub;
+  }).join('');
+}
+/**
+ * d with each corner sharper than point degrees cut flat where a round join would end, for the
+ * corners poly() does not draw (a polyline, arcs that meet): a miter past its limit turns to a
+ * bevel through the corner itself, which cuts the tip off well inside where the round one reached
+ * (the top of an A, the foot of a 2). As in poly(), a short piece across the corner does it.
+ */
+const ACROSS = 0.02;
+// Corners poly() drew keep what it gave them: it writes each as two pieces under SHORT long. Two
+// curves that meet in a cusp (the scallops of an awning) are no corner either, and stay as they are.
+const SHORT = 0.2, CUSP = 12;
+export function cutPoints(d, point) {
+  if (!d || !(point > 0) || /[a-y]/.test(d)) return d;
+  const cos = Math.cos((point * Math.PI) / 180), cusp = Math.cos((CUSP * Math.PI) / 180), r3 = (p) => `${n(p[0])} ${n(p[1])}`;
+  return d.split(/(?=M)/).map((sub) => {
+    const cmds = parse(sub), shut = cmds.at(-1)?.c === 'Z', S = [];
+    let at = cmds[0]?.a;
+    for (const { c, a } of cmds.slice(1)) {
+      const to = c === 'Z' ? cmds[0].a : a.slice(-2);
+      if (Math.hypot(to[0] - at[0], to[1] - at[1]) > 1e-6) {
+        const u = awayFrom(`M${at.join(' ')}${c === 'Z' ? 'L' : c}${(c === 'Z' ? to : a).join(' ')}`);
+        if (!u) return sub;
+        S.push({ c: c === 'Z' ? 'L' : c, a: c === 'Z' ? [...to] : [...a], from: at, to, out: u[0], on: u[1], z: c === 'Z' });
+      } else if (c !== 'Z' && !(c === 'L')) return sub;
+      at = to;
+    }
+    // the piece across the corner between two segments, from the first one's side to the second's
+    const across = (p, q) => {
+      const back = [-p.on[0], -p.on[1]], fwd = [-q.out[0], -q.out[1]], dot = back[0] * fwd[0] + back[1] * fwd[1];
+      if (dot <= cos || dot > cusp || [p, q].some((v) => Math.hypot(v.to[0] - v.from[0], v.to[1] - v.from[1]) < SHORT)) return null;
+      const m = Math.hypot(back[0] + fwd[0], back[1] + fwd[1]), w = [-(back[1] + fwd[1]) / m, (back[0] + fwd[0]) / m];
+      const turn = w[0] * (fwd[0] - back[0]) + w[1] * (fwd[1] - back[1]) < 0 ? -1 : 1;
+      return [w[0] * ACROSS * turn, w[1] * ACROSS * turn];
+    };
+    const w = S.map((p, i) => (i + 1 < S.length ? across(p, S[i + 1]) : shut && S.length > 1 ? across(p, S[0]) : null));
+    if (!w.some(Boolean)) return sub;
+    let out = `M${r3(cmds[0].a)}`;
+    S.forEach((p, i) => {
+      const last = i === S.length - 1, v = w[i], a = [...p.a];
+      if (last && v) { a[a.length - 2] -= v[0]; a[a.length - 1] -= v[1]; }
+      if (!(last && p.z && !v)) out += p.c + a.map((x) => n(x)).join(' ');
+      if (v && !last) out += `L${r3([p.to[0] + v[0], p.to[1] + v[1]])}`;
+    });
+    return out + (shut ? 'Z' : '');
   }).join('');
 }
 // The spacing below follows the active style's space (styles.mjs) when it sets one.
@@ -798,7 +930,7 @@ export function inkBoxOf(L, s, style, tips) {
         // (one the icon declares so, smooth.mjs blunt, by its two pieces lying across the corner)
         const near = (j) => { const Q = pts[((j % N) + N) % N]; return Math.hypot(Q[0] - P[0], Q[1] - P[1]) < REACH; }, through = (j) => { const [p, q, r] = [j - 1, j, j + 1].map((x) => pts[((x % N) + N) % N]), a = unit(q, p), b = unit(q, r); return a[0] * b[0] + a[1] * b[1] < -0.99 && Math.abs(a[0] * (u[0] + v[0]) + a[1] * (u[1] + v[1])) < 0.3 * bl; };
         const cut = () => { if (half > 1) return false; for (const step of [1, -1]) for (let j = i; near(j) && Math.abs(j - i) < N; j += step) if (through(j)) return true; return false; };
-        if (bl > 1e-6 && style.corner?.point && ((2 * half < (style.corner.point * Math.PI) / 180 && l.k !== 'line') || cut())) {
+        if (bl > 1e-6 && style.corner?.point && (2 * half < (style.corner.point * Math.PI) / 180 || cut())) {
           // a point cut flat (styles.mjs, corner.point): its face lies h out, across the corner
           const o = [-(u[0] + v[0]) / bl, -(u[1] + v[1]) / bl], w = h * (1 / Math.sin(half) - 1) * Math.tan(half);
           for (const sg of [1, -1]) add(P[0] + o[0] * h - o[1] * w * sg, P[1] + o[1] * h + o[0] * w * sg);
@@ -1385,12 +1517,14 @@ function layersRaw(icon, s, variant) {
  *   vc         variable value 0..1: parts whose vc index is past it are dimmed
  *   motion     true: tag layers with data-l (name or index) for motion.mjs
  *   cuts       false: no knock-outs or clear bands at all (sliver.mjs compares against it)
+ *   joints     true: joins and the ends that join another stroke drawn round, as designed, whatever
+ *              the style (notch.mjs compares against it)
  *   style      a style from styles.mjs; null or left out draws the set as designed
  */
 export function render(icon, o = {}) {
   if (o.style !== undefined && o.style !== activeStyle()) return withStyle(o.style, () => render(icon, { ...o, style: undefined }));
   const { weight = 'regular', variant = 'outline', mode = 'monochrome', color = 'currentColor', colors = PALETTES.brand,
-    size = 24, id = 'i', motion = false, vc = null, title, roleColors, tones = {}, cuts: cutting = true } = o;
+    size = 24, id = 'i', motion = false, vc = null, title, roleColors, tones = {}, cuts: cutting = true, joints = false } = o;
   const s = o.s ?? WEIGHTS[weight];
   // geo: the stroke the geometry is laid out for, when it is drawn at another (the packages keep
   // the geometry of three strokes and draw any width with the nearest)
@@ -1434,19 +1568,27 @@ export function render(icon, o = {}) {
   // lines that one motion of the icon moves and another does not (freeEnds); drawing a line or
   // dimming it moves nothing
   const moving = [icon.fx ?? []].flat().filter((f) => Array.isArray(f?.on) && !['draw', 'variable'].includes(f.t)).map((f) => f.on.flat());
-  const apart = (a, b) => moving.some((on) => on.includes(a.n) !== on.includes(b.n));
-  const flat = capOf() === 'flat', free = flat ? holdEnds(L, s, freeEnds(L, s, apart)) : null, inkBox = flat ? inkBoxOf(L, s, null) : null;
+  const apart = (a, b, own = false) => moving.some((on) => on.includes(a.n) !== on.includes(b.n) && (!own || on.includes(a.n)));
+  const flat = capOf() === 'flat', free = flat ? holdEnds(L, s, freeEnds(L, s, apart, fill)) : null, inkBox = flat ? inkBoxOf(fill ? L.filter((l) => !l.on) : L, s, null) : null; // (holes that run out past the edge are no ink)
   const shape = (l, ink, extra = 0, filled = solidForm(l)) => {
     const t = l.tf ? ` transform="${l.tf}"` : '';
     // a layer drawn scaled by sc (enclose) keeps the same on-screen stroke: widen it by 1/sc
     const sw = n((s + extra) / (l.sc ?? 1)), own = l.cap === 'butt', cap = flat && !own ? 'butt' : extra ? bandCap() : own ? 'butt' : capOf();
     // flat ends: free ends reach half a stroke past the end point, as the round end did; a clear
     // band reaches the clear space past the ink at either kind of end
-    const d = flat && !own && !filled ? flatEnds(l.d, free.get(l.d), s / 2 / (l.sc ?? 1), extra / 2 / (l.sc ?? 1), l.tf ? null : inkBox) : l.d;
+    const d0 = activeStyle()?.join === 'miter' ? cutPoints(dropEmpty(l.d), activeStyle().corner?.point ?? 0) : l.d;
+    const d = flat && !own && !filled ? flatEnds(d0, free.get(l.d), s / 2 / (l.sc ?? 1), extra / 2 / (l.sc ?? 1), l.tf ? null : inkBox) : d0;
+    if (joints && flat && !filled && !own && !extra) {
+      const dots = l.d.split(/(?=M)/).filter((sub) => sub.trim()).flatMap((sub, i) => {
+        const pts = /Z\s*$/i.test(sub) ? null : flatten(sub)[0], [a, b] = free.get(l.d)?.[i] ?? [true, true], joined = (f) => f === false || typeof f === 'number';
+        return pts?.length ? [joined(a) && pts[0], joined(b) && pts.at(-1)].filter(Boolean) : [];
+      });
+      return `<path d="${d}" fill="none" stroke="${ink}" stroke-width="${sw}" stroke-linecap="butt" stroke-linejoin="round"${t}/>${dots.map(([x, y]) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(sw / 2)}" fill="${ink}"${t}/>`).join('')}`;
+    }
     if (!filled) return `<path d="${d}" fill="none" stroke="${ink}" stroke-width="${sw}" stroke-linecap="${cap}" ${joinAttr()}${pathLen}${t}/>`;
     if (l.k === 'solid' && !extra) return `<path d="${l.d}" fill="${ink}"${t}/>`;
     const w = l.k === 'solid' ? n(extra / (l.sc ?? 1)) : sw;
-    return `<path d="${l.d}" fill="${ink}" stroke="${ink}" stroke-width="${w}" ${joinAttr()}${pathLen}${t}/>`;
+    return `<path d="${d0}" fill="${ink}" stroke="${ink}" stroke-width="${w}" ${joinAttr()}${pathLen}${t}/>`;
   };
   // A mask piece moves with the layer it comes from: wrap it in a group tagged like that layer.
   // A part the fit moved or made smaller says so (data-fit="k dx dy"): motion.mjs moves its

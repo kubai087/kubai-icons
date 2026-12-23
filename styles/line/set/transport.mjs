@@ -811,7 +811,8 @@ Object.assign(set, {
       return [
         line(g.bent([[3, 10], [3, 3, g.arcOf(1.5)], [10.5, 3], [12.5, 10 + h]]) + g.seg(13 - h, 13, 18, 13), { n: 'mast', role: S }),
         line(g.seg(18, 2 + h, 18, yf), { n: 'rail', role: S }),
-        line(g.seg(18, yf, 23 - h, yf), { n: 'forks', role: S }),
+        // (the forks move apart from the rail: they close the corner at its foot themselves)
+        line(g.seg(18, yf, 23 - h, yf), { n: 'forks', role: S, free: true }),
         shell(g.box(1, 10, 12, 8, 2.25), { n: 'body', role: P }),
         solid(g.circ(4.5, 20, 2.75) + g.circ(10, 20, 2.75), { n: 'wheels', role: S })
       ];
