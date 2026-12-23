@@ -1,5 +1,13 @@
 # kubai-icons-svelte
 
+## 0.33.1
+
+### Patch Changes
+
+- Redraw 5 line icons: the notes of `file-audio` and `file-music` have slanted oval heads and a wide flag or beam, and `file-music` is two beamed notes; `ampersand` runs in one even curve; the sockets of `puzzle` are shallower, with rounded corners; the arrow of `database-backup` is larger and turns anticlockwise like `cloud-backup`. ([#323](https://github.com/kubai087/kubai-icons/pull/323))
+- Updated dependencies:
+  - kubai-icons@0.33.1
+
 ## 0.33.0
 
 ### Patch Changes
