@@ -97,13 +97,13 @@ function penShape(g, T, E, w, cone) {
 // A badge (kit.mjs) whose mark is drawn here: mark(g, x, y) draws it about the centre of the 8 box
 // in the bottom-right corner of the key shape, and it sits in the same round notch. The box stays
 // inside 22 (the square key shape), so a mark that grows outward with the stroke keeps on the
-// canvas, and its centre is on whole pixels.
-export function markBadge(icon, mark, { label } = {}) {
+// canvas, and its centre is on whole pixels. reach is how far the mark's ink goes from that centre.
+export function markBadge(icon, mark, { label, reach = 4 } = {}) {
   return {
     ...icon, label, base: icon.name, kind: 'badge', weights: null,
     draw(g, ctx) {
       const [, , x1, y1] = keyBox(icon.key), x = Math.min(x1, 22) - 4, y = Math.min(y1, 22) - 4;
-      return [...icon.draw(g, ctx), { ...mark(g, x, y), n: 'badge', role: 'primary', part: 'badge', cutD: circ(x, y, 4 + 0.4 + gapOf(g.s)), at: [x, y] }];
+      return [...icon.draw(g, ctx), { ...mark(g, x, y), n: 'badge', role: 'primary', part: 'badge', cutD: circ(x, y, reach + 0.4 + gapOf(g.s)), at: [x, y] }];
     }
   };
 }

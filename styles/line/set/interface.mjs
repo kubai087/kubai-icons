@@ -247,12 +247,14 @@ function replaceArrow(g, dx = 0, dy = 0) {
   return { d: g.bent([[10.5 + dx, 4 + dy], [7 + dx, 4 + dy, g.arcOf(3)], [7 + dx, t[1]]]) + g.pl([[t[0] - L, t[1] - L], t, [t[0] + L, t[1] - L]]), head: [[t[0] - L, t[1] - L], t, [t[0] + L, t[1] - L]] };
 }
 
-// The ampersand of Lucide on its 24 grid (lines, cubics and circular arcs), scaled by k about the
-// centre so its stroke keeps one width: the right arm, the bowl, the top loop and the leg.
+// The ampersand on a 24 grid, scaled by k about the centre so its stroke keeps one width: the right
+// arm, the bowl, the top loop and the leg, one stroke of cubics that meet at the outermost points of
+// each bend. Their curvature runs on evenly from one to the next, so no bend has a flat or a bulge.
+const AMP = [[17.5, 12], [16.14, 16.708, 12.399, 20, 9.02, 20], [6.626, 20, 5, 18.344, 5, 16.361], [5, 13.962, 7.377, 12.508, 8.743, 11.717], [10.24, 10.85, 13, 9.339, 13, 6.886],
+  [13, 5.227, 11.736, 4, 10.214, 4], [8.557, 4, 7, 5.455, 7, 7.735], [7, 11.005, 10.193, 13.985, 12.768, 15.919], [14.074, 16.901, 15.986, 18.189, 19, 20]];
 function ampersand(k, [dx, dy] = [0, 0]) {
-  const p = (x, y) => `${n(12 + dx + (x - 12) * k)} ${n(12 + dy + (y - 12) * k)}`;
-  return `M${p(17.5, 12)}C${p(17.5, 16.4)} ${p(13.9, 20)} ${p(9.5, 20)}A${n(4.5 * k)} ${n(4.5 * k)} 0 0 1 ${p(5, 15.5)}`
-    + `C${p(5, 9.5)} ${p(13, 11.5)} ${p(13, 7)}A${n(3 * k)} ${n(3 * k)} 0 1 0 ${p(7, 7)}C${p(7, 10)} ${p(9.5, 15.5)} ${p(19, 20)}`;
+  const at = (v, i) => n(12 + (i % 2 ? dy : dx) + (v - 12) * k);
+  return AMP.map((c, i) => (i ? 'C' : 'M') + c.map(at).join(' ')).join('');
 }
 // The two points where circles [x, y, r] cross, the one on the upper right first.
 function crossings([x1, y1, r1], [x2, y2, r2]) {

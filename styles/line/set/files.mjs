@@ -107,6 +107,14 @@ function ringGap(g, r) {
 const ringArrows = (g, cx, cy, r, spans, cw) => spans.map(([a0, a1]) => g.arc(cx, cy, r, a0, a1) + g.pl(curveHead(cx, cy, r, a1, cw, HEAD_L))).join('');
 // The cloud icon's cloud, as the base of its badged and slashed variants.
 const cloudIcon = { name: 'cloud', label: '云', key: 'landscape', fit: 'x', weights: { [P]: 1 }, draw: (g) => [shell(cloudAt(g, 1, 12, CLOUD.base + 1), { n: 'cloud', role: P })] };
+// Notes on a page (file-audio, file-music), as engraved: a slanted oval head, a stem up its right
+// side, and a flag or beam thicker than the stem, which is one shape with it.
+// The head whose right-most point is xr: half axes a and b, turned 20 degrees anticlockwise. y is the
+// height of that point, where the stem leaves the head without a corner.
+function noteHead(xr, cy, a, b) {
+  const t = -Math.PI / 9, c = Math.cos(t), s = Math.sin(t), w = Math.hypot(a * c, b * s), p = (k) => `${n(xr - w + k * a * c)} ${n(cy + k * a * s)}`;
+  return { d: `M${p(-1)}A${a} ${b} -20 1 1 ${p(1)}A${a} ${b} -20 1 1 ${p(-1)}Z`, y: n(cy + ((a * a - b * b) * c * s) / w) };
+}
 const set = {
   file: {
     label: '文档', key: 'portrait',
@@ -229,20 +237,20 @@ const set = {
   },
   'file-audio': {
     label: '音频文件', key: 'portrait',
-    plan: '主体：纸页；细节：八分音符（符头实心，太小画不出圆环；符干和符尾一条线）',
-    weights: { [P]: 0.76, [D]: 0.24 },
-    draw(g, ctx) {
-      const r = 1 + 0.5 * g.s, cx = 10, cy = 16.5, x = cx + r - g.h;
-      // fill: a flatter flag, so the page left in the corner under it is not a sliver
-      const fy = ctx?.variant === 'fill' ? 8 : 9.25;
+    plan: '主体：纸页；细节：八分音符（斜的椭圆符头，符干，向右下的宽符尾；太小画不出圆环，都是实心）',
+    weights: { [P]: 0.68, [D]: 0.32 },
+    draw(g) {
+      // x: the stem's right side; e: the flag's end
+      const { s } = g, x = 13, cy = 16.5, top = Math.max(5, 1 + s + counterOf(s)), e = Math.min(17, 21 - s - counterOf(s)), d = 2.6 + 0.5 * s;
+      const head = noteHead(x, cy, n(3.05 - 0.8 * Math.max(0, s - 2)), 2.25);
       return [
         page(g),
-        solid(g.circ(cx, cy, r), { n: 'head', role: D, on: 'page', part: 'note' }),
-        line(g.pl([[x, cy], [x, 7], [15.5, fy]]), { n: 'stem', role: D, on: 'page', part: 'note' })
+        solid(head.d, { n: 'head', role: D, on: 'page', part: 'note' }),
+        solid(g.polygon([[x - s, top], [e, top + 2], [e, top + 1.3 + d], [x, n(top + d + (1.3 * s) / (e - x + s))], [x, head.y], [x - s, cy]], [0.9, 0.9, 0.9, 0, 0, 0]), { n: 'stem', role: D, on: 'page', part: 'note' })
       ];
     },
     // 播放: the note bobs to the beat
-    fx: { t: 'keys', on: ['head', 'stem'], y: [-1.2, 0, -0.8], r: [-6, 0, -4], o: [10, 16.5] }
+    fx: { t: 'keys', on: ['head', 'stem'], y: [-1.2, 0, -0.8], r: [-6, 0, -4], o: [10.25, 16.5] }
   },
   'file-video': {
     label: '视频文件', key: 'portrait',
@@ -826,17 +834,27 @@ Object.assign(more, {
     // 文件堆: the sheets fan out from the stack and settle back
     fx: [{ t: 'keys', on: ['front'], x: [0.9], y: [0.9] }, { t: 'keys', on: ['back'], x: [-0.9], y: [-0.9] }]
   },
-  'file-music': fileWith('音乐文件', '一个八分音符（符头是圆环，与音乐的符头同一画法；符干和符尾连成一笔）。两个音符放不下两个圆环的符头，只画一个', (g, ctx) => {
-    // The head grows with the stroke so its ring stays open at heavy weights; the stem rises from
-    // its right side and the flag runs down to the right.
-    const { h } = g, r = Math.max(3, g.s + 0.7), cx = 7 + r, cy = 19 - r, x = cx + r - h, F = [17 - h, 8.25];
-    return [
-      shell(g.ring(cx, cy, r), { n: 'heads', role: D, on: 'page', part: 'note' }),
-      line(g.pl([[x, cy], [x, 5.5 + h], F]), { n: 'stems', role: D, on: 'page', part: 'note' }),
-      // fill: the page left in the narrow angle between the stem and the flag goes too, a solid flag
-      ...(ctx?.variant === 'fill' ? [solid(g.polygon([[x, 5.5 + h], F, [x, F[1] + 2]]), { n: 'stems', role: D, on: 'page', part: 'note', only: 'fill' })] : [])
-    ];
-  }, 0.3, { t: 'keys', on: ['heads', 'stems'], o: [12, 16.5], y: [-1.2, 0, -0.8], r: [-6, 0, -4] }),
+  'file-music': {
+    label: '音乐文件', key: 'portrait',
+    plan: '主体：纸页；细节：两个八分音符，宽符杠相连（与音乐同形；斜的椭圆符头，太小画不出圆环，都是实心）',
+    weights: { [P]: 0.64, [D]: 0.36 },
+    draw(g) {
+      // x1, x2: the stems' right sides. The stems and the beam weigh on the right, so the notes stand
+      // left of the page's middle by their box: their weight is on it. w: heavier than regular, the
+      // heads are a little smaller, so the page between them stays open.
+      const { s } = g, w = Math.max(0, s - 2), a = n(2.05 - 0.3 * w), b = n(1.65 - 0.2 * w), x1 = n(10.5 + 0.5 * w), x2 = 16.5, t2 = 5.5, t1 = t2 + 1.25, d = 1.5 + 0.5 * s;
+      // the beam's lower edge
+      const under = (x) => n(t1 + d + ((t2 - t1) * (x - x1 + s)) / (x2 - x1 + s));
+      const left = noteHead(x1, 17, a, b), right = noteHead(x2, 15.75, a, b);
+      return [
+        page(g),
+        solid(left.d + right.d, { n: 'heads', role: D, on: 'page', part: 'note' }),
+        solid(g.polygon([[x1 - s, t1], [x2, t2], [x2, right.y], [x2 - s, right.y], [x2 - s, under(x2 - s)], [x1, under(x1)], [x1, left.y], [x1 - s, left.y]], [0.8, 0.8, 0, 0, 0, 0, 0, 0]), { n: 'stems', role: D, on: 'page', part: 'note' })
+      ];
+    },
+    allow: { pixel: '两根符干按音符的重心居中，落在半格上；移到整格会偏向一侧', counter: '左边只有符头的弧线靠近纸边，按重心居中后离内缘 1.5，看上去与右边的符干等距' },
+    fx: { t: 'keys', on: ['heads', 'stems'], o: [12, 16.5], y: [-1.2, 0, -0.8], r: [-6, 0, -4] }
+  },
   'file-user': fileWith('个人档案', '一个人（与用户同形，缩小：圆环的头和圆角的肩）', (g, ctx) => {
     // fill: head and shoulders move apart, so a stroke of page stays between their holes
     const f = ctx?.variant === 'fill' ? Math.max(0, g.s - 1.75) : 0;

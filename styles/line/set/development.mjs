@@ -1,10 +1,11 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // development: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: code terminal database bug git-branch git-commit git-merge git-pull-request git-fork braces brackets function variable regex cube layers puzzle component workflow network
-import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
+import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid, gapAngle } from '../parts.mjs';
 import { slash, badge, enclose, clearOf, counterOf } from '../kit.mjs';
 import { off, offFill, notched } from '../variants.mjs';
 import { markBadge, clearNotch, playMark, boltMark, lineFix } from './devices.mjs';
+import { curveHead } from './arrows.mjs';
 import { tidy } from '../tidy.mjs';
 
 // Git graphs are one family: every node is a ring of outer radius NODE on a centre whose x is
@@ -431,13 +432,24 @@ const SET = {
     plan: '主体：拼图块（方块，上边和右边各凸出一个圆，左边和下边各凹进一个圆，一个闭合形）。凸起在右上，整体向右上移 1',
     weights: { [P]: 1 },
     draw(g) {
-      const { h } = g, dx = 1, dy = -1, x0 = 2 + h + dx, x1 = 18 - h + dx, y0 = 6 + h + dy, y1 = 22 - h + dy, c = g.arcOf(g.round(2.75)), r = 2.75, e = 1.25, hw = Math.sqrt(r * r - e * e);
-      const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, knob = (sw, x, y) => `A${r} ${r} 0 1 ${sw} ${n(x)} ${n(y)}`, side = (...pts) => g.bent(pts).replace(/^M[^LC]*/, '');
+      const { h } = g, x0 = 3 + h, x1 = 20 - h, y0 = 4 + h, y1 = 21 - h, c = g.arcOf(g.round(2.75));
+      // r: the radius of a knob and of a socket; f: the fillet that leads a side into them, so no
+      // corner stands in the mouth of a socket
+      const r = 2.5, f = g.drawn(0.6), mx = (x0 + x1) / 2, my = (y0 + y1) / 2, side = (...pts) => g.bent(pts).replace(/^M[^LC]*/, '');
+      // a knob's centre lies 0.5 past its side, which gives it a neck; a socket's lies on the side: a
+      // half circle, shallow enough to leave the piece its body
+      const past = (out) => (out > 0 ? 0.5 : 0), half = (out) => Math.sqrt((r + f) ** 2 - (f - past(out)) ** 2), a = half(1), b = half(-1);
+      // the knob (out 1) or socket (out -1) in the middle [x, y] of a side drawn in direction [tx, ty], clockwise round the piece
+      const knob = (out, x, y, tx, ty) => {
+        const at = (u, v) => `${n(x + tx * u + ty * out * v)} ${n(y + ty * u - tx * out * v)}`, e = past(out), hw = half(out), k = r / (r + f), sw = out > 0 ? 1 : 0;
+        const fillet = (u, v) => (f > 0.01 ? `A${n(f)} ${n(f)} 0 0 ${1 - sw} ${at(u, v)}` : '');
+        return `${fillet(-hw * k, e + (f - e) * k)}A${r} ${r} 0 ${e > f ? 1 : 0} ${sw} ${at(hw * k, e + (f - e) * k)}${fillet(hw, 0)}`;
+      };
       // the four corners, joined by the knobs' arcs (which make the form)
-      const d = g.bent([[mx + hw, y0], [x1, y0, c], [x1, my - hw]]) + knob(1, x1, my + hw)
-        + side([x1, my + hw], [x1, y1, c], [mx + hw, y1]) + knob(0, mx - hw, y1)
-        + side([mx - hw, y1], [x0, y1, c], [x0, my + hw]) + knob(0, x0, my - hw)
-        + side([x0, my - hw], [x0, y0, c], [mx - hw, y0]) + knob(1, mx + hw, y0) + 'Z';
+      const d = g.bent([[mx + a, y0], [x1, y0, c], [x1, my - a]]) + knob(1, x1, my, 0, 1)
+        + side([x1, my + a], [x1, y1, c], [mx + b, y1]) + knob(-1, mx, y1, -1, 0)
+        + side([mx - b, y1], [x0, y1, c], [x0, my + b]) + knob(-1, x0, my, 0, -1)
+        + side([x0, my - b], [x0, y0, c], [mx - a, y0]) + knob(1, mx, y0, 1, 0) + 'Z';
       return [shell(d, { n: 'piece', role: P })];
     },
     // 拼上: the piece lifts out and snaps back into place
@@ -935,6 +947,12 @@ const toArc = (v) => ({
     return L.map((l) => (l.n === 'can' ? { ...l, d: l.d.replace(new RegExp(`L${arc[1]} (-?[\\d.]+)$`), (all, y) => (+y > +arc[2] ? `L${arc[1]} ${n(+arc[2] + 0.1)}` : all)) } : l));
   }
 });
+// The backup arrow about (x, y), outer radius BACKUP_R: an anticlockwise arc and its head.
+const BACKUP_R = 4.5;
+function backupRing(g, x, y) {
+  const r = BACKUP_R - g.h, end = 210, open = gapAngle({ g: g.g / 2, s: g.s }, r) + (g.style?.cap === 'flat' ? 14 : 0);
+  return g.arc(x, y, r, end + 360 - open, end) + g.pl(curveHead(x, y, r, end, false, 2.6));
+}
 const noMid = (L, g) => L.filter((l) => l.n !== 'r2').map((l) => (l.n === 'r1' && g.s > 2 ? { ...l, tf: `translate(0 ${n(-(g.s - 2) * 1.6)})` } : l));
 
 // layers-plus, fill: the folds below keep their left arms only, each stopping a stroke outside
@@ -980,17 +998,9 @@ export default {
   'layers-minus': { ...tidy(notched(badge(SET.layers, 'minus', { label: '移除图层' }), foldClear)), fx: { t: 'draw', on: ['badge'] } },
   // A bug with a play mark: the program is run under the debugger.
   'bug-play': { ...tidy(notched(markBadge(SET.bug, playMark, { label: '调试运行' }), clearNotch(['legs', 'seam']))), allow: { poke: '徽标的缺口正好切在右上那条腿和虫身的接点上，虫身的断口压在腿下，只在细字重露出一点' }, fx: { t: 'wiggle', on: ['head', 'legs', 'body', 'seam'], o: [12, 14], deg: 8, hz: 3.4 } },
-  // A database with a circling arrow: a backup is made.
-  'database-backup': { ...tidy(notched(markBadge(canPts, (g, x, y) => {
-    const r = 3 - g.h, a1 = 200, e = [x + r * Math.cos(a1 * Math.PI / 180), y + r * Math.sin(a1 * Math.PI / 180)], k = 1.6;
-    // the head points the way the arc travels (clockwise) into its tip, along the chord over its
-    // last 2 units (on so small an arc the tangent at the very tip turns too far), its two arms at
-    // 45° either side of that direction
-    const b0 = a1 * Math.PI / 180 - 2 / r, q = [x + r * Math.cos(b0), y + r * Math.sin(b0)], L = Math.hypot(e[0] - q[0], e[1] - q[1]);
-    const t = [(e[0] - q[0]) / L, (e[1] - q[1]) / L];
-    const arm = (q) => { const c = Math.cos(q), sn = Math.sin(q); return [e[0] - k * (t[0] * c - t[1] * sn), e[1] - k * (t[0] * sn + t[1] * c)]; };
-    return line(g.arc(x, y, r, -70, a1) + g.pl([arm(Math.PI / 4), e, arm(-Math.PI / 4)]));
-  }, { label: '数据库备份' }), noMid)), fx: { t: 'rotate', on: ['badge'], deg: 360, oBadge: true } },
+  // A database with an arrow circling back: a backup is made. The arrow is shaped as
+  // cloud-backup's: open at the left, the head on the upper end of the opening.
+  'database-backup': { allow: { pixel: '箭头头部随圆弧转到斜上方，两条腿不是横竖线，只是在这个角度下近于横竖' }, ...tidy(notched(markBadge(canPts, (g, x, y) => line(backupRing(g, x, y)), { label: '数据库备份', reach: BACKUP_R }), noMid)), fx: { t: 'rotate', on: ['badge'], deg: -360, oBadge: true } },
   // A database with a bolt: it is sped up.
   'database-zap': { ...tidy(notched(markBadge(canPts, boltMark, { label: '数据库加速' }), noMid)), fx: { t: 'wiggle', on: ['badge'], oBadge: true, deg: 14, hz: 4 } },
   // A globe with a code mark: the code of a web page. The globe turns as globe does.
