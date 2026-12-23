@@ -9,8 +9,8 @@ import { cn } from "@/lib/utils";
 /** Languages where standard character/word wrapping reads cleaner than CSS `text-pretty` balancing. */
 const CJK_LOCALES = new Set(["zh", "zh-hant", "ja", "ko"]);
 
-/** Counts a click on a sponsor place: where it is on the home page, and whose it is, or that it is open. */
-const trackOpen = (place: "hero" | "cards", sponsor: Sponsor | null) => track("sponsor_open", { place, sponsor: sponsor?.name ?? "open" });
+/** Counts a click on a sponsor place: where it is on the home page, with a card's number from 1, and whose it is, or that it is open. */
+const trackOpen = (place: "hero" | `card_${number}`, sponsor: Sponsor | null) => track("sponsor_open", { place, sponsor: sponsor?.name ?? "open" });
 
 /** The paid sponsor as icon, name and one line, or a link to the post about it while the slot is open. */
 export function SponsorSlot({ className }: { className?: string }) {
@@ -53,7 +53,7 @@ export function SponsorCards({ className }: { className?: string }) {
       <div className="grid gap-px overflow-hidden rounded-panel border bg-border sm:grid-cols-3">
         {places.map((sponsor, i) =>
           sponsor ? (
-            <a key={i} href={withSource(sponsor.site)} target="_blank" rel="sponsored noopener" onClick={() => trackOpen("cards", sponsor)} className={place}>
+            <a key={i} href={withSource(sponsor.site)} target="_blank" rel="sponsored noopener" onClick={() => trackOpen(`card_${i + 1}`, sponsor)} className={place}>
               <img src={asset(sponsor.icon)} alt="" width={40} height={40} className="size-10 shrink-0 rounded-lg" />
               <span className="min-w-0 space-y-0.5">
                 <span className="block text-body font-medium">{sponsor.name}</span>
@@ -61,7 +61,7 @@ export function SponsorCards({ className }: { className?: string }) {
               </span>
             </a>
           ) : (
-            <a key={i} data-kubai-trigger href={SPONSOR_POST} target="_blank" rel="noreferrer" data-tip={tr("Message on X", "在 X 上联系")} onClick={() => trackOpen("cards", null)} className={cn("group/place", place)}>
+            <a key={i} data-kubai-trigger href={SPONSOR_POST} target="_blank" rel="noreferrer" data-tip={tr("Message on X", "在 X 上联系")} onClick={() => trackOpen(`card_${i + 1}`, null)} className={cn("group/place", place)}>
               <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-lg border border-dashed border-muted-foreground/60 text-muted-foreground transition-colors group-hover/place:border-foreground/60 group-hover/place:text-foreground">
                 <PlusIcon className="size-4" />
               </span>
