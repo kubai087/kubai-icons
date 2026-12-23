@@ -1138,6 +1138,7 @@
  "a collapse or expand transition that animates <0>width</0> instead of <1>transform</1>;": "सिकुड़ने या फैलने का ऐसा ट्रांज़िशन जो <1>transform</1> की जगह <0>width</0> को एनिमेट करता है;",
  "a collection downloaded, with its size and format;": "डाउनलोड किया गया कलेक्शन, उसके आकार और फ़ॉर्मैट के साथ;",
  "a search term, and whether it returned results;": "खोज शब्द, और उससे नतीजे मिले या नहीं;",
+ "a sponsor place on the home page opened, with its position and the sponsor's name;": "होम पेज पर खोला गया प्रायोजक स्थान, उसकी जगह और प्रायोजक के नाम के साथ;",
  "an icon opened, copied (with the format) or downloaded;": "खोला, कॉपी (फ़ॉर्मैट के साथ) या डाउनलोड किया गया आइकन;",
  "an icon requested, with the search term, or an icon submitted;": "खोज शब्द के साथ माँगा गया आइकन, या सबमिट किया गया आइकन;",
  "animations that never stop and are painted in the same layer as the icons.": "ऐसे एनिमेशन जो कभी नहीं रुकते और आइकन वाली ही लेयर में पेंट होते हैं।",

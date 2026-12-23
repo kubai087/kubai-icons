@@ -20,6 +20,7 @@ export default function Page() {
             <li>a search term, and whether it returned results;</li>
             <li>a category filter or style switch, or an install or style command copied;</li>
             <li>an icon requested, with the search term, or an icon submitted;</li>
+            <li>a sponsor place on the home page opened, with its position and the sponsor&apos;s name;</li>
             <li>the feedback link or the author link opened.</li>
           </ul>
           <p>Page addresses are recorded without their query string, except campaign (utm_) parameters, so the search box and filters reach analytics only as the events above.</p>

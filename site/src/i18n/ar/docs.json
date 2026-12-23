@@ -1138,6 +1138,7 @@
  "a collapse or expand transition that animates <0>width</0> instead of <1>transform</1>;": "انتقال طيّ أو توسيع يحرّك <0>width</0> بدلًا من <1>transform</1>؛",
  "a collection downloaded, with its size and format;": "مجموعة جرى تنزيلها، مع حجمها وصيغتها؛",
  "a search term, and whether it returned results;": "عبارة بحث، وهل أعادت نتائج؛",
+ "a sponsor place on the home page opened, with its position and the sponsor's name;": "فتح مساحة راعٍ في الصفحة الرئيسية، مع موضعها واسم الراعي؛",
  "an icon opened, copied (with the format) or downloaded;": "أيقونة فُتحت أو نُسخت (مع الصيغة) أو نُزّلت؛",
  "an icon requested, with the search term, or an icon submitted;": "أيقونة طُلبت، مع عبارة البحث، أو أيقونة أُرسلت؛",
  "animations that never stop and are painted in the same layer as the icons.": "حركات لا تتوقف أبدًا وتُرسم في الطبقة نفسها مع الأيقونات.",

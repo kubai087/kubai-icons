@@ -1138,6 +1138,7 @@
  "a collapse or expand transition that animates <0>width</0> instead of <1>transform</1>;": "una transición de plegado o despliegue que anima <0>width</0> en lugar de <1>transform</1>;",
  "a collection downloaded, with its size and format;": "una colección descargada, con su tamaño y formato;",
  "a search term, and whether it returned results;": "un término de búsqueda y si devolvió resultados;",
+ "a sponsor place on the home page opened, with its position and the sponsor's name;": "un espacio de patrocinio abierto en la página de inicio, con su posición y el nombre del patrocinador;",
  "an icon opened, copied (with the format) or downloaded;": "un icono abierto, copiado (con el formato) o descargado;",
  "an icon requested, with the search term, or an icon submitted;": "un icono solicitado, con el término de búsqueda, o un icono enviado;",
  "animations that never stop and are painted in the same layer as the icons.": "animaciones que nunca se detienen y se pintan en la misma capa de composición que los iconos.",

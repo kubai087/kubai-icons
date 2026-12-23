@@ -1138,6 +1138,7 @@
  "a collapse or expand transition that animates <0>width</0> instead of <1>transform</1>;": "<1>transform</1> ではなく <0>width</0> をアニメーションさせる開閉のトランジション",
  "a collection downloaded, with its size and format;": "コレクションのダウンロード (サイズと形式を含む)",
  "a search term, and whether it returned results;": "検索語と、結果があったかどうか",
+ "a sponsor place on the home page opened, with its position and the sponsor's name;": "ホームページのスポンサー枠を開いた（位置とスポンサー名を含む）",
  "an icon opened, copied (with the format) or downloaded;": "アイコンを開いた、コピーした (形式を含む)、ダウンロードした",
  "an icon requested, with the search term, or an icon submitted;": "検索語を含むアイコンのリクエスト、またはアイコンの投稿",
  "animations that never stop and are painted in the same layer as the icons.": "止まることなく動き続け、アイコンと同じ合成レイヤーに描画されるアニメーション",

@@ -1138,6 +1138,7 @@
  "a collapse or expand transition that animates <0>width</0> instead of <1>transform</1>;": "переход сворачивания или разворачивания, который анимирует <0>width</0> вместо <1>transform</1>;",
  "a collection downloaded, with its size and format;": "скачанная коллекция с указанием размера и формата;",
  "a search term, and whether it returned results;": "поисковый запрос и наличие результатов;",
+ "a sponsor place on the home page opened, with its position and the sponsor's name;": "открытие спонсорского места на главной странице, с его расположением и именем спонсора;",
  "an icon opened, copied (with the format) or downloaded;": "открытая, скопированная (с указанием формата) или скачанная иконка;",
  "an icon requested, with the search term, or an icon submitted;": "запрошенная иконка с поисковым запросом или отправленная иконка;",
  "animations that never stop and are painted in the same layer as the icons.": "анимации, которые никогда не останавливаются и отрисовываются в одном слое с иконками.",

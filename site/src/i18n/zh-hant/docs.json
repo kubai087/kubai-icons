@@ -1138,6 +1138,7 @@
  "a collapse or expand transition that animates <0>width</0> instead of <1>transform</1>;": "收合或展開的轉場改變的是 <0>width</0>，而不是 <1>transform</1>；",
  "a collection downloaded, with its size and format;": "下載收藏（含大小和格式）；",
  "a search term, and whether it returned results;": "站內搜尋（含搜尋字詞及是否有搜尋結果）；",
+ "a sponsor place on the home page opened, with its position and the sponsor's name;": "開啟首頁的贊助位，包括其位置和贊助商名稱；",
  "an icon opened, copied (with the format) or downloaded;": "開啟、複製（含格式）或下載圖示；",
  "an icon requested, with the search term, or an icon submitted;": "申請圖示（含搜尋字詞），或提交圖示；",
  "animations that never stop and are painted in the same layer as the icons.": "持續執行的動畫，且與圖示繪製在同一個合成層中。",

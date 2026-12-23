@@ -1138,6 +1138,7 @@
  "a collapse or expand transition that animates <0>width</0> instead of <1>transform</1>;": "hiệu ứng chuyển tiếp thu gọn hoặc mở rộng làm thay đổi <0>width</0> thay vì <1>transform</1>;",
  "a collection downloaded, with its size and format;": "bộ sưu tập được tải xuống, kèm dung lượng và định dạng;",
  "a search term, and whether it returned results;": "một từ khóa tìm kiếm, và việc có trả về kết quả hay không;",
+ "a sponsor place on the home page opened, with its position and the sponsor's name;": "một vị trí tài trợ trên trang chủ được mở, kèm vị trí và tên nhà tài trợ;",
  "an icon opened, copied (with the format) or downloaded;": "một biểu tượng được mở, sao chép (kèm định dạng) hoặc tải xuống;",
  "an icon requested, with the search term, or an icon submitted;": "một biểu tượng được yêu cầu, kèm từ khóa tìm kiếm, hoặc một biểu tượng được gửi;",
  "animations that never stop and are painted in the same layer as the icons.": "các hoạt ảnh không bao giờ dừng và được vẽ trong cùng lớp với biểu tượng.",
