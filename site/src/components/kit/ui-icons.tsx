@@ -22,7 +22,9 @@ import fileCode from "kubai-icons/line/icons/file-code";
 import info from "kubai-icons/line/icons/info";
 import loaderCircle from "kubai-icons/line/icons/loader-circle";
 import play from "kubai-icons/line/icons/play";
+import ruler from "kubai-icons/line/icons/ruler";
 import search from "kubai-icons/line/icons/search";
+import strokeWidth from "kubai-icons/line/icons/stroke-width";
 import triangleAlert from "kubai-icons/line/icons/triangle-alert";
 import x from "kubai-icons/line/icons/x";
 // Moving icons: the React components, with their hover motion.
@@ -107,7 +109,9 @@ export const FileCodeIcon = still(fileCode, "FileCodeIcon");
 export const InfoIcon = still(info, "InfoIcon");
 export const LoaderIcon = still(loaderCircle, "LoaderIcon");
 export const PlayFillIcon = still(play, "PlayFillIcon", "fill");
+export const RulerIcon = still(ruler, "RulerIcon");
 export const SearchIcon = still(search, "SearchIcon");
+export const StrokeWidthIcon = still(strokeWidth, "StrokeWidthIcon");
 export const TriangleAlertIcon = still(triangleAlert, "TriangleAlertIcon");
 export const XIcon = still(x, "XIcon");
 
