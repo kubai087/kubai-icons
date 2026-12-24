@@ -55,15 +55,19 @@ const walk = (dir, at = '') => fs.readdirSync(path.join(dir, at), { withFileType
 
 // Lays the unpacked platform copy in from out again in to, the way WorkBuddy accepts it: SKILL.md
 // at the root of the zip and folders one level deep. styles/duotone/ and styles/line/ move to
-// duotone/ and line/, and line/set/<category>.mjs becomes line/set-<category>.mjs. Only paths
-// change, in the code and in the docs; a path that no longer resolves stops the pack.
+// duotone/ and line/, and line/set/<category>.mjs becomes line/set-<category>.mjs.
+// WorkBuddy also takes a zip with more than one SKILL.md for several skills and rejects it, so
+// the SKILL.md of each style becomes a plain document, STYLE.md without the frontmatter, and the
+// main SKILL.md presents the styles as its own. Nothing else changes besides paths; a path that
+// no longer resolves, or a sentence that is no longer there to change, stops the pack.
 function workbuddy(from, to) {
   const sets = new Set(fs.readdirSync(path.join(from, 'styles/line/set')));
   for (const file of walk(from)) {
     const [, style, top] = file.match(/^styles\/(duotone|line)\/([^/]+)/) ?? [];
     if (style && !(style === 'line' ? LINE_FILES : DUOTONE_FILES).includes(top)) continue;
     const inSet = file.startsWith('styles/line/set/');
-    const target = path.join(to, file.replace(/^styles\/line\/set\//, 'line/set-').replace(/^styles\//, ''));
+    const target = path.join(to, file.replace(/^styles\/line\/set\//, 'line/set-').replace(/^styles\//, '')
+      .replace(/^(duotone|line)\/SKILL\.md$/, '$1/STYLE.md'));
     let text = fs.readFileSync(path.join(from, file), 'utf8');
     if (inSet) {
       text = text.replace(/(['"])\.\/([\w-]+\.mjs)\1/g, (all, q, name) => (sets.has(name) ? `${q}./set-${name}${q}` : all))
@@ -75,12 +79,25 @@ function workbuddy(from, to) {
       // The folder on its own (`set/`) reads as the files, a path into it as the renamed file.
       if (style === 'line') text = text.replace(/(?<![\w-])set\/(?=[\s`.,:]|$)/gm, 'set-*.mjs').replace(/(?<![\w-])set\//g, 'set-');
     }
-    if (file === 'SKILL.md') text = text.replace(/^(---\n[\s\S]*?\n)---\n/, (all, front) => `${front}${WORKBUDDY}---\n`);
+    if (style && top === 'SKILL.md') text = text.replace(/^---\n[\s\S]*?\n---\n+/, '');
+    if (style && top !== 'CHANGELOG.md') text = text.replaceAll('SKILL.md', 'STYLE.md');
+    if (file === 'SKILL.md') {
+      const change = (from, to) => {
+        if (text.search(from) < 0) throw new Error(`SKILL.md has nothing that matches ${from}; update workbuddy() to its new wording.`);
+        text = text.replace(from, to);
+      };
+      change(/^(---\n[\s\S]*?\n)---\n/, (all, front) => `${front}${WORKBUDDY}---\n`);
+      change(/（单独的 skill `kubai-(?:duotone|line)`）/g, '');
+      change(/双色面性风格是独立的 skill（`kubai-duotone`），文件位于 `duotone\/`；线性风格也是独立的 skill（`kubai-line`），文件位于 `line\/`。/, '双色面性风格的文件位于 `duotone/`，线性风格的文件位于 `line/`。');
+      change(/各自目录中的 `SKILL\.md`/, '各自目录中的 `STYLE.md`');
+      change(/(duotone|line)\/SKILL\.md/g, '$1/STYLE.md');
+    }
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, text);
   }
   for (const file of walk(to)) {
     if (file.split(path.sep).length > 2) throw new Error(`WorkBuddy allows one level of folders: ${file}`);
+    if (file !== 'SKILL.md' && path.basename(file).toLowerCase() === 'skill.md') throw new Error(`WorkBuddy allows one SKILL.md: ${file}`);
     if (!file.endsWith('.mjs')) continue;
     for (const [, spec] of fs.readFileSync(path.join(to, file), 'utf8').matchAll(/(?:from|import)\s*\(?\s*['"](\.[^'"]+)['"]/g)) {
       if (!fs.existsSync(path.join(to, path.dirname(file), spec))) throw new Error(`${file} imports ${spec}, which is not in the WorkBuddy zip.`);
