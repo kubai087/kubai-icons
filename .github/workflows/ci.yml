@@ -90,6 +90,7 @@ jobs:
       line_names: ${{ steps.diff.outputs.line_names }}
       swift: ${{ steps.diff.outputs.swift }}
       go: ${{ steps.diff.outputs.go }}
+      rust: ${{ steps.diff.outputs.rust }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -102,7 +103,7 @@ jobs:
         run: |
           out() { printf '%s\n' "$@" | tee -a "$GITHUB_OUTPUT"; }
           everything() {
-            out gallery=true duotone=true skill=true swift=true go=true line=all line_names= \
+            out gallery=true duotone=true skill=true swift=true go=true rust=true line=all line_names= \
               "line_shards=[$(seq 0 $((SHARDS - 1)) | paste -sd, -)]"
             exit 0
           }
@@ -134,8 +135,10 @@ jobs:
           out "gallery=$gallery" "duotone=$duotone" "skill=$skill"
           # the Swift package: its source, the two-tone icons and motion it draws, its tools
           out "swift=$(has '^(packages/swift/|icons/|badges/|icons-duotone/|icons-line/|packages/core/src/|tools/swift|tools/build\.mjs$|tools/registry\.mjs$)')"
-          # the Go packages: their generator and runtime, their source, and the icons they are generated from; and the Rust package, whose generator shares the Go packages'
-          out "go=$(has '^(packages/go/|packages/mygo/|packages/nsgo/|packages/rust/|icons/|icons-line/|icons-duotone/|badges/|packages/core/src/|tools/(swift-reference|registry|chrome)\.mjs$)')"
+          # the Go packages: their generator and runtime, their source, and the icons they are generated from
+          out "go=$(has '^(packages/go/|packages/mygo/|packages/nsgo/|icons/|icons-line/|icons-duotone/|badges/|packages/core/src/|tools/(swift-reference|registry|chrome)\.mjs$)')"
+          # the Rust package: its source, the generator it shares with the Go packages, and the line and two-tone icons and motion it draws
+          out "rust=$(has '^(packages/rust/|packages/go/(flat|masks)\.mjs$|icons-line/|icons-duotone/|packages/core/(src/|package\.json$)|tools/(swift-reference|registry|chrome)\.mjs$)')"
 
   skill:
     name: Skill self-check
@@ -293,16 +296,6 @@ jobs:
         if: matrix.module == 'mygo'
         working-directory: packages/mygo
         run: go run ./gen/glyphs | diff -u ../go/glyphs.json -
-      - name: Test the Rust package
-        if: matrix.module == 'mygo'
-        working-directory: packages/rust
-        env:
-          KUBAI_MOTION_REFERENCE: ${{ runner.temp }}/go-motion
-        run: |
-          node generate.mjs
-          cargo fmt --check
-          cargo clippy --all-targets -- -D warnings
-          cargo test
       - name: Test the NSGo package
         if: matrix.module == 'nsgo'
         working-directory: packages/nsgo
@@ -312,16 +305,69 @@ jobs:
           go vet ./...
           go test -count=1 ./...
 
+  # The Rust package (packages/rust), on icon data generated afresh as for the Go packages.
+  # rustfmt and clippy are pinned, so a new Rust release cannot fail a change that did not cause
+  # it. The tests run on that release and on the oldest one Cargo.toml promises.
+  rust:
+    name: Rust package
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
+    runs-on: ubuntu-latest
+    env:
+      RUST_PINNED: 1.99.1
+      # Cargo.lock is not in git. This picks dependencies that the oldest release can build.
+      CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS: fallback
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install Rust
+        working-directory: packages/rust
+        run: |
+          oldest=$(sed -n 's/^rust-version = "\(.*\)"$/\1/p' Cargo.toml)
+          test -n "$oldest"
+          echo "RUST_OLDEST=$oldest" >> "$GITHUB_ENV"
+          rustup toolchain install "$RUST_PINNED" --profile minimal --component rustfmt,clippy
+          rustup toolchain install "$oldest" --profile minimal
+      # A git dependency gets the data in git, which may be older than the icons. The runtime has
+      # to read it too.
+      - name: Test the icon data in git
+        working-directory: packages/rust
+        run: cargo "+$RUST_PINNED" test
+      - name: Generate the icon data
+        run: node packages/rust/generate.mjs
+      - name: Allow Chrome's sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      # Uses Chrome for the boxes of line parts that turn about their own centre.
+      - name: Record Line and Duotone motion
+        run: |
+          node tools/swift-reference.mjs "$RUNNER_TEMP/rust-motion" --skip-layered
+          echo "KUBAI_MOTION_REFERENCE=$RUNNER_TEMP/rust-motion" >> "$GITHUB_ENV"
+      - name: rustfmt and clippy
+        working-directory: packages/rust
+        run: |
+          cargo "+$RUST_PINNED" fmt --check
+          cargo "+$RUST_PINNED" clippy --all-targets -- -D warnings
+      - name: Test
+        working-directory: packages/rust
+        run: cargo "+$RUST_PINNED" test
+      - name: Test on the oldest supported Rust
+        working-directory: packages/rust
+        run: cargo "+$RUST_OLDEST" test --locked
+
   # The status check required by the branch rule. A job skipped after a failed dependency
   # counts as passing, so this one always runs and reads the results itself. The skill, line,
-  # Swift and Go jobs may be skipped only when the parts they check didn't change.
+  # Swift, Go and Rust jobs may be skipped only when the parts they check didn't change.
   check:
     name: check
-    needs: [library, changes, skill, line, swift, go]
+    needs: [library, changes, skill, line, swift, go, rust]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Require the library, skill, line, Swift and Go jobs to pass
+      - name: Require the library, skill, line, Swift, Go and Rust jobs to pass
         run: |
           test "${{ needs.library.result }}" = success
           test "${{ needs.changes.result }}" = success
@@ -329,3 +375,4 @@ jobs:
           if [ "${{ needs.changes.outputs.line }}" != none ]; then test "${{ needs.line.result }}" = success; fi
           if [ "${{ needs.changes.outputs.swift }}" = true ]; then test "${{ needs.swift.result }}" = success; fi
           if [ "${{ needs.changes.outputs.go }}" = true ]; then test "${{ needs.go.result }}" = success; fi
+          if [ "${{ needs.changes.outputs.rust }}" = true ]; then test "${{ needs.rust.result }}" = success; fi

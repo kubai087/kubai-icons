@@ -44,7 +44,7 @@ jobs:
         uses: changesets/action@v2
         with:
           # Records the icons this release adds in icons/versions.json, and regenerates the Go
-          # packages' icon data at the new version.
+          # and Rust packages' icon data at the new version.
           version-script: npm run version-packages
           publish-script: npm run release
           pr-title: "chore(release): version packages"

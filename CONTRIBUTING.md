@@ -71,6 +71,8 @@ node packages/rust/generate.mjs
 (cd packages/rust && cargo test)                   # with KUBAI_MOTION_REFERENCE set as above
 ```
 
+CI also runs rustfmt and clippy, in the Rust release pinned in `.github/workflows/ci.yml`, and the tests on the oldest release `packages/rust/Cargo.toml` promises. If you change the data's format, commit the generated data with the runtime.
+
 Request an icon you need with the icon request form instead of a pull request if you don't plan to draw it. If you already have an icon but don't want to open a pull request, use the [submission page](https://icons.kubai.design/icons/submit/).
 
 ## The skill
