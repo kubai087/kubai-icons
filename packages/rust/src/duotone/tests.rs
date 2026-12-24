@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 
 use super::*;
-use crate::reference::{near, numbers, read, report, Frame};
+use crate::reference::{differences, read, report, Frame};
 
 /// A layer that turns, and one that only shows while the icon is hovered.
 const CHECK: &str = r##"[{"svg":"<g@{a}/><path stroke=\"@ink\"@d{b;4}/><g@{b}/>",
@@ -104,43 +104,14 @@ fn every_frame_matches_the_web() {
                 while let Some((at, hovered)) = events.next_if(|(at, _)| *at <= frame.t) {
                     player.hover(icon, *hovered, *at);
                 }
-                let layers = icon.layers(&player.held(icon, frame.t));
-                for (layer, web) in &frame.layers {
-                    let pose = layers[layer];
-                    let transform = vec![
-                        pose.origin[0] + pose.x,
-                        pose.origin[1] + pose.y,
-                        pose.rotate,
-                        pose.scale * pose.scale_x,
-                        pose.scale * pose.scale_y,
-                    ];
-                    for (attribute, ours) in [
-                        ("transform", transform),
-                        ("opacity", pose.alpha.into_iter().collect()),
-                        ("stroke-dasharray", pose.drawn.into_iter().collect()),
-                    ] {
-                        // The web writes them from the first motion on.
-                        let Some(web) = web.get(attribute).map(|text| numbers(text)) else {
-                            continue;
-                        };
-                        let clamped = |x: f64| match attribute {
-                            "transform" => x,
-                            _ => x.clamp(0.0, 1.0),
-                        };
-                        compared += 1;
-                        if ours.is_empty()
-                            || !ours.iter().zip(&web).all(|(a, b)| near(clamped(*a), *b))
-                        {
-                            failures.push(format!(
-                                "{name} {scenario} t={} {layer} {attribute}: web {web:?} here {ours:?}",
-                                frame.t
-                            ));
-                        }
-                    }
+                compared += 1;
+                let (svg, _) = player.frame(icon, frame.t, &ink());
+                for difference in differences(&svg, &frame.layers) {
+                    failures.push(format!("{name} {scenario} t={} {difference}", frame.t));
                 }
             }
         }
     }
-    println!("{compared} values of {} icons", recordings.len());
+    println!("{compared} frames of {} icons", recordings.len());
     report(&failures);
 }

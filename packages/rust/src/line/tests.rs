@@ -2,7 +2,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use super::*;
 use crate::pose::Pose;
-use crate::reference::{near, numbers, read, report, Frame};
+use crate::reference::{differences, read, report, Frame};
 
 fn icon(json: &str) -> Icon {
     Icon::from_json(json).expect("icon")
@@ -158,36 +158,6 @@ struct Recording {
     frames: Vec<Frame>,
 }
 
-/// The attributes the web would have written for this pose.
-fn attributes(pose: &Pose) -> [(&'static str, Vec<f64>); 4] {
-    let [x, y] = pose.origin;
-    let clip = if pose.clip_x.is_some() || pose.clip_y.is_some() {
-        vec![
-            6.0 + pose.clip_x.unwrap_or(30.0),
-            6.0 + pose.clip_y.unwrap_or(30.0),
-        ]
-    } else {
-        Vec::new()
-    };
-    [
-        (
-            "transform",
-            vec![
-                x + pose.x,
-                y + pose.y,
-                pose.rotate,
-                pose.scale * pose.scale_x,
-                pose.scale * pose.scale_y,
-                -x,
-                -y,
-            ],
-        ),
-        ("opacity", pose.alpha.into_iter().collect()),
-        ("stroke-dasharray", pose.drawn.into_iter().collect()),
-        ("clip", clip),
-    ]
-}
-
 #[test]
 fn every_frame_matches_the_web() {
     let Some(recordings) =
@@ -213,36 +183,14 @@ fn every_frame_matches_the_web() {
                 continue;
             }
             for frame in &recording.frames {
-                let layers = look.scene.pose_at(frame.t);
-                for (layer, web) in &frame.layers {
-                    let pose = layers.get(layer).copied().unwrap_or_default();
-                    for (attribute, ours) in attributes(&pose) {
-                        let web = web.get(attribute).map_or(Vec::new(), |v| numbers(v));
-                        // The web writes a full opacity or none at all.
-                        let same = match (attribute, web.as_slice(), ours.as_slice()) {
-                            ("opacity", [], [a]) | ("opacity", [a], []) => near(*a, 1.0),
-                            // Moving nothing looks the same about any point.
-                            ("transform", [x, y, 0.0, 1.0, 1.0, px, py], _) if !pose.moves() => {
-                                near(*x, -px) && near(*y, -py)
-                            }
-                            (_, web, ours) => {
-                                ours.iter().zip(web).all(|(a, b)| near(*a, *b))
-                                    && ours.is_empty() == web.is_empty()
-                            }
-                        };
-                        compared += 1;
-                        if !same {
-                            failures.push(format!(
-                                "{name} {variant} t={} {layer} {attribute}: web {web:?} here {ours:?}",
-                                frame.t
-                            ));
-                        }
-                    }
+                compared += 1;
+                for difference in differences(&look.svg_at(frame.t, &ink()), &frame.layers) {
+                    failures.push(format!("{name} {variant} t={} {difference}", frame.t));
                 }
             }
         }
     }
-    println!("{compared} values of {} icons", recordings.len());
+    println!("{compared} frames of {} icons", recordings.len());
     report(&failures);
 }
 
