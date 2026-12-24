@@ -15,7 +15,7 @@ import { parse, serialize } from '../core/src/render.js';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const { version } = JSON.parse(fs.readFileSync(path.join(here, '../core/package.json'), 'utf8'));
 // Rust's keywords, and the function each style's module has beside its icons.
-const RESERVED = new Set('paint as async await box break const continue crate do dyn else enum extern final fn for gen if impl in let loop macro match mod move mut override priv pub ref return self static struct super trait try type typeof union unsafe unsized use virtual where while yield'.split(' '));
+const RESERVED = new Set('paint abstract as async await become box break const continue crate do dyn else enum extern false final fn for gen if impl in let loop macro match mod move mut override priv pub ref return self static struct super trait true try type typeof union unsafe unsized use virtual where while yield'.split(' '));
 const rustName = (name) => {
   const snake = name.replaceAll('-', '_').replace(/^\d/, '_$&');
   return RESERVED.has(snake) ? snake + '_' : snake;
