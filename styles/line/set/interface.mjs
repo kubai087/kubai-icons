@@ -841,19 +841,20 @@ const SET = {
     fx: { t: 'rotate', on: 'all', deg: 360, o: [12, 12] }
   },
   'check-check': {
-    label: '已读', key: 'square', fit: 'x',
+    label: '已读', key: 'landscape', fit: 'x',
     light: [],
-    plan: '主体：两个并排的对勾（与对勾同形）。后一个的短边收短，离前一个的长边留出间距',
+    plan: '主体：两个并排的对勾（长边与对勾同斜度），底边对齐，一大一小。前一个完整，决定图标的高度；后一个的短边收短，离前一个的长边留出间距，长边到画布右侧为止',
     weights: { [P]: 1 },
-    allow: { size: '两个对勾是两笔折线，排成一行，凸包本来就扁' },
+    allow: { size: '与对勾一样是折线，凸包细长，撑满 22 宽也到不了 16' },
     draw(g) {
-      const { h } = g, k = 1.15, B1 = [2 + h + 3.3 * k, 16], C1 = [B1[0] + 6.1 * k, B1[1] - 6.7 * k];
-      const dx = 22 - h - C1[0], B2 = [B1[0] + dx, B1[1]];
+      const { h } = g, dx = 7, a = 5, x = 1 + h + a, R = 23 - h;
+      const y = 18.75 - h, top = 4.75 + h; // a quarter up: the weight is in the corners at the bottom
+      const m = (CHECK[2][0] - CHECK[1][0]) / (CHECK[1][1] - CHECK[2][1]), u = Math.hypot(1, m);
       // the second check's short arm stops a stroke and a clear gap from the first one's long arm
-      const nx = 6.7 / Math.hypot(6.1, 6.7), t = Math.max(0, (dx * nx - g.s - g.clear) / (nx + 6.1 / Math.hypot(6.1, 6.7)));
+      const t = Math.max(0, (dx / u - g.s - g.clear) / ((1 + m) / u));
       return [
-        line(g.pl([[B1[0] - 3.3 * k, B1[1] - 3.3 * k], B1, C1]), { n: 'c1', role: P }),
-        line(g.pl([[B2[0] - t, B2[1] - t], B2, [C1[0] + dx, C1[1]]]), { n: 'c2', role: P })
+        line(g.pl([[x - a, y - a], [x, y], [x + (y - top) * m, top]]), { n: 'c1', role: P }),
+        line(g.pl([[x + dx - t, y - t], [x + dx, y], [R, y - (R - x - dx) / m]]), { n: 'c2', role: P })
       ];
     },
     fx: { t: 'draw', on: ['c1', 'c2'], stagger: 140 }
