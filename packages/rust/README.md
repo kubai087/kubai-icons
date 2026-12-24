@@ -19,6 +19,16 @@ let held = camera.svg_at(camera.span(), &duotone::paint(ink));
 - **Looks.** A line icon has the variants `Outline`, `LineDuo`, `Fill` and `SolidTint`. The stroke width picks the nearest geometry, as on the web. A two-tone icon has one look.
 - **Colours.** `line::paint` and `duotone::paint` mix the light tones from one colour, as on the web. Set the fields of `Paint` for others. `line::Icon::tone` is the colour of what a corner badge means, such as green for a plus: put it in `Paint::badge`.
 - **Part of a drawing.** `elements` and `elements_at` leave out the `<svg>` element.
+- **Several icons in one document.** Masks and clips have ids, which are global to an SVG document and to an HTML page with SVG inlined in it. Give each icon there a prefix of its own in `Paint::ids`, also when it is the same icon twice:
+
+  ```rust
+  use kubai_icons::{line, Paint};
+
+  let paint = line::paint([0x5A, 0x76, 0xF2]);
+  let look = line::trash().look(line::Variant::Fill, 2.0);
+  let first = look.svg(&Paint { ids: "first-".into(), ..paint.clone() });
+  let second = look.svg_at(120.0, &Paint { ids: "second-".into(), ..paint });
+  ```
 
 ## Motion
 

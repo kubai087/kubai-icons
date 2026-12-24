@@ -131,7 +131,8 @@ impl Look<'_> {
 
     /// What [`Look::svg`] draws on its 24 by 24 grid, without the `<svg>`
     /// element around it: for a drawing the icon is a part of. An element with
-    /// `fill="none"` has to hold it.
+    /// `fill="none"` has to hold it, and [`Paint::ids`] keeps its ids apart from
+    /// those of other icons there.
     pub fn elements(&self, paint: &Paint) -> String {
         self.draw(&self.scene.rest(), paint)
     }

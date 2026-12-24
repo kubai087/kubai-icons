@@ -2,7 +2,8 @@
 
 use crate::pose::{Layers, Pose};
 
-/// The colours an icon is drawn in, as anything SVG takes for a colour.
+/// How an icon is drawn: its colours, as anything SVG takes for a colour, and
+/// the prefix of its ids.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Paint {
     pub ink: String,
@@ -13,10 +14,16 @@ pub struct Paint {
     pub fill: String,
     /// The corner badge: a plus, a check, a slash.
     pub badge: String,
+    /// What the ids of the icon's masks and clips start with, in letters,
+    /// digits, `-` and `_`. Ids are global to a document, and an icon has the
+    /// same ones in every look and frame. So give each icon in a document, or
+    /// in a page of inlined SVG, a prefix of its own. Empty by default, which
+    /// is enough for an SVG that stands alone.
+    pub ids: String,
 }
 
 impl Paint {
-    /// Every part in one colour.
+    /// Every part in one colour, with no prefix for the ids.
     pub fn solid(color: impl Into<String>) -> Paint {
         let ink = color.into();
         Paint {
@@ -24,6 +31,7 @@ impl Paint {
             fill: ink.clone(),
             badge: ink.clone(),
             ink,
+            ids: String::new(),
         }
     }
 }
@@ -52,6 +60,8 @@ enum Tone {
 #[derive(Debug, Clone)]
 enum Piece {
     Text(String),
+    /// Where an id starts, in the element that has it or in a reference to it.
+    Id,
     Tone(Tone),
     /// `@{layer}`: the attributes that put a group where its layer is.
     Layer(String),
@@ -82,7 +92,7 @@ impl Markup {
         let mut rest = svg;
         while let Some(at) = rest.find('@') {
             if at > 0 {
-                pieces.push(Piece::Text(rest[..at].to_string()));
+                push_text(&mut pieces, &rest[..at]);
             }
             let slot = &rest[at + 1..];
             let (piece, after) =
@@ -91,7 +101,7 @@ impl Markup {
             rest = after;
         }
         if !rest.is_empty() {
-            pieces.push(Piece::Text(rest.to_string()));
+            push_text(&mut pieces, rest);
         }
         Ok(Markup { pieces })
     }
@@ -103,6 +113,7 @@ impl Markup {
         for piece in &self.pieces {
             match piece {
                 Piece::Text(text) => body.push_str(text),
+                Piece::Id => body.push_str(&paint.ids),
                 Piece::Tone(tone) => body.push_str(match tone {
                     Tone::Ink => &paint.ink,
                     Tone::Light => &paint.light,
@@ -112,7 +123,7 @@ impl Markup {
                 Piece::Width(a, b) => body.push_str(&number(a * width + b)),
                 Piece::Layer(layer) => {
                     if let Some(pose) = layers.get(layer) {
-                        write_pose(&mut body, pose);
+                        write_pose(&mut body, pose, &paint.ids);
                         if pose.clip_x.is_some() || pose.clip_y.is_some() {
                             uncovered = Some((pose.clip_x, pose.clip_y));
                         }
@@ -145,12 +156,30 @@ impl Markup {
         }
         let clip = uncovered.map_or(String::new(), |(x, y)| {
             format!(
-                r#"<defs><clipPath id="scan"><rect x="-6" y="-6" width="{}" height="{}"/></clipPath></defs>"#,
+                r#"<defs><clipPath id="{}scan"><rect x="-6" y="-6" width="{}" height="{}"/></clipPath></defs>"#,
+                paint.ids,
                 number(6.0 + x.unwrap_or(30.0)),
                 number(6.0 + y.unwrap_or(30.0))
             )
         });
         clip + &body
+    }
+}
+
+/// Adds `text`, split where an id starts.
+fn push_text(pieces: &mut Vec<Piece>, mut text: &str) {
+    const BEFORE_ID: [&str; 2] = [r#" id=""#, "url(#"];
+    while let Some(at) = BEFORE_ID
+        .iter()
+        .filter_map(|before| text.find(before).map(|at| at + before.len()))
+        .min()
+    {
+        pieces.push(Piece::Text(text[..at].to_string()));
+        pieces.push(Piece::Id);
+        text = &text[at..];
+    }
+    if !text.is_empty() {
+        pieces.push(Piece::Text(text.to_string()));
     }
 }
 
@@ -182,7 +211,7 @@ fn parse_slot(slot: &str) -> Option<(Piece, &str)> {
     })
 }
 
-fn write_pose(out: &mut String, pose: &Pose) {
+fn write_pose(out: &mut String, pose: &Pose, ids: &str) {
     if pose.moves() {
         let [x, y] = pose.origin;
         out.push_str(&format!(
@@ -206,7 +235,7 @@ fn write_pose(out: &mut String, pose: &Pose) {
         out.push_str(r#" stroke-opacity="0""#);
     }
     if pose.clip_x.is_some() || pose.clip_y.is_some() {
-        out.push_str(r#" clip-path="url(#scan)""#);
+        out.push_str(&format!(r#" clip-path="url(#{ids}scan)""#));
     }
 }
 

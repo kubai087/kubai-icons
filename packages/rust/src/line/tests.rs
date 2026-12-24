@@ -50,6 +50,49 @@ fn a_ghost_shows_only_while_an_effect_says_so() {
     assert!(!look.svg_at(200.0, &ink()).contains(r#"opacity="0""#));
 }
 
+/// The ids an icon's elements have, and those they refer to.
+fn ids(svg: &str) -> (BTreeSet<&str>, BTreeSet<&str>) {
+    let after = |start, end| {
+        svg.split(start)
+            .skip(1)
+            .filter_map(move |rest: &str| rest.split(end).next())
+            .collect()
+    };
+    (after(" id=\"", '"'), after("url(#", ')'))
+}
+
+#[test]
+fn every_id_takes_the_prefix() {
+    let plain = paint([0; 3]);
+    let prefixed = Paint {
+        ids: "__".into(),
+        ..plain.clone()
+    };
+    let check = |name: &str, plain: String, prefixed: String| {
+        let (had, _) = ids(&plain);
+        let (has, used) = ids(&prefixed);
+        let expected: BTreeSet<_> = had.iter().map(|id| format!("__{id}")).collect();
+        assert!(has.iter().eq(expected.iter()), "{name}: {has:?}");
+        assert!(used.is_subset(&has), "{name}: {used:?} of {has:?}");
+        assert_eq!(prefixed.replace("__", ""), plain, "{name}");
+        had.len()
+    };
+    let (mut masked, mut scanned) = (0, 0);
+    for (name, icon) in ALL {
+        for scene in &icon().scenes {
+            let look = Look { scene, width: 2.0 };
+            masked += check(name, look.svg(&plain), look.svg(&prefixed));
+            let moving = look.svg_at(150.0, &prefixed);
+            scanned += usize::from(moving.contains("url(#__scan)"));
+            check(name, look.svg_at(150.0, &plain), moving);
+        }
+    }
+    for (name, icon) in crate::duotone::ALL {
+        masked += check(name, icon().svg(&plain), icon().svg(&prefixed));
+    }
+    assert!(masked > 0 && scanned > 0);
+}
+
 #[test]
 fn bending_a_path_scales_its_points_and_turns_its_arcs() {
     let markup = Markup::parse(r#"@[leaf]M6 4h4A2 3 0 0 1 18 9l-1.5.5""#).expect("markup");
@@ -232,6 +275,7 @@ fn stroke_widths_and_colours_match_the_web() {
         light: "#000002".into(),
         fill: "#000003".into(),
         badge: "#000004".into(),
+        ids: String::new(),
     };
     let mut failures = Vec::new();
     for (name, icon) in ALL {
