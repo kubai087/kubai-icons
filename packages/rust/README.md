@@ -2,6 +2,19 @@
 
 The line and two-tone styles of [Kubai Icons](https://icons.kubai.design/) with their hover motion, for any Rust program that can draw SVG. The crate works out the pose of each part at a time and writes the frame as a standalone SVG string. It runs no JavaScript and depends on no UI toolkit.
 
+## Installing
+
+The crate is not on crates.io. Add it from this repository:
+
+```toml
+[dependencies]
+kubai-icons = { git = "https://github.com/kubai087/kubai-icons" }
+```
+
+`Cargo.lock` keeps the commit it finds until you run `cargo update`. To choose the commit yourself, add `rev = "<commit>"`, or `tag = "<tag>"` for a release that has this package. It needs Rust 1.82 or later.
+
+## Drawing
+
 ```rust
 use kubai_icons::{duotone, line};
 
