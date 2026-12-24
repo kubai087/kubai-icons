@@ -2,7 +2,7 @@
 import { PlusIcon, XBrandIcon } from "@/components/kit/ui-icons";
 import { quietLink } from "@/components/kit/styles";
 import { track } from "@/lib/analytics";
-import { asset, SPONSOR, SPONSOR_PLACES, SPONSOR_POST, SPONSORS, withSource, type Sponsor } from "@/lib/site";
+import { asset, SPONSOR, SPONSOR_CARDS_POST, SPONSOR_PLACES, SPONSOR_POST, SPONSORS, withSource, type Sponsor } from "@/lib/site";
 import { useLocale, useTr } from "@/lib/use-locale";
 import { cn } from "@/lib/utils";
 
@@ -41,7 +41,7 @@ export function SponsorSlot({ className }: { className?: string }) {
   );
 }
 
-/** The sponsor cards below the home page's first screen: one per place, an open place linking to the post about it. */
+/** The home page's sponsor cards: one per place, an open place linking to the post about it. */
 export function SponsorCards({ className }: { className?: string }) {
   const tr = useTr();
   const locale = useLocale();
@@ -61,7 +61,7 @@ export function SponsorCards({ className }: { className?: string }) {
               </span>
             </a>
           ) : (
-            <a key={i} data-kubai-trigger href={SPONSOR_POST} target="_blank" rel="noreferrer" data-tip={tr("Message on X", "在 X 上联系")} onClick={() => trackOpen(`card_${i + 1}`, null)} className={cn("group/place", place)}>
+            <a key={i} data-kubai-trigger href={SPONSOR_CARDS_POST} target="_blank" rel="noreferrer" data-tip={tr("Message on X", "在 X 上联系")} onClick={() => trackOpen(`card_${i + 1}`, null)} className={cn("group/place", place)}>
               <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-lg border border-dashed border-muted-foreground/60 text-muted-foreground transition-colors group-hover/place:border-foreground/60 group-hover/place:text-foreground">
                 <PlusIcon className="size-4" />
               </span>

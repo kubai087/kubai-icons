@@ -81,9 +81,11 @@ export function HomePage({ locale }: { locale: Locale }) {
 
         <FeaturedShowcase className="pb-8 lg:pb-6" />
       </div>
+      {/* On a phone the sponsor cards come right after the projects; wider screens show them below the feature cards. */}
+      <SponsorCards className="reveal sm:hidden" />
       <StyleBand className="reveal mt-10 lg:mt-18" />
       <FeatureCards className="reveal mt-6" moduleBytes={{ layered: moduleBytes(MODULE_DEMO), duotone: moduleBytes(MODULE_DEMO, "duotone"), line: moduleBytes(MODULE_DEMO, "line") }} />
-      <SponsorCards className="reveal mt-8" />
+      <SponsorCards className="reveal mt-8 max-sm:hidden" />
       <SkillPrompt className="reveal mt-8 rounded-panel px-panel py-5" />
     </Container>
   );

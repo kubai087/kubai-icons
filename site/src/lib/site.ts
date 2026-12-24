@@ -19,6 +19,8 @@ export function withSource(url: string): string {
 }
 /** The post on X that describes the paid places, where open places link. */
 export const SPONSOR_POST = "https://x.com/Kubai087/status/2120923602031919194";
+/** The post on X about the home page's sponsor cards, where open cards link. */
+export const SPONSOR_CARDS_POST = withSource("https://x.com/Kubai087/status/2135900765541609648");
 /** A paid sponsor. The icon is a path under public/; the English line is also a key in the src/i18n catalogs. */
 export type Sponsor = { name: string; site: string; icon: string; line: { en: string; zh: string } };
 /** The one paid sponsor slot on the home page's first screen, billed monthly. null while it is open. */
