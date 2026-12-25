@@ -3,7 +3,8 @@
 // canvas coordinates, so resizing the pad keeps a drawing intact.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Stroke, StrokePoint } from "sketch-svg-match";
-import { ClearIcon, EraserIcon, MaximizeIcon, MinimizeIcon, NotebookPenIcon, RedoIcon, UndoIcon, XIcon } from "@/components/kit/ui-icons";
+import { Segmented } from "@/components/kit/segmented";
+import { ClearIcon, EraserIcon, MaximizeIcon, MinimizeIcon, NotebookPenIcon, PencilIcon, RedoIcon, UndoIcon, XIcon } from "@/components/kit/ui-icons";
 import { Button } from "@/components/ui/button";
 import { eraseSketchStrokes } from "@/lib/sketch";
 import { paintGrain, paintStroke, tidyStroke } from "@/lib/sketch-ink";
@@ -20,8 +21,6 @@ const INK = "#111";
 const INK_WIDTH = 0.022;
 /** How far from the pointer the eraser reaches: half the width of the one drawn there. */
 const ERASER_REACH = 0.04;
-/** How long the smear behind the eraser lasts, in ms. */
-const SMEAR = 320;
 /** How far the pencil and the eraser lean, in degrees: held, pressed down, and at most with the movement. */
 const LEAN = { held: 34, pressed: 13, moving: 12 };
 /** How long the pointer rests in the middle of a stroke before the search runs, in ms. */
@@ -57,7 +56,6 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
   const redrawRafRef = useRef<number | undefined>(undefined);
   const layerRef = useRef<{ canvas: HTMLCanvasElement; strokes: Stroke[] | null } | null>(null);
   const hoverRectRef = useRef<DOMRect | null>(null);
-  const smearRef = useRef<(StrokePoint & { at: number })[]>([]);
   const toolRef = useRef<HTMLDivElement>(null);
   const stillRef = useRef(false);
   const toolRestRef = useRef<number | undefined>(undefined);
@@ -125,21 +123,7 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
       if (all.length) paintGrain(on, pixelSize);
     };
 
-    const now = performance.now();
-    const smear = smearRef.current.filter((p) => now - p.at < SMEAR);
-    smearRef.current = smear;
     if (active) paint(ctx, [{ points: tidyStroke(active.points, false) }]);
-    if (smear.length > 1) {
-      ctx.strokeStyle = INK;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      ctx.globalAlpha = 0.09;
-      ctx.lineWidth = ERASER_REACH * 1.7 * pixelSize;
-      ctx.beginPath();
-      smear.forEach((p, i) => (i ? ctx.lineTo(p.x * pixelSize, p.y * pixelSize) : ctx.moveTo(p.x * pixelSize, p.y * pixelSize)));
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-    }
     // The strokes already drawn are kept as a picture, so each frame draws only the one under the pencil.
     const layer = (layerRef.current ??= { canvas: document.createElement("canvas"), strokes: null });
     if (layer.strokes !== done || layer.canvas.width !== pixelSize) {
@@ -150,8 +134,6 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
     }
     if (done.length) ctx.drawImage(layer.canvas, 0, 0);
     ctx.restore();
-    // The smear shrinks away behind the eraser, so it keeps drawing until none is left.
-    if (smear.length) redrawRafRef.current = requestAnimationFrame(() => { redrawRafRef.current = undefined; redrawCanvas(); });
   }, []);
 
   const scheduleRedraw = useCallback(() => {
@@ -250,11 +232,6 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
     if (leaning) toolRestRef.current = window.setTimeout(() => lean(0), 90);
   };
 
-  const smearTo = (point: StrokePoint) => {
-    if (!stillRef.current) smearRef.current.push({ ...point, at: performance.now() });
-    scheduleRedraw();
-  };
-
   const eraseTo = (point: StrokePoint, drag: EraseDrag): boolean => {
     const remaining = eraseSketchStrokes(drag.currentStrokes, drag.lastPoint, point, ERASER_REACH);
     drag.lastPoint = point;
@@ -302,10 +279,12 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
       let changed = false;
       for (const sample of samples) {
         const point = pointFromClient(sample.clientX, sample.clientY, rect);
-        smearTo(point);
         if (eraseTo(point, drag)) changed = true;
       }
-      if (changed) scheduleLiveEmit();
+      if (changed) {
+        scheduleRedraw();
+        scheduleLiveEmit();
+      }
       return;
     }
     const active = activeStrokeRef.current;
@@ -342,6 +321,8 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
       if (final === initial) return;
       pushUndo(initial);
       emit(final);
+      // With nothing left to rub out, the pencil is next.
+      if (!final.length) setEraserActive(false);
       redrawCanvas();
       return;
     }
@@ -421,7 +402,7 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
 
   const toolClass = "absolute top-0 left-0 h-auto max-w-none origin-bottom -translate-x-1/2 -translate-y-full rotate-(--lean) transition-[rotate] will-change-[rotate] duration-150 ease-out motion-reduce:transition-none";
   const tool = (label: string, icon: React.ReactNode, props: React.ComponentProps<typeof Button>) => (
-    <Button variant="ghost" size="icon-sm" aria-label={label} data-tip={label} {...props} className={cn("text-muted-foreground aria-pressed:bg-muted aria-pressed:text-foreground pointer-coarse:size-8 max-sm:size-9", props.className)}>
+    <Button variant="ghost" size="icon-sm" aria-label={label} data-tip={label} {...props} className={cn("text-muted-foreground pointer-coarse:size-8 max-sm:size-9", props.className)}>
       {icon}
     </Button>
   );
@@ -456,16 +437,28 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
             ? <EraserTool className={toolClass} style={{ width: `${ERASER_REACH * 200}%`, minWidth: 14 }} />
             : <PencilTool className={toolClass} style={{ width: 14 }} />}
         </div>
+        {/* The size in the corner; on a phone, where the pad is as wide as it gets, closing takes its place. */}
+        {tool(expanded ? tr("Smaller", "缩小") : tr("Larger", "放大"), expanded ? <MinimizeIcon /> : <MaximizeIcon />, { className: "absolute end-1 top-1 max-sm:hidden", onClick: () => { hoverRectRef.current = null; setExpanded((v) => !v); } })}
+        {tool(tr("Close", "关闭"), <XIcon />, { className: "absolute end-1 top-1 sm:hidden", onClick: onClose })}
       </div>
       {/* The tools stand below the canvas, clear of the drawing, and never come or go. */}
-      <div className="flex items-center gap-0.5 border-t p-1">
-        {tool(tr("Undo", "撤销"), <UndoIcon />, { disabled: !canUndo, onClick: undo })}
-        {tool(tr("Redo", "重做"), <RedoIcon />, { disabled: !canRedo, onClick: redo })}
-        {tool(tr("Eraser", "橡皮擦"), <EraserIcon />, { disabled: !hasStrokes && !eraserActive, "aria-pressed": eraserActive, onClick: () => setEraserActive((v) => !v) })}
+      <div className="flex items-center justify-between border-t p-1">
+        <div className="flex items-center gap-0.5">
+          {tool(tr("Undo", "撤销"), <UndoIcon />, { disabled: !canUndo, onClick: undo })}
+          {tool(tr("Redo", "重做"), <RedoIcon />, { disabled: !canRedo, onClick: redo })}
+        </div>
+        {/* One of the two is always in hand. */}
+        <Segmented
+          dense
+          label={tr("Tools", "工具")}
+          value={eraserActive ? "eraser" : "pencil"}
+          onChange={(v) => setEraserActive(v === "eraser")}
+          options={[
+            { value: "pencil", title: tr("Pencil", "画笔"), label: <><PencilIcon /><span className="sr-only">{tr("Pencil", "画笔")}</span></> },
+            { value: "eraser", title: tr("Eraser", "橡皮擦"), label: <><EraserIcon /><span className="sr-only">{tr("Eraser", "橡皮擦")}</span></> },
+          ]}
+        />
         {tool(tr("Clear", "清除"), <ClearIcon />, { disabled: !hasStrokes, onClick: clear })}
-        {tool(expanded ? tr("Smaller", "缩小") : tr("Larger", "放大"), expanded ? <MinimizeIcon /> : <MaximizeIcon />, { className: "ms-auto max-sm:hidden", onClick: () => { hoverRectRef.current = null; setExpanded((v) => !v); } })}
-        {/* On a phone the pad covers most of the screen. Closing sits well away from clearing. */}
-        {tool(tr("Close", "关闭"), <XIcon />, { className: "ms-auto sm:hidden", onClick: onClose })}
       </div>
     </div>
   );

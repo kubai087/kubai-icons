@@ -279,9 +279,9 @@ const TAPER = 0.05;
  * The pencil's pressure at a point, about 1. It depends on the place alone, so a stroke keeps its
  * look while it is drawn on, partly rubbed out, or restored from the address.
  */
-const pressure = ({ x, y }: StrokePoint) => 1 + 0.1 * Math.sin(x * 17 + y * 9 + 1) + 0.08 * Math.sin(y * 23 - x * 13);
+const pressure = ({ x, y }: StrokePoint) => 1 + 0.035 * Math.sin(x * 17 + y * 9 + 1) + 0.025 * Math.sin(y * 23 - x * 13);
 
-/** Draws a stroke as a pencil would: a little heavier here and lighter there, and lighter at its ends. */
+/** Draws a stroke as a pencil would: barely heavier here and lighter there, and slightly finer at its ends. */
 export function paintStroke(ctx: CanvasRenderingContext2D, points: readonly StrokePoint[], size: number, width: number) {
   const path = followStroke(points, 0.012);
   const loop = distance(path[0], path[path.length - 1]) < 1e-6;
@@ -290,7 +290,7 @@ export function paintStroke(ctx: CanvasRenderingContext2D, points: readonly Stro
   const total = along[along.length - 1];
   const radius = path.map((p, i) => {
     const end = loop ? 1 : Math.min(1, Math.min(along[i], total - along[i]) / TAPER);
-    return (width / 2) * pressure(p) * (0.62 + 0.38 * end * (2 - end));
+    return (width / 2) * pressure(p) * (0.84 + 0.16 * end * (2 - end));
   });
   // One path, filled once: a disc at each point and the band between it and the next. All of them
   // wind the same way, so where they overlap they add up and never cut a hole.
@@ -326,7 +326,7 @@ export function paintGrain(ctx: CanvasRenderingContext2D, size: number) {
     for (let i = 3; i < image.data.length; i += 4) {
       seed = (seed * 16807) % 2147483647;
       const n = seed / 2147483647;
-      image.data[i] = n > 0.74 ? (n - 0.74) * 270 : 0;
+      image.data[i] = n > 0.8 ? (n - 0.8) * 160 : 0;
     }
     g.putImageData(image, 0, 0);
   }
