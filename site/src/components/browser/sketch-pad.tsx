@@ -434,6 +434,10 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
     </Button>
   );
 
+  // Takes the pointer all the way into the pad's corner, so the pencil does not flash up in the gap
+  // around the button: 4px, and the button's own border. A finger has no pencil, and a touch area of its own.
+  const corner = "absolute end-1 top-1 pointer-fine:after:absolute pointer-fine:after:-start-px pointer-fine:after:-end-[5px] pointer-fine:after:-top-[5px] pointer-fine:after:-bottom-px pointer-fine:after:rounded-se-lg pointer-fine:after:[corner-shape:inherit]";
+
   return (
     <div role="region" aria-label={tr("Draw to search", "手绘搜索")} className="w-(--pad) transition-[width] duration-200 ease-out motion-reduce:transition-none max-sm:w-full" style={{ "--pad": `${expanded ? EXPANDED_SIZE : COMPACT_SIZE}px` } as React.CSSProperties}>
       <div className="relative aspect-square w-full">
@@ -465,8 +469,8 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
             : <PencilTool className={toolClass} style={{ width: 14 }} />}
         </div>
         {/* The size in the corner; on a phone, where the pad is as wide as it gets, closing takes its place. */}
-        {tool(expanded ? tr("Smaller", "缩小") : tr("Larger", "放大"), expanded ? <MinimizeIcon /> : <MaximizeIcon />, { className: "absolute end-1 top-1 max-sm:hidden", onClick: () => { hoverRectRef.current = null; setExpanded((v) => !v); } })}
-        {tool(tr("Close", "关闭"), <XIcon />, { className: "absolute end-1 top-1 sm:hidden", onClick: onClose })}
+        {tool(expanded ? tr("Smaller", "缩小") : tr("Larger", "放大"), expanded ? <MinimizeIcon /> : <MaximizeIcon />, { className: cn(corner, "max-sm:hidden"), onClick: () => { hoverRectRef.current = null; setExpanded((v) => !v); } })}
+        {tool(tr("Close", "关闭"), <XIcon />, { className: cn(corner, "sm:hidden"), onClick: onClose })}
       </div>
       {/* The tools stand below the canvas, clear of the drawing, and never come or go. */}
       <div className="flex items-center gap-0.5 border-t p-1">
