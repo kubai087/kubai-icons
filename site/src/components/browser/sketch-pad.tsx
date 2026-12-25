@@ -2,29 +2,29 @@
 // A freehand canvas that finds icons by shape. Strokes are stored in normalized [0, 1]
 // canvas coordinates, so resizing the pad keeps a drawing intact.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useTheme } from "next-themes";
 import type { Stroke, StrokePoint } from "sketch-svg-match";
 import { EraserIcon, MaximizeIcon, MinimizeIcon, RedoIcon, TrashIcon, UndoIcon } from "@/components/kit/ui-icons";
-import { eraseSketchStrokes, traceStroke } from "@/lib/sketch";
+import { Button } from "@/components/ui/button";
+import { eraseSketchStrokes } from "@/lib/sketch";
+import { tidyStroke, traceStroke } from "@/lib/sketch-ink";
 import { cn } from "@/lib/utils";
 import { useTr } from "@/lib/use-locale";
 
 const COMPACT_SIZE = 180;
 const EXPANDED_SIZE = 280;
-const MIN_POINT_DISTANCE = 0.008;
+/** The canvas is inverted in the dark theme, so the ink follows the theme without a redraw. */
+const INK = "#111";
+const MIN_POINT_DISTANCE = 0.004;
 
 type EraseDrag = { initialStrokes: Stroke[]; currentStrokes: Stroke[]; lastPoint: StrokePoint };
 
-export function SketchPad({ strokes, onChange, loading, error, count, elapsedMs }: {
+export function SketchPad({ strokes, onChange, loading, error }: {
   strokes: Stroke[];
   onChange: (strokes: Stroke[]) => void;
   loading: boolean;
   error: boolean;
-  count: number;
-  elapsedMs: number | null;
 }) {
   const tr = useTr();
-  const { resolvedTheme } = useTheme();
   const [expanded, setExpanded] = useState(false);
   const [viewportWidth, setViewportWidth] = useState(0);
   const [isDrawing, setIsDrawing] = useState(false);
@@ -32,7 +32,6 @@ export function SketchPad({ strokes, onChange, loading, error, count, elapsedMs 
   const [history, setHistory] = useState<{ undo: Stroke[][]; redo: Stroke[][] }>({ undo: [], redo: [] });
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const boxRef = useRef<HTMLDivElement>(null);
   const strokesRef = useRef(strokes);
   const onChangeRef = useRef(onChange);
   const lastEmittedRef = useRef<Stroke[] | null>(null);
@@ -44,7 +43,6 @@ export function SketchPad({ strokes, onChange, loading, error, count, elapsedMs 
   const gestureRectRef = useRef<DOMRect | null>(null);
   const liveTimerRef = useRef<number | null>(null);
   const redrawRafRef = useRef<number | undefined>(undefined);
-  const fgRef = useRef("#111827");
 
   strokesRef.current = strokes;
   onChangeRef.current = onChange;
@@ -67,13 +65,6 @@ export function SketchPad({ strokes, onChange, loading, error, count, elapsedMs 
   const maxCanvas = Math.max(140, Math.min(EXPANDED_SIZE, (viewportWidth || 360) - 32));
   const size = Math.min(expanded ? EXPANDED_SIZE : COMPACT_SIZE, maxCanvas);
 
-  const refreshColors = useCallback(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const color = getComputedStyle(canvas).color;
-    if (color) fgRef.current = color;
-  }, []);
-
   const redrawCanvas = useCallback(() => {
     if (redrawRafRef.current !== undefined) {
       cancelAnimationFrame(redrawRafRef.current);
@@ -94,32 +85,14 @@ export function SketchPad({ strokes, onChange, loading, error, count, elapsedMs 
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, size, size);
 
-    const fg = fgRef.current;
-    // Subtle safe-area guide and crosshairs.
-    const inset = Math.round(size * 0.11);
-    const boxSize = size - inset * 2;
-    ctx.globalAlpha = 0.2;
-    ctx.strokeStyle = fg;
-    ctx.lineWidth = 1;
-    ctx.setLineDash([3, 3]);
-    ctx.strokeRect(inset, inset, boxSize, boxSize);
-    ctx.beginPath();
-    ctx.moveTo(size / 2, inset);
-    ctx.lineTo(size / 2, size - inset);
-    ctx.moveTo(inset, size / 2);
-    ctx.lineTo(size - inset, size / 2);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.globalAlpha = 1;
-
     const all = activeStrokeRef.current
-      ? [...(gestureBaseRef.current ?? []), activeStrokeRef.current]
+      ? [...(gestureBaseRef.current ?? []), { points: tidyStroke(activeStrokeRef.current.points, false) }]
       : eraseDragRef.current
         ? eraseDragRef.current.currentStrokes
         : strokesRef.current;
 
-    ctx.strokeStyle = fg;
-    ctx.fillStyle = fg;
+    ctx.strokeStyle = INK;
+    ctx.fillStyle = INK;
     ctx.lineWidth = expanded ? 6 : 4;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
@@ -153,9 +126,8 @@ export function SketchPad({ strokes, onChange, loading, error, count, elapsedMs 
   }, [redrawCanvas]);
 
   useLayoutEffect(() => {
-    refreshColors();
     redrawCanvas();
-  }, [refreshColors, redrawCanvas, resolvedTheme, strokes]);
+  }, [redrawCanvas, strokes]);
 
   useEffect(() => () => {
     if (redrawRafRef.current !== undefined) cancelAnimationFrame(redrawRafRef.current);
@@ -180,7 +152,7 @@ export function SketchPad({ strokes, onChange, loading, error, count, elapsedMs 
     liveTimerRef.current = window.setTimeout(() => {
       liveTimerRef.current = null;
       if (activeStrokeRef.current) {
-        emit([...(gestureBaseRef.current ?? []), activeStrokeRef.current]);
+        emit([...(gestureBaseRef.current ?? []), { points: tidyStroke(activeStrokeRef.current.points, false) }]);
       } else if (eraseDragRef.current) {
         emit(eraseDragRef.current.currentStrokes);
       }
@@ -308,7 +280,7 @@ export function SketchPad({ strokes, onChange, loading, error, count, elapsedMs 
     resetGesture();
     if (!active || !base) return;
     pushUndo(base);
-    emit([...base, active]);
+    emit([...base, { points: tidyStroke(active.points, true) }]);
     redrawCanvas();
   };
 
@@ -368,106 +340,54 @@ export function SketchPad({ strokes, onChange, loading, error, count, elapsedMs 
   const hasStrokes = strokes.length > 0 || isDrawing;
   const canUndo = history.undo.length > 0 || strokes.length > 0;
   const canRedo = history.redo.length > 0;
-  const status = error
+  // Said in the middle of the empty canvas. A drawing takes its place, unless its search cannot run.
+  const note = error
     ? tr("Could not load sketch search", "无法加载手绘搜索")
-    : loading
-      ? tr("Loading…", "加载中…")
-      : !hasStrokes
-        ? tr("Draw to match", "画一笔来匹配")
-        : elapsedMs !== null
-          ? tr("{count} · {ms} ms", "{count} · {ms} ms", { count, ms: elapsedMs.toFixed(1) })
-          : "";
+    : !hasStrokes
+      ? tr("Draw to match", "画出图标的大致形状")
+      : loading
+        ? tr("Loading…", "加载中…")
+        : "";
 
-  const toolClass = "grid size-7 place-items-center rounded-md bg-background/85 text-foreground/70 opacity-70 backdrop-blur transition-[opacity,color,background-color] hover:bg-background hover:opacity-100 disabled:opacity-25 pointer-coarse:size-9";
+  const tool = (label: string, icon: React.ReactNode, props: React.ComponentProps<typeof Button>) => (
+    <Button variant="ghost" size="icon-sm" aria-label={label} title={label} {...props} className={cn("text-muted-foreground aria-pressed:bg-muted aria-pressed:text-foreground pointer-coarse:size-8", props.className)}>
+      {icon}
+    </Button>
+  );
 
   return (
-    <div
-      ref={boxRef}
-      role="region"
-      aria-label={tr("Draw to search", "手绘搜索")}
-      className={cn(
-        "relative inline-block max-w-full overflow-hidden rounded-card border bg-surface text-foreground transition-[border-color,width,height] duration-150",
-        expanded && "border-brand/50",
-      )}
-      style={{ width: size, height: size }}
-    >
-      <canvas
-        ref={canvasRef}
-        width={size}
-        height={size}
-        style={{ width: size, height: size }}
-        aria-label={tr("Drawing canvas", "手绘画布")}
-        className={cn("block touch-none select-none", eraserActive ? "cursor-cell" : "cursor-crosshair")}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={finishGesture}
-        onPointerCancel={finishGesture}
-        onLostPointerCapture={finishGesture}
-      />
-      {(canUndo || canRedo) && (
-        <div className="absolute top-1.5 start-1.5 flex items-center gap-0.5">
-          <button
-            type="button"
-            className={toolClass}
-            aria-label={tr("Undo", "撤销")}
-            title={tr("Undo", "撤销")}
-            disabled={!canUndo}
-            onClick={undo}
-          >
-            <UndoIcon className="size-4" />
-          </button>
-          <button
-            type="button"
-            className={toolClass}
-            aria-label={tr("Redo", "重做")}
-            title={tr("Redo", "重做")}
-            disabled={!canRedo}
-            onClick={redo}
-          >
-            <RedoIcon className="size-4" />
-          </button>
-        </div>
-      )}
-      {(hasStrokes || eraserActive) && (
-        <div className="absolute top-1.5 end-1.5 flex items-center gap-0.5">
-          <button
-            type="button"
-            className={cn(toolClass, eraserActive && "bg-brand/15 text-brand opacity-100")}
-            aria-label={tr("Eraser", "橡皮擦")}
-            title={tr("Eraser", "橡皮擦")}
-            aria-pressed={eraserActive}
-            onClick={() => setEraserActive((v) => !v)}
-          >
-            <EraserIcon className="size-4" />
-          </button>
-          <button
-            type="button"
-            className={toolClass}
-            aria-label={tr("Clear", "清空")}
-            title={tr("Clear", "清空")}
-            disabled={!hasStrokes}
-            onClick={clear}
-          >
-            <TrashIcon className="size-4" />
-          </button>
-        </div>
-      )}
-      <button
-        type="button"
-        className={cn(toolClass, "absolute bottom-1.5 start-1.5")}
-        aria-label={expanded ? tr("Smaller", "缩小") : tr("Larger", "放大")}
-        title={expanded ? tr("Smaller", "缩小") : tr("Larger", "放大")}
-        aria-pressed={expanded}
-        onClick={() => setExpanded((v) => !v)}
-      >
-        {expanded ? <MinimizeIcon className="size-4" /> : <MaximizeIcon className="size-4" />}
-      </button>
-      <span
-        aria-live="polite"
-        className="pointer-events-none absolute end-2 bottom-2 start-12 truncate text-end font-mono text-caption text-muted-foreground"
-      >
-        {status}
-      </span>
+    <div role="region" aria-label={tr("Draw to search", "手绘搜索")} style={{ width: size }}>
+      <div className="relative" style={{ height: size }}>
+        {/* The dots lie centred, so they mark the middle of the icon. */}
+        <div aria-hidden className="absolute inset-0 bg-center text-foreground/12 [background-image:radial-gradient(currentColor_1px,transparent_1px)]" style={{ backgroundSize: `${size / 10}px ${size / 10}px` }} />
+        <canvas
+          ref={canvasRef}
+          width={size}
+          height={size}
+          style={{ width: size, height: size }}
+          aria-label={tr("Drawing canvas", "手绘画布")}
+          className={cn("relative block touch-none select-none dark:invert", eraserActive ? "cursor-cell" : "cursor-crosshair")}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={finishGesture}
+          onPointerCancel={finishGesture}
+          onLostPointerCapture={finishGesture}
+        />
+        <p
+          aria-live="polite"
+          className={cn("pointer-events-none absolute inset-x-3 text-center text-caption text-muted-foreground", hasStrokes ? "bottom-2" : "top-1/2 -translate-y-1/2")}
+        >
+          {note && <span className="rounded-sm bg-popover px-1.5 py-0.5 [box-decoration-break:clone]">{note}</span>}
+        </p>
+      </div>
+      {/* The tools stand below the canvas, clear of the drawing, and never come or go. */}
+      <div className="flex items-center gap-0.5 border-t p-1">
+        {tool(tr("Undo", "撤销"), <UndoIcon />, { disabled: !canUndo, onClick: undo })}
+        {tool(tr("Redo", "重做"), <RedoIcon />, { disabled: !canRedo, onClick: redo })}
+        {tool(tr("Eraser", "橡皮擦"), <EraserIcon />, { disabled: !hasStrokes && !eraserActive, "aria-pressed": eraserActive, onClick: () => setEraserActive((v) => !v) })}
+        {tool(expanded ? tr("Smaller", "缩小") : tr("Larger", "放大"), expanded ? <MinimizeIcon /> : <MaximizeIcon />, { className: "ms-auto", onClick: () => setExpanded((v) => !v) })}
+        {tool(tr("Clear", "清空"), <TrashIcon />, { disabled: !hasStrokes, onClick: clear })}
+      </div>
     </div>
   );
 }

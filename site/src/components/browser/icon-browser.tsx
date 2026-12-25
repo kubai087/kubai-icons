@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { startTransition, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { preload, preloadModule } from "react-dom";
-import { ArrowLeftIcon, CopyIcon, PenIcon, RulerIcon, SearchIcon, StrokeWidthIcon } from "@/components/kit/ui-icons";
+import { ArrowLeftIcon, CopyIcon, PencilIcon, RulerIcon, SearchIcon, StrokeWidthIcon } from "@/components/kit/ui-icons";
 import { Search } from "kubai-icons-react";
 import { Search as SearchDuo } from "kubai-icons-react/duotone";
 import { copyText } from "@/components/copy-button";
@@ -245,9 +245,9 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
     if (!sketchActive || !sketchIndex || sketchIndex.style !== styleKey) return null;
     const hasText = Boolean(query.trim());
     const scope = hasText ? textResults : iconsFor(list, "", cat, styleSets);
-    if (!scope.length) return { items: [] as Searchable[], elapsedMs: 0 };
+    if (!scope.length) return { items: [] as Searchable[] };
     const allowed = new Map(scope.map((m) => [m.name, m]));
-    const { matches, elapsedMs } = matchSketch(sketchIndex.index, strokes, {
+    const { matches } = matchSketch(sketchIndex.index, strokes, {
       filterIds: new Set(allowed.keys()),
       minScore: hasText ? 0.2 : 0.3,
       limit: hasText ? 500 : 150,
@@ -259,7 +259,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
         if (!item) continue;
         items.push(item);
       }
-      return { items, elapsedMs };
+      return { items };
     }
     const rank = new Map(textResults.map((m, i) => [m.name, i]));
     const scored = matches.flatMap((m) => {
@@ -270,11 +270,17 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
       return [{ item, sketch: m.score, combined: (textScore + m.score) / 2 }];
     });
     scored.sort((a, b) => b.combined - a.combined || b.sketch - a.sketch || a.item.name.localeCompare(b.item.name));
-    return { items: scored.map((s) => s.item), elapsedMs };
+    return { items: scored.map((s) => s.item) };
   }, [sketchActive, sketchIndex, styleKey, strokes, textResults, list, query, cat, styleSets]);
   const shown = sketchMatch ? sketchMatch.items : textResults;
   // Closing the pad keeps the drawing, so the controls beneath it can be used on the results.
   const toggleSketch = () => setSketchOpen((v) => !v);
+  useEffect(() => {
+    if (!sketchOpen || open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && !e.defaultPrevented) setSketchOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [sketchOpen, open]);
 
   // A new category or query starts from the top of the grid, not somewhere in the middle
   // of a list that has just changed under the page. The page stops exactly where the
@@ -408,18 +414,16 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
               onClick={toggleSketch}
               className={cn("absolute top-1/2 end-2 grid size-8 -translate-y-1/2 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground", sketchActive && "text-brand hover:text-brand aria-expanded:text-brand")}
             >
-              <PenIcon className="size-[18px]" />
+              <PencilIcon className="size-[18px]" />
             </button>
             {/* The pad floats over the controls, so opening or enlarging it moves nothing on the page.
                 It stays mounted while closed, which keeps its undo history. */}
-            <div className={cn("absolute top-full end-0 z-10 mt-2 rounded-card bg-background shadow-md", sketchOpen ? "flex" : "hidden")}>
+            <div className={cn("absolute top-full end-0 z-10 mt-2 overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10", !sketchOpen && "hidden")}>
               <SketchPad
                 strokes={strokes}
                 onChange={setStrokes}
                 loading={sketchLoading}
                 error={sketchError}
-                count={shown.length}
-                elapsedMs={sketchMatch?.elapsedMs ?? null}
               />
             </div>
           </div>

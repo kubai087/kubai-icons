@@ -13,6 +13,7 @@ import {
 } from "sketch-svg-match";
 import { loadIndex, type IconStyle } from "./icons";
 import { asset } from "./site";
+import { simplifyPoints } from "./sketch-ink";
 
 const sketchPromises = new Map<IconStyle, Promise<SketchIndex>>();
 const sketchLoaded = new Map<IconStyle, SketchIndex>();
@@ -67,31 +68,6 @@ export function matchSketch(index: SketchIndex, strokes: readonly Stroke[], opti
     filterIds: options.filterIds,
   });
   return { matches, elapsedMs: now() - t0 };
-}
-
-// ---------- Drawing ----------
-/** How far from a point its corner may start to round, in [0, 1] canvas space. */
-const CORNER = 0.02;
-
-/**
- * Traces a stroke of two or more points onto a canvas path, `size` pixels wide. Each point is
- * rounded only close by: a drawing restored from the address keeps just its corners, and a
- * curve reaching halfway along such long segments would turn a square into a blob.
- */
-export function traceStroke(ctx: Pick<CanvasPath, "moveTo" | "lineTo" | "quadraticCurveTo">, points: readonly StrokePoint[], size: number) {
-  const toward = (from: StrokePoint, to: StrokePoint) => {
-    const length = Math.hypot(to.x - from.x, to.y - from.y);
-    return interpolate(from, to, length ? Math.min(0.5, CORNER / length) : 0);
-  };
-  ctx.moveTo(points[0].x * size, points[0].y * size);
-  for (let i = 1; i < points.length - 1; i++) {
-    const start = toward(points[i], points[i - 1]);
-    const end = toward(points[i], points[i + 1]);
-    ctx.lineTo(start.x * size, start.y * size);
-    ctx.quadraticCurveTo(points[i].x * size, points[i].y * size, end.x * size, end.y * size);
-  }
-  const last = points[points.length - 1];
-  ctx.lineTo(last.x * size, last.y * size);
 }
 
 // ---------- Eraser ----------
@@ -199,10 +175,11 @@ export function eraseSketchStrokes(strokes: Stroke[], from: StrokePoint, to: Str
 const VERSION_PREFIX = "v1.";
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 const DECODE_MAP = new Map<string, number>(Array.from(ALPHABET, (ch, idx) => [ch, idx]));
-const GRID = 127;
-const CENTER = 64;
-const DEFAULT_EPSILON = 0.005;
-const FALLBACK_EPSILONS = [0.01, 0.015, 0.025, 0.04, 0.06, 0.09];
+// Fine enough that rounding to it does not show as a wobble in a restored curve.
+const GRID = 511;
+const CENTER = 256;
+const DEFAULT_EPSILON = 0.002;
+const FALLBACK_EPSILONS = [0.005, 0.01, 0.015, 0.025, 0.04, 0.06, 0.09];
 export const MAX_ENCODED_SKETCH_LENGTH = 1800;
 const MAX_DECODE_LENGTH = 4096;
 const MAX_DECODE_STROKES = Math.floor(MAX_ENCODED_SKETCH_LENGTH / 3);
@@ -236,50 +213,6 @@ function decodeVlq(str: string, pos: number): { value: number; nextPos: number }
     if (shift > 20) return null;
   }
   return null;
-}
-
-function pointToSegmentDistSq(p: StrokePoint, a: StrokePoint, b: StrokePoint): number {
-  const dx = b.x - a.x;
-  const dy = b.y - a.y;
-  const lenSq = dx * dx + dy * dy;
-  if (lenSq < 1e-12) return (p.x - a.x) ** 2 + (p.y - a.y) ** 2;
-  const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / lenSq));
-  const px = a.x + t * dx;
-  const py = a.y + t * dy;
-  return (p.x - px) ** 2 + (p.y - py) ** 2;
-}
-
-/** Iterative Ramer-Douglas-Peucker simplification in normalized [0, 1] space. */
-function simplifyPoints(points: readonly StrokePoint[], epsilon: number): StrokePoint[] {
-  const n = points.length;
-  if (n <= 2 || epsilon <= 0) return points.slice();
-  const epsSq = epsilon * epsilon;
-  const keep = new Uint8Array(n);
-  keep[0] = 1;
-  keep[n - 1] = 1;
-  const stack: [number, number][] = [[0, n - 1]];
-  while (stack.length) {
-    const [start, end] = stack.pop()!;
-    let maxDistSq = -1;
-    let maxIdx = -1;
-    const a = points[start];
-    const b = points[end];
-    for (let i = start + 1; i < end; i++) {
-      const distSq = pointToSegmentDistSq(points[i], a, b);
-      if (distSq > maxDistSq) {
-        maxDistSq = distSq;
-        maxIdx = i;
-      }
-    }
-    if (maxIdx !== -1 && maxDistSq > epsSq) {
-      keep[maxIdx] = 1;
-      if (maxIdx - start > 1) stack.push([start, maxIdx]);
-      if (end - maxIdx > 1) stack.push([maxIdx, end]);
-    }
-  }
-  const out: StrokePoint[] = [];
-  for (let i = 0; i < n; i++) if (keep[i]) out.push(points[i]);
-  return out;
 }
 
 function sanitizeStroke(stroke: Stroke): StrokePoint[] {

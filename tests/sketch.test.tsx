@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { deserializeIndex, type SketchIndex, type Stroke } from "sketch-svg-match";
-import { decodeSketchQuery, encodeSketchStrokes, eraseSketchStrokes, matchSketch, traceStroke } from "../site/src/lib/sketch";
+import { decodeSketchQuery, encodeSketchStrokes, eraseSketchStrokes, matchSketch } from "../site/src/lib/sketch";
+import { tidyStroke, traceStroke } from "../site/src/lib/sketch-ink";
 
 const shapes: Record<string, Stroke[]> = {
   circle: [{ points: Array.from({ length: 25 }, (_, i) => {
@@ -62,23 +63,60 @@ describe("sketch query encoding", () => {
 });
 
 describe("sketch drawing", () => {
-  it("keeps the corners of a square restored from the URL", () => {
-    const corners = [[0.1, 0.1], [0.9, 0.1], [0.9, 0.9], [0.1, 0.9], [0.1, 0.1]].map(([x, y]) => ({ x, y }));
-    const [{ points }] = decodeSketchQuery(encodeSketchStrokes([{ points: corners }]));
-    const curves: { corner: [number, number]; from: [number, number]; to: [number, number] }[] = [];
-    let at: [number, number] = [0, 0];
-    traceStroke({
-      moveTo: (x, y) => { at = [x, y]; },
-      lineTo: (x, y) => { at = [x, y]; },
-      quadraticCurveTo: (cx, cy, x, y) => { curves.push({ corner: [cx, cy], from: at, to: [x, y] }); at = [x, y]; },
-    }, points, 1);
-    expect(curves).toHaveLength(3);
-    for (const { corner, from, to } of curves) {
-      expect(Math.hypot(from[0] - corner[0], from[1] - corner[1])).toBeLessThan(0.03);
-      expect(Math.hypot(to[0] - corner[0], to[1] - corner[1])).toBeLessThan(0.03);
+  type XY = readonly [number, number];
+  // Pointer samples along a path, shaken by up to 1.5px and rounded to whole pixels of a 200px canvas.
+  const shaky = (path: readonly XY[]) => {
+    let seed = 7;
+    const shake = () => ((seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5) * 3;
+    return path.map(([x, y]) => ({ x: Math.round(x * 200 + shake()) / 200, y: Math.round(y * 200 + shake()) / 200 }));
+  };
+  const along = (corners: readonly XY[]) => corners.flatMap(([x, y], i): XY[] => {
+    if (!i) return [[x, y]];
+    const [px, py] = corners[i - 1];
+    return Array.from({ length: 30 }, (_, k) => [px + ((x - px) * (k + 1)) / 30, py + ((y - py) * (k + 1)) / 30] as const);
+  });
+  const ring = (radius: number, part = 1) => Array.from({ length: 101 }, (_, i): XY => {
+    const a = (i / 100) * Math.PI * 2 * part;
+    return [0.5 + radius * Math.cos(a), 0.5 + radius * Math.sin(a)];
+  });
+  const trace = (points: readonly { x: number; y: number }[]) => {
+    const ops: string[] = [];
+    traceStroke({ moveTo: () => {}, lineTo: () => ops.push("line"), bezierCurveTo: () => ops.push("curve") }, points, 1);
+    return ops;
+  };
+
+  it("keeps the corners and straight sides of a shaky square", () => {
+    const square = tidyStroke(shaky(along([[0.15, 0.15], [0.85, 0.15], [0.85, 0.85], [0.15, 0.85], [0.15, 0.17]])), true);
+    expect(square).toHaveLength(5);
+    expect(square[4]).toEqual(square[0]);
+    expect(trace(square)).toEqual(["line", "line", "line", "line"]);
+  });
+
+  it.each([0.35, 0.12, 0.06])("rounds a shaky circle of radius %s and closes it", (radius) => {
+    const circle = tidyStroke(shaky(ring(radius, 1 - 0.02 / radius / Math.PI)), true);
+    expect(circle[circle.length - 1]).toEqual(circle[0]);
+    expect(new Set(trace(circle))).toEqual(new Set(["curve"]));
+    for (const p of circle) expect(Math.abs(Math.hypot(p.x - 0.5, p.y - 0.5) - radius)).toBeLessThan(0.015);
+  });
+
+  it("cuts off what a closed shape drew past its start", () => {
+    const circle = tidyStroke(shaky(ring(0.35, 1.03)), true);
+    expect(circle[circle.length - 1]).toEqual(circle[0]);
+    for (const p of circle) expect(Math.abs(Math.hypot(p.x - 0.5, p.y - 0.5) - 0.35)).toBeLessThan(0.015);
+  });
+
+  it("leaves an open arc open and a tap a dot", () => {
+    const arc = tidyStroke(shaky(ring(0.35, 0.7)), true);
+    expect(Math.hypot(arc[0].x - arc[arc.length - 1].x, arc[0].y - arc[arc.length - 1].y)).toBeGreaterThan(0.3);
+    expect(tidyStroke([{ x: 0.4, y: 0.4 }], true)).toEqual([{ x: 0.4, y: 0.4 }]);
+  });
+
+  it("draws a stroke restored from the URL like the original", () => {
+    for (const path of [ring(0.35), along([[0.15, 0.2], [0.5, 0.6], [0.85, 0.2]])]) {
+      const points = tidyStroke(shaky(path), true);
+      const [restored] = decodeSketchQuery(encodeSketchStrokes([{ points }]));
+      expect(trace(restored.points)).toEqual(trace(points));
     }
-    expect(at[0]).toBeCloseTo(points[points.length - 1].x);
-    expect(at[1]).toBeCloseTo(points[points.length - 1].y);
   });
 });
 
