@@ -249,3 +249,94 @@ export function traceStroke(ctx: Pick<CanvasPath, "moveTo" | "lineTo" | "bezierC
     from = to;
   }
 }
+
+/** The same curve as a run of points `step` apart at most, for a line whose width changes along it. */
+function followStroke(points: readonly StrokePoint[], step: number): StrokePoint[] {
+  const out: StrokePoint[] = [];
+  const line = (a: StrokePoint, b: StrokePoint) => {
+    const n = Math.max(1, Math.ceil(distance(a, b) / step));
+    for (let k = 1; k <= n; k++) out.push(lerp(a, b, k / n));
+  };
+  traceStroke({
+    moveTo: (x, y) => { out.push({ x, y }); },
+    lineTo: (x, y) => line(out[out.length - 1], { x, y }),
+    bezierCurveTo: (ax, ay, bx, by, x, y) => {
+      const p = out[out.length - 1];
+      const n = Math.max(1, Math.ceil((Math.hypot(ax - p.x, ay - p.y) + Math.hypot(bx - ax, by - ay) + Math.hypot(x - bx, y - by)) / step));
+      for (let k = 1; k <= n; k++) {
+        const t = k / n, u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
+        out.push({ x: a * p.x + b * ax + c * bx + d * x, y: a * p.y + b * ay + c * by + d * y });
+      }
+    },
+  }, points, 1);
+  return out;
+}
+
+/** How far from an end a stroke comes to its full width. */
+const TAPER = 0.05;
+
+/**
+ * The pencil's pressure at a point, about 1. It depends on the place alone, so a stroke keeps its
+ * look while it is drawn on, partly rubbed out, or restored from the address.
+ */
+const pressure = ({ x, y }: StrokePoint) => 1 + 0.1 * Math.sin(x * 17 + y * 9 + 1) + 0.08 * Math.sin(y * 23 - x * 13);
+
+/** Draws a stroke as a pencil would: a little heavier here and lighter there, and lighter at its ends. */
+export function paintStroke(ctx: CanvasRenderingContext2D, points: readonly StrokePoint[], size: number, width: number) {
+  const path = followStroke(points, 0.012);
+  const loop = distance(path[0], path[path.length - 1]) < 1e-6;
+  const along = [0];
+  for (let i = 1; i < path.length; i++) along.push(along[i - 1] + distance(path[i - 1], path[i]));
+  const total = along[along.length - 1];
+  const radius = path.map((p, i) => {
+    const end = loop ? 1 : Math.min(1, Math.min(along[i], total - along[i]) / TAPER);
+    return (width / 2) * pressure(p) * (0.62 + 0.38 * end * (2 - end));
+  });
+  // One path, filled once: a disc at each point and the band between it and the next. All of them
+  // wind the same way, so where they overlap they add up and never cut a hole.
+  ctx.beginPath();
+  for (let i = 0; i < path.length; i++) {
+    const x = path[i].x * size, y = path[i].y * size, r = radius[i];
+    ctx.moveTo(x + r, y);
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    if (!i) continue;
+    const px = path[i - 1].x * size, py = path[i - 1].y * size, l = Math.hypot(x - px, y - py);
+    if (!l) continue;
+    const nx = (y - py) / l, ny = (px - x) / l, q = radius[i - 1];
+    ctx.moveTo(px + nx * q, py + ny * q);
+    ctx.lineTo(x + nx * r, y + ny * r);
+    ctx.lineTo(x - nx * r, y - ny * r);
+    ctx.lineTo(px - nx * q, py - ny * q);
+    ctx.closePath();
+  }
+  ctx.fill();
+}
+
+let grain: HTMLCanvasElement | null = null;
+/** Lets a little of the paper show through what has been drawn, as pencil does. */
+export function paintGrain(ctx: CanvasRenderingContext2D, size: number) {
+  if (!grain) {
+    grain = document.createElement("canvas");
+    grain.width = grain.height = 160;
+    const g = grain.getContext("2d");
+    if (!g) return;
+    const image = g.createImageData(160, 160);
+    // A fixed sequence, so the paper is the same on every visit.
+    let seed = 7;
+    for (let i = 3; i < image.data.length; i += 4) {
+      seed = (seed * 16807) % 2147483647;
+      const n = seed / 2147483647;
+      image.data[i] = n > 0.74 ? (n - 0.74) * 270 : 0;
+    }
+    g.putImageData(image, 0, 0);
+  }
+  const pattern = ctx.createPattern(grain, "repeat");
+  if (!pattern) return;
+  // Drawn at twice the size, the specks are soft and about a pixel wide on screen.
+  pattern.setTransform(new DOMMatrix().scale(2));
+  ctx.save();
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.fillStyle = pattern;
+  ctx.fillRect(0, 0, size, size);
+  ctx.restore();
+}

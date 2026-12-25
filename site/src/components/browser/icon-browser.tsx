@@ -434,7 +434,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
             </button>
             {/* The pad floats over the controls, so opening or enlarging it moves nothing on the page.
                 It stays mounted while closed, which keeps its undo history. */}
-            <div ref={sketchBox} className={cn("absolute top-full end-0 z-10 mt-2 overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 max-sm:w-full max-sm:max-w-[min(24rem,60svh)]", !sketchOpen && "hidden")}>
+            <div ref={sketchBox} className={cn("absolute top-full end-0 z-10 mt-2 rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 max-sm:w-full max-sm:max-w-[min(24rem,60svh)]", !sketchOpen && "hidden")}>
               <SketchPad
                 strokes={strokes}
                 onChange={setStrokes}

@@ -3,12 +3,13 @@
 // canvas coordinates, so resizing the pad keeps a drawing intact.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Stroke, StrokePoint } from "sketch-svg-match";
-import { EraserIcon, MaximizeIcon, MinimizeIcon, PencilLineIcon, RedoIcon, TrashIcon, UndoIcon, XIcon } from "@/components/kit/ui-icons";
+import { ClearIcon, EraserIcon, MaximizeIcon, MinimizeIcon, NotebookPenIcon, RedoIcon, UndoIcon, XIcon } from "@/components/kit/ui-icons";
 import { Button } from "@/components/ui/button";
 import { eraseSketchStrokes } from "@/lib/sketch";
-import { tidyStroke, traceStroke } from "@/lib/sketch-ink";
+import { paintGrain, paintStroke, tidyStroke } from "@/lib/sketch-ink";
 import { cn } from "@/lib/utils";
 import { useTr } from "@/lib/use-locale";
+import { EraserTool, PencilTool } from "./sketch-tools";
 
 const COMPACT_SIZE = 180;
 const EXPANDED_SIZE = 280;
@@ -17,14 +18,14 @@ const PHONE_SIZE = 384;
 /** The canvas is inverted in the dark theme, so the ink follows the theme without a redraw. */
 const INK = "#111";
 const INK_WIDTH = 0.022;
-/** How far from the pointer the eraser reaches, about the size of the one drawn as its cursor. */
+/** How far from the pointer the eraser reaches: half the width of the one drawn there. */
 const ERASER_REACH = 0.04;
-/** The library's eraser on a white outline, so it shows on either theme. It rubs with its lower left end. */
-const ERASER_CURSOR = (() => {
-  const body = "M4.105 17.23C3.448 16.573 3.031 16.157 3.031 15.639C3.031 15.121 3.448 14.705 4.105 14.048L13.898 4.255C14.555 3.598 14.971 3.181 15.489 3.181C16.007 3.181 16.423 3.598 17.08 4.255L19.095 6.27C19.752 6.927 20.169 7.343 20.169 7.861C20.169 8.379 19.752 8.795 19.095 9.452L9.302 19.245C8.645 19.902 8.229 20.319 7.711 20.319C7.193 20.319 6.777 19.902 6.12 19.245Z";
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#fff" stroke-linejoin="round"><path d="${body}" stroke="#fff" stroke-width="5"/><path d="${body}M7.057 11.096L12.254 16.293" stroke="#111" stroke-width="2"/></svg>`;
-  return `url("data:image/svg+xml,${encodeURIComponent(svg)}") 5 18, cell`;
-})();
+/** How long the smear behind the eraser lasts, in ms. */
+const SMEAR = 320;
+/** How far the pencil and the eraser lean, in degrees: held, pressed down, and at most with the movement. */
+const LEAN = { held: 34, pressed: 13, moving: 12 };
+/** How long the pointer rests in the middle of a stroke before the search runs, in ms. */
+const REST = 160;
 const MIN_POINT_DISTANCE = 0.004;
 
 type EraseDrag = { initialStrokes: Stroke[]; currentStrokes: Stroke[]; lastPoint: StrokePoint };
@@ -54,6 +55,28 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
   const gestureRectRef = useRef<DOMRect | null>(null);
   const liveTimerRef = useRef<number | null>(null);
   const redrawRafRef = useRef<number | undefined>(undefined);
+  const layerRef = useRef<{ canvas: HTMLCanvasElement; strokes: Stroke[] | null } | null>(null);
+  const hoverRectRef = useRef<DOMRect | null>(null);
+  const smearRef = useRef<(StrokePoint & { at: number })[]>([]);
+  const toolRef = useRef<HTMLDivElement>(null);
+  const stillRef = useRef(false);
+  const toolRestRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => { stillRef.current = query.matches; };
+    // The pad moves under the pointer when the page scrolls or it changes size.
+    const moved = () => { hoverRectRef.current = null; };
+    update();
+    query.addEventListener("change", update);
+    window.addEventListener("scroll", moved, { passive: true });
+    window.addEventListener("resize", moved);
+    return () => {
+      query.removeEventListener("change", update);
+      window.removeEventListener("scroll", moved);
+      window.removeEventListener("resize", moved);
+    };
+  }, []);
 
   strokesRef.current = strokes;
   onChangeRef.current = onChange;
@@ -86,32 +109,49 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
     ctx.save();
     ctx.clearRect(0, 0, pixelSize, pixelSize);
 
-    const all = activeStrokeRef.current
-      ? [...(gestureBaseRef.current ?? []), { points: tidyStroke(activeStrokeRef.current.points, false) }]
-      : eraseDragRef.current
-        ? eraseDragRef.current.currentStrokes
-        : strokesRef.current;
-
-    ctx.strokeStyle = INK;
-    ctx.fillStyle = INK;
-    ctx.lineWidth = INK_WIDTH * pixelSize;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-
-    for (const stroke of all) {
-      const pts = stroke.points;
-      if (!pts.length) continue;
-      if (pts.length === 1) {
-        ctx.beginPath();
-        ctx.arc(pts[0].x * pixelSize, pts[0].y * pixelSize, ctx.lineWidth / 2, 0, Math.PI * 2);
-        ctx.fill();
-        continue;
+    const active = activeStrokeRef.current;
+    const done = active ? (gestureBaseRef.current ?? []) : eraseDragRef.current ? eraseDragRef.current.currentStrokes : strokesRef.current;
+    const width = INK_WIDTH * pixelSize;
+    const paint = (on: CanvasRenderingContext2D, all: readonly Stroke[]) => {
+      on.fillStyle = INK;
+      for (const { points } of all) {
+        if (points.length > 1) paintStroke(on, points, pixelSize, width);
+        else if (points.length) {
+          on.beginPath();
+          on.arc(points[0].x * pixelSize, points[0].y * pixelSize, width / 2, 0, Math.PI * 2);
+          on.fill();
+        }
       }
+      if (all.length) paintGrain(on, pixelSize);
+    };
+
+    const now = performance.now();
+    const smear = smearRef.current.filter((p) => now - p.at < SMEAR);
+    smearRef.current = smear;
+    if (active) paint(ctx, [{ points: tidyStroke(active.points, false) }]);
+    if (smear.length > 1) {
+      ctx.strokeStyle = INK;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.globalAlpha = 0.09;
+      ctx.lineWidth = ERASER_REACH * 1.7 * pixelSize;
       ctx.beginPath();
-      traceStroke(ctx, pts, pixelSize);
+      smear.forEach((p, i) => (i ? ctx.lineTo(p.x * pixelSize, p.y * pixelSize) : ctx.moveTo(p.x * pixelSize, p.y * pixelSize)));
       ctx.stroke();
+      ctx.globalAlpha = 1;
     }
+    // The strokes already drawn are kept as a picture, so each frame draws only the one under the pencil.
+    const layer = (layerRef.current ??= { canvas: document.createElement("canvas"), strokes: null });
+    if (layer.strokes !== done || layer.canvas.width !== pixelSize) {
+      layer.canvas.width = layer.canvas.height = pixelSize;
+      const on = layer.canvas.getContext("2d");
+      if (on) paint(on, done);
+      layer.strokes = done;
+    }
+    if (done.length) ctx.drawImage(layer.canvas, 0, 0);
     ctx.restore();
+    // The smear shrinks away behind the eraser, so it keeps drawing until none is left.
+    if (smear.length) redrawRafRef.current = requestAnimationFrame(() => { redrawRafRef.current = undefined; redrawCanvas(); });
   }, []);
 
   const scheduleRedraw = useCallback(() => {
@@ -133,6 +173,7 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
   useEffect(() => () => {
     if (redrawRafRef.current !== undefined) cancelAnimationFrame(redrawRafRef.current);
     if (liveTimerRef.current !== null) clearTimeout(liveTimerRef.current);
+    clearTimeout(toolRestRef.current);
   }, []);
 
   const emit = useCallback((next: Stroke[]) => {
@@ -148,8 +189,9 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
     }
   }, []);
 
+  // The search runs when the pointer rests, since showing the results holds up the line being drawn.
   const scheduleLiveEmit = useCallback(() => {
-    if (liveTimerRef.current !== null) return;
+    if (liveTimerRef.current !== null) clearTimeout(liveTimerRef.current);
     liveTimerRef.current = window.setTimeout(() => {
       liveTimerRef.current = null;
       if (activeStrokeRef.current) {
@@ -157,7 +199,7 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
       } else if (eraseDragRef.current) {
         emit(eraseDragRef.current.currentStrokes);
       }
-    }, 60);
+    }, REST);
   }, [emit]);
 
   const pushUndo = useCallback((previous: Stroke[]) => {
@@ -188,6 +230,31 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
     if (pointerId !== null && canvas?.hasPointerCapture(pointerId)) canvas.releasePointerCapture(pointerId);
   }, []);
 
+  /** Moves the pencil or eraser to the pointer. A finger covers the spot, so it gets neither. */
+  const moveTool = (event: React.PointerEvent<HTMLCanvasElement>, on = true) => {
+    const tool = toolRef.current;
+    if (!tool) return;
+    // Measured once on the way in and once per stroke: doing it on every move holds up the page.
+    if (event.type === "pointerenter" || !hoverRectRef.current) hoverRectRef.current = event.currentTarget.getBoundingClientRect();
+    const box = gestureRectRef.current ?? hoverRectRef.current;
+    const shown = on && event.pointerType !== "touch";
+    tool.style.opacity = shown ? "1" : "0";
+    if (!shown) return;
+    const pressed = activePointerIdRef.current !== null;
+    const still = stillRef.current;
+    const leaning = pressed && !still ? Math.max(-LEAN.moving, Math.min(LEAN.moving, event.movementX * 1.5)) : 0;
+    const lean = (more: number) => tool.style.setProperty("--lean", `${LEAN.held + (pressed && !still ? LEAN.pressed : 0) + more}deg`);
+    tool.style.transform = `translate(${event.clientX - box.left}px, ${event.clientY - box.top}px)`;
+    lean(leaning);
+    clearTimeout(toolRestRef.current);
+    if (leaning) toolRestRef.current = window.setTimeout(() => lean(0), 90);
+  };
+
+  const smearTo = (point: StrokePoint) => {
+    if (!stillRef.current) smearRef.current.push({ ...point, at: performance.now() });
+    scheduleRedraw();
+  };
+
   const eraseTo = (point: StrokePoint, drag: EraseDrag): boolean => {
     const remaining = eraseSketchStrokes(drag.currentStrokes, drag.lastPoint, point, ERASER_REACH);
     drag.lastPoint = point;
@@ -205,6 +272,8 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
     canvas.setPointerCapture(event.pointerId);
     const rect = canvas.getBoundingClientRect();
     gestureRectRef.current = rect;
+    hoverRectRef.current = rect;
+    moveTool(event);
     const point = pointFromClient(event.clientX, event.clientY, rect);
     const current = strokesRef.current;
     gestureBaseRef.current = current;
@@ -223,6 +292,7 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
   };
 
   const onPointerMove = (event: React.PointerEvent<HTMLCanvasElement>) => {
+    moveTool(event);
     if (activePointerIdRef.current !== event.pointerId) return;
     const rect = gestureRectRef.current;
     if (!rect) return;
@@ -231,12 +301,11 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
       const drag = eraseDragRef.current;
       let changed = false;
       for (const sample of samples) {
-        if (eraseTo(pointFromClient(sample.clientX, sample.clientY, rect), drag)) changed = true;
+        const point = pointFromClient(sample.clientX, sample.clientY, rect);
+        smearTo(point);
+        if (eraseTo(point, drag)) changed = true;
       }
-      if (changed) {
-        scheduleRedraw();
-        scheduleLiveEmit();
-      }
+      if (changed) scheduleLiveEmit();
       return;
     }
     const active = activeStrokeRef.current;
@@ -269,6 +338,7 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
       const final = drag.currentStrokes;
       const initial = drag.initialStrokes;
       resetGesture();
+      moveTool(event);
       if (final === initial) return;
       pushUndo(initial);
       emit(final);
@@ -277,6 +347,7 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
     }
     const active = activeStrokeRef.current;
     resetGesture();
+    moveTool(event);
     if (!active || !base) return;
     pushUndo(base);
     emit([...base, { points: tidyStroke(active.points, true) }]);
@@ -348,6 +419,7 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
         ? tr("Loading…", "加载中…")
         : "";
 
+  const toolClass = "absolute top-0 left-0 h-auto max-w-none origin-bottom -translate-x-1/2 -translate-y-full rotate-(--lean) transition-[rotate] will-change-[rotate] duration-150 ease-out motion-reduce:transition-none";
   const tool = (label: string, icon: React.ReactNode, props: React.ComponentProps<typeof Button>) => (
     <Button variant="ghost" size="icon-sm" aria-label={label} data-tip={label} {...props} className={cn("text-muted-foreground aria-pressed:bg-muted aria-pressed:text-foreground pointer-coarse:size-8 max-sm:size-9", props.className)}>
       {icon}
@@ -361,30 +433,37 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
         <div aria-hidden className="absolute inset-0 bg-center text-foreground/12 [background-image:radial-gradient(currentColor_1px,transparent_1px)]" style={{ backgroundSize: "10% 10%" }} />
         <canvas
           ref={canvasRef}
-          style={{ cursor: eraserActive ? ERASER_CURSOR : "crosshair" }}
           aria-label={tr("Drawing canvas", "手绘画布")}
-          className="relative block size-full touch-none select-none dark:invert"
+          className="relative block size-full cursor-none touch-none rounded-t-lg select-none dark:invert"
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
+          onPointerEnter={moveTool}
+          onPointerLeave={(event) => moveTool(event, activePointerIdRef.current !== null)}
           onPointerUp={finishGesture}
           onPointerCancel={finishGesture}
           onLostPointerCapture={finishGesture}
         />
         <p
           aria-live="polite"
-          className={cn("pointer-events-none absolute inset-x-3 text-center text-caption text-muted-foreground", hasStrokes ? "bottom-2" : "top-1/2 -translate-y-1/2")}
+          className={cn("pointer-events-none absolute inset-x-3 text-center text-caption text-muted-foreground/80", hasStrokes ? "bottom-2" : "top-1/2 -translate-y-1/2")}
         >
-          {note && !hasStrokes && !error && <PencilLineIcon className="mx-auto mb-1 box-content size-6 rounded-sm bg-popover p-1" />}
+          {note && !hasStrokes && !error && <NotebookPenIcon strokeWidth={1.5} className="mx-auto mb-1 box-content size-7 rounded-sm bg-popover p-1 text-muted-foreground/50" />}
           {note && <span className="rounded-sm bg-popover px-1.5 py-0.5 [box-decoration-break:clone]">{note}</span>}
         </p>
+        {/* Reaches past the pad's edge, as a hand would. */}
+        <div ref={toolRef} aria-hidden className="pointer-events-none absolute inset-0 z-10 opacity-0 will-change-transform [--lean:34deg]">
+          {eraserActive
+            ? <EraserTool className={toolClass} style={{ width: `${ERASER_REACH * 200}%`, minWidth: 14 }} />
+            : <PencilTool className={toolClass} style={{ width: 14 }} />}
+        </div>
       </div>
       {/* The tools stand below the canvas, clear of the drawing, and never come or go. */}
       <div className="flex items-center gap-0.5 border-t p-1">
         {tool(tr("Undo", "撤销"), <UndoIcon />, { disabled: !canUndo, onClick: undo })}
         {tool(tr("Redo", "重做"), <RedoIcon />, { disabled: !canRedo, onClick: redo })}
         {tool(tr("Eraser", "橡皮擦"), <EraserIcon />, { disabled: !hasStrokes && !eraserActive, "aria-pressed": eraserActive, onClick: () => setEraserActive((v) => !v) })}
-        {tool(expanded ? tr("Smaller", "缩小") : tr("Larger", "放大"), expanded ? <MinimizeIcon /> : <MaximizeIcon />, { className: "ms-auto max-sm:hidden", onClick: () => setExpanded((v) => !v) })}
-        {tool(tr("Clear", "清空"), <TrashIcon />, { disabled: !hasStrokes, onClick: clear })}
+        {tool(tr("Clear", "清除"), <ClearIcon />, { disabled: !hasStrokes, onClick: clear })}
+        {tool(expanded ? tr("Smaller", "缩小") : tr("Larger", "放大"), expanded ? <MinimizeIcon /> : <MaximizeIcon />, { className: "ms-auto max-sm:hidden", onClick: () => { hoverRectRef.current = null; setExpanded((v) => !v); } })}
         {/* On a phone the pad covers most of the screen. Closing sits well away from clearing. */}
         {tool(tr("Close", "关闭"), <XIcon />, { className: "ms-auto sm:hidden", onClick: onClose })}
       </div>
