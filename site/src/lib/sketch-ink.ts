@@ -1,6 +1,8 @@
 // Sketch ink: turns the raw pointer samples of a freehand stroke into a clean line, and draws it.
 // All lengths are in [0, 1] canvas space.
-import type { StrokePoint } from "sketch-svg-match";
+
+export type StrokePoint = { x: number; y: number };
+export type Stroke = { points: StrokePoint[] };
 
 /** Spacing of the points a stroke is resampled to; the windows below count these steps. */
 const STEP = 0.01;
@@ -281,20 +283,28 @@ const TAPER = 0.05;
  */
 const pressure = ({ x, y }: StrokePoint) => 1 + 0.035 * Math.sin(x * 17 + y * 9 + 1) + 0.025 * Math.sin(y * 23 - x * 13);
 
-/** Draws a stroke as a pencil would: barely heavier here and lighter there, and slightly finer at its ends. */
-export function paintStroke(ctx: CanvasRenderingContext2D, points: readonly StrokePoint[], size: number, width: number) {
+/**
+ * Adds a stroke to a path as a pencil would draw it: barely heavier here and lighter there, and
+ * slightly finer at its ends. A piece of a longer stroke is finer only at the ends it has.
+ */
+export function strokeOutline(ctx: Pick<CanvasPath, "moveTo" | "lineTo" | "arc" | "closePath">, points: readonly StrokePoint[], size: number, width: number, ends = { start: true, end: true }) {
+  if (points.length === 1) {
+    const x = points[0].x * size, y = points[0].y * size;
+    ctx.moveTo(x + width / 2, y);
+    ctx.arc(x, y, width / 2, 0, Math.PI * 2);
+  }
+  if (points.length < 2) return;
   const path = followStroke(points, 0.012);
   const loop = distance(path[0], path[path.length - 1]) < 1e-6;
   const along = [0];
   for (let i = 1; i < path.length; i++) along.push(along[i - 1] + distance(path[i - 1], path[i]));
   const total = along[along.length - 1];
   const radius = path.map((p, i) => {
-    const end = loop ? 1 : Math.min(1, Math.min(along[i], total - along[i]) / TAPER);
+    const end = loop ? 1 : Math.min(1, (ends.start ? along[i] : 1) / TAPER, (ends.end ? total - along[i] : 1) / TAPER);
     return (width / 2) * pressure(p) * (0.84 + 0.16 * end * (2 - end));
   });
   // One path, filled once: a disc at each point and the band between it and the next. All of them
   // wind the same way, so where they overlap they add up and never cut a hole.
-  ctx.beginPath();
   for (let i = 0; i < path.length; i++) {
     const x = path[i].x * size, y = path[i].y * size, r = radius[i];
     ctx.moveTo(x + r, y);
@@ -309,34 +319,82 @@ export function paintStroke(ctx: CanvasRenderingContext2D, points: readonly Stro
     ctx.lineTo(px - nx * q, py - ny * q);
     ctx.closePath();
   }
-  ctx.fill();
 }
 
-let grain: HTMLCanvasElement | null = null;
-/** Lets a little of the paper show through what has been drawn, as pencil does. */
-export function paintGrain(ctx: CanvasRenderingContext2D, size: number) {
-  if (!grain) {
-    grain = document.createElement("canvas");
-    grain.width = grain.height = 160;
-    const g = grain.getContext("2d");
-    if (!g) return;
-    const image = g.createImageData(160, 160);
+/** The canvas is inverted in the dark theme, so the ink follows the theme without a redraw. */
+const INK = [17, 17, 17] as const;
+let paper: HTMLCanvasElement | null = null;
+/**
+ * The ink: a colour with a little of the paper showing through, as pencil has. It is a fill like any
+ * other, so it costs the same however large the canvas is.
+ */
+export function pencilInk(ctx: CanvasRenderingContext2D): CanvasPattern | string {
+  const plain = `rgb(${INK.join(" ")})`;
+  if (!paper) {
+    paper = document.createElement("canvas");
+    paper.width = paper.height = 160;
+    const on = paper.getContext("2d");
+    if (!on) return plain;
+    const image = on.createImageData(160, 160);
     // A fixed sequence, so the paper is the same on every visit.
     let seed = 7;
-    for (let i = 3; i < image.data.length; i += 4) {
+    for (let i = 0; i < image.data.length; i += 4) {
       seed = (seed * 16807) % 2147483647;
       const n = seed / 2147483647;
-      image.data[i] = n > 0.8 ? (n - 0.8) * 160 : 0;
+      image.data.set([...INK, n > 0.8 ? 255 - (n - 0.8) * 160 : 255], i);
     }
-    g.putImageData(image, 0, 0);
+    on.putImageData(image, 0, 0);
   }
-  const pattern = ctx.createPattern(grain, "repeat");
-  if (!pattern) return;
+  const pattern = ctx.createPattern(paper, "repeat");
   // Drawn at twice the size, the specks are soft and about a pixel wide on screen.
-  pattern.setTransform(new DOMMatrix().scale(2));
-  ctx.save();
-  ctx.globalCompositeOperation = "destination-out";
-  ctx.fillStyle = pattern;
-  ctx.fillRect(0, 0, size, size);
-  ctx.restore();
+  pattern?.setTransform(new DOMMatrix().scale(2));
+  return pattern ?? plain;
+}
+
+/** Points of a stroke under the pencil that are still being redrawn, and how many are kept back when the rest settle. */
+const LIVE_MOST = 180;
+const LIVE_KEPT = 70;
+/** How far smoothing reaches: this many points at the start of a cut are only there to lead into it. */
+const LEAD = 30;
+
+/**
+ * A stroke while it is drawn. Smoothing changes only the last stretch, so all before it is handed
+ * out once as settled, and each frame has the same little to do however long the stroke gets.
+ */
+export class LiveStroke {
+  /** Every sample so far. */
+  readonly raw: StrokePoint[] = [];
+  private from = 0;
+  private lead = 0;
+  add(point: StrokePoint) { this.raw.push(point); }
+  /** Hands the whole stroke out again, for a canvas that has lost it. */
+  restart() { this.from = this.lead = 0; }
+  /** Whether nothing has settled yet, so the tail still has the stroke's own start. */
+  get whole() { return this.from === 0; }
+  /** The stretch that settled since the last call, if any, and the tail to draw afresh; they share a point. */
+  next(): { settled: StrokePoint[] | null; first: boolean; tail: StrokePoint[] } {
+    const first = this.whole;
+    const points = tidyStroke(this.from ? this.raw.slice(this.from) : this.raw, false);
+    const lead = this.lead;
+    if (points.length - lead <= LIVE_MOST) return { settled: null, first, tail: points.slice(lead) };
+    const cut = points.length - LIVE_KEPT;
+    const settled = points.slice(lead, cut + 1), tail = points.slice(cut);
+    // The next tail starts LEAD points ahead of the cut, from the sample there.
+    const at = nearestAlong(this.raw, this.from, (cut + 2 - LEAD) * STEP);
+    this.from = at.index;
+    this.lead = Math.max(0, Math.round(LEAD + (at.past / STEP)) - 2);
+    return { settled, first, tail };
+  }
+}
+
+/** The last sample no more than `length` along the stroke from sample `from`, and how far short of it that is. */
+function nearestAlong(raw: readonly StrokePoint[], from: number, length: number): { index: number; past: number } {
+  let index = from, walked = 0;
+  while (index + 1 < raw.length) {
+    const more = distance(raw[index], raw[index + 1]);
+    if (walked + more > length) break;
+    walked += more;
+    index++;
+  }
+  return { index, past: length - walked };
 }

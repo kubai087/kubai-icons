@@ -3,10 +3,12 @@
 // point by point (site/src/lib/sketch-shape.ts).
 import { flatten } from '../styles/line/ends.mjs';
 
-/** Units per side of the 24 grid, so a coordinate fits in a byte or so of JSON. */
-export const STROKE_GRID = 240;
+/** Steps along each side of an icon: finer than anyone draws, and few enough that a number packs into one character. */
+export const STROKE_GRID = 90;
 const STEP = 0.25;
 const TOLERANCE = 0.12;
+/** How far past the canvas a part may reach and still count, rather than be cut off there. */
+const EDGE = 0.5;
 
 const multiply = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
 function matrixOf(tf) {
@@ -64,11 +66,12 @@ const nearEdge = (polys, x, y) => polys.some((p) => p.some(([ax, ay], i) => {
  * The visible part of each layer's lines as flat lists of x, y, x, y … on STROKE_GRID. A layer that
  * `hides` covers what lies inside it of the layers before; one with `within` shows only inside those.
  */
-function visible(layers, side) {
+function visible(layers, side, top = 0) {
   const out = [];
   layers.forEach((layer, i) => {
     const covers = layers.slice(i + 1).filter((l) => l.hides);
-    const seen = ([x, y]) => !covers.some((l) => inside(l.polys, x, y)) && layer.within.every((polys) => inside(polys, x, y) || nearEdge(polys, x, y));
+    const onCanvas = ([x, y]) => x >= -EDGE && x <= side + EDGE && y >= top - EDGE && y <= top + side + EDGE;
+    const seen = ([x, y]) => onCanvas([x, y]) && !covers.some((l) => inside(l.polys, x, y) && l.within.every((polys) => inside(polys, x, y))) && layer.within.every((polys) => inside(polys, x, y) || nearEdge(polys, x, y));
     for (const poly of layer.polys) {
       let run = [];
       const push = () => { if (run.length > 1) out.push(run); run = []; };
@@ -77,7 +80,9 @@ function visible(layers, side) {
     }
   });
   const scale = STROKE_GRID / side;
-  return out.map((run) => simplify(run, (TOLERANCE * side) / 24).flatMap(([x, y]) => [Math.round(x * scale), Math.round(y * scale)]));
+  const step = (v) => Math.max(0, Math.min(STROKE_GRID, Math.round(v * scale)));
+  return out.map((run) => simplify(run, (TOLERANCE * side) / 24).map(([x, y]) => [step(x), step(y - top)])
+    .filter(([x, y], i, all) => !i || x !== all[i - 1][0] || y !== all[i - 1][1]).flat());
 }
 
 /** The strokes of a line icon. */
@@ -100,19 +105,35 @@ function outlineOf(tag, a) {
   return null;
 }
 
-/** The outlines of an icon made of filled shapes, from its still markup drawn on a grid of `side`. */
-export function shapeStrokes(markup, side) {
-  const layers = [], seen = new Set(), stack = [];
-  let matrix = [1, 0, 0, 1, 0, 0], faint = false, skip = 0;
+/** The outlines each clip path in the markup lets show, by its id. */
+function clipsOf(markup) {
+  const clips = new Map();
+  for (const [, head, body] of markup.matchAll(/<clipPath([^>]*)>([\s\S]*?)<\/clipPath>/g)) {
+    const polys = [...body.matchAll(/<([a-zA-Z]+)([^>]*?)\/?>/g)].flatMap(([, tag, text]) => { const a = attributes(text), d = outlineOf(tag, a); return d ? polylines(d, matrixOf(a.transform)) : []; });
+    if (polys.length) clips.set(attributes(head).id, polys);
+  }
+  return clips;
+}
+
+/** The outlines of an icon made of filled shapes, from its still markup drawn on a grid of `side` that starts at `top`. */
+export function shapeStrokes(markup, side, top = 0) {
+  const layers = [], seen = new Set(), stack = [], clips = clipsOf(markup);
+  let matrix = [1, 0, 0, 1, 0, 0], faint = false, within = [], skip = 0;
+  // A clip is drawn in the space of the element it is set on.
+  const clipped = (a, at) => {
+    const polys = clips.get(/#([^)"']+)/.exec(a['clip-path'] ?? '')?.[1]);
+    return polys ? [...within, polys.map((p) => p.map(([x, y]) => [at[0] * x + at[2] * y + at[4], at[1] * x + at[3] * y + at[5]]))] : within;
+  };
   for (const [, close, tag, text, single] of markup.matchAll(/<(\/?)([a-zA-Z]+)([^>]*?)(\/?)>/g)) {
     if (UNSEEN.has(tag)) { if (close) skip--; else if (!single) skip++; continue; }
     if (skip) continue;
     if (tag === 'g') {
-      if (close) ({ matrix, faint } = stack.pop());
+      if (close) ({ matrix, faint, within } = stack.pop());
       else if (!single) {
         const a = attributes(text);
-        stack.push({ matrix, faint });
+        stack.push({ matrix, faint, within });
         matrix = multiply(matrix, matrixOf(a.transform));
+        within = clipped(a, matrix);
         faint ||= Number(a.opacity ?? 1) < 0.5;
       }
       continue;
@@ -122,10 +143,12 @@ export function shapeStrokes(markup, side) {
     const at = multiply(matrix, matrixOf(a.transform)), key = d + at;
     if (seen.has(key)) continue;  // a shape and its rim are one outline
     seen.add(key);
-    layers.push({ polys: polylines(d, at), hides: a.fill !== 'none', within: [] });
+    layers.push({ polys: polylines(d, at), hides: a.fill !== 'none', within: clipped(a, at) });
   }
-  return visible(layers, side);
+  return visible(layers, side, top);
 }
 
-/** The strokes as a drawing, which the matcher's index is made from. */
-export const strokesSVG = (strokes) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${STROKE_GRID} ${STROKE_GRID}" width="24" height="24" fill="none"><path d="${strokes.map((s) => s.reduce((d, v, i) => d + (i % 2 ? ' ' : i ? 'L' : 'M') + v, '')).join('')}" fill="none" stroke="#000" stroke-width="${STROKE_GRID / 12}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// One character a number: printable ASCII without the space, the quote and the backslash.
+const CHARS = Array.from({ length: 92 }, (_, i) => String.fromCharCode(35 + i)).filter((c) => c !== '\\');
+/** Strokes as text for the site (unpackStrokes in site/src/lib/sketch-engine.ts): the steps from point to point, counted round the grid. */
+export const packStrokes = (strokes) => strokes.map((flat) => flat.map((v, i) => CHARS[(v - (flat[i - 2] ?? 0) + CHARS.length) % CHARS.length]).join('')).join(' ');

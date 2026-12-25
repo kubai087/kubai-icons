@@ -2,12 +2,11 @@
 // A freehand canvas that finds icons by shape. Strokes are stored in normalized [0, 1]
 // canvas coordinates, so resizing the pad keeps a drawing intact.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { Stroke, StrokePoint } from "sketch-svg-match";
 import { Segmented } from "@/components/kit/segmented";
 import { ClearIcon, EraserIcon, MaximizeIcon, MinimizeIcon, NotebookPenIcon, PencilIcon, RedoIcon, UndoIcon, XIcon } from "@/components/kit/ui-icons";
 import { Button } from "@/components/ui/button";
 import { eraseSketchStrokes } from "@/lib/sketch";
-import { paintGrain, paintStroke, tidyStroke } from "@/lib/sketch-ink";
+import { LiveStroke, pencilInk, strokeOutline, tidyStroke, type Stroke, type StrokePoint } from "@/lib/sketch-ink";
 import { cn } from "@/lib/utils";
 import { useTr } from "@/lib/use-locale";
 import { EraserTool, PencilTool } from "./sketch-tools";
@@ -16,8 +15,8 @@ const COMPACT_SIZE = 180;
 const EXPANDED_SIZE = 280;
 /** The largest it gets on a phone, where it is as wide as the search box. */
 const PHONE_SIZE = 384;
-/** The canvas is inverted in the dark theme, so the ink follows the theme without a redraw. */
-const INK = "#111";
+/** The page width from which the pad is no longer that of a phone (Tailwind's sm). */
+const PHONE_BELOW = 640;
 const INK_WIDTH = 0.022;
 /** How far from the pointer the eraser reaches: half the width of the one drawn there. */
 const ERASER_REACH = 0.04;
@@ -26,6 +25,18 @@ const LEAN = { held: 34, pressed: 13, moving: 12 };
 /** How long the pointer rests in the middle of a stroke before the search runs, in ms. */
 const REST = 160;
 const MIN_POINT_DISTANCE = 0.004;
+
+/** A finished stroke never changes, so its outline is worked out once for the size it is drawn at. */
+const outlines = new WeakMap<Stroke, { size: number; path: Path2D }>();
+function outlineOf(stroke: Stroke, size: number, width: number): Path2D {
+  let outline = outlines.get(stroke);
+  if (outline?.size !== size) {
+    outline = { size, path: new Path2D() };
+    strokeOutline(outline.path, stroke.points, size, width);
+    outlines.set(stroke, outline);
+  }
+  return outline.path;
+}
 
 type EraseDrag = { initialStrokes: Stroke[]; currentStrokes: Stroke[]; lastPoint: StrokePoint };
 
@@ -47,14 +58,18 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
   const onChangeRef = useRef(onChange);
   const lastEmittedRef = useRef<Stroke[] | null>(null);
   const historyRef = useRef(history);
-  const activeStrokeRef = useRef<{ points: StrokePoint[] } | null>(null);
+  const activeStrokeRef = useRef<LiveStroke | null>(null);
   const activePointerIdRef = useRef<number | null>(null);
   const eraseDragRef = useRef<EraseDrag | null>(null);
   const gestureBaseRef = useRef<Stroke[] | null>(null);
   const gestureRectRef = useRef<DOMRect | null>(null);
   const liveTimerRef = useRef<number | null>(null);
   const redrawRafRef = useRef<number | undefined>(undefined);
-  const layerRef = useRef<{ canvas: HTMLCanvasElement; strokes: Stroke[] | null } | null>(null);
+  /** The canvas of the finished strokes, under the one the pointer draws on. */
+  const liveRef = useRef<HTMLCanvasElement>(null);
+  /** The strokes on the lower canvas, and the part of the upper one that has ink on it, in its pixels. */
+  const paintedRef = useRef<Stroke[] | null>(null);
+  const wetRef = useRef<{ x: number; y: number; w: number; h: number } | null>(null);
   const hoverRectRef = useRef<DOMRect | null>(null);
   const toolRef = useRef<HTMLDivElement>(null);
   const stillRef = useRef(false);
@@ -92,48 +107,52 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
       cancelAnimationFrame(redrawRafRef.current);
       redrawRafRef.current = undefined;
     }
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const canvas = canvasRef.current, live = liveRef.current;
+    const ctx = canvas?.getContext("2d"), top = live?.getContext("2d");
+    if (!canvas || !live || !ctx || !top) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    // Always as sharp as the largest pad needs, so changing the size only scales the picture.
-    const pixelSize = Math.round(PHONE_SIZE * dpr);
-    if (canvas.width !== pixelSize || canvas.height !== pixelSize) {
-      canvas.width = pixelSize;
-      canvas.height = pixelSize;
-    }
-    ctx.save();
-    ctx.clearRect(0, 0, pixelSize, pixelSize);
-
+    // As sharp as the pad gets at its largest, so changing its size only scales the picture.
+    const pixelSize = Math.round((window.innerWidth < PHONE_BELOW ? PHONE_SIZE : EXPANDED_SIZE) * Math.min(window.devicePixelRatio || 1, 2));
+    const width = INK_WIDTH * pixelSize;
     const active = activeStrokeRef.current;
     const done = active ? (gestureBaseRef.current ?? []) : eraseDragRef.current ? eraseDragRef.current.currentStrokes : strokesRef.current;
-    const width = INK_WIDTH * pixelSize;
-    const paint = (on: CanvasRenderingContext2D, all: readonly Stroke[]) => {
-      on.fillStyle = INK;
-      for (const { points } of all) {
-        if (points.length > 1) paintStroke(on, points, pixelSize, width);
-        else if (points.length) {
-          on.beginPath();
-          on.arc(points[0].x * pixelSize, points[0].y * pixelSize, width / 2, 0, Math.PI * 2);
-          on.fill();
-        }
-      }
-      if (all.length) paintGrain(on, pixelSize);
-    };
-
-    if (active) paint(ctx, [{ points: tidyStroke(active.points, false) }]);
-    // The strokes already drawn are kept as a picture, so each frame draws only the one under the pencil.
-    const layer = (layerRef.current ??= { canvas: document.createElement("canvas"), strokes: null });
-    if (layer.strokes !== done || layer.canvas.width !== pixelSize) {
-      layer.canvas.width = layer.canvas.height = pixelSize;
-      const on = layer.canvas.getContext("2d");
-      if (on) paint(on, done);
-      layer.strokes = done;
+    if (canvas.width !== pixelSize) {
+      canvas.width = canvas.height = live.width = live.height = pixelSize;
+      paintedRef.current = null;
+      active?.restart();
+      wetRef.current = null;
     }
-    if (done.length) ctx.drawImage(layer.canvas, 0, 0);
-    ctx.restore();
+
+    // Finished strokes stay on the canvas; each keeps its outline, so erasing redraws only those it cuts.
+    if (paintedRef.current !== done) {
+      ctx.clearRect(0, 0, pixelSize, pixelSize);
+      ctx.fillStyle = pencilInk(ctx);
+      for (const stroke of done) ctx.fill(outlineOf(stroke, pixelSize, width));
+      paintedRef.current = done;
+    }
+
+    // The stroke under the pencil: what has settled joins the canvas, and the canvas above holds the
+    // rest, the only part cleared and drawn again each frame.
+    const wet = wetRef.current;
+    if (wet) top.clearRect(wet.x, wet.y, wet.w, wet.h);
+    wetRef.current = null;
+    if (!active) return;
+    const { settled, first, tail } = active.next();
+    if (settled) {
+      const path = new Path2D();
+      strokeOutline(path, settled, pixelSize, width, { start: first, end: false });
+      ctx.fillStyle = pencilInk(ctx);
+      ctx.fill(path);
+    }
+    const path = new Path2D();
+    strokeOutline(path, tail, pixelSize, width, { start: active.whole, end: true });
+    top.fillStyle = pencilInk(top);
+    top.fill(path);
+    let x0 = 1, y0 = 1, x1 = 0, y1 = 0;
+    for (const p of tail) { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); }
+    // A curve may swing out past its points a little.
+    const room = width * 2;
+    wetRef.current = { x: x0 * pixelSize - room, y: y0 * pixelSize - room, w: (x1 - x0) * pixelSize + 2 * room, h: (y1 - y0) * pixelSize + 2 * room };
   }, []);
 
   const scheduleRedraw = useCallback(() => {
@@ -151,6 +170,12 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
   useLayoutEffect(() => {
     redrawCanvas();
   }, [redrawCanvas, strokes]);
+
+  // The canvas is as large as the pad can get, which differs between a phone and a wider page.
+  useEffect(() => {
+    window.addEventListener("resize", scheduleRedraw);
+    return () => window.removeEventListener("resize", scheduleRedraw);
+  }, [scheduleRedraw]);
 
   useEffect(() => () => {
     if (redrawRafRef.current !== undefined) cancelAnimationFrame(redrawRafRef.current);
@@ -177,7 +202,7 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
     liveTimerRef.current = window.setTimeout(() => {
       liveTimerRef.current = null;
       if (activeStrokeRef.current) {
-        emit([...(gestureBaseRef.current ?? []), { points: tidyStroke(activeStrokeRef.current.points, false) }]);
+        emit([...(gestureBaseRef.current ?? []), { points: tidyStroke(activeStrokeRef.current.raw, false) }]);
       } else if (eraseDragRef.current) {
         emit(eraseDragRef.current.currentStrokes);
       }
@@ -208,7 +233,7 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
     gestureBaseRef.current = null;
     gestureRectRef.current = null;
     setIsDrawing(false);
-    const canvas = canvasRef.current;
+    const canvas = liveRef.current;
     if (pointerId !== null && canvas?.hasPointerCapture(pointerId)) canvas.releasePointerCapture(pointerId);
   }, []);
 
@@ -242,7 +267,7 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
 
   const onPointerDown = (event: React.PointerEvent<HTMLCanvasElement>) => {
     if (activePointerIdRef.current !== null || (event.button !== 0 && event.pointerType === "mouse")) return;
-    const canvas = canvasRef.current;
+    const canvas = liveRef.current;
     if (!canvas) return;
     event.preventDefault();
     activePointerIdRef.current = event.pointerId;
@@ -263,7 +288,9 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
       }
       return;
     }
-    activeStrokeRef.current = { points: [point] };
+    const stroke = new LiveStroke();
+    stroke.add(point);
+    activeStrokeRef.current = stroke;
     setIsDrawing(true);
     scheduleRedraw();
   };
@@ -292,9 +319,9 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
     let added = false;
     for (const sample of samples) {
       const pt = pointFromClient(sample.clientX, sample.clientY, rect);
-      const last = active.points[active.points.length - 1];
+      const last = active.raw[active.raw.length - 1];
       if (!last || Math.hypot(pt.x - last.x, pt.y - last.y) >= MIN_POINT_DISTANCE) {
-        active.points.push(pt);
+        active.add(pt);
         added = true;
       }
     }
@@ -331,7 +358,7 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
     moveTool(event);
     if (!active || !base) return;
     pushUndo(base);
-    emit([...base, { points: tidyStroke(active.points, true) }]);
+    emit([...base, { points: tidyStroke(active.raw, true) }]);
     redrawCanvas();
   };
 
@@ -412,8 +439,9 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
       <div className="relative aspect-square w-full">
         {/* The dots lie centred, so they mark the middle of the icon. */}
         <div aria-hidden className="absolute inset-0 bg-center text-foreground/12 [background-image:radial-gradient(currentColor_1px,transparent_1px)]" style={{ backgroundSize: "10% 10%" }} />
+        <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute inset-0 size-full rounded-t-lg dark:invert" />
         <canvas
-          ref={canvasRef}
+          ref={liveRef}
           aria-label={tr("Drawing canvas", "手绘画布")}
           className="relative block size-full cursor-none touch-none rounded-t-lg select-none dark:invert"
           onPointerDown={onPointerDown}

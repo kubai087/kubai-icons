@@ -26,11 +26,11 @@ import { LINE_STROKE, LINE_STROKES, LINE_VARIANTS } from "@/lib/line";
 import { loadIcon, loadIndex, loadKeywords, loadKeywordsLater, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
 import { track } from "@/lib/analytics";
 import { markFeatureSeen, markIconSeen, markNewSetSeen, useFeatureSeen, useNewSetSeen } from "@/lib/seen-new";
-import { decodeSketchQuery, encodeSketchStrokes, loadSketchIndex, matchSketch, peekSketchIndex, type SketchSet } from "@/lib/sketch";
+import { decodeSketchQuery, encodeSketchStrokes, loadSketch, searchSketch } from "@/lib/sketch";
+import type { Stroke } from "@/lib/sketch-ink";
 import { agentPrompt, asset, requestUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
-import type { Stroke } from "sketch-svg-match";
 import { IconGrid, IconGridWait } from "./icon-grid";
 import { IconDialog } from "./icon-dialog";
 import { SketchPad } from "./sketch-pad";
@@ -73,6 +73,23 @@ function iconsFor(all: Searchable[], query: string, cat: string, sets: BrowserSe
   return searchObjects(all, query, cat);
 }
 
+/** Those of `scope` that look like the drawing, best first. When there is a text query too, its order counts as much. */
+async function findSketched(style: IconStyle, strokes: Stroke[], scope: Searchable[], all: Searchable[], queried: boolean): Promise<Searchable[]> {
+  if (!scope.length) return [];
+  const rank = new Map(scope.map((m, i) => [m.name, i]));
+  const bases = all.reduce((n, m) => n + (m.base ? 0 : 1), 0);
+  const matches = await searchSketch(style, strokes, {
+    ids: scope.length < bases ? scope.map((m) => m.name) : undefined,
+    limit: queried ? 500 : 150,
+    min: queried ? 0 : 0.5,
+  });
+  const scored = matches.flatMap(({ id, score }) => {
+    const at = rank.get(id);
+    return at === undefined ? [] : [{ item: scope[at], score: queried ? (1 - at / scope.length + score) / 2 : score }];
+  });
+  return scored.sort((a, b) => b.score - a.score).map((s) => s.item);
+}
+
 /**
  * `fresh`: the styles with new icons, so the New category has its place before the icons load.
  * `sets`: each style's icon sets, on the English and Chinese pages, which open in place.
@@ -97,7 +114,8 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   const sketchBox = useRef<HTMLDivElement>(null);
   const sketchButton = useRef<HTMLButtonElement>(null);
   const [strokes, setStrokes] = useState<Stroke[]>([]);
-  const [sketchIndex, setSketchIndex] = useState<{ style: IconStyle; sets: SketchSet[] } | null>(null);
+  /** What the drawing found, and in which style. */
+  const [found, setFound] = useState<{ style: IconStyle; items: Searchable[] } | null>(null);
   const [sketchLoading, setSketchLoading] = useState(false);
   const [sketchError, setSketchError] = useState(false);
   const [open, setOpen] = useState<IconMeta | null>(null);
@@ -157,20 +175,9 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
     }
     let live = true;
     setSketchError(false);
-    const cached = peekSketchIndex(styleKey);
-    if (cached) {
-      setSketchIndex({ style: styleKey, sets: cached });
-      setSketchLoading(false);
-      return;
-    }
     setSketchLoading(true);
-    setSketchIndex(null);
-    loadSketchIndex(styleKey).then(
-      (ix) => {
-        if (!live) return;
-        setSketchIndex({ style: styleKey, sets: ix });
-        setSketchLoading(false);
-      },
+    loadSketch(styleKey).then(
+      () => { if (live) setSketchLoading(false); },
       () => {
         if (!live) return;
         setSketchLoading(false);
@@ -192,24 +199,34 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
     if (target === styleKey) return;
     if (!index) { setStyleKey(target); return; }
     let live = true;
-    const show = () => { if (live) startTransition(() => setStyleKey(target)); };
+    // What the drawing finds in the new style, shown along with it.
+    let hits: Searchable[] | null = null;
+    const show = () => {
+      if (!live) return;
+      startTransition(() => {
+        if (hits) setFound({ style: target, items: hits });
+        setStyleKey(target);
+      });
+    };
     const timer = setTimeout(show, 800);
     // The icons the new list puts where tiles are on screen now.
     const box = gridBox.current, h = window.innerHeight;
     const shown = box ? [...box.querySelectorAll<HTMLElement>("[data-index]")].filter((el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < h; }).map((el) => Number(el.dataset.index)) : [];
     const from = shown.length ? Math.min(...shown) : 0, to = shown.length ? Math.max(...shown) + 1 : 48;
     const next = prepare(listOf(index, target), keywords ?? {}, locale);
-    const all = iconsFor(next, query, cat, sets?.[target] ?? []);
-    const metas = all.slice(from, to) as IconMeta[];
+    const texts = iconsFor(next, query, cat, sets?.[target] ?? []);
+    const drawn = strokes.length ? findSketched(target, strokes, texts, next, Boolean(query.trim())).then((items) => { hits = items; return items; }, () => texts) : Promise.resolve(texts);
     const cols = box ? Math.max(4, Math.floor((box.clientWidth + 10) / (tile + 10))) : 8;
     const look = colorFor(prefs, target);
-    const mixed = look === MIXED ? mixedColors(all.map((m) => m.name), cols) : null;
-    Promise.all(metas.map((m) => loadIcon(m)))
-      .then(() => target === "line" ? undefined : Promise.all(metas.map((m, k) => {
-        const icon = peekIcon(m.name, m.style);
-        return icon ? warmIcon(icon, { color: mixed ? mixed[from + k] : look, variant: prefs.variant }, prefs.size) : undefined;
-      })))
-      .then(show, show);
+    drawn.then((all) => {
+      const metas = all.slice(from, to) as IconMeta[];
+      const mixed = look === MIXED ? mixedColors(all.map((m) => m.name), cols) : null;
+      return Promise.all(metas.map((m) => loadIcon(m)))
+        .then(() => target === "line" ? undefined : Promise.all(metas.map((m, k) => {
+          const icon = peekIcon(m.name, m.style);
+          return icon ? warmIcon(icon, { color: mixed ? mixed[from + k] : look, variant: prefs.variant }, prefs.size) : undefined;
+        })));
+    }).then(show, show);
     return () => { live = false; clearTimeout(timer); };
     // Only a new pick starts this; the rest is read as it is at that moment.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -243,38 +260,28 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   useEffect(() => { if (newSet && cat === NEW_CAT) markNewSetSeen(newSet); }, [cat, newSet]);
   useEffect(() => { if (open?.new) markIconSeen(open.name); }, [open]);
   const textResults = useMemo(() => iconsFor(list, query, cat, styleSets), [list, query, cat, styleSets]);
-  const sketchMatch = useMemo(() => {
-    if (!sketchActive || !sketchIndex || sketchIndex.style !== styleKey) return null;
-    const hasText = Boolean(query.trim());
-    const scope = hasText ? textResults : iconsFor(list, "", cat, styleSets);
-    if (!scope.length) return { items: [] as Searchable[] };
-    const allowed = new Map(scope.map((m) => [m.name, m]));
-    const { matches } = matchSketch(sketchIndex.sets, strokes, {
-      filterIds: new Set(allowed.keys()),
-      minScore: hasText ? 0.2 : 0.3,
-      limit: hasText ? 500 : 150,
-    });
-    if (!hasText) {
-      const items: Searchable[] = [];
-      for (const m of matches) {
-        const item = allowed.get(m.id);
-        if (!item) continue;
-        items.push(item);
-      }
-      return { items };
-    }
-    const rank = new Map(textResults.map((m, i) => [m.name, i]));
-    const scored = matches.flatMap((m) => {
-      const item = allowed.get(m.id);
-      if (!item) return [];
-      const index = rank.get(m.id) ?? 0;
-      const textScore = textResults.length > 1 ? 1 - index / textResults.length : 1;
-      return [{ item, sketch: m.score, combined: (textScore + m.score) / 2 }];
-    });
-    scored.sort((a, b) => b.combined - a.combined || b.sketch - a.sketch || a.item.name.localeCompare(b.item.name));
-    return { items: scored.map((s) => s.item) };
-  }, [sketchActive, sketchIndex, styleKey, strokes, textResults, list, query, cat, styleSets]);
-  const shown = sketchMatch ? sketchMatch.items : textResults;
+  // A new drawing is sent off before the page renders for it, so the results are often there right after.
+  const early = useRef<{ strokes: Stroke[]; scope: Searchable[]; items: Promise<Searchable[]> } | null>(null);
+  const draw = (next: Stroke[]) => {
+    const items = next.length && index ? findSketched(styleKey, next, textResults, list, Boolean(query.trim())) : null;
+    items?.catch(() => { /* handled where it is used */ });
+    early.current = items && { strokes: next, scope: textResults, items };
+    setStrokes(next);
+  };
+  // The search runs in a worker, and the last results stay until the new ones are there. Showing them
+  // gives way to the pointer, so a stroke begun meanwhile is drawn without a hitch.
+  useEffect(() => {
+    if (!sketchActive) { setFound(null); return; }
+    if (!index) return;
+    let live = true;
+    const search = early.current?.strokes === strokes && early.current.scope === textResults ? early.current.items : findSketched(styleKey, strokes, textResults, list, Boolean(query.trim()));
+    search.then(
+      (items) => { if (live) startTransition(() => setFound({ style: styleKey, items })); },
+      () => { /* the pad says so; see above */ },
+    );
+    return () => { live = false; };
+  }, [sketchActive, index, styleKey, strokes, textResults, list, query]);
+  const shown = sketchActive && found?.style === styleKey ? found.items : textResults;
   // Closing the pad keeps the drawing, so the controls beneath it can be used on the results.
   const sketchSeen = useFeatureSeen("sketch");
   const toggleSketch = () => { markFeatureSeen("sketch"); setSketchOpen((v) => !v); };
@@ -427,6 +434,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
               aria-label={tr("Draw to search", "手绘搜索")}
               data-tip={tr("Draw to search", "手绘搜索")}
               onClick={toggleSketch}
+              onPointerEnter={() => { loadSketch(styleKey).catch(() => { /* the pad says so once it is open */ }); }}
               className={cn("absolute top-1/2 end-2 grid size-8 -translate-y-1/2 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground", sketchActive && "text-brand hover:text-brand aria-expanded:text-brand")}
             >
               <SketchSearchIcon className="size-[18px]" />
@@ -437,7 +445,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
             <div ref={sketchBox} className={cn("absolute top-full end-0 z-10 mt-2 rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 max-sm:w-full max-sm:max-w-[min(24rem,60svh)]", !sketchOpen && "hidden")}>
               <SketchPad
                 strokes={strokes}
-                onChange={setStrokes}
+                onChange={draw}
                 onClose={() => setSketchOpen(false)}
                 loading={sketchLoading}
                 error={sketchError}

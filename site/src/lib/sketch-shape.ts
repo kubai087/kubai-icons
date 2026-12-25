@@ -1,6 +1,6 @@
-// Compares a drawing with an icon stroke by stroke. The prebuilt index knows only roughly where an
-// icon has ink and which way it runs, which finds the right neighbourhood; this puts it in order.
-import type { Stroke } from "sketch-svg-match";
+// Compares a drawing with an icon stroke by stroke. Both become points along their ink; two shapes
+// are alike when each point of one has a point of the other near it that runs the same way.
+import type { Stroke } from "./sketch-ink";
 
 /** Points along the ink, evenly spaced: x, y and the direction there (cos 2a, sin 2a), four numbers each. */
 export type ShapePoints = Float32Array;
@@ -17,7 +17,8 @@ const STEPS = 256;
  */
 const EVEN = 0.7;
 const STRETCH = 1.5;
-const NEAR = Float32Array.from({ length: STEPS + 1 }, (_, i) => Math.exp((-i / STEPS) * 4));
+/** How much a point counts by its squared distance, halved here so that two directions can add to it. */
+const NEAR = Float32Array.from({ length: STEPS + 1 }, (_, i) => Math.exp((-i / STEPS) * 4) / 2);
 
 type Line = readonly (readonly [number, number])[];
 
@@ -35,9 +36,12 @@ export function shapePoints(lines: readonly Line[]): ShapePoints {
   const out: number[] = [];
   for (const raw of lines) {
     const line = raw.map(([x, y]) => [(x - cx) * sx, (y - cy) * sy] as const);
-    if (line.length === 1) out.push(line[0][0], line[0][1], 0, 0);
     let total = 0;
     for (let i = 1; i < line.length; i++) total += Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]);
+    if (!total) {
+      if (line.length) out.push(line[0][0], line[0][1], 0, 0);
+      continue;
+    }
     const count = Math.max(1, Math.round(total / SPACING)), gap = total / count;
     let next = gap / 2, walked = 0;
     for (let i = 1; i < line.length; i++) {
@@ -56,32 +60,78 @@ export function shapePoints(lines: readonly Line[]): ShapePoints {
 
 export const strokePoints = (strokes: readonly Stroke[]): ShapePoints => shapePoints(strokes.map((s) => s.points.map((p) => [p.x, p.y] as const)));
 
-/** An icon's strokes as the build writes them: a flat list of x, y, x, y … each. */
-export const iconPoints = (strokes: readonly (readonly number[])[]): ShapePoints =>
-  shapePoints(strokes.map((flat) => Array.from({ length: flat.length / 2 }, (_, i) => [flat[2 * i], flat[2 * i + 1]] as const)));
-
-/** How much of `a` has something of `b` near it that runs the same way, 0 to 1. */
-function covered(a: ShapePoints, b: ShapePoints): number {
-  let sum = 0;
-  for (let i = 0; i < a.length; i += 4) {
-    const x = a[i], y = a[i + 1], c = a[i + 2], s = a[i + 3];
-    let best = 0;
-    for (let j = 0; j < b.length; j += 4) {
-      const dx = x - b[j], dy = y - b[j + 1], d = dx * dx + dy * dy;
-      if (d >= LIMIT) continue;
-      const near = NEAR[((d / LIMIT) * STEPS) | 0];
-      if (near <= best) continue;
-      const v = (near * (1 + c * b[j + 2] + s * b[j + 3])) / 2;
-      if (v > best) best = v;
-    }
-    sum += best;
-  }
-  return sum / (a.length / 4);
-}
-
+let spare = new Float32Array(1024);
 /** 1 for the same shape, near 0 for two with nothing in common. Ink missing from either side counts against it. */
 export function compareShapes(a: ShapePoints, b: ShapePoints): number {
-  if (!a.length || !b.length) return 0;
-  const there = covered(a, b), back = covered(b, a);
-  return (2 * there * back) / (there + back || 1);
+  const n = a.length, m = b.length;
+  if (!n || !m) return 0;
+  // What point i is to point j, j is to i, so one pass finds the best match of both.
+  if (spare.length < m) spare = new Float32Array(m * 2);
+  const back = spare;
+  for (let j = 0; j < m; j += 4) back[j] = 0;
+  let there = 0;
+  for (let i = 0; i < n; i += 4) {
+    const x = a[i], y = a[i + 1], c = a[i + 2], s = a[i + 3];
+    let best = 0;
+    for (let j = 0; j < m; j += 4) {
+      const dx = x - b[j], dy = y - b[j + 1], d = dx * dx + dy * dy;
+      if (d >= LIMIT) continue;
+      const v = NEAR[(d * (STEPS / LIMIT)) | 0] * (1 + c * b[j + 2] + s * b[j + 3]);
+      if (v > best) best = v;
+      if (v > back[j]) back[j] = v;
+    }
+    there += best;
+  }
+  let home = 0;
+  for (let j = 0; j < m; j += 4) home += back[j];
+  there /= n / 4;
+  home /= m / 4;
+  return (2 * there * home) / (there + home || 1);
+}
+
+// ---------- A quick first look ----------
+// The drawing is laid out once as a table: for each place and direction, how well a point there
+// would match. An icon is then judged by looking its points up, without comparing any two points.
+const CELLS = 48;
+const TURNS = 8;
+const HALF = 0.8;
+const cell = (v: number) => Math.max(0, Math.min(CELLS - 1, Math.floor(((v + HALF) / (2 * HALF)) * CELLS)));
+
+/** Where a shape's points fall in the table. */
+export function shapeCells(points: ShapePoints): Uint16Array {
+  const out = new Uint16Array(points.length / 4);
+  for (let i = 0; i < out.length; i++) {
+    const turn = Math.atan2(points[4 * i + 3], points[4 * i + 2]) / (2 * Math.PI);
+    out[i] = (cell(points[4 * i + 1]) * CELLS + cell(points[4 * i])) * TURNS + (Math.floor((turn + 1) * TURNS) % TURNS);
+  }
+  return out;
+}
+
+export function shapeTable(points: ShapePoints): Float32Array {
+  const out = new Float32Array(CELLS * CELLS * TURNS);
+  const cos = Array.from({ length: TURNS }, (_, t) => Math.cos((2 * Math.PI * (t + 0.5)) / TURNS));
+  const sin = Array.from({ length: TURNS }, (_, t) => Math.sin((2 * Math.PI * (t + 0.5)) / TURNS));
+  const size = (2 * HALF) / CELLS, reach = Math.ceil((2 * REACH) / size);
+  for (let i = 0; i < points.length; i += 4) {
+    const x = points[i], y = points[i + 1], c = points[i + 2], s = points[i + 3], gx = cell(x), gy = cell(y);
+    const turned = cos.map((v, t) => 1 + c * v + s * sin[t]);
+    for (let py = Math.max(0, gy - reach); py <= Math.min(CELLS - 1, gy + reach); py++) {
+      for (let px = Math.max(0, gx - reach); px <= Math.min(CELLS - 1, gx + reach); px++) {
+        const dx = (px + 0.5) * size - HALF - x, dy = (py + 0.5) * size - HALF - y, d = dx * dx + dy * dy;
+        if (d >= LIMIT) continue;
+        const near = NEAR[(d * (STEPS / LIMIT)) | 0], at = (py * CELLS + px) * TURNS;
+        for (let t = 0; t < TURNS; t++) { const v = near * turned[t]; if (v > out[at + t]) out[at + t] = v; }
+      }
+    }
+  }
+  return out;
+}
+
+/** About what compareShapes would say, for a drawing of `drawn` points. */
+export function glance(table: Float32Array, drawn: number, cells: Uint16Array): number {
+  if (!cells.length || !drawn) return 0;
+  let sum = 0;
+  for (let i = 0; i < cells.length; i++) sum += table[cells[i]];
+  const there = sum / cells.length, ink = Math.min(1, cells.length / drawn);
+  return (2 * there * ink) / (there + ink || 1);
 }
