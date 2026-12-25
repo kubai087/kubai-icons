@@ -165,6 +165,16 @@ export function eraseSketchStrokes(strokes: Stroke[], from: StrokePoint, to: Str
     }
     if (!clipped) return [stroke];
     if (fragment.length > 1) fragments.push({ ...stroke, points: fragment });
+    // A closed stroke cut open stays in one piece where it began, rather than getting two ends there.
+    const start = points[0];
+    const end = points[points.length - 1];
+    if (fragments.length > 1 && start.x === end.x && start.y === end.y && fragments[0].points[0] === start) {
+      const tail = fragments[fragments.length - 1].points;
+      if (tail[tail.length - 1] === end) {
+        fragments.pop();
+        fragments[0] = { ...stroke, points: [...tail, ...fragments[0].points.slice(1)] };
+      }
+    }
     changed = true;
     return fragments;
   });

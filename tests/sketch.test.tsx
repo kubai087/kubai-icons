@@ -129,6 +129,13 @@ describe("sketch eraser", () => {
     expect(erased[1].points[0].x).toBeGreaterThan(0.5);
   });
 
+  it("keeps a closed stroke in one piece where it began", () => {
+    const square: Stroke[] = [{ points: [[0.2, 0.2], [0.8, 0.2], [0.8, 0.8], [0.2, 0.8], [0.2, 0.2]].map(([x, y]) => ({ x, y })) }];
+    const erased = eraseSketchStrokes(square, { x: 0.8, y: 0.5 }, { x: 0.8, y: 0.5 }, 0.1);
+    expect(erased).toHaveLength(1);
+    expect(erased[0].points.map((p) => [p.x, Number(p.y.toFixed(3))])).toEqual([[0.8, 0.6], [0.8, 0.8], [0.2, 0.8], [0.2, 0.2], [0.8, 0.2], [0.8, 0.4]]);
+  });
+
   it("leaves strokes untouched when the eraser misses them", () => {
     const line: Stroke[] = [{ points: [{ x: 0.1, y: 0.5 }, { x: 0.9, y: 0.5 }] }];
     const erased = eraseSketchStrokes(line, { x: 0.5, y: 0.9 }, { x: 0.6, y: 0.9 }, 0.05);

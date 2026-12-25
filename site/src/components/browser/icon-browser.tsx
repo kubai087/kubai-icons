@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { startTransition, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { preload, preloadModule } from "react-dom";
-import { ArrowLeftIcon, CopyIcon, PencilIcon, RulerIcon, SearchIcon, StrokeWidthIcon } from "@/components/kit/ui-icons";
+import { ArrowLeftIcon, CopyIcon, RulerIcon, SearchIcon, SketchSearchIcon, StrokeWidthIcon } from "@/components/kit/ui-icons";
 import { Search } from "kubai-icons-react";
 import { Search as SearchDuo } from "kubai-icons-react/duotone";
 import { copyText } from "@/components/copy-button";
@@ -25,7 +25,7 @@ import { setLineSettings, useLineSetting } from "@/lib/line-settings";
 import { LINE_STROKE, LINE_STROKES, LINE_VARIANTS } from "@/lib/line";
 import { loadIcon, loadIndex, loadKeywords, loadKeywordsLater, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
 import { track } from "@/lib/analytics";
-import { markIconSeen, markNewSetSeen, useNewSetSeen } from "@/lib/seen-new";
+import { markFeatureSeen, markIconSeen, markNewSetSeen, useFeatureSeen, useNewSetSeen } from "@/lib/seen-new";
 import { decodeSketchQuery, encodeSketchStrokes, loadSketchIndex, matchSketch, peekSketchIndex } from "@/lib/sketch";
 import { agentPrompt, asset, requestUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -274,7 +274,8 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   }, [sketchActive, sketchIndex, styleKey, strokes, textResults, list, query, cat, styleSets]);
   const shown = sketchMatch ? sketchMatch.items : textResults;
   // Closing the pad keeps the drawing, so the controls beneath it can be used on the results.
-  const toggleSketch = () => setSketchOpen((v) => !v);
+  const sketchSeen = useFeatureSeen("sketch");
+  const toggleSketch = () => { markFeatureSeen("sketch"); setSketchOpen((v) => !v); };
   useEffect(() => {
     if (!sketchOpen || open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && !e.defaultPrevented) setSketchOpen(false); };
@@ -410,11 +411,12 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
               type="button"
               aria-expanded={sketchOpen}
               aria-label={tr("Draw to search", "手绘搜索")}
-              title={tr("Draw to search", "手绘搜索")}
+              data-tip={tr("Draw to search", "手绘搜索")}
               onClick={toggleSketch}
               className={cn("absolute top-1/2 end-2 grid size-8 -translate-y-1/2 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground", sketchActive && "text-brand hover:text-brand aria-expanded:text-brand")}
             >
-              <PencilIcon className="size-[18px]" />
+              <SketchSearchIcon className="size-5" />
+              {!sketchSeen && <span aria-hidden className="absolute top-0.5 end-0.5 size-1.5 rounded-pill bg-destructive" />}
             </button>
             {/* The pad floats over the controls, so opening or enlarging it moves nothing on the page.
                 It stays mounted while closed, which keeps its undo history. */}

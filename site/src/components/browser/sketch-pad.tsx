@@ -14,6 +14,15 @@ const COMPACT_SIZE = 180;
 const EXPANDED_SIZE = 280;
 /** The canvas is inverted in the dark theme, so the ink follows the theme without a redraw. */
 const INK = "#111";
+const INK_WIDTH = 0.022;
+/** How far from the pointer the eraser reaches, about the size of the one drawn as its cursor. */
+const ERASER_REACH = 0.04;
+/** The library's eraser on a white outline, so it shows on either theme. It rubs with its lower left end. */
+const ERASER_CURSOR = (() => {
+  const body = "M4.105 17.23C3.448 16.573 3.031 16.157 3.031 15.639C3.031 15.121 3.448 14.705 4.105 14.048L13.898 4.255C14.555 3.598 14.971 3.181 15.489 3.181C16.007 3.181 16.423 3.598 17.08 4.255L19.095 6.27C19.752 6.927 20.169 7.343 20.169 7.861C20.169 8.379 19.752 8.795 19.095 9.452L9.302 19.245C8.645 19.902 8.229 20.319 7.711 20.319C7.193 20.319 6.777 19.902 6.12 19.245Z";
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#fff" stroke-linejoin="round"><path d="${body}" stroke="#fff" stroke-width="5"/><path d="${body}M7.057 11.096L12.254 16.293" stroke="#111" stroke-width="2"/></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}") 5 18, cell`;
+})();
 const MIN_POINT_DISTANCE = 0.004;
 
 type EraseDrag = { initialStrokes: Stroke[]; currentStrokes: Stroke[]; lastPoint: StrokePoint };
@@ -76,14 +85,14 @@ export function SketchPad({ strokes, onChange, loading, error }: {
     if (!ctx) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const pixelSize = Math.round(size * dpr);
+    // Always as sharp as the large pad needs, so changing the size only scales the picture.
+    const pixelSize = Math.round(EXPANDED_SIZE * dpr);
     if (canvas.width !== pixelSize || canvas.height !== pixelSize) {
       canvas.width = pixelSize;
       canvas.height = pixelSize;
     }
     ctx.save();
-    ctx.scale(dpr, dpr);
-    ctx.clearRect(0, 0, size, size);
+    ctx.clearRect(0, 0, pixelSize, pixelSize);
 
     const all = activeStrokeRef.current
       ? [...(gestureBaseRef.current ?? []), { points: tidyStroke(activeStrokeRef.current.points, false) }]
@@ -93,7 +102,7 @@ export function SketchPad({ strokes, onChange, loading, error }: {
 
     ctx.strokeStyle = INK;
     ctx.fillStyle = INK;
-    ctx.lineWidth = expanded ? 6 : 4;
+    ctx.lineWidth = INK_WIDTH * pixelSize;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
 
@@ -102,16 +111,16 @@ export function SketchPad({ strokes, onChange, loading, error }: {
       if (!pts.length) continue;
       if (pts.length === 1) {
         ctx.beginPath();
-        ctx.arc(pts[0].x * size, pts[0].y * size, ctx.lineWidth / 2, 0, Math.PI * 2);
+        ctx.arc(pts[0].x * pixelSize, pts[0].y * pixelSize, ctx.lineWidth / 2, 0, Math.PI * 2);
         ctx.fill();
         continue;
       }
       ctx.beginPath();
-      traceStroke(ctx, pts, size);
+      traceStroke(ctx, pts, pixelSize);
       ctx.stroke();
     }
     ctx.restore();
-  }, [size, expanded]);
+  }, []);
 
   const scheduleRedraw = useCallback(() => {
     if (typeof requestAnimationFrame === "undefined") {
@@ -188,9 +197,7 @@ export function SketchPad({ strokes, onChange, loading, error }: {
   }, []);
 
   const eraseTo = (point: StrokePoint, drag: EraseDrag): boolean => {
-    // The eraser and the ink each contribute half the brush width to the clipping distance.
-    const clipRadius = (expanded ? 6 : 4) / size;
-    const remaining = eraseSketchStrokes(drag.currentStrokes, drag.lastPoint, point, clipRadius);
+    const remaining = eraseSketchStrokes(drag.currentStrokes, drag.lastPoint, point, ERASER_REACH);
     drag.lastPoint = point;
     if (remaining === drag.currentStrokes) return false;
     drag.currentStrokes = remaining;
@@ -350,23 +357,21 @@ export function SketchPad({ strokes, onChange, loading, error }: {
         : "";
 
   const tool = (label: string, icon: React.ReactNode, props: React.ComponentProps<typeof Button>) => (
-    <Button variant="ghost" size="icon-sm" aria-label={label} title={label} {...props} className={cn("text-muted-foreground aria-pressed:bg-muted aria-pressed:text-foreground pointer-coarse:size-8", props.className)}>
+    <Button variant="ghost" size="icon-sm" aria-label={label} data-tip={label} {...props} className={cn("text-muted-foreground aria-pressed:bg-muted aria-pressed:text-foreground pointer-coarse:size-8", props.className)}>
       {icon}
     </Button>
   );
 
   return (
-    <div role="region" aria-label={tr("Draw to search", "手绘搜索")} style={{ width: size }}>
-      <div className="relative" style={{ height: size }}>
+    <div role="region" aria-label={tr("Draw to search", "手绘搜索")} className="transition-[width] duration-200 ease-out motion-reduce:transition-none" style={{ width: size }}>
+      <div className="relative aspect-square w-full">
         {/* The dots lie centred, so they mark the middle of the icon. */}
-        <div aria-hidden className="absolute inset-0 bg-center text-foreground/12 [background-image:radial-gradient(currentColor_1px,transparent_1px)]" style={{ backgroundSize: `${size / 10}px ${size / 10}px` }} />
+        <div aria-hidden className="absolute inset-0 bg-center text-foreground/12 [background-image:radial-gradient(currentColor_1px,transparent_1px)]" style={{ backgroundSize: "10% 10%" }} />
         <canvas
           ref={canvasRef}
-          width={size}
-          height={size}
-          style={{ width: size, height: size }}
+          style={{ cursor: eraserActive ? ERASER_CURSOR : "crosshair" }}
           aria-label={tr("Drawing canvas", "手绘画布")}
-          className={cn("relative block touch-none select-none dark:invert", eraserActive ? "cursor-cell" : "cursor-crosshair")}
+          className="relative block size-full touch-none select-none dark:invert"
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={finishGesture}
