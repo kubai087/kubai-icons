@@ -473,10 +473,8 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
         {tool(tr("Close", "关闭"), <XIcon />, { className: cn(corner, "sm:hidden"), onClick: onClose })}
       </div>
       {/* The tools stand below the canvas, clear of the drawing, and never come or go. */}
-      <div className="flex items-center gap-0.5 border-t p-1">
-        {tool(tr("Undo", "撤销"), <UndoIcon />, { disabled: !canUndo, onClick: undo })}
-        {tool(tr("Redo", "重做"), <RedoIcon />, { disabled: !canRedo, onClick: redo })}
-        {/* One of the two is always in hand. */}
+      <div className="flex items-center justify-between border-t p-1">
+        {/* What is in the hand on the left, one of the two always; what is done to the drawing on the right. */}
         <Segmented
           dense
           label={tr("Tools", "工具")}
@@ -487,7 +485,11 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
             { value: "eraser", title: tr("Eraser", "橡皮擦"), label: <><EraserIcon /><span className="sr-only">{tr("Eraser", "橡皮擦")}</span></> },
           ]}
         />
-        {tool(tr("Clear", "清除"), <ClearIcon />, { className: "ms-auto", disabled: !hasStrokes, onClick: clear })}
+        <div className="flex items-center">
+          {tool(tr("Undo", "撤销"), <UndoIcon />, { disabled: !canUndo, onClick: undo })}
+          {tool(tr("Redo", "重做"), <RedoIcon />, { disabled: !canRedo, onClick: redo })}
+          {tool(tr("Clear", "清除"), <ClearIcon />, { disabled: !hasStrokes, onClick: clear })}
+        </div>
       </div>
     </div>
   );
