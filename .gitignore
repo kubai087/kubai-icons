@@ -19,6 +19,8 @@ packages/*/LICENSE
 !packages/go/LICENSE
 !packages/mygo/LICENSE
 !packages/nsgo/LICENSE
+# So does the Rust crate.
+!packages/rust/LICENSE
 site/.next/
 site/out/
 site/next-env.d.ts
