@@ -415,8 +415,8 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
               onClick={toggleSketch}
               className={cn("absolute top-1/2 end-2 grid size-8 -translate-y-1/2 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground", sketchActive && "text-brand hover:text-brand aria-expanded:text-brand")}
             >
-              <SketchSearchIcon className="size-5" />
-              {!sketchSeen && <span aria-hidden className="absolute top-0.5 end-0.5 size-1.5 rounded-pill bg-destructive" />}
+              <SketchSearchIcon className="size-[18px]" />
+              {!sketchSeen && <span aria-hidden className="absolute top-1 end-1 size-1.5 rounded-pill bg-destructive" />}
             </button>
             {/* The pad floats over the controls, so opening or enlarging it moves nothing on the page.
                 It stays mounted while closed, which keeps its undo history. */}
