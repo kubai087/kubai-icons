@@ -3,7 +3,7 @@
 // canvas coordinates, so resizing the pad keeps a drawing intact.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Stroke, StrokePoint } from "sketch-svg-match";
-import { EraserIcon, MaximizeIcon, MinimizeIcon, RedoIcon, TrashIcon, UndoIcon, XIcon } from "@/components/kit/ui-icons";
+import { EraserIcon, MaximizeIcon, MinimizeIcon, PencilLineIcon, RedoIcon, TrashIcon, UndoIcon, XIcon } from "@/components/kit/ui-icons";
 import { Button } from "@/components/ui/button";
 import { eraseSketchStrokes } from "@/lib/sketch";
 import { tidyStroke, traceStroke } from "@/lib/sketch-ink";
@@ -343,7 +343,7 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
   const note = error
     ? tr("Could not load sketch search", "无法加载手绘搜索")
     : !hasStrokes
-      ? tr("Draw to match", "画出图标的大致形状")
+      ? tr("Draw to match", "画个形状找图标")
       : loading
         ? tr("Loading…", "加载中…")
         : "";
@@ -374,6 +374,7 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
           aria-live="polite"
           className={cn("pointer-events-none absolute inset-x-3 text-center text-caption text-muted-foreground", hasStrokes ? "bottom-2" : "top-1/2 -translate-y-1/2")}
         >
+          {note && !hasStrokes && !error && <PencilLineIcon className="mx-auto mb-1 box-content size-6 rounded-sm bg-popover p-1" />}
           {note && <span className="rounded-sm bg-popover px-1.5 py-0.5 [box-decoration-break:clone]">{note}</span>}
         </p>
       </div>

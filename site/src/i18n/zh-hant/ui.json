@@ -85,7 +85,7 @@
  "Download failed": "下載失敗",
  "Download {format}": "下載 {format}",
  "Downloaded": "已下載",
- "Draw to match": "畫出圖示的大致形狀",
+ "Draw to match": "畫個形狀找圖示",
  "Draw to search": "手繪搜尋",
  "Draw {task} with the Kubai Icons skill. If the skill is not installed, clone {repo} into your skills folder as kubai-icons first, then follow its SKILL.md.": "請使用 Kubai Icons Skill 繪製{task}。如果尚未安裝此 Skill，請先將 {repo} 複製到你的 skills 資料夾，命名為 kubai-icons，再依照其中的 SKILL.md 操作。",
  "Drawing canvas": "繪畫畫布",
