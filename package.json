@@ -36,7 +36,6 @@
     "jsdom": "^31.0.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "sketch-svg-match": "^0.1.1",
     "solid-js": "1.9.20",
     "solid-js-min": "npm:solid-js@1.9.0",
     "svelte": "^5.60.2",

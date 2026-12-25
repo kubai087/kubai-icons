@@ -9,6 +9,7 @@ import { lineIconMarkup } from "kubai-icons/runtime";
 import type { KubaiIconComponent, KubaiIconProps } from "kubai-icons-react";
 // Still icons: the data alone.
 import arrowLeft from "kubai-icons/line/icons/arrow-left";
+import brush from "kubai-icons/line/icons/brush";
 import check from "kubai-icons/line/icons/check";
 import chevronDown from "kubai-icons/line/icons/chevron-down";
 import chevronLeft from "kubai-icons/line/icons/chevron-left";
@@ -24,7 +25,7 @@ import info from "kubai-icons/line/icons/info";
 import loaderCircle from "kubai-icons/line/icons/loader-circle";
 import maximize from "kubai-icons/line/icons/maximize";
 import minimize from "kubai-icons/line/icons/minimize";
-import pen from "kubai-icons/line/icons/pen";
+import pencil from "kubai-icons/line/icons/pencil";
 import play from "kubai-icons/line/icons/play";
 import redo from "kubai-icons/line/icons/redo";
 import ruler from "kubai-icons/line/icons/ruler";
@@ -116,9 +117,10 @@ export const EraserIcon = still(eraser, "EraserIcon");
 export const FileCodeIcon = still(fileCode, "FileCodeIcon");
 export const InfoIcon = still(info, "InfoIcon");
 export const LoaderIcon = still(loaderCircle, "LoaderIcon");
+export const ClearIcon = still(brush, "ClearIcon");
 export const MaximizeIcon = still(maximize, "MaximizeIcon");
 export const MinimizeIcon = still(minimize, "MinimizeIcon");
-export const PenIcon = still(pen, "PenIcon");
+export const PencilIcon = still(pencil, "PencilIcon");
 export const PlayFillIcon = still(play, "PlayFillIcon", "fill");
 export const RedoIcon = still(redo, "RedoIcon");
 export const RulerIcon = still(ruler, "RulerIcon");
@@ -151,6 +153,20 @@ export const SunIcon = moving(SunLine, "SunIcon");
 export const UploadIcon = moving(Upload, "UploadIcon");
 export const VolumeIcon = moving(Volume2, "VolumeIcon");
 export const VolumeOffIcon = moving(VolumeX, "VolumeOffIcon");
+
+/**
+ * Search by drawing: the library's lens, open where the pencil of `square-pen` reaches in. It is
+ * drawn here because the library has no such icon; the stroke is the line style's regular 2.
+ */
+export function SketchSearchIcon({ className, ...props }: Omit<SVGProps<SVGSVGElement>, "ref">) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width={24} height={24} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className} {...props}>
+      <path d="M12.2 2.6A8.5 8.5 0 1 0 19.45 12" />
+      <path d="M17.01 17.01L21 21" />
+      <path d="M11.713 14.169C10.346 14.677 9.699 14.917 9.291 14.509C8.883 14.101 9.123 13.454 9.631 12.087L10.238 10.45L17.522 3.167C17.732 2.957 18.332 2.357 19.077 2.357C19.823 2.357 20.423 2.957 20.633 3.167C20.843 3.377 21.443 3.977 21.443 4.723C21.443 5.468 20.843 6.068 20.633 6.278L13.35 13.562Z" />
+    </svg>
+  );
+}
 
 // Brand marks are drawn as their owners publish them, not redrawn in our line style.
 type MarkProps = Omit<SVGProps<SVGSVGElement>, "ref">;

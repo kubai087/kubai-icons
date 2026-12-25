@@ -1,72 +1,72 @@
-// Sketch search: the client-side matching engine, URL stroke encoding and the eraser.
-// The indexes are prebuilt per style at build time (tools/build.mjs) and loaded lazily the
-// first time the sketch pad opens or a URL carries a sketch.
-import {
-  deserializeIndex,
-  isSketchIndexBuffer,
-  match,
-  prepareQuery,
-  type SketchIndex,
-  type SketchMatch,
-  type Stroke,
-  type StrokePoint,
-} from "sketch-svg-match";
+// Sketch search on the page's side: asking the worker, encoding strokes for the address, and the eraser.
 import { loadIndex, type IconStyle } from "./icons";
 import { asset } from "./site";
+import { simplifyPoints, type Stroke, type StrokePoint } from "./sketch-ink";
+import type { SketchMatch, SketchOptions } from "./sketch-engine";
+import type { SketchAnswer, SketchRequest } from "./sketch.worker";
 
-const sketchPromises = new Map<IconStyle, Promise<SketchIndex>>();
-const sketchLoaded = new Map<IconStyle, SketchIndex>();
+let worker: Promise<Worker> | null = null;
+let asked = 0;
+type Waiting = { resolve: (matches: SketchMatch[]) => void; reject: (e: Error) => void };
+const waiting = new Map<number, Waiting>();
+const ready = new Map<IconStyle, Promise<void>>();
+/** The running worker and the styles it has read, which can be searched without waiting for anything. */
+let running: Worker | null = null;
+const read = new Set<IconStyle>();
 
-/** The parsed index for a style, once it has loaded. */
-export const peekSketchIndex = (style: IconStyle): SketchIndex | null => sketchLoaded.get(style) ?? null;
+function start(): Promise<Worker> {
+  worker ??= loadIndex().then(({ hashes }) => {
+    const w = new Worker(asset(`/data/icons/_sketch.js?v=${hashes._sketch}`));
+    w.onmessage = ({ data }: MessageEvent<SketchAnswer>) => {
+      const one = waiting.get(data.id);
+      waiting.delete(data.id);
+      if (data.error) one?.reject(new Error(data.error));
+      else one?.resolve(data.matches ?? []);
+    };
+    w.onerror = (e) => {
+      // It did not start or has stopped; the next search tries again.
+      w.terminate();
+      worker = running = null;
+      ready.clear();
+      read.clear();
+      for (const one of waiting.values()) one.reject(new Error(e.message || "Sketch search did not start"));
+      waiting.clear();
+    };
+    return (running = w);
+  }).catch((e) => {
+    worker = null;
+    throw e;
+  });
+  return worker;
+}
 
-/** Loads one style's prebuilt SKM1 index, fetching it once and keeping it in memory. */
-export function loadSketchIndex(style: IconStyle): Promise<SketchIndex> {
-  let promise = sketchPromises.get(style);
+type Unnumbered<T> = T extends unknown ? Omit<T, "id"> : never;
+const ask = (w: Worker, request: Unnumbered<SketchRequest>) => new Promise<SketchMatch[]>((resolve, reject) => {
+  const id = ++asked;
+  waiting.set(id, { resolve, reject });
+  w.postMessage({ id, ...request });
+});
+
+/** Gets a style ready to be searched. Called early, when a visitor reaches for the button. */
+export function loadSketch(style: IconStyle): Promise<void> {
+  let promise = ready.get(style);
   if (!promise) {
-    promise = loadIndex()
-      .then(({ hashes }) => {
-        const hash = hashes[`sketch_${style}`];
-        const url = asset(`/data/sketch-${style}.bin${hash ? `?v=${hash}` : ""}`);
-        return fetch(url).then((r) => {
-          if (!r.ok) throw new Error(`sketch-${style}.bin: ${r.status}`);
-          return r.arrayBuffer();
-        });
-      })
-      .then((buffer) => {
-        if (!isSketchIndexBuffer(buffer)) throw new Error(`sketch-${style}.bin: invalid index`);
-        const index = deserializeIndex(buffer);
-        sketchLoaded.set(style, index);
-        return index;
-      })
-      .catch((e) => {
-        sketchPromises.delete(style);
-        throw e;
-      });
-    sketchPromises.set(style, promise);
+    // The two-tone and layered icons are searched by their line versions as well.
+    promise = Promise.all([start(), loadIndex()])
+      .then(([w, { hashes }]) => ask(w, { style, files: [...new Set<IconStyle>([style, "line"])].map((s) => asset(`/data/sketch-${s}.json?v=${hashes[`sketch_${s}`]}`)) }))
+      .then(() => { read.add(style); });
+    promise.catch(() => ready.delete(style));
+    ready.set(style, promise);
   }
   return promise;
 }
 
-export type SketchMatchOptions = {
-  filterIds?: ReadonlySet<string>;
-  minScore?: number;
-  limit?: number;
-  mirror?: boolean;
-};
-
-/** Matches freehand strokes against one style's index. Strokes are in [0, 1] canvas space. */
-export function matchSketch(index: SketchIndex, strokes: readonly Stroke[], options: SketchMatchOptions = {}): { matches: SketchMatch[]; elapsedMs: number } {
-  const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
-  const t0 = now();
-  const query = prepareQuery(strokes, { algorithm: index.algorithm, mirror: options.mirror ?? false });
-  if (!query) return { matches: [], elapsedMs: 0 };
-  const matches = match(index, query, {
-    limit: options.limit ?? 120,
-    minScore: options.minScore ?? 0.3,
-    filterIds: options.filterIds,
-  });
-  return { matches, elapsedMs: now() - t0 };
+/** The icons of a style that look like the strokes, best first. */
+export async function searchSketch(style: IconStyle, strokes: readonly Stroke[], options: SketchOptions = {}): Promise<SketchMatch[]> {
+  // Sent at once when it can be, ahead of whatever the page is about to do.
+  if (running && read.has(style)) return ask(running, { style, strokes, options });
+  await loadSketch(style);
+  return ask(await start(), { style, strokes, options });
 }
 
 // ---------- Eraser ----------
@@ -164,6 +164,16 @@ export function eraseSketchStrokes(strokes: Stroke[], from: StrokePoint, to: Str
     }
     if (!clipped) return [stroke];
     if (fragment.length > 1) fragments.push({ ...stroke, points: fragment });
+    // A closed stroke cut open stays in one piece where it began, rather than getting two ends there.
+    const start = points[0];
+    const end = points[points.length - 1];
+    if (fragments.length > 1 && start.x === end.x && start.y === end.y && fragments[0].points[0] === start) {
+      const tail = fragments[fragments.length - 1].points;
+      if (tail[tail.length - 1] === end) {
+        fragments.pop();
+        fragments[0] = { ...stroke, points: [...tail, ...fragments[0].points.slice(1)] };
+      }
+    }
     changed = true;
     return fragments;
   });
@@ -174,10 +184,11 @@ export function eraseSketchStrokes(strokes: Stroke[], from: StrokePoint, to: Str
 const VERSION_PREFIX = "v1.";
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 const DECODE_MAP = new Map<string, number>(Array.from(ALPHABET, (ch, idx) => [ch, idx]));
-const GRID = 127;
-const CENTER = 64;
-const DEFAULT_EPSILON = 0.005;
-const FALLBACK_EPSILONS = [0.01, 0.015, 0.025, 0.04, 0.06, 0.09];
+// Fine enough that rounding to it does not show as a wobble in a restored curve.
+const GRID = 511;
+const CENTER = 256;
+const DEFAULT_EPSILON = 0.002;
+const FALLBACK_EPSILONS = [0.005, 0.01, 0.015, 0.025, 0.04, 0.06, 0.09];
 export const MAX_ENCODED_SKETCH_LENGTH = 1800;
 const MAX_DECODE_LENGTH = 4096;
 const MAX_DECODE_STROKES = Math.floor(MAX_ENCODED_SKETCH_LENGTH / 3);
@@ -211,50 +222,6 @@ function decodeVlq(str: string, pos: number): { value: number; nextPos: number }
     if (shift > 20) return null;
   }
   return null;
-}
-
-function pointToSegmentDistSq(p: StrokePoint, a: StrokePoint, b: StrokePoint): number {
-  const dx = b.x - a.x;
-  const dy = b.y - a.y;
-  const lenSq = dx * dx + dy * dy;
-  if (lenSq < 1e-12) return (p.x - a.x) ** 2 + (p.y - a.y) ** 2;
-  const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / lenSq));
-  const px = a.x + t * dx;
-  const py = a.y + t * dy;
-  return (p.x - px) ** 2 + (p.y - py) ** 2;
-}
-
-/** Iterative Ramer-Douglas-Peucker simplification in normalized [0, 1] space. */
-function simplifyPoints(points: readonly StrokePoint[], epsilon: number): StrokePoint[] {
-  const n = points.length;
-  if (n <= 2 || epsilon <= 0) return points.slice();
-  const epsSq = epsilon * epsilon;
-  const keep = new Uint8Array(n);
-  keep[0] = 1;
-  keep[n - 1] = 1;
-  const stack: [number, number][] = [[0, n - 1]];
-  while (stack.length) {
-    const [start, end] = stack.pop()!;
-    let maxDistSq = -1;
-    let maxIdx = -1;
-    const a = points[start];
-    const b = points[end];
-    for (let i = start + 1; i < end; i++) {
-      const distSq = pointToSegmentDistSq(points[i], a, b);
-      if (distSq > maxDistSq) {
-        maxDistSq = distSq;
-        maxIdx = i;
-      }
-    }
-    if (maxIdx !== -1 && maxDistSq > epsSq) {
-      keep[maxIdx] = 1;
-      if (maxIdx - start > 1) stack.push([start, maxIdx]);
-      if (end - maxIdx > 1) stack.push([maxIdx, end]);
-    }
-  }
-  const out: StrokePoint[] = [];
-  for (let i = 0; i < n; i++) if (keep[i]) out.push(points[i]);
-  return out;
 }
 
 function sanitizeStroke(stroke: Stroke): StrokePoint[] {
