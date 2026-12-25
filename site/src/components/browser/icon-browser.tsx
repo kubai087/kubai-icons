@@ -273,14 +273,8 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
     return { items: scored.map((s) => s.item), elapsedMs };
   }, [sketchActive, sketchIndex, styleKey, strokes, textResults, list, query, cat, styleSets]);
   const shown = sketchMatch ? sketchMatch.items : textResults;
-  const toggleSketch = () => {
-    if (sketchOpen) {
-      setSketchOpen(false);
-      setStrokes([]);
-    } else {
-      setSketchOpen(true);
-    }
-  };
+  // Closing the pad keeps the drawing, so the controls beneath it can be used on the results.
+  const toggleSketch = () => setSketchOpen((v) => !v);
 
   // A new category or query starts from the top of the grid, not somewhere in the middle
   // of a list that has just changed under the page. The page stops exactly where the
@@ -391,9 +385,9 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
         {/* The opaque band reaches up to the header, so tiles scrolling past never show
             between the header and the panel or round the panel's corners. */}
         <div ref={bar} className="relative z-30 max-lg:contents lg:pointer-events-none lg:sticky lg:top-header lg:-mt-stick lg:-mb-1 lg:pt-stick lg:pb-6 lg:before:absolute lg:before:inset-0 lg:before:-z-10 lg:before:bg-background/65 lg:before:backdrop-blur-xl lg:before:[mask-image:linear-gradient(to_bottom,black_calc(100%-1.5rem),transparent)]">
-          <div className="max-lg:contents lg:pointer-events-auto lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[auto_1fr] lg:gap-y-3 lg:rounded-panel lg:border lg:p-4">
+          <div className="flex flex-col gap-3 max-lg:contents lg:pointer-events-auto lg:rounded-panel lg:border lg:p-4">
           {/* Below the desktop layout only the search box stays in view. */}
-          <div className="max-lg:sticky max-lg:top-header max-lg:z-30 max-lg:-mx-gutter max-lg:bg-background/80 max-lg:px-gutter max-lg:py-2 max-lg:backdrop-blur-xl lg:col-start-1 lg:row-start-1 lg:min-w-0">
+          <div className="max-lg:sticky max-lg:top-header max-lg:z-30 max-lg:-mx-gutter max-lg:bg-background/80 max-lg:px-gutter max-lg:py-2 max-lg:backdrop-blur-xl">
           <div className="relative">
             <SearchIcon className="pointer-events-none absolute top-1/2 start-3.5 size-[18px] -translate-y-1/2 text-muted-foreground" />
             <Input
@@ -408,25 +402,17 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
             <Kbd className="absolute top-1/2 end-11 -translate-y-1/2 pointer-coarse:hidden">/</Kbd>
             <button
               type="button"
-              aria-pressed={sketchOpen}
+              aria-expanded={sketchOpen}
               aria-label={tr("Draw to search", "手绘搜索")}
               title={tr("Draw to search", "手绘搜索")}
               onClick={toggleSketch}
-              className="absolute top-1/2 end-2 grid size-8 -translate-y-1/2 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground"
+              className={cn("absolute top-1/2 end-2 grid size-8 -translate-y-1/2 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground", sketchActive && "text-brand hover:text-brand aria-expanded:text-brand")}
             >
               <PenIcon className="size-[18px]" />
             </button>
-          </div>
-          </div>
-          <div
-            aria-hidden={!sketchOpen}
-            inert={!sketchOpen}
-            className={cn(
-              "grid transition-[grid-template-rows,grid-template-columns,margin] duration-200 ease-out motion-reduce:transition-none lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-start",
-              sketchOpen ? "grid-rows-[1fr] max-lg:justify-items-center lg:ms-4 lg:grid-cols-[1fr]" : "grid-rows-[0fr] max-lg:-mt-5 lg:ms-0 lg:grid-cols-[0fr]",
-            )}
-          >
-            <div className="min-h-0 min-w-0 overflow-hidden">
+            {/* The pad floats over the controls, so opening or enlarging it moves nothing on the page.
+                It stays mounted while closed, which keeps its undo history. */}
+            <div className={cn("absolute top-full end-0 z-10 mt-2 rounded-card bg-background shadow-md", sketchOpen ? "flex" : "hidden")}>
               <SketchPad
                 strokes={strokes}
                 onChange={setStrokes}
@@ -437,7 +423,8 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
               />
             </div>
           </div>
-          <div className="max-lg:mt-2 max-lg:mb-3 max-lg:rounded-card max-lg:border max-lg:p-3 lg:col-start-1 lg:row-start-2 lg:min-w-0 lg:self-start">
+          </div>
+          <div className="max-lg:mt-2 max-lg:mb-3 max-lg:rounded-card max-lg:border max-lg:p-3">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <Swatches
               className="w-full flex-nowrap justify-between sm:w-auto sm:flex-wrap sm:justify-start max-sm:[&>button]:aspect-square max-sm:[&>button]:h-auto max-sm:[&>button]:min-w-0 max-sm:[&>button]:shrink"

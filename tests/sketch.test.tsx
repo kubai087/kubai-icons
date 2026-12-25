@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { deserializeIndex, type SketchIndex, type Stroke } from "sketch-svg-match";
-import { decodeSketchQuery, encodeSketchStrokes, eraseSketchStrokes, matchSketch } from "../site/src/lib/sketch";
+import { decodeSketchQuery, encodeSketchStrokes, eraseSketchStrokes, matchSketch, traceStroke } from "../site/src/lib/sketch";
 
 const shapes: Record<string, Stroke[]> = {
   circle: [{ points: Array.from({ length: 25 }, (_, i) => {
@@ -58,6 +58,27 @@ describe("sketch query encoding", () => {
     expect(decodeSketchQuery("v1.")).toEqual([]);
     expect(decodeSketchQuery("not-a-sketch")).toEqual([]);
     expect(decodeSketchQuery("v1.!!!")).toEqual([]);
+  });
+});
+
+describe("sketch drawing", () => {
+  it("keeps the corners of a square restored from the URL", () => {
+    const corners = [[0.1, 0.1], [0.9, 0.1], [0.9, 0.9], [0.1, 0.9], [0.1, 0.1]].map(([x, y]) => ({ x, y }));
+    const [{ points }] = decodeSketchQuery(encodeSketchStrokes([{ points: corners }]));
+    const curves: { corner: [number, number]; from: [number, number]; to: [number, number] }[] = [];
+    let at: [number, number] = [0, 0];
+    traceStroke({
+      moveTo: (x, y) => { at = [x, y]; },
+      lineTo: (x, y) => { at = [x, y]; },
+      quadraticCurveTo: (cx, cy, x, y) => { curves.push({ corner: [cx, cy], from: at, to: [x, y] }); at = [x, y]; },
+    }, points, 1);
+    expect(curves).toHaveLength(3);
+    for (const { corner, from, to } of curves) {
+      expect(Math.hypot(from[0] - corner[0], from[1] - corner[1])).toBeLessThan(0.03);
+      expect(Math.hypot(to[0] - corner[0], to[1] - corner[1])).toBeLessThan(0.03);
+    }
+    expect(at[0]).toBeCloseTo(points[points.length - 1].x);
+    expect(at[1]).toBeCloseTo(points[points.length - 1].y);
   });
 });
 

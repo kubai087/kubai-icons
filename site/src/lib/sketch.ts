@@ -69,6 +69,31 @@ export function matchSketch(index: SketchIndex, strokes: readonly Stroke[], opti
   return { matches, elapsedMs: now() - t0 };
 }
 
+// ---------- Drawing ----------
+/** How far from a point its corner may start to round, in [0, 1] canvas space. */
+const CORNER = 0.02;
+
+/**
+ * Traces a stroke of two or more points onto a canvas path, `size` pixels wide. Each point is
+ * rounded only close by: a drawing restored from the address keeps just its corners, and a
+ * curve reaching halfway along such long segments would turn a square into a blob.
+ */
+export function traceStroke(ctx: Pick<CanvasPath, "moveTo" | "lineTo" | "quadraticCurveTo">, points: readonly StrokePoint[], size: number) {
+  const toward = (from: StrokePoint, to: StrokePoint) => {
+    const length = Math.hypot(to.x - from.x, to.y - from.y);
+    return interpolate(from, to, length ? Math.min(0.5, CORNER / length) : 0);
+  };
+  ctx.moveTo(points[0].x * size, points[0].y * size);
+  for (let i = 1; i < points.length - 1; i++) {
+    const start = toward(points[i], points[i - 1]);
+    const end = toward(points[i], points[i + 1]);
+    ctx.lineTo(start.x * size, start.y * size);
+    ctx.quadraticCurveTo(points[i].x * size, points[i].y * size, end.x * size, end.y * size);
+  }
+  const last = points[points.length - 1];
+  ctx.lineTo(last.x * size, last.y * size);
+}
+
 // ---------- Eraser ----------
 type Interval = [start: number, end: number];
 

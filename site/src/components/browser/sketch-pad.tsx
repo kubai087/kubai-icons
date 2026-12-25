@@ -5,7 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { useTheme } from "next-themes";
 import type { Stroke, StrokePoint } from "sketch-svg-match";
 import { EraserIcon, MaximizeIcon, MinimizeIcon, RedoIcon, TrashIcon, UndoIcon } from "@/components/kit/ui-icons";
-import { eraseSketchStrokes } from "@/lib/sketch";
+import { eraseSketchStrokes, traceStroke } from "@/lib/sketch";
 import { cn } from "@/lib/utils";
 import { useTr } from "@/lib/use-locale";
 
@@ -134,18 +134,7 @@ export function SketchPad({ strokes, onChange, loading, error, count, elapsedMs 
         continue;
       }
       ctx.beginPath();
-      ctx.moveTo(pts[0].x * size, pts[0].y * size);
-      if (pts.length === 2) {
-        ctx.lineTo(pts[1].x * size, pts[1].y * size);
-      } else {
-        for (let i = 1; i < pts.length - 1; i++) {
-          const xc = ((pts[i].x + pts[i + 1].x) * 0.5) * size;
-          const yc = ((pts[i].y + pts[i + 1].y) * 0.5) * size;
-          ctx.quadraticCurveTo(pts[i].x * size, pts[i].y * size, xc, yc);
-        }
-        const last = pts[pts.length - 1];
-        ctx.lineTo(last.x * size, last.y * size);
-      }
+      traceStroke(ctx, pts, size);
       ctx.stroke();
     }
     ctx.restore();
