@@ -38,10 +38,6 @@ function outlineOf(stroke: Stroke, size: number, width: number): Path2D {
   return outline.path;
 }
 
-/** Shown faintly on an empty canvas: a star as one draws it without lifting the pencil. */
-const EXAMPLE: Stroke = { points: [[0.33, 0.72], [0.5, 0.27], [0.665, 0.735], [0.285, 0.445], [0.73, 0.43], [0.345, 0.7]].map(([x, y]) => ({ x, y })) };
-const EXAMPLE_INK = 0.1;
-
 type EraseDrag = { initialStrokes: Stroke[]; currentStrokes: Stroke[]; lastPoint: StrokePoint };
 
 export function SketchPad({ strokes, onChange, onClose, loading, error }: {
@@ -72,7 +68,7 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
   /** The canvas of the finished strokes, under the one the pointer draws on. */
   const liveRef = useRef<HTMLCanvasElement>(null);
   /** The strokes on the lower canvas, and the part of the upper one that has ink on it, in its pixels. */
-  const paintedRef = useRef<Stroke[] | "example" | null>(null);
+  const paintedRef = useRef<Stroke[] | null>(null);
   const wetRef = useRef<{ x: number; y: number; w: number; h: number } | null>(null);
   const hoverRectRef = useRef<DOMRect | null>(null);
   const toolRef = useRef<HTMLDivElement>(null);
@@ -128,15 +124,11 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
     }
 
     // Finished strokes stay on the canvas; each keeps its outline, so erasing redraws only those it cuts.
-    // An empty canvas shows the example until the first touch of the pencil.
-    const shown = !active && !done.length ? "example" : done;
-    if (paintedRef.current !== shown) {
+    if (paintedRef.current !== done) {
       ctx.clearRect(0, 0, pixelSize, pixelSize);
       ctx.fillStyle = pencilInk(ctx);
-      ctx.globalAlpha = shown === "example" ? EXAMPLE_INK : 1;
-      for (const stroke of shown === "example" ? [EXAMPLE] : shown) ctx.fill(outlineOf(stroke, pixelSize, width));
-      ctx.globalAlpha = 1;
-      paintedRef.current = shown;
+      for (const stroke of done) ctx.fill(outlineOf(stroke, pixelSize, width));
+      paintedRef.current = done;
     }
 
     // The stroke under the pencil: what has settled joins the canvas, and the canvas above holds the
@@ -426,7 +418,7 @@ export function SketchPad({ strokes, onChange, onClose, loading, error }: {
   const hasStrokes = strokes.length > 0 || isDrawing;
   const canUndo = history.undo.length > 0 || strokes.length > 0;
   const canRedo = history.redo.length > 0;
-  // Said below the drawing, and read out for the empty canvas, where the example speaks for itself.
+  // Said below the drawing, and only read out while the canvas is empty.
   const note = error
     ? tr("Could not load sketch search", "无法加载手绘搜索")
     : !hasStrokes
