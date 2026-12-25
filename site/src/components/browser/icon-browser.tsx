@@ -26,11 +26,11 @@ import { LINE_STROKE, LINE_STROKES, LINE_VARIANTS } from "@/lib/line";
 import { loadIcon, loadIndex, loadKeywords, loadKeywordsLater, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
 import { track } from "@/lib/analytics";
 import { markFeatureSeen, markIconSeen, markNewSetSeen, useFeatureSeen, useNewSetSeen } from "@/lib/seen-new";
-import { decodeSketchQuery, encodeSketchStrokes, loadSketchIndex, matchSketch, peekSketchIndex } from "@/lib/sketch";
+import { decodeSketchQuery, encodeSketchStrokes, loadSketchIndex, matchSketch, peekSketchIndex, type SketchSet } from "@/lib/sketch";
 import { agentPrompt, asset, requestUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
-import type { SketchIndex, Stroke } from "sketch-svg-match";
+import type { Stroke } from "sketch-svg-match";
 import { IconGrid, IconGridWait } from "./icon-grid";
 import { IconDialog } from "./icon-dialog";
 import { SketchPad } from "./sketch-pad";
@@ -97,7 +97,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   const sketchBox = useRef<HTMLDivElement>(null);
   const sketchButton = useRef<HTMLButtonElement>(null);
   const [strokes, setStrokes] = useState<Stroke[]>([]);
-  const [sketchIndex, setSketchIndex] = useState<{ style: IconStyle; index: SketchIndex } | null>(null);
+  const [sketchIndex, setSketchIndex] = useState<{ style: IconStyle; sets: SketchSet[] } | null>(null);
   const [sketchLoading, setSketchLoading] = useState(false);
   const [sketchError, setSketchError] = useState(false);
   const [open, setOpen] = useState<IconMeta | null>(null);
@@ -159,7 +159,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
     setSketchError(false);
     const cached = peekSketchIndex(styleKey);
     if (cached) {
-      setSketchIndex({ style: styleKey, index: cached });
+      setSketchIndex({ style: styleKey, sets: cached });
       setSketchLoading(false);
       return;
     }
@@ -168,7 +168,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
     loadSketchIndex(styleKey).then(
       (ix) => {
         if (!live) return;
-        setSketchIndex({ style: styleKey, index: ix });
+        setSketchIndex({ style: styleKey, sets: ix });
         setSketchLoading(false);
       },
       () => {
@@ -249,7 +249,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
     const scope = hasText ? textResults : iconsFor(list, "", cat, styleSets);
     if (!scope.length) return { items: [] as Searchable[] };
     const allowed = new Map(scope.map((m) => [m.name, m]));
-    const { matches } = matchSketch(sketchIndex.index, strokes, {
+    const { matches } = matchSketch(sketchIndex.sets, strokes, {
       filterIds: new Set(allowed.keys()),
       minScore: hasText ? 0.2 : 0.3,
       limit: hasText ? 500 : 150,

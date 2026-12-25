@@ -26,6 +26,7 @@ import { createIndex, serializeIndex } from 'sketch-svg-match';
 import { ENGINE_VERSION } from '../styles/line/styles.mjs';
 import { writeSwift } from './swift.mjs';
 import { swiftRuntime } from './swift-runtime.mjs';
+import { lineStrokes, shapeStrokes, strokesSVG } from './sketch-strokes.mjs';
 
 const args = process.argv.slice(2);
 const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
@@ -408,36 +409,25 @@ if (targets.has('site')) {
   // It runs in a worker (site/src/lib/line-shape.ts) and loads when a visitor changes the shape.
   await build({ entryPoints: { _shape: path.join(root, 'site/src/lib/line-shape.worker.js') }, banner: { js: ENGINE_NOTICE }, outdir: path.join(out, 'icons'), bundle: true, format: 'iife', minify: true, target: 'es2020', legalComments: 'none', logLevel: 'warning' });
   clean(path.join(core, '.gen'));
-  // Sketch search indexes: one prebuilt SKM1 file per style, base icons only. The browser
-  // loads a style's file lazily the first time the sketch pad opens, so these stay out of
-  // the initial page load.
-  const sketchLayeredSvg = (ic) => {
-    const inner = renderInner(ic, { k: 'l', paint: palette('#5393FF', 'color'), names: false })
-      .replace(/<filter\b[\s\S]*?<\/filter>/g, '')
-      .replace(/\sfilter="url\([^"]*\)"/g, '');
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEWBOX}" width="31" height="31" fill="none">${inner}</svg>`;
+  // Sketch search: for each style, base icons only, the strokes someone would draw an icon with and
+  // a prebuilt SKM1 index of them. The browser loads them the first time the sketch pad opens, so
+  // they stay out of the initial page load.
+  const sketches = {
+    layered: icons.filter((ic) => !ic.base).map((ic) => [ic.name, shapeStrokes(renderInner(ic, { k: 'l', paint: palette('#5393FF', 'color'), names: false }), 31)]),
+    duotone: duo.filter((x) => !x.meta.base).map((x) => [x.def.name, shapeStrokes(duoMarkup(x.def, { colors: { a: '#5A76F2', b: '#BDC8FA' } }), 16)]),
+    line: lineIcons.filter((x) => !x.meta.base).map((x) => [x.def.name, lineStrokes(x.def)]),
   };
-  const sketchDuoSvg = (def) => {
-    const inner = duoMarkup(def, { colors: { a: '#5A76F2', b: '#BDC8FA' } })
-      .replace(/<g data-l="[^"]*">/g, '<g>')
-      .replace(/ pathLength="1"/g, '')
-      .replace(/__K__/g, 'd');
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="none">${inner}</svg>`;
-  };
-  const sketchSources = {
-    layered: icons.filter((ic) => !ic.base).map((ic) => ({ id: ic.name, svg: sketchLayeredSvg(ic) })),
-    duotone: duo.filter((x) => !x.meta.base).map((x) => ({ id: x.def.name, svg: sketchDuoSvg(x.def) })),
-    line: lineIcons.filter((x) => !x.meta.base).map((x) => ({ id: x.def.name, svg: lineStill(x.def, { id: 'l' }) })),
-  };
-  for (const [style, list] of Object.entries(sketchSources)) {
-    const buf = serializeIndex(createIndex(list, { algorithm: 'hybrid' }));
-    write(path.join(out, `sketch-${style}.bin`), Buffer.from(buf));
+  for (const [style, list] of Object.entries(sketches)) {
+    const bare = list.filter(([, strokes]) => !strokes.length).map(([name]) => name);
+    if (bare.length) throw new Error(`sketch search: no strokes for ${style} ${bare.join(', ')}`);
+    write(path.join(out, `sketch-${style}.json`), JSON.stringify(Object.fromEntries(list)));
+    write(path.join(out, `sketch-${style}.bin`), Buffer.from(serializeIndex(createIndex(list.map(([id, strokes]) => ({ id, svg: strokesSVG(strokes) })), { algorithm: 'hybrid' }))));
   }
   // The index the site searches. It is revalidated on every visit and carries a hash of each
   // module, which lets the modules themselves be cached indefinitely.
   const hashes = Object.fromEntries([...chunks.keys(), '_duotone', '_line', '_shape'].map((chunk) => [chunk, crypto.createHash('sha256').update(fs.readFileSync(path.join(out, 'icons', `${chunk}.js`))).digest('hex').slice(0, 10)]));
   for (const style of ['layered', 'duotone', 'line']) {
-    hashes[`sketch_${style}`] = crypto.createHash('sha256').update(fs.readFileSync(path.join(out, `sketch-${style}.bin`))).digest('hex').slice(0, 10);
+    hashes[`sketch_${style}`] = crypto.createHash('sha256').update(fs.readFileSync(path.join(out, `sketch-${style}.bin`))).update(fs.readFileSync(path.join(out, `sketch-${style}.json`))).digest('hex').slice(0, 10);
   }
   // The site marks the icons of the latest release that added any, and those not released
   // yet, as new. The first release added every icon, so it marks none.

@@ -1,5 +1,5 @@
 // Sketch search: the client-side matching engine, URL stroke encoding and the eraser.
-// The indexes are prebuilt per style at build time (tools/build.mjs) and loaded lazily the
+// The indexes and strokes are prebuilt per style (tools/build.mjs) and loaded lazily the
 // first time the sketch pad opens or a URL carries a sketch.
 import {
   deserializeIndex,
@@ -14,39 +14,53 @@ import {
 import { loadIndex, type IconStyle } from "./icons";
 import { asset } from "./site";
 import { simplifyPoints } from "./sketch-ink";
+import { compareShapes, iconPoints, strokePoints, type ShapePoints } from "./sketch-shape";
 
-const sketchPromises = new Map<IconStyle, Promise<SketchIndex>>();
-const sketchLoaded = new Map<IconStyle, SketchIndex>();
+type IconStrokes = Readonly<Record<string, readonly (readonly number[])[]>>;
+/** One style's icons as drawings: the index that finds candidates and the strokes that rank them. */
+export type SketchSet = { index: SketchIndex; strokes: IconStrokes; points: Map<string, ShapePoints> };
 
-/** The parsed index for a style, once it has loaded. */
-export const peekSketchIndex = (style: IconStyle): SketchIndex | null => sketchLoaded.get(style) ?? null;
+const files = new Map<IconStyle, Promise<SketchSet>>();
+const sketchLoaded = new Map<IconStyle, SketchSet[]>();
 
-/** Loads one style's prebuilt SKM1 index, fetching it once and keeping it in memory. */
-export function loadSketchIndex(style: IconStyle): Promise<SketchIndex> {
-  let promise = sketchPromises.get(style);
+export const sketchSet = (index: SketchIndex, strokes: IconStrokes): SketchSet => ({ index, strokes, points: new Map() });
+
+/** The parsed sets for a style, once they have loaded. */
+export const peekSketchIndex = (style: IconStyle): SketchSet[] | null => sketchLoaded.get(style) ?? null;
+
+function loadFiles(style: IconStyle): Promise<SketchSet> {
+  let promise = files.get(style);
   if (!promise) {
     promise = loadIndex()
       .then(({ hashes }) => {
         const hash = hashes[`sketch_${style}`];
-        const url = asset(`/data/sketch-${style}.bin${hash ? `?v=${hash}` : ""}`);
-        return fetch(url).then((r) => {
-          if (!r.ok) throw new Error(`sketch-${style}.bin: ${r.status}`);
-          return r.arrayBuffer();
+        const get = (ext: string) => fetch(asset(`/data/sketch-${style}.${ext}${hash ? `?v=${hash}` : ""}`)).then((r) => {
+          if (!r.ok) throw new Error(`sketch-${style}.${ext}: ${r.status}`);
+          return r;
         });
+        return Promise.all([get("bin").then((r) => r.arrayBuffer()), get("json").then((r) => r.json() as Promise<IconStrokes>)]);
       })
-      .then((buffer) => {
+      .then(([buffer, strokes]) => {
         if (!isSketchIndexBuffer(buffer)) throw new Error(`sketch-${style}.bin: invalid index`);
-        const index = deserializeIndex(buffer);
-        sketchLoaded.set(style, index);
-        return index;
+        return sketchSet(deserializeIndex(buffer), strokes);
       })
       .catch((e) => {
-        sketchPromises.delete(style);
+        files.delete(style);
         throw e;
       });
-    sketchPromises.set(style, promise);
+    files.set(style, promise);
   }
   return promise;
+}
+
+/**
+ * Loads what a style is searched with, fetching each file once. People draw in lines, so the
+ * two-tone and layered styles are searched by their icons' line versions as well.
+ */
+export async function loadSketchIndex(style: IconStyle): Promise<SketchSet[]> {
+  const sets = await Promise.all((style === "line" ? [style] : [style, "line" as const]).map(loadFiles));
+  sketchLoaded.set(style, sets);
+  return sets;
 }
 
 export type SketchMatchOptions = {
@@ -56,18 +70,42 @@ export type SketchMatchOptions = {
   mirror?: boolean;
 };
 
-/** Matches freehand strokes against one style's index. Strokes are in [0, 1] canvas space. */
-export function matchSketch(index: SketchIndex, strokes: readonly Stroke[], options: SketchMatchOptions = {}): { matches: SketchMatch[]; elapsedMs: number } {
+/** How many of the index's best candidates are compared stroke by stroke. */
+const COMPARED = 150;
+/** How much that comparison counts against the index's own score. */
+const SHAPE_SHARE = 0.6;
+
+function pointsOf(set: SketchSet, id: string): ShapePoints | null {
+  let points = set.points.get(id);
+  if (!points && Object.hasOwn(set.strokes, id)) set.points.set(id, points = iconPoints(set.strokes[id]));
+  return points ?? null;
+}
+
+/**
+ * Matches freehand strokes, in [0, 1] canvas space, against a style's sets. The first set decides
+ * which icons there are; an icon takes the better score of its versions.
+ */
+export function matchSketch(sets: readonly SketchSet[], strokes: readonly Stroke[], options: SketchMatchOptions = {}): { matches: SketchMatch[]; elapsedMs: number } {
   const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
   const t0 = now();
-  const query = prepareQuery(strokes, { algorithm: index.algorithm, mirror: options.mirror ?? false });
+  const query = prepareQuery(strokes, { algorithm: sets[0].index.algorithm, mirror: options.mirror ?? false });
   if (!query) return { matches: [], elapsedMs: 0 };
-  const matches = match(index, query, {
-    limit: options.limit ?? 120,
-    minScore: options.minScore ?? 0.3,
-    filterIds: options.filterIds,
-  });
-  return { matches, elapsedMs: now() - t0 };
+  const limit = options.limit ?? 120;
+  const best = new Map<string, number>();
+  for (const { index } of sets) {
+    const found = match(index, query, { limit: Math.max(limit, COMPARED), minScore: options.minScore ?? 0.3, filterIds: options.filterIds });
+    for (const m of found) if (Object.hasOwn(sets[0].strokes, m.id) && m.score > (best.get(m.id) ?? 0)) best.set(m.id, m.score);
+  }
+  const ranked = Array.from(best, ([id, score]) => ({ id, score })).sort((a, b) => b.score - a.score);
+  const drawn = strokePoints(strokes);
+  const compared = ranked.slice(0, COMPARED).map(({ id, score }) => {
+    const shape = Math.max(...sets.map((set) => { const points = pointsOf(set, id); return points ? compareShapes(drawn, points) : 0; }));
+    return { id, score: score * (1 - SHAPE_SHARE) + shape * SHAPE_SHARE };
+  }).sort((a, b) => b.score - a.score);
+  // The rest follow in the index's order, none above those that were compared.
+  const floor = compared.length ? compared[compared.length - 1].score : 1;
+  const rest = ranked.slice(COMPARED).map(({ id, score }) => ({ id, score: Math.min(score, floor) }));
+  return { matches: [...compared, ...rest].slice(0, limit), elapsedMs: now() - t0 };
 }
 
 // ---------- Eraser ----------
