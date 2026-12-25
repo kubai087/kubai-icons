@@ -94,6 +94,8 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
   const [sketchOpen, setSketchOpen] = useState(false);
+  const sketchBox = useRef<HTMLDivElement>(null);
+  const sketchButton = useRef<HTMLButtonElement>(null);
   const [strokes, setStrokes] = useState<Stroke[]>([]);
   const [sketchIndex, setSketchIndex] = useState<{ style: IconStyle; index: SketchIndex } | null>(null);
   const [sketchLoading, setSketchLoading] = useState(false);
@@ -279,8 +281,19 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   useEffect(() => {
     if (!sketchOpen || open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && !e.defaultPrevented) setSketchOpen(false); };
+    // A click outside closes it too. Only one that also began outside counts, so neither a line
+    // drawn past the edge nor a touch that scrolls the results does.
+    let outside = false;
+    const onDown = (e: PointerEvent) => { outside = !sketchBox.current?.contains(e.target as Node) && !sketchButton.current?.contains(e.target as Node); };
+    const onClick = () => { if (outside) setSketchOpen(false); outside = false; };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown, true);
+    window.addEventListener("click", onClick, true);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown, true);
+      window.removeEventListener("click", onClick, true);
+    };
   }, [sketchOpen, open]);
 
   // A new category or query starts from the top of the grid, not somewhere in the middle
@@ -408,6 +421,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
             />
             <Kbd className="absolute top-1/2 end-11 -translate-y-1/2 pointer-coarse:hidden">/</Kbd>
             <button
+              ref={sketchButton}
               type="button"
               aria-expanded={sketchOpen}
               aria-label={tr("Draw to search", "手绘搜索")}
@@ -420,10 +434,11 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
             </button>
             {/* The pad floats over the controls, so opening or enlarging it moves nothing on the page.
                 It stays mounted while closed, which keeps its undo history. */}
-            <div className={cn("absolute top-full end-0 z-10 mt-2 overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10", !sketchOpen && "hidden")}>
+            <div ref={sketchBox} className={cn("absolute top-full end-0 z-10 mt-2 overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 max-sm:w-full max-sm:max-w-[min(24rem,60svh)]", !sketchOpen && "hidden")}>
               <SketchPad
                 strokes={strokes}
                 onChange={setStrokes}
+                onClose={() => setSketchOpen(false)}
                 loading={sketchLoading}
                 error={sketchError}
               />

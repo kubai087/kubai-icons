@@ -3,7 +3,7 @@
 // canvas coordinates, so resizing the pad keeps a drawing intact.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Stroke, StrokePoint } from "sketch-svg-match";
-import { EraserIcon, MaximizeIcon, MinimizeIcon, RedoIcon, TrashIcon, UndoIcon } from "@/components/kit/ui-icons";
+import { EraserIcon, MaximizeIcon, MinimizeIcon, RedoIcon, TrashIcon, UndoIcon, XIcon } from "@/components/kit/ui-icons";
 import { Button } from "@/components/ui/button";
 import { eraseSketchStrokes } from "@/lib/sketch";
 import { tidyStroke, traceStroke } from "@/lib/sketch-ink";
@@ -12,6 +12,8 @@ import { useTr } from "@/lib/use-locale";
 
 const COMPACT_SIZE = 180;
 const EXPANDED_SIZE = 280;
+/** The largest it gets on a phone, where it is as wide as the search box. */
+const PHONE_SIZE = 384;
 /** The canvas is inverted in the dark theme, so the ink follows the theme without a redraw. */
 const INK = "#111";
 const INK_WIDTH = 0.022;
@@ -27,15 +29,15 @@ const MIN_POINT_DISTANCE = 0.004;
 
 type EraseDrag = { initialStrokes: Stroke[]; currentStrokes: Stroke[]; lastPoint: StrokePoint };
 
-export function SketchPad({ strokes, onChange, loading, error }: {
+export function SketchPad({ strokes, onChange, onClose, loading, error }: {
   strokes: Stroke[];
   onChange: (strokes: Stroke[]) => void;
+  onClose: () => void;
   loading: boolean;
   error: boolean;
 }) {
   const tr = useTr();
   const [expanded, setExpanded] = useState(false);
-  const [viewportWidth, setViewportWidth] = useState(0);
   const [isDrawing, setIsDrawing] = useState(false);
   const [eraserActive, setEraserActive] = useState(false);
   const [history, setHistory] = useState<{ undo: Stroke[][]; redo: Stroke[][] }>({ undo: [], redo: [] });
@@ -56,13 +58,6 @@ export function SketchPad({ strokes, onChange, loading, error }: {
   strokesRef.current = strokes;
   onChangeRef.current = onChange;
 
-  useEffect(() => {
-    const update = () => setViewportWidth(window.innerWidth);
-    update();
-    window.addEventListener("resize", update, { passive: true });
-    return () => window.removeEventListener("resize", update);
-  }, []);
-
   // Strokes set from outside (such as a URL on load) start a fresh history.
   useEffect(() => {
     if (strokes === lastEmittedRef.current) return;
@@ -70,9 +65,6 @@ export function SketchPad({ strokes, onChange, loading, error }: {
     historyRef.current = { undo: [], redo: [] };
     setHistory(historyRef.current);
   }, [strokes]);
-
-  const maxCanvas = Math.max(140, Math.min(EXPANDED_SIZE, (viewportWidth || 360) - 32));
-  const size = Math.min(expanded ? EXPANDED_SIZE : COMPACT_SIZE, maxCanvas);
 
   const redrawCanvas = useCallback(() => {
     if (redrawRafRef.current !== undefined) {
@@ -85,8 +77,8 @@ export function SketchPad({ strokes, onChange, loading, error }: {
     if (!ctx) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    // Always as sharp as the large pad needs, so changing the size only scales the picture.
-    const pixelSize = Math.round(EXPANDED_SIZE * dpr);
+    // Always as sharp as the largest pad needs, so changing the size only scales the picture.
+    const pixelSize = Math.round(PHONE_SIZE * dpr);
     if (canvas.width !== pixelSize || canvas.height !== pixelSize) {
       canvas.width = pixelSize;
       canvas.height = pixelSize;
@@ -357,13 +349,13 @@ export function SketchPad({ strokes, onChange, loading, error }: {
         : "";
 
   const tool = (label: string, icon: React.ReactNode, props: React.ComponentProps<typeof Button>) => (
-    <Button variant="ghost" size="icon-sm" aria-label={label} data-tip={label} {...props} className={cn("text-muted-foreground aria-pressed:bg-muted aria-pressed:text-foreground pointer-coarse:size-8", props.className)}>
+    <Button variant="ghost" size="icon-sm" aria-label={label} data-tip={label} {...props} className={cn("text-muted-foreground aria-pressed:bg-muted aria-pressed:text-foreground pointer-coarse:size-8 max-sm:size-9", props.className)}>
       {icon}
     </Button>
   );
 
   return (
-    <div role="region" aria-label={tr("Draw to search", "手绘搜索")} className="transition-[width] duration-200 ease-out motion-reduce:transition-none" style={{ width: size }}>
+    <div role="region" aria-label={tr("Draw to search", "手绘搜索")} className="w-(--pad) transition-[width] duration-200 ease-out motion-reduce:transition-none max-sm:w-full" style={{ "--pad": `${expanded ? EXPANDED_SIZE : COMPACT_SIZE}px` } as React.CSSProperties}>
       <div className="relative aspect-square w-full">
         {/* The dots lie centred, so they mark the middle of the icon. */}
         <div aria-hidden className="absolute inset-0 bg-center text-foreground/12 [background-image:radial-gradient(currentColor_1px,transparent_1px)]" style={{ backgroundSize: "10% 10%" }} />
@@ -390,8 +382,10 @@ export function SketchPad({ strokes, onChange, loading, error }: {
         {tool(tr("Undo", "撤销"), <UndoIcon />, { disabled: !canUndo, onClick: undo })}
         {tool(tr("Redo", "重做"), <RedoIcon />, { disabled: !canRedo, onClick: redo })}
         {tool(tr("Eraser", "橡皮擦"), <EraserIcon />, { disabled: !hasStrokes && !eraserActive, "aria-pressed": eraserActive, onClick: () => setEraserActive((v) => !v) })}
-        {tool(expanded ? tr("Smaller", "缩小") : tr("Larger", "放大"), expanded ? <MinimizeIcon /> : <MaximizeIcon />, { className: "ms-auto", onClick: () => setExpanded((v) => !v) })}
+        {tool(expanded ? tr("Smaller", "缩小") : tr("Larger", "放大"), expanded ? <MinimizeIcon /> : <MaximizeIcon />, { className: "ms-auto max-sm:hidden", onClick: () => setExpanded((v) => !v) })}
         {tool(tr("Clear", "清空"), <TrashIcon />, { disabled: !hasStrokes, onClick: clear })}
+        {/* On a phone the pad covers most of the screen. Closing sits well away from clearing. */}
+        {tool(tr("Close", "关闭"), <XIcon />, { className: "ms-auto sm:hidden", onClick: onClose })}
       </div>
     </div>
   );
