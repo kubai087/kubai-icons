@@ -46,6 +46,11 @@ const readUrl = () => {
   const set = p.get("set");
   return { q: p.get("q") ?? "", cat: set ? `${SET}${set}` : (p.get("category") ?? ""), icon: p.get("icon") ?? "", style: p.get("style") ?? "", sketch: p.get("sketch") ?? "" };
 };
+/** Whether the page was reloaded with this sketch in its address. Reloading starts over with an empty pad; opening a link shows its drawing. */
+const reloadedWith = (sketch: string) => {
+  const [page] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+  return page?.type === "reload" && new URL(page.name).searchParams.get("sketch") === sketch;
+};
 const writeUrl = (s: { q: string; cat: string; icon: string; style: IconStyle; sketch: string }) => {
   const p = new URLSearchParams();
   if (s.style !== "layered") p.set("style", s.style);
@@ -144,7 +149,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
     if (u.q) setQ(u.q);
     if (u.cat) setCat(u.cat);
     // A sketch in the address opens the pad and starts matching once the index is ready.
-    const decoded = decodeSketchQuery(u.sketch);
+    const decoded = reloadedWith(u.sketch) ? [] : decodeSketchQuery(u.sketch);
     if (decoded.length) {
       setStrokes(decoded);
       setSketchOpen(true);
