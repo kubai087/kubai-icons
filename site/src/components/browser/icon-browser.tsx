@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { startTransition, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { preload, preloadModule } from "react-dom";
-import { ArrowLeftIcon, CopyIcon, RulerIcon, SearchIcon, StrokeWidthIcon } from "@/components/kit/ui-icons";
+import { ArrowLeftIcon, CopyIcon, PenIcon, RulerIcon, SearchIcon, StrokeWidthIcon } from "@/components/kit/ui-icons";
 import { Search } from "kubai-icons-react";
 import { Search as SearchDuo } from "kubai-icons-react/duotone";
 import { copyText } from "@/components/copy-button";
@@ -26,11 +26,14 @@ import { LINE_STROKE, LINE_STROKES, LINE_VARIANTS } from "@/lib/line";
 import { loadIcon, loadIndex, loadKeywords, loadKeywordsLater, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
 import { track } from "@/lib/analytics";
 import { markIconSeen, markNewSetSeen, useNewSetSeen } from "@/lib/seen-new";
+import { decodeSketchQuery, encodeSketchStrokes, loadSketchIndex, matchSketch, peekSketchIndex } from "@/lib/sketch";
 import { agentPrompt, asset, requestUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
+import type { SketchIndex, Stroke } from "sketch-svg-match";
 import { IconGrid, IconGridWait } from "./icon-grid";
 import { IconDialog } from "./icon-dialog";
+import { SketchPad } from "./sketch-pad";
 import { LineShapeControls } from "./line-shape-controls";
 import { StyleIndex } from "./style-index";
 import { MIXED, MIXED_FILL, STYLE_OPTIONS, SWATCHES, colorFor, mixedColor, mixedColors, usePrefs } from "./prefs";
@@ -38,18 +41,19 @@ import { MIXED, MIXED_FILL, STYLE_OPTIONS, SWATCHES, colorFor, mixedColor, mixed
 /** The prefix that marks an icon set among the sidebar entries; category ids never contain a colon. */
 const SET = "set:";
 const readUrl = () => {
-  if (typeof window === "undefined") return { q: "", cat: "", icon: "", style: "" };
+  if (typeof window === "undefined") return { q: "", cat: "", icon: "", style: "", sketch: "" };
   const p = new URLSearchParams(window.location.search);
   const set = p.get("set");
-  return { q: p.get("q") ?? "", cat: set ? `${SET}${set}` : (p.get("category") ?? ""), icon: p.get("icon") ?? "", style: p.get("style") ?? "" };
+  return { q: p.get("q") ?? "", cat: set ? `${SET}${set}` : (p.get("category") ?? ""), icon: p.get("icon") ?? "", style: p.get("style") ?? "", sketch: p.get("sketch") ?? "" };
 };
-const writeUrl = (s: { q: string; cat: string; icon: string; style: IconStyle }) => {
+const writeUrl = (s: { q: string; cat: string; icon: string; style: IconStyle; sketch: string }) => {
   const p = new URLSearchParams();
   if (s.style !== "layered") p.set("style", s.style);
   if (s.q) p.set("q", s.q);
   if (s.cat.startsWith(SET)) p.set("set", s.cat.slice(SET.length));
   else if (s.cat) p.set("category", s.cat);
   if (s.icon) p.set("icon", s.icon);
+  if (s.sketch) p.set("sketch", s.sketch);
   const qs = p.toString();
   window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}`);
 };
@@ -89,6 +93,11 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   const list = useMemo(() => (index ? prepare(listOf(index, styleKey), keywords ?? {}, locale) : []), [index, keywords, locale, styleKey]);
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
+  const [sketchOpen, setSketchOpen] = useState(false);
+  const [strokes, setStrokes] = useState<Stroke[]>([]);
+  const [sketchIndex, setSketchIndex] = useState<{ style: IconStyle; index: SketchIndex } | null>(null);
+  const [sketchLoading, setSketchLoading] = useState(false);
+  const [sketchError, setSketchError] = useState(false);
   const [open, setOpen] = useState<IconMeta | null>(null);
   // The colour of the tile that opened the dialog, so the preview matches it in mixed mode.
   const [openColor, setOpenColor] = useState<string | null>(null);
@@ -114,6 +123,12 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
     const u = readUrl();
     if (u.q) setQ(u.q);
     if (u.cat) setCat(u.cat);
+    // A sketch in the address opens the pad and starts matching once the index is ready.
+    const decoded = decodeSketchQuery(u.sketch);
+    if (decoded.length) {
+      setStrokes(decoded);
+      setSketchOpen(true);
+    }
     // Links to a layered icon set name the layered style too, so a saved style doesn't hide the set.
     if (u.style === "layered" || u.style === "duotone" || u.style === "line") { setPrefs({ style: u.style }); setStyleKey(u.style); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -129,7 +144,39 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
     }, () => setFailed(true));
   }, []);
   useEffect(load, [load]);
-  useEffect(() => { if (index) writeUrl({ q, cat, icon: open?.name ?? "", style: prefs.style }); }, [q, cat, open, index, prefs.style]);
+  useEffect(() => { if (index) writeUrl({ q, cat, icon: open?.name ?? "", style: prefs.style, sketch: encodeSketchStrokes(strokes) }); }, [q, cat, open, index, prefs.style, strokes]);
+  const sketchActive = strokes.length > 0;
+  const needSketch = sketchOpen || sketchActive;
+  useEffect(() => {
+    if (!needSketch) {
+      setSketchLoading(false);
+      setSketchError(false);
+      return;
+    }
+    let live = true;
+    setSketchError(false);
+    const cached = peekSketchIndex(styleKey);
+    if (cached) {
+      setSketchIndex({ style: styleKey, index: cached });
+      setSketchLoading(false);
+      return;
+    }
+    setSketchLoading(true);
+    setSketchIndex(null);
+    loadSketchIndex(styleKey).then(
+      (ix) => {
+        if (!live) return;
+        setSketchIndex({ style: styleKey, index: ix });
+        setSketchLoading(false);
+      },
+      () => {
+        if (!live) return;
+        setSketchLoading(false);
+        setSketchError(true);
+      },
+    );
+    return () => { live = false; };
+  }, [needSketch, styleKey]);
   // A switch closes an open icon of the other style.
   useEffect(() => {
     setOpen((o) => (o && (o.style ?? "layered") !== prefs.style ? null : o));
@@ -193,7 +240,47 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   // Opening the New category, or an icon in it, retires its mark.
   useEffect(() => { if (newSet && cat === NEW_CAT) markNewSetSeen(newSet); }, [cat, newSet]);
   useEffect(() => { if (open?.new) markIconSeen(open.name); }, [open]);
-  const results = useMemo(() => iconsFor(list, query, cat, styleSets), [list, query, cat, styleSets]);
+  const textResults = useMemo(() => iconsFor(list, query, cat, styleSets), [list, query, cat, styleSets]);
+  const sketchMatch = useMemo(() => {
+    if (!sketchActive || !sketchIndex || sketchIndex.style !== styleKey) return null;
+    const hasText = Boolean(query.trim());
+    const scope = hasText ? textResults : iconsFor(list, "", cat, styleSets);
+    if (!scope.length) return { items: [] as Searchable[], elapsedMs: 0 };
+    const allowed = new Map(scope.map((m) => [m.name, m]));
+    const { matches, elapsedMs } = matchSketch(sketchIndex.index, strokes, {
+      filterIds: new Set(allowed.keys()),
+      minScore: hasText ? 0.2 : 0.3,
+      limit: hasText ? 500 : 150,
+    });
+    if (!hasText) {
+      const items: Searchable[] = [];
+      for (const m of matches) {
+        const item = allowed.get(m.id);
+        if (!item) continue;
+        items.push(item);
+      }
+      return { items, elapsedMs };
+    }
+    const rank = new Map(textResults.map((m, i) => [m.name, i]));
+    const scored = matches.flatMap((m) => {
+      const item = allowed.get(m.id);
+      if (!item) return [];
+      const index = rank.get(m.id) ?? 0;
+      const textScore = textResults.length > 1 ? 1 - index / textResults.length : 1;
+      return [{ item, sketch: m.score, combined: (textScore + m.score) / 2 }];
+    });
+    scored.sort((a, b) => b.combined - a.combined || b.sketch - a.sketch || a.item.name.localeCompare(b.item.name));
+    return { items: scored.map((s) => s.item), elapsedMs };
+  }, [sketchActive, sketchIndex, styleKey, strokes, textResults, list, query, cat, styleSets]);
+  const shown = sketchMatch ? sketchMatch.items : textResults;
+  const toggleSketch = () => {
+    if (sketchOpen) {
+      setSketchOpen(false);
+      setStrokes([]);
+    } else {
+      setSketchOpen(true);
+    }
+  };
 
   // A new category or query starts from the top of the grid, not somewhere in the middle
   // of a list that has just changed under the page. The page stops exactly where the
@@ -215,9 +302,9 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   // Search analytics: one event per settled query.
   useEffect(() => {
     if (query.trim().length < 2) return;
-    const id = setTimeout(() => track(results.length ? "search" : "search_empty", { q: query.trim().toLowerCase().slice(0, 40), results: results.length }), 1200);
+    const id = setTimeout(() => track(shown.length ? "search" : "search_empty", { q: query.trim().toLowerCase().slice(0, 40), results: shown.length }), 1200);
     return () => clearTimeout(id);
-  }, [query, results.length]);
+  }, [query, shown.length]);
 
   const openIcon = useCallback((m: IconMeta, color?: string) => {
     setOpen(m);
@@ -304,9 +391,9 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
         {/* The opaque band reaches up to the header, so tiles scrolling past never show
             between the header and the panel or round the panel's corners. */}
         <div ref={bar} className="relative z-30 max-lg:contents lg:pointer-events-none lg:sticky lg:top-header lg:-mt-stick lg:-mb-1 lg:pt-stick lg:pb-6 lg:before:absolute lg:before:inset-0 lg:before:-z-10 lg:before:bg-background/65 lg:before:backdrop-blur-xl lg:before:[mask-image:linear-gradient(to_bottom,black_calc(100%-1.5rem),transparent)]">
-          <div className="flex flex-col gap-3 max-lg:contents lg:pointer-events-auto lg:rounded-panel lg:border lg:p-4">
+          <div className="max-lg:contents lg:pointer-events-auto lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[auto_1fr] lg:gap-y-3 lg:rounded-panel lg:border lg:p-4">
           {/* Below the desktop layout only the search box stays in view. */}
-          <div className="max-lg:sticky max-lg:top-header max-lg:z-30 max-lg:-mx-gutter max-lg:bg-background/80 max-lg:px-gutter max-lg:py-2 max-lg:backdrop-blur-xl">
+          <div className="max-lg:sticky max-lg:top-header max-lg:z-30 max-lg:-mx-gutter max-lg:bg-background/80 max-lg:px-gutter max-lg:py-2 max-lg:backdrop-blur-xl lg:col-start-1 lg:row-start-1 lg:min-w-0">
           <div className="relative">
             <SearchIcon className="pointer-events-none absolute top-1/2 start-3.5 size-[18px] -translate-y-1/2 text-muted-foreground" />
             <Input
@@ -315,13 +402,42 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
               onChange={(e) => { setQ(e.target.value); }}
               onFocus={() => { loadKeywords(locale).catch(() => { /* names and tags still search */ }); }}
               placeholder={tr("Search by name, shape or meaning", "按名称、形状或含义搜索")}
-              className="h-11 rounded-card pe-16 ps-10 text-field"
+              className="h-11 rounded-card pe-20 ps-10 text-field"
               aria-label={tr("Search icons", "搜索图标")}
             />
-            <Kbd className="absolute top-1/2 end-3.5 -translate-y-1/2 pointer-coarse:hidden">/</Kbd>
+            <Kbd className="absolute top-1/2 end-11 -translate-y-1/2 pointer-coarse:hidden">/</Kbd>
+            <button
+              type="button"
+              aria-pressed={sketchOpen}
+              aria-label={tr("Draw to search", "手绘搜索")}
+              title={tr("Draw to search", "手绘搜索")}
+              onClick={toggleSketch}
+              className="absolute top-1/2 end-2 grid size-8 -translate-y-1/2 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground"
+            >
+              <PenIcon className="size-[18px]" />
+            </button>
           </div>
           </div>
-          <div className="max-lg:mt-2 max-lg:mb-3 max-lg:rounded-card max-lg:border max-lg:p-3">
+          <div
+            aria-hidden={!sketchOpen}
+            inert={!sketchOpen}
+            className={cn(
+              "grid transition-[grid-template-rows,grid-template-columns,margin] duration-200 ease-out motion-reduce:transition-none lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-start",
+              sketchOpen ? "grid-rows-[1fr] max-lg:justify-items-center lg:ms-4 lg:grid-cols-[1fr]" : "grid-rows-[0fr] max-lg:-mt-5 lg:ms-0 lg:grid-cols-[0fr]",
+            )}
+          >
+            <div className="min-h-0 min-w-0 overflow-hidden">
+              <SketchPad
+                strokes={strokes}
+                onChange={setStrokes}
+                loading={sketchLoading}
+                error={sketchError}
+                count={shown.length}
+                elapsedMs={sketchMatch?.elapsedMs ?? null}
+              />
+            </div>
+          </div>
+          <div className="max-lg:mt-2 max-lg:mb-3 max-lg:rounded-card max-lg:border max-lg:p-3 lg:col-start-1 lg:row-start-2 lg:min-w-0 lg:self-start">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <Swatches
               className="w-full flex-nowrap justify-between sm:w-auto sm:flex-wrap sm:justify-start max-sm:[&>button]:aspect-square max-sm:[&>button]:h-auto max-sm:[&>button]:min-w-0 max-sm:[&>button]:shrink"
@@ -433,7 +549,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
             </div>
           ) : !index ? (
             <IconGridWait tile={tile} size={gridSize} count={openSet?.icons.length} />
-          ) : results.length === 0 ? (
+          ) : shown.length === 0 ? (
             <div className={"flex flex-col items-center px-4 py-20 text-center"} data-kubai-trigger>
               {/* drawn in the style being browsed, at its current line variant and stroke */}
               <div className={cn(tileStyle({ interactive: false }), "size-20")}>
@@ -446,21 +562,27 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
                 )}
               </div>
               <h2 className="mt-5 max-w-full truncate text-subheading font-semibold">
-                {query.trim() ? tr("No icons for “{query}”", "未找到与“{query}”相关的图标", { query: query.trim() }) : tr("No icons here yet", "暂无图标")}
+                {query.trim()
+                  ? tr("No icons for “{query}”", "未找到与“{query}”相关的图标", { query: query.trim() })
+                  : sketchActive
+                    ? tr("No icons match your drawing", "没有与手绘匹配的图标")
+                    : tr("No icons here yet", "暂无图标")}
               </h2>
-              <div className="mt-5 flex flex-wrap justify-center gap-2">
-                <a href={requestUrl(query)} target="_blank" rel="noreferrer" onClick={() => track("request_icon", { q: query })} className={buttonVariants()}>
-                  {tr("Request this icon", "申请此图标")}
-                </a>
-                <Button variant="outline" onClick={() => { copyText(agentPrompt(query, locale)); track("request_icon", { q: query, via: "agent_prompt" }); }}>
-                  <CopyIcon data-icon="inline-start" />
-                  {tr("Copy agent prompt", "复制提示词")}
-                </Button>
-              </div>
+              {(query.trim() || !sketchActive) && (
+                <div className="mt-5 flex flex-wrap justify-center gap-2">
+                  <a href={requestUrl(query)} target="_blank" rel="noreferrer" onClick={() => track("request_icon", { q: query })} className={buttonVariants()}>
+                    {tr("Request this icon", "申请此图标")}
+                  </a>
+                  <Button variant="outline" onClick={() => { copyText(agentPrompt(query, locale)); track("request_icon", { q: query, via: "agent_prompt" }); }}>
+                    <CopyIcon data-icon="inline-start" />
+                    {tr("Copy agent prompt", "复制提示词")}
+                  </Button>
+                </div>
+              )}
             </div>
           ) : (
             <div ref={gridBox}>
-              <IconGrid icons={results} tile={tile} size={gridSize} color={color} variant={prefs.variant} selecting={selecting && !duo} activeName={open?.name} onOpen={openIcon} />
+              <IconGrid icons={shown} tile={tile} size={gridSize} color={color} variant={prefs.variant} selecting={selecting && !duo} activeName={open?.name} onOpen={openIcon} />
             </div>
           )}
         </div>
@@ -470,7 +592,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
         className="lg:hidden"
         title={tr("Categories", "分类")}
         raised={saved > 0}
-        label={<>{catName}{index ? <span className="ms-1.5 font-normal text-muted-foreground tabular-nums">{results.length}</span> : failed ? null : <span aria-hidden className="skeleton-in ms-1.5 inline-block h-2.5 w-[4ch] rounded-sm bg-skeleton" />}</>}
+        label={<>{catName}{index ? <span className="ms-1.5 font-normal text-muted-foreground tabular-nums">{shown.length}</span> : failed ? null : <span aria-hidden className="skeleton-in ms-1.5 inline-block h-2.5 w-[4ch] rounded-sm bg-skeleton" />}</>}
         trailing={!duo && <>
           <span aria-hidden className="h-5 w-px bg-border" />
           {selectButton("h-9 rounded-pill px-3.5", true)}
