@@ -73,18 +73,21 @@ function iconsFor(all: Searchable[], query: string, cat: string, sets: BrowserSe
   if (cat.startsWith(SET)) {
     const names = sets.find((x) => SET + x.id === cat)?.icons ?? [];
     const byName = new Map(all.map((i) => [i.name, i]));
-    return searchObjects(names.flatMap((n) => byName.get(n) ?? []), query);
+    const members = names.flatMap((n) => byName.get(n) ?? []);
+    if (!query.trim()) return members;
+    // A badged icon in a set stands for itself, not for its object.
+    return searchObjects(members.map((i) => (i.base ? { ...i, base: undefined } : i)), query).flatMap((i) => byName.get(i.name) ?? []);
   }
   return searchObjects(all, query, cat);
 }
 
-/** Those of `scope` that look like the drawing, best first. When there is a text query too, its order counts as much. */
+/** Those of `scope` that look like the drawing, best first. When there is a text query too, its order counts as much. A badged icon is found by its object's shape. */
 async function findSketched(style: IconStyle, strokes: Stroke[], scope: Searchable[], all: Searchable[], queried: boolean): Promise<Searchable[]> {
   if (!scope.length) return [];
-  const rank = new Map(scope.map((m, i) => [m.name, i]));
+  const rank = new Map(scope.map((m, i) => [m.base ?? m.name, i]));
   const bases = all.reduce((n, m) => n + (m.base ? 0 : 1), 0);
   const matches = await searchSketch(style, strokes, {
-    ids: scope.length < bases ? scope.map((m) => m.name) : undefined,
+    ids: scope.length < bases ? [...rank.keys()] : undefined,
     limit: queried ? 500 : 150,
     min: queried ? 0 : 0.5,
   });

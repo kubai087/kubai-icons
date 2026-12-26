@@ -11,6 +11,8 @@ export type Collection = {
   intro: string;
   zhIntro: string;
   icons: string[];
+  /** Sets shown first among the related ones, by id; the others follow by the icons they share. */
+  related?: string[];
 };
 
 export const COLLECTIONS: Collection[] = [
@@ -243,6 +245,7 @@ export const COLLECTIONS: Collection[] = [
     intro: "Icons for AI assistants, generation features and automation builders. On hover, the sparkles turn and twinkle and the wand flicks, which suits buttons such as Generate or Ask AI, and the workflow and webhook icons cover automation steps.",
     zhIntro: "适用于 AI 助手、生成类功能和自动化编排工具的图标。悬停时，星光转动并闪烁，魔杖挥动，适合“生成”“询问 AI”这类按钮；工作流和 Webhook 图标可以表示自动化步骤。",
     icons: ["sparkles", "wand", "bot", "robot-arm", "brain", "cpu", "workflow", "webhook", "network", "message-circle", "speech", "mic", "audio-lines", "image", "scan", "scan-text", "scan-face", "languages", "code", "terminal", "lightbulb", "puzzle", "layers", "database", "search", "function", "sliders"],
+    related: ["ai-features"],
   },
   {
     id: "automotive",
@@ -273,6 +276,21 @@ export const COLLECTIONS: Collection[] = [
     intro: "Icons for garden planners, farm management and sustainability reports. On hover, the sprout grows, the watering can tips and pours, and the wind turbine turns.",
     zhIntro: "适用于园艺规划、农场管理和可持续发展报告的图标。悬停时，幼苗长高，水壶倾斜浇水，风力发电机转动。",
     icons: ["sprout", "seed-packet", "plant", "tree", "flower", "flower-tulip", "sunflower", "leaf", "watering-can", "shovel", "rake", "trowel", "wheelbarrow", "greenhouse", "tractor", "barn", "fence", "beehive", "bee", "rain-barrel", "sun", "cloud-rain", "droplet", "horse", "carrot", "apple", "corn", "grape", "wind-turbine", "solar-panel"],
+  },
+];
+
+/** Icon sets that only the line style has, because their icons are drawn in no other style. Their texts are written for that style. */
+export const LINE_COLLECTIONS: Collection[] = [
+  {
+    id: "ai-features",
+    title: "AI feature icons",
+    zhTitle: "AI 功能图标",
+    description: "Animated line icons for AI features: everyday objects with a sparkle in one corner, for writing, images, audio, chat, search, code and data. For React, Vue, Svelte, SwiftUI, Go and SVG.",
+    zhDescription: "适用于 AI 功能的线性动态图标：常用物体加一颗四角星，覆盖写作、图像、音视频、对话、搜索、编程和数据，提供 React、Vue、Svelte、SwiftUI、Go 组件和 SVG。",
+    intro: "One icon for each thing AI can help with: an everyday object with a four-point sparkle in one corner, such as a document for AI writing or a microphone for voice input. On hover, the sparkle shrinks and grows back. Each is named after its object, with -ai at the end.",
+    zhIntro: "为每种 AI 功能准备的图标：在常用物体的一角加一颗四角星，例如文档表示智能写作，话筒表示语音输入。悬停时，四角星缩小再放大。名称是原图标的名称加上 -ai。",
+    icons: ["search-ai", "message-square-ai", "file-text-ai", "image-ai", "mic-ai", "code-ai", "square-pen-ai", "eraser-ai", "highlighter-ai", "languages-ai", "spell-check-ai", "align-left-ai", "text-cursor-input-ai", "list-ai", "list-checks-ai", "table-ai", "form-ai", "clipboard-ai", "presentation-ai", "notebook-text-ai", "sticky-note-ai", "book-open-ai", "book-ai", "newspaper-ai", "contract-ai", "receipt-ai", "workflow-ai", "crop-ai", "scissors-ai", "lasso-ai", "paintbrush-ai", "palette-ai", "paint-bucket-ai", "pen-tool-ai", "pipette-ai", "layers-ai", "expand-ai", "frame-ai", "scaling-ai", "camera-ai", "focus-ai", "scan-text-ai", "scan-face-ai", "layout-template-ai", "layout-dashboard-ai", "layout-grid-ai", "shapes-ai", "shirt-ai", "user-ai", "sun-ai", "sliders-ai", "cube-ai", "video-ai", "film-ai", "clapperboard-ai", "volume-ai", "music-ai", "headset-ai", "subtitles-ai", "audio-lines-ai", "podcast-ai", "monitor-ai", "playlist-ai", "message-circle-ai", "message-square-text-ai", "mail-ai", "phone-ai", "bell-ai", "reply-ai", "users-ai", "megaphone-ai", "calendar-ai", "globe-ai", "lightbulb-ai", "brain-ai", "database-ai", "folder-ai", "archive-ai", "inbox-ai", "graduation-cap-ai", "telescope-ai", "eye-ai", "bookmark-ai", "link-ai", "history-ai", "network-ai", "terminal-ai", "bug-ai", "git-branch-ai", "git-pull-request-ai", "blocks-ai", "puzzle-ai", "function-ai", "app-window-ai", "smartphone-ai", "cpu-ai", "settings-ai", "wrench-ai", "hammer-ai", "toolbox-ai", "cursor-ai", "server-ai", "cloud-ai", "keyboard-ai", "rocket-ai", "sidebar-ai", "kanban-ai", "chart-bar-ai", "chart-pie-ai", "trending-up-ai", "calculator-ai", "briefcase-ai", "shopping-bag-ai", "shopping-cart-ai", "store-ai", "tag-ai", "shield-ai", "funnel-ai", "target-ai", "map-ai", "map-pin-ai", "home-ai", "stethoscope-ai", "credit-card-ai", "chef-hat-ai", "gauge-ai", "luggage-ai", "gamepad-ai", "leaf-ai", "laptop-ai", "tablet-ai", "watch-ai", "printer-ai", "hard-drive-ai", "memory-stick-ai", "plug-ai", "webhook-ai", "braces-ai", "variable-ai", "binary-ai", "copy-ai", "signature-ai", "stamp-ai", "columns-ai", "blend-ai", "atom-ai", "send-ai", "download-ai", "fingerprint-ai", "scan-barcode-ai", "chart-line-ai", "chart-area-ai", "route-ai", "clock-ai", "timer-ai", "star-ai", "heart-ai", "lock-ai", "gift-ai", "percent-ai", "plane-ai", "building-ai", "factory-ai", "landmark-ai", "cooking-pot-ai", "thumbs-up-ai"],
+    related: ["ai", "developer", "productivity"],
   },
 ];
 
