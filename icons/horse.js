@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '马',
   category: 'nature',
   tags: ['horse', 'pony', 'stallion', 'animal', 'equestrian', 'farm', '骏马'],
+  fit: [1.08, 0, -0.9],
   // A horse's head with a lighter mane; on hover it nods and its mane swings.
   svg: (u) => `<g data-n="h"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${HEAD}" fill="${u.loS}"/></g></g><path d="${HEAD}" stroke-linejoin="round" ${OL}/>
     <circle cx="18.4" cy="10" r="1.4" ${WHITE}/>

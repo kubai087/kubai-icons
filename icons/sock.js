@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '袜子',
   category: 'commerce',
   tags: ['socks', 'clothing', 'apparel', 'laundry', 'foot', 'wear', '短袜', '服饰'],
+  fit: [1.06, 0.6, -0.5],
   variants: ['plus', 'check', 'heart'],
   // A sock with a ribbed cuff, heel and toe patches; on hover the cuff is pulled up the leg.
   svg: (u) => `<g transform="translate(-2 0)">${back(u, sock(4), u.loS, 'b')}

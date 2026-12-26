@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '体育场',
   category: 'travel',
   tags: ['arena', 'stadium', 'sports venue', 'match', 'concert', 'event', '球场', '场馆'],
+  fit: [1, 0, 0.6],
   variants: ['star', 'clock', 'check'],
   // An oval stadium with floodlights on two masts; on hover the floodlights come on.
   svg: (u) => `<path d="M6.6 3.2V8M24.4 3.2V8" fill="none" stroke-width="1.6" stroke-linecap="round" ${DEEPS}/>

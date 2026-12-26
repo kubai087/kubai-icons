@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '音乐播放器',
   category: 'devices',
   tags: ['mp3 player', 'portable player', 'click wheel', 'music', 'audio', '随身听'],
+  fit: [1.02],
   variants: ['plus', 'heart', 'down'],
   // A pocket music player with a click wheel; on hover the centre button is pressed, a finger turns
   // the wheel round and the track plays on.

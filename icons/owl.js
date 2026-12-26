@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '猫头鹰',
   category: 'nature',
   tags: ['owl', 'bird', 'night', 'wisdom', 'learn', 'animal', '夜猫子'],
+  fit: [1.05, 0, -0.7],
   // An owl with big round eyes and ear tufts; on hover it tilts its head and its pupils widen.
   svg: (u) => `<g data-n="o"><g filter="${u.sh}"><g filter="${u.hi}"><g data-n="f"><path d="${BODY}" fill="${u.loS}"/></g></g></g>
     <g data-n="fo"><path d="${BODY}" stroke-linejoin="round" ${OL}/>

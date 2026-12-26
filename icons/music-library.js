@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '音乐库',
   category: 'media',
   tags: ['collection', 'albums', 'songs', 'library', 'records', '曲库'],
+  fit: [1, 0, 0.5],
   variants: ['plus', 'check', 'x', 'heart', 'star', 'down', 'up', 'sync', 'search', 'lock', 'clock'],
   // A stack of albums with a note on the top one; on hover the back album is pulled up out of the stack.
   svg: (u) => {

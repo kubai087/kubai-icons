@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '墨镜',
   category: 'commerce',
   tags: ['shades', 'eyewear', 'summer', 'sun', 'beach', 'fashion', '太阳镜'],
+  fit: [1.08],
   variants: ['plus', 'check', 'heart'],
   // Dark sunglasses under a straight brow bar; on hover they lift and a glint runs across the lenses.
   svg: (u) => `<clipPath id="${u.id('l')}"><path d="${LENSES}"/></clipPath>

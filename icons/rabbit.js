@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '兔子',
   category: 'nature',
   tags: ['rabbit', 'bunny', 'hare', 'pet', 'animal', 'easter', '小兔'],
+  fit: [1.02, 0, 0.8],
   variants: ['heart'],
   // A rabbit's face with two long ears; on hover one ear flops over to the side.
   svg: (u) => `${ear(u, 'l')}${ear(u, 'r')}

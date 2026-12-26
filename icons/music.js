@@ -17,6 +17,7 @@ export default defineIcon({
   zh: '音乐',
   category: 'media',
   tags: ['note', 'song', 'audio', 'melody'],
+  fit: [1.15, -1.1],
   variants: ['plus', 'heart', 'star', 'sparkle'],
   off: true,
   // Two beamed notes that bounce on hover.

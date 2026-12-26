@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '棒球帽',
   category: 'commerce',
   tags: ['hat', 'cap', 'clothing', 'headwear', 'sports', 'fashion', '帽子', '鸭舌帽'],
+  fit: [1.04, 0.5, -0.5],
   variants: ['plus', 'check', 'heart'],
   // A baseball cap side on with its long bill forward; on hover it tips up off the head.
   svg: (u) => `<g data-n="g">${back(u, BILL, u.upS)}${back(u, CROWN, u.loS)}

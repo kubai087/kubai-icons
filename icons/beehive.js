@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '蜂箱',
   category: 'nature',
   tags: ['beehive', 'skep', 'bees', 'honey', 'garden', 'farm', 'beekeeping', '蜂巢', '养蜂', '蜂蜜'],
+  fit: [1.12, 0, -1.2],
   // A beehive; on hover it hums, rocking on its base as the bees stir.
   svg: (u) => COILS.map((d, i) => layer(u, NAMES[i], d, i % 2 ? u.upS : u.loS, i === 3 ? { extra: `<path d="${DOOR}" ${DEEP}/>` } : {})).join(''),
   target: (h) => ({ o: h ? 1 : 0 }),

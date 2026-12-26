@@ -10,6 +10,7 @@ export default nudge(defineIcon({
   zh: '水壶',
   category: 'home',
   tags: ['teakettle', 'boil', 'kitchen', 'tea', 'hot water', 'stove', '烧水壶', '茶壶'],
+  fit: [1.07, -0.3],
   variants: [],
   // A stovetop kettle; on the boil, its lid jumps and rattles and a tall wisp of steam rises
   // from its spout on hover.

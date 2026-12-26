@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '灯塔',
   category: 'travel',
   tags: ['beacon', 'coast', 'harbor', 'sea', 'navigation', 'guide', '海岸'],
+  fit: [1.15],
   // A striped lighthouse under its lantern; on hover the lamp casts beams to both sides.
   svg: (u) => `<path data-n="bm" d="${BEAM}" ${SOFT}/>
     ${back(u, rr(12.2, 3.4, 6.6, 6.4, 0.6), u.loS)}

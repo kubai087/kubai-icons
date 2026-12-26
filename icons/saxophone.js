@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '萨克斯',
   category: 'media',
   tags: ['sax', 'jazz', 'woodwind', 'instrument', 'music', 'band', '爵士', '乐器'],
+  fit: [1.02, -0.7],
   // A saxophone with a mouthpiece, a U-shaped bow and a flared bell; on hover it rocks as if being played.
   svg: (u) => `<g data-n="g">
     ${back(u, BODY, u.loS)}

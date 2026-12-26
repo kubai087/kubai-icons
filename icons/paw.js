@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '爪印',
   category: 'nature',
   tags: ['pet', 'animal', 'dog', 'cat', 'paw print', '宠物'],
+  fit: [1, 0, -0.7],
   variants: ['heart'],
   // A paw with four lighter toe pads; on hover it presses down and the toes spread.
   svg: (u) => `<g data-n="pd"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${PAD}" fill="${u.loS}"/></g></g><path d="${PAD}" ${OL}/></g>

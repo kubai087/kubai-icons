@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '溜溜球',
   category: 'sports',
   tags: ['yoyo', 'toy', 'string', 'spin', 'play', 'trick', '玩具', '悠悠球'],
+  fit: [1.08, 0, -1.2],
   // Two discs on an axle seen at an angle, the string rising from between them to a finger loop; on hover it runs down the string and climbs back.
   svg: (u) => `<circle cx="${LOOP[0]}" cy="${LOOP[1]}" r="2.2" fill="none" stroke-width="1.6" ${DEEPS}/>
     <g data-n="b">${back(u, ellipse(BX, CY, RX, RY), u.loS)}</g>

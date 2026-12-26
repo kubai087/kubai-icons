@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '主页',
   category: 'home',
   tags: ['house', 'start', 'main', 'building'],
+  fit: [1.07, 0, -1],
   variants: ['plus', 'check', 'x', 'heart', 'star', 'lock', 'search', 'cog', 'sparkle'],
   // The new-tab home: a house whose door swings out past its hinge on hover, leaving the
   // doorway open.

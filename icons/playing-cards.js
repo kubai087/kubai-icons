@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '扑克牌',
   category: 'sports',
   tags: ['cards', 'poker', 'deck', 'card game', 'casino', 'solitaire', '纸牌', '扑克'],
+  fit: [1, 0.6, -1],
   // Two playing cards fanned in the hand; on hover the fan spreads wider.
   svg: (u) => layer(u, 'a', CARD, u.loS) + layer(u, 'b', CARD, u.upS, { extra: `<path d="${SUIT}" ${DEEP}/>` }),
   target: (h) => ({ o: h ? 1 : 0 }),

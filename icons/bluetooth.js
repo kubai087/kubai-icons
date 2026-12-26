@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '蓝牙',
   category: 'devices',
   tags: ['wireless', 'pair', 'connect', 'bt', '配对'],
+  fit: [1.1],
   variants: ['check', 'x', 'search', 'sync', 'alert'],
   off: true,
   badgeAt: [22.8, 19.2],

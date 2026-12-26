@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '信号',
   category: 'devices',
   tags: ['cellular', 'reception', 'network', 'bars', 'mobile data', '手机信号'],
+  fit: [1.09, -0.8],
   variants: ['check', 'x', 'alert'],
   off: true,
   // Signal bars, two of four strong; on hover a pulse runs up through the bars and the rest

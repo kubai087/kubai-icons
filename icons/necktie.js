@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '领带',
   category: 'commerce',
   tags: ['tie', 'formal', 'business', 'suit', 'office', 'clothing', '西装', '正装'],
+  fit: [1.12, 0, -0.5],
   variants: ['plus', 'check'],
   // A striped necktie hanging from its knot; on hover the blade swings as if caught by a breeze.
   svg: (u) => `<clipPath id="${u.id('b')}"><path d="${BLADE}"/></clipPath>

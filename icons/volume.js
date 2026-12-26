@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '音量',
   category: 'media',
   tags: ['sound', 'speaker', 'audio', 'loud'],
+  fit: [1.25, 1.3],
   off: true,
   // A speaker whose sound waves grow louder on hover.
   svg: (u) => {

@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '调制解调器',
   category: 'devices',
   tags: ['dial-up', 'broadband', 'internet', 'network', 'dsl', 'cable modem', '猫', '光猫'],
+  fit: [1.05],
   variants: ['check', 'x', 'alert'],
   off: true,
   // A low modem with a row of status lights and arrows for data going each way; on hover the

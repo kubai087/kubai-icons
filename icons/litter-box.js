@@ -17,6 +17,7 @@ export default nudge(defineIcon({
   zh: '猫砂盆',
   category: 'home',
   tags: ['litter tray', 'cat litter', 'litter scoop', 'cat toilet', 'pet', 'cleaning', '猫砂', '猫厕所', '铲屎', '宠物'],
+  fit: [1, -0.4, -0.9],
   variants: ['check', 'clock'],
   // A litter tray with a scoop over it; on hover the scoop dips in and sifts.
   svg: (u) => `${layer(u, 'l', LITTER, u.loS)}

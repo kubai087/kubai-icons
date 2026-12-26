@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '耳机',
   category: 'media',
   tags: ['audio', 'listen', 'music', 'headset'],
+  fit: [1.03, 0, -0.9],
   variants: ['check', 'x'],
   off: true,
   // Headphones that bob to a beat on hover: twice the band flexes wider and the cups pump

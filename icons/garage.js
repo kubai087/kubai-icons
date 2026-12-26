@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '车库',
   category: 'home',
   tags: ['car park', 'parking', 'carport', 'roller door', 'storage', '停车', '车位'],
+  fit: [1.06, 0, -1.1],
   variants: ['plus', 'check', 'lock'],
   // A house-shaped garage whose roller door rolls up on hover, showing the car parked inside.
   svg: (u) => {

@@ -18,6 +18,7 @@ export default defineIcon({
   zh: '理发店灯柱',
   category: 'commerce',
   tags: ['barber', 'barbershop', 'hair salon', 'haircut', 'salon', 'sign', 'shop', 'hairdresser', '理发店', '美发', '理发', '转灯'],
+  fit: [1.07],
   variants: ['check', 'clock', 'heart'],
   // A barber's pole; on hover it turns, so its stripes travel up the glass.
   svg: (u) => `${layer(u, 'k', BALL, u.upS)}${layer(u, 't', TIP, u.upS)}${layer(u, 'g', GLASS, u.loS)}

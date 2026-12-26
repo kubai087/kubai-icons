@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '电池',
   category: 'devices',
   tags: ['battery', 'charge', 'power', 'energy'],
+  fit: [1.06],
   variants: ['alert'],
   // A battery with a charging bolt that fills from low to nearly full on hover.
   svg: (u) => {

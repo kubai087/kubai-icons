@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '电源',
   category: 'devices',
   tags: ['power button', 'on', 'off', 'shutdown', 'switch', '开关机'],
+  fit: [1.05],
   variants: ['clock'],
   // A round power button; on hover it is pressed in and lights up.
   svg: (u) => {

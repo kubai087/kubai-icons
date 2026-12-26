@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '银行',
   category: 'commerce',
   tags: ['bank', 'building', 'finance', 'government', 'museum', 'institution', '机构'],
+  fit: [1, 0, -0.5],
   variants: ['plus', 'check', 'x', 'search', 'lock', 'cog'],
   // A columned bank building; on hover the coin on its pediment is tossed
   // up toward the viewer, spins once and lands back.

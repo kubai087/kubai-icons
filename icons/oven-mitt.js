@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '隔热手套',
   category: 'home',
   tags: ['oven glove', 'pot holder', 'hot', 'baking', 'kitchen', 'heat', '烤箱手套'],
+  fit: [1.03],
   variants: [],
   // A padded mitt with a thumb and a flame on the back; on hover the thumb squeezes to grip.
   svg: (u) => `<g data-n="g"><g data-n="th">${solid(u, THUMB)}</g>${solid(u, MAIN)}

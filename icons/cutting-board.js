@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '砧板',
   category: 'home',
   tags: ['chopping board', 'knife', 'chop', 'kitchen', 'prep', 'cooking', '菜板', '切菜'],
+  fit: [1, 0, -0.4],
   variants: [],
   // A paddle board with a kitchen knife lying on it; on hover the knife rocks in a chop.
   svg: (u) => `${solid(u, BOARD)}<g transform="translate(1.2 0) rotate(-32 15.5 14.6)"><g data-n="kn">

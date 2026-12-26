@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '叠叠圈',
   category: 'education',
   tags: ['stacking rings', 'ring stacker', 'toy', 'baby', 'kindergarten', 'sorting', '叠叠乐', '套圈', '早教', '玩具'],
+  fit: [1.11, 0, -0.9],
   // A ring-stacking toy; on hover the rings hop on the peg one after another, top first.
   svg: (u) => `<path d="${PEG}" fill="${u.upS}"/><path d="${PEG}" ${OL}/>
     <g filter="${u.sh}"><g filter="${u.hi}"><path d="${BASE}" fill="${u.loS}"/></g></g><path d="${BASE}" ${OL}/>

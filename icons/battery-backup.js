@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '不间断电源',
   category: 'devices',
   tags: ['ups', 'power backup', 'uninterruptible', 'surge', 'outage', 'emergency power', 'UPS 电源', '后备电源'],
+  fit: [0.94],
   variants: ['check', 'x', 'alert', 'bolt'],
   // A power backup unit with a large battery above its outlet; on hover the battery drains to
   // carry the outlet and then charges back up.

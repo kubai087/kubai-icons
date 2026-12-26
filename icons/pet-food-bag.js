@@ -31,6 +31,7 @@ export default defineIcon({
   zh: '宠物粮袋',
   category: 'home',
   tags: ['pet food', 'dog food', 'cat food', 'kibble', 'bag', 'pet', '狗粮', '猫粮', '宠物粮', '宠物'],
+  fit: [1.01],
   variants: ['plus', 'check', 'heart'],
   // A bag of pet food with a paw print; on hover it tips over to the right, a few pieces of
   // kibble fall from its top, and it rights itself.

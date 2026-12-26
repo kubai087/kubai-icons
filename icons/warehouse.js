@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '仓库',
   category: 'home',
   tags: ['storage', 'depot', 'inventory', 'logistics', 'garage', '库房'],
+  fit: [1.02, 0, -1.4],
   variants: ['plus', 'check', 'search', 'lock'],
   // A gabled warehouse whose roller door rolls up on hover, showing a crate inside.
   svg: (u) => {

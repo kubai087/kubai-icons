@@ -15,6 +15,7 @@ export default defineIcon({
   zh: '字母积木',
   category: 'education',
   tags: ['abc', 'letters', 'toy blocks', 'kindergarten', 'alphabet', 'learn', '识字', '早教', '幼儿园'],
+  fit: [1.12, 0, -0.1],
   // Three letter blocks stacked in a pyramid; on hover the top block is lifted and set
   // back down with a little tilt, as a child stacks it.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><path d="${LEFT}" fill="${u.loS}"/></g></g><path d="${LEFT}" ${OL}/>
