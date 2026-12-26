@@ -1,10 +1,10 @@
 import { IntentLink } from "@/components/kit/intent-link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
+import { PageHeader } from "@/components/page-header";
 import { buttonVariants } from "@/components/ui/button";
-import { Container, Heading } from "@/components/kit/layout";
+import { Container } from "@/components/kit/layout";
 import { chip } from "@/components/kit/styles";
 import { IconLinks } from "@/components/browser/icon-links";
 import { allCategories, categoryById, iconsIn } from "@/lib/catalog";
@@ -56,12 +56,13 @@ export function CategoryPageBody({ id, locale }: { id: string; locale: Locale })
         }}
       />
       <div className="space-y-8">
-      <Breadcrumbs trail={[{ name: pick(locale, "Icons", "图标"), path: localize("/icons/", locale) }, { name, path: localize(`/icons/category/${id}/`, locale) }]} />
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <Heading level={1} title={titleFor(name, locale)} lead={visibleLead(icons.length, locale)} />
-        <IntentLink href={localize(`/icons/?category=${id}`, locale)} className={buttonVariants({ variant: "outline" })}>{pick(locale, "Search & recolor", "在图标库中查看")}</IntentLink>
-      </div>
-      <IconLinks icons={icons} locale={locale} />
+        <PageHeader
+          trail={[{ name: pick(locale, "Icons", "图标"), path: localize("/icons/", locale) }, { name, path: localize(`/icons/category/${id}/`, locale) }]}
+          title={titleFor(name, locale)}
+          lead={visibleLead(icons.length, locale)}
+          actions={<IntentLink href={localize(`/icons/?category=${id}`, locale)} className={buttonVariants({ variant: "outline" })}>{pick(locale, "Search & recolor", "在图标库中查看")}</IntentLink>}
+        />
+        <IconLinks icons={icons} locale={locale} />
       </div>
       <CategoryCollections id={id} locale={locale} />
       <PageSection title={pick(locale, "Icon categories", "图标分类")}>
