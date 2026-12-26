@@ -146,7 +146,7 @@ export function HeroWall() {
 
   return (
     <div
-      className="flex w-full flex-col gap-3"
+      className="flex w-full min-w-0 flex-col gap-3"
       onPointerEnter={(e) => { if (e.pointerType === "mouse") setHovered(true); }}
       onPointerLeave={(e) => { if (e.pointerType === "mouse") setHovered(false); }}
     >

@@ -14,7 +14,7 @@ export function Segmented<V extends string>({ value, options, onChange, label, d
   label?: string;
   /** Narrower items, for icon labels. */
   dense?: boolean;
-  /** On phones, the full width of the row, its items equally wide. */
+  /** On phones, the full width of the row, its items equally wide, with less padding so long labels fit. */
   fill?: boolean;
 }) {
   const { ref, style, arrows } = useScrollRow<HTMLDivElement>();
@@ -28,7 +28,7 @@ export function Segmented<V extends string>({ value, options, onChange, label, d
               key={o.value}
               value={o.value}
               data-tip={o.title}
-              className={cn("tap relative h-[26px] min-w-fit pointer-coarse:h-[34px] rounded-(--radius-in-3)! text-muted-foreground pointer-coarse:after:w-full", fill && "max-sm:flex-[1_0_0]", dense ? "group-data-[spacing=0]/toggle-group:px-2" : "group-data-[spacing=0]/toggle-group:px-3", " hover:bg-transparent aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-xs aria-pressed:in-[[data-glide]]:bg-transparent! aria-pressed:in-[[data-glide]]:shadow-none!")}
+              className={cn("tap relative h-[26px] min-w-fit pointer-coarse:h-[34px] rounded-(--radius-in-3)! text-muted-foreground pointer-coarse:after:w-full", dense ? "group-data-[spacing=0]/toggle-group:px-2" : "group-data-[spacing=0]/toggle-group:px-3", fill && "max-sm:flex-[1_0_0] max-sm:group-data-[spacing=0]/toggle-group:px-1", " hover:bg-transparent aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-xs aria-pressed:in-[[data-glide]]:bg-transparent! aria-pressed:in-[[data-glide]]:shadow-none!")}
             >
               {o.label}
             </ToggleGroupItem>
