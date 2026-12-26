@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/page-header";
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/kit/layout";
 import { chip } from "@/components/kit/styles";
+import { SearchIcon } from "@/components/kit/ui-icons";
 import { IconLinks } from "@/components/browser/icon-links";
 import { allCategories, categoryById, iconsIn } from "@/lib/catalog";
 import { localize, pick, type Locale } from "@/lib/i18n";
@@ -60,7 +61,7 @@ export function CategoryPageBody({ id, locale }: { id: string; locale: Locale })
           trail={[{ name: pick(locale, "Icons", "图标"), path: localize("/icons/", locale) }, { name, path: localize(`/icons/category/${id}/`, locale) }]}
           title={titleFor(name, locale)}
           lead={visibleLead(icons.length, locale)}
-          actions={<IntentLink href={localize(`/icons/?category=${id}`, locale)} className={buttonVariants({ variant: "outline" })}>{pick(locale, "Search & recolor", "在图标库中查看")}</IntentLink>}
+          actions={<IntentLink href={localize(`/icons/?category=${id}`, locale)} className={buttonVariants({ variant: "outline" })}><SearchIcon data-icon="inline-start" />{pick(locale, "Search & recolor", "在图标库中查看")}</IntentLink>}
         />
         <IconLinks icons={icons} locale={locale} />
       </div>

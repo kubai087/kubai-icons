@@ -32,6 +32,9 @@ export const chip = cva("focus-inset inline-flex h-7 shrink-0 items-center round
   defaultVariants: { active: false },
 });
 
+/** A small link in a group of labels: an icon's category and keywords. */
+export const tagLink = "tap relative inline-flex h-6 items-center rounded-control bg-surface px-2 text-caption text-muted-foreground no-underline transition-colors hover:bg-surface-hover hover:text-foreground pointer-coarse:h-8";
+
 /** A bordered block: code, install commands, small cards. */
 export const card = "rounded-card border bg-muted/40";
 /** A large bordered area: toolbars, feature grids. */

@@ -3,8 +3,6 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { Container } from "@/components/kit/layout";
-import { chip } from "@/components/kit/styles";
-import { cn } from "@/lib/utils";
 import { IntentLink } from "@/components/kit/intent-link";
 import { IconLinks } from "@/components/browser/icon-links";
 import { IconPageView } from "@/components/browser/icon-page-view";
@@ -124,9 +122,9 @@ export function IconPageBody({ name, locale }: { name: string; locale: Locale })
               ...(sets.length ? [{
                 label: pick(locale, "In icon sets", "所属合集"),
                 value: (
-                  <ul className="flex flex-wrap gap-1.5">
+                  <ul className="grid justify-items-start gap-1.5">
                     {sets.map((c) => (
-                      <li key={c.id}><IntentLink href={localize(`/icons/sets/${c.id}/`, locale)} className={cn(chip(), "border")}>{pick(locale, c.title, c.zhTitle)}</IntentLink></li>
+                      <li key={c.id}><IntentLink href={localize(`/icons/sets/${c.id}/`, locale)} className="underline underline-offset-4 hover:text-foreground">{pick(locale, c.title, c.zhTitle)}</IntentLink></li>
                     ))}
                   </ul>
                 ),

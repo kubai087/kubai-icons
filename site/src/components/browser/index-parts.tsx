@@ -34,7 +34,7 @@ export function IndexSection({ zh, total, count, cards, names }: { zh: boolean; 
   );
 }
 
-/** One category as a card: its name, its count and a row of its icons. */
+/** One category or icon set as a card: its name, its count and a row of its icons. */
 export function IndexCard({ href, name, count, zh, onClick, icons }: { href: string; name: string; count: number; zh: boolean; onClick?: (e: React.MouseEvent) => void; icons: ReactNode[] }) {
   return (
     <li>
