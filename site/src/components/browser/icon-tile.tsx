@@ -63,7 +63,7 @@ export const IconTile = memo(function IconTile({ meta, size, raster, color, vari
         // The detail preview is drawn while the pointer rests here, so it is ready on click.
         onPointerEnter={() => { if (icon) prefetchIcon(icon, { color, variant }, PREVIEW_SIZE); }}
         data-kubai-trigger
-        data-tip={meta.name}
+        data-tip={name}
         className={cn(tile({ active: activeState, named: true }), "aspect-square w-full")}
       >
         {line ? (

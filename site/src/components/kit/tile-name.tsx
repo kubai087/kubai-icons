@@ -4,8 +4,8 @@ import { cn } from "@/lib/utils";
 /**
  * An icon's name on its tile: a small label in the bottom corner that shows on hover, focus and
  * press, or always with `shown`, such as while the tile is open. The tile around it is
- * `tile({ named: true })`. Give the tile the icon's code name as `data-tip`: a hint then adds it
- * where the label is cut off or in another language.
+ * `tile({ named: true })`. Give the tile the same name as `data-tip`: a hint then shows it in full
+ * where the label is cut off, and nowhere else.
  */
 export function TileName({ shown = false, children }: { shown?: boolean; children: ReactNode }) {
   return (
