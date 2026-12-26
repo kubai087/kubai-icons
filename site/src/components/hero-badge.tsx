@@ -18,7 +18,8 @@ export function SkillBadge({ className }: { className?: string }) {
   );
 }
 
-/** The line under the headline. The words in square brackets link to the licence and name it on hover. */
+/** The line under the headline. The words in square brackets link to the licence and name it on hover;
+ * on phones they are plain text. */
 export function HeroIntro({ className }: { className?: string }) {
   const tr = useTr();
   const loc = useLocalize();
@@ -29,7 +30,7 @@ export function HeroIntro({ className }: { className?: string }) {
   return (
     <p className={className}>
       {before}
-      <Link href={loc("/license/")} data-tip={tr("MIT license", "MIT 协议")} className="underline decoration-muted-foreground/30 decoration-1 underline-offset-[5px] transition-colors hover:text-foreground">
+      <Link href={loc("/license/")} data-tip={tr("MIT license", "MIT 协议")} className="underline decoration-muted-foreground/30 decoration-1 underline-offset-[5px] transition-colors hover:text-foreground max-sm:pointer-events-none max-sm:no-underline">
         {license}
       </Link>
       {after}

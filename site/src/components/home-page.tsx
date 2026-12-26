@@ -64,10 +64,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             <div className="rise-in w-fit max-w-full space-y-3 [--i:4]">
               <InstallTabs />
               <HeroStats icons={iconCount() + duotoneCount() + lineCount()} />
-            </div>
-            <div className="rise-in flex items-start gap-x-3 text-control max-sm:flex-col [--i:5]">
-              <span className="shrink-0 py-1 text-muted-foreground max-sm:pb-0">{pick(locale, "Special sponsor", "特别赞助")}</span>
-              <SponsorSlot />
+              <SponsorSlot className="mt-6" />
             </div>
           </div>
           <HeroWall />
