@@ -7,8 +7,10 @@ export const tile = cva("grid place-items-center rounded-tile bg-surface transit
   variants: {
     interactive: { true: "hover:bg-surface-hover active:scale-[.97] motion-reduce:active:scale-100", false: "" },
     active: { true: "bg-surface-hover ring-1 ring-foreground/20 in-[[data-glide]]:bg-transparent in-[[data-glide]]:ring-0", false: "" },
+    /** Carries its icon's name, a TileName. */
+    named: { true: "group/named relative", false: "" },
   },
-  defaultVariants: { interactive: true, active: false },
+  defaultVariants: { interactive: true, active: false, named: false },
 });
 
 /** A row in a side list: icon categories, docs pages. */
