@@ -4,14 +4,14 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { BookmarkIcon, SearchIcon } from "@/components/kit/ui-icons";
-import { Breadcrumbs } from "@/components/breadcrumbs";
 import { DocLink } from "@/components/doc-link";
 import { Code } from "@/components/docs/prose";
 import { JsonLd } from "@/components/json-ld";
 import { IconLinks } from "@/components/browser/icon-links";
 import { LineLookControls } from "@/components/browser/line-look";
 import { LineShapeControls } from "@/components/browser/line-shape-controls";
-import { Container, Heading } from "@/components/kit/layout";
+import { Container } from "@/components/kit/layout";
+import { PageHeader } from "@/components/page-header";
 import { chip } from "@/components/kit/styles";
 import { buttonVariants } from "@/components/ui/button";
 import { localize, type Locale } from "@/lib/i18n";
@@ -123,16 +123,17 @@ export function SetsIndex({ locale, style = "layered" }: { locale: Locale; style
   const sets = setsOf(style);
   return (
     <Container className="space-y-8 pt-8 pb-section">
-      <Breadcrumbs trail={crumbs(style, locale)} />
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-        <Heading level={1} title={zh ? t.zhTitle : t.title} lead={zh ? INDEX_LEAD.zh : INDEX_LEAD.en} />
-        <div className="flex items-center gap-3">
+      <PageHeader
+        trail={crumbs(style, locale)}
+        title={zh ? t.zhTitle : t.title}
+        lead={zh ? INDEX_LEAD.zh : INDEX_LEAD.en}
+        actions={<>
           <span className="text-control text-muted-foreground">{zh ? `${sets.length} 个合集` : `${sets.length} sets`}</span>
           <IntentLink href={localize(browserHref(style), locale)} className={buttonVariants({ variant: "outline" })}>
             <SearchIcon data-icon="inline-start" />{zh ? "搜索全部图标" : "Search all icons"}
           </IntentLink>
-        </div>
-      </div>
+        </>}
+      />
       <StyleBar style={style}>
         <StyleLinks current={style} hrefs={SET_STYLES.map((s) => [s, setsPath(s)])} locale={locale} />
       </StyleBar>
@@ -166,10 +167,11 @@ export function SetPageBody({ id, locale, style = "layered" }: { id: string; loc
         }}
       />
       <div className="space-y-8">
-        <Breadcrumbs trail={[...crumbs(style, locale), { name: title, path: localize(setPath(style, id), locale) }]} />
-        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-          <Heading level={1} title={title} lead={zh ? c.zhIntro : c.intro} />
-          <div className="flex flex-wrap items-center gap-3">
+        <PageHeader
+          trail={[...crumbs(style, locale), { name: title, path: localize(setPath(style, id), locale) }]}
+          title={title}
+          lead={zh ? c.zhIntro : c.intro}
+          actions={<>
             <span className="text-control text-muted-foreground">{zh ? `${count} 个图标` : `${count} icons`}</span>
             {layered && (
               <a href={saveHref(c)} className={buttonVariants({ variant: "outline" })}>
@@ -179,8 +181,8 @@ export function SetPageBody({ id, locale, style = "layered" }: { id: string; loc
             <IntentLink href={localize(browserSetHref(style, id), locale)} className={buttonVariants({ variant: layered ? "ghost" : "outline" })}>
               <SearchIcon data-icon="inline-start" />{zh ? "在图标库中打开" : "Open in the icon browser"}
             </IntentLink>
-          </div>
-        </div>
+          </>}
+        />
         <StyleBar style={style}>
           <StyleLinks current={style} hrefs={stylesWith(id).map((s) => [s, setPath(s, id)])} locale={locale} />
         </StyleBar>
