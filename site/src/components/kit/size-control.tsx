@@ -62,7 +62,7 @@ export function SizeField({ icon: Icon, className, ...props }: SizeProps & { ico
   const id = useId();
   const { value, onChange, min, max, step, decimals, label, commonLabel, pixelsLabel } = props;
   return (
-    <div className={cn("field flex h-8 min-w-0 items-center rounded-lg border border-input shadow-(--control-field-shadow) transition-[border-color] dark:bg-input/30 pointer-coarse:h-10", className)}>
+    <div className={cn("field flex h-8 min-w-0 items-center rounded-lg border border-input-edge bg-input-fill shadow-(--control-field-shadow) transition-[border-color] pointer-coarse:h-10", className)}>
       <label htmlFor={id} className="flex h-full min-w-0 items-center text-control text-muted-foreground">
         <span data-tip={label} className="grid h-full place-items-center ps-2.5 max-sm:hidden"><Icon className="size-4" /></span>
         <span className="truncate ps-2.5 sm:hidden">{label}</span>

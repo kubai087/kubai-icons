@@ -57,11 +57,11 @@ export function SponsorCards({ className }: { className?: string }) {
   const tr = useTr();
   const locale = useLocale();
   const places = Array.from({ length: SPONSOR_PLACES }, (_, i) => SPONSORS[i] ?? null);
-  const place = "focus-inset flex items-center gap-3.5 bg-background p-panel transition-colors hover:bg-surface";
+  const place = "focus-inset flex items-center gap-3.5 bg-background dark:bg-box p-panel transition-colors hover:bg-surface";
   return (
     <section className={cn("space-y-2.5", className)}>
       <h2 className="text-control font-medium text-muted-foreground">{tr("Sponsors", "赞助")}</h2>
-      <div className="grid gap-px overflow-hidden rounded-panel border bg-border bg-clip-padding sm:grid-cols-3">
+      <div className="grid gap-px overflow-hidden rounded-panel border border-box-edge bg-border bg-clip-padding sm:grid-cols-3">
         {places.map((sponsor, i) =>
           sponsor ? (
             <a key={i} href={withSource(sponsor.site)} target="_blank" rel="sponsored noopener" onClick={() => trackOpen(`card_${i + 1}`, sponsor)} className={place}>

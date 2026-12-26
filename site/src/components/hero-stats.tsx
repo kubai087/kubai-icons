@@ -23,7 +23,7 @@ export function HeroStats({ icons, className }: { icons: number; className?: str
   const tr = useTr();
   return (
     // Left out of the width of what holds it, so it follows the install box above.
-    <dl className={cn("grid grid-cols-3 rounded-card border contain-inline-size", className)}>
+    <dl className={cn("grid grid-cols-3 rounded-card border border-box-edge bg-box contain-inline-size", className)}>
       <Stat label={tr("Icons", "图标")} value={icons} />
       <Stat label={tr("Downloads", "累计下载")} value={COUNTS.total} icon={<NpmIcon role="img" aria-hidden={false} aria-label="npm" className="size-3" />} />
       <Stat label={tr("Past week", "近一周下载")} value={COUNTS.week} />

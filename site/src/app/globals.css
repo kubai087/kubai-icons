@@ -92,6 +92,11 @@
   --color-brand: var(--brand);
   --color-positive: var(--positive);
   --color-skeleton: var(--skeleton);
+  --color-box: var(--box);
+  --color-box-edge: var(--box-edge);
+  --color-input-fill: var(--input-fill);
+  --color-input-edge: var(--input-edge);
+  --color-float-edge: var(--float-edge);
 }
 
 /* Spacing scale: page gutter, vertical rhythm between sections, header height, the gap
@@ -175,6 +180,23 @@
   --surface-hover: var(--muted);
 }
 
+/* Boxes, text fields and floating layers. The light theme outlines them. The dark one sets them off with a
+   lighter fill instead: fields and other controls have no line, boxes and floating layers a faint one. */
+:root {
+  --box: transparent;
+  --box-edge: var(--border);
+  --input-fill: transparent;
+  --input-edge: var(--input);
+  --float-edge: color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+.dark {
+  --box: oklch(0.215 0 0);
+  --box-edge: oklch(1 0 0 / 5%);
+  --input-fill: var(--control-well);
+  --input-edge: transparent;
+  --float-edge: oklch(1 0 0 / 8%);
+}
+
 /* Placeholders for what is still loading (.skeleton below). */
 :root { --skeleton: oklch(0.93 0 0); }
 .dark { --skeleton: oklch(0.31 0 0); }
@@ -184,34 +206,35 @@
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: oklch(0.25 0 0);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.922 0 0);
   --primary-foreground: oklch(0.205 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  /* See-through white, so a hover or a tag shows on the page, a panel and a field alike. */
+  --muted: oklch(1 0 0 / 11%);
+  --muted-foreground: oklch(0.74 0 0);
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --button-solid: linear-gradient(to bottom, oklch(0.97 0 0), oklch(0.9 0 0));
-  --button-solid-border: oklch(0.78 0 0);
-  --button-solid-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 1px 2px rgb(0 0 0 / 0.5);
+  --button-solid-border: transparent;
+  --button-solid-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
   --button-solid-pressed: inset 0 1px 2px rgb(0 0 0 / 0.3);
-  --button-raised: linear-gradient(to bottom, oklch(0.345 0 0), oklch(0.3 0 0));
-  --button-raised-border: oklch(0.43 0 0);
-  --button-raised-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 1px 2px rgb(0 0 0 / 0.45);
+  --button-raised: linear-gradient(to bottom, oklch(0.43 0 0), oklch(0.4 0 0));
+  --button-raised-border: transparent;
+  --button-raised-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
   --button-raised-pressed: inset 0 1px 2px rgb(0 0 0 / 0.4);
   /* Light, as a thumb no brighter than the filled part of its track is lost in it. */
   --knob: linear-gradient(to bottom, oklch(0.97 0 0), oklch(0.88 0 0));
-  --knob-border: oklch(0.78 0 0);
+  --knob-border: transparent;
   --knob-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
   /* See-through white, so tracks and fields are a step lighter than the page, a panel or a tile alike. */
-  --control-well: oklch(1 0 0 / 6%);
-  --control-well-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  --control-well: oklch(1 0 0 / 9%);
+  --control-well-shadow: 0 0 transparent;
   --control-field-shadow: 0 0 transparent;
-  --border: oklch(1 0 0 / 13%);
+  --border: oklch(1 0 0 / 9%);
   --input: oklch(1 0 0 / 19%);
   --ring: oklch(0.556 0 0);
   --chart-1: oklch(0.87 0 0);
@@ -663,4 +686,10 @@ html:is([lang="ar"], [lang="hi"]) h1 { line-height: 1.3; }
   .sb-layer {
     display: none;
   }
+}
+
+/* The fade between the light and the dark theme. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
 }

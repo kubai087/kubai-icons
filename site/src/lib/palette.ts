@@ -31,6 +31,8 @@ const LINE_DARK: Record<string, string> = {
 };
 /** A palette colour as line icons draw it on a dark page; any other colour as given. */
 export const darkLineInk = (color: string) => LINE_DARK[color.toUpperCase()] ?? color;
+/** A colour for line icons drawn in the page: CSS picks its tone by theme, so it is right before the page's script runs. */
+export const lineTone = (color: string) => { const dark = darkLineInk(color); return dark === color ? color : `light-dark(${color}, ${dark})`; };
 /** The accent a dark page's line colour stands in for, if it is one of those. */
 export const accentOfInk = (ink: string) => SWATCHES.find((s) => LINE_DARK[s.value] === ink.toUpperCase())?.value;
 /** The accent colours for line icons on a dark page. The near-black one becomes a near-white. */

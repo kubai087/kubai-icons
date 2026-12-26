@@ -298,7 +298,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
                 <span data-tip={meta.name} className="min-w-0 truncate ps-2.5 pe-2">{meta.name}</span>
               </CopyField>
               <CopyField className="shrink-0" text={hex} label={tr("Copy color {hex}", "复制色值 {hex}", { hex })} onCopy={() => track("icon_copy", { icon: meta.name, format: "color" })}>
-                <ColorPopover value={hex} onChange={onColor} hexLabel={tr("Hex color", "十六进制颜色")} presets={{ options: swatchesFor(meta.style ?? "layered", dark).swatches, label: tr("Accent color", "主色") }}>
+                <ColorPopover value={hex} onChange={onColor} hexLabel={tr("Hex color", "十六进制颜色")} presets={{ options: swatchesFor(meta.style ?? "layered", dark), label: tr("Accent color", "主色") }}>
                   <PopoverTrigger aria-label={`${tr("Custom color", "自定义颜色")} ${hex}`} data-tip={tr("Custom color", "自定义颜色")} className="tap focus-inset relative flex h-full items-center gap-1.5 rounded-s-(--radius-in-1) ps-2.5 pe-2 transition-colors hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground">
                     <span aria-hidden className="size-3.5 rounded-pill" style={{ background: color }} />
                     {hex}
@@ -473,7 +473,7 @@ const splitPart = "tap focus-inset relative flex items-center justify-center tra
 /** A value in a frame, with a button that copies it. */
 function CopyField({ text, label, className, onCopy, children }: { text: string; label: string; className?: string; onCopy: () => void; children: ReactNode }) {
   return (
-    <div className={cn("flex h-8 min-w-0 items-center rounded-control border font-mono text-caption text-muted-foreground", className)}>
+    <div className={cn("flex h-8 min-w-0 items-center rounded-control border border-input-edge bg-input-fill font-mono text-caption text-muted-foreground", className)}>
       {children}
       <span aria-hidden className="h-full border-s" />
       <CopyButton text={text} label={label} className="focus-inset h-full w-7.5 shrink-0 rounded-s-none rounded-e-(--radius-in-1) border-0" onCopy={onCopy} />

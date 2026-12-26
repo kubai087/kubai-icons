@@ -13,9 +13,9 @@ import type { IconStyle } from "@/lib/icons";
 import { WallPause } from "@/components/kit/wall-pause";
 import { cn } from "@/lib/utils";
 import { useTr } from "@/lib/use-locale";
-import { useLineInk } from "@/lib/use-dark";
 import { useOnScreen, useWallLoop } from "@/lib/wall-motion";
 import { LINE_SITE_STROKE } from "@/lib/line";
+import { lineTone } from "@/lib/palette";
 
 const WALL = [Folder, Mail, Calendar, Lock, Settings, Trash, Bell, Camera, Bookmark, AlarmClock, Notebook, Compass, Download, CloudUpload, Gift, Package, Heart, Star, Key, Smartphone];
 /**
@@ -94,7 +94,6 @@ const WallTile = memo(function WallTile({ Icon, DuoIcon, LineIcon, style, color,
     return () => { window.clearTimeout(timer); setTurn(false); };
   }, [running, onScreen, held, offset, told]);
 
-  const lineInk = useLineInk();
   const toggles = Icon === Bookmark && style === "layered";
   const hover = turn || held || playing;
   return (
@@ -110,7 +109,7 @@ const WallTile = memo(function WallTile({ Icon, DuoIcon, LineIcon, style, color,
     >
       {/* A switch of style swaps each tile in turn, along the diagonals like their arrival. */}
       <span key={style} className="swap-pop grid place-items-center [&_svg]:size-[clamp(1.375rem,34cqw,2.25rem)]" style={{ animationDelay: `${((index % 5) + Math.floor(index / 5)) * 40}ms` }}>
-        {style === "duotone" ? <DuoIcon size={36} color={color} trigger="none" hover={hover} /> : style === "line" ? <LineIcon size={36} color={lineInk(color)} strokeWidth={LINE_SITE_STROKE} trigger="none" hover={hover} /> : <Icon size={36} color={color} trigger="none" hover={hover} active={toggles ? saved : undefined} />}
+        {style === "duotone" ? <DuoIcon size={36} color={color} trigger="none" hover={hover} /> : style === "line" ? <LineIcon size={36} color={lineTone(color)} strokeWidth={LINE_SITE_STROKE} trigger="none" hover={hover} /> : <Icon size={36} color={color} trigger="none" hover={hover} active={toggles ? saved : undefined} />}
       </span>
     </div>
   );

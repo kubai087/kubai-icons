@@ -43,9 +43,9 @@ export function IndexCard({ href, name, count, zh, onClick, icons }: { href: str
         onClick={onClick}
         // With a click handler, the card filters the page it is on.
         data-in-page={onClick ? true : undefined}
-        // A white card with a light border, so its grey icon tiles stand out. Hover lifts it with a
+        // A white card with a light border, or a dark filled one, so its grey icon tiles stand out. Hover lifts it with a
         // soft shadow, and its icons rise in turn, left to right.
-        className="group flex h-full flex-col gap-4 rounded-card border border-border/60 bg-background dark:border-border p-4 transition-[border-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:border-border hover:shadow-sm motion-reduce:hover:translate-y-0"
+        className="group flex h-full flex-col gap-4 rounded-card border border-border/60 p-4 dark:border-box-edge dark:bg-box transition-[border-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:border-border hover:shadow-sm dark:hover:border-box-edge dark:hover:bg-popover motion-reduce:hover:translate-y-0"
       >
         <span className="flex items-baseline justify-between gap-3">
           <span className="min-w-0 text-sm font-semibold">{name}</span>

@@ -13,8 +13,8 @@ import { TilesWait } from "@/components/kit/skeleton";
 import { tile } from "@/components/kit/styles";
 import { WallPause } from "@/components/kit/wall-pause";
 import { cn } from "@/lib/utils";
-import { useLineInk } from "@/lib/use-dark";
 import { useOnScreen, useWallLoop } from "@/lib/wall-motion";
+import { lineTone } from "@/lib/palette";
 
 /** Time in the hover pose, the delay from one diagonal to the next, and the rest after a wave, in milliseconds. */
 const HOLD = 1400;
@@ -84,7 +84,7 @@ function StyleWall({ iconStyle, count, color = "#5A76F2", look = {}, controls }:
     let live = true;
     loadIndex().then(async (index) => {
       const list = index[iconStyle].filter((m) => !m.base);
-      if (list[0]) await loadIcon(list[0]);
+      await Promise.all(list.map(loadIcon));
       if (live) setIcons(list.flatMap((meta) => { const icon = peekIcon(meta.name, iconStyle); return icon ? [{ meta, icon }] : []; }));
     }).catch(() => { if (live) setIcons([]); /* the page reads without it */ });
     return () => { live = false; };
@@ -109,12 +109,12 @@ function StyleWall({ iconStyle, count, color = "#5A76F2", look = {}, controls }:
 export const DuotoneWall = ({ count, color }: { count: number; color?: string }) => <StyleWall iconStyle="duotone" count={count} color={color} />;
 /** Every line icon, with switches for the variant and the stroke width; the choice is the icon browser's. */
 export function LineWall({ count, color = "#5A76F2" }: { count: number; color?: string }) {
-  const settings = useLineSettings(), lineInk = useLineInk();
+  const settings = useLineSettings();
   const controls = (
     <div className="flex flex-wrap items-center gap-3 max-sm:flex-1 max-sm:flex-col max-sm:items-stretch">
       <LineVariantSwitch />
       <LineStrokeField />
     </div>
   );
-  return <StyleWall iconStyle="line" count={count} color={lineInk(color)} look={{ strokeWidth: settings.s, variant: settings.variant }} controls={controls} />;
+  return <StyleWall iconStyle="line" count={count} color={lineTone(color)} look={{ strokeWidth: settings.s, variant: settings.variant }} controls={controls} />;
 }

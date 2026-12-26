@@ -194,11 +194,11 @@ export function FriendWall({ friends, open }: { friends: WallFriend[]; open: Ope
         target="_blank"
         rel={f.sponsored ? "sponsored noopener" : "noopener"}
         aria-label={`${f.name} (${f.host})`}
-        className="group rise-in relative col-span-4 row-span-2 overflow-hidden rounded-tile sm:col-span-2 sm:row-span-1 bg-surface ring-1 ring-border transition-shadow hover:ring-foreground/20"
+        className="group rise-in relative col-span-4 row-span-2 overflow-hidden rounded-tile sm:col-span-2 sm:row-span-1 bg-surface ring-1 ring-box-edge transition-shadow hover:ring-foreground/20"
         style={style}
       >
         <img src={f.image} alt="" width={1200} height={630} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
-        <span className="absolute bottom-1.5 left-1.5 flex h-[22px] max-w-[calc(100%-0.75rem)] items-center rounded-full bg-background/85 px-2.5 text-caption leading-none font-medium text-foreground shadow-[0_1px_3px_rgb(0_0_0/0.12)] ring-1 ring-foreground/10 backdrop-blur-sm">
+        <span className="absolute bottom-1.5 left-1.5 flex h-[22px] max-w-[calc(100%-0.75rem)] items-center rounded-full bg-background/85 px-2.5 text-caption leading-none font-medium text-foreground shadow-[0_1px_3px_rgb(0_0_0/0.12)] ring-1 ring-float-edge backdrop-blur-sm">
           <span className="truncate">{f.name}</span>
         </span>
       </a>

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { localize, type Locale } from "@/lib/i18n";
 import { asset } from "@/lib/site";
+import { box } from "@/components/kit/styles";
 import { cn } from "@/lib/utils";
 import type { Collection } from "./collections";
 import { IndexCard, PREVIEWS } from "@/components/browser/index-parts";
@@ -23,7 +24,7 @@ export function PageSection({ title, action, className, children }: { title: str
 /** Label and value rows, such as an icon's category, motion and versions. `stackAtXl` puts each label above its value from xl, where the block sits in a side column; `bare` leaves out the border, for rows inside a card. */
 export function Facts({ rows, stackAtXl = false, bare = false }: { rows: { label: string; value: ReactNode }[]; stackAtXl?: boolean; bare?: boolean }) {
   return (
-    <dl className={cn("divide-y text-body", !bare && "rounded-card border")}>
+    <dl className={cn("divide-y text-body", !bare && cn("rounded-card", box))}>
       {rows.map((r) => (
         <div key={r.label} className={cn("grid gap-1.5 px-4 py-3 sm:grid-cols-[9rem_1fr] sm:gap-4", stackAtXl && "xl:grid-cols-1 xl:gap-1.5")}>
           <dt className={cn("text-control text-muted-foreground sm:pt-0.5", stackAtXl && "xl:pt-0")}>{r.label}</dt>

@@ -22,7 +22,7 @@ import { useCollection } from "@/lib/collection";
 import { SetsEntry } from "@/learn/sets-entry";
 import { setPath, type BrowserSet } from "@/learn/set-paths";
 import { useLineSetting } from "@/lib/line-settings";
-import { loadIcon, loadIndex, loadKeywords, loadKeywordsLater, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
+import { latestIn, loadIcon, loadIndex, loadKeywords, loadKeywordsLater, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
 import { track } from "@/lib/analytics";
 import { markFeatureSeen, markIconSeen, markNewSetSeen, useFeatureSeen, useNewSetSeen } from "@/lib/seen-new";
 import { decodeSketchQuery, encodeSketchStrokes, loadSketch, searchSketch } from "@/lib/sketch";
@@ -36,7 +36,7 @@ import { SketchPad } from "./sketch-pad";
 import { LineStrokeField, LineVariantSwitch } from "./line-look";
 import { LineShapeControls } from "./line-shape-controls";
 import { StyleIndex } from "./style-index";
-import { MIXED, STYLE_OPTIONS, colorFor, mixedColor, mixedColors, pickColor, swatchesFor, usePrefs } from "./prefs";
+import { MIXED, MIXED_TONES, STYLE_OPTIONS, colorFor, mixedColor, mixedColors, pickColor, swatchesFor, usePrefs } from "./prefs";
 import { useDark, useLineInk } from "@/lib/use-dark";
 
 /** The prefix that marks an icon set among the sidebar entries; category ids never contain a colon. */
@@ -70,7 +70,7 @@ const NEW_CAT = "new";
 
 /** The icons a sidebar entry shows: the new ones, an icon set's in the set's order, or a category's. */
 function iconsFor(all: Searchable[], query: string, cat: string, sets: BrowserSet[]) {
-  if (cat === NEW_CAT) return searchObjects(all.filter((i) => i.new), query);
+  if (cat === NEW_CAT) return latestIn(all, query);
   if (cat.startsWith(SET)) {
     const names = sets.find((x) => SET + x.id === cat)?.icons ?? [];
     const byName = new Map(all.map((i) => [i.name, i]));
@@ -429,7 +429,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
         {/* The opaque band reaches up to the header, so tiles scrolling past never show
             between the header and the panel or round the panel's corners. */}
         <div ref={bar} className="relative z-30 max-lg:contents lg:pointer-events-none lg:sticky lg:top-header lg:-mt-stick lg:-mb-1 lg:pt-stick lg:pb-6 lg:before:absolute lg:before:inset-0 lg:before:-z-10 lg:before:bg-background/65 lg:before:backdrop-blur-xl lg:before:[mask-image:linear-gradient(to_bottom,black_calc(100%-1.5rem),transparent)]">
-          <div className="flex flex-col gap-3 max-lg:contents lg:pointer-events-auto lg:rounded-panel lg:border lg:p-4">
+          <div className="flex flex-col gap-3 max-lg:contents lg:pointer-events-auto lg:rounded-panel lg:border lg:border-box-edge lg:bg-box lg:p-4">
           {/* Below the desktop layout only the search box stays in view. */}
           <div className="max-lg:sticky max-lg:top-header max-lg:z-30 max-lg:-mx-gutter max-lg:bg-background/80 max-lg:px-gutter max-lg:py-2 max-lg:backdrop-blur-xl">
           <div className="relative">
@@ -459,7 +459,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
             </button>
             {/* The pad floats over the controls, so opening or enlarging it moves nothing on the page.
                 It stays mounted while closed, which keeps its undo history. */}
-            <div ref={sketchBox} className={cn("absolute top-full end-0 z-10 mt-2 rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 max-sm:w-full max-sm:max-w-[min(24rem,60svh)]", !sketchOpen && "hidden")}>
+            <div ref={sketchBox} className={cn("absolute top-full end-0 z-10 mt-2 rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-float-edge max-sm:w-full max-sm:max-w-[min(24rem,60svh)]", !sketchOpen && "hidden")}>
               <SketchPad
                 strokes={strokes}
                 onChange={draw}
@@ -470,14 +470,14 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
             </div>
           </div>
           </div>
-          <div className="max-lg:mt-2 max-lg:mb-3 max-lg:rounded-card max-lg:border max-lg:p-3">
+          <div className="max-lg:mt-2 max-lg:mb-3 max-lg:rounded-card max-lg:border max-lg:border-box-edge max-lg:bg-box max-lg:p-3">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <Swatches
               className="w-full flex-nowrap justify-between sm:w-auto sm:flex-wrap sm:justify-start max-sm:[&>button]:aspect-square max-sm:[&>button]:h-auto max-sm:[&>button]:min-w-0 max-sm:[&>button]:shrink"
               value={color}
               options={[
-                { value: MIXED, name: tr("Mixed", "多色"), fill: palette.mixed },
-                ...palette.swatches.map((s) => ({ value: s.value, name: s.name })),
+                { value: MIXED, name: tr("Mixed", "多色"), ...MIXED_TONES },
+                ...palette,
               ]}
               onChange={(next) => setPrefs(pickColor(next, styleKey, dark))}
               label={tr("Accent color", "主色")}
@@ -554,7 +554,8 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
               <Button variant="outline" size="xl" onClick={load}>{tr("Try again", "重试")}</Button>
             </div>
           ) : !index ? (
-            <IconGridWait tile={tile} size={gridSize} count={openSet?.icons.length} />
+            // As tall as a long list, so the images of the section below it are not loaded as if near the view.
+            <div className={cn(!cat && !q && "min-h-[calc(100dvh+2600px)]")}><IconGridWait tile={tile} size={gridSize} count={openSet?.icons.length} /></div>
           ) : shown.length === 0 ? (
             <div className={"flex flex-col items-center px-4 py-20 text-center"} data-kubai-trigger>
               {/* drawn in the style being browsed, at its current line variant and stroke */}

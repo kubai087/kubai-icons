@@ -10,7 +10,7 @@ const contrast = (a: string, b: string) => { const [x, y] = [light(a), light(b)]
 const TILE = '#1B1B1B';
 
 describe('line icon colours on a dark page', () => {
-  const dark = swatchesFor('line', true).swatches;
+  const dark = swatchesFor('line', true);
 
   it('offers accents that read well on a dark tile', () => {
     for (const { name, value } of dark) expect(contrast(value, TILE), name).toBeGreaterThan(6.5);
@@ -18,8 +18,16 @@ describe('line icon colours on a dark page', () => {
 
   it('changes nothing for the other styles or the light theme', () => {
     for (const [style, on] of [['layered', true], ['duotone', true], ['line', false]] as const) {
-      expect(swatchesFor(style, on).swatches).toBe(SWATCHES);
+      expect(swatchesFor(style, on).map((s) => s.value)).toEqual(SWATCHES.map((s) => s.value));
       for (const { value } of SWATCHES) expect(colorFor({ color: value, picked: true }, style, on)).toBe(value);
+    }
+  });
+
+  it('shows the same swatches for every style on a dark page', () => {
+    for (const style of ['layered', 'duotone'] as const) {
+      expect(swatchesFor(style, true).map((s) => s.dark)).toEqual(dark.map((s) => s.value));
+      // The page's HTML carries both tones, so it needs no script to show the right one.
+      expect(swatchesFor(style, false)).toBe(swatchesFor(style, true));
     }
   });
 

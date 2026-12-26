@@ -14,7 +14,7 @@ export type IconMeta = {
   by?: string;
   /** The release the icon first shipped in; absent until it is released. */
   since?: string;
-  /** Added in the latest release that added icons, or not released yet. */
+  /** One of its style's latest icons, or not released yet. */
   new?: boolean;
   /** The two-tone style (kubai-icons/duotone) or the line style (kubai-icons/line); absent for the layered icons. */
   style?: "duotone" | "line";
@@ -25,7 +25,7 @@ export type IconMeta = {
 };
 export type IconStyle = "layered" | "duotone" | "line";
 export type Category = { id: string; en: string; zh?: string };
-export type IconIndex = { version: string; count: number; bases: number; categories: Category[]; hashes: Record<string, string>; first: string[]; showcase?: string[]; icons: IconMeta[]; duotone: IconMeta[]; line: IconMeta[] };
+export type IconIndex = { version: string; count: number; bases: number; categories: Category[]; hashes: Record<string, string>; first: string[]; firstLine: string[]; showcase?: string[]; icons: IconMeta[]; duotone: IconMeta[]; line: IconMeta[] };
 
 let indexPromise: Promise<IconIndex> | null = null;
 export function loadIndex(): Promise<IconIndex> {
@@ -68,11 +68,16 @@ function loadChunk(chunk: string, hash: string): Promise<void> {
 }
 
 let firstScreens: Set<string> | null = null;
+let lineChunks: Map<string, string> | null = null;
 /** Loads the chunk holding an icon, whose data is then available from peekIcon. */
 export function loadIcon(meta: IconMeta): Promise<void> {
-  return loadIndex().then(({ first, hashes }) => {
+  return loadIndex().then(({ first, firstLine, line, hashes }) => {
     if (meta.style === "duotone") return loadChunk("_duotone", hashes._duotone);
-    if (meta.style === "line") return loadChunk("_line", hashes._line);
+    if (meta.style === "line") {
+      lineChunks ??= new Map([...line.map((m) => [m.name, `line.${m.category}`] as const), ...firstLine.map((name) => [name, "_line"] as const)]);
+      const chunk = lineChunks.get(meta.name);
+      return chunk ? loadChunk(chunk, hashes[chunk]) : undefined;
+    }
     firstScreens ??= new Set(first);
     const chunk = firstScreens.has(meta.name) ? "_first" : meta.base ? `${meta.category}.badged` : meta.category;
     return loadChunk(chunk, hashes[chunk]);
@@ -408,6 +413,13 @@ export function searchObjects(all: Searchable[], query: string, category = ""): 
   if (found.length || !HAN.test(query)) return found;
   const parts = segment(query.trim().toLowerCase(), all);
   return parts ? findObjects(all, parts.join(" "), category) : found;
+}
+
+/** The icons marked new. A new badged icon stands for itself, unless its object is new too. */
+export function latestIn(all: Searchable[], query: string): Searchable[] {
+  const byName = new Map(all.filter((i) => i.new).map((i) => [i.name, i]));
+  const own = [...byName.values()].map((i) => (i.base && !byName.has(i.base) ? { ...i, base: undefined } : i));
+  return searchObjects(own, query).flatMap((i) => byName.get(i.name) ?? []);
 }
 
 /**

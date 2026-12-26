@@ -1,5 +1,6 @@
 "use client";
 import { useTheme } from "next-themes";
+import { flushSync } from "react-dom";
 import { MoonIcon, SunIcon } from "@/components/kit/ui-icons";
 import { Moon, Sun } from "kubai-icons-react/line";
 import { Button } from "@/components/ui/button";
@@ -12,8 +13,9 @@ function useThemeSwitch() {
   const { resolvedTheme, setTheme } = useTheme();
   const flip = () => setTheme(resolvedTheme === "dark" ? "light" : "dark");
   const toggle = () => {
-    // The theme changes at once; a cross-fade of the whole page only delays it.
-    flip();
+    // The browser fades between two pictures of the page, so no element animates on its own.
+    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(() => flushSync(flip));
+    else flip();
     sound(resolvedTheme === "dark" ? "switch-on" : "switch-off");
   };
   return toggle;

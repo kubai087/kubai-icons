@@ -16,7 +16,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { build, transform } from 'esbuild';
-import { loadIcons, categories, root, releases, sinceMap, compareVersions } from './registry.mjs';
+import { loadIcons, categories, root, releases, styleReleases, sinceMap, latestNames, compareVersions } from './registry.mjs';
 import { validate } from './validate.mjs';
 import { renderInner, renderSVG, VIEWBOX } from '../packages/core/src/render.js';
 import { palette } from '../packages/core/src/color.js';
@@ -351,16 +351,26 @@ if (targets.has('site')) {
   // Pre-bundled ES modules the browser loads as icons come into view: each category's base
   // icons, and separately its badged versions, which only the detail panel and collections
   // need. _first holds the default grid's opening screens, which would otherwise touch
-  // nearly every category.
+  // nearly every category, and those icons are in no other chunk.
   clean(path.join(root, 'site/src/generated'));
   const chunks = new Map();
+  const firstScreens = icons.filter((ic) => !ic.base).slice(0, FIRST_SCREEN_ICONS);
+  const opening = new Set(firstScreens);
   for (const ic of icons) {
+    if (opening.has(ic)) continue;
     const chunk = ic.base ? `${ic.category}.badged` : ic.category;
     if (!chunks.has(chunk)) chunks.set(chunk, []);
     chunks.get(chunk).push(ic);
   }
-  const firstScreens = icons.filter((ic) => !ic.base).slice(0, FIRST_SCREEN_ICONS);
   chunks.set('_first', firstScreens);
+  // The line icons, split the same way: _line holds the opening screens of their grid.
+  const firstLine = lineIcons.filter((x) => !x.def.base).slice(0, FIRST_SCREEN_ICONS).map((x) => x.def.name);
+  const openingLine = new Set(firstLine);
+  lineIcons.forEach((x, i) => {
+    const chunk = openingLine.has(x.def.name) ? '_line' : `line.${lineMeta[i].category}`;
+    if (!chunks.has(chunk)) chunks.set(chunk, []);
+    chunks.get(chunk).push({ name: x.def.name, _dir: 'line' });
+  });
   // The showcase page's icon wall, in one small chunk of its own: every icon the listed
   // projects use (plus any duotone/line styles those projects use), then base icons to fill rows.
   const SHOWCASE_ICONS = 210;
@@ -399,10 +409,6 @@ if (targets.has('site')) {
   const duoFile = path.join(tmp, '_duotone.js');
   write(duoFile, `${duo.map((x, i) => `import i${i} from ${JSON.stringify(path.join(core, 'dist', 'duotone', 'icons', `${x.def.name}.js`))};`).join('\n')}\nexport default [${duo.map((_, i) => `i${i}`).join(',')}];\n`);
   entries.push({ in: duoFile, out: '_duotone' });
-  // The line icons, one chunk too, loaded when the browser switches to the line style.
-  const lineFile = path.join(tmp, '_line.js');
-  write(lineFile, `${lineIcons.map((x, i) => `import i${i} from ${JSON.stringify(path.join(core, 'dist', 'line', 'icons', `${x.def.name}.js`))};`).join('\n')}\nexport default [${lineIcons.map((_, i) => `i${i}`).join(',')}];\n`);
-  entries.push({ in: lineFile, out: '_line' });
   await build({ entryPoints: entries, outdir: path.join(out, 'icons'), bundle: true, format: 'esm', minify: true, target: 'es2020', legalComments: 'none', logLevel: 'warning' });
   // The line style's engine, which redraws a line icon with other corners, curves and spacing.
   // It runs in a worker (site/src/lib/line-shape.ts) and loads when a visitor changes the shape.
@@ -424,20 +430,22 @@ if (targets.has('site')) {
   }
   // The index the site searches. It is revalidated on every visit and carries a hash of each
   // module, which lets the modules themselves be cached indefinitely.
-  const hashes = Object.fromEntries([...chunks.keys(), '_duotone', '_line', '_shape', '_sketch'].map((chunk) => [chunk, crypto.createHash('sha256').update(fs.readFileSync(path.join(out, 'icons', `${chunk}.js`))).digest('hex').slice(0, 10)]));
+  const hashes = Object.fromEntries([...chunks.keys(), '_duotone', '_shape', '_sketch'].map((chunk) => [chunk, crypto.createHash('sha256').update(fs.readFileSync(path.join(out, 'icons', `${chunk}.js`))).digest('hex').slice(0, 10)]));
   for (const style of ['layered', 'duotone', 'line']) {
     hashes[`sketch_${style}`] = crypto.createHash('sha256').update(fs.readFileSync(path.join(out, `sketch-${style}.json`))).digest('hex').slice(0, 10);
   }
-  // The site marks the icons of the latest release that added any, and those not released
-  // yet, as new. The first release added every icon, so it marks none.
-  const added = Object.keys(releases).sort(compareVersions);
-  const fresh = added.length > 1 ? added[added.length - 1] : null;
-  const siteMeta = meta.map((m) => (!m.since || m.since === fresh ? { ...m, new: true } : m));
+  // The site marks each style's latest icons as new. A layered badged version goes by its base.
+  const latest = latestNames(releases, meta.filter((m) => !m.base).map((m) => m.name));
+  const siteMeta = meta.map((m) => (latest.has(m.base ?? m.name) ? { ...m, new: true } : m));
+  const withNew = (metas, style) => {
+    const since = sinceMap(styleReleases[style]), names = latestNames(styleReleases[style], metas.map((m) => m.name));
+    return metas.map((m) => (names.has(m.name) ? { ...m, ...(since.has(m.name) ? { since: since.get(m.name) } : {}), new: true } : m));
+  };
   // An icon's Chinese name comes from its search keywords. A two-tone or line icon without a
   // layered twin has none, so it carries the name from its own file.
   const allKeywords = JSON.parse(fs.readFileSync(path.join(root, 'icons', 'keywords.json'), 'utf8'));
   const withZh = (metas, defs) => metas.map((m, i) => (allKeywords[m.base ?? m.name] || !HAN.test(defs[i].zh ?? '') ? m : { ...m, zh: defs[i].zh }));
-  write(path.join(out, 'index.json'), JSON.stringify({ version, count: icons.length, bases: icons.filter((i) => !i.base).length, categories, hashes, first: firstScreens.map((ic) => ic.name), showcase: showcaseNames, icons: siteMeta, duotone: withZh(duoMeta, duoDefs), line: withZh(lineMeta, lineDefs) }));
+  write(path.join(out, 'index.json'), JSON.stringify({ version, count: icons.length, bases: icons.filter((i) => !i.base).length, categories, hashes, first: firstScreens.map((ic) => ic.name), firstLine, showcase: showcaseNames, icons: siteMeta, duotone: withNew(withZh(duoMeta, duoDefs), 'duotone'), line: withNew(withZh(lineMeta, lineDefs), 'line') }));
   // The markup behind /api/icon/<name>.svg, in one file per first two letters, so a
   // request reads only a small part of the set.
   const shards = new Map();
@@ -644,12 +652,13 @@ New icons come out in new releases. Icons marked "since" a version need at least
 - [Browse and search](${SITE}/icons/): one page per icon at ${SITE}/icons/<name>/, with its hover motion and usage
 `;
   write(path.join(pub, 'llms.txt'), `${intro}\n${docs}`);
+  const firstRelease = Object.keys(releases).sort(compareVersions)[0];
   const list = categories.filter((c) => bases.some((ic) => ic.category === c.id)).map((c) => {
     const rows = bases.filter((ic) => ic.category === c.id).map((ic) => {
       const extra = badged.get(ic.name);
       const tags = (ic.tags || []).filter((t) => !HAN.test(t) && t !== ic.name).slice(0, 6);
       const when = since.get(ic.name);
-      return `- ${ic.name}${ic.zh ? ` (${ic.zh})` : ''}${tags.length ? `: ${tags.join(', ')}` : ''}${extra ? `. Also -${extra.join(', -')}` : ''}${when && added.length > 1 && when !== added[0] ? `. Since ${when}` : ''}`;
+      return `- ${ic.name}${ic.zh ? ` (${ic.zh})` : ''}${tags.length ? `: ${tags.join(', ')}` : ''}${extra ? `. Also -${extra.join(', -')}` : ''}${when && when !== firstRelease ? `. Since ${when}` : ''}`;
     });
     return `### ${c.en} (${c.id})\n\n${rows.join('\n')}`;
   });
