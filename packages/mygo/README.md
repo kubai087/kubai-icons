@@ -144,7 +144,7 @@ The package is released with the npm packages: when a release is published, the 
 
 ## License
 
-MIT for this module's code ([LICENSE](LICENSE)). The icons are from Kubai Icons, MIT licensed by Kubai087 and the Kubai Icons contributors ([licenses/kubai-icons.txt](licenses/kubai-icons.txt)). The glyph outlines come from the Go fonts by Bigelow & Holmes ([licenses/go-fonts.txt](licenses/go-fonts.txt)).
+MIT for this module's code ([LICENSE](LICENSE)). The icons are from Kubai Icons, MIT licensed by Kubai087 and the Kubai Icons contributors ([licenses/kubai-icons.txt](licenses/kubai-icons.txt)). The glyph outlines come from the Go fonts by Bigelow & Holmes ([licenses/go-fonts.txt](licenses/go-fonts.txt)). Notices for the line icons that follow Lucide and Feather are in [licenses/third-party-notices.txt](licenses/third-party-notices.txt).
 
 ## Credits
 

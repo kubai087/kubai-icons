@@ -20,7 +20,7 @@
     "./line/dynamic": { "types": "./dist/line/dynamic.d.ts", "default": "./dist/line/dynamic.js" },
     "./package.json": "./package.json"
   },
-  "files": ["dist", "LICENSE", "README.md"],
+  "files": ["dist", "LICENSE", "THIRD-PARTY-NOTICES.txt", "README.md"],
   "peerDependencies": { "vue": ">=3.3" },
   "dependencies": { "kubai-icons": "0.35.0" },
   "keywords": ["icons", "vue", "svg", "animated-icons", "kubai"],

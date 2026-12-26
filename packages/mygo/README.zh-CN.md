@@ -144,7 +144,7 @@ node packages/go/generate.mjs --target mygo
 
 ## 许可
 
-本模块代码采用 MIT 协议（[LICENSE](LICENSE)）。图标来自 Kubai Icons，由 Kubai087 及 Kubai Icons 贡献者以 MIT 协议发布（[licenses/kubai-icons.txt](licenses/kubai-icons.txt)）。字形轮廓来自 Bigelow & Holmes 设计的 Go 字体（[licenses/go-fonts.txt](licenses/go-fonts.txt)）。
+本模块代码采用 MIT 协议（[LICENSE](LICENSE)）。图标来自 Kubai Icons，由 Kubai087 及 Kubai Icons 贡献者以 MIT 协议发布（[licenses/kubai-icons.txt](licenses/kubai-icons.txt)）。字形轮廓来自 Bigelow & Holmes 设计的 Go 字体（[licenses/go-fonts.txt](licenses/go-fonts.txt)）。部分线性图标参考了 Lucide 和 Feather，相关声明见 [licenses/third-party-notices.txt](licenses/third-party-notices.txt)。
 
 ## 致谢
 

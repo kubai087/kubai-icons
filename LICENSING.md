@@ -25,6 +25,10 @@ Use, change and redistribute these freely, in commercial work or not. Keep the c
 
 [`LICENSE`](LICENSE) (source-available) covers the skill: `SKILL.md`, `PROMPT.md`, `src/`, `index.html`, `scripts/`, `history/`, the two-tone style in `styles/duotone/` and the line style in `styles/line/` (also released on their own as the `kubai-duotone` and `kubai-line` skills, under the same licence), and the README media in `assets/`. You may install and run the skill for any work, and the icons you draw with it are yours. You may not publish or sell them as a general-purpose icon set, pack or library; an icon set for your own product, brand or design system is fine. See the licence for the rest.
 
+## Third-party notices
+
+The line icons are drawn with this project's own code. Many of their names follow [Lucide](https://lucide.dev), and some resemble the Lucide icon of the same object; part of Lucide derives from [Feather](https://feathericons.com). [`licenses/THIRD-PARTY-NOTICES.txt`](licenses/THIRD-PARTY-NOTICES.txt) carries the copyright and permission notices of both projects (ISC and MIT) for any material of theirs in the line icons. Every package and the skill ship a copy. Keep it when you redistribute the line icons as an icon set or library.
+
 ## Names and logos
 
 The Kubai and Lumno names and logos are covered by none of these licences.

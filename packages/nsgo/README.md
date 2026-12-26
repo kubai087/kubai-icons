@@ -112,4 +112,4 @@ A pull request that changes icons need not commit the generated files: CI genera
 
 ## License
 
-MIT ([LICENSE](LICENSE)), for the icons and the code. The generator and the shared runtime come from Kubai Icons for MyGo by yldm-tech, also MIT.
+MIT ([LICENSE](LICENSE)), for the icons and the code. The generator and the shared runtime come from Kubai Icons for MyGo by yldm-tech, also MIT. Notices for the line icons that follow Lucide and Feather are in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
