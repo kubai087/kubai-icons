@@ -48,6 +48,12 @@ const INDEX: Record<SetStyle, IndexText> = {
   },
 };
 
+/** Shown under the title of every style's list of sets. */
+const INDEX_LEAD = {
+  en: "Icons picked for one kind of product, such as dashboards, online stores, chat apps and media players.",
+  zh: "按产品类型挑选的图标，适用于仪表盘、网店、聊天应用和播放器等。",
+};
+
 /** Each style's name on the style links, its import path and its folder of static SVG files. */
 const STYLE: Record<SetStyle, { en: string; zh: string; path: string; svg: string }> = {
   layered: { en: "Layered", zh: "分层", path: "", svg: "svg" },
@@ -119,7 +125,7 @@ export function SetsIndex({ locale, style = "layered" }: { locale: Locale; style
     <Container className="space-y-8 pt-8 pb-section">
       <Breadcrumbs trail={crumbs(style, locale)} />
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-        <Heading level={1} title={zh ? t.zhTitle : t.title} lead={zh ? t.zhDescription : t.description} />
+        <Heading level={1} title={zh ? t.zhTitle : t.title} lead={zh ? INDEX_LEAD.zh : INDEX_LEAD.en} />
         <div className="flex items-center gap-3">
           <span className="text-control text-muted-foreground">{zh ? `${sets.length} 个合集` : `${sets.length} sets`}</span>
           <IntentLink href={localize(browserHref(style), locale)} className={buttonVariants({ variant: "outline" })}>

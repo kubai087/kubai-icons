@@ -1,6 +1,6 @@
 // The icon sets of each style. The two-tone and line sets are the layered ones, keeping only the
 // icons the style has; a set left with too few icons is not offered in that style. Their titles
-// and texts name the style, so each style's pages read as their own. The line style also has sets
+// and descriptions name the style, so each style's pages read as their own. The line style also has sets
 // of its own, listed first.
 import { iconByName, styleIcons, styleIconsByName } from "@/lib/catalog";
 import type { IconMeta } from "@/lib/icons";
@@ -14,30 +14,21 @@ type StyleWords = {
   /** The style's name as it starts a title, and in Chinese. */
   en: string;
   zh: string;
-  /** Added after the set's own opening sentence. */
-  intro: string;
-  zhIntro: string;
 };
 
 const WORDS: Record<Exclude<SetStyle, "layered">, StyleWords> = {
   duotone: {
     en: "Two-tone",
     zh: "双色",
-    intro: "Drawn in the two-tone style: solid shapes on a 16 grid, with a light body and accents in your brand color. Each icon plays a hover motion that acts out what it means, and has the same name and props as its layered version.",
-    zhIntro: "采用双色风格：16 网格上的实心图形，浅色主体加品牌色点缀。每个图标悬停时播放表达其含义的动效，名称和参数与分层版本相同。",
   },
   line: {
     en: "Line",
     zh: "线性",
-    intro: "Drawn in the line style: rounded strokes on a 24 grid, with a stroke width you choose and four variants. Each icon plays a hover motion that acts out what it means, and has the same name as its layered version.",
-    zhIntro: "采用线性风格：24 网格上的圆角线条，粗细可调，提供四种变体。每个图标悬停时播放表达其含义的动效，名称与分层版本相同。",
   },
 };
 
 /** "Dashboard & …" becomes "dashboard & …"; a leading acronym such as "AI" stays. */
 const lowerFirst = (s: string) => (/^[A-Z][A-Z]/.test(s) ? s : s[0].toLowerCase() + s.slice(1));
-const firstSentence = (s: string) => s.split(/(?<=\.)\s/)[0];
-const firstZhSentence = (s: string) => `${s.split("。")[0]}。`;
 
 /** A set's titles with the style's name in front. */
 const styledTitles = (c: Collection, w: StyleWords) => ({
@@ -53,8 +44,6 @@ function restyle(c: Collection, style: Exclude<SetStyle, "layered">, has: Set<st
     // The Go packages have only the layered style.
     description: c.description.replace(/^Animated /, `Animated ${w.en.toLowerCase()} `).replace(", Go and", " and"),
     zhDescription: c.zhDescription.replace("动态", `${w.zh}动态`).replace("、Go 组件", " 组件"),
-    intro: `${firstSentence(c.intro)} ${w.intro}`,
-    zhIntro: `${firstZhSentence(c.zhIntro)}${w.zhIntro}`,
     icons: c.icons.filter((n) => has.has(n)),
   };
 }
