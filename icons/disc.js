@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '光盘',
   category: 'devices',
   tags: ['cd', 'dvd', 'optical disc', 'album', 'music', '碟片'],
+  fit: [1.03],
   variants: ['plus', 'check', 'x', 'down', 'up', 'lock'],
   // An optical disc with a hub and two glints; on hover it spins.
   svg: (u) => `${solid(u, circ(15.5, 12.5, 11.2) + circ(15.5, 12.5, 1.8), u.loS, { rule: 'evenodd' })}

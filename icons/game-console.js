@@ -15,6 +15,7 @@ export default defineIcon({
   zh: '游戏机',
   category: 'devices',
   tags: ['handheld', 'game console', 'portable game', 'gaming', 'play', '掌机'],
+  fit: [1.02],
   variants: ['plus', 'check', 'star', 'down'],
   // A handheld game console; on hover its D-pad is pushed right, the jump button is held and the
   // character on the screen leaps across.

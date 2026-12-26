@@ -11,6 +11,7 @@ export default nudge(defineIcon({
   zh: '手持麦克风',
   category: 'media',
   tags: ['microphone', 'karaoke', 'sing', 'vocal', 'podcast', 'stage', '话筒', '唱歌'],
+  fit: [1.24, -0.5, 0.3],
   off: true,
   // A handheld stage microphone; on hover it is raised and tipped toward the singer.
   svg: (u) => `<clipPath id="${u.id('h')}"><path d="${HEAD}"/></clipPath>

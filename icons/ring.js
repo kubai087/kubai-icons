@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '戒指',
   category: 'people',
   tags: ['ring', 'diamond ring', 'engagement', 'wedding', 'jewelry', 'proposal', '婚戒'],
+  fit: [1.07],
   variants: ['heart', 'star'],
   // A ring set with a cut gem; on hover it rocks to catch the light and settles.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><g data-n="r">

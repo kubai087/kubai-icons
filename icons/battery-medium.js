@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '电量中',
   category: 'devices',
   tags: ['battery', 'half', 'medium', 'power', '一半电量'],
+  fit: [1.06],
   variants: ['bolt'],
   // A half-charged battery; on hover its charge rises a step.
   svg: (u) => `${battery(u)}<path data-n="lvl" ${DEEP}/>`,

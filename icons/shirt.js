@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '衣服',
   category: 'people',
   tags: ['t-shirt', 'tee', 'clothing', 'apparel', 'fashion', 'wear', '服装'],
+  fit: [1.05],
   variants: ['plus', 'check', 'heart', 'star'],
   // A T-shirt with the back of its collar showing inside the neckline; on hover it swings as if hung up.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><g data-n="b"><path d="${BACK}" fill="${u.loS}"/></g></g></g>

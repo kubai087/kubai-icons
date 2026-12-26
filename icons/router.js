@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '路由器',
   category: 'devices',
   tags: ['wifi', 'network', 'internet', 'modem', 'wireless', '网络'],
+  fit: [1.02, 0, -0.6],
   variants: ['check', 'x', 'alert', 'lock', 'cog', 'sync'],
   off: true,
   // A router with two antennas; on hover its signal waves light up from the inside out.

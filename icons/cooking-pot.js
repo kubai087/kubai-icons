@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '汤锅',
   category: 'home',
   tags: ['pot', 'cooking', 'kitchen', 'stew', 'recipe', 'boil', '锅', '烹饪'],
+  fit: [1, 0, -1.7],
   variants: ['clock'],
   // A cooking pot with a lid; the lid lifts and rattles on hover as the pot boils.
   svg: (u) => {

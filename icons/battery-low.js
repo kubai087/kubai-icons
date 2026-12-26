@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '电量低',
   category: 'devices',
   tags: ['battery', 'low power', 'empty', 'drain', '没电'],
+  fit: [1.06],
   variants: ['alert', 'bolt'],
   // A battery that is nearly flat; on hover it gives a warning shiver while the last of its
   // charge drains and flickers.

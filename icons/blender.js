@@ -7,6 +7,7 @@ export default defineIcon({
   zh: '搅拌机',
   category: 'home',
   tags: ['smoothie', 'mixer', 'juice', 'kitchen', 'appliance', 'shake', '榨汁机', '料理机'],
+  fit: [1.08],
   variants: [],
   // A blender on its motor base; on hover the jar shakes as the drink whirls inside.
   svg: (u) => {

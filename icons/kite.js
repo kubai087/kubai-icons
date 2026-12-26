@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '风筝',
   category: 'sports',
   tags: ['wind', 'fly', 'play', 'outdoor', 'spring', '放风筝'],
+  fit: [1.06, -1.2, 1.2],
   // A kite with a tail; on hover it sways in the wind and the tail ripples.
   svg: (u) => `<path data-n="tail" fill="none" stroke-width="1.6" stroke-linecap="round" ${DEEPS}/>
     <g filter="${u.sh}"><g filter="${u.hi}"><g data-n="k"><path d="${LEFT}" fill="${u.upS}"/><path d="${RIGHT}" fill="${u.loS}"/></g></g></g>

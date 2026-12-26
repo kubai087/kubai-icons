@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '狗',
   category: 'nature',
   tags: ['dog', 'puppy', 'pet', 'animal', 'canine', '小狗', '宠物'],
+  fit: [1, 0, 0.4],
   variants: ['heart'],
   // A dog's face with floppy ears and a lighter muzzle; on hover it tilts its head and its ears flap up.
   svg: (u) => `<g data-n="g"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${HEAD}" fill="${u.loS}"/></g></g><path d="${HEAD}" ${OL}/>

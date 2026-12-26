@@ -19,6 +19,7 @@ export default defineIcon({
   zh: 'CD 随身听',
   category: 'devices',
   tags: ['discman', 'portable cd player', 'cd', 'compact disc', 'music', 'retro', '90s', 'CD 机', '随身听'],
+  fit: [1, 0, 0.8],
   variants: ['check', 'x', 'heart'],
   // A round portable CD player with the disc showing through its lid and three buttons along its flat edge;
   // on hover the disc spins.

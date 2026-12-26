@@ -20,6 +20,7 @@ export default defineIcon({
   zh: '项链',
   category: 'commerce',
   tags: ['jewelry', 'pendant', 'chain', 'gem', 'accessory', 'fashion', '首饰', '吊坠'],
+  fit: [1.12, 0, -1.3],
   variants: ['plus', 'check', 'heart'],
   // A fine beaded chain holding a large cut gem; on hover the gem swings and settles.
   svg: (u) => `<path d="${CHAIN(xy)}${CHAIN(mirror)}" fill="none" stroke-width="1.6" stroke-linecap="round" ${DEEPS}/>

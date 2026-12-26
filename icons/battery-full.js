@@ -6,6 +6,7 @@ export default defineIcon({
   zh: '电量满',
   category: 'devices',
   tags: ['battery', 'full', 'charged', 'power', '满电'],
+  fit: [1.06],
   variants: ['check', 'bolt'],
   // A fully charged battery; on hover a broad gleam and a thin one run across its charge.
   svg: (u) => `${battery(u)}

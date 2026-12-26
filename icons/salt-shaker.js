@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '盐瓶',
   category: 'food',
   tags: ['salt', 'pepper', 'seasoning', 'condiment', 'spice', 'table', '调味', '胡椒'],
+  fit: [1.08, 0, -0.5],
   variants: [],
   // A shaker with a holed dome; on hover it tips, gives a shake and grains fall out.
   svg: (u) => `<g fill-opacity="1" ${DEEP}>${GRAINS.map((_, i) => `<circle data-n="s${i}" r="1.3"/>`).join('')}</g>

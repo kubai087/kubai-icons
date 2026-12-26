@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '口红',
   category: 'commerce',
   tags: ['makeup', 'cosmetics', 'beauty', 'lip', 'rouge', 'fashion', '美妆', '唇膏'],
+  fit: [1.16, 0, -1.4],
   variants: ['plus', 'check', 'heart', 'star'],
   // A lipstick with a slanted bullet; on hover the bullet rises out of its tube.
   svg: (u) => `<g data-n="b"><g filter="${u.sh}"><path d="${BULLET}" fill="${u.pure('#2F6FE0')}"/></g><path d="${BULLET}" ${OL}/></g>

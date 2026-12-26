@@ -15,6 +15,7 @@ export default defineIcon({
   zh: '咖啡机',
   category: 'home',
   tags: ['espresso machine', 'coffee maker', 'cafe', 'brew', 'kitchen', 'appliance', '咖啡', '意式咖啡', '厨房电器'],
+  fit: [1.04],
   variants: ['clock', 'check'],
   // An espresso machine with a cup under its spout; on hover its brew button lights and
   // coffee pours from the spout into the cup.

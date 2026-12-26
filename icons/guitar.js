@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '吉他',
   category: 'media',
   tags: ['acoustic', 'instrument', 'music', 'strum', 'band', '乐器'],
+  fit: [1.06, 0.8, -0.8],
   // An acoustic guitar leaning to the right; on hover it is strummed and rocks gently on its base.
   svg: (u) => `<g filter="${u.sh}"><g filter="${u.hi}"><g data-n="b"><path d="${BODY}" fill="${u.loS}"/></g></g></g>
     <g data-n="bo"><path d="${BODY}" ${OL}/><circle cx="15.5" cy="16.2" r="2.2" ${DEEP}/>

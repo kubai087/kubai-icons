@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '节拍器',
   category: 'time',
   tags: ['tempo', 'beat', 'rhythm', 'music', 'bpm', '节奏'],
+  fit: [1.07, 0, -0.5],
   // A metronome; on hover its pendulum ticks from side to side and comes to rest upright.
   svg: (u) => `
     <g filter="${u.sh}"><g filter="${u.hi}"><path d="${BODY}" fill="${u.loS}"/></g></g>

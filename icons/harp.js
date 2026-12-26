@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '竖琴',
   category: 'media',
   tags: ['lyre', 'strings', 'instrument', 'classical', 'pluck', 'music', '弦乐', '乐器'],
+  fit: [1.06, 0, -0.6],
   // A concert harp with a curved neck and three strings; on hover the strings are plucked and shimmer to rest.
   svg: (u) => `<g data-n="g">${STRINGS.map((s, i) => `<path data-n="s${i}" fill="none" class="ln" data-t="stroke:#5393FF"/>`).join('')}
     ${back(u, FRAME, u.loS)}${front(u, BOARD, u.upS)}</g>`,

@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '充电器',
   category: 'devices',
   tags: ['wall charger', 'power adapter', 'adapter', 'charge', 'plug', '充电头'],
+  fit: [1.11, 0, -0.6],
   variants: ['check', 'x', 'alert'],
   // A wall charger with its prongs and a cable; on hover it pushes up into the wall and the
   // charge bolt lights up.

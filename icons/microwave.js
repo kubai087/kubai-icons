@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '微波炉',
   category: 'home',
   tags: ['microwave oven', 'kitchen', 'heat', 'appliance', 'reheat', '加热'],
+  fit: [1.02],
   variants: ['clock', 'check'],
   // A microwave oven; on hover its start knob is pressed, the display blinks and the turntable
   // carries the bowl once round.

@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '风车',
   category: 'travel',
   tags: ['mill', 'wind', 'dutch', 'farm', 'landmark', 'countryside', '磨坊'],
+  fit: [1.04],
   // A tower windmill with four sails; on hover the sails turn half a revolution in the wind.
   svg: (u) => {
     const tower = rp([[12, 8.6], [19, 8.6], [22.6, 23.6], [8.4, 23.6]], [1, 1, 1.6, 1.6]);

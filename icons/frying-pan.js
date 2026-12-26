@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '平底锅',
   category: 'home',
   tags: ['pan', 'skillet', 'fry', 'cooking', 'kitchen', 'egg', 'breakfast', '煎锅', '烹饪'],
+  fit: [1, 0.7, -0.6],
   variants: [],
   // A frying pan with a fried egg in it; on hover the pan gives a toss and the egg hops.
   svg: (u) => {

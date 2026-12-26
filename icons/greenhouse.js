@@ -19,6 +19,7 @@ export default defineIcon({
   zh: '温室',
   category: 'nature',
   tags: ['glasshouse', 'garden', 'plants', 'gardening', 'grow', 'nursery', 'backyard', '花房', '暖房', '大棚'],
+  fit: [1.05, 0, -1.1],
   // A greenhouse with its door shut; on hover the door swings open.
   svg: (u) => `${layer(u, 'f', FRAME, u.loS, { extra: `<path d="${GLASS}" fill="#fff"/><path d="${door(DW)}" fill="#fff"/>` })}
     <g filter="${u.hi}"><path data-n="d" fill="${u.upS}"/></g>`,

@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '无线耳机',
   category: 'devices',
   tags: ['airpods', 'earphones', 'wireless', 'headphones', 'audio', '耳机'],
+  fit: [1.11, 0, -2.5],
   variants: ['plus', 'check', 'x', 'bolt'],
   // Two earbuds in their charging case; on hover they lift out and tilt apart.
   svg: (u) => `<g data-n="l">${solid(u, bud(10.6), u.loS)}</g><g data-n="r">${solid(u, bud(20.4), u.loS)}</g>

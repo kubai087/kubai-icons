@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '博物馆',
   category: 'travel',
   tags: ['gallery', 'exhibition', 'art', 'history', 'culture', 'sightseeing', '展览', '美术馆'],
+  fit: [1, 0, -0.5],
   variants: ['heart', 'star', 'clock', 'check'],
   // A columned museum with a tall arched door; on hover the two door leaves swing wide
   // open.

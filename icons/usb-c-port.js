@@ -10,6 +10,7 @@ export default defineIcon({
   zh: 'USB-C 接口',
   category: 'devices',
   tags: ['usb-c', 'type-c', 'thunderbolt', 'port', 'connector', 'charging port', '充电口', 'Type-C'],
+  fit: [1.05],
   variants: ['check', 'x', 'alert'],
   // A USB-C socket, a rounded slot with its contact tongue inside; on hover the signal runs
   // along the contacts.

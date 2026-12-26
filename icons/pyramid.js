@@ -11,6 +11,7 @@ export default defineIcon({
   zh: '金字塔',
   category: 'travel',
   tags: ['egypt', 'giza', 'desert', 'tomb', 'landmark', 'ancient', '埃及', '古迹'],
+  fit: [1.07, 0, -1.3],
   // A stone pyramid seen at an angle; on hover the desert sun rises from behind it.
   svg: (u) => `${front(u, '', u.upS, 's')}
     ${back(u, HILL, u.loS)}

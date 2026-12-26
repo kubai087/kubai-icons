@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '无线充电器',
   category: 'devices',
   tags: ['magsafe', 'charging pad', 'qi', 'magnetic charger', 'charge', '无线充电', '磁吸充电'],
+  fit: [1.09, 0, 0.4],
   variants: ['check', 'x', 'alert'],
   // A round magnetic charging pad on its cable; on hover a light runs round its magnet ring and
   // the charge bolt pulses.

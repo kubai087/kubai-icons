@@ -9,6 +9,7 @@ export default defineIcon({
   zh: '投屏',
   category: 'devices',
   tags: ['screen mirroring', 'airplay', 'chromecast', 'stream', 'tv', '镜像'],
+  fit: [1.03, -0.7, 0.5],
   variants: ['check', 'x', 'alert'],
   off: true,
   // A screen with casting waves in its corner; on hover the waves light up from the corner out.

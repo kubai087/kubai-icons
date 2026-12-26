@@ -10,6 +10,7 @@ export default defineIcon({
   zh: '天线',
   category: 'devices',
   tags: ['tv antenna', 'rabbit ears', 'aerial', 'signal', 'reception', '信号'],
+  fit: [1.14, 0, -1.8],
   off: true,
   // An indoor antenna with two rods; on hover the rods spread and reach out for a signal.
   svg: (u) => `<path data-n="rods" fill="none" stroke-width="2.2" stroke-linecap="round" ${DEEPS}/>

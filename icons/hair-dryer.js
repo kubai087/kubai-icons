@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '吹风机',
   category: 'home',
   tags: ['blow dryer', 'hairdryer', 'salon', 'grooming', 'bathroom', 'hot air', '电吹风', '吹发', '风筒'],
+  fit: [1.06, 0.6],
   // A hair dryer from the side; it kicks back on hover as air streams from its nozzle.
   svg: (u) => {
     const nozzle = rp([[18, 4.6], [26.8, 5.8], [26.8, 11.4], [18, 12.6]], [0.4, 1.2, 1.2, 0.4]);

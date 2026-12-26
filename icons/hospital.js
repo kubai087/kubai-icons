@@ -5,6 +5,7 @@ export default defineIcon({
   zh: '医院',
   category: 'home',
   tags: ['clinic', 'medical', 'health', 'emergency', 'doctor', '诊所'],
+  fit: [1.04],
   variants: ['check', 'search', 'clock', 'heart'],
   // A hospital with a cross sign on its front; the sign lights up on hover.
   svg: (u) => {

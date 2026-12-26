@@ -8,6 +8,7 @@ export default defineIcon({
   zh: '专辑',
   category: 'media',
   tags: ['record', 'cover', 'cd', 'music', 'release', '唱片'],
+  fit: [1.04],
   variants: ['plus', 'check', 'x', 'heart', 'star', 'down', 'search', 'clock'],
   // An album sleeve with its record half out; on hover the record slides further out and turns.
   svg: (u) => {

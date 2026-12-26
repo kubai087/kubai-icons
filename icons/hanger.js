@@ -16,6 +16,7 @@ export default defineIcon({
   zh: '衣架',
   category: 'home',
   tags: ['clothes hanger', 'wardrobe', 'closet', 'cloakroom', 'laundry', 'fashion', '衣帽间', '衣柜'],
+  fit: [1.1, 0, 0.5],
   variants: [],
   // A clothes hanger with a bar along its foot; it swings on its hook on hover.
   svg: (u) => {

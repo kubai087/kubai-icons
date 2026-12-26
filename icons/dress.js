@@ -12,6 +12,7 @@ export default defineIcon({
   zh: '连衣裙',
   category: 'commerce',
   tags: ['gown', 'frock', 'clothing', 'fashion', 'skirt', 'apparel', '裙子', '女装'],
+  fit: [1.06, 0, -0.8],
   variants: ['plus', 'check', 'heart', 'star'],
   // A sleeveless dress with a belted waist; on hover the skirt flares out and twirls.
   svg: (u) => `${layer(u, 'sk', SKIRT, u.loS, { extra: `<path d="${FOLDS}" class="ln" ${WHITES}/>` })}
