@@ -56,6 +56,7 @@ export function SetCards({ sets, locale, style = "layered", className }: { sets:
           name={zh ? c.zhTitle : c.title}
           count={c.icons.length}
           zh={zh}
+          wide
           icons={c.icons.slice(0, PREVIEWS).map((n) =>
             style === "line" ? (
               <LinePreview key={n} name={n} size={24} src={previewPath(style, n)} />
