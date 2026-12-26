@@ -40,8 +40,9 @@ export function HomePage({ locale }: { locale: Locale }) {
           },
         ]}
       />
-      <div className="lg:flex lg:min-h-[calc(100svh-var(--header))] lg:flex-col lg:justify-between">
-        <section className="grid gap-12 py-section lg:my-auto lg:grid-cols-[1.05fr_1fr] lg:items-center lg:py-5">
+      {/* On wide screens the first view holds the hero, a third of the way down the free space, and the projects at the bottom. */}
+      <div className="lg:grid lg:min-h-[calc(100svh-var(--header))] lg:grid-cols-1 lg:grid-rows-[1fr_auto_2fr_auto]">
+        <section className="grid gap-12 py-section lg:row-start-2 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:py-5">
           {/* min-w-0: a long install line (the Swift package URL) truncates instead of widening the column. */}
           <div className="min-w-0 space-y-7">
             <div className="space-y-4">
@@ -72,7 +73,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           <HeroWall />
         </section>
 
-        <FeaturedShowcase className="pb-8 lg:pb-6" />
+        <FeaturedShowcase className="pb-8 lg:row-start-4 lg:pb-6" />
       </div>
       {/* On a phone the sponsor cards come right after the projects; wider screens show them below the feature cards. */}
       <SponsorCards className="reveal sm:hidden" />
