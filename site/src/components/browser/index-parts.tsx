@@ -72,7 +72,7 @@ export function IndexNames({ title, children }: { title: ReactNode; children: Re
   return (
     <div className="mb-6 break-inside-avoid space-y-2">
       <h3 className="text-sm font-semibold">{title}</h3>
-      <ul className="flex flex-wrap gap-x-3 gap-y-1 text-caption text-muted-foreground [&_a:hover]:text-foreground [&_a:hover]:underline">{children}</ul>
+      <ul className="flex flex-wrap gap-x-3 gap-y-1 text-caption text-muted-foreground">{children}</ul>
     </div>
   );
 }

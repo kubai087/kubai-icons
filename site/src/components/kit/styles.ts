@@ -49,3 +49,5 @@ export const knob = "border border-(--knob-border) bg-[image:var(--knob)] bg-cli
 export const well = "bg-(--control-well) shadow-(--control-well-shadow)";
 /** A quiet text link. */
 export const quietLink = "text-muted-foreground transition-colors hover:text-foreground";
+/** A text link that gets a soft fill on hover, like a ghost button. The fill reaches past the text, which keeps its place. */
+export const ghostLink = "-mx-1.5 rounded-control px-1.5 py-0.5 transition-colors hover:bg-muted hover:text-foreground dark:hover:bg-muted/50";

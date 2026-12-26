@@ -21,6 +21,8 @@ import { Faq } from "./faq";
 import { browserSetHref, iconHref, setPath, setsPath, SET_STYLES, type SetStyle } from "./set-paths";
 import { iconsOfSet, relatedSets, setOf, setsOf, stylesWith } from "./style-sets";
 import { PageSection, SetCards } from "./ui";
+import { ghostLink } from "@/components/kit/styles";
+import { cn } from "@/lib/utils";
 
 type IndexText = { title: string; zhTitle: string; description: string; zhDescription: string };
 
@@ -191,7 +193,7 @@ export function SetPageBody({ id, locale, style = "layered" }: { id: string; loc
       />
       <PageSection
         title={zh ? "其他合集" : "More icon sets"}
-        action={<Link href={localize(setsPath(style), locale)} className="text-control text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">{zh ? "全部合集" : "All icon sets"}</Link>}
+        action={<Link href={localize(setsPath(style), locale)} className={cn(ghostLink, "text-control text-muted-foreground")}>{zh ? "全部合集" : "All icon sets"}</Link>}
       >
         <SetCards sets={relatedSets(style, c, 3)} locale={locale} style={style} />
       </PageSection>

@@ -7,7 +7,7 @@ import { FeedbackLink } from "@/components/feedback-link";
 import { Logo } from "@/components/logo";
 import { authorName, REPO } from "@/lib/site";
 import { Container } from "@/components/kit/layout";
-import { quietLink } from "@/components/kit/styles";
+import { ghostLink, quietLink } from "@/components/kit/styles";
 import { cn } from "@/lib/utils";
 import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
 import { LearnFooterLinks } from "@/learn/footer-links";
@@ -47,7 +47,7 @@ export function SiteFooter() {
           <p className="max-w-64 text-control text-pretty text-muted-foreground">{tr("Open-source animated SVG icons, each with its own motion.", "开源动态 SVG 图标，各有专属动效")}</p>
           <p className="pt-1 text-caption text-muted-foreground">
             © {new Date().getFullYear()}{" "}
-            <AuthorLink place="footer" className="tap relative font-medium text-foreground underline-offset-4 hover:underline">{authorName(locale)}</AuthorLink>
+            <AuthorLink place="footer" className={cn(ghostLink, "tap relative font-medium text-foreground")}>{authorName(locale)}</AuthorLink>
           </p>
         </div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
