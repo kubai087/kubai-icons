@@ -65,7 +65,7 @@
   /* Type scale. Every text size on the site is one of these. */
   --text-display: clamp(2.25rem, 1.77rem + 1.92vw, 3.5rem);
   --text-display--line-height: 1.1;
-  --text-display--letter-spacing: -0.035em;
+  --text-display--letter-spacing: -0.03em;
   --text-title: clamp(1.75rem, 1.5rem + 1vw, 2.125rem);
   --text-title--line-height: 1.15;
   --text-title--letter-spacing: -0.015em;
@@ -74,14 +74,19 @@
   --text-heading--letter-spacing: -0.01em;
   --text-subheading: 1rem;
   --text-subheading--line-height: 1.45;
+  --text-subheading--letter-spacing: var(--text-tracking);
   --text-lead: 1.125rem;
   --text-lead--line-height: 1.6;
+  --text-lead--letter-spacing: calc(var(--text-tracking) * 1.5);
   --text-body: 0.9375rem;
   --text-body--line-height: 1.7;
+  --text-body--letter-spacing: var(--text-tracking);
   --text-field: 1rem;
   --text-field--line-height: 1.5;
+  --text-field--letter-spacing: var(--text-tracking);
   --text-control: 0.875rem;
   --text-control--line-height: 1.25rem;
+  --text-control--letter-spacing: var(--text-tracking);
   --text-code: 0.8125rem;
   --text-code--line-height: 1.65;
   --text-caption: 0.8125rem;
@@ -110,6 +115,15 @@
   --panel: 1.25rem;
   --card-pad: 1rem;
   --grid-gap: 0.625rem;
+}
+
+/* Spacing of running text and controls, in the Latin and Cyrillic scripts. The sans face has
+   a narrow space, so words get a little more room. Code keeps its own even columns. */
+:root { --text-tracking: -0.008em; --word-gap: 0.05em; }
+:root:is([lang="zh-CN"], [lang="zh-Hant"], [lang="ja"], [lang="ko"], [lang="ar"], [lang="hi"]),
+:is(pre, code, kbd, .font-mono) { --text-tracking: 0em; --word-gap: 0em; }
+@layer base {
+  *, ::before, ::after { word-spacing: var(--word-gap); }
 }
 @media (min-width: 40rem) {
   :root { --gutter: 1.5rem; --panel: 1.75rem; }
