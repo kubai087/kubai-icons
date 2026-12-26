@@ -61,14 +61,16 @@ function planeSmall(g, cx, cy, k, t = 0) {
   return g.polygon(pts, pts.map((_, i) => (i === 0 ? 1 : 0.3)));
 }
 
+// Mitered corners run out to their points: the arrow is drawn smaller and its notch deeper, so it stays centred.
+const mitered = (g) => g.style?.join === 'miter';
 // The navigation arrow's points (centre lines): pointing up, its tail notched, scaled about
 // (12, 12.4) by kx and ky and moved so that point lands on (12, cy).
-function navPts(g, kx = 1.12, ky = 1.075, cy = 13.035) {
+function navPts(g, kx = 1.12, ky = 1.075, cy = 13.035, notch = mitered(g) ? 17 : 17.6) {
   const { h } = g, top = 1.5 - pull(1.2, 41) + h, by = 22.3 - h;
-  return [[12, top], [21.1 - h, by], [12, 17.6], [2.9 + h, by]].map(([x, y]) => [12 + (x - 12) * kx, cy + (y - 12.4) * ky]);
+  return [[12, top], [21.1 - h, by], [12, notch], [2.9 + h, by]].map(([x, y]) => [12 + (x - 12) * kx, cy + (y - 12.4) * ky]);
 }
-// The fold down the middle of the arrow: from inside its tip, share t of the way, to the notch.
-const fold = ([tip, , notch], s) => { const t = 0.44 + Math.max(0, s - 2) * 0.2; return [[tip[0] + (notch[0] - tip[0]) * t, tip[1] + (notch[1] - tip[1]) * t], notch]; };
+// The fold down the middle of the arrow: from inside its tip, share t (and more) of the way, to the notch.
+const fold = ([tip, , notch], s, more = 0) => { const t = 0.44 + more + Math.max(0, s - 2) * 0.2; return [[tip[0] + (notch[0] - tip[0]) * t, tip[1] + (notch[1] - tip[1]) * t], notch]; };
 
 // Without the fold, which a slash would cut to a scrap.
 const unfolded = (v) => ({ ...v, weights: { [P]: 1 }, draw: (g, ctx) => v.draw(g, ctx).filter((l) => l.n !== 'fold') });
@@ -129,7 +131,7 @@ const set = {
     plan: '主体：朝上的导航箭头（尾部内凹），一个闭合形；细节：沿中线的一道折痕，接到尾部的凹口',
     weights: { [P]: 0.84, [D]: 0.16 },
     allow: { size: '箭头是尾部内凹的三角形，凸包只有竖长方形的一半' },
-    draw(g) { const p = navPts(g); return [shell(g.polygon(p, [1.2, 1.2, 0.5, 1.2]), { n: 'arrow', role: P }), line(g.pl(fold(p, g.s)), { n: 'fold', role: D, on: 'arrow' })]; },
+    draw(g) { const p = mitered(g) ? navPts(g, 0.991, 0.935, 12.2, 15.3) : navPts(g); return [shell(g.polygon(p, [1.2, 1.2, 0.5, 1.2]), { n: 'arrow', role: P }), line(g.pl(fold(p, g.s, mitered(g) ? 0.06 : 0)), { n: 'fold', role: D, on: 'arrow' })]; },
     // 导航: the arrow moves ahead, then settles back
     fx: { t: 'keys', on: 'all', y: [-0.8, 0.3], ms: 320 }
   },

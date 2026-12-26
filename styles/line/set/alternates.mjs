@@ -10,6 +10,8 @@ const cos = (a) => Math.cos((a * Math.PI) / 180), sin = (a) => Math.sin((a * Mat
 const turn = (pts, a, [cx, cy] = [12, 12]) => pts.map(([x, y]) => [cx + (x - cx) * cos(a) - (y - cy) * sin(a), cy + (x - cx) * sin(a) + (y - cy) * cos(a)]);
 // How far a weight is past regular: details give way by a share of it.
 const past = (g) => Math.max(0, g.s - 2);
+// Pointed corners reach further than rounded ones: what a style that miters its corners moves or trims, k.
+const mitered = (g, k) => (g.style?.join === 'miter' ? k : 0);
 // An arrowhead's wings at the tip [x, y], pointing along angle a, each L long.
 const head = (g, [x, y], a, L) => g.pl(turn([[x - L * Math.SQRT1_2, y - L * Math.SQRT1_2], [x, y], [x - L * Math.SQRT1_2, y + L * Math.SQRT1_2]], a, [x, y]));
 // Tiles of a layout by their outer edges, [name, x0, y0, x1, y1, corner], lit in order.
@@ -23,8 +25,8 @@ const set = {
     weights: { [P]: 0.88, [D]: 0.12 },
     allow: { keyline: '星角是尖的，倾斜后外接框比圆小' },
     draw(g) {
-      const r = Math.max(1.4, 6.1 - 2 * g.s - counterOf(g.s) + 1.2 - past(g) * 0.8);
-      return [shell(star(g, { cx: 11.4, cy: 12.2, tilt: 14 }), { n: 'star', role: P }), line(g.arc(11.4, 12.2, r, 180, 262), { n: 'shine', role: D, on: 'star' })];
+      const m = mitered(g, 0.2), r = Math.max(1.4, 6.1 - 2 * g.s - counterOf(g.s) + 1.2 - past(g) * 0.8);
+      return [shell(star(g, { cx: 11.4, cy: 12.2, tilt: 14 }), { n: 'star', role: P }), line(g.arc(11.4 + m, 12.2 + m, r, 180, 262), { n: 'shine', role: D, on: 'star' })];
     },
     fx: { t: 'rotate', on: ['star'], deg: 72, o: [11.4, 12.2] }
   },
@@ -48,7 +50,7 @@ const set = {
     weights: { [P]: 0.7, [S]: 0.3 },
     draw(g) {
       const { h } = g, e = h - 1, b = 23 - h;
-      const p = turn([[3.4 + e, 9], [8.6, 5.6 + e], [20.6 - e, 5.6 + e], [20.6 - e, 12.4 - e], [8.6, 12.4 - e]], -45, [11.5, 9]).map(([x, y]) => [x + 0.4, y + 1.12]);
+      const p = turn([[3.4 + e + mitered(g, 0.6), 9], [8.6, 5.6 + e], [20.6 - e, 5.6 + e], [20.6 - e, 12.4 - e], [8.6, 12.4 - e]], -45, [11.5, 9]).map(([x, y]) => [x + 0.4, y + 1.12]);
       return [
         shell(g.polygon(p, [1, 0.3, 2, 2, 0.3]), { n: 'pencil', role: P }),
         line(`M${n(1 + h)} ${n(b - 0.6)}C5 ${n(b - 2.4)} 8.5 ${n(b - 2.2)} 11.5 ${n(b - 1)}S17.5 ${n(b + 0.3)} ${n(23 - h)} ${n(b - 1.8)}`, { n: 'ink', role: S })
@@ -116,7 +118,7 @@ const set = {
     plan: '主体：顶部的叉号；辅助：下面的两个提交节点和向上合拢的两条分支',
     weights: { [P]: 0.2, [S]: 0.8 },
     draw(g) {
-      const { h } = g, k = 2.5, y = 1 + h + k, e = 8.5 - past(g) * 1.5;
+      const { h } = g, k = 2.5 - mitered(g, 0.3), y = 3.5 + h, e = 8.5 - past(g) * 1.5;
       return [
         line(g.bent([[5, 15 + h], [5, 11, g.arcOf(3)], [e, 11]]) + g.bent([[19, 15 + h], [19, 11, g.arcOf(3)], [24 - e, 11]]), { n: 'links', role: S }),
         shell(g.ring(5, 19, 4), { n: 'a', role: S }),
