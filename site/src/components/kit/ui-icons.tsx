@@ -168,6 +168,16 @@ export function SketchSearchIcon({ className, ...props }: Omit<SVGProps<SVGSVGEl
   );
 }
 
+/** A page that opens in a new tab: `file-text` with its lower right corner open for a small arrow pointing out. */
+export function PageNewTabIcon({ size = 24, className, ...props }: Omit<UiIconProps, "ref" | "title">) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" overflow="visible" aria-hidden className={className} {...props}>
+      <path d="M20 10.5L20 7.85C20 5.435 20 3.904 19.048 2.952C18.096 2 16.565 2 14.15 2L9.85 2C7.435 2 5.904 2 4.952 2.952C4 3.904 4 5.435 4 7.85L4 16.15C4 18.565 4 20.096 4.952 21.048C5.904 22 7.435 22 9.85 22L10.5 22M8 8L16 8M8 12L11.5 12" />
+      <path d="M14.5 22L22 14.5M16 14.5L22 14.5L22 20.5" />
+    </svg>
+  );
+}
+
 // Brand marks are drawn as their owners publish them, not redrawn in our line style.
 type MarkProps = Omit<SVGProps<SVGSVGElement>, "ref">;
 
