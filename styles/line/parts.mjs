@@ -228,8 +228,8 @@ export function clipCut(g, x0, x1, yb) {
 export function gear(g, { R = 11, root = 8.35, top = 1.9, base = 3.25 } = {}) {
   const ro = R - g.h, ri = root - g.h, pts = [], rad = [];
   // Neighbouring teeth cross a little at their feet, which the rounding there takes up. The squarer
-  // a style's corners, the closer the two feet draw to the point where the teeth's sides meet; mitered, that point is the foot.
-  const one = g.style?.join === 'miter', sq = one ? 1 : g.square;
+  // a style's corners, the closer the two feet draw to the point where the teeth's sides meet; mitered, or with square corners, that point is the foot.
+  const one = g.style?.join === 'miter' || g.square >= 1, sq = one ? 1 : g.square;
   const foot = [ri * Math.cos(base / ri), ri * Math.sin(base / ri)], k = (foot[1] - top) / (ro - foot[0]), T = Math.tan(Math.PI / 8);
   const mx = (top + k * ro) / (T + k), low = [foot[0] + (mx - foot[0]) * sq, foot[1] + (mx * T - foot[1]) * sq];
   for (let i = 0; i < 8; i++) {

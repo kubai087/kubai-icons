@@ -1,38 +1,38 @@
-# 1463 个图标清单
+# 1628 个图标清单
 
 语义取自 Kubai Icons 已有的图标（名称、中文名、分类），以及 Lucide、Hugeicons 和 SF Symbols 中常用的功能图标，并对照 SF Symbols 中含义相同的符号（只作理解语义的参考，不照搬外形）。✓ 表示已经画好。
 
 | 分类 | 数量 | 已画 |
 | --- | --- | --- |
-| 界面 | 115 | 115 |
-| 箭头 | 99 | 99 |
-| 布局 | 77 | 77 |
-| 文字与编辑 | 78 | 78 |
-| 文件 | 90 | 90 |
-| 沟通 | 79 | 79 |
-| 人物 | 51 | 51 |
-| 安全 | 50 | 50 |
-| 设备 | 103 | 103 |
-| 媒体 | 79 | 79 |
-| 图表 | 47 | 47 |
-| 商业与金融 | 61 | 61 |
-| 时间 | 35 | 35 |
-| 天气 | 44 | 44 |
-| 自然 | 32 | 32 |
-| 家居 | 61 | 61 |
-| 饮食 | 29 | 29 |
-| 出行与地图 | 49 | 49 |
-| 交通 | 48 | 48 |
-| 工具 | 46 | 46 |
-| 开发 | 60 | 60 |
-| 科学 | 21 | 21 |
-| 教育 | 21 | 21 |
-| 健康 | 37 | 37 |
-| 运动与游戏 | 23 | 23 |
-| 形状 | 28 | 28 |
-| **合计** | **1463** | **1463** |
+| 界面 | 125 | 125 |
+| 箭头 | 101 | 101 |
+| 布局 | 86 | 86 |
+| 文字与编辑 | 90 | 90 |
+| 文件 | 100 | 100 |
+| 沟通 | 90 | 90 |
+| 人物 | 56 | 56 |
+| 安全 | 54 | 54 |
+| 设备 | 118 | 118 |
+| 媒体 | 91 | 91 |
+| 图表 | 54 | 54 |
+| 商业与金融 | 72 | 72 |
+| 时间 | 39 | 39 |
+| 天气 | 46 | 46 |
+| 自然 | 33 | 33 |
+| 家居 | 66 | 66 |
+| 饮食 | 30 | 30 |
+| 出行与地图 | 54 | 54 |
+| 交通 | 50 | 50 |
+| 工具 | 57 | 57 |
+| 开发 | 77 | 77 |
+| 科学 | 23 | 23 |
+| 教育 | 24 | 24 |
+| 健康 | 39 | 39 |
+| 运动与游戏 | 24 | 24 |
+| 形状 | 29 | 29 |
+| **合计** | **1628** | **1628** |
 
-## 界面（115）
+## 界面（125）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -151,8 +151,18 @@
 | replace | 替换 | — | ✓ |
 | replace-all | 全部替换 | — | ✓ |
 | pencil-sparkles | 智能书写 | — | ✓ |
+| scaling-ai | 智能放大 | — | ✓ |
+| sliders-ai | 智能调节 | — | ✓ |
+| eye-ai | 智能视觉 | — | ✓ |
+| bookmark-ai | 智能收藏 | — | ✓ |
+| link-ai | 智能链接 | — | ✓ |
+| settings-ai | 智能设置 | — | ✓ |
+| cursor-ai | 智能操作 | — | ✓ |
+| funnel-ai | 智能筛选 | — | ✓ |
+| blend-ai | 智能融合 | — | ✓ |
+| star-ai | 智能推荐 | — | ✓ |
 
-## 箭头（99）
+## 箭头（101）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -255,8 +265,10 @@
 | rotate-3d | 三维旋转 | `rotate.3d` | ✓ |
 | arrows-to-axis-horizontal | 水平收拢 | — | ✓ |
 | arrows-from-axis-horizontal | 水平展开 | — | ✓ |
+| expand-ai | 智能扩图 | — | ✓ |
+| download-ai | 智能下载 | — | ✓ |
 
-## 布局（77）
+## 布局（86）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -337,8 +349,17 @@
 | squares-subtract | 减去形状 | — | ✓ |
 | squares-intersect | 相交形状 | — | ✓ |
 | squares-exclude | 排除形状 | — | ✓ |
+| form-ai | 智能表单 | — | ✓ |
+| frame-ai | 智能画板 | — | ✓ |
+| layout-template-ai | 智能布局 | — | ✓ |
+| layout-dashboard-ai | 智能看板 | — | ✓ |
+| layout-grid-ai | 智能应用中心 | — | ✓ |
+| app-window-ai | 智能建站 | — | ✓ |
+| sidebar-ai | 智能侧栏 | — | ✓ |
+| kanban-ai | 智能项目 | — | ✓ |
+| columns-ai | 智能分栏 | — | ✓ |
 
-## 文字与编辑（78）
+## 文字与编辑（90）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -420,8 +441,20 @@
 | type-outline | 空心字 | — | ✓ |
 | letters | 字母 | `character` | ✓ |
 | message-square-quote | 引用回复 | `quote.bubble` | ✓ |
+| square-pen-ai | 智能编辑 | — | ✓ |
+| eraser-ai | 智能消除 | — | ✓ |
+| highlighter-ai | 智能划重点 | — | ✓ |
+| languages-ai | 智能翻译 | — | ✓ |
+| spell-check-ai | 智能校对 | — | ✓ |
+| align-left-ai | 智能排版 | — | ✓ |
+| text-cursor-input-ai | 提示词输入 | — | ✓ |
+| list-ai | 智能清单 | — | ✓ |
+| list-checks-ai | 智能任务 | — | ✓ |
+| table-ai | 智能表格 | — | ✓ |
+| copy-ai | 智能仿写 | — | ✓ |
+| signature-ai | 智能签名 | — | ✓ |
 
-## 文件（90）
+## 文件（100）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -515,8 +548,18 @@
 | clipboard-type | 剪贴板文字 | — | ✓ |
 | folder-input | 导入文件夹 | — | ✓ |
 | folder-output | 导出文件夹 | — | ✓ |
+| clipboard-ai | 智能纪要 | — | ✓ |
+| file-text-ai | 智能文档 | — | ✓ |
+| notebook-text-ai | 智能笔记 | — | ✓ |
+| sticky-note-ai | 智能便签 | — | ✓ |
+| newspaper-ai | 智能资讯 | — | ✓ |
+| contract-ai | 智能合同 | — | ✓ |
+| folder-ai | 智能文件夹 | — | ✓ |
+| archive-ai | 智能归档 | — | ✓ |
+| inbox-ai | 智能收件箱 | — | ✓ |
+| stamp-ai | 智能盖章 | — | ✓ |
 
-## 沟通（79）
+## 沟通（90）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -599,8 +642,19 @@
 | message-square-diff | 变更消息 | — | ✓ |
 | message-square-share | 分享消息 | — | ✓ |
 | mail-question-mark | 邮件疑问 | — | ✓ |
+| headset-ai | 智能客服 | — | ✓ |
+| podcast-ai | 智能播客 | — | ✓ |
+| message-square-ai | 智能对话 | — | ✓ |
+| message-circle-ai | 智能助手 | — | ✓ |
+| message-square-text-ai | 智能回答 | — | ✓ |
+| mail-ai | 智能邮件 | — | ✓ |
+| phone-ai | 智能外呼 | — | ✓ |
+| bell-ai | 智能提醒 | — | ✓ |
+| reply-ai | 智能回复 | — | ✓ |
+| megaphone-ai | 智能营销 | — | ✓ |
+| send-ai | 智能发送 | — | ✓ |
 
-## 人物（51）
+## 人物（56）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -655,8 +709,13 @@
 | user-round-lock | 账户锁定 | — | ✓ |
 | user-check | 已认证 | `person.badge.checkmark` | ✓ |
 | hat-glasses | 无痕浏览 | — | ✓ |
+| shirt-ai | 智能试衣 | — | ✓ |
+| user-ai | 数字人 | — | ✓ |
+| users-ai | 智能团队 | — | ✓ |
+| heart-ai | 智能陪伴 | — | ✓ |
+| thumbs-up-ai | 智能评价 | — | ✓ |
 
-## 安全（50）
+## 安全（54）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -710,8 +769,12 @@
 | combination-lock | 密码锁 | — | ✓ |
 | security-key | 安全密钥 | — | ✓ |
 | scan-fingerprint | 指纹扫描 | `touchid` | ✓ |
+| scan-face-ai | 智能识脸 | — | ✓ |
+| shield-ai | 智能防护 | — | ✓ |
+| fingerprint-ai | 智能指纹 | — | ✓ |
+| lock-ai | 智能加密 | — | ✓ |
 
-## 设备（103）
+## 设备（118）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -818,8 +881,23 @@
 | ring-light | 补光灯 | — | ✓ |
 | paper-shredder | 碎纸机 | — | ✓ |
 | item-tracker | 防丢器 | `airtag` | ✓ |
+| scan-text-ai | 智能识字 | — | ✓ |
+| monitor-ai | 电脑操作 | — | ✓ |
+| smartphone-ai | 手机操作 | — | ✓ |
+| cpu-ai | 智能芯片 | — | ✓ |
+| server-ai | 智能运维 | — | ✓ |
+| keyboard-ai | 智能键盘 | — | ✓ |
+| gamepad-ai | 智能游戏 | — | ✓ |
+| laptop-ai | 笔记本智能操作 | — | ✓ |
+| tablet-ai | 平板智能操作 | — | ✓ |
+| watch-ai | AI 手表 | — | ✓ |
+| printer-ai | 智能打印 | — | ✓ |
+| hard-drive-ai | 本地模型 | — | ✓ |
+| memory-stick-ai | 模型内存 | — | ✓ |
+| plug-ai | 智能接入 | — | ✓ |
+| scan-barcode-ai | 智能扫码 | — | ✓ |
 
-## 媒体（79）
+## 媒体（91）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -902,8 +980,20 @@
 | rectangle-horizontal-play | 视频缩略图 | — | ✓ |
 | image-sparkles | 智能修图 | — | ✓ |
 | image-play | 动图 | — | ✓ |
+| image-ai | 智能生图 | — | ✓ |
+| camera-ai | 智能拍照 | — | ✓ |
+| focus-ai | 智能对焦 | — | ✓ |
+| video-ai | 智能视频 | — | ✓ |
+| film-ai | 智能剪辑 | — | ✓ |
+| clapperboard-ai | 智能短片 | — | ✓ |
+| mic-ai | 语音输入 | — | ✓ |
+| volume-ai | 智能配音 | — | ✓ |
+| music-ai | 智能作曲 | — | ✓ |
+| subtitles-ai | 智能字幕 | — | ✓ |
+| audio-lines-ai | 声音克隆 | — | ✓ |
+| playlist-ai | 智能歌单 | — | ✓ |
 
-## 图表（47）
+## 图表（54）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -954,8 +1044,15 @@
 | diagram-flow-vertical | 纵向流程图 | — | ✓ |
 | diagram-sankey | 桑基图 | — | ✓ |
 | graph-hub | 关系图 | `point.3.connected.trianglepath.dotted` | ✓ |
+| presentation-ai | 智能演示 | — | ✓ |
+| chart-bar-ai | 智能分析 | — | ✓ |
+| chart-pie-ai | 智能报表 | — | ✓ |
+| trending-up-ai | 智能预测 | — | ✓ |
+| gauge-ai | 智能评测 | — | ✓ |
+| chart-line-ai | 智能走势 | — | ✓ |
+| chart-area-ai | 智能趋势图 | — | ✓ |
 
-## 商业与金融（61）
+## 商业与金融（72）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1020,8 +1117,19 @@
 | lipstick | 口红 | — | ✓ |
 | nail-polish | 指甲油 | — | ✓ |
 | perfume | 香水 | — | ✓ |
+| receipt-ai | 智能票据 | — | ✓ |
+| calculator-ai | 智能计算 | — | ✓ |
+| briefcase-ai | 智能办公 | — | ✓ |
+| shopping-bag-ai | 智能导购 | — | ✓ |
+| shopping-cart-ai | 智能购物 | — | ✓ |
+| store-ai | 智能店铺 | — | ✓ |
+| tag-ai | 智能标签 | — | ✓ |
+| credit-card-ai | 智能支付 | — | ✓ |
+| gift-ai | 智能送礼 | — | ✓ |
+| percent-ai | 智能折扣 | — | ✓ |
+| landmark-ai | 智能政务 | — | ✓ |
 
-## 时间（35）
+## 时间（39）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1060,8 +1168,12 @@
 | calendars | 多个日历 | — | ✓ |
 | clock-fading | 等待中 | `clock.badge.questionmark` | ✓ |
 | timer-reset | 计时重置 | — | ✓ |
+| calendar-ai | 智能日程 | — | ✓ |
+| history-ai | 智能记忆 | — | ✓ |
+| clock-ai | 智能定时 | — | ✓ |
+| timer-ai | 智能计时 | — | ✓ |
 
-## 天气（44）
+## 天气（46）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1109,8 +1221,10 @@
 | zap-off | 断电 | `bolt.slash` | ✓ |
 | snowman | 雪人 | — | ✓ |
 | sun-medium | 中等日照 | `sun.min` | ✓ |
+| sun-ai | 智能补光 | — | ✓ |
+| cloud-ai | 智能云 | — | ✓ |
 
-## 自然（32）
+## 自然（33）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1146,8 +1260,9 @@
 | ladybug | 瓢虫 | `ladybug` | ✓ |
 | owl | 猫头鹰 | — | ✓ |
 | solar-panel | 太阳能板 | — | ✓ |
+| leaf-ai | 植物识别 | — | ✓ |
 
-## 家居（61）
+## 家居（66）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1212,8 +1327,13 @@
 | hair-dryer | 吹风机 | — | ✓ |
 | comb | 梳子 | — | ✓ |
 | smart-lock | 智能门锁 | — | ✓ |
+| lightbulb-ai | 智能灵感 | — | ✓ |
+| home-ai | 智能家居 | — | ✓ |
+| building-ai | 智能楼宇 | — | ✓ |
+| factory-ai | 智能制造 | — | ✓ |
+| cooking-pot-ai | 智能烹饪 | — | ✓ |
 
-## 饮食（29）
+## 饮食（30）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1246,8 +1366,9 @@
 | salad | 沙拉 | — | ✓ |
 | soup | 汤 | — | ✓ |
 | burger | 汉堡 | — | ✓ |
+| chef-hat-ai | 智能食谱 | — | ✓ |
 
-## 出行与地图（49）
+## 出行与地图（54）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1300,8 +1421,13 @@
 | flag-triangle-right | 三角旗 | `flag` | ✓ |
 | beach-umbrella | 遮阳伞 | `beach.umbrella` | ✓ |
 | ferris-wheel | 摩天轮 | `ferris.wheel` | ✓ |
+| globe-ai | 联网搜索 | — | ✓ |
+| map-ai | 智能地图 | — | ✓ |
+| map-pin-ai | 智能定位 | — | ✓ |
+| luggage-ai | 智能旅行 | — | ✓ |
+| route-ai | 智能路线 | — | ✓ |
 
-## 交通（48）
+## 交通（50）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1353,8 +1479,10 @@
 | ev-charger-check | 充电完成 | `ev.charger` | ✓ |
 | traffic-cone | 路障 | — | ✓ |
 | construction | 施工路栏 | — | ✓ |
+| rocket-ai | 智能部署 | — | ✓ |
+| plane-ai | 智能行程 | — | ✓ |
 
-## 工具（46）
+## 工具（57）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1404,8 +1532,19 @@
 | vector-square | 矢量方框 | — | ✓ |
 | vector-polygon | 矢量多边形 | — | ✓ |
 | spline-pointer | 曲线工具 | — | ✓ |
+| crop-ai | 智能裁剪 | — | ✓ |
+| scissors-ai | 智能抠图 | — | ✓ |
+| lasso-ai | 智能选区 | — | ✓ |
+| paintbrush-ai | 智能绘画 | — | ✓ |
+| palette-ai | 智能配色 | — | ✓ |
+| paint-bucket-ai | 智能填充 | — | ✓ |
+| pen-tool-ai | 智能矢量 | — | ✓ |
+| pipette-ai | 智能取色 | — | ✓ |
+| wrench-ai | 智能修复 | — | ✓ |
+| hammer-ai | 智能构建 | — | ✓ |
+| toolbox-ai | 智能工具箱 | — | ✓ |
 
-## 开发（60）
+## 开发（77）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1469,8 +1608,25 @@
 | database-backup | 数据库备份 | `cylinder` | ✓ |
 | database-zap | 数据库加速 | `cylinder` | ✓ |
 | globe-code | 网页代码 | — | ✓ |
+| workflow-ai | 智能工作流 | — | ✓ |
+| layers-ai | 智能分层 | — | ✓ |
+| cube-ai | 智能建模 | — | ✓ |
+| database-ai | 智能数据库 | — | ✓ |
+| network-ai | 思维导图 | — | ✓ |
+| code-ai | 智能编程 | — | ✓ |
+| terminal-ai | 智能终端 | — | ✓ |
+| bug-ai | 智能排错 | — | ✓ |
+| git-branch-ai | 智能分支 | — | ✓ |
+| git-pull-request-ai | 智能代码审查 | — | ✓ |
+| blocks-ai | 智能搭建 | — | ✓ |
+| puzzle-ai | 智能插件 | — | ✓ |
+| function-ai | 智能公式 | — | ✓ |
+| webhook-ai | 智能回调 | — | ✓ |
+| braces-ai | 智能代码段 | — | ✓ |
+| variable-ai | 智能变量 | — | ✓ |
+| binary-ai | 智能数据 | — | ✓ |
 
-## 科学（21）
+## 科学（23）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1495,8 +1651,10 @@
 | radiation | 辐射 | — | ✓ |
 | dna-off | DNA 关闭 | — | ✓ |
 | flask-off | 烧瓶关闭 | — | ✓ |
+| telescope-ai | 深度研究 | — | ✓ |
+| atom-ai | 智能科学 | — | ✓ |
 
-## 教育（21）
+## 教育（24）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1521,8 +1679,11 @@
 | globe-stand | 地球仪 | `globe.desk` | ✓ |
 | book-open-text | 打开的书本文字 | — | ✓ |
 | book-a | 字典 | — | ✓ |
+| book-open-ai | 智能阅读 | — | ✓ |
+| book-ai | 知识库 | — | ✓ |
+| graduation-cap-ai | 智能学习 | — | ✓ |
 
-## 健康（37）
+## 健康（39）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1563,8 +1724,10 @@
 | hospital-bed | 病床 | `bed.double` | ✓ |
 | sleep | 睡眠 | `zzz` | ✓ |
 | walker | 助行器 | `figure.walk.motion` | ✓ |
+| brain-ai | 深度思考 | — | ✓ |
+| stethoscope-ai | 智能问诊 | — | ✓ |
 
-## 运动与游戏（23）
+## 运动与游戏（24）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1591,8 +1754,9 @@
 | dartboard | 飞镖靶 | `target` | ✓ |
 | jump-rope | 跳绳 | `figure.jumprope` | ✓ |
 | running-shoe | 跑鞋 | `shoe` | ✓ |
+| target-ai | 智能投放 | — | ✓ |
 
-## 形状（28）
+## 形状（29）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -1624,3 +1788,4 @@
 | circle-off | 圆形（关闭） | — | ✓ |
 | cuboid | 长方体 | — | ✓ |
 | dot | 圆点 | — | ✓ |
+| shapes-ai | 智能图形 | — | ✓ |

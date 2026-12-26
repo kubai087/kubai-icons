@@ -10,6 +10,7 @@
 import { geo, shell, line, solid, slash, badge, enclose, counterOf } from './kit.mjs';
 import { n, P, S, D, cup, arch, heart, pin, cloud, cloudAt, hill, flagCloth, star, gear, speaker, gapAngle, CLOUD } from './parts.mjs';
 import { CATALOG } from './catalog.mjs';
+import { aiIcons } from './ai.mjs';
 import { SETS } from './set/index.mjs';
 import { off, offFill, notched, farHalf } from './variants.mjs';
 import { tidy } from './tidy.mjs';
@@ -925,5 +926,7 @@ export const VARIANTS = named({
 
 // The variants ship with the library like every other icon.
 Object.assign(ICONS, VARIANTS);
+// Objects with the AI sparkle (ai.mjs), made from the icons above.
+Object.assign(ICONS, named(aiIcons(ICONS)));
 export const ALL = ICONS;
 export { geo };

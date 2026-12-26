@@ -33,7 +33,7 @@ const lens = (g) => {
 };
 // a mark inside the lens keeps the counter clear of the lens (2 at regular, 1.75 at the heavier weights)
 // search-ai: the sparkle on the lens's ring at the top right, [cx, cy, R]
-const AI_SPARK = [18, 6, 5];
+export const AI_SPARK = [18, 6, 5];
 // what the sparkle clears out of the lens: a circle about the canvas corner that just holds the
 // sparkle, so it crosses the lens's edge squarely and leaves no thin horn in the fill
 const AI_CUT = 11.2;
@@ -61,7 +61,7 @@ function pointy(g, pts, radii) {
 // Four-point sparkle about (cx, cy): its points reach R (outer edge; for a solid, its own edge),
 // k is the waist. The rounding of a sharp point takes some length back, so the points are
 // drawn out until the rounded outline reaches R.
-function sparkle(g, cx, cy, R, { k = 0.36, tip = 0.9, waist = 0.5, solidForm = false } = {}) {
+export function sparkle(g, cx, cy, R, { k = 0.36, tip = 0.9, waist = 0.5, solidForm = false } = {}) {
   const h = solidForm ? 0 : g.h, radii = Array.from({ length: 8 }, (_, i) => (i % 2 ? waist : tip));
   const path = (Rv) => g.polygon(Array.from({ length: 8 }, (_, i) => {
     const a = ((-90 + i * 45) * Math.PI) / 180, r = i % 2 ? R * k : Rv;
