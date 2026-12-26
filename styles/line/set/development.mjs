@@ -432,24 +432,7 @@ const SET = {
     plan: '主体：拼图块（方块，上边和右边各凸出一个圆，左边和下边各凹进一个圆，一个闭合形）。凸起在右上，整体向右上移 1',
     weights: { [P]: 1 },
     draw(g) {
-      const { h } = g, x0 = 3 + h, x1 = 20 - h, y0 = 4 + h, y1 = 21 - h, c = g.arcOf(g.round(2.75));
-      // r: the radius of a knob and of a socket; f: the fillet that leads a side into them, so no
-      // corner stands in the mouth of a socket
-      const r = 2.5, f = g.drawn(0.6), mx = (x0 + x1) / 2, my = (y0 + y1) / 2, side = (...pts) => g.bent(pts).replace(/^M[^LC]*/, '');
-      // a knob's centre lies 0.5 past its side, which gives it a neck; a socket's lies on the side: a
-      // half circle, shallow enough to leave the piece its body
-      const past = (out) => (out > 0 ? 0.5 : 0), half = (out) => Math.sqrt((r + f) ** 2 - (f - past(out)) ** 2), a = half(1), b = half(-1);
-      // the knob (out 1) or socket (out -1) in the middle [x, y] of a side drawn in direction [tx, ty], clockwise round the piece
-      const knob = (out, x, y, tx, ty) => {
-        const at = (u, v) => `${n(x + tx * u + ty * out * v)} ${n(y + ty * u - tx * out * v)}`, e = past(out), hw = half(out), k = r / (r + f), sw = out > 0 ? 1 : 0;
-        const fillet = (u, v) => (f > 0.01 ? `A${n(f)} ${n(f)} 0 0 ${1 - sw} ${at(u, v)}` : '');
-        return `${fillet(-hw * k, e + (f - e) * k)}A${r} ${r} 0 ${e > f ? 1 : 0} ${sw} ${at(hw * k, e + (f - e) * k)}${fillet(hw, 0)}`;
-      };
-      // the four corners, joined by the knobs' arcs (which make the form)
-      const d = g.bent([[mx + a, y0], [x1, y0, c], [x1, my - a]]) + knob(1, x1, my, 0, 1)
-        + side([x1, my + a], [x1, y1, c], [mx + b, y1]) + knob(-1, mx, y1, -1, 0)
-        + side([mx - b, y1], [x0, y1, c], [x0, my + b]) + knob(-1, x0, my, 0, -1)
-        + side([x0, my - b], [x0, y0, c], [mx - a, y0]) + knob(1, mx, y0, 1, 0) + 'Z';
+      const { h } = g, d = puzzlePiece(g, { x0: 3 + h, x1: 20 - h, y0: 4 + h, y1: 21 - h });
       return [shell(d, { n: 'piece', role: P })];
     },
     // 拼上: the piece lifts out and snaps back into place
@@ -978,6 +961,29 @@ function globeClear(L, g, notch) {
     const [x, y] = at(t);
     return { ...l, d: `M12 ${n(12 - R)}A${n(w)} ${n(R)} 0 0 ${k > 0 ? 1 : 0} ${n(x)} ${n(y)}`, ends: 'keep' };
   });
+}
+
+// A puzzle piece about the box x0..x1, y0..y1 (centre lines): each side has a knob (1), a socket
+// (-1) or neither (0) in its middle, or at mx along the top and bottom and my along the others.
+export function puzzlePiece(g, { x0, x1, y0, y1, mx = (x0 + x1) / 2, my = (y0 + y1) / 2, top = 1, right = 1, bottom = -1, left = -1 }) {
+  // r: the radius of a knob and of a socket; f: the fillet that leads a side into them, so no
+  // corner stands in the mouth of a socket
+  const c = g.arcOf(g.round(2.75)), r = 2.5, f = g.drawn(0.6), side = (...pts) => g.bent(pts).replace(/^M[^LC]*/, '');
+  // a knob's centre lies 0.5 past its side, which gives it a neck; a socket's lies on the side: a
+  // half circle, shallow enough to leave the piece its body
+  const past = (out) => (out > 0 ? 0.5 : 0), half = (out) => (out ? Math.sqrt((r + f) ** 2 - (f - past(out)) ** 2) : 0);
+  // the knob or socket at [x, y] of a side drawn in direction [tx, ty], clockwise round the piece
+  const knob = (out, x, y, tx, ty) => {
+    if (!out) return '';
+    const at = (u, v) => `${n(x + tx * u + ty * out * v)} ${n(y + ty * u - tx * out * v)}`, e = past(out), hw = half(out), k = r / (r + f), sw = out > 0 ? 1 : 0;
+    const fillet = (u, v) => (f > 0.01 ? `A${n(f)} ${n(f)} 0 0 ${1 - sw} ${at(u, v)}` : '');
+    return `${fillet(-hw * k, e + (f - e) * k)}A${r} ${r} 0 ${e > f ? 1 : 0} ${sw} ${at(hw * k, e + (f - e) * k)}${fillet(hw, 0)}`;
+  };
+  // the four corners, joined by the knobs' arcs (which make the form)
+  return g.bent([[mx + half(top), y0], [x1, y0, c], [x1, my - half(right)]]) + knob(right, x1, my, 0, 1)
+    + side([x1, my + half(right)], [x1, y1, c], [mx + half(bottom), y1]) + knob(bottom, mx, y1, -1, 0)
+    + side([mx - half(bottom), y1], [x0, y1, c], [x0, my + half(left)]) + knob(left, x0, my, 0, -1)
+    + side([x0, my - half(left)], [x0, y0, c], [mx - half(top), y0]) + knob(top, mx, y0, 1, 0) + 'Z';
 }
 
 // Variants made by rule (kit.mjs) of the icons above.

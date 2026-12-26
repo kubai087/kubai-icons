@@ -192,6 +192,7 @@ const BADGE_ZH: Record<string, string[]> = {
   sparkles: ["智能", "星光"],
   share: ["分享", "转发"],
   crash: ["故障", "崩溃"],
+  ai: ["智能", "AI", "人工智能"],
 };
 
 /** What each badge shows, as it reads in an icon's name. */
@@ -231,6 +232,7 @@ const BADGE_NAME: Record<string, string> = {
   sparkles: msg("Sparkle"),
   share: msg("Share"),
   crash: msg("Crash"),
+  ai: msg("AI"),
 };
 
 const BADGE_NAME_ZH: Record<string, string> = {
@@ -269,6 +271,7 @@ const BADGE_NAME_ZH: Record<string, string> = {
   sparkles: "星光",
   share: "分享",
   crash: "故障",
+  ai: "AI",
 };
 
 /** Whether a badge has its name and its Chinese search words. The tests check every badge in the index. */
