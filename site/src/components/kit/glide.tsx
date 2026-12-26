@@ -21,7 +21,7 @@ function reveal(box: HTMLElement, item: HTMLElement, smooth: boolean) {
  * Server-rendered items carry their own active style. Once the highlight has measured, the
  * parent gets `data-glide`, and items hide that style with `in-[[data-glide]]:`.
  * `line` follows the item's left edge and width only, for underlines.
- * `still` fades the highlight in at the new item instead of travelling there, for lists and
+ * `still` fades the highlight out at the old item and in at the new one instead of travelling there, for lists and
  * navigation, where the distance is long or the items are far from a single row.
  */
 export function Glide({ selector, line, still, className }: { selector: string; line?: boolean; still?: boolean; className?: string }) {
@@ -48,6 +48,12 @@ export function Glide({ selector, line, still, className }: { selector: string; 
       const moved = item !== shown;
       // The first placement, a restored choice, and a return from having no match must not travel.
       const jump = !placed || !settled || still;
+      const fade = still && moved && !first && settled && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (fade) {
+        const old = el.cloneNode() as HTMLElement;
+        el.before(old);
+        old.animate({ opacity: [1, 0] }, { duration: 150, easing: "ease-out" }).finished.finally(() => old.remove());
+      }
       if (jump) el.style.transition = "none";
       el.style.opacity = "";
       el.style.width = `${item.offsetWidth}px`;
@@ -57,9 +63,7 @@ export function Glide({ selector, line, still, className }: { selector: string; 
         el.getBoundingClientRect();
         el.style.transition = "";
       }
-      if (still && moved && !first && settled && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        el.animate({ opacity: [0, 1] }, { duration: 120, easing: "ease-out" });
-      }
+      if (fade) el.animate({ opacity: [0, 1] }, { duration: 150, easing: "ease-out" });
       placed = true;
       box.setAttribute("data-glide", "");
       if (item !== shown) {

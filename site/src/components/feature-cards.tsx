@@ -10,8 +10,8 @@ import { Segmented } from "@/components/kit/segmented";
 import { Swatches } from "@/components/kit/swatches";
 import { tile } from "@/components/kit/styles";
 import { colorFor, pickColor, swatchesFor } from "@/components/browser/prefs";
-import { SWATCHES } from "@/lib/palette";
-import { useDark, useLineInk } from "@/lib/use-dark";
+import { SWATCHES, lineTone } from "@/lib/palette";
+import { useDark } from "@/lib/use-dark";
 import { MODULE_DEMO } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { useTr } from "@/lib/use-locale";
@@ -29,15 +29,14 @@ const MODULES: Icons = { layered: [Folder, Bell, Lock, Mail], duotone: [Duo.Fold
 function useLook() {
   const style = useBandStyle();
   const line = useLineSettings();
-  const lineInk = useLineInk();
-  return { style, ink: (color: string) => (style === "line" ? lineInk(color) : color), extra: style === "line" ? { strokeWidth: line.s, variant: line.variant } : {} };
+  return { style, ink: (color: string) => (style === "line" ? lineTone(color) : color), extra: style === "line" ? { strokeWidth: line.s, variant: line.variant } : {} };
 }
 
 const ICON = 36;
 
 function Card({ title, body, children }: { title: string; body: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-6 bg-background p-panel">
+    <div className="flex flex-col gap-6 bg-background dark:bg-box p-panel">
       <div className="space-y-1">
         <h2 className="text-body font-medium">{title}</h2>
         <p className="text-body text-muted-foreground">{body}</p>
@@ -68,14 +67,14 @@ function MotionCard() {
 function ColorCard() {
   const tr = useTr();
   const [picked, setPicked] = useState(() => pickColor(SWATCHES[0].value, "layered", false));
-  const { style, extra } = useLook();
+  const { style, extra, ink } = useLook();
   const dark = useDark(), color = colorFor(picked, style, dark);
   return (
     <Card title={tr("One accent color", "单色配色")} body={tr("Set one color — shadows, highlights, and dark mode follow.", "设一个主色，明暗层次自动生成")}>
       <Row>
-        {COLOR[style].map((Icon, i) => <Icon key={`${style}${i}`} size={ICON} color={color} {...extra} />)}
+        {COLOR[style].map((Icon, i) => <Icon key={`${style}${i}`} size={ICON} color={picked.exact ? color : ink(color)} {...extra} />)}
       </Row>
-      <Swatches className="min-h-8" value={color} options={swatchesFor(style, dark).swatches.slice(0, 4)} onChange={(next) => setPicked(pickColor(next, style, dark))} label={tr("Accent color", "主色")} customLabel={tr("Custom color", "自定义颜色")} hexLabel={tr("Hex color", "十六进制颜色")} />
+      <Swatches className="min-h-8" value={color} options={swatchesFor(style, dark).slice(0, 4)} onChange={(next) => setPicked(pickColor(next, style, dark))} label={tr("Accent color", "主色")} customLabel={tr("Custom color", "自定义颜色")} hexLabel={tr("Hex color", "十六进制颜色")} />
     </Card>
   );
 }
@@ -131,7 +130,7 @@ function ModulesCard({ sizes }: { sizes: Record<IconStyle, number[]> }) {
 /** What sets the library apart, each point with something to try. */
 export function FeatureCards({ moduleBytes, className }: { moduleBytes: Record<IconStyle, number[]>; className?: string }) {
   return (
-    <section className={cn("grid gap-px overflow-hidden rounded-panel border bg-border bg-clip-padding sm:grid-cols-2 xl:grid-cols-4", className)}>
+    <section className={cn("grid gap-px overflow-hidden rounded-panel border border-box-edge bg-border bg-clip-padding sm:grid-cols-2 xl:grid-cols-4", className)}>
       <MotionCard />
       <ColorCard />
       <BadgesCard />

@@ -15,8 +15,9 @@ import { HOME_DESCRIPTION } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const sans = Geist({ variable: "--font-face-sans", subsets: ["latin", "latin-ext", "cyrillic"] });
-const mono = Geist_Mono({ variable: "--font-face-mono", subsets: ["latin", "latin-ext", "cyrillic"] });
+// `subsets` names the files to preload. The browser loads those of other scripts on the pages that use them.
+const sans = Geist({ variable: "--font-face-sans", subsets: ["latin"] });
+const mono = Geist_Mono({ variable: "--font-face-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL + "/"),

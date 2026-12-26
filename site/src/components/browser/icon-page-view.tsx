@@ -42,7 +42,7 @@ export function IconPageView({ meta, styles, categories, heading }: { meta: Icon
   const dark = useDark(), lineInk = useLineInk();
   const color = colorFor(prefs, style, dark);
   return (
-    <div className="overflow-hidden rounded-panel border">
+    <div className="overflow-hidden rounded-panel border border-box-edge bg-box">
       <IconDetail
         meta={current}
         related={styles[style] ?? []}

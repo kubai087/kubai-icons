@@ -1,6 +1,7 @@
 "use client";
 import { useLayoutEffect, useState, useSyncExternalStore } from "react";
 import type { IconStyle } from "@/lib/icons";
+import type { Swatch } from "@/components/kit/color-picker";
 import { LINE_DARK_MIXED_FILL, LINE_DARK_SWATCHES, MIXED_FILL, SWATCHES, accentOfInk, darkLineInk } from "@/lib/palette";
 
 export type Badge = "mono" | "semantic";
@@ -25,10 +26,13 @@ export const pickColor = (color: string, style: IconStyle, dark: boolean): Pick<
   const accent = style === "line" && dark ? accentOfInk(color) : undefined;
   return { color: accent ?? color, picked: true, exact: style === "line" && dark && !accent && color !== MIXED };
 };
-/** The accent colours a style offers, and the fill of the mixed swatch. */
-export const swatchesFor = (style: IconStyle, dark: boolean) =>
-  style === "line" && dark ? { swatches: LINE_DARK_SWATCHES, mixed: LINE_DARK_MIXED_FILL } : { swatches: SWATCHES, mixed: MIXED_FILL };
-export { SWATCHES, MIXED_FILL, mixedColor, mixedColors } from "@/lib/palette";
+/** The accents, which a dark page shows in the lighter tones of its line icons, while the colour picked stays the accent itself. */
+const ACCENTS: Swatch[] = SWATCHES.map((s) => ({ ...s, dark: darkLineInk(s.value) }));
+/** The accent colours a style offers. Those of line icons on a dark page are the lighter tones themselves. */
+export const swatchesFor = (style: IconStyle, dark: boolean): Swatch[] => (style === "line" && dark ? LINE_DARK_SWATCHES : ACCENTS);
+/** What the swatch for the mixed colours shows. */
+export const MIXED_TONES = { fill: MIXED_FILL, dark: LINE_DARK_MIXED_FILL };
+export { SWATCHES, mixedColor, mixedColors } from "@/lib/palette";
 
 export const PREVIEW_SIZE = 160;
 const KEY = "kubai-icons:preferences";

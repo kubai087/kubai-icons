@@ -78,7 +78,7 @@ export function SubmitForm() {
 
   return (
     <div
-      className="grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-panel border sm:grid-cols-[17rem_minmax(0,1fr)]"
+      className="grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-panel border border-box-edge bg-box sm:grid-cols-[17rem_minmax(0,1fr)]"
       onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
       onDragLeave={(e) => { if (e.currentTarget === e.target) setDragging(false); }}
       onDrop={(e) => { e.preventDefault(); setDragging(false); take([...e.dataTransfer.files]); }}
