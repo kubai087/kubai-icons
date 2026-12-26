@@ -20,6 +20,25 @@
   <img src="assets/hover.webp" alt="Sixteen icons opening one after another on hover: a folder opens, an envelope unseals, a calendar turns a page, a lock springs open, a gear turns" />
 </p>
 
+<p align="center"><strong>Sponsors</strong></p>
+
+<table align="center">
+  <tr>
+    <td align="center" width="200">
+      <a href="https://www.airfoil.studio/careers?utm_source=kubai-icons" rel="sponsored"><img src="site/public/sponsors/airfoil.webp" width="40" height="40" alt="" /><br /><strong>Airfoil</strong></a>
+    </td>
+    <td align="center" width="200">
+      <a href="https://x.com/Kubai087/status/2120923602031919194" rel="nofollow"><img src="assets/sponsor-open.svg" width="40" height="40" alt="" /><br /><strong>Your product here</strong></a>
+    </td>
+    <td align="center" width="200">
+      <a href="https://x.com/Kubai087/status/2120923602031919194" rel="nofollow"><img src="assets/sponsor-open.svg" width="40" height="40" alt="" /><br /><strong>Your product here</strong></a>
+    </td>
+    <td align="center" width="200">
+      <a href="https://x.com/Kubai087/status/2120923602031919194" rel="nofollow"><img src="assets/sponsor-open.svg" width="40" height="40" alt="" /><br /><strong>Your product here</strong></a>
+    </td>
+  </tr>
+</table>
+
 ## What's included
 
 | Part | What you get |
