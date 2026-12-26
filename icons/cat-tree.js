@@ -12,7 +12,7 @@ const PIN = [9.4, 6.6], BALL = circ(9.4, 14.2, 2);
 export default defineIcon({
   name: 'cat-tree',
   zh: '猫爬架',
-  category: 'home',
+  category: 'animals',
   tags: ['cat tower', 'scratching post', 'cat condo', 'cat furniture', 'cat toy', 'pet', '猫抓柱', '猫抓板', '猫树', '宠物'],
   fit: [1.07, 0, -1.4],
   variants: ['heart'],

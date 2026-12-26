@@ -12,7 +12,7 @@ const awning = (yb) => {
 export default defineIcon({
   name: 'store',
   zh: '商店',
-  category: 'commerce',
+  category: 'buildings',
   tags: ['shop', 'storefront', 'market', 'retail', 'merchant', '店铺'],
   fit: [1.03],
   variants: ['plus', 'check', 'x', 'search', 'star', 'heart', 'clock', 'cog', 'lock'],

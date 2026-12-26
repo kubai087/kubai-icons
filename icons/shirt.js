@@ -8,7 +8,7 @@ const BACK = tee(4.4), FRONT = tee(6.8);
 export default defineIcon({
   name: 'shirt',
   zh: '衣服',
-  category: 'people',
+  category: 'clothing',
   tags: ['t-shirt', 'tee', 'clothing', 'apparel', 'fashion', 'wear', '服装'],
   fit: [1.05],
   variants: ['plus', 'check', 'heart', 'star'],

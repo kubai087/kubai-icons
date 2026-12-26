@@ -12,7 +12,7 @@ const dpad = (cx, cy, a, r) => {
 export default defineIcon({
   name: 'gamepad',
   zh: '游戏手柄',
-  category: 'devices',
+  category: 'games',
   tags: ['game', 'controller', 'joypad', 'play', 'console', '游戏'],
   fit: [1.05, 0, -1.1],
   variants: ['plus', 'check', 'star', 'heart'],

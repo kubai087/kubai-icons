@@ -6,7 +6,7 @@ const BELLY = rp([[10.6, 17.6], [20.4, 17.6], [20.4, 23], [10.6, 23]], [4.4, 4.4
 export default defineIcon({
   name: 'owl',
   zh: '猫头鹰',
-  category: 'nature',
+  category: 'animals',
   tags: ['owl', 'bird', 'night', 'wisdom', 'learn', 'animal', '夜猫子'],
   fit: [1.05, 0, -0.7],
   // An owl with big round eyes and ear tufts; on hover it tilts its head and its pupils widen.

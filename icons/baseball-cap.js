@@ -9,7 +9,7 @@ const SEAM = 'M12.6 4.4C9.6 7.6 8.4 13 8.4 20';
 export default defineIcon({
   name: 'baseball-cap',
   zh: '棒球帽',
-  category: 'commerce',
+  category: 'clothing',
   tags: ['hat', 'cap', 'clothing', 'headwear', 'sports', 'fashion', '帽子', '鸭舌帽'],
   fit: [1.04, 0.5, -0.5],
   variants: ['plus', 'check', 'heart'],

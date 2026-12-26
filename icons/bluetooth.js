@@ -4,7 +4,7 @@ import { solid, span } from './_devices.js';
 export default defineIcon({
   name: 'bluetooth',
   zh: '蓝牙',
-  category: 'devices',
+  category: 'power',
   tags: ['wireless', 'pair', 'connect', 'bt', '配对'],
   fit: [1.1],
   variants: ['check', 'x', 'search', 'sync', 'alert'],

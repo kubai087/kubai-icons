@@ -3,7 +3,7 @@ import { defineIcon, KR, CR, f, OL, DEEP, DEEPS, SOFTS, R, rp, rr, circ, at } fr
 export default defineIcon({
   name: 'school',
   zh: '学校',
-  category: 'home',
+  category: 'buildings',
   tags: ['education', 'campus', 'class', 'study', '校园'],
   fit: [1.08, 0, -1.5],
   variants: ['check', 'search', 'star'],

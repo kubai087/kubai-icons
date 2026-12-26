@@ -14,7 +14,7 @@ const FRAME = (() => {
 export default defineIcon({
   name: 'hanger',
   zh: '衣架',
-  category: 'home',
+  category: 'clothing',
   tags: ['clothes hanger', 'wardrobe', 'closet', 'cloakroom', 'laundry', 'fashion', '衣帽间', '衣柜'],
   fit: [1.1, 0, 0.5],
   variants: [],

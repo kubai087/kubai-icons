@@ -29,7 +29,7 @@ const kibble = (i, t) => {
 export default defineIcon({
   name: 'pet-food-bag',
   zh: '宠物粮袋',
-  category: 'home',
+  category: 'animals',
   tags: ['pet food', 'dog food', 'cat food', 'kibble', 'bag', 'pet', '狗粮', '猫粮', '宠物粮', '宠物'],
   fit: [1.01],
   variants: ['plus', 'check', 'heart'],

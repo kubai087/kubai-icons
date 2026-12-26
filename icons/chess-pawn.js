@@ -7,7 +7,7 @@ const NAMES = ['b', 'h', 'c', 'f'];
 export default defineIcon({
   name: 'chess-pawn',
   zh: '兵',
-  category: 'sports',
+  category: 'games',
   tags: ['chess', 'pawn', 'game', 'strategy', 'board game', '国际象棋', '棋子'],
   fit: [1.13, 0, -0.3],
   // A chess pawn; on hover it is lifted, moved a square and set down.

@@ -9,7 +9,7 @@ const ear = (u, n) => `<g filter="${u.sh}"><g filter="${u.hi}"><g data-n="${n}">
 export default defineIcon({
   name: 'rabbit',
   zh: '兔子',
-  category: 'nature',
+  category: 'animals',
   tags: ['rabbit', 'bunny', 'hare', 'pet', 'animal', 'easter', '小兔'],
   fit: [1.02, 0, 0.8],
   variants: ['heart'],

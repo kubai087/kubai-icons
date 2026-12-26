@@ -9,7 +9,7 @@ const HEAD = circ(0, 0, 3.6);
 export default defineIcon({
   name: 'turtle',
   zh: '乌龟',
-  category: 'nature',
+  category: 'animals',
   tags: ['turtle', 'tortoise', 'slow', 'reptile', 'animal', 'pet', '海龟'],
   fit: [1, 0, -1.5],
   // A turtle under its domed shell; on hover it stretches its head out and takes a step.

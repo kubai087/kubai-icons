@@ -6,7 +6,7 @@ const VANE = 'M0 0C-5.6 -2.4 -7.9 -10.4 -4.1 -17.6L-6.9 -17.8C-4.6 -21 -1.5 -22.
 export default defineIcon({
   name: 'feather',
   zh: '羽毛',
-  category: 'nature',
+  category: 'animals',
   tags: ['feather', 'light', 'quill', 'write', 'soft', 'lightweight', '轻'],
   fit: [1.09, -0.4, -0.5],
   // A feather whose right half is lighter, on its quill; on hover it floats, rocking as it

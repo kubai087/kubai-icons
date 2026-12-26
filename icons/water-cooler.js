@@ -10,7 +10,7 @@ const NECK = 14.4;
 export default defineIcon({
   name: 'water-cooler',
   zh: '饮水机',
-  category: 'home',
+  category: 'kitchen',
   tags: ['water dispenser', 'water bottle', 'drinking water', 'office', 'break room', 'hydrate', '饮用水', '桶装水', '办公'],
   fit: [1.06],
   variants: [],

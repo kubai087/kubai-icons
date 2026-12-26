@@ -6,7 +6,7 @@ const DOOR = [9, 14, 13, 8.8];
 export default defineIcon({
   name: 'garage',
   zh: '车库',
-  category: 'home',
+  category: 'buildings',
   tags: ['car park', 'parking', 'carport', 'roller door', 'storage', '停车', '车位'],
   fit: [1.06, 0, -1.1],
   variants: ['plus', 'check', 'lock'],

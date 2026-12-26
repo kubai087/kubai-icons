@@ -4,7 +4,7 @@ import { battery, level } from './_w2-devices.js';
 export default defineIcon({
   name: 'battery-medium',
   zh: '电量中',
-  category: 'devices',
+  category: 'power',
   tags: ['battery', 'half', 'medium', 'power', '一半电量'],
   fit: [1.06],
   variants: ['bolt'],

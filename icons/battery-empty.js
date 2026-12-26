@@ -4,7 +4,7 @@ import { battery, level } from './_w2-devices.js';
 export default defineIcon({
   name: 'battery-empty',
   zh: '电量耗尽',
-  category: 'devices',
+  category: 'power',
   tags: ['battery', 'empty', 'dead', 'no power', 'drained', '没电'],
   fit: [1.06],
   variants: ['alert', 'bolt', 'x'],

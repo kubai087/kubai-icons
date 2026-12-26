@@ -3,7 +3,7 @@ import { defineIcon, f, DEEP, DEEPS, at } from '../packages/core/src/kit.js';
 export default defineIcon({
   name: 'wifi',
   zh: '无线网络',
-  category: 'devices',
+  category: 'power',
   tags: ['wireless', 'signal', 'internet', 'network'],
   fit: [1.08],
   variants: ['lock', 'check', 'x', 'alert', 'cog'],

@@ -3,7 +3,7 @@ import { defineIcon, KR, CR, f, OL, DEEP, R, rp, rr, at } from '../packages/core
 export default defineIcon({
   name: 'hospital',
   zh: '医院',
-  category: 'home',
+  category: 'buildings',
   tags: ['clinic', 'medical', 'health', 'emergency', 'doctor', '诊所'],
   fit: [1.04],
   variants: ['check', 'search', 'clock', 'heart'],

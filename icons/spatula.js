@@ -8,7 +8,7 @@ const HEAD = rp([[8.8, -1], [22.2, -1], [23, 13.2], [8, 13.2]], KR);
 export default nudge(defineIcon({
   name: 'spatula',
   zh: '锅铲',
-  category: 'home',
+  category: 'kitchen',
   tags: ['turner', 'flip', 'kitchen', 'cooking', 'fry', 'grill', '铲子', '烹饪'],
   fit: [1, 0, 0.4],
   variants: [],

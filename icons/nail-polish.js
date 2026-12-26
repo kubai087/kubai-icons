@@ -7,7 +7,7 @@ const BOTTLE = rr(7.3, 12, 16.4, 12, 4.4);
 export default defineIcon({
   name: 'nail-polish',
   zh: '指甲油',
-  category: 'commerce',
+  category: 'clothing',
   tags: ['manicure', 'nails', 'lacquer', 'beauty', 'cosmetics', 'salon', '美甲', '美妆'],
   fit: [1.09, 0, -0.8],
   variants: ['plus', 'check', 'heart'],

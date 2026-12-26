@@ -16,7 +16,7 @@ const STRIPES = Array.from({ length: 10 }, (_, i) => {
 export default defineIcon({
   name: 'barber-pole',
   zh: '理发店灯柱',
-  category: 'commerce',
+  category: 'clothing',
   tags: ['barber', 'barbershop', 'hair salon', 'haircut', 'salon', 'sign', 'shop', 'hairdresser', '理发店', '美发', '理发', '转灯'],
   fit: [1.07],
   variants: ['check', 'clock', 'heart'],

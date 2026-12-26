@@ -11,7 +11,7 @@ const roof = (y, w, t) => {
 export default defineIcon({
   name: 'pagoda',
   zh: '宝塔',
-  category: 'travel',
+  category: 'buildings',
   tags: ['temple', 'tower', 'asia', 'shrine', 'landmark', 'tiered', '塔', '古塔'],
   fit: [1, 0, -0.5],
   // A three-tiered pagoda with upswept eaves; on hover the tiers sway and settle, the

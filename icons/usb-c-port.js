@@ -8,7 +8,7 @@ const TONGUE = rr(9.6, 11.3, 11.8, 2.4, 1.2);
 export default defineIcon({
   name: 'usb-c-port',
   zh: 'USB-C 接口',
-  category: 'devices',
+  category: 'power',
   tags: ['usb-c', 'type-c', 'thunderbolt', 'port', 'connector', 'charging port', '充电口', 'Type-C'],
   fit: [1.05],
   variants: ['check', 'x', 'alert'],

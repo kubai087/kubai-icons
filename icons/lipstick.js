@@ -8,7 +8,7 @@ const TUBE = rr(8, 14.8, 15, 9, 2);
 export default defineIcon({
   name: 'lipstick',
   zh: '口红',
-  category: 'commerce',
+  category: 'clothing',
   tags: ['makeup', 'cosmetics', 'beauty', 'lip', 'rouge', 'fashion', '美妆', '唇膏'],
   fit: [1.16, 0, -1.4],
   variants: ['plus', 'check', 'heart', 'star'],

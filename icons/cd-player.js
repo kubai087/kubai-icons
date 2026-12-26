@@ -17,7 +17,7 @@ const C = [15.5, 9.8];
 export default defineIcon({
   name: 'cd-player',
   zh: 'CD 随身听',
-  category: 'devices',
+  category: 'music',
   tags: ['discman', 'portable cd player', 'cd', 'compact disc', 'music', 'retro', '90s', 'CD 机', '随身听'],
   fit: [1, 0, 0.8],
   variants: ['check', 'x', 'heart'],

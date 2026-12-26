@@ -11,7 +11,7 @@ const wings = (u, side) => {
 export default defineIcon({
   name: 'butterfly',
   zh: '蝴蝶',
-  category: 'nature',
+  category: 'animals',
   tags: ['butterfly', 'insect', 'spring', 'garden', 'free', 'transform', '昆虫'],
   fit: [1.02, 0, 0.7],
   // A butterfly with lighter lower wings; on hover it beats its wings twice and opens them again.

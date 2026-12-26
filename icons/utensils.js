@@ -3,7 +3,7 @@ import { defineIcon, f, OL, rp, rr, at, rattle, clamp01 } from '../packages/core
 export default defineIcon({
   name: 'utensils',
   zh: '餐具',
-  category: 'food',
+  category: 'kitchen',
   tags: ['fork', 'knife', 'restaurant', 'dining', 'meal', 'eat', '餐厅', '吃饭'],
   fit: [1.08, 0, 0.6],
   variants: ['plus', 'check', 'clock', 'star', 'heart'],

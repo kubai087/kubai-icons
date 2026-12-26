@@ -4,7 +4,7 @@ import { battery, level } from './_w2-devices.js';
 export default defineIcon({
   name: 'battery-full',
   zh: '电量满',
-  category: 'devices',
+  category: 'power',
   tags: ['battery', 'full', 'charged', 'power', '满电'],
   fit: [1.06],
   variants: ['check', 'bolt'],

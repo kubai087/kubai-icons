@@ -9,7 +9,7 @@ const C = [18.4, 10.6], TILT = 16;
 export default defineIcon({
   name: 'kite',
   zh: '风筝',
-  category: 'sports',
+  category: 'games',
   tags: ['wind', 'fly', 'play', 'outdoor', 'spring', '放风筝'],
   fit: [1.06, -1.2, 1.2],
   // A kite with a tail; on hover it sways in the wind and the tail ripples.

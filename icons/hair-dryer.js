@@ -6,7 +6,7 @@ const AIR = [5.2, 8.6, 12];
 export default defineIcon({
   name: 'hair-dryer',
   zh: '吹风机',
-  category: 'home',
+  category: 'clothing',
   tags: ['blow dryer', 'hairdryer', 'salon', 'grooming', 'bathroom', 'hot air', '电吹风', '吹发', '风筒'],
   fit: [1.06, 0.6],
   // A hair dryer from the side; it kicks back on hover as air streams from its nozzle.

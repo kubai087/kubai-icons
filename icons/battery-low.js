@@ -7,7 +7,7 @@ const nub = (x) => rp(R(24.6 + x, 10, 2.8, 5), [0, 1.2, 1.2, 0]);
 export default defineIcon({
   name: 'battery-low',
   zh: '电量低',
-  category: 'devices',
+  category: 'power',
   tags: ['battery', 'low power', 'empty', 'drain', '没电'],
   fit: [1.06],
   variants: ['alert', 'bolt'],

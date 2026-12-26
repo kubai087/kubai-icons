@@ -13,7 +13,7 @@ const PHASE = [0, Math.PI / 2];
 export default defineIcon({
   name: 'whisk',
   zh: '打蛋器',
-  category: 'home',
+  category: 'kitchen',
   tags: ['beater', 'whip', 'baking', 'kitchen', 'cooking', 'mix', '搅拌', '烘焙'],
   fit: [1.01, -1.6, 1.6],
   variants: [],

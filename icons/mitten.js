@@ -8,7 +8,7 @@ const CUFF = rr(9, 15.2, 18, 9, 2.2);
 export default defineIcon({
   name: 'mitten',
   zh: '手套',
-  category: 'commerce',
+  category: 'clothing',
   tags: ['glove', 'mitt', 'winter', 'clothing', 'knit', 'warm', '连指手套', '保暖'],
   fit: [1, 0.7, -1],
   variants: ['plus', 'check', 'heart'],

@@ -6,7 +6,7 @@ const C = [13.2, 12.5], PIVOT = [23.6, 6.4];
 export default defineIcon({
   name: 'turntable',
   zh: '唱片机',
-  category: 'media',
+  category: 'music',
   tags: ['record player', 'vinyl', 'phonograph', 'dj', 'deck', 'music', '留声机', '黑胶机'],
   // A record deck seen from above, with a platter and a parked tonearm; on hover the arm swings
   // onto the record and the platter spins.

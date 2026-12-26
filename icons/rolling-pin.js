@@ -4,7 +4,7 @@ import { solid, light } from './_b2-kitchen.js';
 export default defineIcon({
   name: 'rolling-pin',
   zh: '擀面杖',
-  category: 'home',
+  category: 'kitchen',
   tags: ['baking', 'dough', 'pastry', 'kitchen', 'roller', '烘焙', '面团'],
   variants: [],
   // A rolling pin at a slant; on hover it rolls forward and back, its highlight turning with it.

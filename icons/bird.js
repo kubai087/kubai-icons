@@ -8,7 +8,7 @@ export default defineIcon({
   name: 'bird',
   allow: { offCentre: 'it sits low to leave room for the wings beating up' },
   zh: '小鸟',
-  category: 'nature',
+  category: 'animals',
   tags: ['bird', 'tweet', 'animal', 'fly', 'songbird', '鸟'],
   fit: [1.05, 0, -1.1],
   // A small bird with a lighter wing; on hover it flaps the wing high twice, lifting a little
