@@ -2,23 +2,20 @@ import Link from "next/link";
 import { IntentLink } from "@/components/kit/intent-link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { BookmarkIcon, SearchIcon } from "@/components/kit/ui-icons";
 import { DocLink } from "@/components/doc-link";
 import { Code } from "@/components/docs/prose";
 import { JsonLd } from "@/components/json-ld";
 import { IconLinks } from "@/components/browser/icon-links";
-import { LineLookControls } from "@/components/browser/line-look";
-import { LineShapeControls } from "@/components/browser/line-shape-controls";
+import { LineToolbar } from "@/components/browser/line-look";
 import { Container } from "@/components/kit/layout";
 import { PageHeader } from "@/components/page-header";
-import { chip } from "@/components/kit/styles";
+import { SegmentedLinks } from "@/components/kit/segmented";
 import { buttonVariants } from "@/components/ui/button";
 import { localize, type Locale } from "@/lib/i18n";
 import { pascal } from "@/lib/icons";
 import { mixedColor } from "@/lib/palette";
 import { absolute, pageMeta } from "@/lib/seo";
-import { cn } from "@/lib/utils";
 import type { Collection } from "./collections";
 import { Faq } from "./faq";
 import { browserSetHref, iconHref, setPath, setsPath, SET_STYLES, type SetStyle } from "./set-paths";
@@ -72,32 +69,13 @@ const crumbs = (style: SetStyle, locale: Locale) => [
 /** A link the page's collection panel reads: it adds every icon of the set to the visitor's collection. */
 const saveHref = (c: Collection) => `#collection=${c.icons.map((n) => `${n}.${mixedColor(n).slice(1)}`).join(",")}`;
 
-/** Links to the same page in each style it exists in. */
-function StyleLinks({ current, hrefs, locale }: { current: SetStyle; hrefs: [SetStyle, string][]; locale: Locale }) {
-  if (hrefs.length < 2) return null;
-  return (
-    <nav aria-label={locale === "zh" ? "风格" : "Style"} className="flex flex-wrap gap-1">
-      {hrefs.map(([s, href]) => (
-        <IntentLink key={s} href={localize(href, locale)} aria-current={s === current ? "page" : undefined} className={cn(chip({ active: s === current }), "border")}>
-          {locale === "zh" ? STYLE[s].zh : STYLE[s].en}
-        </IntentLink>
-      ))}
-    </nav>
+/** The switch to the same page in each style it exists in; on line pages, in the toolbar the icons are set with. */
+function StyleBar({ style, hrefs, locale }: { style: SetStyle; hrefs: [SetStyle, string][]; locale: Locale }) {
+  const zh = locale === "zh";
+  const styles = hrefs.length > 1 && (
+    <SegmentedLinks fill value={style} label={zh ? "风格" : "Style"} options={hrefs.map(([s, href]) => ({ value: s, href: localize(href, locale), label: zh ? STYLE[s].zh : STYLE[s].en }))} />
   );
-}
-
-/** The style links, and for the line style the variant, stroke width and shape the icons are drawn at. */
-function StyleBar({ style, children }: { style: SetStyle; children: ReactNode }) {
-  if (style !== "line") return children;
-  return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-        {children}
-        <LineLookControls className="max-sm:w-full" />
-      </div>
-      <LineShapeControls />
-    </div>
-  );
+  return style === "line" ? <LineToolbar>{styles}</LineToolbar> : styles;
 }
 
 export function setsIndexMeta(locale: Locale, style: SetStyle = "layered"): Metadata {
@@ -127,16 +105,14 @@ export function SetsIndex({ locale, style = "layered" }: { locale: Locale; style
         trail={crumbs(style, locale)}
         title={zh ? t.zhTitle : t.title}
         lead={zh ? INDEX_LEAD.zh : INDEX_LEAD.en}
-        actions={<>
-          <span className="text-control text-muted-foreground">{zh ? `${sets.length} 个合集` : `${sets.length} sets`}</span>
+        count={zh ? `${sets.length} 个合集` : `${sets.length} sets`}
+        actions={
           <IntentLink href={localize(browserHref(style), locale)} className={buttonVariants({ variant: "outline" })}>
             <SearchIcon data-icon="inline-start" />{zh ? "搜索全部图标" : "Search all icons"}
           </IntentLink>
-        </>}
+        }
       />
-      <StyleBar style={style}>
-        <StyleLinks current={style} hrefs={SET_STYLES.map((s) => [s, setsPath(s)])} locale={locale} />
-      </StyleBar>
+      <StyleBar style={style} hrefs={SET_STYLES.map((s) => [s, setsPath(s)])} locale={locale} />
       <SetCards sets={sets} locale={locale} style={style} />
     </Container>
   );
@@ -171,21 +147,19 @@ export function SetPageBody({ id, locale, style = "layered" }: { id: string; loc
           trail={[...crumbs(style, locale), { name: title, path: localize(setPath(style, id), locale) }]}
           title={title}
           lead={zh ? c.zhIntro : c.intro}
+          count={zh ? `${count} 个图标` : `${count} icons`}
           actions={<>
-            <span className="text-control text-muted-foreground">{zh ? `${count} 个图标` : `${count} icons`}</span>
             {layered && (
               <a href={saveHref(c)} className={buttonVariants({ variant: "outline" })}>
                 <BookmarkIcon data-icon="inline-start" />{zh ? "全部加入收藏夹" : "Add all to my collection"}
               </a>
             )}
-            <IntentLink href={localize(browserSetHref(style, id), locale)} className={buttonVariants({ variant: layered ? "ghost" : "outline" })}>
+            <IntentLink href={localize(browserSetHref(style, id), locale)} className={buttonVariants({ variant: "outline" })}>
               <SearchIcon data-icon="inline-start" />{zh ? "在图标库中打开" : "Open in the icon browser"}
             </IntentLink>
           </>}
         />
-        <StyleBar style={style}>
-          <StyleLinks current={style} hrefs={stylesWith(id).map((s) => [s, setPath(s, id)])} locale={locale} />
-        </StyleBar>
+        <StyleBar style={style} hrefs={stylesWith(id).map((s) => [s, setPath(s, id)])} locale={locale} />
         <IconLinks icons={icons} locale={locale} style={style} />
       </div>
       <PageSection title={zh ? "在代码中使用" : "Use them in code"}>

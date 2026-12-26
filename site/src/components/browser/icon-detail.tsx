@@ -22,7 +22,7 @@ import { Segmented } from "@/components/kit/segmented";
 import { Glide } from "@/components/kit/glide";
 import { scrollRow, useScrollRow } from "@/components/kit/scroll-row";
 import { useSmoothHeight } from "@/components/kit/use-smooth-height";
-import { quietLink, tile } from "@/components/kit/styles";
+import { quietLink, tagLink, tile } from "@/components/kit/styles";
 import { toggleSaved, useSaved } from "@/lib/collection";
 import { FACETS, loadKeywords, peekKeywords, goName, pascal, swiftCase, type IconMeta, type Category, type Keywords } from "@/lib/icons";
 import { download, resolvedSvg, svgToPng } from "@/lib/export";
@@ -287,7 +287,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
           <div className="flex min-h-8 items-center gap-x-2.5 max-sm:flex-wrap sm:pe-10">
             <Title data-tip={readable} className="min-w-0 truncate text-heading leading-8 font-semibold">{naming && !heading ? <NameWait name={readable} className="h-4 w-12" /> : readable}</Title>
             <Description className={cn("flex shrink-0 items-center gap-2 text-caption whitespace-nowrap text-muted-foreground *:[a]:no-underline", !onCategory && !meta.by && "sr-only")}>
-              {onCategory && <a href={asset(loc(`/icons/category/${meta.category}/`))} data-in-page onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); onCategory(meta.category); } }} className="tap relative inline-flex h-6 items-center rounded-control bg-muted px-2 transition-colors hover:text-foreground">{catName}</a>}
+              {onCategory && <a href={asset(loc(`/icons/category/${meta.category}/`))} data-in-page onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); onCategory(meta.category); } }} className={tagLink}>{catName}</a>}
               {meta.by && <a href={`https://github.com/${meta.by}`} target="_blank" rel="noreferrer" className={cn("tap relative", quietLink)}>by @{meta.by}</a>}
             </Description>
           </div>
@@ -445,7 +445,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
                               href={asset(loc(`/icons/?q=${encodeURIComponent(word)}`))}
                               data-in-page
                               onClick={(e) => { if (onKeyword && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); onKeyword(word); } }}
-                              className="inline-flex h-6 items-center rounded-control bg-surface px-2 text-caption text-muted-foreground no-underline transition-colors hover:bg-surface-hover hover:text-foreground pointer-coarse:h-8"
+                              className={tagLink}
                             />
                           }
                         >

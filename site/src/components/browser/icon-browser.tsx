@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { startTransition, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { preload, preloadModule } from "react-dom";
-import { CopyIcon, PageNewTabIcon, RulerIcon, SearchIcon, SketchSearchIcon, StrokeWidthIcon } from "@/components/kit/ui-icons";
+import { CopyIcon, PageNewTabIcon, RulerIcon, SearchIcon, SketchSearchIcon } from "@/components/kit/ui-icons";
 import { Search } from "kubai-icons-react";
 import { Search as SearchDuo } from "kubai-icons-react/duotone";
 import { copyText } from "@/components/copy-button";
@@ -12,7 +12,6 @@ import { Kbd } from "@/components/ui/kbd";
 import { Segmented } from "@/components/kit/segmented";
 import { SizeField } from "@/components/kit/size-control";
 import { LineIcon } from "@/components/kit/line-icon";
-import { LineVariantSample } from "@/components/kit/line-variant-sample";
 import { warmIcon } from "@/components/kit/icon-image";
 import { Swatches } from "@/components/kit/swatches";
 import { Glide } from "@/components/kit/glide";
@@ -22,8 +21,7 @@ import { BottomNav } from "@/components/kit/bottom-nav";
 import { useCollection } from "@/lib/collection";
 import { SetsEntry } from "@/learn/sets-entry";
 import { setPath, type BrowserSet } from "@/learn/set-paths";
-import { setLineSettings, useLineSetting } from "@/lib/line-settings";
-import { LINE_STROKE, LINE_STROKES, LINE_VARIANTS } from "@/lib/line";
+import { useLineSetting } from "@/lib/line-settings";
 import { loadIcon, loadIndex, loadKeywords, loadKeywordsLater, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
 import { track } from "@/lib/analytics";
 import { markFeatureSeen, markIconSeen, markNewSetSeen, useFeatureSeen, useNewSetSeen } from "@/lib/seen-new";
@@ -35,6 +33,7 @@ import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
 import { IconGrid, IconGridWait } from "./icon-grid";
 import { IconDialog } from "./icon-dialog";
 import { SketchPad } from "./sketch-pad";
+import { LineStrokeField, LineVariantSwitch } from "./line-look";
 import { LineShapeControls } from "./line-shape-controls";
 import { StyleIndex } from "./style-index";
 import { MIXED, STYLE_OPTIONS, colorFor, mixedColor, mixedColors, pickColor, swatchesFor, usePrefs } from "./prefs";
@@ -495,17 +494,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
               label={tr("Style", "风格")}
               options={STYLE_OPTIONS.map((o) => ({ value: o.value, label: tr(o.en, o.zh) }))}
             />
-            {styleKey === "line" && (
-              // The four variants as small samples of themselves; their names show on hover.
-              <Segmented
-                fill
-                value={lineVariant}
-                onChange={(variant) => setLineSettings({ variant })}
-                label={tr("Variant", "变体")}
-                dense
-                options={LINE_VARIANTS.map((o) => ({ value: o.value, title: tr(o.en, o.zh), label: <span className="pointer-events-none"><LineVariantSample variant={o.value} /><span className="sr-only">{tr(o.en, o.zh)}</span></span> }))}
-              />
-            )}
+            {styleKey === "line" && <LineVariantSwitch />}
             {!duo && (
               <Segmented
                 fill
@@ -534,22 +523,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
                 presets={[16, 24, 32, 48]}
                 onChange={(size) => { setSizing(true); setPrefs({ size }); }}
               />
-              {styleKey === "line" && (
-                <SizeField
-                  icon={StrokeWidthIcon}
-                  className="max-sm:flex-1"
-                  label={tr("Stroke width", "粗细")}
-                  commonLabel={tr("Common stroke widths", "常用粗细")}
-                  pixelsLabel={tr("Stroke width", "粗细")}
-                  value={lineStroke}
-                  min={LINE_STROKE.min}
-                  max={LINE_STROKE.max}
-                  step={LINE_STROKE.step}
-                  decimals
-                  presets={LINE_STROKES}
-                  onChange={(s) => setLineSettings({ s })}
-                />
-              )}
+              {styleKey === "line" && <LineStrokeField className="max-sm:flex-1" />}
             </div>
           </div>
             {/* The row opens and closes by its height, so the grid below slides instead of jumping. Only its height

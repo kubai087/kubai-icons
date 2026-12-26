@@ -6,11 +6,9 @@ import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { KubaiIcon } from "kubai-icons-react";
 import type { KubaiIconData } from "kubai-icons";
 import { loadIcon, loadIndex, peekIcon, type IconMeta } from "@/lib/icons";
-import { LINE_STROKES, LINE_VARIANTS, type LineVariant } from "@/lib/line";
-import { setLineSettings, useLineSettings } from "@/lib/line-settings";
-import { LineVariantSample } from "@/components/kit/line-variant-sample";
-import { Segmented } from "@/components/kit/segmented";
-import { useTr } from "@/lib/use-locale";
+import { type LineVariant } from "@/lib/line";
+import { useLineSettings } from "@/lib/line-settings";
+import { LineStrokeField, LineVariantSwitch } from "@/components/browser/line-look";
 import { TilesWait } from "@/components/kit/skeleton";
 import { tile } from "@/components/kit/styles";
 import { WallPause } from "@/components/kit/wall-pause";
@@ -111,23 +109,11 @@ function StyleWall({ iconStyle, count, color = "#5A76F2", look = {}, controls }:
 export const DuotoneWall = ({ count, color }: { count: number; color?: string }) => <StyleWall iconStyle="duotone" count={count} color={color} />;
 /** Every line icon, with switches for the variant and the stroke width; the choice is the icon browser's. */
 export function LineWall({ count, color = "#5A76F2" }: { count: number; color?: string }) {
-  const tr = useTr();
   const settings = useLineSettings(), lineInk = useLineInk();
   const controls = (
-    <div className="flex flex-wrap items-center gap-3">
-      <Segmented
-        value={settings.variant}
-        onChange={(variant) => setLineSettings({ variant })}
-        label={tr("Variant", "变体")}
-        dense
-        options={LINE_VARIANTS.map((o) => ({ value: o.value, title: tr(o.en, o.zh), label: <span className="pointer-events-none"><LineVariantSample variant={o.value} /><span className="sr-only">{tr(o.en, o.zh)}</span></span> }))}
-      />
-      <Segmented
-        value={String(settings.s)}
-        onChange={(v) => setLineSettings({ s: Number(v) })}
-        label={tr("Stroke width", "粗细")}
-        options={LINE_STROKES.map((w) => ({ value: String(w), label: String(w) }))}
-      />
+    <div className="flex flex-wrap items-center gap-3 max-sm:flex-1 max-sm:flex-col max-sm:items-stretch">
+      <LineVariantSwitch />
+      <LineStrokeField />
     </div>
   );
   return <StyleWall iconStyle="line" count={count} color={lineInk(color)} look={{ strokeWidth: settings.s, variant: settings.variant }} controls={controls} />;
