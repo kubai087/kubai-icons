@@ -377,11 +377,6 @@
 
 /* Whole pages fade only: a filter over that much content is expensive, and it would take
    the backdrop blur away from anything sticky inside. */
-/* The home page's rows of project logos: three copies side by side, moved by one copy's width on the GPU. */
-@keyframes showcase-marquee {
-  to { transform: translate3d(calc(-100% / 3), 0, 0); }
-}
-
 @keyframes page-in {
   from { opacity: 0; }
 }

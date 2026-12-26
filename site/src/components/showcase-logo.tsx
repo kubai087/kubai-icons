@@ -1,7 +1,7 @@
 import { showcaseLogo, type ShowcaseProject } from "@/lib/showcase";
 import { cn } from "@/lib/utils";
 
-/** A project's logo, rendered monochrome on the home page marquee for visual calm and fast GPU compositing. */
+/** A project's logo, rendered monochrome in the home page row for visual calm. */
 export function ShowcaseLogo({
   project,
   monochrome = false,
@@ -26,7 +26,7 @@ export function ShowcaseLogo({
         draggable={false}
         className={cn(
           "size-6 shrink-0 object-contain",
-          // Pre-baked monochrome assets need no runtime CSS grayscale/contrast filter on animated layers.
+          // The monochrome files are made in advance, so they need no filter here.
           monochrome && "opacity-65 transition-opacity duration-150 group-hover/item:opacity-100",
           className,
         )}

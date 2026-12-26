@@ -1,7 +1,7 @@
 "use client";
 import { useTheme } from "next-themes";
 import { MoonIcon, SunIcon } from "@/components/kit/ui-icons";
-import { Moon, Sun } from "kubai-icons-react";
+import { Moon, Sun } from "kubai-icons-react/line";
 import { Button } from "@/components/ui/button";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { sound } from "@/lib/sound";
@@ -45,8 +45,8 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={toggle}
       className={cn("text-muted-foreground hover:text-foreground", className)}
     >
-      <Sun size={18} color="#F59E0B" trigger="parent" className="size-[18px] dark:hidden" />
-      <Moon size={18} color="#818CF8" trigger="parent" className="hidden size-[18px] dark:block" />
+      <Sun size={18} color="currentColor" trigger="parent" className="size-[18px] dark:hidden" />
+      <Moon size={18} color="currentColor" trigger="parent" className="hidden size-[18px] dark:block" />
     </Button>
   );
 }

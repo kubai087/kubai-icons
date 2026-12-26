@@ -5,14 +5,14 @@ import { JsonLd } from "@/components/json-ld";
 import { SkillPrompt } from "@/components/skill-prompt";
 import { absolute, HOME_DESCRIPTION, HOME_DESCRIPTION_ZH, SITE_NAME } from "@/lib/seo";
 import { localize, pick, type Locale } from "@/lib/i18n";
-import { AUTHOR, authorName, MODULE_DEMO, REPO } from "@/lib/site";
+import { AUTHOR, MODULE_DEMO, REPO } from "@/lib/site";
 import { buttonVariants } from "@/components/ui/button";
 import { InstallTabs } from "@/components/install-tabs";
-import { NpmDownloads } from "@/components/npm-downloads";
+import { HeroStats } from "@/components/hero-stats";
 import { AgentGuide } from "@/components/agent-guide";
 import { Container } from "@/components/kit/layout";
 import { HeroWall } from "@/components/hero-wall";
-import { HeroBadge, LicenseBadge, LicenseNote } from "@/components/hero-badge";
+import { HeroIntro, SkillBadge } from "@/components/hero-badge";
 import { StyleBand } from "@/components/style-band";
 import { HeroHeadline } from "@/components/hero-headline";
 import { FeatureCards } from "@/components/feature-cards";
@@ -45,34 +45,27 @@ export function HomePage({ locale }: { locale: Locale }) {
           {/* min-w-0: a long install line (the Swift package URL) truncates instead of widening the column. */}
           <div className="min-w-0 space-y-7">
             <div className="space-y-4">
-              <div className="rise-in flex flex-wrap gap-2"><HeroBadge count={iconCount() + duotoneCount() + lineCount()} /><LicenseBadge className="max-sm:hidden" /></div>
+              <SkillBadge className="rise-in" />
               <HeroHeadline className="rise-in font-heading text-display font-semibold [--i:1]" />
-              <p className="rise-in max-w-xl text-lead text-muted-foreground text-pretty [--i:2]">
-                {pick(locale, "Open-source animated SVG icons in layered, two-tone, and line styles.", "开源动态 SVG 图标，三种风格，每个图标都有专属动效")}
-              </p>
+              <HeroIntro className="rise-in max-w-xl text-lead text-muted-foreground text-pretty [--i:2]" />
             </div>
-            <div className="rise-in flex flex-wrap gap-3 [--i:3]">
-              <Link href={localize("/icons/", locale)} className={buttonVariants({ size: "xl", className: "max-sm:flex-1" })}>
+            {/* Tighter on a phone, so the three buttons share one line where the labels allow. */}
+            <div className="rise-in flex flex-wrap gap-3 max-sm:gap-2 [--i:3]">
+              <Link href={localize("/icons/", locale)} className={buttonVariants({ size: "xl", className: "max-sm:flex-1 max-sm:px-2.5" })}>
                 {pick(locale, "Browse icons", "浏览图标")}
-                <ChevronRightIcon data-icon="inline-end" className="rtl:rotate-180 transition-[translate] duration-200 group-hover/button:translate-x-0.5 rtl:group-hover/button:-translate-x-0.5 motion-reduce:transition-none" />
+                <ChevronRightIcon data-icon="inline-end" className="max-[399px]:hidden rtl:rotate-180 transition-[translate] duration-200 group-hover/button:translate-x-0.5 rtl:group-hover/button:-translate-x-0.5 motion-reduce:transition-none" />
               </Link>
-              <AgentGuide className="max-sm:flex-1" />
-              <Link href={localize("/docs/", locale)} className={buttonVariants({ size: "xl", variant: "ghost", className: "px-3 text-muted-foreground max-sm:hidden" })}>{pick(locale, "Docs", "文档")}</Link>
-            </div>
-            <div className="rise-in space-y-2.5 [--i:4]">
-              <InstallTabs />
-              <NpmDownloads className="text-control" />
-              {/* On a phone the licence moves here from beside the badge, to keep the top to one pill. */}
-              <LicenseNote className="text-control sm:hidden" />
-            </div>
-            <p className="rise-in flex items-center gap-1.5 text-control text-muted-foreground [--i:5]">
-              {pick(locale, "Designed by", "设计师")}
-              <AuthorLink place="home" className="tap relative inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline">
-                <XBrandIcon className="size-3.5" aria-hidden />{authorName(locale)}
+              <AgentGuide className="max-sm:flex-1 max-sm:px-2.5" />
+              <AuthorLink place="home" label={pick(locale, "Meet the author", "了解作者")} tip className={buttonVariants({ size: "icon-xl", variant: "outline" })}>
+                <XBrandIcon className="size-4" />
               </AuthorLink>
-            </p>
-            <div className="rise-in flex flex-col gap-1 text-control [--i:5]">
-              <span className="text-control font-medium text-muted-foreground">{pick(locale, "Special sponsor", "特别赞助")}</span>
+            </div>
+            <div className="rise-in w-fit max-w-full space-y-3 [--i:4]">
+              <InstallTabs />
+              <HeroStats icons={iconCount() + duotoneCount() + lineCount()} />
+            </div>
+            <div className="rise-in flex items-start gap-x-3 text-control max-sm:flex-col [--i:5]">
+              <span className="shrink-0 py-1 text-muted-foreground max-sm:pb-0">{pick(locale, "Special sponsor", "特别赞助")}</span>
               <SponsorSlot />
             </div>
           </div>
