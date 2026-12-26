@@ -477,13 +477,13 @@ export default {
     plan: '主体：斜向箭头（从盒子里向右上伸出）；辅助：右上角开口的盒子。两者并用，头部用短的一种',
     weights: { [P]: 0.4, [S]: 0.6 },
     draw(g) {
-      const { h } = g, c = 4 - h, x0 = 2 + h, x1 = 19 - h, y0 = 5 + h, y1 = 22 - h;
+      const { h } = g, c = 6 - h, x0 = 2 + h, x1 = 19 - h, y0 = 5 + h, y1 = 22 - h;
       return [
         line(g.bent([[11, y0], [x0, y0, g.arcOf(c)], [x0, y1, g.arcOf(c)], [x1, y1, g.arcOf(c)], [x1, 13]]), { n: 'box', role: S }),
         line(arrow(g, [10, 14], [22 - h, 2 + h], L2), { n: 'arrow', role: P })
       ];
     },
-    area: (g) => [{ n: 'box', d: g.rr(2 + g.h, 5 + g.h, 17 - g.s, 17 - g.s, 4 - g.h) }],
+    area: (g) => [{ n: 'box', d: g.rr(2 + g.h, 5 + g.h, 17 - g.s, 17 - g.s, 6 - g.h) }],
     light: ['arrow'],
     fx: { t: 'keys', on: ['arrow'], x: [1.2, -0.2], y: [-1.2, 0.2] }
   },

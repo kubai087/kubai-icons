@@ -89,8 +89,8 @@ function least(d, axis) {
 function kite(g, T, L) {
   const u = Math.SQRT1_2, q = (a, b) => [T[0] + (a * u - b * u) * L, T[1] + (a * u + b * u) * L];
   // along the axis a, across b (positive b to the lower left)
-  const pts = [[0, 0], [0.98, -0.42], [0.72, 0], [0.98, 0.42]].map(([a, b]) => q(a, b));
-  return g.polygon(pts, [1.1, 1.1, 0.4, 1.1]);
+  const pts = [[0, 0], [0.98, -0.42], [0.8, 0], [0.98, 0.42]].map(([a, b]) => q(a, b));
+  return g.polygon(pts, [1.4, 1.4, 0.4, 1.4]);
 }
 // A hand seen from the back, as one closed outline: fingers side by side (x edges xs, each topped by
 // a half circle, its top at the outer y of tops) over a palm with a level base, with the thumb
@@ -384,7 +384,7 @@ const SET = {
       return [
         line(g.seg(12, fb, 12, 23 - h), { n: 'needle', role: S }),
         shell(g.polygon([[cl, t], [cr, t], [cr, cb], [nr, cb], [nr, fy], [fr, fs], [fr, fb], [fl, fb], [fl, fs], [nl, fy], [nl, cb], [cl, cb]],
-          [1.25, 1.25, 0.75, 0, 0, 1.2, 1, 1, 1.2, 0, 0, 0.75]), { n: 'head', role: P })
+          [1.25, 1.25, 0.75, 0, 0, 1.2, 2, 2, 1.2, 0, 0, 0.75]), { n: 'head', role: P })
       ];
     },
     // 固定: the pin is lifted, then pressed in
@@ -691,7 +691,7 @@ const SET = {
     draw(g) {
       const T = 9, r0 = 4.75, r1 = T - 1 - g.h;
       const ray = (deg) => { const a = (deg * Math.PI) / 180, c = Math.cos(a), s0 = Math.sin(a); return g.seg(T + r0 * c, T + r0 * s0, T + r1 * c, T + r1 * s0); };
-      return [shell(kite(g, [T + 0.25, T + 0.25], 17.1 - g.s), { n: 'arrow', role: P }), line(ray(-90) + ray(-135) + ray(180), { n: 'rays', role: S })];
+      return [shell(kite(g, [T, T], 17.1 - g.s), { n: 'arrow', role: P }), line(ray(-90) + ray(-135) + ray(180), { n: 'rays', role: S })];
     },
     // 点击: the pointer presses in and the rays flash out
     fx: [{ t: 'keys', on: ['arrow'], o: [11, 11], s: [0.88], ms: 180 }, { t: 'keys', on: ['rays'], o: [9, 9], s: [0.75, 1.08], ms: 260 }]
@@ -882,8 +882,8 @@ const SET = {
     weights: { [P]: 0.78, [D]: 0.22 },
     draw(g) {
       return [
-        shell(ngon(g, 6, 10 / Math.cos(Math.PI / 6), 12, 12, -90, 3.75), { n: 'nut', role: P }),
-        shell(g.ring(12, 12, 4.75 - (g.s - 2) * 0.5), { n: 'hole', role: D, on: 'nut' })
+        shell(ngon(g, 6, 10 / Math.cos(Math.PI / 6), 12, 12, -90, 5), { n: 'nut', role: P }),
+        shell(g.ring(12, 12, 4 - (g.s - 2) * 0.5), { n: 'hole', role: D, on: 'nut' })
       ];
     },
     // the hexagon turns by one side and lands on itself
@@ -1004,7 +1004,7 @@ const SET = {
     label: '闪光', key: 'live',
     plan: '主体：四角星（与智能生成的大星同形，放大到可用区域）',
     weights: { [P]: 1 },
-    draw(g) { return [shell(sparkle(g, 12, 12, 11), { n: 'spark', role: P })]; },
+    draw(g) { return [shell(sparkle(g, 12, 12, 11, { k: 0.42, tip: 1.2 }), { n: 'spark', role: P })]; },
     // 闪光: the star turns a quarter (landing on itself) as it pops
     fx: [{ t: 'rotate', on: 'all', deg: 90 }, { t: 'keys', on: 'all', o: [12, 12], s: [0.82, 1.06] }]
   },
@@ -1095,9 +1095,9 @@ const SET = {
     plan: '主体：键里的叉号；辅助：向左的键形（左端是尖角，与 ⌫ 相同）。叉号放在尖角以右的方形部分中间',
     weights: { [P]: 0.22, [S]: 0.78 },
     draw(g) {
-      const { h } = g, t = 4 + h, b = 20 - h, xr = 23 - h, xs = 8, cx = 14.75, k = 8 - g.s - g.h - counterOf(g.s);
+      const { h } = g, t = 4 + h, b = 20 - h, xr = 23 - h, xs = 7.6, cx = 14.75, k = 7.9 - g.s - g.h - counterOf(g.s);
       // the sharp left point is drawn out until its rounded outline reaches x 1
-      const key = (tip) => g.polygon([[tip, 12], [xs, t], [xr, t], [xr, b], [xs, b]], [1.2, 1, 4 - h, 4 - h, 1]);
+      const key = (tip) => g.polygon([[tip, 12], [xs, t], [xr, t], [xr, b], [xs, b]], [2, 1.4, 4.5 - h, 4.5 - h, 1.4]);
       let tip = 1;
       for (let i = 0; i < 6; i++) tip += 1 - (least(key(tip), 0) - h);
       return [

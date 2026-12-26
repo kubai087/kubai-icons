@@ -34,10 +34,10 @@ function tagShape(g, x0, y0, S) {
     [(K2 - k3) / 2, (k3 + K2) / 2 - q],
     [x0 + h, k3 - q + x0 + h]
   ];
-  return g.polygon(pts, [3.25 - h, 1.3, 3.75 - h, 3.75 - h, 1.3]);
+  return g.polygon(pts, [5 - h, 1.3, 4.25 - h, 4.25 - h, 1.3]);
 }
 // The tag's outer square: its two far corners are rounded, so it is drawn out by what they take.
-const TAG = 23.55;
+const TAG = 23.7;
 // The hole of a tag: a dot that keeps the counter clear of the square corner at every weight.
 const tagHole = (g, x0, y0) => { const o = g.s + counterOf(g.s) + g.dr + 0.5; return g.dot(x0 + o, y0 + o); };
 // Fill variant of two stacked tags: where the clear band round the front tag crosses the back
@@ -733,14 +733,14 @@ const COMMERCE = {
     plan: '主体：宝石外形（上平下尖，斜边是宝石需要的）；细节：腰线，和从台面两端经腰线收到底尖的两条刻面线（常见的明亮式切工）。面性中只留腰线，刻面线在底尖会夹出细角。上宽下尖，整体下移 1',
     weights: { [P]: 0.5, [D]: 0.5 },
     draw(g) {
-      const { h } = g, T = inset([[6, 2], [18, 2], [23.4, 9], [12, 24.5], [0.6, 9]], h), gem = g.polygon(T, [1, 1, 1, 1.5, 1]);
+      const { h } = g, T = inset([[6, 2], [18, 2], [23.4, 8], [12, 24.5], [0.6, 8]], h), gem = g.polygon(T, [1, 1, 1, 1.5, 1]);
       // the girdle ends on the rounded side corners' centre line; each facet line runs from the
       // table down through the girdle into the point, where it joins the outline
-      const [L, R] = [[1, 9], [23, 9]].map((q) => hit(gem, [12, 9], q)), foot = hit(gem, [12, 12], [12, 24]);
+      const [L, R] = [[1, 8], [23, 8]].map((q) => hit(gem, [12, 8], q)), foot = hit(gem, [12, 12], [12, 24]);
       return [
         shell(gem, { n: 'gem', role: P }),
-        line(g.seg(L[0], 9, R[0], 9), { n: 'girdle', role: D, on: 'gem' }),
-        line(g.pl([[10, 2 + h], [8, 9], foot]) + g.pl([[14, 2 + h], [16, 9], foot]), { n: 'facets', role: D, on: 'gem', only: 'outline' })
+        line(g.seg(L[0], 8, R[0], 8), { n: 'girdle', role: D, on: 'gem' }),
+        line(g.pl([[12, 2 + h], [8, 8], foot]) + g.pl([[12, 2 + h], [16, 8], foot]), { n: 'facets', role: D, on: 'gem', only: 'outline' })
       ];
     },
     // 宝石转过一点，闪一下

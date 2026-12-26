@@ -215,17 +215,17 @@ const icons = {
   },
   film: {
     label: '胶片', key: 'square',
-    plan: '主体：胶片外框；辅助：两条竖线（分出两侧的齿孔带）；细节：齿孔间的横线（一组，两侧各三条，连着外框和竖线）。齿孔是胶片的标志，横线短但数量多，约占三分之一',
-    weights: { [P]: 0.42, [S]: 0.25, [D]: 0.33 },
+    plan: '主体：胶片外框；辅助：两条竖线（分出两侧的齿孔带）；细节：齿孔间的横线（一组，两侧各两条，连着外框和竖线）。齿孔是胶片的标志，横线短但数量多，约占三分之一',
+    weights: { [P]: 0.49, [S]: 0.29, [D]: 0.22 },
     draw(g, ctx) {
       const { h, s } = g;
-      let t = 2 + h, b = 22 - h, Y = [7, 12, 17], rt = t, rb = b;
+      let t = 2 + h, b = 22 - h, Y = [8, 16], rt = t, rb = b;
       // Fill variant: the ticks cut out through the sides, so the perforations between them
       // stand as blocks, and the rails stop a stroke short of the top and bottom. Past the
       // regular weight three ticks no longer fit between the rounded corners with a stroke of
       // ink between them, and two are drawn.
       if (ctx?.variant === 'fill') {
-        t = 2 - h; b = 22 + h; rt = 2 + 1.5 * s; rb = 22 - 1.5 * s; Y = s > 2 ? [8.5, 15.5] : Y;
+        t = 2 - h; b = 22 + h; rt = 2 + 1.5 * s; rb = 22 - 1.5 * s; Y = s > 2 ? [8.5, 15.5] : [7, 17];
       }
       const ticks = Y.map((y) => g.seg(t, y, 7, y) + g.seg(17, y, b, y)).join('');
       return [
@@ -500,10 +500,10 @@ const icons = {
     plan: '主体：外圈；辅助：六片叶片（每条线沿中间六边形的一边伸到外圈）。六条线加起来比外圈长，占一半多',
     weights: { [P]: 0.43, [S]: 0.57 },
     draw(g, ctx) {
-      // the hexagon's sides are 4 from the centre, so in the outline the level blades sit on whole
+      // the hexagon's sides are 3 from the centre, so in the outline the level blades sit on whole
       // pixels; in the fill they are a little further out, so no blade between two cuts ends in a
       // thin point at the heaviest weight
-      const fill = ctx?.variant === 'fill', { h } = g, RO = 11, r = RO - h, a = fill ? 4.65 : 4, v = a / Math.cos(Math.PI / 6), x1 = Math.sqrt(r * r - a * a), blades = [];
+      const fill = ctx?.variant === 'fill', { h } = g, RO = 11, r = RO - h, a = fill ? 4.65 : 3, v = a / Math.cos(Math.PI / 6), x1 = Math.sqrt(r * r - a * a), blades = [];
       for (let k = 0; k < 6; k++) {
         const t = (k * 60 * Math.PI) / 180, c = Math.cos(t), si = Math.sin(t);
         const P0 = [-v / 2, -a], P1 = [x1, -a];
@@ -910,7 +910,7 @@ const icons = {
     draw(g) {
       // The halves are the same turned half round; at heavy weights their ends draw back a little
       // so the breaks keep clear.
-      const { h, s } = g, c = 4.25 - h, t = 4 + h, b = 20 - h, l = 1 + h, r = 23 - h, k = 2.5, d = Math.max(0, s - 2) / 2, tip = 9.5 - d, end = 11 - d;
+      const { h, s } = g, c = 6 - h, t = 4 + h, b = 20 - h, l = 1 + h, r = 23 - h, k = 2.5, d = Math.max(0, s - 2) / 2, tip = 9.5 - d, end = 11 - d;
       const half = g.bent([[end, b], [l, b, g.arcOf(c)], [l, t, g.arcOf(c)], [tip, t]]);
       const back = g.bent([[24 - end, t], [r, t, g.arcOf(c)], [r, b, g.arcOf(c)], [24 - tip, b]]);
       return [
@@ -919,7 +919,7 @@ const icons = {
         line(g.ring(12, 12, 4), { n: 'lens', role: D })
       ];
     },
-    area: (g) => [{ n: 'front', d: g.rr(1 + g.h, 4 + g.h, 22 - g.s, 16 - g.s, 4.25 - g.h) }],
+    area: (g) => [{ n: 'front', d: g.rr(1 + g.h, 4 + g.h, 22 - g.s, 16 - g.s, 6 - g.h) }],
     allow: { keyline: '两个箭头头部伸出机身上下沿' },
     // Switching: the two arrows chase each other half way round and land on each other's places.
     fx: { t: 'rotate', on: ['front', 'rear'], deg: 180, o: [12, 12] }

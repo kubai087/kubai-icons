@@ -387,8 +387,8 @@ const SET = {
     draw(g, ctx) {
       // Filled, the shoulders are cut out whole through the frame's bottom edge (as user-round),
       // and the head keeps a stroke clear of them.
-      const { h, s } = g, d = s - 2, R = 3.85 - d * 0.5, r = 6.6, cy = 23, yb = 22 - h, a = (Math.asin((yb - cy) / r) * 180) / Math.PI, fill = ctx?.variant === 'fill';
-      const hy = fill ? Math.min(9.9 + d * 0.25, cy - r - h - s - R) : 9.9 + d * 0.25;
+      const { h, s } = g, d = s - 2, R = 3.5 - d * 0.5, r = 7.6, cy = 24, yb = 22 - h, a = (Math.asin((yb - cy) / r) * 180) / Math.PI, fill = ctx?.variant === 'fill';
+      const hy = fill ? Math.min(9.9 + d * 0.25, cy - r - h - s - R) : 10.25 + d * 0.25;
       // the shoulders end on the frame's centre line, which curves up into its bottom corners
       const frame = g.box(2, 2, 20, 20, 5), F = flatten(frame), on = (t) => [12 + r * Math.cos(t), cy + r * Math.sin(t)];
       let lo = 1.5 * Math.PI, hi = 2 * Math.PI + (a * Math.PI) / 180;

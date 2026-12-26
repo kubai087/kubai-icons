@@ -581,12 +581,12 @@ Object.assign(set, {
     plan: '主体：轮圈；辅助：中间的圆形轮毂和三根辐条（左、右、下）',
     weights: { [P]: 0.6, [S]: 0.4 },
     draw(g, ctx) {
-      const { h } = g, a = 3.25 - h, b = 11 - h, spoke = (d) => { const c = Math.cos((d * Math.PI) / 180), sn = Math.sin((d * Math.PI) / 180); return g.seg(12 + a * c, 12 + a * sn, 12 + b * c, 12 + b * sn); };
+      const { h } = g, a = 4 - h, b = 11 - h, spoke = (d) => { const c = Math.cos((d * Math.PI) / 180), sn = Math.sin((d * Math.PI) / 180); return g.seg(12 + a * c, 12 + a * sn, 12 + b * c, 12 + b * sn); };
       // the rim is a ring: the fill variant draws it as in the outline
       return [
         (ctx?.variant === 'fill' ? line : shell)(g.ring(12, 12, 11), { n: 'rim', role: P }),
-        shell(g.ring(12, 12, 3.25), { n: 'hub', role: S }),
-        line(spoke(90) + spoke(190) + spoke(350), { n: 'spokes', role: S })
+        shell(g.ring(12, 12, 4), { n: 'hub', role: S }),
+        line(spoke(90) + spoke(212) + spoke(328), { n: 'spokes', role: S })
       ];
     },
     light: ['hub', 'spokes'],
