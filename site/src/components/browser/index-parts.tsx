@@ -34,8 +34,8 @@ export function IndexSection({ zh, total, count, cards, names }: { zh: boolean; 
   );
 }
 
-/** One category or icon set as a card: its name, its count and a row of its icons. */
-export function IndexCard({ href, name, count, zh, onClick, icons }: { href: string; name: string; count: number; zh: boolean; onClick?: (e: React.MouseEvent) => void; icons: ReactNode[] }) {
+/** One category or icon set as a card: its name, its count and a row of its icons. `wide` is for a card that spans the page on phones. */
+export function IndexCard({ href, name, count, zh, onClick, icons, wide }: { href: string; name: string; count: number; zh: boolean; onClick?: (e: React.MouseEvent) => void; icons: ReactNode[]; wide?: boolean }) {
   return (
     <li>
       <IntentLink
@@ -54,8 +54,8 @@ export function IndexCard({ href, name, count, zh, onClick, icons }: { href: str
             <ChevronRightIcon aria-hidden className="-me-1 size-4 opacity-0 transition-[opacity,translate] duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 group-hover:opacity-100 rtl:rotate-180 motion-reduce:transition-none" />
           </span>
         </span>
-        {/* Phones fit three, so the rest hide there. */}
-        <span className="mt-auto grid grid-cols-3 gap-1.5 max-sm:[&>:nth-child(n+4)]:hidden sm:grid-cols-6" aria-hidden>
+        {/* Phones fit four in a wide card and three in a narrow one, so the rest hide there. */}
+        <span className={cn("mt-auto grid gap-1.5 sm:grid-cols-6", wide ? "grid-cols-4 max-sm:[&>:nth-child(n+5)]:hidden" : "grid-cols-3 max-sm:[&>:nth-child(n+4)]:hidden")} aria-hidden>
           {icons.map((icon, k) => (
             <span key={k} style={{ transitionDelay: `${k * 35}ms` }} className="grid aspect-square place-items-center rounded-control bg-surface transition-transform duration-200 ease-out group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
               {icon}
