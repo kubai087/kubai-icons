@@ -1,17 +1,33 @@
 "use client";
 import { useLayoutEffect, useState, useSyncExternalStore } from "react";
 import type { IconStyle } from "@/lib/icons";
+import { LINE_DARK_MIXED_FILL, LINE_DARK_SWATCHES, MIXED_FILL, SWATCHES, accentOfInk, darkLineInk } from "@/lib/palette";
 
 export type Badge = "mono" | "semantic";
-/** `picked`: the colour was chosen by the visitor; until then each style shows its own default. */
-export type Prefs = { color: string; picked: boolean; variant: "color" | "soft"; badge: Badge; size: number; style: IconStyle };
+/**
+ * `picked`: the colour was chosen by the visitor; until then each style shows its own default.
+ * `exact`: it was typed or mixed for line icons on a dark page, so it is drawn as it is there, even where an
+ * accent of the same value would be lightened.
+ */
+export type Prefs = { color: string; picked: boolean; exact?: boolean; variant: "color" | "soft"; badge: Badge; size: number; style: IconStyle };
 /** The `color` preference that gives each icon in the grid its own colour. */
 export const MIXED = "mixed";
 export const DEFAULT_PREFS: Prefs = { color: MIXED, picked: false, variant: "color", badge: "mono", size: 32, style: "layered" };
 /** The line style's default colour: one slate ink, which suits strokes better than the mixed colours. */
 export const LINE_COLOR = "#64748B";
-/** The colour a style shows: the visitor's choice, else the style's default. */
-export const colorFor = (p: Prefs, style: IconStyle) => (p.picked ? p.color : style === "line" ? LINE_COLOR : p.color);
+/** The colour a style shows: the visitor's choice, else the style's default. Line icons have lighter accents on a dark page. */
+export const colorFor = (p: Pick<Prefs, "color" | "picked" | "exact">, style: IconStyle, dark: boolean) => {
+  const color = p.picked || style !== "line" ? p.color : LINE_COLOR;
+  return style === "line" && dark && !(p.picked && p.exact) ? darkLineInk(color) : color;
+};
+/** What to remember for a colour picked in a style. A dark page's line accent is kept as the accent it stands in for, which every style and theme can show. */
+export const pickColor = (color: string, style: IconStyle, dark: boolean): Pick<Prefs, "color" | "picked" | "exact"> => {
+  const accent = style === "line" && dark ? accentOfInk(color) : undefined;
+  return { color: accent ?? color, picked: true, exact: style === "line" && dark && !accent && color !== MIXED };
+};
+/** The accent colours a style offers, and the fill of the mixed swatch. */
+export const swatchesFor = (style: IconStyle, dark: boolean) =>
+  style === "line" && dark ? { swatches: LINE_DARK_SWATCHES, mixed: LINE_DARK_MIXED_FILL } : { swatches: SWATCHES, mixed: MIXED_FILL };
 export { SWATCHES, MIXED_FILL, mixedColor, mixedColors } from "@/lib/palette";
 
 export const PREVIEW_SIZE = 160;
@@ -25,7 +41,7 @@ export function usePrefs() {
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) || "null");
       // A colour saved before `picked` existed counts as chosen unless it is the mixed default.
-      if (saved) setPrefs((p) => ({ ...p, color: saved.color ?? p.color, picked: saved.picked ?? (saved.color != null && saved.color !== MIXED), variant: saved.variant ?? p.variant, badge: saved.badge ?? p.badge, size: saved.size ?? p.size, style: saved.style === "duotone" || saved.style === "line" ? saved.style : p.style }));
+      if (saved) setPrefs((p) => ({ ...p, color: saved.color ?? p.color, picked: saved.picked ?? (saved.color != null && saved.color !== MIXED), exact: saved.exact === true, variant: saved.variant ?? p.variant, badge: saved.badge ?? p.badge, size: saved.size ?? p.size, style: saved.style === "duotone" || saved.style === "line" ? saved.style : p.style }));
     } catch {
       // Storage may be blocked; defaults are fine.
     }

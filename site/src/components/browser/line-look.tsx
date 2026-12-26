@@ -10,6 +10,7 @@ import { setLineSettings, useLineSettings } from "@/lib/line-settings";
 import { asset } from "@/lib/site";
 import { useTr } from "@/lib/use-locale";
 import { cn } from "@/lib/utils";
+import { useLineInk } from "@/lib/use-dark";
 import { LINE_COLOR } from "./prefs";
 
 /** The variant switch, with each variant drawn as a small camera, and the stroke width. */
@@ -49,12 +50,12 @@ export function LineLookControls({ className }: { className?: string }) {
  * (and without scripts) it shows the still image at the site's defaults.
  */
 export function LinePreview({ name, size, src, alt = "" }: { name: string; size: number; src: string; alt?: string }) {
-  const icon = useLineIcon(name);
+  const icon = useLineIcon(name), lineInk = useLineInk();
   // eslint-disable-next-line @next/next/no-img-element
-  if (!icon) return <img src={asset(src)} alt={alt} width={size} height={size} loading="lazy" decoding="async" />;
+  if (!icon) return <img src={asset(src)} alt={alt} className="dark:brightness-150 dark:saturate-75" width={size} height={size} loading="lazy" decoding="async" />;
   return (
     <>
-      <LineIcon name={name} size={size} color={LINE_COLOR} />
+      <LineIcon name={name} size={size} color={lineInk(LINE_COLOR)} />
       {alt && <span className="sr-only">{alt}</span>}
     </>
   );

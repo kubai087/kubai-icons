@@ -36,8 +36,10 @@ export const chip = cva("focus-inset inline-flex h-7 shrink-0 items-center round
 export const card = "rounded-card border bg-muted/40";
 /** A large bordered area: toolbars, feature grids. */
 export const panel = "rounded-panel border bg-background";
-/** A control that stands off the page: the moving thumb of a switch or slider. */
+/** A control that stands off the page: the moving thumb of a switch. */
 export const raised = "border border-(--button-raised-border) bg-[image:var(--button-raised)] bg-clip-border [background-origin:border-box] shadow-(--button-raised-shadow)";
+/** The thumb of a slider, which also has to stand off the filled part of its track. */
+export const knob = "border border-(--knob-border) bg-[image:var(--knob)] bg-clip-border [background-origin:border-box] shadow-(--knob-shadow)";
 /** The recessed track a raised thumb sits in. */
 export const well = "bg-(--control-well) shadow-(--control-well-shadow)";
 /** A quiet text link. */

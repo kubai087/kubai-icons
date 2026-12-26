@@ -61,7 +61,7 @@ export function SponsorCards({ className }: { className?: string }) {
   return (
     <section className={cn("space-y-2.5", className)}>
       <h2 className="text-control font-medium text-muted-foreground">{tr("Sponsors", "赞助")}</h2>
-      <div className="grid gap-px overflow-hidden rounded-panel border bg-border sm:grid-cols-3">
+      <div className="grid gap-px overflow-hidden rounded-panel border bg-border bg-clip-padding sm:grid-cols-3">
         {places.map((sponsor, i) =>
           sponsor ? (
             <a key={i} href={withSource(sponsor.site)} target="_blank" rel="sponsored noopener" onClick={() => trackOpen(`card_${i + 1}`, sponsor)} className={place}>
