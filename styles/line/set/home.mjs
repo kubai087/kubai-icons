@@ -106,9 +106,10 @@ const seatWithArms = (g, a, b, ya, ys) => {
 
 // A factory: a low hall with a tapered chimney at its right end, smoke above it. flip puts the
 // chimney at the left, for a mark in the top right corner (ai.mjs).
+// (mitered, the mirrored chimney is lower, so its square corner stays clear of the badge)
 export function factoryParts(g, flip = false) {
-  const { h } = g, x0 = 1 + h, x1 = 23 - h, yb = 23 - h, yr = 11 + h, yc = 6 + h + Math.max(0, g.s - 2) * 0.5;
-  const xw = Math.max(6, 1 + g.s + h + counterOf(g.s)), yw = 18 - Math.max(0, g.s - 2), xs = 22 - Math.max(0, h - 1), X = (x) => n(flip ? 24 - x : x);
+  const { h } = g, x0 = 1 + h, x1 = 23 - h, yb = 23 - h, yr = 11 + h, yc = 6 + h + (flip && g.style?.join === 'miter' ? 1 : 0) + Math.max(0, g.s - 2) * 0.5;
+  const xw = Math.max(6, 1 + g.s + h + counterOf(g.s)) + (g.style?.join === 'miter' ? 0.35 : 0), yw = 18 - Math.max(0, g.s - 2), xs = 22 - Math.max(0, h - 1), X = (x) => n(flip ? 24 - x : x);
   const hall = [[x0, yb], [x0, yr], [12.2, yr], [13, yc], [18.4, yc], [x1, yb]].map(([x, y]) => [X(x), y]);
   return [
     shell(g.polygon(hall, [2.5, 2, 0.3, 1.2, 1.2, 1.5]), { n: 'plant', role: P }),
