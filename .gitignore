@@ -26,6 +26,8 @@ site/out/
 site/next-env.d.ts
 site/*.tsbuildinfo
 site/public/data/
+# Films, served from R2 (functions/media); a local copy here lets the dev server play them
+site/public/media/
 site/public/assets/
 site/src/generated/
 .claude/

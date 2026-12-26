@@ -59,6 +59,7 @@ export function SiteFooter() {
             <Link href={loc("/skill/")} className={link}>Skill</Link>
           </Column>
           <Column title={tr("Project", "项目")}>
+            <Link href={loc("/updates/")} className={link}>{tr("Videos", "相关视频")}</Link>
             <a href={REPO} target="_blank" rel="noreferrer" className={link}>GitHub</a>
             <a href={`${REPO}/releases`} target="_blank" rel="noreferrer" className={link}>{tr("Releases", "更新日志")}</a>
             <FeedbackLink className={link}>{tr("Feedback", "反馈")}</FeedbackLink>
