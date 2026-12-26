@@ -15,6 +15,7 @@ import { TilesWait } from "@/components/kit/skeleton";
 import { tile } from "@/components/kit/styles";
 import { WallPause } from "@/components/kit/wall-pause";
 import { cn } from "@/lib/utils";
+import { useLineInk } from "@/lib/use-dark";
 import { useOnScreen, useWallLoop } from "@/lib/wall-motion";
 
 /** Time in the hover pose, the delay from one diagonal to the next, and the rest after a wave, in milliseconds. */
@@ -109,9 +110,9 @@ function StyleWall({ iconStyle, count, color = "#5A76F2", look = {}, controls }:
 /** Every two-tone icon. `count`: how many there are, as for the line wall. */
 export const DuotoneWall = ({ count, color }: { count: number; color?: string }) => <StyleWall iconStyle="duotone" count={count} color={color} />;
 /** Every line icon, with switches for the variant and the stroke width; the choice is the icon browser's. */
-export function LineWall({ count, color }: { count: number; color?: string }) {
+export function LineWall({ count, color = "#5A76F2" }: { count: number; color?: string }) {
   const tr = useTr();
-  const settings = useLineSettings();
+  const settings = useLineSettings(), lineInk = useLineInk();
   const controls = (
     <div className="flex flex-wrap items-center gap-3">
       <Segmented
@@ -129,5 +130,5 @@ export function LineWall({ count, color }: { count: number; color?: string }) {
       />
     </div>
   );
-  return <StyleWall iconStyle="line" count={count} color={color} look={{ strokeWidth: settings.s, variant: settings.variant }} controls={controls} />;
+  return <StyleWall iconStyle="line" count={count} color={lineInk(color)} look={{ strokeWidth: settings.s, variant: settings.variant }} controls={controls} />;
 }

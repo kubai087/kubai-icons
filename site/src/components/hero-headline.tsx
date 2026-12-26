@@ -5,6 +5,7 @@ import { useIconStyle } from "@/components/browser/prefs";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/i18n";
 import { useLocale } from "@/lib/use-locale";
+import { useLineInk } from "@/lib/use-dark";
 import { useWallLoop } from "@/lib/wall-motion";
 import { HERO_TITLE_ZH } from "@/components/hero-title-zh";
 
@@ -57,6 +58,7 @@ export function HeroHeadline({ className }: { className?: string }) {
   // It plays with the wall, so the wall's pause switch stops it too.
   const beat = useHeroBeat(useWallLoop(ref));
   const [style] = useIconStyle();
+  const lineInk = useLineInk();
   const locale = useLocale();
   const [before, after] = SLOGANS[locale];
   const slot = (
@@ -65,7 +67,7 @@ export function HeroHeadline({ className }: { className?: string }) {
         {STORY.map(({ Icon, Duo, Line, color }, i) => {
           // The headline's icon follows the wall's style.
           const Shown = style === "duotone" ? Duo : style === "line" ? Line : Icon;
-          return <Shown key={`${style}${i}`} size={48} color={color} trigger="none" hover={beat === i} className={cn("size-full", (beat ?? 0) === i ? "swap-pop" : "invisible")} />;
+          return <Shown key={`${style}${i}`} size={48} color={style === "line" ? lineInk(color) : color} trigger="none" hover={beat === i} className={cn("size-full", (beat ?? 0) === i ? "swap-pop" : "invisible")} />;
         })}
       </span>
   );

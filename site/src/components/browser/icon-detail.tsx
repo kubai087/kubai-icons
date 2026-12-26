@@ -36,7 +36,8 @@ import { iconLabel } from "@/lib/seo";
 import { languageOf } from "@/lib/i18n";
 import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
 import { cn } from "@/lib/utils";
-import { PREVIEW_SIZE, SWATCHES, type Badge as BadgeMode } from "./prefs";
+import { PREVIEW_SIZE, swatchesFor, type Badge as BadgeMode } from "./prefs";
+import { useDark } from "@/lib/use-dark";
 import { useIcon, useLocalName } from "./icon-tile";
 
 type Props = {
@@ -154,7 +155,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
     setLang(next);
     try { localStorage.setItem(LANG_KEY, next); } catch { /* storage may be blocked */ }
   };
-  const hex = color.toUpperCase();
+  const hex = color.toUpperCase(), dark = useDark();
   const P = pascal(meta.name);
   const cat = categories.find((c) => c.id === meta.category);
   const catName = cat ? tr(cat.en, cat.zh ?? cat.en) : undefined;
@@ -269,7 +270,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
         {/* Equal tiles along the panel's foot, every sample centred on one line and every label on another. */}
         <div className="m-2 grid grid-cols-4 gap-2 max-sm:hidden">
           {[16, 24, 32, 48].map((s) => (
-            <div key={s} className="flex flex-col items-center gap-1 rounded-control bg-background py-2">
+            <div key={s} className="flex flex-col items-center gap-1 rounded-control bg-background py-2 dark:bg-foreground/5">
               <div className="grid h-12 place-items-center">
                 {line ? <LineIcon name={meta.name} size={s} color={color} badgeColor={mainBc} /> : icon ? <IconImage icon={icon} size={s} color={color} variant={variant} badgeColor={mainBc} /> : icon === null ? <span style={{ width: s, height: s }} /> : <IconWait size={s} />}
               </div>
@@ -297,7 +298,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
                 <span data-tip={meta.name} className="min-w-0 truncate ps-2.5 pe-2">{meta.name}</span>
               </CopyField>
               <CopyField className="shrink-0" text={hex} label={tr("Copy color {hex}", "复制色值 {hex}", { hex })} onCopy={() => track("icon_copy", { icon: meta.name, format: "color" })}>
-                <ColorPopover value={hex} onChange={onColor} hexLabel={tr("Hex color", "十六进制颜色")} presets={{ options: SWATCHES, label: tr("Accent color", "主色") }}>
+                <ColorPopover value={hex} onChange={onColor} hexLabel={tr("Hex color", "十六进制颜色")} presets={{ options: swatchesFor(meta.style ?? "layered", dark).swatches, label: tr("Accent color", "主色") }}>
                   <PopoverTrigger aria-label={`${tr("Custom color", "自定义颜色")} ${hex}`} data-tip={tr("Custom color", "自定义颜色")} className="tap focus-inset relative flex h-full items-center gap-1.5 rounded-s-(--radius-in-1) ps-2.5 pe-2 transition-colors hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground">
                     <span aria-hidden className="size-3.5 rounded-pill" style={{ background: color }} />
                     {hex}

@@ -37,7 +37,8 @@ import { IconDialog } from "./icon-dialog";
 import { SketchPad } from "./sketch-pad";
 import { LineShapeControls } from "./line-shape-controls";
 import { StyleIndex } from "./style-index";
-import { MIXED, MIXED_FILL, STYLE_OPTIONS, SWATCHES, colorFor, mixedColor, mixedColors, usePrefs } from "./prefs";
+import { MIXED, STYLE_OPTIONS, colorFor, mixedColor, mixedColors, pickColor, swatchesFor, usePrefs } from "./prefs";
+import { useDark, useLineInk } from "@/lib/use-dark";
 
 /** The prefix that marks an icon set among the sidebar entries; category ids never contain a colon. */
 const SET = "set:";
@@ -140,7 +141,9 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   // page follows the style on show (styleKey), which trails the one picked until its first
   // screen is ready.
   const duo = styleKey !== "layered";
-  const color = colorFor(prefs, styleKey);
+  const dark = useDark(), lineInk = useLineInk();
+  const color = colorFor(prefs, styleKey, dark), palette = swatchesFor(styleKey, dark);
+  const openMixed = mixedColor(open?.base ?? open?.name ?? "");
   const lineVariant = useLineSetting("variant"), lineStroke = useLineSetting("s");
   const query = useDeferredValue(q);
   const input = useRef<HTMLInputElement>(null);
@@ -227,7 +230,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
     const texts = iconsFor(next, query, cat, sets?.[target] ?? []);
     const drawn = strokes.length ? findSketched(target, strokes, texts, next, Boolean(query.trim())).then((items) => { hits = items; return items; }, () => texts) : Promise.resolve(texts);
     const cols = box ? Math.max(4, Math.floor((box.clientWidth + 10) / (tile + 10))) : 8;
-    const look = colorFor(prefs, target);
+    const look = colorFor(prefs, target, dark);
     drawn.then((all) => {
       const metas = all.slice(from, to) as IconMeta[];
       const mixed = look === MIXED ? mixedColors(all.map((m) => m.name), cols) : null;
@@ -474,10 +477,10 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
               className="w-full flex-nowrap justify-between sm:w-auto sm:flex-wrap sm:justify-start max-sm:[&>button]:aspect-square max-sm:[&>button]:h-auto max-sm:[&>button]:min-w-0 max-sm:[&>button]:shrink"
               value={color}
               options={[
-                { value: MIXED, name: tr("Mixed", "多色"), fill: MIXED_FILL },
-                ...SWATCHES.map((s) => ({ value: s.value, name: s.name })),
+                { value: MIXED, name: tr("Mixed", "多色"), fill: palette.mixed },
+                ...palette.swatches.map((s) => ({ value: s.value, name: s.name })),
               ]}
-              onChange={(next) => setPrefs({ color: next, picked: true })}
+              onChange={(next) => setPrefs(pickColor(next, styleKey, dark))}
               label={tr("Accent color", "主色")}
               customLabel={tr("Custom color", "自定义颜色")}
               hexLabel={tr("Hex color", "十六进制颜色")}
@@ -583,7 +586,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
               {/* drawn in the style being browsed, at its current line variant and stroke */}
               <div className={cn(tileStyle({ interactive: false }), "size-20")}>
                 {styleKey === "line" ? (
-                  <LineIcon name="search" size={40} color="#5393FF" variant={lineVariant} s={lineStroke} />
+                  <LineIcon name="search" size={40} color={lineInk("#5393FF")} variant={lineVariant} s={lineStroke} />
                 ) : styleKey === "duotone" ? (
                   <SearchDuo size={40} color="#5393FF" trigger="parent" />
                 ) : (
@@ -634,11 +637,11 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
         related={related}
         page={openPage}
         categories={index?.categories ?? []}
-        color={color === MIXED ? (openColor ?? mixedColor(open?.base ?? open?.name ?? "")) : color}
+        color={color !== MIXED ? color : openColor ?? (styleKey === "line" ? lineInk(openMixed) : openMixed)}
         variant={prefs.variant}
         badge={prefs.badge}
         onBadge={(badge) => setPrefs({ badge })}
-        onColor={(next) => setPrefs({ color: next, picked: true })}
+        onColor={(next) => setPrefs(pickColor(next, styleKey, dark))}
         onClose={() => { setOpen(null); setOpenColor(null); }}
         onOpen={openIcon}
         onCategory={(id) => { pickCat(id); setOpen(null); setOpenColor(null); }}

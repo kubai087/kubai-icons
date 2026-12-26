@@ -73,7 +73,7 @@ export const IconTile = memo(function IconTile({ meta, size, raster, color, vari
         ) : (
           <IconWait size={size} />
         )}
-        {meta.new && !seen && <span className="pointer-events-none absolute top-1.5 start-1.5 rounded-pill bg-brand px-1.5 text-[10px] leading-4 font-semibold text-white">{tr("New", "新")}</span>}
+        {meta.new && !seen && <span className="pointer-events-none absolute top-1.5 start-1.5 rounded-pill bg-brand px-1.5 text-[10px] leading-4 font-semibold text-white dark:text-background">{tr("New", "新")}</span>}
         <TileName shown={activeState}>{name}</TileName>
       </button>
       {meta.style ? null : selecting ? (

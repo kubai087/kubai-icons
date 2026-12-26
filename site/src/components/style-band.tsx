@@ -26,6 +26,7 @@ import { WallPause } from "@/components/kit/wall-pause";
 import type { IconStyle } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 import { STYLE_OPTIONS } from "@/components/browser/prefs";
+import { useLineInk } from "@/lib/use-dark";
 import { useOnScreen, useWallLoop } from "@/lib/wall-motion";
 import { useLocalize, useTr } from "@/lib/use-locale";
 import { LINE_VARIANTS, type LineVariant } from "@/lib/line";
@@ -67,6 +68,7 @@ const BandTile = memo(function BandTile({ Icon, style, variant, stroke, offset, 
     timer = window.setTimeout(play, PERIOD - phase() + 1);
     return () => { window.clearTimeout(timer); setTurn(false); };
   }, [running, onScreen, held, offset]);
+  const lineInk = useLineInk();
   return (
     <div
       ref={ref}
@@ -77,7 +79,7 @@ const BandTile = memo(function BandTile({ Icon, style, variant, stroke, offset, 
     >
       {/* Keyed by style and line variant, so a switch fades the new drawing in. */}
       <span key={style === "line" ? `line-${variant}` : style} className="swap-pop grid [&_svg]:size-[clamp(1.375rem,34cqw,2.25rem)]">
-        <Icon size={36} color={COLOR} trigger="none" hover={turn || held} {...(style === "line" ? { strokeWidth: stroke, variant } : {})} />
+        <Icon size={36} color={style === "line" ? lineInk(COLOR) : COLOR} trigger="none" hover={turn || held} {...(style === "line" ? { strokeWidth: stroke, variant } : {})} />
       </span>
     </div>
   );
