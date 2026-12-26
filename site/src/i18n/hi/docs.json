@@ -1,6 +1,6 @@
 {
  "\"hover\"": "\"hover\"",
- "1,463 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)": "1,463 लाइन, 822 दो रंग और 1,002 परतदार (बैज और तिरछी रेखा वाले रूपों सहित कुल 3,168)",
+ "1,628 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)": "1,628 लाइन, 822 दो रंग और 1,002 परतदार (बैज और तिरछी रेखा वाले रूपों सहित कुल 3,168)",
  "1.5, which is what Hugeicons draws at by default. Kubai line icons default to 2; set `strokeWidth={1.5}` once on each icon, or wrap the icons you use in your own component.": "1.5, जिस पर Hugeicons डिफ़ॉल्ट रूप से बनाता है। Kubai लाइन आइकन का डिफ़ॉल्ट 2 है; हर आइकन पर एक बार `strokeWidth={1.5}` सेट करें, या उपयोग होने वाले आइकन को अपने किसी component में लपेट लें।",
  "24 grid at the default size, with optical sizes from 20 to 48": "डिफ़ॉल्ट आकार पर 24 ग्रिड, 20 से 48 तक optical size के साथ",
  "24 grid, rounded strokes, 1.5 wide by default and adjustable": "24 ग्रिड, गोल स्ट्रोक, डिफ़ॉल्ट रूप से 1.5 चौड़ा और बदल सकने योग्य",

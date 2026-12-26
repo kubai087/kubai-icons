@@ -1,6 +1,6 @@
 {
  "\"hover\"": "\"hover\"",
- "1,463 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)": "1.463 garis, 822 dua warna, dan 1.002 berlapis (3.168 termasuk versi berlencana dan bergaris coret)",
+ "1,628 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)": "1.628 garis, 822 dua warna, dan 1.002 berlapis (3.168 termasuk versi berlencana dan bergaris coret)",
  "1.5, which is what Hugeicons draws at by default. Kubai line icons default to 2; set `strokeWidth={1.5}` once on each icon, or wrap the icons you use in your own component.": "1,5, yaitu ketebalan default pada Hugeicons. Ikon garis Kubai memiliki default 2; setel `strokeWidth={1.5}` pada setiap ikon, atau bungkus ikon yang Anda pakai di dalam komponen Anda sendiri.",
  "24 grid at the default size, with optical sizes from 20 to 48": "Grid 24 pada ukuran default, dengan ukuran optik dari 20 hingga 48",
  "24 grid, rounded strokes, 1.5 wide by default and adjustable": "Grid 24, garis membulat, ketebalan default 1,5 dan dapat diatur",

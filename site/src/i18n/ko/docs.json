@@ -1,6 +1,6 @@
 {
  "\"hover\"": "\"hover\"",
- "1,463 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)": "라인 1,463개, 투톤 822개, 레이어드 1,002개(배지 및 사선 버전 포함 총 3,168개)",
+ "1,628 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)": "라인 1,628개, 투톤 822개, 레이어드 1,002개(배지 및 사선 버전 포함 총 3,168개)",
  "1.5, which is what Hugeicons draws at by default. Kubai line icons default to 2; set `strokeWidth={1.5}` once on each icon, or wrap the icons you use in your own component.": "Hugeicons의 기본 선 굵기인 1.5를 쓰면 됩니다. Kubai 라인 아이콘의 기본값은 2이므로 각 아이콘에 `strokeWidth={1.5}`를 지정하거나 자체 래퍼 컴포넌트로 감싸서 사용하세요.",
  "24 grid at the default size, with optical sizes from 20 to 48": "기본 크기 기준 24 그리드(옵티컬 사이즈 20~48 지원)",
  "24 grid, rounded strokes, 1.5 wide by default and adjustable": "24 그리드, 둥근 선, 기본 굵기 1.5(조절 가능)",

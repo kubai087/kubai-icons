@@ -1,6 +1,6 @@
 {
  "\"hover\"": "\"hover\"",
- "1,463 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)": "1,463 個線性、822 個雙色與 1,002 個分層圖示（含角標與斜線版本共 3,168 個）",
+ "1,628 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)": "1,628 個線性、822 個雙色與 1,002 個分層圖示（含角標與斜線版本共 3,168 個）",
  "1.5, which is what Hugeicons draws at by default. Kubai line icons default to 2; set `strokeWidth={1.5}` once on each icon, or wrap the icons you use in your own component.": "1.5，這正是 Hugeicons 的預設描邊粗細。Kubai 線性圖示預設為 2；可在每個圖示上設定 `strokeWidth={1.5}`，或用你自己的元件包一層統一傳入。",
  "24 grid at the default size, with optical sizes from 20 to 48": "預設尺寸為 24 網格，光學尺寸範圍為 20 到 48",
  "24 grid, rounded strokes, 1.5 wide by default and adjustable": "24 網格、圓角描邊，預設粗細為 1.5 且可調整",

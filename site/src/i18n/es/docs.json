@@ -1,6 +1,6 @@
 {
  "\"hover\"": "\"hover\"",
- "1,463 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)": "1463 de línea, 822 bicolor y 1002 en capas (3168 con las versiones con insignia y tachadas)",
+ "1,628 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)": "1628 de línea, 822 bicolor y 1002 en capas (3168 con las versiones con insignia y tachadas)",
  "1.5, which is what Hugeicons draws at by default. Kubai line icons default to 2; set `strokeWidth={1.5}` once on each icon, or wrap the icons you use in your own component.": "1,5, que es el grosor con el que dibuja Hugeicons de forma predeterminada. Los iconos de línea de Kubai usan 2 por defecto; define `strokeWidth={1.5}` en cada icono o envuelve los iconos que uses en tu propio componente.",
  "24 grid at the default size, with optical sizes from 20 to 48": "Cuadrícula de 24 al tamaño predeterminado, con tamaños ópticos de 20 a 48",
  "24 grid, rounded strokes, 1.5 wide by default and adjustable": "Cuadrícula de 24, trazos redondeados, 1,5 de grosor por defecto y ajustable",
