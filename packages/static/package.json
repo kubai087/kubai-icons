@@ -3,7 +3,7 @@
   "version": "0.35.0",
   "description": "Kubai Icons as standalone SVG files, for <img>, design tools, native apps and CDNs.",
   "license": "MIT",
-  "files": ["svg", "svg-soft", "svg-duotone", "svg-duotone-mono", "svg-line", "icons.json", "duotone.json", "line.json", "categories.json", "LICENSE", "README.md"],
+  "files": ["svg", "svg-soft", "svg-duotone", "svg-duotone-mono", "svg-line", "icons.json", "duotone.json", "line.json", "categories.json", "LICENSE", "THIRD-PARTY-NOTICES.txt", "README.md"],
   "exports": {
     "./svg/*": "./svg/*",
     "./svg-soft/*": "./svg-soft/*",

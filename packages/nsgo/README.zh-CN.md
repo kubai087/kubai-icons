@@ -112,4 +112,4 @@ node packages/go/generate.mjs --target nsgo
 
 ## 许可
 
-图标和代码都采用 MIT 协议（[LICENSE](LICENSE)）。生成器和共用的运行时来自 yldm-tech 的 Kubai Icons for MyGo，同样采用 MIT 协议。
+图标和代码都采用 MIT 协议（[LICENSE](LICENSE)）。生成器和共用的运行时来自 yldm-tech 的 Kubai Icons for MyGo，同样采用 MIT 协议。部分线性图标参考了 Lucide 和 Feather，相关声明见 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)。

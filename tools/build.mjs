@@ -296,6 +296,8 @@ if (targets.has('svelte')) {
 // ---------- kubai-icons-style ----------
 // The style engine is not open source (licenses/LICENSE-ENGINE), so it has a package of its own and no
 // MIT package may carry it (tests/cli.test.js checks). The notice stays on every file it is built into.
+/** The notices of the projects some line icons follow, shipped in every package beside its license. */
+const NOTICES = 'THIRD-PARTY-NOTICES.txt';
 const ENGINE_NOTICE = `/*! Kubai style engine ${ENGINE_VERSION}. Copyright (c) 2026 Kubai087. Not open source: https://github.com/kubai087/kubai-icons/blob/master/licenses/LICENSE-ENGINE */`;
 if (targets.has('style')) {
   const pkg = path.join(root, 'packages/style'), src = path.join(pkg, 'src'), dist = path.join(pkg, 'dist');
@@ -670,4 +672,5 @@ New icons come out in new releases. Icons marked "since" a version need at least
 }
 for (const p of ['core', 'react', 'vue', 'svelte', 'solid', 'static']) fs.cpSync(path.join(root, 'licenses', 'LICENSE-ICONS'), path.join(root, 'packages', p, 'LICENSE'));
 fs.cpSync(path.join(root, 'licenses', 'LICENSE-ENGINE'), path.join(root, 'packages/style/LICENSE'));
+for (const p of ['core', 'react', 'vue', 'svelte', 'solid', 'static', 'style']) fs.cpSync(path.join(root, 'licenses', NOTICES), path.join(root, 'packages', p, NOTICES));
 console.log(`Done in ${((Date.now() - t0) / 1000).toFixed(1)}s, version ${version}`);

@@ -155,8 +155,11 @@ function pack(name, dir, files, { extra = {}, listed = false } = {}) {
   }
 }
 
-pack('kubai-icons', '', FILES, { listed: true });
+// The notices of the projects some line icons follow, for the skills that hold them.
+const NOTICES = { 'THIRD-PARTY-NOTICES.txt': 'licenses/THIRD-PARTY-NOTICES.txt' };
+
+pack('kubai-icons', '', FILES, { extra: NOTICES, listed: true });
 // The two-tone style as its own skill: the folder as it is in the repository, plus the license.
 pack('kubai-duotone', 'styles/duotone', DUOTONE_FILES, { extra: { LICENSE: 'LICENSE' } });
 // The line style as its own skill, the same way.
-pack('kubai-line', 'styles/line', LINE_FILES, { extra: { LICENSE: 'LICENSE' } });
+pack('kubai-line', 'styles/line', LINE_FILES, { extra: { LICENSE: 'LICENSE', ...NOTICES } });
