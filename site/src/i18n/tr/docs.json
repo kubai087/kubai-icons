@@ -1,6 +1,6 @@
 {
  "\"hover\"": "\"hover\"",
- "1,628 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)": "1.628 çizgi, 822 çift renk ve 1.002 katmanlı (rozetli ve çizgili sürümlerle 3.168)",
+ "1,663 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)": "1.663 çizgi, 822 çift renk ve 1.002 katmanlı (rozetli ve çizgili sürümlerle 3.168)",
  "1.5, which is what Hugeicons draws at by default. Kubai line icons default to 2; set `strokeWidth={1.5}` once on each icon, or wrap the icons you use in your own component.": "Hugeicons'ın varsayılan çizim kalınlığı olan 1,5. Kubai çizgi simgeleri varsayılan olarak 2 kullanır; her simgede bir kez `strokeWidth={1.5}` ayarlayın ya da kullandığınız simgeleri kendi bileşeninizle sarmalayın.",
  "24 grid at the default size, with optical sizes from 20 to 48": "Varsayılan boyutta 24’lük ızgara; 20 ile 48 arasında optik boyutlar",
  "24 grid, rounded strokes, 1.5 wide by default and adjustable": "24’lük ızgara, yuvarlak çizgiler, varsayılan olarak 1,5 genişliğinde ve ayarlanabilir",

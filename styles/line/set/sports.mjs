@@ -56,8 +56,8 @@ const set = {
       const { s } = g;
       return [
         shell(g.ring(12, 12, 11), { n: 'outer', role: P }),
-        shell(g.ring(12, 12, 6.5), { n: 'mid', role: S, on: 'outer' }),
-        solid(g.dot(12, 12, 1.4 - (s - 2) * 0.5), { n: 'eye', role: D, on: 'mid' })
+        shell(g.ring(12, 12, 6), { n: 'mid', role: S, on: 'outer' }),
+        solid(g.dot(12, 12, 1.2 - (s - 2) * 0.6), { n: 'eye', role: D, on: 'mid' })
       ];
     },
     // 命中: the rings take the hit from the centre out
@@ -99,7 +99,7 @@ const set = {
     // the seams divide the ball: in the fill variant they cut through its edge
     ends: 'out',
     draw(g, ctx) {
-      const { h } = g, rp = 4.75, cyp = 16 - rp * Math.cos(Math.PI / 5), rc = 11 - h, pts = [], seams = [];
+      const { h } = g, rp = 4, cyp = 15 - rp * Math.cos(Math.PI / 5), rc = 11 - h, pts = [], seams = [];
       for (let i = 0; i < 5; i++) {
         const a = ((-90 + i * 72) * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a);
         pts.push([12 + rp * c, cyp + rp * sn]);

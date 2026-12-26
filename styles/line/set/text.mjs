@@ -90,7 +90,7 @@ const set = {
         shell(g.box(2, 2, 20, 20, 5), { n: 'frame', role: P }),
         line(g.seg(2 + h, 9, 22 - h, 9), { n: 'r1', role: D, on: 'frame' }),
         line(g.seg(2 + h, 15, 22 - h, 15), { n: 'r2', role: D, on: 'frame' }),
-        line(g.seg(12, 2 + h, 12, 22 - h), { n: 'c1', role: D, on: 'frame' })
+        line(g.seg(12, 9, 12, 22 - h), { n: 'c1', role: D, on: 'frame' })
       ];
     },
     fx: { t: 'draw', on: ['r1', 'r2', 'c1'] }

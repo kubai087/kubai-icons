@@ -191,12 +191,12 @@ export function flagCloth(g, { x0 = 4, x1 = 22, y0 = 2, y1 = 15, depth = 4 } = {
 // at 0.6 against 53), so the star is fitted less. Every corner stays a point, and a star drawn
 // at full size keeps its shape at every weight.
 const STAR = { open: 2.6, wide: 0.62 };
-export function star(g, { cy = 12.3, R = 10.2, k = 0.5, tip = 1.1 } = {}) {
+export function star(g, { cx = 12, cy = 12.3, R = 9.25, k = 0.55, tip = 1.6, tilt = 0 } = {}) {
   const Rc = R - g.h + tip * (1 / Math.sin(Math.PI / 10) - 1), pts = [];
   if (g.style?.join === 'miter') k = Math.max(k, Math.min(STAR.wide, (STAR.open / g.sc + 1.1 * g.h) / Rc));
   for (let i = 0; i < 10; i++) {
-    const a = ((-90 + i * 36) * Math.PI) / 180, rr = i % 2 ? Rc * k : Rc;
-    pts.push([12 + rr * Math.cos(a), cy + rr * Math.sin(a)]);
+    const a = ((tilt - 90 + i * 36) * Math.PI) / 180, rr = i % 2 ? Rc * k : Rc;
+    pts.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)]);
   }
   return g.polygon(pts, pts.map((_, i) => (i % 2 ? 0.9 : tip)));
 }

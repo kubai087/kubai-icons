@@ -54,8 +54,12 @@ function endPanel(y, dy, label, open) {
   };
 }
 
-// Tiles: rounded squares and bars laid out in the square 2..22 with 2 between them.
-const tile = (g, x0, y0, x1, y1, nm, role = P) => shell(g.box(x0, y0, x1 - x0, y1 - y0, cornerOf(Math.min(x1 - x0, y1 - y0))), { n: nm, role });
+// Tiles: rounded squares and bars laid out in the square 2..22 with 2 between them. A corner of the
+// whole layout is rounded as the square's own corner is, so the tiles read as one sheet cut up.
+const tile = (g, x0, y0, x1, y1, nm, role = P) => {
+  const c = cornerOf(Math.min(x1 - x0, y1 - y0)), at = (x, y) => ((x === 2 || x === 22) && (y === 2 || y === 22) ? 5.5 : c);
+  return shell(g.box(x0, y0, x1 - x0, y1 - y0, [at(x0, y0), at(x1, y0), at(x1, y1), at(x0, y1)]), { n: nm, role });
+};
 function tiles(label, plan, boxes, weights = { [P]: 1 }) {
   return {
     label, key: 'square', plan, weights,
@@ -501,7 +505,7 @@ export default tidied({
     label: '取消编组', key: 'square',
     plan: '主体：两个分开的横向方块（12×9），左上一个、右下一个，上下相距 2',
     weights: { [P]: 1 },
-    draw(g) { return [shell(g.box(2, 2, 12, 9, 2.25), { n: 'a', role: P }), shell(g.box(10, 13, 12, 9, 2.25), { n: 'b', role: P })]; },
+    draw(g) { return [shell(g.box(2, 2, 12, 9, 4), { n: 'a', role: P }), shell(g.box(10, 13, 12, 9, 4), { n: 'b', role: P })]; },
     fx: [{ t: 'keys', on: ['a'], x: [-1], y: [-0.8] }, { t: 'keys', on: ['b'], x: [1], y: [0.8] }]
   },
   frame: {
@@ -516,7 +520,7 @@ export default tidied({
     label: '全屏显示', key: 'square',
     plan: '主体：中间的屏幕（12×10 圆角矩形）；辅助：四角的折角，表示铺满',
     weights: { [P]: 0.45, [S]: 0.55 },
-    draw(g) { return [...corners4(g), shell(g.box(6, 7, 12, 10, 2.5), { n: 'screen', role: P })]; },
+    draw(g) { return [...corners4(g), shell(g.box(7, 7, 10, 10, 3), { n: 'screen', role: P })]; },
     // the corners push out to the edges and the screen grows to meet them
     fx: [{ t: 'keys', on: ['screen'], o: [12, 12], s: [1.12, 0.99] }, { t: 'keys', on: ['c0'], x: [-0.6, 0], y: [-0.6, 0] }, { t: 'keys', on: ['c1'], x: [0.6, 0], y: [-0.6, 0] }, { t: 'keys', on: ['c2'], x: [0.6, 0], y: [0.6, 0] }, { t: 'keys', on: ['c3'], x: [-0.6, 0], y: [0.6, 0] }]
   },
@@ -543,8 +547,8 @@ export default tidied({
   'gallery-horizontal': {
     label: '横向轮播', key: 'live', fit: 'x',
     plan: '主体：中间的卡片（14×20）；辅助：两侧的竖线（左右两张卡片的边，露出一点）',
-    weights: { [P]: 0.58, [S]: 0.42 },
-    draw(g) { return [line(g.span(1 + g.h, 2, 1 + g.h, 22), { n: 'l', role: S }), line(g.span(23 - g.h, 2, 23 - g.h, 22), { n: 'r', role: S }), shell(g.box(5, 2, 14, 20, 3.5), { n: 'card', role: P })]; },
+    weights: { [P]: 0.67, [S]: 0.33 },
+    draw(g) { return [line(g.span(1 + g.h, 5, 1 + g.h, 19), { n: 'l', role: S }), line(g.span(23 - g.h, 5, 23 - g.h, 19), { n: 'r', role: S }), shell(g.box(5, 2, 14, 20, 3.5), { n: 'card', role: P })]; },
     // the card swipes aside and springs back
     fx: { t: 'keys', on: ['card'], x: [-1.6, 0.3] }
   },
@@ -601,8 +605,8 @@ export default tidied({
   'gallery-vertical': {
     label: '纵向画廊', key: 'live', fit: 'y',
     plan: '主体：中间的卡片（20×14）；辅助：上下两条横线（上下两张卡片的边，露出一点），与横向轮播同法',
-    weights: { [P]: 0.58, [S]: 0.42 },
-    draw(g) { return [line(g.span(2, 1 + g.h, 22, 1 + g.h), { n: 't', role: S }), line(g.span(2, 23 - g.h, 22, 23 - g.h), { n: 'b', role: S }), shell(g.box(2, 5, 20, 14, 3.5), { n: 'card', role: P })]; },
+    weights: { [P]: 0.67, [S]: 0.33 },
+    draw(g) { return [line(g.span(5, 1 + g.h, 19, 1 + g.h), { n: 't', role: S }), line(g.span(5, 23 - g.h, 19, 23 - g.h), { n: 'b', role: S }), shell(g.box(2, 5, 20, 14, 3.5), { n: 'card', role: P })]; },
     // the card swipes up and springs back
     fx: { t: 'keys', on: ['card'], y: [-1.6, 0.3] }
   },

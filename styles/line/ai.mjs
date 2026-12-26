@@ -4,6 +4,7 @@
 // that is redrawn is redrawn here too.
 import { circ, gapOf, geo, keyBox, openNotch, scaleLayers, scalePath, shell, trimForBadge } from './kit.mjs';
 import { AI_SPARK, sparkle } from './set/interface.mjs';
+import { factoryParts } from './set/home.mjs';
 import { puzzlePiece } from './set/development.mjs';
 import { lessDisc } from './variants.mjs';
 import { distance, flatten } from './ends.mjs';
@@ -188,7 +189,7 @@ export function aiIcons(I) {
     newspaper: ['智能资讯', { ...low, ...own, run: ['t2'], allow: SEAM, fit: inFill({ t1: (l, g) => ({ d: g.seg(11, 8, 18, 8) }), t2: (l, g) => ({ d: g.seg(11 + Math.max(0, g.s - 2), 12.6, 14.4, 12.6) }) }) }],
     contract: ['智能合同', { ...own, drop: ['l1'], fit: edit({ sign: shift(1, 4.6, 0.84) }) }],
     receipt: ['智能票据', { fit: text(['l1', 'l2', 'l3'], 8, 16, 17, 14) }],
-    workflow: ['智能工作流', { ...own, fit: edit({ a: (l, g) => ({ d: g.box(2, 2, 9, 9, 2.5) }), b: (l, g) => ({ d: g.box(13, 13, 9, 9, 2.5) }), link: (l, g) => ({ d: g.bent([[6, 11 - g.h], [6, 18, g.arcOf(2.5)], [13 + g.h, 18]]) }) }) }],
+    workflow: ['智能工作流', { ...own, fit: edit({ a: (l, g) => ({ d: g.ring(6.5, 6.5, 4.5) }), b: (l, g) => ({ d: g.box(13, 13, 9, 9, 2.5) }), link: (l, g) => ({ d: g.bent([[6, 11 - g.h], [6, 18, g.arcOf(4)], [13 + g.h, 18]]) }) }) }],
     // Pictures and design
     image: ['智能生图', {}],
     crop: ['智能裁剪', {}],
@@ -213,7 +214,7 @@ export function aiIcons(I) {
     shapes: ['智能图形', { ...low, drop: ['circ'], allow: REDRAWN, fit: edit({ tri: shift(0.4, 0.1, 0.93) }) }],
     shirt: ['智能试衣', low],
     user: ['数字人', low],
-    sun: ['智能补光', { place: { k: 0.76, dx: 0.45, dy: 5.05 }, own: true }],
+    sun: ['智能补光', { place: { k: 0.74, dx: 0.75, dy: 5.35 }, own: true }],
     sliders: ['智能调节', { ...left, fit: edit({ k1: (l, g) => ({ d: g.ring(17, 6, 4) }) }) }],
     cube: ['智能建模', { ...low, place: 0.84, run: true, allow: { ...SEAM, ...JOINT } }],
     // Sound and film
@@ -253,7 +254,7 @@ export function aiIcons(I) {
     eye: ['智能视觉', { place: { k: 1, dx: 0, dy: 2 }, fit: edit({ iris: hole(11, 14.25, 3.25, { x: 10.5, y: 14.5, r: 2.4 }) }) }],
     bookmark: ['智能收藏', {}],
     link: ['智能链接', {}],
-    history: ['智能记忆', { place: 0.86, fit: edit({ min: shift(0.65, 0), hour: shift(0.65, 0) }) }],
+    history: ['智能记忆', { place: 0.86, fit: edit({ min: shift(0.65, 0), hour: shift(1.916, 1.716, 0.88) }) }],
     network: ['思维导图', low],
     // Development
     code: ['智能编程', { place: { k: 0.8, dx: 0.2, dy: 4.6 }, fit: edit({ slash: shift(0.35, 0), right: shift(0.7, 0) }) }],
@@ -290,9 +291,9 @@ export function aiIcons(I) {
     tag: ['智能标签', {}],
     shield: ['智能防护', { place: 0.86 }],
     funnel: ['智能筛选', {}],
-    target: ['智能投放', { place: { k: 0.86, dx: 0.14, dy: 3.12 }, fit: edit({ mid: shift(-0.418, -0.538, 1.04), eye: (l, g, ctx) => ({ ...(ctx?.variant === 'fill' && g.s > 2 ? { on: undefined } : {}), d: g.dot(10.46, 13.44, 1.15 - (g.s - 2) * 0.55) }) }) }],
+    target: ['智能投放', { place: { k: 0.86, dx: 0.14, dy: 3.12 }, fit: edit({ mid: shift(-0.523, -0.672, 1.05), eye: (l, g, ctx) => ({ ...(ctx?.variant === 'fill' && g.s > 2 ? { on: undefined } : {}), d: g.dot(10.46, 13.44, 1 - (g.s - 2) * 0.7) }) }) }],
     map: ['智能地图', { ...low, place: 0.88 }],
-    'map-pin': ['智能定位', { ...low, fit: edit({ hole: hole(12, 10, 3.6, { x: 11.5, y: 9.5, r: 3, at: 'low' }) }) }],
+    'map-pin': ['智能定位', { ...low, fit: edit({ hole: hole(12, 10, 4.85, { x: 11.5, y: 9.5, r: 3, at: 'low' }) }) }],
     home: ['智能家居', { ...low, drop: ['door', 'inside', 'swing'] }],
     stethoscope: ['智能问诊', { allow: REDRAWN, fit: chestBelow, fx: { t: 'beat', on: ['head'], o: [CHEST.x - CHEST.R, CHEST.y], amp: 0.08 } }],
     'credit-card': ['智能支付', { ...low, fit: inFill({ stripe: shift(0, -0.3) }), allow: { sliver: '粗字重下磁条到缺口之间比四分之三线宽略窄；磁条贯穿卡面，两端斜切圆角' } }],
@@ -334,7 +335,7 @@ export function aiIcons(I) {
     percent: ['智能折扣', {}],
     plane: ['智能行程', { ...low, place: 0.84 }],
     building: ['智能楼宇', low],
-    factory: ['智能制造', {}],
+    factory: ['智能制造', { fit: (L, g) => { const f = factoryParts(g, true); return L.map((l, i) => ({ ...l, d: f[i].d })); } }],
     landmark: ['智能政务', { ...low, drop: ['c2', 'c3'] }],
     'cooking-pot': ['智能烹饪', low],
     'thumbs-up': ['智能评价', { ...low, place: 0.9 }],

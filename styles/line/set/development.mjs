@@ -393,12 +393,12 @@ const SET = {
     // they would leave sharp tips of ink
     ends: 'in',
     draw(g, ctx) {
-      const C = 3, pts = hexPts(g, 10, false), c = [12, 12], cube = shell(g.polygon(pts, C), { n: 'cube', role: P });
+      const C = 4.5, pts = hexPts(g, 10, false), c = [12, 12], cube = shell(g.polygon(pts, C), { n: 'cube', role: P });
       // the edges end on the rounded corners' centre line (radius C, half-angle 60°), not at the
       // sharp vertices
       const k = 1 - C * (2 / Math.sqrt(3) - 1) / Math.hypot(pts[1][0] - 12, pts[1][1] - 12);
       const [p1, p3, p5] = [pts[1], pts[3], pts[5]].map(([x, y]) => [12 + (x - 12) * k, 12 + (y - 12) * k]);
-      const top = g.pl([p3, c, p5]), front = g.seg(12, 12, ...p1);
+      const top = g.pl([p3, c, p5]), front = g.seg(12, 12, 12, ctx?.variant === 'fill' ? p1[1] : 17);
       // filled, the front edge is its own line, so all three ends can be moved
       if (ctx?.variant === 'fill') return [cube, line(top, { n: 'edges', role: D, on: 'cube' }), line(front, { n: 'edges1', role: D, on: 'cube' })];
       return [cube, line(top + front, { n: 'edges', role: D, on: 'cube' })];
@@ -453,13 +453,13 @@ const SET = {
   },
   workflow: {
     label: '工作流', key: 'square',
-    plan: '主体：两个步骤（圆角方块，左上和右下）；辅助：连接两步的折线',
+    plan: '主体：两个步骤（左上的圆是起点，右下的圆角方块是下一步）；辅助：连接两步的折线',
     weights: { [P]: 0.8, [S]: 0.2 },
     draw(g) {
       const { h } = g;
       return [
-        shell(g.box(2, 2, 10, 10, 2.5), { n: 'a', role: P, vc: 0 }),
-        line(g.bent([[7, 12 - h], [7, 17, g.arcOf(2)], [12 + h, 17]]), { n: 'link', role: S, vc: 1 }),
+        shell(g.ring(7, 7, 5), { n: 'a', role: P, vc: 0 }),
+        line(g.bent([[7, 12 - h], [7, 17, g.arcOf(3)], [12 + h, 17]]), { n: 'link', role: S, vc: 1 }),
         shell(g.box(12, 12, 10, 10, 2.5), { n: 'b', role: P, vc: 2 })
       ];
     },
@@ -500,7 +500,7 @@ const SET = {
     plan: '主体：两个节点（左上、右下，圆环）；辅助：两条连线，各从一个节点出发，拐过一个圆角，停在另一个节点的同一行上（拐角和合并请求相同）',
     weights: { [P]: 0.52, [S]: 0.48 },
     draw(g) {
-      const r = rim(g), c = 3;
+      const r = rim(g), c = 4.5;
       return [
         line(g.bent([[18, 18 - r], [18, 6, g.arcOf(c)], [13, 6]]), { n: 'l1', role: S, part: 'graph' }),
         line(g.bent([[6, 6 + r], [6, 18, g.arcOf(c)], [11, 18]]), { n: 'l2', role: S, part: 'graph' }),
@@ -719,7 +719,7 @@ const SET = {
         line(g.seg(12, 3.5, 12, 7), { n: 'antenna', role: S, part: 'head' }),
         solid(g.circ(12, 3, 1.6), { n: 'tip', role: S, part: 'head' }),
         line(g.span(1, 14, 3 + h, 14) + g.span(21 - h, 14, 23, 14), { n: 'ears', role: S, part: 'head' }),
-        shell(g.box(3, 7, 18, 14, 4.5), { n: 'head', role: P, part: 'head' }),
+        shell(g.box(3, 7, 18, 14, 5.5), { n: 'head', role: P, part: 'head' }),
         line(g.seg(9, 12.5, 9, 15.5) + g.seg(15, 12.5, 15, 15.5), { n: 'eyes', role: D, on: 'head' })
       ];
     },
@@ -812,7 +812,7 @@ const SET = {
       const r = rim(g), k = 3.5 - g.h * 0.5;
       return [
         line(g.seg(6, 12.5, 6, 22 - g.h), { n: 'main', role: S }),
-        line(g.bent([[12, 6], [18, 6, g.arcOf(3)], [18, 18 - r]]), { n: 'req', role: S, part: 'graph' }),
+        line(g.bent([[12, 6], [18, 6, g.arcOf(5)], [18, 18 - r]]), { n: 'req', role: S, part: 'graph' }),
         node(g, 18, 18, 'node'),
         line(g.seg(6 - k, 6 - k, 6 + k, 6 + k) + g.seg(6 + k, 6 - k, 6 - k, 6 + k), { n: 'x', role: P })
       ];

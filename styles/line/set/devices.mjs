@@ -293,7 +293,7 @@ const icons = {
     weights: { [P]: 0.9, [D]: 0.1 },
     draw(g) {
       const { s, h } = g, y0 = 1 + s + counterOf(s) + h;
-      return [shell(g.box(4, 1, 16, 22, 8), { n: 'body', role: P }), line(g.seg(12, y0, 12, y0 + 3.5), { n: 'wheel', role: D, on: 'body' })];
+      return [shell(g.box(4, 1, 16, 22, 6.75), { n: 'body', role: P }), line(g.seg(12, y0, 12, y0 + 2), { n: 'wheel', role: D, on: 'body' })];
     },
     // 滚轮向下滚动两下
     fx: { t: 'keys', on: ['wheel'], y: [1.2, 0, 1.2], ms: 560 }
@@ -581,12 +581,12 @@ const icons = {
     plan: '主体：圆形机头；辅助：镜头（圆环，与相机相同，随字重缩小）和支架（立杆和底座，与显示器相同）',
     weights: { [P]: 0.55, [S]: 0.45 },
     draw(g, ctx) {
-      const { s, h } = g, R = 4 - (s - 2) * 0.5;
+      const { s, h } = g, R = 4.75 - (s - 2) * 0.5;
       return [
         shell(g.ring(12, 10, 9), { n: 'head', role: P }),
         // fill: the ink dot in the middle of the lens stays one stroke across
         line(g.ring(12, 10, ctx?.variant === 'fill' ? Math.max(R, 1.5 * s) : R), { n: 'lens', role: S, on: 'head' }),
-        line(g.seg(12, 19 - h, 12, 23 - h) + g.span(7, 23 - h, 17, 23 - h), { n: 'stand', role: S })
+        line(g.seg(12, 19 - h, 12, 23 - h) + g.span(5, 23 - h, 19, 23 - h), { n: 'stand', role: S })
       ];
     },
     fx: { t: 'keys', on: ['lens'], o: [12, 10], s: [0.55, 1.08], ms: 520 }
@@ -1201,7 +1201,7 @@ const icons = {
     weights: { [P]: 0.75, [D]: 0.25 },
     draw(g) {
       const { h } = g;
-      return [shell(g.box(1, 3, 22, 18, 4.5), { n: 'pad', role: P }), line(g.seg(1 + h, 14, 23 - h, 14), { n: 'bar', role: D, on: 'pad' }), line(g.seg(12, 14, 12, 21 - h), { n: 'split', role: D, on: 'pad' })];
+      return [shell(g.box(1, 3, 22, 18, 5.5), { n: 'pad', role: P }), line(g.seg(1 + h, 15, 23 - h, 15), { n: 'bar', role: D, on: 'pad' }), line(g.seg(12, 15, 12, 21 - h), { n: 'split', role: D, on: 'pad' })];
     },
     // 按下: the pad clicks in
     fx: { t: 'keys', on: 'all', o: [12, 12], s: [0.93], ms: 240 }
@@ -1413,10 +1413,10 @@ const icons = {
     weights: { [P]: 1 },
     draw(g) {
       // the key above, by its outer edge; the others are it turned by quarter turns about the centre
-      const up = [[8, 1], [16, 1], [16, 6.5], [12, 10.5], [8, 6.5]], turn = ([x, y]) => [24 - y, x];
+      const up = [[7, 1], [17, 1], [17, 5.5], [12, 10.5], [7, 5.5]], turn = ([x, y]) => [24 - y, x];
       const keys = [up];
       for (let i = 1; i < 4; i++) keys.push(keys[i - 1].map(turn));
-      return ['up', 'right', 'down', 'left'].map((k, i) => shell(g.polygon(inset(keys[i], g.h), [2.25, 2.25, 0.8, 1, 0.8]), { n: k, role: P }));
+      return ['up', 'right', 'down', 'left'].map((k, i) => shell(g.polygon(inset(keys[i], g.h), [2, 2, 0.8, 1, 0.8]), { n: k, role: P }));
     },
     // The pad is played round: up, right, down and left are pressed in turn, each toward the centre.
     fx: [

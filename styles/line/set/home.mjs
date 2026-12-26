@@ -104,6 +104,19 @@ const seatWithArms = (g, a, b, ya, ys) => {
   return g.polygon([[a, ya], [a + 4, ya], [a + 4, ys], [b - 4, ys], [b - 4, ya], [b, ya], [b, 18], [a, 18]], [top, top, 0, 0, top, top, foot, foot]);
 };
 
+// A factory: a low hall with a tapered chimney at its right end, smoke above it. flip puts the
+// chimney at the left, for a mark in the top right corner (ai.mjs).
+export function factoryParts(g, flip = false) {
+  const { h } = g, x0 = 1 + h, x1 = 23 - h, yb = 23 - h, yr = 11 + h, yc = 6 + h + Math.max(0, g.s - 2) * 0.5;
+  const xw = Math.max(6, 1 + g.s + h + counterOf(g.s)), yw = 18 - Math.max(0, g.s - 2), xs = 22 - Math.max(0, h - 1), X = (x) => n(flip ? 24 - x : x);
+  const hall = [[x0, yb], [x0, yr], [12.2, yr], [13, yc], [18.4, yc], [x1, yb]].map(([x, y]) => [X(x), y]);
+  return [
+    shell(g.polygon(hall, [2.5, 2, 0.3, 1.2, 1.2, 1.5]), { n: 'plant', role: P }),
+    line(g.seg(X(xw), yw, X(xw + 3.5), yw), { n: 'window', role: D, on: 'plant' }),
+    line(`M${X(14.5)} ${n(2.45 + h)}C${X(15.8)} ${n(0.7 + h)} ${X(17.3)} ${n(0.7 + h)} ${X(18.4)} ${n(1.75 + h)}S${X(20.8)} ${n(2.8 + h)} ${X(xs)} ${n(1.3 + h)}`, { n: 'smoke', role: S })
+  ];
+}
+
 const H = {
   building: {
     anchor: 'base',
@@ -142,18 +155,13 @@ const H = {
   },
   factory: {
     anchor: 'base',
-    label: '工厂', key: 'square',
-    plan: '主体：厂房和烟囱（一个闭合形，锯齿屋顶的斜边是厂房需要的）；细节：一排窗（圆点）',
-    weights: { [P]: 0.92, [D]: 0.08 },
-    draw(g) {
-      const { h } = g, x0 = 2 + h, x1 = 22 - h, t = 2 + h, yb = 22 - h, c = 3.5 - h, r = winR(g);
-      return [
-        shell(g.polygon([[x0, yb], [x0, t], [8, t], [8, 12], [15, 8], [15, 12], [x1, 8], [x1, yb]], [c, 1.25, 1.25, 0, 0.8, 0, 0.8, c]), { n: 'plant', role: P }),
-        ...[7.5, 12, 16.5].map((x, i) => solid(g.circ(x, 16.5, r), { n: `w${i}`, role: D, on: 'plant', vc: i }))
-      ];
-    },
-    // 开工：窗依次亮起
-    fx: { t: 'variable', on: ['w0', 'w1', 'w2'], mode: 'cumulative', step: 140 }
+    label: '工厂', key: 'live',
+    ends: 'in',
+    plan: '主体：矮厂房和一根上窄下宽的烟囱（一个闭合形）；辅助：烟囱口的一缕烟；细节：厂房上的一条窗',
+    weights: { [P]: 0.78, [S]: 0.14, [D]: 0.08 },
+    draw: (g) => factoryParts(g),
+    // 开工：烟从烟囱口飘出来
+    fx: { t: 'draw', on: ['smoke'] }
   },
   hospital: {
     anchor: 'base',
@@ -246,8 +254,8 @@ const H = {
       // the arms' outer edges stay on the live area's edges at every weight
       const { h, s } = g, a = 1 + h, b = 23 - h, p = (v) => n(v);
       return [
-        line(g.bent([[p(a + 2), 9], [p(a + 2), 4, g.arcOf(2.5)], [p(b - 2), 4, g.arcOf(2.5)], [p(b - 2), 9]]), { n: 'back', role: S, only: 'outline' }),
-        shell(g.rr(a + 2, 4, b - a - 4, 9, [2.5, 2.5, 0, 0]), { n: 'back', role: S, only: 'fill' }),
+        line(g.bent([[p(a + 2), 9], [p(a + 2), 4, g.arcOf(4)], [p(b - 2), 4, g.arcOf(4)], [p(b - 2), 9]]), { n: 'back', role: S, only: 'outline' }),
+        shell(g.rr(a + 2, 4, b - a - 4, 9, [4, 4, 0, 0]), { n: 'back', role: S, only: 'fill' }),
         line(g.span(a + 2, 18, a + 2, 21) + g.span(b - 2, 18, b - 2, 21), { n: 'legs', role: S }),
         shell(seatWithArms(g, a, b, 9, 13), { n: 'seat', role: P })
       ];
