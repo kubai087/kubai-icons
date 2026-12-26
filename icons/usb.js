@@ -4,7 +4,7 @@ import { solid } from './_devices.js';
 export default defineIcon({
   name: 'usb',
   zh: 'U 盘',
-  category: 'devices',
+  category: 'power',
   tags: ['flash drive', 'thumb drive', 'usb stick', 'storage', '优盘'],
   fit: [1.14, 0, -1.6],
   variants: ['plus', 'check', 'x', 'alert', 'lock', 'sync', 'up', 'down'],

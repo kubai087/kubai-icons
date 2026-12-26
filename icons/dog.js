@@ -8,7 +8,7 @@ const MUZZLE = ellipse(15.5, 17, 5.4, 4.4);
 export default defineIcon({
   name: 'dog',
   zh: '狗',
-  category: 'nature',
+  category: 'animals',
   tags: ['dog', 'puppy', 'pet', 'animal', 'canine', '小狗', '宠物'],
   fit: [1, 0, 0.4],
   variants: ['heart'],

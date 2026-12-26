@@ -4,7 +4,7 @@ import { solid } from './_devices.js';
 export default defineIcon({
   name: 'joystick',
   zh: '摇杆',
-  category: 'devices',
+  category: 'games',
   tags: ['arcade', 'game', 'stick', 'controller', 'retro', '街机'],
   fit: [1.03, 0, -1],
   variants: ['plus', 'check', 'star'],

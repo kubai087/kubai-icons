@@ -8,7 +8,7 @@ const SPOTS = circ(11.6, 11.6, 1.6) + circ(10.8, 17.6, 1.5);
 export default defineIcon({
   name: 'ladybug',
   zh: '瓢虫',
-  category: 'nature',
+  category: 'animals',
   tags: ['ladybug', 'ladybird', 'beetle', 'insect', 'garden', 'lucky', '昆虫'],
   fit: [1.07],
   // A spotted ladybug seen from above; on hover it lifts its wing cases to show the wings beneath.

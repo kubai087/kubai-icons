@@ -8,7 +8,7 @@ const NECK = rr(14.3, -0.4, 2.4, 13, 0.6) + rr(13.2, -3.4, 4.6, 3.8, 1.2);
 export default defineIcon({
   name: 'guitar',
   zh: '吉他',
-  category: 'media',
+  category: 'music',
   tags: ['acoustic', 'instrument', 'music', 'strum', 'band', '乐器'],
   fit: [1.06, 0.8, -0.8],
   // An acoustic guitar leaning to the right; on hover it is strummed and rocks gently on its base.

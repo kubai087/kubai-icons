@@ -7,7 +7,7 @@ const BLADE = 'M18 11.4V17.6H12.4C9.6 17.6 7.4 15 7 12.6Q6.9 11.4 8 11.4Z';
 export default defineIcon({
   name: 'cutting-board',
   zh: '砧板',
-  category: 'home',
+  category: 'kitchen',
   tags: ['chopping board', 'knife', 'chop', 'kitchen', 'prep', 'cooking', '菜板', '切菜'],
   fit: [1, 0, -0.4],
   variants: [],

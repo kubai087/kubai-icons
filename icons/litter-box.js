@@ -15,7 +15,7 @@ const AT = [18.4, 10.4], TILT = 30;
 export default nudge(defineIcon({
   name: 'litter-box',
   zh: '猫砂盆',
-  category: 'home',
+  category: 'animals',
   tags: ['litter tray', 'cat litter', 'litter scoop', 'cat toilet', 'pet', 'cleaning', '猫砂', '猫厕所', '铲屎', '宠物'],
   fit: [1, -0.4, -0.9],
   variants: ['check', 'clock'],

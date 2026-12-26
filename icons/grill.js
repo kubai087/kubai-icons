@@ -15,7 +15,7 @@ const PIVOT = [CX + RD, LY], OPEN = 26;
 export default defineIcon({
   name: 'grill',
   zh: '烧烤炉',
-  category: 'food',
+  category: 'kitchen',
   tags: ['barbecue', 'bbq', 'kettle grill', 'cookout', 'backyard', 'grilling', 'summer', '烧烤', '户外', '烤肉'],
   fit: [1.02, 0, 0.4],
   // A kettle barbecue; on hover its lid is lifted and smoke rises from the bowl.

@@ -10,7 +10,7 @@ const GRAINS = [[[7.4, 4.2], [2.8, 12.6]], [[9, 6], [6, 16]], [[6.4, 6.6], [3.2,
 export default defineIcon({
   name: 'salt-shaker',
   zh: '盐瓶',
-  category: 'food',
+  category: 'kitchen',
   tags: ['salt', 'pepper', 'seasoning', 'condiment', 'spice', 'table', '调味', '胡椒'],
   fit: [1.08, 0, -0.5],
   variants: [],

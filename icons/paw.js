@@ -7,7 +7,7 @@ const TOE = ellipse(0, 0, 2.6, 3.3);
 export default defineIcon({
   name: 'paw',
   zh: '爪印',
-  category: 'nature',
+  category: 'animals',
   tags: ['pet', 'animal', 'dog', 'cat', 'paw print', '宠物'],
   fit: [1, 0, -0.7],
   variants: ['heart'],

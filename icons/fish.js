@@ -6,7 +6,7 @@ const TAIL = rp([[10, 12.5], [3, 6.8], [4.6, 12.5], [3, 18.2]], [0.8, 1.4, 1, 1.
 export default defineIcon({
   name: 'fish',
   zh: '鱼',
-  category: 'nature',
+  category: 'animals',
   tags: ['fish', 'sea', 'ocean', 'aquarium', 'seafood', 'pet', '海鲜'],
   fit: [1.1, 1],
   // A fish with a lighter tail; on hover it swishes its tail and its body sways after it.

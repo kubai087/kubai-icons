@@ -10,7 +10,7 @@ const HEEL = 'M9 16.4C11.8 16.4 14.6 19 14.6 23.8H14C11 23.8 9 21.8 9 18.8Z';
 export default defineIcon({
   name: 'sock',
   zh: '袜子',
-  category: 'commerce',
+  category: 'clothing',
   tags: ['socks', 'clothing', 'apparel', 'laundry', 'foot', 'wear', '短袜', '服饰'],
   fit: [1.06, 0.6, -0.5],
   variants: ['plus', 'check', 'heart'],

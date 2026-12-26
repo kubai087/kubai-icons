@@ -8,7 +8,7 @@ const LAMP = (x) => rr(x - 2.2, 0.4, 4.4, 2.8, 0.9);
 export default defineIcon({
   name: 'stadium',
   zh: '体育场',
-  category: 'travel',
+  category: 'buildings',
   tags: ['arena', 'stadium', 'sports venue', 'match', 'concert', 'event', '球场', '场馆'],
   fit: [1, 0, 0.6],
   variants: ['star', 'clock', 'check'],

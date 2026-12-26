@@ -9,7 +9,7 @@ const STRINGS = [[11.8, 7, 22], [15, 9, 19.4], [18.2, 9, 15.4]];
 export default defineIcon({
   name: 'harp',
   zh: '竖琴',
-  category: 'media',
+  category: 'music',
   tags: ['lyre', 'strings', 'instrument', 'classical', 'pluck', 'music', '弦乐', '乐器'],
   fit: [1.06, 0, -0.6],
   // A concert harp with a curved neck and three strings; on hover the strings are plucked and shimmer to rest.

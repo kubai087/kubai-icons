@@ -4,7 +4,7 @@ import { back, front } from './_commerce-charts.js';
 export default defineIcon({
   name: 'landmark',
   zh: '银行',
-  category: 'commerce',
+  category: 'buildings',
   tags: ['bank', 'building', 'finance', 'government', 'museum', 'institution', '机构'],
   fit: [1, 0, -0.5],
   variants: ['plus', 'check', 'x', 'search', 'lock', 'cog'],

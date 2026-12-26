@@ -6,7 +6,7 @@ const bud = (cx) => circCW(cx, 9, 3.6) + rr(cx - 1.5, 9, 3, 9, 1.5);
 export default defineIcon({
   name: 'earbuds',
   zh: '无线耳机',
-  category: 'devices',
+  category: 'music',
   tags: ['airpods', 'earphones', 'wireless', 'headphones', 'audio', '耳机'],
   fit: [1.11, 0, -2.5],
   variants: ['plus', 'check', 'x', 'bolt'],

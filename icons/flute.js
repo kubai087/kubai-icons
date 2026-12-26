@@ -8,7 +8,7 @@ const KEYS = [13.2, 18, 22.8, 27];
 export default defineIcon({
   name: 'flute',
   zh: '长笛',
-  category: 'media',
+  category: 'music',
   tags: ['woodwind', 'recorder', 'piccolo', 'instrument', 'orchestra', 'music', '笛子', '乐器'],
   fit: [0.99],
   // A flute held on a slant, with a lighter head joint and a row of keys; on hover it sways as the keys press in turn.

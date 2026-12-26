@@ -13,7 +13,7 @@ const SCREEN = rr(9.6, 3.2, 11.8, 9, CR);
 export default defineIcon({
   name: 'game-console',
   zh: '游戏机',
-  category: 'devices',
+  category: 'games',
   tags: ['handheld', 'game console', 'portable game', 'gaming', 'play', '掌机'],
   fit: [1.02],
   variants: ['plus', 'check', 'star', 'down'],

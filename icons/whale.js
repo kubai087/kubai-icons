@@ -6,7 +6,7 @@ const BODY = 'M27 14.6C27 19.4 23.2 22.2 17.6 22.2H12.6C8.8 22.2 6.8 19.8 6.2 16
 export default defineIcon({
   name: 'whale',
   zh: '鲸鱼',
-  category: 'nature',
+  category: 'animals',
   tags: ['whale', 'ocean', 'sea', 'marine', 'animal', 'container', '海洋'],
   fit: [1.03, 0.4, -1.4],
   // A whale with a lighter belly; on hover it spouts water higher and sways in the swell.

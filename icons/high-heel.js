@@ -7,7 +7,7 @@ const HEEL = rp([[5.6, 11.8], [10, 12.8], [8.6, 24], [6, 24]], [0.4, 0.4, 0.8, 0
 export default defineIcon({
   name: 'high-heel',
   zh: '高跟鞋',
-  category: 'commerce',
+  category: 'clothing',
   tags: ['heels', 'stiletto', 'shoe', 'pump', 'fashion', 'footwear', '女鞋', '鞋子'],
   fit: [1.09, 1.1, -0.7],
   variants: ['plus', 'check', 'heart'],

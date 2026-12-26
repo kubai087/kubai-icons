@@ -4,7 +4,7 @@ import { back, front, atAll } from './_commerce-charts.js';
 export default defineIcon({
   name: 'handbag',
   zh: '手提包',
-  category: 'commerce',
+  category: 'clothing',
   tags: ['purse', 'bag', 'fashion', 'accessories', '女包'],
   fit: [1.13, 0, -1.8],
   variants: ['plus', 'check', 'heart', 'star'],

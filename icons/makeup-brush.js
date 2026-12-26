@@ -12,7 +12,7 @@ const DOTS = [[25.6, 3.6], [27.2, 7.6], [24.6, 10.6]];
 export default defineIcon({
   name: 'makeup-brush',
   zh: '化妆刷',
-  category: 'commerce',
+  category: 'clothing',
   tags: ['makeup', 'brush', 'blush', 'powder', 'cosmetics', 'beauty', 'foundation', '化妆', '美妆', '腮红刷', '粉刷'],
   fit: [1.07, 0, 0.5],
   variants: ['plus', 'check', 'heart'],

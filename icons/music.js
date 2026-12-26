@@ -15,7 +15,7 @@ const NOTE = STEMS + head(...L) + head(...Rt);
 export default defineIcon({
   name: 'music',
   zh: '音乐',
-  category: 'media',
+  category: 'music',
   tags: ['note', 'song', 'audio', 'melody'],
   fit: [1.15, -1.1],
   variants: ['plus', 'heart', 'star', 'sparkle'],

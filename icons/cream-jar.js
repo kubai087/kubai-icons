@@ -10,7 +10,7 @@ const SPARKLE = star(3.4, 1.1, 4);
 export default defineIcon({
   name: 'cream-jar',
   zh: '面霜',
-  category: 'commerce',
+  category: 'clothing',
   tags: ['face cream', 'moisturizer', 'skincare', 'lotion', 'jar', 'beauty', 'cosmetics', 'spa', '护肤', '乳霜', '润肤'],
   fit: [1.11],
   variants: ['plus', 'check', 'heart'],

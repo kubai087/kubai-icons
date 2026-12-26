@@ -9,7 +9,7 @@ const NAMES = ['x', 'b', 'h', 'c', 'f'];
 export default defineIcon({
   name: 'chess-king',
   zh: '国王',
-  category: 'sports',
+  category: 'games',
   tags: ['chess', 'king', 'game', 'strategy', 'board game', 'checkmate', '国际象棋', '棋子'],
   fit: [1.1],
   // A chess king; on hover it is lifted, moved a square and set down.

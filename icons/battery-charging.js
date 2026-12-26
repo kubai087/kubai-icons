@@ -3,7 +3,7 @@ import { defineIcon, KR, OL, DEEP, R, rp, rr, at } from '../packages/core/src/ki
 export default defineIcon({
   name: 'battery-charging',
   zh: '电池',
-  category: 'devices',
+  category: 'power',
   tags: ['battery', 'charge', 'power', 'energy'],
   fit: [1.06],
   variants: ['alert'],

@@ -7,7 +7,7 @@ const C = [15.5, 10.4], RING = 6.2, LEN = 2 * Math.PI * RING;
 export default defineIcon({
   name: 'wireless-charger',
   zh: '无线充电器',
-  category: 'devices',
+  category: 'power',
   tags: ['magsafe', 'charging pad', 'qi', 'magnetic charger', 'charge', '无线充电', '磁吸充电'],
   fit: [1.09, 0, 0.4],
   variants: ['check', 'x', 'alert'],

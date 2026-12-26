@@ -12,7 +12,7 @@ const ON = -2.8;
 export default defineIcon({
   name: 'hair-clipper',
   zh: '理发推子',
-  category: 'home',
+  category: 'clothing',
   tags: ['clipper', 'trimmer', 'hair trimmer', 'barber', 'haircut', 'shaver', 'grooming', 'salon', '电推子', '剃头', '理发', '推剪'],
   fit: [1.1],
   variants: ['check', 'plus'],

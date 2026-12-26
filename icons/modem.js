@@ -8,7 +8,7 @@ const UP = arrow(11.6, 9, 11.6, 1.8, 3.2, 2.7), DOWN = arrow(19.4, 1.8, 19.4, 9,
 export default defineIcon({
   name: 'modem',
   zh: '调制解调器',
-  category: 'devices',
+  category: 'power',
   tags: ['dial-up', 'broadband', 'internet', 'network', 'dsl', 'cable modem', '猫', '光猫'],
   fit: [1.05],
   variants: ['check', 'x', 'alert'],
