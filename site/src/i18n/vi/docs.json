@@ -1,6 +1,6 @@
 {
  "\"hover\"": "\"hover\"",
- "1,463 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)": "1.463 biểu tượng nét, 822 hai màu và 1.002 nhiều lớp (3.168 nếu tính cả bản có huy hiệu và gạch chéo)",
+ "1,628 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)": "1.628 biểu tượng nét, 822 hai màu và 1.002 nhiều lớp (3.168 nếu tính cả bản có huy hiệu và gạch chéo)",
  "1.5, which is what Hugeicons draws at by default. Kubai line icons default to 2; set `strokeWidth={1.5}` once on each icon, or wrap the icons you use in your own component.": "Mức 1,5 — đây là độ dày mặc định của Hugeicons. Biểu tượng nét của Kubai mặc định là 2; hãy đặt `strokeWidth={1.5}` trên từng biểu tượng, hoặc bọc các biểu tượng bạn dùng vào một component riêng.",
  "24 grid at the default size, with optical sizes from 20 to 48": "Lưới 24 ở kích thước mặc định, kèm kích thước quang học từ 20 đến 48",
  "24 grid, rounded strokes, 1.5 wide by default and adjustable": "Lưới 24, nét bo tròn, mặc định dày 1,5 và tùy chỉnh được",

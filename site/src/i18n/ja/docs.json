@@ -1,6 +1,6 @@
 {
  "\"hover\"": "\"hover\"",
- "1,463 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)": "線 1,463 個、2 色 822 個、レイヤー 1,002 個（バッジ付き・斜線付きを含めて 3,168 個）",
+ "1,628 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)": "線 1,628 個、2 色 822 個、レイヤー 1,002 個（バッジ付き・斜線付きを含めて 3,168 個）",
  "1.5, which is what Hugeicons draws at by default. Kubai line icons default to 2; set `strokeWidth={1.5}` once on each icon, or wrap the icons you use in your own component.": "Hugeicons のデフォルトの太さである 1.5 です。Kubai の線アイコンのデフォルトは 2 なので、各アイコンに `strokeWidth={1.5}` を指定するか、よく使うアイコンを自作コンポーネントでラップしてください。",
  "24 grid at the default size, with optical sizes from 20 to 48": "標準サイズで 24 グリッド (オプティカルサイズは 20〜48)",
  "24 grid, rounded strokes, 1.5 wide by default and adjustable": "24 グリッド、丸みのあるストローク、デフォルトの太さ 1.5 (調整可能)",

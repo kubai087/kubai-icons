@@ -1,6 +1,6 @@
 {
  "\"hover\"": "\"hover\"",
- "1,463 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)": "⁦1,463⁩ خطية، و822 ثنائية اللون، و⁦1,002⁩ متعددة الطبقات (⁦3,168⁩ شاملة النسخ ذات الشارة والمشطوبة)",
+ "1,628 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)": "⁦1,628⁩ خطية، و822 ثنائية اللون، و⁦1,002⁩ متعددة الطبقات (⁦3,168⁩ شاملة النسخ ذات الشارة والمشطوبة)",
  "1.5, which is what Hugeicons draws at by default. Kubai line icons default to 2; set `strokeWidth={1.5}` once on each icon, or wrap the icons you use in your own component.": "القيمة 1.5، وهي السماكة الافتراضية في Hugeicons. أما أيقونات Kubai الخطية فقيمتها الافتراضية 2؛ اضبط `strokeWidth={1.5}` على كل أيقونة، أو غلّف الأيقونات التي تستخدمها في مكوّن خاص بك.",
  "24 grid at the default size, with optical sizes from 20 to 48": "شبكة 24 عند الحجم الافتراضي، مع أحجام بصرية من 20 إلى 48",
  "24 grid, rounded strokes, 1.5 wide by default and adjustable": "شبكة 24، خطوط مستديرة، بسماكة افتراضية 1.5 وقابلة للتعديل",
