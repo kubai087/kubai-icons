@@ -249,6 +249,8 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
       if ((e.key === "/" || (e.key === "k" && (e.metaKey || e.ctrlKey))) && document.activeElement?.tagName !== "INPUT") {
         e.preventDefault();
         input.current?.focus();
+        // The shortcut puts the caret in the field as a click would, so the field's edge stays plain too.
+        document.documentElement.setAttribute("data-pointer", "");
       }
     };
     window.addEventListener("keydown", onKey);

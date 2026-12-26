@@ -289,24 +289,23 @@
   --focus: color-mix(in oklab, var(--foreground) 55%, var(--background));
 }
 
-/* After a click or tap, a modifier key on its own doesn't bring the ring up (see PointerMode).
-   Text fields keep theirs, as a clicked field still needs to show where typing goes. Outside any
-   layer, so it also covers the focus utilities below. */
+/* No ring after a click or tap (see PointerMode). Text fields are left out here only to keep their
+   clear outline below. Outside any layer, so it also covers the focus utilities below. */
 [data-pointer] :focus-visible:not(input, textarea, select, [contenteditable]),
 [data-pointer] .focus-area:focus-visible::after,
-[data-pointer] .focus-area:has(:focus-visible:not(input, textarea, select, [contenteditable]))::after {
+[data-pointer] .focus-area:has(:focus-visible)::after {
   outline: none;
 }
 
-/* A focused text field darkens its own edge. A second line inside the edge would come out thicker round the
-   bends: a browser takes only the line's width off the radius, too little for a squircle. The clear outline
-   shows in Windows high contrast. */
+/* A text field reached with Tab darkens its own edge; in a clicked one the caret alone shows where typing
+   goes. A second line inside the edge would come out thicker round the bends: a browser takes only the
+   line's width off the radius, too little for a squircle. The clear outline shows in Windows high contrast. */
 :is(input, textarea, select):focus-visible {
   outline: 2px solid transparent;
   outline-offset: -2px;
 }
-:is(input, textarea, select):focus-visible:not([aria-invalid="true"]),
-.field:has(> input:focus-visible) {
+:root:not([data-pointer]) :is(input, textarea, select):focus-visible:not([aria-invalid="true"]),
+:root:not([data-pointer]) .field:has(> input:focus-visible) {
   border-color: var(--focus);
 }
 
