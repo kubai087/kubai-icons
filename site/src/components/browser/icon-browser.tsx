@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { startTransition, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { preload, preloadModule } from "react-dom";
-import { ArrowLeftIcon, CopyIcon, RulerIcon, SearchIcon, SketchSearchIcon, StrokeWidthIcon } from "@/components/kit/ui-icons";
+import { CopyIcon, PageNewTabIcon, RulerIcon, SearchIcon, SketchSearchIcon, StrokeWidthIcon } from "@/components/kit/ui-icons";
 import { Search } from "kubai-icons-react";
 import { Search as SearchDuo } from "kubai-icons-react/duotone";
 import { copyText } from "@/components/copy-button";
@@ -16,6 +16,7 @@ import { LineVariantSample } from "@/components/kit/line-variant-sample";
 import { warmIcon } from "@/components/kit/icon-image";
 import { Swatches } from "@/components/kit/swatches";
 import { Glide } from "@/components/kit/glide";
+import { useScrollColumn } from "@/components/kit/scroll-row";
 import { navItem, tile as tileStyle } from "@/components/kit/styles";
 import { BottomNav } from "@/components/kit/bottom-nav";
 import { useCollection } from "@/lib/collection";
@@ -144,6 +145,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   const query = useDeferredValue(q);
   const input = useRef<HTMLInputElement>(null);
   const bar = useRef<HTMLDivElement>(null);
+  const side = useScrollColumn<HTMLElement>("me-2");
 
   const [failed, setFailed] = useState(false);
   // What the address asks for shows from the first paint, while the icons are still loading.
@@ -376,6 +378,8 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
           </button>
         )}
         <SetsEntry style={styleKey} sets={styleSets} current={openSet?.id ?? ""} open={setsOpen} onToggle={() => setSetsOpen((v) => !v)} onPick={(e, id) => filterTo(e, SET + id)} rowClassName={big} />
+        {/* The phone's sheet is titled Categories itself where there are no icon sets above them. */}
+        {(!sheet || styleSets.length > 0) && <p className="px-2.5 pt-2 pb-1 text-control font-semibold text-foreground">{tr("Categories", "分类")}</p>}
         {styleCats.map((c) => (
           <a key={c.id} href={asset(loc(`/icons/category/${c.id}/`))} aria-current={cat === c.id} onClick={(e) => filterTo(e, c.id)} className={cn(navItem({ active: cat === c.id }), big)}>
             <span className="truncate">{tr(c.en, c.zh ?? c.en)}</span>
@@ -412,9 +416,12 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
     <>
     <div className="grid gap-8 lg:grid-cols-[220px_1fr]">
       <aside className="hidden lg:block">
-        <nav data-scrollbar className="isolate sticky top-[calc(var(--header)+var(--stick))] -me-2 max-h-[calc(100dvh-var(--header)-2*var(--stick))] space-y-0.5 overflow-y-auto pe-2 pb-6 [mask-image:linear-gradient(to_bottom,black_calc(100%-1.5rem),transparent)]">
-          {categoryList()}
-        </nav>
+        <div className="sticky top-[calc(var(--header)+var(--stick))] -me-2">
+          <nav ref={side.ref} style={side.style} data-scrollbar className="relative isolate max-h-[calc(100dvh-var(--header)-2*var(--stick))] space-y-0.5 overflow-y-auto pe-2">
+            {categoryList()}
+          </nav>
+          {side.arrows}
+        </div>
       </aside>
       <div className="min-w-0 space-y-5 lg:space-y-3">
         {/* The opaque band reaches up to the header, so tiles scrolling past never show
@@ -554,15 +561,13 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
         </div>
         <div className="min-h-dvh" aria-busy={!index && !failed}>
           {openSet && (
-            // The set on show, with the way back to every icon and a link to the set's own page.
+            // The set on show, with a link that opens its own page in a new tab.
             <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-              <Button variant="outline" size="sm" onClick={() => pickCat("")}>
-                <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180" />{locale === "zh" ? "全部图标" : "All icons"}
-              </Button>
               <h2 className="min-w-0 truncate font-heading text-subheading font-semibold">{openSet.title}</h2>
               <span className="text-control text-muted-foreground">{locale === "zh" ? `${openSet.icons.length} 个图标` : `${openSet.icons.length} icons`}</span>
-              <a href={asset(loc(setPath(styleKey, openSet.id)))} className="text-control text-muted-foreground underline-offset-4 hover:text-foreground hover:underline sm:ms-auto">
-                {locale === "zh" ? "合集介绍和代码" : "About this set & its code"}
+              <a href={asset(loc(setPath(styleKey, openSet.id)))} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "ghost", size: "sm", className: "max-sm:-ms-2.5 sm:-me-2.5 sm:ms-auto font-normal text-muted-foreground" })}>
+                <PageNewTabIcon data-icon="inline-start" />{locale === "zh" ? "打开合集页" : "Open set page"}
+                <span className="sr-only">{locale === "zh" ? "（在新标签页打开）" : " (opens in a new tab)"}</span>
               </a>
             </div>
           )}
@@ -614,7 +619,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
       {/* Phones choose the category from a bar at the bottom, with Select beside it. */}
       <BottomNav
         className="lg:hidden"
-        title={tr("Categories", "分类")}
+        title={styleSets.length ? tr("Icons", "图标") : tr("Categories", "分类")}
         raised={saved > 0}
         label={<>{catName}{index ? <span className="ms-1.5 font-normal text-muted-foreground tabular-nums">{shown.length}</span> : failed ? null : <span aria-hidden className="skeleton-in ms-1.5 inline-block h-2.5 w-[4ch] rounded-sm bg-skeleton" />}</>}
         trailing={!duo && <>

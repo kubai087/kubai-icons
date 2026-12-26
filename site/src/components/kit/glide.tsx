@@ -4,11 +4,12 @@ import { cn } from "@/lib/utils";
 
 /** Centres an item that lies outside its scrolling parent, or under its scroll padding, leaving the page where it is. */
 function reveal(box: HTMLElement, item: HTMLElement, smooth: boolean) {
-  const pad = parseFloat(getComputedStyle(box).scrollPaddingLeft) || 0;
+  const css = getComputedStyle(box);
+  const padX = parseFloat(css.scrollPaddingLeft) || 0, padY = parseFloat(css.scrollPaddingTop) || 0;
   const centred = (at: number, size: number, scroll: number, view: number, edge = 0) =>
     at < scroll + edge || at + size > scroll + view - edge ? at - (view - size) / 2 : scroll;
-  const left = centred(item.offsetLeft, item.offsetWidth, box.scrollLeft, box.clientWidth, pad);
-  const top = centred(item.offsetTop, item.offsetHeight, box.scrollTop, box.clientHeight);
+  const left = centred(item.offsetLeft, item.offsetWidth, box.scrollLeft, box.clientWidth, padX);
+  const top = centred(item.offsetTop, item.offsetHeight, box.scrollTop, box.clientHeight, padY);
   if (left === box.scrollLeft && top === box.scrollTop) return;
   box.scrollTo({ left, top, behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant" });
 }
