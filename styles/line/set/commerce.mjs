@@ -141,16 +141,16 @@ function seal(g, Ro = 11.55, Ri = 9) {
 }
 
 // The letters A and D of ad, centre lines, in the box of hd's letters H and D (media.mjs): the A
-// as wide as the H, its crossbar low so the counter stays open, the D as hd's. In the fill they
+// a little wider than the H, its crossbar low so the counter stays open, the D as hd's. In the fill they
 // are knock-outs sized as hd's (the A a little wider below the heaviest weights), the A one solid
 // shape with a straight notch between its legs: a counter above the crossbar would leave a
 // scrap of ink between two knock-outs.
 function adLetters(g, fill) {
   const { s, h } = g, e = Math.max(0, s - 2);
   if (!fill) {
-    const t = 8.5 + e, b = 24 - t, rx = 3 - e, yc = Math.floor(b - Math.max(2, s));
-    const at = (y) => 2 * ((y - t) / (b - t));
-    return `M7 ${n(b)}L9 ${n(t)}L11 ${n(b)}M${n(9 - at(yc))} ${n(yc)}H${n(9 + at(yc))}` + `M14 ${n(t)}H14.5A${n(rx)} ${n(12 - t)} 0 0 1 14.5 ${n(b)}H14Z`;
+    const t = 8 + e, b = 24 - t, rx = 3.5 - e, yc = Math.floor(b - Math.max(2, s)), w = 2.5 - e * 0.5, m = 8.5 + e * 0.5;
+    const at = (y) => w * ((y - t) / (b - t));
+    return `M${n(m - w)} ${n(b)}L${n(m)} ${n(t)}L${n(m + w)} ${n(b)}M${n(m - at(yc))} ${n(yc)}H${n(m + at(yc))}` + `M14 ${n(t)}H14.5A${n(rx)} ${n(12 - t)} 0 0 1 14.5 ${n(b)}H14Z`;
   }
   const c = Math.max(2, 0.75 * s + 0.1), gap = 0.75 * s + 0.1, Hh = 7, rx = s > 2 ? 2.5 : 3, rc = 0.8 * s;
   const ca = c + Math.max(0, 1 - 2 * e), wA = ca + 2 * s, wD = s + rc + rx, x0 = 12 - (wA + gap + wD) / 2;
@@ -584,13 +584,13 @@ const COMMERCE = {
   landmark: {
     anchor: 'base',
     label: '银行', key: 'square',
-    plan: '主体：三角山花和底座；辅助：四根柱子。四根柱子墨量略多于山花和底座，但层级靠后',
-    weights: { [P]: 0.47, [S]: 0.53 },
+    plan: '主体：三角山花和底座，与方块参考线同宽；辅助：四根柱子，上下与山花、底座隔开，柱间留 2',
+    weights: { [P]: 0.64, [S]: 0.36 },
     draw(g) {
-      const { h } = g, yr = 9, yb = 22 - h;
+      const { h } = g, yr = 8, yb = 22 - h, y0 = yr + 2 * h + g.clear, y1 = yb - 2 * h - g.clear;
       return [
-        shell(g.polygon([[2.5 + h, yr], [12, 2 + h * 0.6], [21.5 - h, yr]], [0.9, 1.6, 0.9]), { n: 'roof', role: P }),
-        ...[6, 10, 14, 18].map((x, i) => line(g.seg(x, yb, x, yr), { n: `c${i}`, role: S })),
+        shell(g.polygon([[h, yr], [12, 2 + h * 0.6], [24 - h, yr]], [0.6, 1.6, 0.6]), { n: 'roof', role: P }),
+        ...[6, 10, 14, 18].map((x, i) => line(g.seg(x, y1, x, y0), { n: `c${i}`, role: S })),
         line(g.span(2, yb, 22, yb), { n: 'base', role: P })
       ];
     },

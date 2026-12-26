@@ -294,7 +294,7 @@ const H = {
     weights: { [P]: 0.78, [S]: 0.22 },
     draw(g) {
       const { h } = g, at = (r, a) => [12 + r * Math.cos((a * Math.PI) / 180), 12 + r * Math.sin((a * Math.PI) / 180)];
-      const blades = [0, 1, 2, 3].map((i) => lensBy(at(3.1, i * 90 - 128), at(11 - h - 0.2, i * 90 - 90), 2)).join('');
+      const blades = [0, 1, 2, 3].map((i) => lensBy(at(3.1, i * 90 - 128), at(11 - h - 0.2, i * 90 - 90), 2.6)).join('');
       return [shell(blades, { n: 'blades', role: P }), shell(g.ring(12, 12, 3.65), { n: 'hub', role: S })];
     },
     // 转起来：转过四分之一圈正好回到原样
@@ -464,8 +464,8 @@ const H = {
   garage: {
     anchor: 'base',
     label: '车库', key: 'square',
-    plan: '主体：车库外形（与首页同样带屋檐的坡屋顶，墙更宽）；辅助：宽的车库门（三条边，下面敞开）；细节：门上的两道横条',
-    weights: { [P]: 0.56, [S]: 0.2, [D]: 0.24 },
+    plan: '主体：车库外形（与首页同样带屋檐的坡屋顶，墙更宽）；辅助：宽的车库门（三条边，下面敞开）；细节：门上的一道横条，上下各留 2（两道时只剩 1，门会糊成一块）',
+    weights: { [P]: 0.6, [S]: 0.24, [D]: 0.16 },
     draw(g) {
       const { h } = g, top = 1 + h, ex = 23 - h, ey = top + (ex - 12) * 0.8, wl = 2 + h, wr = 22 - h, yb = 22 - h, c = 3.5 - h;
       // filled, at the heaviest weights the door's hole narrows so a stroke of wall stays by it
@@ -474,7 +474,7 @@ const H = {
         shell(g.polygon([[12, top], [ex, ey], [wr, ey], [wr, yb], [wl, yb], [wl, ey], [24 - ex, ey]], [1.6, 0.8, 0, c, c, 0, 0.8]), { n: 'house', role: P }),
         line(`M6 ${n(yb)}V13H18V${n(yb)}`, { n: 'door', role: S, on: 'house', only: 'outline' }),
         solid(`M${n(5 + d)} 22V12H${n(19 - d)}V22Z`, { n: 'door', role: S, on: 'house', only: 'fill' }),
-        line(g.seg(6, 16, 18, 16) + g.seg(6, 19, 18, 19), { n: 'slats', role: D, on: 'door' })
+        line(g.seg(6, 17, 18, 17), { n: 'slats', role: D, on: 'door' })
       ];
     },
     // 开车库: the doorway stays; the door's slats roll up to its top and come down again
@@ -1063,23 +1063,23 @@ function houseShape(g, { x0 = 5, x1 = 19, top = 2, yb = 21, slope = 1, ex = 22, 
 }
 const MORE = {
   'brush-cleaning': {
-    anchor: 'base',
-    label: '清洁刷', key: 'square',
+    label: '清洁刷', key: 'portrait', fit: 'y',
+    ends: 'out',
     light: [], // one object (GUIDE.md §4.2)
-    plan: '主体：刷座（横放的圆角矩形）和竖直的手柄（一个物体）；辅助：下面的四束刷毛（竖线，中间两束长）',
-    weights: { [P]: 0.58, [S]: 0.42 },
-    draw(g) {
-      // the bristles hang from the block's lower centre line
-      const { h } = g, y = 14 - h;
+    plan: '主体：竖直的宽刷子（一个轮廓：上面的短柄，下面方形的刷头，与刷子同形，不斜放）；细节：刷座与刷毛之间的一道横线、刷毛末端的两道短线',
+    allow: { optical: '刷头比短柄宽，分量在下，按外框定位' },
+    weights: { [P]: 0.7, [D]: 0.3 },
+    draw(g, ctx) {
+      // fill: the short lines are cut right through the lower edge
+      const { h } = g, end = 23 - h + (ctx?.variant === 'fill' ? g.s : 0), x0 = 3 + h, x1 = 21 - h, a = 8 + h, b = 16 - h, y0 = 1 + h, y1 = 23 - h, sh = 9, band = 14;
       return [
-        line(g.seg(12, 2 + h, 12, 9), { n: 'handle', role: P }),
-        ...[[6, 20], [10, 22 - h], [14, 22 - h], [18, 20]].map(([x, yb], i) => line(g.seg(x, y, x, yb), { n: `b${i}`, role: S, part: 'bristles' })),
-        shell(g.box(2, 9, 20, 5, 2), { n: 'block', role: P })
+        shell(g.polygon([[a, y0], [b, y0], [b, sh], [x1, sh], [x1, y1], [x0, y1], [x0, sh], [a, sh]], [1.75, 1.75, 0, 1.75, 1.75, 1.75, 1.75, 0]), { n: 'body', role: P }),
+        line(g.seg(x0, band, x1, band), { n: 'band', role: D, on: 'body' }),
+        line(g.seg(9, end, 9, y1 - 3) + g.seg(15, end, 15, y1 - 3), { n: 'bristles', role: D, on: 'body' })
       ];
     },
-    // Scrubbing: the brush works side to side, its bristles dragging behind; each bristle swings
-    // about its own top, so its end stays on the block.
-    fx: [{ t: 'keys', on: 'all', x: [1.3, -1.3, 0], ms: 640 }, ...[6, 10, 14, 18].map((x, i) => ({ t: 'keys', on: [`b${i}`], o: [x, 13], r: [5, -5, 0], ms: 640 }))]
+    // Scrubbing: the brush works side to side, leaning over as it goes
+    fx: { t: 'keys', on: 'all', o: [12, 3], x: [1.2, -1.2, 0], r: [5, -5, 0], ms: 640 }
   },
   'broom-sparkles': {
     label: '智能清理',

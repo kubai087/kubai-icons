@@ -147,7 +147,7 @@ const TIME = {
     plan: '主体：圆形表盘；辅助：上下两段表带（与智能手表相同）；细节：分针和时针（与时钟相同）',
     weights: { [P]: 0.55, [S]: 0.37, [D]: 0.08 },
     draw(g) {
-      const { h } = g, R = 8.25, dy = Math.sqrt((R - h) ** 2 - 16);
+      const { h } = g, R = 7.5, dy = Math.sqrt((R - h) ** 2 - 16);
       return [
         line(strap(g, 12 - dy, true), { n: 'top', role: S }),
         line(strap(g, 12 + dy, false), { n: 'bottom', role: S }),
@@ -435,7 +435,7 @@ export default tidied({
     weights: { [P]: 0.66, [S]: 0.34 },
     draw(g, ctx) {
       // the row keeps the counter from the front calendar's sides
-      const { s } = g, c = 3.5, fill = ctx?.variant === 'fill', e = fill ? Math.min(c, 6 - gapOf(s)) : c, band = 12 - (s - 2) * 0.3, y = 17 - Math.max(0, s - 2);
+      const { s } = g, c = 3.5, fill = ctx?.variant === 'fill', e = fill ? Math.min(c, 6 - gapOf(s)) : c, band = 13 - (s - 2) * 0.3, y = 17;
       const x0 = 8 + s + counterOf(s) + g.h, x1 = 22 - s - counterOf(s) - g.h;
       return [
         shell(g.box(2, 2, 14, 14, [c, e, c, e]), { n: 'back', role: S }),

@@ -21,31 +21,19 @@ export function fillet(A, Q, B, R) {
   return { p0, p1, arc: `A${n(R)} ${n(R)} 0 0 ${sweep} ${n(p1[0])} ${n(p1[1])}` };
 }
 
-// The line tangent to two circles (centre lines, clockwise outline), both circles on its inner
-// side: [point on the first, point on the second]. A radius of 0 is a point.
-export function tangent(C1, r1, C2, r2) {
-  const D = [C2[0] - C1[0], C2[1] - C1[1]], L = Math.hypot(...D), u = [D[0] / L, D[1] / L], th = Math.acos((r1 - r2) / L);
-  for (const s of [1, -1]) {
-    const c = Math.cos(s * th), sn = Math.sin(s * th), nv = [u[0] * c - u[1] * sn, u[0] * sn + u[1] * c];
-    if (-nv[1] * D[0] + nv[0] * D[1] > 0) return [[C1[0] + r1 * nv[0], C1[1] + r1 * nv[1]], [C2[0] + r2 * nv[0], C2[1] + r2 * nv[1]]];
-  }
-}
-
-// The lower left of a hand seen from the back (people hand, interface hand-grab and others): the
-// palm's round heel (circle C, radius R, entered at its lowest point) runs on a tangent into the
-// thumb (tip circle T, radius rt), and the thumb's upper edge into the first finger at J, which
-// goes up from there, with a small fillet. Returns the path from the heel's lowest point and the
-// point the outline starts at on the finger.
-export function heelThumb(C, R, T, rt, J, f = 0.75) {
-  const p = (q) => `${n(q[0])} ${n(q[1])}`;
-  const [h1, t1] = tangent(C, R, T, rt), [t2] = tangent(T, rt, J, 0);
-  const up = fillet(t2, J, [J[0], J[1] - 10], f);
-  // the tip arc turns clockwise from t1 to t2; past half a turn it needs the large-arc flag
-  const ang = (q) => Math.atan2(q[1] - T[1], q[0] - T[0]), turn = (ang(t2) - ang(t1) + 4 * Math.PI) % (2 * Math.PI);
-  return {
-    start: up.p1,
-    d: `A${n(R)} ${n(R)} 0 0 1 ${p(h1)}L${p(t1)}A${n(rt)} ${n(rt)} 0 ${turn > Math.PI ? 1 : 0} 1 ${p(t2)}L${p(up.p0)}${up.arc}`
-  };
+// The palm and thumb of a hand whose first finger has its left side at x and whose last finger ends
+// at `from` ([x, y], its right side): the palm has a level base on the bottom margin and
+// rounded-square corners, which take their shape from the style; a thumb as wide as a finger (tip
+// circle of radius 2, its centre at height ty) leans out at LEAN to the left margin, and a small web
+// joins it to the finger. The hand's outline starts at `start` on the finger; `d` closes it from
+// `from`.
+const LEAN = (56 * Math.PI) / 180;
+export function thumbPalm(g, x, from, ty) {
+  const rt = 2, b = 23 - g.h, tx = 1 + g.h + rt, c = Math.cos(LEAN), s = Math.sin(LEAN);
+  const top = [tx + rt * s, ty - rt * c], low = [tx - rt * s, ty + rt * c], J = [x, top[1] + ((x - top[0]) * s) / c];
+  const web = fillet(top, J, [x, J[1] - 10], 0.75), p = (q) => `${n(q[0])} ${n(q[1])}`;
+  const palm = g.bent([from, [from[0], b, 4.25], [low[0] + ((b - low[1]) * c) / s, b, 5.5], low]).replace(/^M[^A-Za-z]*/, '');
+  return { start: web.p1, d: `${palm}A${rt} ${rt} 0 0 1 ${p(top)}L${p(web.p0)}${web.arc}` };
 }
 
 // Open rounded "U" by centre line: down the left, along the bottom, up the right.

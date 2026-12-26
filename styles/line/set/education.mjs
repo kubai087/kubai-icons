@@ -354,7 +354,7 @@ Object.assign(SET, {
     weights: { [P]: 0.78, [D]: 0.22 },
     draw(g, ctx) {
       const k = 1 - 0.3 * Math.max(0, g.s - 2), P0 = ([x, y]) => [12 + (x - 12) * k, 10 + (y - 10) * k];
-      const L = [9.25, 13.5], T = [12, 6.5], R = [14.75, 13.5], t = 2.5 / 7, a = [L[0] + (T[0] - L[0]) * t, L[1] + (T[1] - L[1]) * t], c = [R[0] + (T[0] - R[0]) * t, a[1]];
+      const L = [8.75, 13.5], T = [12, 6.5], R = [15.25, 13.5], t = 2.5 / 7, a = [L[0] + (T[0] - L[0]) * t, L[1] + (T[1] - L[1]) * t], c = [R[0] + (T[0] - R[0]) * t, a[1]];
       return [cover(g), { ...pages(g, ctx), role: P }, line(g.pl([L, T, R].map(P0)), { n: 'letter', role: D, on: 'cover', part: 'A' }), line(g.seg(...P0(a), ...P0(c)), { n: 'bar', role: D, on: 'cover', part: 'A' })];
     },
     // 查字典: the letter is written on the cover, its legs and then its bar
