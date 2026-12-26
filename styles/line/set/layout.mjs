@@ -249,21 +249,21 @@ function outline(g, pts, radii) {
   const cl = pts.map((p, i) => { const a = inN(pts[(i + N - 1) % N], p), b = inN(p, pts[(i + 1) % N]); return [p[0] + h * (a[0] + b[0]), p[1] + h * (a[1] + b[1])]; });
   return g.polygon(cl, radii.map((r) => Math.max(r - h, 0)));
 }
-// Two squares 13 across (corner 3.25) overlapping by 6: A at 2..15, B at 9..22. The corners where
+// Two squares 14 across (corner 3.25) overlapping by 8: A at 2..16, B at 8..22. The corners where
 // their edges cross are cut corners (1.5); the inner corners of a union are square.
 // Corner brackets of a square's outline that is not part of the result (dashed in Figma and the
-// like): an L at each named corner, legs 4.75 by the ink along each side, rounded with the
+// like): an L at each named corner, legs of the given length by the ink along each side, rounded with the
 // square's corner.
-function brackets(g, corners) {
-  const { h } = g, c = 3.25 - h, K = 4.75 - 2 * h;
+function brackets(g, corners, leg = 4.75) {
+  const { h } = g, c = 3.25 - h, K = leg - 2 * h;
   return corners.map(([x, y, sx, sy]) => {
     const X = x + sx * h, Y = y + sy * h;
     return g.bent([[X, Y + sy * K], [X, Y, g.arcOf(c)], [X + sx * K, Y]]);
   }).join('');
 }
-const UNION = [[2, 2], [15, 2], [15, 9], [22, 9], [22, 22], [9, 22], [9, 15], [2, 15]];
+const UNION = [[2, 2], [16, 2], [16, 8], [22, 8], [22, 22], [8, 22], [8, 16], [2, 16]];
 const UNION_R = [3.25, 3.25, 0, 3.25, 3.25, 3.25, 0, 3.25];
-const BOOL = '两个 13 的方块错开 7、重叠 6（与 Figma 的布尔运算图标同法）';
+const BOOL = '两个 14 的方块错开 6、重叠 8（与 Figma 的布尔运算图标同法）';
 
 
 export default tidied({
@@ -657,8 +657,8 @@ export default tidied({
     weights: { [P]: 0.7, [S]: 0.3 },
     draw(g) {
       return [
-        shell(outline(g, [[3, 3], [16, 3], [16, 10], [10, 10], [10, 16], [3, 16]], [3.25, 3.25, 1.5, 0, 1.5, 3.25]), { n: 'shape', role: P }),
-        line(brackets(g, [[23, 10, -1, 1], [23, 23, -1, -1], [10, 23, 1, -1]]), { n: 'cut', role: S })
+        shell(outline(g, [[3, 3], [17, 3], [17, 9], [9, 9], [9, 17], [3, 17]], [3.25, 3.25, 1.5, 0, 1.5, 3.25]), { n: 'shape', role: P }),
+        line(brackets(g, [[23, 9, -1, 1], [23, 23, -1, -1], [9, 23, 1, -1]]), { n: 'cut', role: S })
       ];
     },
     // 减去: the square that is taken away moves off and comes back
@@ -666,14 +666,14 @@ export default tidied({
   },
   'squares-intersect': {
     label: '相交形状', key: 'square',
-    plan: `主体：${BOOL}，两个方块的其余部分，各只画三个角（像虚线框），撑满方框；辅助：相交的部分（6×6，两角是原来方块的圆角，两角是交点的尖角）。相交的部分本身小，占不到四成，按辅助计；线性双色中两个方块用浅色，相交的部分保持深色`,
-    weights: { [P]: 0.7, [S]: 0.3 },
+    plan: `主体：${BOOL}，两个方块的其余部分，各只画三个角（像虚线框），撑满方框；辅助：相交的部分（8×8，内部留空 4，两角是原来方块的圆角，两角是交点的尖角）。相交的部分本身小，占不到四成，按辅助计；线性双色中两个方块用浅色，相交的部分保持深色`,
+    weights: { [P]: 0.59, [S]: 0.41 },
     light: ['a', 'b'],
     draw(g) {
       return [
-        line(brackets(g, [[2, 2, 1, 1], [15, 2, -1, 1], [2, 15, 1, -1]]), { n: 'a', role: P }),
-        line(brackets(g, [[22, 9, -1, 1], [22, 22, -1, -1], [9, 22, 1, -1]]), { n: 'b', role: P }),
-        shell(outline(g, [[9, 9], [15, 9], [15, 15], [9, 15]], [3.25, 1.5, 3.25, 1.5]), { n: 'shape', role: S })
+        line(brackets(g, [[2, 2, 1, 1], [16, 2, -1, 1], [2, 16, 1, -1]], 4.25), { n: 'a', role: P }),
+        line(brackets(g, [[22, 8, -1, 1], [22, 22, -1, -1], [8, 22, 1, -1]], 4.25), { n: 'b', role: P }),
+        shell(outline(g, [[8, 8], [16, 8], [16, 16], [8, 16]], [3.25, 1.5, 3.25, 1.5]), { n: 'shape', role: S })
       ];
     },
     // 相交: the two squares draw apart and back, leaving what they share
@@ -688,8 +688,8 @@ export default tidied({
       const { h } = g, fill = ctx?.variant === 'fill';
       return [
         shell(outline(g, UNION, UNION_R), { n: 'shape', role: P }),
-        fill ? solid(g.area(9 - h, 9 - h, 6 + 2 * h, 6 + 2 * h, [3.25 + h, 0, 3.25 + h, 0]), { n: 'hole', role: P, on: 'shape' })
-          : line(g.polygon([[9 + h, 9 + h], [15 - h, 9 + h], [15 - h, 15 - h], [9 + h, 15 - h]], [3.25 - h, 0, 3.25 - h, 0]), { n: 'hole', role: P, on: 'shape' })
+        fill ? solid(g.area(8, 8, 8, 8, [3.25, 0, 3.25, 0]), { n: 'hole', role: P, on: 'shape' })
+          : line(g.polygon([[8 + h, 8 + h], [16 - h, 8 + h], [16 - h, 16 - h], [8 + h, 16 - h]], [3.25 - h, 0, 3.25 - h, 0]), { n: 'hole', role: P, on: 'shape' })
       ];
     },
     // 排除: the shared part is cut out again

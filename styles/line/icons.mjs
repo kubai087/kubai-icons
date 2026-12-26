@@ -407,12 +407,15 @@ const CORE = {
   },
   speaker: {
     label: '扬声器', key: 'landscape', fit: 'y',
-    plan: '主体：扬声器',
+    plan: '主体：扬声器（与音量图标里的同形，单独出现时放大到高 20、宽 14）',
     weights: { [P]: 1 },
-    draw(g) { return [shell(speaker(g), { n: 'speaker', role: P, tf: 'translate(6 0)' })]; },
+    draw(g) {
+      const { h } = g, q = Math.max(0, 2 * g.square - 1), e = 1.1 - 0.6 * h - 1.2 * q;
+      return [shell(g.polygon([[5 + h, 8], [10, 8], [19 - h, 2 + h - e], [19 - h, 22 - h + e], [10, 16], [5 + h, 16]], [1.9, 0.75, 1.4, 1.4, 0.75, 1.9]), { n: 'speaker', role: P })];
+    },
     // 发声: the speaker thumps twice
     fx: { t: 'beat', on: 'all', o: [12, 12], amp: 0.09 },
-    allow: { keyline: '单独的扬声器本身就窄', size: '单独的扬声器本身就窄，与音量图标里的扬声器同大' }
+    allow: { keyline: '单独的扬声器本身就窄', size: '单独的扬声器本身就窄，左侧的箱体又比锥口矮' }
   },
   wifi: {
     nudge: [0, 0.75],

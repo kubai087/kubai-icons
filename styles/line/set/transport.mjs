@@ -691,9 +691,9 @@ Object.assign(set, {
     plan: '同厢式车，车顶加一个撑起的顶篷（梯形，一笔线条，接在车顶上）',
     weights: { [P]: 0.5, [S]: 0.38, [D]: 0.12 },
     draw(g, ctx) {
-      const { h } = g, t = 4 + h, v = vanBody(g, ctx, t);
+      const { h } = g, t = (ctx?.variant === 'fill' ? 4 : 5) + h, v = vanBody(g, ctx, t);
       return [
-        line(g.pl([[2.5, t], [4.5, 1 + h], [12.5, 1 + h], [14.5, t]]), { n: 'roof', role: S }),
+        line(g.pl([[4, t], [5.5, 1 + h], [12.5, 1 + h], [14, t]]), { n: 'roof', role: S }),
         shell(v.body, { n: 'body', role: P }),
         ctx?.variant === 'fill' ? solid(v.pane, { n: 'window', role: D, on: 'body' }) : line(v.window, { n: 'window', role: D, on: 'body' }),
         ...wheels(g)
