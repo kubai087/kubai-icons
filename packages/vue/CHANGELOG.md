@@ -1,5 +1,22 @@
 # kubai-icons-vue
 
+## 0.34.0
+
+### Minor Changes
+
+- Add 165 line icons for AI features: an object with a four-point sparkle in one corner, named `<object>-ai`, such as `file-text-ai`, `mail-ai`, `message-square-ai`, `mic-ai`, `terminal-ai` and `workflow-ai`. They cover writing, pictures, sound and film, chat, knowledge, development, data and daily life. See them all at https://icons.kubai.design/icons/ by searching for "ai". ([#337](https://github.com/kubai087/kubai-icons/pull/337))
+
+### Patch Changes
+
+- Redraw 62 two-tone icons to match how the line icons draw the same things. Arrows have larger heads in proportion to their shafts: solid triangles in `download`, `upload`, `log-in`, `external-link`, `undo`, `rotate-cw`, `sync`, `repeat` and `shuffle`, open heads in `move`, `reply` and others printed on a tile. `map-pin` and its variants are map pins, and `phone` is a telephone handset, as in the other styles (`smartphone` is the mobile phone). `megaphone`, `square-pen`, `phone-off` and `file-audio` are redrawn, and the marks inside `file-video`, `charger`, `cpu` and others are larger. ([#337](https://github.com/kubai087/kubai-icons/pull/337))
+- Even out the visual size and centring of 692 layered icons: slim, slanted and pointed objects are larger, a few oversized ones are smaller, and off-centre ones are moved to the middle, with content lines at the same width. 41 of them, such as `pencil`, `thermometer`, `git-commit` and `wifi`, also have a wider or bolder drawing. ([#337](https://github.com/kubai087/kubai-icons/pull/337))
+  
+  Clean up the hover motion of 30 layered icons, such as `screwdriver`, `syringe`, `cooler`, `school` and `turntable`: parts no longer overlap, come loose or leave slivers behind. The letter in `mail-open` and the ballot in `vote` are now white, like the paper in `mail` and `inbox`.
+- Redraw the line icon `check-check` larger, so it no longer looks smaller than the icons beside it: a full check in front and a shorter one after it. ([#328](https://github.com/kubai087/kubai-icons/pull/328))
+- Redraw about 70 line icons for even spacing, size and inner space. The letters and figures of `heading-1` to `heading-6`, `case-upper`, `case-sensitive`, `letters`, `spell-check` and others follow the proportions of a geometric rounded typeface, and the bar of the letter A reaches both legs; `italic`, `strikethrough`, `quote` and `section` are redrawn. `hand`, `pointer`, `hand-tap` and `hand-grab` have square palms with a level base and a thumb as wide as the fingers; `boxing-glove` is one outline and `brush-cleaning` has a square head. Narrow parts such as the plates of `dumbbell` and the straps of `wristwatch` are more open inside. The arrow of `screen-share` and the cross of `screen-share-off` reach the corner of the screen's frame. The marks inside `charger`, `smartphone-charging`, `two-factor` and `cpu` are larger, and so are `speaker`, `undo` and `redo`. ([#337](https://github.com/kubai087/kubai-icons/pull/337))
+- Updated dependencies:
+  - kubai-icons@0.34.0
+
 ## 0.33.1
 
 ### Patch Changes
