@@ -75,6 +75,7 @@ Describe what you need in plain words. The skill triggers on requests about icon
 - "Read this repository and draw dynamic icons for its main features."
 - "Add a scissors icon and a map icon to this set."
 - "We need an icon for Export that matches the others."
+- "Extend the attached set with a shopping cart. If a style cannot preserve both the outline and the fill, ask me which to prioritize."
 - "Give me static SVG files I can drop into Figma."
 - "Draw two-tone solid icons for our app's tab bar."
 - "Draw line icons for our toolbar, at a stroke width of 1.5."

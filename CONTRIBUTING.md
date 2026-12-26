@@ -87,6 +87,8 @@ The skill is `PROMPT.md`, `SKILL.md`, the engine and the scripts, plus the two-t
 - **Run a blind test.** Give a fresh agent session nothing but `SKILL.md` and `PROMPT.md`, ask for a few icons the set doesn't have, and report every place it had to guess. This is how most of the current rules were found.
 - **Fix a script or the engine.** Bugs in `check.mjs`, `export.mjs`, `media.mjs` or the engine: an issue with the command you ran and its output, or a pull request with the fix.
 
+For reference matching, include the reference and the requested action. Compare the result at the same size and background, and report any manual palette choices or corrections. Include a case where no built-in style fits and check that the skill asks before drawing.
+
 Rules for skill pull requests:
 
 1. **Discuss first** for anything larger than a fix: a new rule, a changed rule, or an engine change.
