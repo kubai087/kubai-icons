@@ -48,11 +48,22 @@ func TestCatalog(t *testing.T) {
 }
 
 func TestView(t *testing.T) {
-	tt := ui.NewTesterWith(func(c *ui.Context) { Camera().View(c, Options{}) }, 24, 24, ui.TesterOptions{})
+	tt := ui.NewTesterWith(func() { Camera().View(Options{}) }, 24, 24, ui.TesterOptions{})
 	before := tt.Image()
-	tt.Move(12, 12)
+	tt.MoveTo(ui.Point{X: 12, Y: 12})
 	tt.Advance(180 * time.Millisecond)
 	if bytes.Equal(before.Pix, tt.Image().Pix) {
 		t.Fatal("no hover motion")
+	}
+}
+
+func TestHoveredSignal(t *testing.T) {
+	hovered := ui.NewSignal(false)
+	tt := ui.NewTesterWith(func() { Camera().View(Options{Hovered: hovered.Get, Still: true}) }, 24, 24, ui.TesterOptions{})
+	before := tt.Image()
+	hovered.Set(true)
+	tt.Advance(180 * time.Millisecond)
+	if bytes.Equal(before.Pix, tt.Image().Pix) {
+		t.Fatal("Hovered signal produced no motion")
 	}
 }

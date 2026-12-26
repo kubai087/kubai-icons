@@ -5,6 +5,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/kubai087/kubai-icons/packages/mygo/all"
 	"github.com/kubai087/kubai-icons/packages/mygo/kubai"
@@ -27,7 +28,7 @@ func TestEveryIconRenders(t *testing.T) {
 			t.Fatalf("%s listed twice", e.Name)
 		}
 		seen[e.Name] = true
-		for _, o := range []kubai.Options{{}, {Variant: kubai.Soft, Color: ui.Hex("#EC4899"), SemanticBadge: true, Active: true}} {
+		for _, o := range []kubai.Options{{}, {Variant: kubai.Soft, Color: style.Hex("#EC4899"), SemanticBadge: true, Active: func() bool { return true }}} {
 			for _, h := range []bool{false, true} {
 				s := ic.SVG(o, h)
 				if w, hh := s.Size(); w != 36 || hh != 36 {
@@ -59,18 +60,18 @@ func TestHoverMoves(t *testing.T) {
 
 func TestColorChangesPixels(t *testing.T) {
 	blue := kubai.Mail().SVG(kubai.Options{}, false).Image(48, 48, nil)
-	pink := kubai.Mail().SVG(kubai.Options{Color: ui.Hex("#EC4899")}, false).Image(48, 48, nil)
+	pink := kubai.Mail().SVG(kubai.Options{Color: style.Hex("#EC4899")}, false).Image(48, 48, nil)
 	if same(blue, pink) {
 		t.Fatal("colour did not change the icon")
 	}
 }
 
 func TestViewRendersHeadless(t *testing.T) {
-	img := ui.Render(func(c *ui.Context) {
-		ui.Row(c).Gap(8).Padding(8).Children(func() {
-			kubai.Folder().View(c.Key("a"), kubai.Options{Size: 32})
-			kubai.Bookmark().View(c.Key("b"), kubai.Options{Size: 32, Active: true})
-			kubai.Mail().View(c.Key("c"), kubai.Options{Size: 32, Variant: kubai.Soft, NoShadow: true})
+	img := ui.Render(func() {
+		ui.Row().Style(style.Gap(8), style.Padding(8)).Children(func() {
+			kubai.Folder().View(kubai.Options{Size: 32})
+			kubai.Bookmark().View(kubai.Options{Size: 32, Active: func() bool { return true }})
+			kubai.Mail().View(kubai.Options{Size: 32, Variant: kubai.Soft, NoShadow: true})
 		})
 	}, 160, 60, 2)
 	if opaque(img) == 0 {
@@ -146,12 +147,12 @@ func TestShadowFallsBelow(t *testing.T) {
 func TestMotionPaintsWithoutBuilding(t *testing.T) {
 	kubai.NoBudget(t)
 	builds := 0
-	tt := ui.NewTesterWith(func(c *ui.Context) {
+	tt := ui.NewTesterWith(func() {
 		builds++
-		ui.Box(c).Padding(16).Children(func() { kubai.Folder().View(c, kubai.Options{Size: 48}) })
+		ui.Box().Style(style.Padding(16)).Children(func() { kubai.Folder().View(kubai.Options{Size: 48}) })
 	}, 80, 80, ui.TesterOptions{})
 	rest := tt.Image()
-	tt.Move(40, 40)
+	tt.MoveTo(ui.Point{X: 40, Y: 40})
 	builds = 0
 	tt.Advance(kubai.Motion.Duration / 3)
 	mid := tt.Image()
@@ -166,7 +167,7 @@ func TestMotionPaintsWithoutBuilding(t *testing.T) {
 	if builds > 1 {
 		t.Fatalf("the view was built %d times while the icon moved, want at most 1", builds)
 	}
-	if tt.FramePending() {
+	if tt.FrameRequested() {
 		t.Fatal("frames keep coming after the motion ended")
 	}
 }
@@ -174,13 +175,52 @@ func TestMotionPaintsWithoutBuilding(t *testing.T) {
 // TestLessMotionJumps checks that, while the system asks for less motion, an icon goes to its hover pose at once and asks for no frames.
 func TestLessMotionJumps(t *testing.T) {
 	kubai.NoBudget(t)
-	tt := ui.NewTesterWith(func(c *ui.Context) {
-		ui.Box(c).Padding(16).Children(func() { kubai.Folder().View(c, kubai.Options{Size: 48}) })
+	tt := ui.NewTesterWith(func() {
+		ui.Box().Style(style.Padding(16)).Children(func() { kubai.Folder().View(kubai.Options{Size: 48}) })
 	}, 80, 80, ui.TesterOptions{Preferences: ui.Preferences{ReduceMotion: true}})
 	rest := tt.Image()
-	tt.Move(40, 40)
-	if same(rest, tt.Image()) || tt.FramePending() {
-		t.Fatalf("the icon did not jump to its hover pose at once (frame pending: %v)", tt.FramePending())
+	tt.MoveTo(ui.Point{X: 40, Y: 40})
+	if same(rest, tt.Image()) || tt.FrameRequested() {
+		t.Fatalf("the icon did not jump to its hover pose at once (frame requested: %v)", tt.FrameRequested())
+	}
+}
+
+// TestReactiveHoverAndActive checks that Hovered, Active, and ColorFunc drive repaints without rebuilding the view.
+func TestReactiveHoverAndActive(t *testing.T) {
+	kubai.NoBudget(t)
+	hovered := ui.NewSignal(false)
+	active := ui.NewSignal(false)
+	accent := ui.NewSignal(kubai.DefaultColor)
+	tt := ui.NewTesterWith(func() {
+		ui.Box().Style(style.Padding(16)).Children(func() {
+			kubai.Bookmark().View(kubai.Options{
+				Size:      48,
+				Hovered:   hovered.Get,
+				Active:    active.Get,
+				ColorFunc: accent.Get,
+				Still:     true,
+			})
+		})
+	}, 80, 80, ui.TesterOptions{})
+	rest := tt.Image()
+	hovered.Set(true)
+	tt.Advance(kubai.Motion.Duration)
+	hov := tt.Image()
+	if same(rest, hov) {
+		t.Fatal("Hovered signal did not move the icon")
+	}
+	hovered.Set(false)
+	tt.Advance(kubai.Motion.Duration)
+	active.Set(true)
+	tt.Advance(kubai.Motion.Duration)
+	act := tt.Image()
+	if same(rest, act) {
+		t.Fatal("Active signal did not toggle the icon")
+	}
+	accent.Set(style.Hex("#EC4899"))
+	tt.Frame()
+	if same(act, tt.Image()) {
+		t.Fatal("ColorFunc signal did not recolor the icon")
 	}
 }
 
