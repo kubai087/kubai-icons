@@ -1,5 +1,11 @@
 # kubai-icons
 
+## 0.35.1
+
+### Patch Changes
+
+- Ship `THIRD-PARTY-NOTICES.txt` with every package: the copyright and permission notices of Lucide and Feather, which some line icons follow. The licenses of the packages stay the same. ([#353](https://github.com/kubai087/kubai-icons/pull/353))
+
 ## 0.35.0
 
 ### Minor Changes
