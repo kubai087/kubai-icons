@@ -1,5 +1,18 @@
 # kubai-icons-solid
 
+## 0.35.0
+
+### Minor Changes
+
+- Add 35 line icons: `star-tilt`, `clock-dot`, `pencil-scribble`, `locate-2`, `pocket-compass`, `workflow-steps`, `cube-2`, `git-conflict`, `bot-visor`, `gem-emerald`, `hang-tag`, `mouse-wired`, `d-pad`, `conference-camera`, `book-spine`, `sparkle-rays`, `backspace`, `cursor-arrow`, `pin-tilt`, `aspect-ratio`, `carousel`, `carousel-vertical`, `ungroup-shapes`, `apps`, `layout-sidebar`, `layout-header`, `layout-masonry`, `shutter`, `film-play`, `camera-rotate`, `steering-wheel-2`, `id-photo`, `rubber-stamp`, `external-link-circle` and `chaise-longue`. ([#350](https://github.com/kubai087/kubai-icons/pull/350))
+- Add 7 icon categories: Clothing & Beauty, Power & Connectivity, Music & Audio, Animals, Kitchen, Buildings, and Games & Toys. Icons move to them from the larger categories, so an icon's `category` may differ from the last release, and Sports & Games is now Sports. Icon names and imports stay the same. ([#344](https://github.com/kubai087/kubai-icons/pull/344))
+
+### Patch Changes
+
+- Redraw five line icons: `factory` with a tapered chimney and smoke, `flask` with a wavy surface and a bubble, `navigation` and `location-arrow` with a fold down the middle, and `gamepad-directional` with wider keys that read as buttons. Refine the corners and proportions of 47 more, such as `clock`, `star`, `upload`, `download`, `map-pin`, `sun`, `pencil`, `workflow` and the `layout-*` icons, along with their badged, slashed and AI versions. ([#350](https://github.com/kubai087/kubai-icons/pull/350))
+- Updated dependencies:
+  - kubai-icons@0.35.0
+
 ## 0.34.0
 
 ### Minor Changes
