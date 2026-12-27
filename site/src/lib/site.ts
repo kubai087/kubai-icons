@@ -67,6 +67,8 @@ export const SPONSORS: Sponsor[] = [
     },
   },
 ];
+/** Shown rounded down where a star count is needed and GitHub could not be reached at build time. */
+export const STARS_FALLBACK = 2300;
 /** The repository's star count from GitHub's public API, or null when it cannot be read. */
 export async function fetchStars(init?: RequestInit): Promise<number | null> {
   try {

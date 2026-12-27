@@ -15,7 +15,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } 
 import { Drawer, DrawerBody, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger, drawerEnd } from "@/components/ui/drawer";
 import { track } from "@/lib/analytics";
 import { LANGUAGES } from "@/lib/i18n";
-import { PARTNER_CHECKOUT, PARTNER_PRICE, SPONSOR_CARD_PRICE, SPONSOR_CARDS_POST, SPONSOR_CHECKOUT, SPONSOR_POST, TRAFFIC } from "@/lib/site";
+import { PARTNER_CHECKOUT, PARTNER_PRICE, SPONSOR_CARD_PRICE, SPONSOR_CARDS_POST, SPONSOR_CHECKOUT, SPONSOR_POST, STARS_FALLBACK, TRAFFIC } from "@/lib/site";
 import { useTr } from "@/lib/use-locale";
 import { usePhone } from "@/lib/use-phone";
 import { cn } from "@/lib/utils";
@@ -23,7 +23,7 @@ import { usePageShown, useReducedMotion } from "@/lib/wall-motion";
 
 type Icon = typeof Star;
 
-const STARS = Number(process.env.NEXT_PUBLIC_GITHUB_STARS) || null;
+const STARS = Number(process.env.NEXT_PUBLIC_GITHUB_STARS) || STARS_FALLBACK;
 
 /** A count rounded down to its first two digits, such as 65,000+. */
 function atLeast(count: number) {
@@ -114,7 +114,7 @@ function CountUp({ value }: { value: number }) {
 /** The site's numbers, each beside an icon of its own, in two columns that reach both edges. On phones the label runs under the icon too, to stay on one line. */
 function Stats() {
   const tr = useTr();
-  const stats: [label: string, count: number | null, Icon: Icon][] = [
+  const stats: [label: string, count: number, Icon: Icon][] = [
     [tr("Weekly site views", "近七日全站浏览"), TRAFFIC.views, LineEye],
     [tr("Monthly site views", "每月全站浏览"), TRAFFIC.monthViews, LineCalendar],
     [tr("Weekly visitors", "近七日访客"), TRAFFIC.visitors, LineUsers],
@@ -124,7 +124,7 @@ function Stats() {
   ];
   return (
     <dl className={cn("grid grid-cols-[auto_auto] justify-between gap-x-3 gap-y-3.5 rounded-card px-4 py-3.5 max-sm:gap-y-4 max-sm:border-0 max-sm:bg-transparent max-sm:p-0", box)}>
-      {stats.map(([label, count, Icon], i) => count !== null && (
+      {stats.map(([label, count, Icon], i) => (
         <div key={label} data-kubai-trigger className="grid grid-cols-[auto_minmax(0,1fr)] content-start gap-x-2.5">
           <PlayOnce Icon={Icon} variant="solid-tint" size={22} delay={300 + i * 120} className="mt-0.5 text-muted-foreground/80" />
           <dt className="order-last col-start-2 text-caption text-muted-foreground max-sm:col-span-2 max-sm:col-start-1 max-sm:mt-0.5">{label}</dt>
