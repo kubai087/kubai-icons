@@ -192,9 +192,9 @@ function Offer({ place, title, lead, price, terms, post, checkout, pay, trigger,
   );
 }
 
-/** An offer's title, with a red heart after it. */
+/** An offer's title, with a red heart after it that looks as tall as a capital letter: slightly taller, since it narrows to a point. */
 const Title = ({ children }: { children: string }) => (
-  <>{children}<Heart aria-hidden size={24} color="#EF4444" className="ms-2 inline-block size-6 align-[-0.22em]" /></>
+  <>{children}<Heart aria-hidden size={26} color="#EF4444" className="ms-1.25 inline-block size-6.5 align-[-0.21em]" /></>
 );
 
 /** What an open sponsor card on the home page costs. */
