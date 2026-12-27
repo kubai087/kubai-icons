@@ -8,6 +8,8 @@ export const FLUTTER_PACKAGE = "kubai_icons";
 /** The icons the home page's Modules demo can import. */
 export const MODULE_DEMO = ["folder", "bell", "lock", "mail"];
 export const AUTHOR = { name: "Kubai087", x: "https://x.com/kubai087" } as const;
+/** Opens a direct message to the author on X, which takes the account's numeric id. X asks visitors to log in first. */
+export const AUTHOR_MESSAGE = "https://x.com/messages/compose?recipient_id=703796597335822336";
 /** The author's name as shown to people: Chinese pages use the Chinese one. */
 export const authorName = (locale: string) => (locale === "zh" ? "枯白 Kubai" : AUTHOR.name);
 /**
@@ -19,10 +21,8 @@ export function withSource(url: string): string {
   if (!u.searchParams.has("utm_source")) u.searchParams.set("utm_source", "kubaiicons");
   return u.toString();
 }
-/** The post on X that describes the paid places, where open places link. */
+/** The post on X that describes the paid places, where the open first-screen place links. */
 export const SPONSOR_POST = "https://x.com/Kubai087/status/2120923602031919194";
-/** The post on X about the home page's sponsor cards, where open cards link. */
-export const SPONSOR_CARDS_POST = withSource("https://x.com/Kubai087/status/2135900765541609648");
 /**
  * A paid sponsor. The icon is a path under public/. A card shows the tagline after the name and the
  * line below them. The English texts are also keys in the src/i18n catalogs. A no-break space keeps

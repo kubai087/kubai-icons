@@ -15,7 +15,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } 
 import { Drawer, DrawerBody, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger, drawerEnd } from "@/components/ui/drawer";
 import { track } from "@/lib/analytics";
 import { LANGUAGES } from "@/lib/i18n";
-import { PARTNER_CHECKOUT, PARTNER_PRICE, SPONSOR_CARD_PRICE, SPONSOR_CARDS_POST, SPONSOR_CHECKOUT, SPONSOR_POST, STARS_FALLBACK, TRAFFIC } from "@/lib/site";
+import { AUTHOR_MESSAGE, PARTNER_CHECKOUT, PARTNER_PRICE, SPONSOR_CARD_PRICE, SPONSOR_CHECKOUT, STARS_FALLBACK, TRAFFIC } from "@/lib/site";
 import { useTr } from "@/lib/use-locale";
 import { usePhone } from "@/lib/use-phone";
 import { cn } from "@/lib/utils";
@@ -118,7 +118,6 @@ type OfferProps = {
   price: number;
   /** How the price is charged, with {price} where the price goes. */
   terms: string;
-  post: string;
   checkout: string;
   pay: string;
   trigger: ReactElement;
@@ -126,7 +125,7 @@ type OfferProps = {
 };
 
 /** Opens a paid place's price and the site's numbers, with links to get in touch and to pay: a dialog, or a drawer on phones. */
-function Offer({ place, title, lead, price, terms, post, checkout, pay, trigger, children }: OfferProps) {
+function Offer({ place, title, lead, price, terms, checkout, pay, trigger, children }: OfferProps) {
   const tr = useTr();
   const phone = usePhone();
   const onOpenChange = (open: boolean) => { if (open) track("sponsor_open", { place, sponsor: "open" }); };
@@ -139,7 +138,7 @@ function Offer({ place, title, lead, price, terms, post, checkout, pay, trigger,
           <span className="text-[2rem] leading-none font-semibold tracking-tight text-foreground tabular-nums">${price}</span>
           {after}
         </p>
-        <a href={post} target="_blank" rel="noreferrer" onClick={() => track("sponsor_contact", { place })} className={buttonVariants({ size: "lg", variant: "outline" })}>
+        <a href={AUTHOR_MESSAGE} target="_blank" rel="noreferrer" onClick={() => track("sponsor_contact", { place })} className={buttonVariants({ size: "lg", variant: "outline" })}>
           <XBrandIcon data-icon="inline-start" />
           {tr("Ask on X", "在 X 上咨询")}
         </a>
@@ -207,7 +206,6 @@ export function SponsorOffer(props: Pick<OfferProps, "place" | "trigger" | "chil
       lead={tr("Logo and intro on the home page, in {count} languages", "在首页展示你的 Logo 和介绍，覆盖 {count} 种语言", { count: LANGUAGES.length })}
       price={SPONSOR_CARD_PRICE}
       terms={tr("{price} / month", "{price} / 月")}
-      post={SPONSOR_CARDS_POST}
       checkout={SPONSOR_CHECKOUT}
       pay={tr("Sponsor now", "立即赞助")}
     />
@@ -225,7 +223,6 @@ export function PartnerOffer(props: Pick<OfferProps, "trigger" | "children">) {
       lead={tr("Site preview and link on the partners page, for good", "在合作伙伴页长期展示你的网站预览图和链接")}
       price={PARTNER_PRICE}
       terms={`{price} ${tr("one-time", "一次性付款")}`}
-      post={SPONSOR_POST}
       checkout={PARTNER_CHECKOUT}
       pay={tr("Join now", "立即加入")}
     />
