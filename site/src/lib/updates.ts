@@ -31,6 +31,11 @@ export const UPDATES_DESCRIPTION_ZH = "Kubai Icons 历次发布的视频与新�
 
 export const UPDATES: Update[] = [
   {
+    id: "lody-sponsor", date: "2026-12-27", size: "big", post: "2137072517693227241",
+    title: { en: "Lody becomes a sponsor", zh: "Lody 成为赞助方" },
+    film: { file: "lody-sponsor", width: 1920, height: 1080, seconds: 9, tint: "#1d3a7a" },
+  },
+  {
     id: "ai-icons", date: "2026-12-26", size: "big", post: "2136821478805151959",
     title: { en: "166 AI icons", zh: "166 个 AI 功能图标" },
     href: "/icons/sets/line/ai-features/",
