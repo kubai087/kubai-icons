@@ -111,23 +111,23 @@ function CountUp({ value }: { value: number }) {
   );
 }
 
-/** The site's numbers, each beside an icon of its own. */
+/** The site's numbers, each beside an icon of its own. On phones the label runs under the icon too, to stay on one line. */
 function Stats() {
   const tr = useTr();
   const stats: [label: string, count: number | null, Icon: Icon][] = [
-    [tr("Site views, past 7 days", "近七日全站浏览量"), TRAFFIC.views, LineEye],
-    [tr("Site views a month", "全站月浏览量"), TRAFFIC.monthViews, LineCalendar],
-    [tr("Visitors, past 7 days", "近七日访客"), TRAFFIC.visitors, LineUsers],
+    [tr("Weekly site views", "近七日全站浏览"), TRAFFIC.views, LineEye],
+    [tr("Monthly site views", "每月全站浏览"), TRAFFIC.monthViews, LineCalendar],
+    [tr("Weekly visitors", "近七日访客"), TRAFFIC.visitors, LineUsers],
     [tr("GitHub stars", "GitHub 星标"), STARS, LineStar],
-    [tr("npm downloads, past 7 days", "近七日 npm 下载"), COUNTS.week, LineDownload],
-    [tr("npm downloads, total", "npm 累计下载"), COUNTS.total, LinePackage],
+    [tr("Weekly downloads", "近七日 npm 下载"), COUNTS.week, LineDownload],
+    [tr("Total downloads", "npm 累计下载"), COUNTS.total, LinePackage],
   ];
   return (
     <dl className={cn("grid grid-cols-2 gap-x-3 gap-y-3.5 rounded-card px-4 py-3.5 max-sm:px-3", box)}>
       {stats.map(([label, count, Icon], i) => count !== null && (
         <div key={label} data-kubai-trigger className="grid grid-cols-[auto_minmax(0,1fr)] content-start gap-x-2.5">
           <PlayOnce Icon={Icon} variant="solid-tint" size={22} delay={300 + i * 120} className="mt-0.5 text-muted-foreground/80" />
-          <dt className="order-last col-start-2 text-caption text-muted-foreground">{label}</dt>
+          <dt className="order-last col-start-2 text-caption text-muted-foreground max-sm:col-span-2 max-sm:col-start-1 max-sm:mt-0.5">{label}</dt>
           <dd className="text-lg leading-snug font-medium tracking-tight tabular-nums"><CountUp value={atLeast(count)} /></dd>
         </div>
       ))}
@@ -171,7 +171,7 @@ function Offer({ place, title, lead, price, terms, post, checkout, pay, trigger,
     <div className="flex flex-wrap gap-2.5 *:flex-1 *:px-3">
       <a href={post} target="_blank" rel="noreferrer" onClick={() => track("sponsor_contact", { place })} className={buttonVariants({ size: "xl", variant: "outline" })}>
         <XBrandIcon data-icon="inline-start" />
-        {tr("Message on X", "在 X 上联系")}
+        {tr("Ask on X", "在 X 上咨询")}
       </a>
       <a href={checkout} target="_blank" rel="noreferrer" data-kubai-trigger onClick={() => track("sponsor_checkout", { place })} className={buttonVariants({ size: "xl" })}>
         <CreditCardIcon data-icon="inline-start" />
@@ -193,7 +193,7 @@ function Offer({ place, title, lead, price, terms, post, checkout, pay, trigger,
                   <DrawerTitle className="font-semibold">{title}</DrawerTitle>
                   {cost}
                 </div>
-                <DrawerDescription>{lead}</DrawerDescription>
+                <DrawerDescription className="text-balance">{lead}</DrawerDescription>
               </div>
               <Stats />
             </div>
@@ -214,7 +214,7 @@ function Offer({ place, title, lead, price, terms, post, checkout, pay, trigger,
               <DialogTitle className="text-subheading font-semibold">{title}</DialogTitle>
               {cost}
             </div>
-            <DialogDescription>{lead}</DialogDescription>
+            <DialogDescription className="text-balance">{lead}</DialogDescription>
           </div>
           <Stats />
           {actions}
@@ -236,7 +236,7 @@ export function SponsorOffer(props: Pick<OfferProps, "place" | "trigger" | "chil
     <Offer
       {...props}
       title={<Title>{tr("Sponsor {name}", "赞助 {name}", { name: "Kubai Icons" })}</Title>}
-      lead={tr("Your logo, a line in {count} languages and a link with UTM tags on the home page", "在首页展示 Logo、{count} 种语言的介绍和带 UTM 的链接", { count: LANGUAGES.length })}
+      lead={tr("Your logo and a short intro on the home page, in {count} languages", "在首页展示你的 Logo 和介绍，覆盖 {count} 种语言", { count: LANGUAGES.length })}
       price={SPONSOR_CARD_PRICE}
       terms={tr("{price} / month", "{price} / 月")}
       post={SPONSOR_CARDS_POST}
@@ -254,9 +254,9 @@ export function PartnerOffer(props: Pick<OfferProps, "trigger" | "children">) {
       {...props}
       place="partner"
       title={<Title>{tr("Become a partner", "成为合作伙伴")}</Title>}
-      lead={tr("A permanent card on the partners page with your site's preview image, name and link", "在合作伙伴页长期展示你的网站预览图、名称和链接")}
+      lead={tr("Your site's preview image and link on the partners page, for good", "在合作伙伴页长期展示你的网站预览图和链接")}
       price={PARTNER_PRICE}
-      terms={`{price} ${tr("One-time payment", "一次性付款")}`}
+      terms={`{price} ${tr("one-time", "一次性付款")}`}
       post={SPONSOR_POST}
       checkout={PARTNER_CHECKOUT}
       pay={tr("Join now", "立即加入")}
