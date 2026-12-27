@@ -3,8 +3,8 @@ import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "re
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { IntentLink } from "@/components/kit/intent-link";
 import { ghostLink, quietLink } from "@/components/kit/styles";
-import { ChevronRightIcon, XBrandIcon, XIcon } from "@/components/kit/ui-icons";
-import { Button } from "@/components/ui/button";
+import { ChevronRightIcon, XBrandIcon } from "@/components/kit/ui-icons";
+import { CloseButton } from "@/components/ui/close-button";
 import { UpdateIcons } from "@/components/update-icons";
 import type { UpdateItem } from "@/components/updates-wall";
 import { asset, AUTHOR } from "@/lib/site";
@@ -165,7 +165,7 @@ function Stage({ item, cell, film, closer, onClosed }: { item: UpdateItem; cell:
           </a>
         </div>
         <div className={cn("dark absolute end-0 bottom-full mb-2", late)}>
-          <DialogPrimitive.Close render={<Button variant="ghost" size="icon" />} aria-label={tr("Close", "关闭")} className="text-muted-foreground"><XIcon /></DialogPrimitive.Close>
+          <DialogPrimitive.Close render={<CloseButton />} />
         </div>
       </DialogPrimitive.Popup>
     </>

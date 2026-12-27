@@ -3,10 +3,8 @@
 import * as React from "react"
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
 import { cn } from "@/lib/utils"
-import { useTr } from "@/lib/use-locale"
 
-import { Button } from "@/components/ui/button"
-import { XIcon } from "@/components/kit/ui-icons";
+import { CloseButton, closeCorner } from "@/components/ui/close-button"
 
 function Sheet({ ...props }: SheetPrimitive.Root.Props) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
@@ -47,7 +45,6 @@ function SheetContent({
   side?: "top" | "right" | "bottom" | "left"
   showCloseButton?: boolean
 }) {
-  const closeLabel = useTr()("Close", "关闭")
   return (
     <SheetPortal>
       <SheetOverlay />
@@ -62,20 +59,7 @@ function SheetContent({
       >
         {children}
         {showCloseButton && (
-          <SheetPrimitive.Close
-            data-slot="sheet-close"
-            render={
-              <Button
-                variant="ghost"
-                className="absolute top-3 end-3"
-                size="icon-sm"
-              />
-            }
-          >
-            <XIcon
-            />
-            <span className="sr-only">{closeLabel}</span>
-          </SheetPrimitive.Close>
+          <SheetPrimitive.Close data-slot="sheet-close" render={<CloseButton className={closeCorner} />} />
         )}
       </SheetPrimitive.Popup>
     </SheetPortal>

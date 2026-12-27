@@ -17,7 +17,7 @@
  */
 import { useEffect, useState } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { XIcon } from "@/components/kit/ui-icons";
+import { CloseButton } from "@/components/ui/close-button";
 import { useLanguages } from "@/components/language-switch";
 import { browserLocale, languageOf, LANGUAGES, type Locale } from "@/lib/i18n";
 import { CHOICE_KEY, HINT_KEY as STATE_KEY } from "@/lib/language-choice";
@@ -175,9 +175,7 @@ export function LanguageHint() {
           {stay}
         </Button>
       </div>
-      <Button size="icon-sm" variant="ghost" aria-label={close} className="absolute top-2 end-2 rounded-full text-muted-foreground" onClick={decline}>
-        <XIcon />
-      </Button>
+      <CloseButton label={close} className="absolute top-2 end-2" onClick={decline} />
     </aside>
   );
 }

@@ -3,10 +3,9 @@
 import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { cn } from "@/lib/utils"
-import { useTr } from "@/lib/use-locale"
 
 import { Button } from "@/components/ui/button"
-import { XIcon } from "@/components/kit/ui-icons";
+import { CloseButton, closeCorner } from "@/components/ui/close-button"
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
@@ -50,7 +49,6 @@ function DialogContent({
   showCloseButton?: boolean
   closeClassName?: string
 }) {
-  const closeLabel = useTr()("Close", "关闭")
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -64,20 +62,7 @@ function DialogContent({
       >
         {children}
         {showCloseButton && (
-          <DialogPrimitive.Close
-            data-slot="dialog-close"
-            render={
-              <Button
-                variant="ghost"
-                className={cn("absolute top-2 end-2", closeClassName)}
-                size="icon-sm"
-              />
-            }
-          >
-            <XIcon
-            />
-            <span className="sr-only">{closeLabel}</span>
-          </DialogPrimitive.Close>
+          <DialogPrimitive.Close data-slot="dialog-close" render={<CloseButton className={cn(closeCorner, closeClassName)} />} />
         )}
       </DialogPrimitive.Popup>
     </DialogPortal>
