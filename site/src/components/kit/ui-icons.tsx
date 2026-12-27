@@ -38,6 +38,7 @@ import x from "kubai-icons/line/icons/x";
 // Moving icons: the React components, with their hover motion.
 import Bookmark from "kubai-icons-react/line/icons/bookmark";
 import Copy from "kubai-icons-react/line/icons/copy";
+import CreditCard from "kubai-icons-react/line/icons/credit-card";
 import Download from "kubai-icons-react/line/icons/download";
 import ExternalLink from "kubai-icons-react/line/icons/external-link";
 import FileText from "kubai-icons-react/line/icons/file-text";
@@ -134,6 +135,7 @@ export const XIcon = still(x, "XIcon");
 export const BookmarkIcon = moving(Bookmark, "BookmarkIcon");
 export const BookmarkFillIcon = moving(Bookmark, "BookmarkFillIcon", "fill");
 export const CopyIcon = moving(Copy, "CopyIcon");
+export const CreditCardIcon = moving(CreditCard, "CreditCardIcon");
 export const DownloadIcon = moving(Download, "DownloadIcon");
 export const FileTextIcon = moving(FileText, "FileTextIcon");
 export const ExternalLinkIcon = moving(ExternalLink, "ExternalLinkIcon");

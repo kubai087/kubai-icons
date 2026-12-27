@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 /** Read at build time by next.config.ts, as "total,week". */
 const [total, week] = (process.env.NEXT_PUBLIC_NPM_DOWNLOADS ?? "").split(",").map(Number);
-const COUNTS = total && week ? { total, week } : DOWNLOADS_FALLBACK;
+export const COUNTS = total && week ? { total, week } : DOWNLOADS_FALLBACK;
 
 /** One reading: the number above its label. */
 function Stat({ label, value, icon }: { label: string; value: number; icon?: React.ReactNode }) {

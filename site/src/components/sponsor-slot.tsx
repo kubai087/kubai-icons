@@ -1,8 +1,9 @@
 "use client";
 import { ExternalLinkIcon, PlusIcon, XBrandIcon } from "@/components/kit/ui-icons";
 import { quietLink } from "@/components/kit/styles";
+import { SponsorOffer } from "@/components/sponsor-offer";
 import { track } from "@/lib/analytics";
-import { asset, SPONSOR, SPONSOR_CARDS_POST, SPONSOR_PLACES, SPONSOR_POST, SPONSORS, withSource, type Sponsor } from "@/lib/site";
+import { asset, SPONSOR, SPONSOR_PLACES, SPONSOR_POST, SPONSORS, withSource, type Sponsor } from "@/lib/site";
 import { useLocale, useTr } from "@/lib/use-locale";
 import { cn } from "@/lib/utils";
 
@@ -52,7 +53,7 @@ export function SponsorSlot({ className }: { className?: string }) {
   );
 }
 
-/** The home page's sponsor cards: one per place, an open place linking to the post about it. */
+/** The home page's sponsor cards: one per place, an open place showing what it costs and the site's traffic. */
 export function SponsorCards({ className }: { className?: string }) {
   const tr = useTr();
   const locale = useLocale();
@@ -83,7 +84,11 @@ export function SponsorCards({ className }: { className?: string }) {
               </span>
             </a>
           ) : (
-            <a key={i} data-kubai-trigger href={SPONSOR_CARDS_POST} target="_blank" rel="noreferrer" data-tip={tr("Message on X", "在 X 上联系")} onClick={() => trackOpen(`card_${i + 1}`, null)} className={cn("group/place", place)}>
+            <SponsorOffer
+              key={i}
+              place={`card_${i + 1}`}
+              trigger={<button type="button" data-kubai-trigger data-tip={tr("Pricing and traffic", "报价与流量")} className={cn("group/place text-start", place)} />}
+            >
               <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-lg border border-dashed border-muted-foreground/60 text-muted-foreground transition-colors group-hover/place:border-foreground/60 group-hover/place:text-foreground">
                 <PlusIcon className="size-4" />
               </span>
@@ -91,7 +96,7 @@ export function SponsorCards({ className }: { className?: string }) {
                 <span className="block text-body leading-snug font-medium">{tr("Your product here", "虚位以待")}</span>
                 <span className="block text-caption leading-snug text-muted-foreground">{tr("Promote your product", "推广你的产品")}</span>
               </span>
-            </a>
+            </SponsorOffer>
           ),
         )}
       </div>

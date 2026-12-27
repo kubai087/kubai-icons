@@ -41,6 +41,19 @@ export const SPONSOR: Sponsor | null = {
 };
 /** How many sponsor cards the home page shows below the first screen. */
 export const SPONSOR_PLACES = 3;
+/** What a sponsor card costs a month, in US dollars. */
+export const SPONSOR_CARD_PRICE = 59;
+/** Where a sponsor card is paid for. */
+export const SPONSOR_CHECKOUT = "https://buy.stripe.com/eVqaEY6pf8nBgzR27vcV207";
+/** What a card on the partners page costs, once, in US dollars. */
+export const PARTNER_PRICE = 60;
+/** Where a card on the partners page is paid for. */
+export const PARTNER_CHECKOUT = "https://buy.stripe.com/dRm7sMdRH47l6Zh6nLcV204";
+/**
+ * The whole site's page views and visitors in the past 7 days, from its analytics, and a round
+ * estimate of its page views a month.
+ */
+export const TRAFFIC = { views: 65656, visitors: 4220, monthViews: 200000 };
 /** The sponsors in those cards, billed monthly, in the order they joined. The remaining places show as open. */
 export const SPONSORS: Sponsor[] = [
   {
