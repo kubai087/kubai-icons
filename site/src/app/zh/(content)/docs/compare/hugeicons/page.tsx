@@ -14,7 +14,7 @@ const FACTS: [string, string, string][] = [
   ["图标数量", "线性 1,663 个，双色 822 个，分层 1,002 个（含角标与斜线变体共 3,168 个）", "免费版有数千个；付费的 Pro 版数量多得多"],
   ["变体", "线性：outline、line-duo、fill 和 solid-tint，全部免费", "免费版只有 Stroke Rounded。Pro 版另有实心、双色、bulk 等风格"],
   ["颜色", "一种颜色，浅色和填充色由它混合得到", "一种颜色；Pro 版的双色风格可设置主色和辅色"],
-  ["软件包", "React、Vue、Svelte、Solid、原生 JavaScript、Web Component、静态 SVG、SwiftUI 和 Go", "React、React Native、Vue、Svelte 和 Angular，图标数据放在单独的软件包里"],
+  ["软件包", "React、Vue、Svelte、Solid、原生 JavaScript、Web Component、静态 SVG、SwiftUI、Flutter 和 Go", "React、React Native、Vue、Svelte 和 Angular，图标数据放在单独的软件包里"],
   ["许可证", "MIT", "免费版为 MIT；Pro 版使用 Hugeicons 的付费许可"],
 ];
 

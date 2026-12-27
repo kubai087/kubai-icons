@@ -391,6 +391,17 @@ export function swiftCase(name: string) {
   if (/^[0-9]/.test(id)) id = "_" + id;
   return SWIFT_KEYWORDS.has(id) ? `\`${id}\`` : id;
 }
+
+/** Words that cannot name a Dart constant. Kept in step with tools/flutter.mjs. */
+const DART_RESERVED = new Set(["assert", "await", "break", "case", "catch", "class", "const", "continue", "default", "do", "else", "enum",
+  "extends", "false", "final", "finally", "for", "if", "in", "is", "new", "null", "rethrow", "return", "super", "switch", "this",
+  "throw", "true", "try", "var", "void", "while", "with", "yield", "hashCode", "runtimeType", "toString", "noSuchMethod"]);
+/** An icon's constant in the Flutter package: alarm-clock → alarmClock. */
+export function dartCase(name: string) {
+  const id = camel(name);
+  if (/^[0-9]/.test(id)) return `n${id}`;
+  return DART_RESERVED.has(id) ? `${id}_` : id;
+}
 export const camel = (s: string) => s.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
 
 /** Splits an unspaced Chinese query into known keywords, longest first: 下载文件 becomes 下载 文件. */

@@ -34,7 +34,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             description: pick(locale, HOME_DESCRIPTION, HOME_DESCRIPTION_ZH),
             url: absolute(localize("/", locale)),
             codeRepository: REPO,
-            programmingLanguage: ["JavaScript", "TypeScript", "Swift", "Go"],
+            programmingLanguage: ["JavaScript", "TypeScript", "Swift", "Dart", "Go"],
             license: "https://opensource.org/license/mit",
             author: { "@type": "Person", name: AUTHOR.name, url: AUTHOR.x },
           },
