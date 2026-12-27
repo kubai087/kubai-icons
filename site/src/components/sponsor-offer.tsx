@@ -57,7 +57,7 @@ const PRODUCTS: [Icon, string][] = [[Rocket, "#5393FF"], [Ghost, "#8B5CF6"], [Do
 /** The icons on either side, from the outside in on the start side and from the inside out on the end side. */
 const CHEERS: [Icon, string, string][][] = [
   [[Gift, "#F43F5E", "size-6 translate-y-2 -rotate-12 opacity-40"], [Star, "#F59E0B", "size-7 -translate-y-2 -rotate-6 opacity-70"], [PartyPopper, "#8B5CF6", "size-8 translate-y-1"]],
-  [[Crown, "#F59E0B", "size-8 -translate-y-1"], [Wand, "#6366F1", "size-7 translate-y-2 rotate-6 opacity-70"], [Trophy, "#F97316", "size-6 -translate-y-2 rotate-12 opacity-40"]],
+  [[Crown, "#F59E0B", "size-8 -translate-y-1"], [Wand, "#6366F1", "size-7 -translate-y-1 rotate-6 opacity-70"], [Trophy, "#F97316", "size-6 translate-y-3 rotate-12 opacity-40"]],
 ];
 
 /** An open place that products try on in turn, cheered on by the icons around it. */
@@ -77,7 +77,7 @@ function Stage() {
     </span>
   ));
   return (
-    <div aria-hidden className="flex h-32 shrink-0 items-center justify-center gap-4 bg-surface">
+    <div aria-hidden className="flex h-32 shrink-0 items-center max-sm:h-28 justify-center gap-4 bg-surface">
       {side(CHEERS[0], 2)}
       <span data-kubai-trigger className="grid size-17 shrink-0 place-items-center rounded-2xl border-[1.5px] border-dashed border-muted-foreground/50 bg-background">
         <span key={turn} className="swap-pop"><PlayOnce Icon={Product} color={color} size={40} delay={250} /></span>
@@ -111,7 +111,7 @@ function CountUp({ value }: { value: number }) {
   );
 }
 
-/** The site's numbers, each beside an icon of its own. On phones the label runs under the icon too, to stay on one line. */
+/** The site's numbers, each beside an icon of its own, in two columns that reach both edges. On phones the label runs under the icon too, to stay on one line. */
 function Stats() {
   const tr = useTr();
   const stats: [label: string, count: number | null, Icon: Icon][] = [
@@ -123,7 +123,7 @@ function Stats() {
     [tr("Total downloads", "npm 累计下载"), COUNTS.total, LinePackage],
   ];
   return (
-    <dl className={cn("grid grid-cols-2 gap-x-3 gap-y-3.5 rounded-card px-4 py-3.5 max-sm:px-3", box)}>
+    <dl className={cn("grid grid-cols-[auto_auto] justify-between gap-x-3 gap-y-3.5 rounded-card px-4 py-3.5 max-sm:gap-y-4 max-sm:border-0 max-sm:bg-transparent max-sm:p-0", box)}>
       {stats.map(([label, count, Icon], i) => count !== null && (
         <div key={label} data-kubai-trigger className="grid grid-cols-[auto_minmax(0,1fr)] content-start gap-x-2.5">
           <PlayOnce Icon={Icon} variant="solid-tint" size={22} delay={300 + i * 120} className="mt-0.5 text-muted-foreground/80" />
@@ -157,27 +157,24 @@ function Offer({ place, title, lead, price, terms, post, checkout, pay, trigger,
   const phone = usePhone();
   const onOpenChange = (open: boolean) => { if (open) track("sponsor_open", { place, sponsor: "open" }); };
   const [before, after] = terms.split("{price}");
-  // The price sits across from the title, or under it where the two don't fit on one line.
-  const heading = "flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5";
   const cost = (
     <p className="text-control text-muted-foreground">
       {before}
-      <span className="text-2xl leading-none font-semibold tracking-tight text-foreground tabular-nums">${price}</span>
+      <span className="text-2xl leading-none font-semibold tracking-tight text-foreground tabular-nums max-sm:text-[2rem] max-sm:leading-none">${price}</span>
       {after}
     </p>
   );
-  // Side by side where both labels fit, otherwise one above the other.
-  const actions = (
-    <div className="flex flex-wrap gap-2.5 *:flex-1 *:px-3">
-      <a href={post} target="_blank" rel="noreferrer" onClick={() => track("sponsor_contact", { place })} className={buttonVariants({ size: "xl", variant: "outline" })}>
-        <XBrandIcon data-icon="inline-start" />
-        {tr("Ask on X", "在 X 上咨询")}
-      </a>
-      <a href={checkout} target="_blank" rel="noreferrer" data-kubai-trigger onClick={() => track("sponsor_checkout", { place })} className={buttonVariants({ size: "xl" })}>
-        <CreditCardIcon data-icon="inline-start" />
-        {pay}
-      </a>
-    </div>
+  const contact = (size: "lg" | "xl") => (
+    <a href={post} target="_blank" rel="noreferrer" onClick={() => track("sponsor_contact", { place })} className={buttonVariants({ size, variant: "outline" })}>
+      <XBrandIcon data-icon="inline-start" />
+      {tr("Ask on X", "在 X 上咨询")}
+    </a>
+  );
+  const payment = (
+    <a href={checkout} target="_blank" rel="noreferrer" data-kubai-trigger onClick={() => track("sponsor_checkout", { place })} className={buttonVariants({ size: "xl" })}>
+      <CreditCardIcon data-icon="inline-start" />
+      {pay}
+    </a>
   );
 
   if (phone) {
@@ -187,18 +184,22 @@ function Offer({ place, title, lead, price, terms, post, checkout, pay, trigger,
         <DrawerContent>
           <DrawerBody className="rounded-t-[inherit]">
             <Stage />
-            <div className="flex flex-col gap-4 px-panel py-4">
+            <div className="flex flex-col gap-5 px-panel py-5">
               <div className="flex flex-col gap-1.5">
-                <div className={heading}>
-                  <DrawerTitle className="font-semibold">{title}</DrawerTitle>
-                  {cost}
-                </div>
-                <DrawerDescription className="text-balance">{lead}</DrawerDescription>
+                <DrawerTitle className="font-semibold">{title}</DrawerTitle>
+                <DrawerDescription className="text-pretty">{lead}</DrawerDescription>
               </div>
               <Stats />
             </div>
           </DrawerBody>
-          <div className={cn("shrink-0 border-t px-panel pt-4", drawerEnd)}>{actions}</div>
+          {/* The price stays in view with the buttons while the rest scrolls. */}
+          <div className={cn("flex shrink-0 flex-col gap-3.5 border-t px-panel pt-4", drawerEnd)}>
+            <div className="flex items-center justify-between gap-3">
+              {cost}
+              {contact("lg")}
+            </div>
+            {payment}
+          </div>
         </DrawerContent>
       </Drawer>
     );
@@ -210,14 +211,18 @@ function Offer({ place, title, lead, price, terms, post, checkout, pay, trigger,
         <Stage />
         <div className="flex flex-col gap-5 p-panel">
           <div className="flex flex-col gap-2">
-            <div className={heading}>
+            {/* The price sits across from the title, or under it where the two don't fit on one line. */}
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5">
               <DialogTitle className="text-subheading font-semibold">{title}</DialogTitle>
               {cost}
             </div>
-            <DialogDescription className="text-balance">{lead}</DialogDescription>
+            <DialogDescription className="text-pretty">{lead}</DialogDescription>
           </div>
           <Stats />
-          {actions}
+          <div className="flex gap-2.5 *:last:flex-1">
+            {contact("xl")}
+            {payment}
+          </div>
         </div>
       </DialogContent>
     </Dialog>
@@ -254,7 +259,7 @@ export function PartnerOffer(props: Pick<OfferProps, "trigger" | "children">) {
       {...props}
       place="partner"
       title={<Title>{tr("Become a partner", "成为合作伙伴")}</Title>}
-      lead={tr("Your site's preview image and link on the partners page, for good", "在合作伙伴页长期展示你的网站预览图和链接")}
+      lead={tr("Your site's preview and link on the partners page, for good", "在合作伙伴页长期展示你的网站预览图和链接")}
       price={PARTNER_PRICE}
       terms={`{price} ${tr("one-time", "一次性付款")}`}
       post={SPONSOR_POST}
