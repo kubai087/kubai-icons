@@ -39,6 +39,18 @@ cd packages/swift && KUBAI_MOTION_REFERENCE=$PWD/.build swift test
 
 Open `packages/swift/Package.swift` in Xcode to try the icons in its previews.
 
+### The Flutter package
+
+`packages/flutter` draws the same icons with Flutter's canvas. The build writes its icon data and constants; the layered icons' motion, which is JavaScript, is written as keyframes by `tools/flutter-layered.mjs`. Its tests hold the motion of every icon against the web runtime's, so a change to an icon or to the motion code can break them. To run them you need Flutter 3.32 or newer and Chrome:
+
+```bash
+node tools/build.mjs --only flutter                # the package's icon data and constants
+node tools/flutter-reference.mjs                   # the web motion, in packages/flutter/.reference
+cd packages/flutter && KUBAI_MOTION_REFERENCE=$PWD/.reference flutter test
+```
+
+`packages/flutter/example` is a gallery of every icon to try them in.
+
 ### The Go packages
 
 `packages/mygo` (for [MyGo](https://github.com/egoist/mygo)) and `packages/nsgo` (for [NSGo](https://github.com/nsgo-dev/nsgo)) are Go modules. Their icon data is generated from the icons here by `packages/go/generate.mjs`, which also holds the runtime code both share (`packages/go/shared`) and turns masks into clip paths for NSGo (`packages/go/masks.mjs`). A pull request that only changes icons does not need to touch them: CI generates the data afresh and runs both packages' tests, and each release's version pull request commits the data. To run them yourself you need Node and Go 1.27.5:
@@ -125,7 +137,7 @@ node styles/duotone/check.mjs                   # two-tone style changes; findin
 node styles/line/check.mjs                      # line style changes; findings.md must list no findings
 ```
 
-For a change to `packages/swift`, also run its tests (see [The Swift package](#the-swift-package)).
+For a change to `packages/swift` or `packages/flutter`, also run its tests (see [The Swift package](#the-swift-package) and [The Flutter package](#the-flutter-package)).
 
 CI runs both, builds every package and the website, and renders contact sheets. Fill in the checklist in the pull request template.
 

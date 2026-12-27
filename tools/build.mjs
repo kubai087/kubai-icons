@@ -7,11 +7,12 @@
 //   packages/solid/dist    kubai-icons-solid: one component per icon
 //   packages/static        kubai-icons-static: standalone SVG files and metadata
 //   packages/style/dist    kubai-icons-style: the command that redraws line icons, and its engine
+//   packages/flutter       kubai_icons: the Flutter package's icon constants and catalogue
 //   site/public/data       chunks the docs site loads
 // Each package also carries the two-tone style (icons-duotone/) under a duotone/ path, and the
 // line style (icons-line/) under a line/ path.
 //
-//   node tools/build.mjs [--only core,react,vue,svelte,solid,static,style,swift,site]
+//   node tools/build.mjs [--only core,react,vue,svelte,solid,static,style,swift,flutter,site]
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,11 +26,12 @@ import { lineStill } from '../packages/core/src/line.js';
 import { ENGINE_VERSION } from '../styles/line/styles.mjs';
 import { writeSwift } from './swift.mjs';
 import { swiftRuntime } from './swift-runtime.mjs';
+import { writeFlutter } from './flutter.mjs';
 import { lineStrokes, packStrokes, shapeStrokes } from './sketch-strokes.mjs';
 
 const args = process.argv.slice(2);
 const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
-const targets = new Set((opt('--only') || 'core,react,vue,svelte,solid,static,style,swift,site').split(','));
+const targets = new Set((opt('--only') || 'core,react,vue,svelte,solid,static,style,swift,flutter,site').split(','));
 const t0 = Date.now();
 
 // --lenient builds what it can and lists what it left out, for local work in progress.
@@ -344,6 +346,14 @@ if (targets.has('swift')) {
   console.log(`KubaiIcons (Swift) → packages/swift (${n.layered} layered, ${n.duotone} two-tone, ${n.line} line icons)`);
 }
 
+// ---------- kubai_icons (Flutter) ----------
+// The Flutter package draws every style on its canvas; the layered icons' motion is sampled at
+// keyframes here, since their definitions are JavaScript (tools/flutter.mjs).
+if (targets.has('flutter')) {
+  const n = await writeFlutter({ root, layered: icons, meta, duo, line: lineIcons, categories: publicCategories, version });
+  console.log(`kubai_icons (Flutter) → packages/flutter (${n.layered} layered, ${n.duotone} two-tone, ${n.line} line icons)`);
+}
+
 // ---------- site data ----------
 /** Enough for the default grid's opening screens on a large display. */
 const FIRST_SCREEN_ICONS = 144;
@@ -472,13 +482,13 @@ if (targets.has('site')) {
   for (const ic of icons) if (ic.base) badged.set(ic.base, [...(badged.get(ic.base) || []), ic.name.slice(ic.base.length + 1)]);
   const intro = `# Kubai Icons
 
-> ${icons.length.toLocaleString('en')} animated icons in one consistent style (${bases.length} objects, plus badged and slashed "off" versions), for React, Vue, Svelte, Solid, SwiftUI, Go (MyGo and NSGo), plain JavaScript, web components and static SVG. MIT licensed. Current version: ${version}.
+> ${icons.length.toLocaleString('en')} animated icons in one consistent style (${bases.length} objects, plus badged and slashed "off" versions), for React, Vue, Svelte, Solid, SwiftUI, Flutter, Go (MyGo and NSGo), plain JavaScript, web components and static SVG. MIT licensed. Current version: ${version}.
 
 Each icon moves like the object on hover: a folder opens, an envelope unseals, a lock springs open. Every color derives from one accent through CSS, so icons follow \`currentColor\`.
 
 Icon names are kebab-case (\`folder-plus\`). In the React, Vue, Svelte, Solid and JavaScript packages each icon is exported in PascalCase (\`FolderPlus\`); React, Vue, Svelte and Solid also export it with an \`Icon\` suffix (\`FolderPlusIcon\`). In the Go packages each icon is a function in package \`kubai\` in MixedCaps, with initialisms in capitals (\`kubai.FolderPlus()\`, \`kubai.FilePDF()\`). Only names in the icon list exist; do not guess others.
 
-Every icon, in all three styles, also comes as a Swift package for SwiftUI (iOS, macOS, visionOS, tvOS and watchOS), drawn and animated natively: https://github.com/kubai087/kubai-icons-swift.
+Every icon, in all three styles, also comes as a Swift package for SwiftUI (iOS, macOS, visionOS, tvOS and watchOS), drawn and animated natively: https://github.com/kubai087/kubai-icons-swift. For Flutter, on every platform it runs on, they come as \`kubai_icons\` on pub.dev.
 `;
   const usage = `## Packages
 
@@ -491,6 +501,7 @@ Every icon, in all three styles, also comes as a Swift package for SwiftUI (iOS,
 | \`kubai-icons\` | Any page: a framework-free API and the \`<kubai-icon>\` web component |
 | \`kubai-icons-static\` | Standalone SVG files for \`<img>\`, design tools, native apps and CDNs |
 | \`KubaiIcons\` (Swift) | SwiftUI on iOS, macOS, visionOS, tvOS and watchOS: all three styles, drawn and animated natively |
+| \`kubai_icons\` (pub.dev) | Flutter 3.32+ on every platform: all three styles, drawn and animated natively |
 
 ## React
 
@@ -593,6 +604,26 @@ Layered icons are \`KubaiIcon\` with \`KubaiIconName\` (badged and slashed ones 
 
 The package data for all three styles is about 1.7 MB compressed.
 
+## Flutter
+
+\`flutter pub add kubai_icons\`. Versions follow the npm packages. Requires Flutter 3.32.
+
+\`\`\`dart
+import 'package:kubai_icons/kubai_icons.dart';
+
+const KubaiIcon(KubaiIcons.folder, color: kubaiBlue)
+KubaiIcon(KubaiIcons.folderPlus, size: 32, variant: KubaiIconVariant.soft, semanticBadge: true)
+KubaiIcon(KubaiIcons.bookmark, selected: saved, onSelectedChanged: save)
+
+KubaiDuotoneIcon(KubaiDuotoneIcons.bell, trigger: unread)   // plays once per change
+KubaiLineIcon(KubaiLineIcons.wifi, active: connecting)      // plays while true
+const KubaiLineIcon(KubaiLineIcons.bell, strokeWidth: 1.5, variant: KubaiLineVariant.lineDuo)
+
+KubaiMotionArea(child: button)                              // plays the icons inside with the whole button
+\`\`\`
+
+Names are the web names in camel case (\`alarm-clock\` is \`alarmClock\`). An icon plays by itself when the mouse is over it or it is tapped. Every widget takes \`size\` and \`color\` (by default the \`IconTheme\`'s), \`badgeColor\`, \`semanticBadge\`, \`active\`, \`trigger\`, \`progress\` (0 to 1), \`interactive\` and \`semanticLabel\`. Only the icons named in the code are built into the app; \`package:kubai_icons/catalog.dart\` lists them all for a picker.
+
 ## Two-tone style
 
 ${duo.length} icons also come in a two-tone style: solid shapes on a 16 grid, a light body with accents in the brand colour, each with a hover motion. Import them from the \`duotone\` path of any package; names and props are the same, so switching style is one import:
@@ -602,7 +633,7 @@ import { Folder, BellOff } from "kubai-icons-react/duotone";
 <Folder size={24} color="#5A76F2" />
 \`\`\`
 
-Also \`kubai-icons-vue/duotone\`, \`kubai-icons-svelte/duotone\`, \`kubai-icons-solid/duotone\`, \`kubai-icons/duotone\`, \`KubaiDuotoneIcon(.folder)\` in the Swift package, \`<kubai-icon name="folder" icon-style="duotone">\` and \`kubai-icons-static/svg-duotone/<name>.svg\` (or \`svg-duotone-mono/\`, in \`currentColor\`). The light tone is the primary at 40% over white; set \`--kd-b\` for another. Two-tone names: ${duo.map((x) => x.def.name).join(', ')}.
+Also \`kubai-icons-vue/duotone\`, \`kubai-icons-svelte/duotone\`, \`kubai-icons-solid/duotone\`, \`kubai-icons/duotone\`, \`KubaiDuotoneIcon(.folder)\` in the Swift package, \`KubaiDuotoneIcon(KubaiDuotoneIcons.folder)\` in the Flutter package, \`<kubai-icon name="folder" icon-style="duotone">\` and \`kubai-icons-static/svg-duotone/<name>.svg\` (or \`svg-duotone-mono/\`, in \`currentColor\`). The light tone is the primary at 40% over white; set \`--kd-b\` for another. Two-tone names: ${duo.map((x) => x.def.name).join(', ')}.
 
 ## Line style
 
@@ -613,7 +644,7 @@ import { Lock, Camera } from "kubai-icons-react/line";
 <Lock size={24} strokeWidth={2} variant="line-duo" />
 \`\`\`
 
-Also \`kubai-icons-vue/line\`, \`kubai-icons-svelte/line\`, \`kubai-icons-solid/line\`, \`kubai-icons/line\`, \`KubaiLineIcon(.lock)\` in the Swift package, \`<kubai-icon name="lock" icon-style="line" stroke-width="2">\` and \`kubai-icons-static/svg-line/<name>.svg\`. Lines are currentColor; the light tone and the fill mix it toward \`--kl-bg\` (white), or set \`--kl-light\` and \`--kl-fill\`. Line names: ${lineIcons.map((x) => x.def.name).join(', ')}.
+Also \`kubai-icons-vue/line\`, \`kubai-icons-svelte/line\`, \`kubai-icons-solid/line\`, \`kubai-icons/line\`, \`KubaiLineIcon(.lock)\` in the Swift package, \`KubaiLineIcon(KubaiLineIcons.lock)\` in the Flutter package, \`<kubai-icon name="lock" icon-style="line" stroke-width="2">\` and \`kubai-icons-static/svg-line/<name>.svg\`. Lines are currentColor; the light tone and the fill mix it toward \`--kl-bg\` (white), or set \`--kl-light\` and \`--kl-fill\`. Line names: ${lineIcons.map((x) => x.def.name).join(', ')}.
 
 ## Updating
 
@@ -629,6 +660,7 @@ New icons come out in new releases. Icons marked "since" a version need at least
 - [JavaScript and web component](${SITE}/docs/javascript/)
 - [Static SVG](${SITE}/docs/static/)
 - [Swift](${SITE}/docs/swift/): all three styles in SwiftUI
+- [Flutter](${SITE}/docs/flutter/): all three styles as Flutter widgets
 - [MyGo](${SITE}/docs/mygo/): every style in MyGo native UI, a Go module by @houko
 - [NSGo](${SITE}/docs/nsgo/): every style in NSGo native UI, a Go module
 - [Two-tone style](${SITE}/docs/guides/duotone/): the solid two-tone icons and how to switch to them
