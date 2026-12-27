@@ -36,8 +36,6 @@ const written = (count: number) => `${count.toLocaleString("en")}+`;
 const HOLD = 1100;
 /** How long a product stays in the open place before the next one takes it. */
 const TURN = 1900;
-/** How long a number takes to count up. */
-const COUNT = 900;
 
 /** An icon that plays its motion once, `delay` milliseconds after it appears, and again when what holds it is hovered. */
 function PlayOnce({ Icon, color, size, delay, variant, className }: { Icon: Icon; color?: string; size: number; delay: number; variant?: "solid-tint"; className?: string }) {
@@ -87,30 +85,6 @@ function Stage() {
   );
 }
 
-/** A number that counts up to its value when it appears. */
-function CountUp({ value }: { value: number }) {
-  const reduced = useReducedMotion();
-  const [progress, setProgress] = useState(0);
-  useEffect(() => {
-    if (reduced) return;
-    let frame = 0;
-    const start = performance.now();
-    const step = (now: number) => {
-      const t = Math.min(1, Math.max(0, now - start) / COUNT);
-      setProgress(1 - (1 - t) ** 4);
-      if (t < 1) frame = requestAnimationFrame(step);
-    };
-    frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
-  }, [reduced]);
-  return (
-    <>
-      <span className="sr-only">{written(value)}</span>
-      <span aria-hidden>{written(reduced ? value : Math.round(value * progress))}</span>
-    </>
-  );
-}
-
 /** The site's numbers, each beside an icon of its own, in two columns that reach both edges. On phones the label runs under the icon too, to stay on one line. */
 function Stats() {
   const tr = useTr();
@@ -128,7 +102,7 @@ function Stats() {
         <div key={label} data-kubai-trigger className="grid grid-cols-[auto_minmax(0,1fr)] content-start gap-x-2.5">
           <PlayOnce Icon={Icon} variant="solid-tint" size={22} delay={300 + i * 120} className="mt-0.5 text-muted-foreground/80" />
           <dt className="order-last col-start-2 text-caption text-muted-foreground max-sm:col-span-2 max-sm:col-start-1 max-sm:mt-0.5">{label}</dt>
-          <dd className="text-lg leading-snug font-medium tracking-tight tabular-nums"><CountUp value={atLeast(count)} /></dd>
+          <dd className="text-lg leading-snug font-medium tracking-tight tabular-nums">{written(atLeast(count))}</dd>
         </div>
       ))}
     </dl>
@@ -157,24 +131,24 @@ function Offer({ place, title, lead, price, terms, post, checkout, pay, trigger,
   const phone = usePhone();
   const onOpenChange = (open: boolean) => { if (open) track("sponsor_open", { place, sponsor: "open" }); };
   const [before, after] = terms.split("{price}");
-  const cost = (
-    <p className="text-control text-muted-foreground">
-      {before}
-      <span className="text-2xl leading-none font-semibold tracking-tight text-foreground tabular-nums max-sm:text-[2rem] max-sm:leading-none">${price}</span>
-      {after}
-    </p>
-  );
-  const contact = (size: "lg" | "xl") => (
-    <a href={post} target="_blank" rel="noreferrer" onClick={() => track("sponsor_contact", { place })} className={buttonVariants({ size, variant: "outline" })}>
-      <XBrandIcon data-icon="inline-start" />
-      {tr("Ask on X", "在 X 上咨询")}
-    </a>
-  );
-  const payment = (
-    <a href={checkout} target="_blank" rel="noreferrer" data-kubai-trigger onClick={() => track("sponsor_checkout", { place })} className={buttonVariants({ size: "xl" })}>
-      <CreditCardIcon data-icon="inline-start" />
-      {pay}
-    </a>
+  const footer = (
+    <>
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-control text-muted-foreground">
+          {before}
+          <span className="text-[2rem] leading-none font-semibold tracking-tight text-foreground tabular-nums">${price}</span>
+          {after}
+        </p>
+        <a href={post} target="_blank" rel="noreferrer" onClick={() => track("sponsor_contact", { place })} className={buttonVariants({ size: "lg", variant: "outline" })}>
+          <XBrandIcon data-icon="inline-start" />
+          {tr("Ask on X", "在 X 上咨询")}
+        </a>
+      </div>
+      <a href={checkout} target="_blank" rel="noreferrer" data-kubai-trigger onClick={() => track("sponsor_checkout", { place })} className={buttonVariants({ size: "xl" })}>
+        <CreditCardIcon data-icon="inline-start" />
+        {pay}
+      </a>
+    </>
   );
 
   if (phone) {
@@ -185,8 +159,8 @@ function Offer({ place, title, lead, price, terms, post, checkout, pay, trigger,
           <DrawerBody className="rounded-t-[inherit]">
             <Stage />
             <div className="flex flex-col gap-5 px-panel py-5">
-              <div className="flex flex-col gap-1.5">
-                <DrawerTitle className="font-semibold">{title}</DrawerTitle>
+              <div className="flex flex-col gap-0.5">
+                <DrawerTitle className="text-heading font-semibold">{title}</DrawerTitle>
                 <DrawerDescription className="text-pretty">{lead}</DrawerDescription>
               </div>
               <Stats />
@@ -194,11 +168,7 @@ function Offer({ place, title, lead, price, terms, post, checkout, pay, trigger,
           </DrawerBody>
           {/* The price stays in view with the buttons while the rest scrolls. */}
           <div className={cn("flex shrink-0 flex-col gap-3.5 border-t px-panel pt-4", drawerEnd)}>
-            <div className="flex items-center justify-between gap-3">
-              {cost}
-              {contact("lg")}
-            </div>
-            {payment}
+            {footer}
           </div>
         </DrawerContent>
       </Drawer>
@@ -210,28 +180,21 @@ function Offer({ place, title, lead, price, terms, post, checkout, pay, trigger,
       <DialogContent data-scrollbar className="max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto [--scrollbar-ends:12px] p-0 sm:max-w-md">
         <Stage />
         <div className="flex flex-col gap-5 p-panel">
-          <div className="flex flex-col gap-2">
-            {/* The price sits across from the title, or under it where the two don't fit on one line. */}
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5">
-              <DialogTitle className="text-subheading font-semibold">{title}</DialogTitle>
-              {cost}
-            </div>
+          <div className="flex flex-col gap-0.5">
+            <DialogTitle className="text-heading font-semibold">{title}</DialogTitle>
             <DialogDescription className="text-pretty">{lead}</DialogDescription>
           </div>
           <Stats />
-          <div className="flex gap-2.5 *:last:flex-1">
-            {contact("xl")}
-            {payment}
-          </div>
+          <div className="flex flex-col gap-3.5">{footer}</div>
         </div>
       </DialogContent>
     </Dialog>
   );
 }
 
-/** An offer's title, after a red heart. */
+/** An offer's title, with a red heart after it. */
 const Title = ({ children }: { children: string }) => (
-  <><Heart aria-hidden size={20} color="#EF4444" className="me-1.5 inline-block size-5 align-[-0.2em]" />{children}</>
+  <>{children}<Heart aria-hidden size={24} color="#EF4444" className="ms-2 inline-block size-6 align-[-0.22em]" /></>
 );
 
 /** What an open sponsor card on the home page costs. */
@@ -241,7 +204,7 @@ export function SponsorOffer(props: Pick<OfferProps, "place" | "trigger" | "chil
     <Offer
       {...props}
       title={<Title>{tr("Sponsor {name}", "赞助 {name}", { name: "Kubai Icons" })}</Title>}
-      lead={tr("Your logo and a short intro on the home page, in {count} languages", "在首页展示你的 Logo 和介绍，覆盖 {count} 种语言", { count: LANGUAGES.length })}
+      lead={tr("Logo and intro on the home page, in {count} languages", "在首页展示你的 Logo 和介绍，覆盖 {count} 种语言", { count: LANGUAGES.length })}
       price={SPONSOR_CARD_PRICE}
       terms={tr("{price} / month", "{price} / 月")}
       post={SPONSOR_CARDS_POST}
@@ -259,7 +222,7 @@ export function PartnerOffer(props: Pick<OfferProps, "trigger" | "children">) {
       {...props}
       place="partner"
       title={<Title>{tr("Become a partner", "成为合作伙伴")}</Title>}
-      lead={tr("Your site's preview and link on the partners page, for good", "在合作伙伴页长期展示你的网站预览图和链接")}
+      lead={tr("Site preview and link on the partners page, for good", "在合作伙伴页长期展示你的网站预览图和链接")}
       price={PARTNER_PRICE}
       terms={`{price} ${tr("one-time", "一次性付款")}`}
       post={SPONSOR_POST}
