@@ -87,7 +87,7 @@ export function SponsorCards({ className }: { className?: string }) {
             <SponsorOffer
               key={i}
               place={`card_${i + 1}`}
-              trigger={<button type="button" data-kubai-trigger data-tip={tr("Pricing and traffic", "报价与流量")} className={cn("group/place text-start", place)} />}
+              trigger={<button type="button" data-kubai-trigger data-tip={tr("Message on X", "在 X 上联系")} className={cn("group/place text-start", place)} />}
             >
               <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-lg border border-dashed border-muted-foreground/60 text-muted-foreground transition-colors group-hover/place:border-foreground/60 group-hover/place:text-foreground">
                 <PlusIcon className="size-4" />

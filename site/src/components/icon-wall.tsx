@@ -168,7 +168,7 @@ function OpenCard({ style }: { style: CSSProperties }) {
         <button
           type="button"
           data-kubai-trigger
-          data-tip={tr("Pricing and traffic", "报价与流量")}
+          data-tip={tr("Message on X", "在 X 上联系")}
           className="group rise-in col-span-4 flex items-center gap-3 rounded-tile border border-dashed border-muted-foreground/50 px-4 text-start leading-snug transition-colors hover:border-foreground/50 hover:bg-surface sm:col-span-2"
           style={style}
         />
