@@ -21,8 +21,12 @@ export function withSource(url: string): string {
 export const SPONSOR_POST = "https://x.com/Kubai087/status/2120923602031919194";
 /** The post on X about the home page's sponsor cards, where open cards link. */
 export const SPONSOR_CARDS_POST = withSource("https://x.com/Kubai087/status/2135900765541609648");
-/** A paid sponsor. The icon is a path under public/; the English line is also a key in the src/i18n catalogs. */
-export type Sponsor = { name: string; site: string; icon: string; line: { en: string; zh: string } };
+/**
+ * A paid sponsor. The icon is a path under public/. A card shows the tagline after the name and the
+ * line below them. The English texts are also keys in the src/i18n catalogs. A no-break space keeps
+ * a term such as "coding agent" on one line.
+ */
+export type Sponsor = { name: string; site: string; icon: string; tagline?: { en: string; zh: string }; line: { en: string; zh: string } };
 /** The one paid sponsor slot on the home page's first screen, billed monthly. null while it is open. */
 export const SPONSOR: Sponsor | null = {
   name: "Airfoil",
@@ -36,7 +40,18 @@ export const SPONSOR: Sponsor | null = {
 /** How many sponsor cards the home page shows below the first screen. */
 export const SPONSOR_PLACES = 3;
 /** The sponsors in those cards, billed monthly, in the order they joined. The remaining places show as open. */
-export const SPONSORS: Sponsor[] = [];
+export const SPONSORS: Sponsor[] = [
+  {
+    name: "Lody",
+    site: "https://lody.ai/",
+    icon: "/sponsors/lody.webp",
+    tagline: { en: "run your coding\u00a0agent anywhere", zh: "随时随地使用你的 coding\u00a0agent" },
+    line: {
+      en: "Keep your existing AI subscription, work across your devices and share sessions with team",
+      zh: "继续使用你已有的 AI 订阅在不同设备间无缝切换，随时与队友共享会话、接力开发",
+    },
+  },
+];
 /** The repository's star count from GitHub's public API, or null when it cannot be read. */
 export async function fetchStars(init?: RequestInit): Promise<number | null> {
   try {
