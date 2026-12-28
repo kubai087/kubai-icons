@@ -97,7 +97,7 @@ line.Folder().View(c, line.Options{Size: 24, Variant: line.SolidTint, StrokeWidt
       <p>新图标会随新版本发布。更新时，再次对模块运行带 <code>@latest</code> 的 <code>go get</code>。</p>
       <p>模块位于主仓库的 <a href={`${REPO}/tree/master/packages/mygo`}>packages/mygo</a>，每次发布时打标签。问题请在那里反馈。</p>
       <h2 id="credits">致谢</h2>
-      <p>Kubai Icons for MyGo 由 <a href="https://github.com/houko">houko</a>（小莫）开发，包括生成器、运行时、投影、字形表和图库。它的提交历史保留在 Kubai Icons 仓库中，<Link href="/zh/docs/nsgo/">NSGo 软件包</Link>也基于它的生成器。你可以在 GitHub 上<a href="https://github.com/sponsors/houko">赞助 houko</a>。</p>
+      <p>Kubai Icons for MyGo 由 <a href="https://github.com/houko">houko</a>（小莫）开发，包括生成器、运行时、投影、字形表和图库。它的提交历史保留在 Kubai Icons 仓库中，<Link href="/zh/docs/nsgo/">NSGo 软件包</Link>也基于它的生成器。你可以在 GitHub 上 <a href="https://github.com/sponsors/houko">赞助 houko</a>。</p>
       <p>两个 Go 模块里的双色和线性包由 <a href="https://github.com/Peek-A-Booo">Peek-A-Booo</a>（Ethan） 开发，他把本库的动效代码移植到了 Go。</p>
     </Prose>
   );

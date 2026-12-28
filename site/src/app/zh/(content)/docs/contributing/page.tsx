@@ -13,9 +13,9 @@ export default function Page() {
       </Title>
       <div className="my-5 space-y-5">
           <h2>申请图标</h2>
-          <p>请提交<a href={`${REPO}/issues/new?template=icon-request.yml`}>图标申请</a>，说明图标的用途、代表它的日常物品，以及它的悬停动效。我们优先处理物品明确的申请。</p>
+          <p>请提交 <a href={`${REPO}/issues/new?template=icon-request.yml`}>图标申请</a>，说明图标的用途、代表它的日常物品，以及它的悬停动效。我们优先处理物品明确的申请。</p>
           <h2>报告图标问题</h2>
-          <p>如果发现接缝外露、小尺寸下内部图形模糊或动效不正确等问题，请提交<a href={`${REPO}/issues/new?template=icon-bug.yml`}>图标问题报告</a>，并附上截图。</p>
+          <p>如果发现接缝外露、小尺寸下内部图形模糊或动效不正确等问题，请提交 <a href={`${REPO}/issues/new?template=icon-bug.yml`}>图标问题报告</a>，并附上截图。</p>
           <h2 id="submit-an-icon">提交图标</h2>
           <p>如果你用 Skill 或手工绘制了图标，又不想发起 Pull Request（PR），可以使用<Link href="/zh/icons/submit/">提交页面</Link>。该页面在浏览器中检查文件，并生成 GitHub Issue。发布 Issue 之前，文件不会上传。</p>
           <p>请将图标导出为 SVG。使用 Skill 时，运行 <code>node scripts/export.mjs</code>。仅提交静态 SVG 即可，图标通过审核后由维护者补充动效。如需提供自己的动效，请附上图标的源文件。</p>

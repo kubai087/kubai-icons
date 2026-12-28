@@ -47,8 +47,8 @@ export const raised = "border border-(--button-raised-border) bg-[image:var(--bu
 export const knob = "border border-(--knob-border) bg-[image:var(--knob)] bg-clip-border [background-origin:border-box] shadow-(--knob-shadow)";
 /** The recessed track a raised thumb sits in. */
 export const well = "bg-(--control-well) shadow-(--control-well-shadow)";
-/** A link or a small action inside a line of text, told apart by its colour. The site does not underline links. */
-export const textLink = "font-medium text-link transition-colors hover:text-foreground";
+/** A link or a small action inside a line of text, told apart by a light dashed line. It keeps the colour of the text around it, as links in Prose do. */
+export const textLink = "underline decoration-dashed decoration-1 decoration-foreground/30 underline-offset-[0.3em] transition-colors hover:decoration-foreground/70";
 /** A quiet text link. */
 export const quietLink = "text-muted-foreground transition-colors hover:text-foreground";
 /** A text link that gets a soft fill on hover, like a ghost button. The fill reaches past the text, which keeps its place. */
