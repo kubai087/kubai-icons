@@ -13,9 +13,22 @@ export const scrollRow = "overflow-x-auto overflow-y-hidden overscroll-x-none [s
 
 type Scroller<T> = { ref: React.RefObject<T | null>; style: CSSProperties | undefined; arrows: ReactNode };
 
-/** The mask that fades out the edges with more content past them. */
-const fade = (to: string, before: boolean, after: boolean) =>
+/** The mask that fades out the ends of a row with more of it past them. */
+const fadeRow = (to: string, before: boolean, after: boolean) =>
   `linear-gradient(to ${to}, ${before ? `transparent ${ARROW}px, #000 ${ARROW + FADE}px` : "#000"}, ${after ? `#000 calc(100% - ${ARROW + FADE}px), transparent calc(100% - ${ARROW}px)` : "#000"})`;
+
+/**
+ * The same for the top and bottom of a column. A narrow clear strip at the edge and a long ramp
+ * that eases in, passing behind the arrow, so a line of text near the edge dims as a whole
+ * instead of being cut in half.
+ */
+const fadeColumn = (before: boolean, after: boolean) => {
+  const ramp = (at: (depth: string) => string, clear: number, full: number) => [`transparent ${at(`${clear}px`)}`, `rgb(0 0 0 / 0.3) ${at(`${(clear + full) / 2}px`)}`, `#000 ${at(`${full}px`)}`];
+  return `linear-gradient(to bottom, ${[
+    ...(before ? ramp((d) => d, 8, 40) : ["#000"]),
+    ...(after ? ramp((d) => `calc(100% - ${d})`, 12, 56).reverse() : ["#000"]),
+  ].join(", ")})`;
+};
 
 /** Follows which edges of a scrolling element have more content past them, and scrolls it by most of its size. */
 function useScrollEdges<T extends HTMLElement>(vertical: boolean) {
@@ -91,16 +104,16 @@ export function useScrollRow<T extends HTMLElement>(arrowClassName?: string): Sc
   return {
     ref,
     // The padding keeps a chosen or focused item clear of the faded edges.
-    style: before || after ? { maskImage: fade(rtl ? "left" : "right", before, after), scrollPaddingInline: ARROW + FADE } : undefined,
+    style: before || after ? { maskImage: fadeRow(rtl ? "left" : "right", before, after), scrollPaddingInline: ARROW + FADE } : undefined,
     arrows: <>{before && arrow(false)}{after && arrow(true)}</>,
   };
 }
 
-/** The same for a list taller than its place, with an arrow up at its top and one down at its bottom. */
-export function useScrollColumn<T extends HTMLElement>(arrowClassName?: string): Scroller<T> {
+/** The same for a box taller than its place, with an arrow up at its top and one down at its bottom. <ScrollArea> puts it together. */
+export function useScrollColumn<T extends HTMLElement>(): Scroller<T> {
   const { ref, edges: { before, after }, scroll } = useScrollEdges<T>(true);
-  const arrow = (towardsEnd: boolean) => (
-    <div className={cn("pointer-events-none absolute inset-x-0 z-10 flex h-9 items-center justify-center", towardsEnd ? "bottom-0" : "top-0", arrowClassName)}>
+  const arrow = (towardsEnd: boolean, shown: boolean) => (
+    <div className={cn("pointer-events-none absolute inset-x-0 z-10 flex h-9 items-center justify-center transition-opacity duration-150 motion-reduce:transition-none", towardsEnd ? "bottom-0" : "top-0", !shown && "opacity-0 *:pointer-events-none")}>
       <EdgeArrow onClick={() => scroll(towardsEnd)}>
         {towardsEnd ? <ChevronDownIcon className="size-3.5" /> : <ChevronUpIcon className="size-3.5" />}
       </EdgeArrow>
@@ -108,7 +121,7 @@ export function useScrollColumn<T extends HTMLElement>(arrowClassName?: string):
   );
   return {
     ref,
-    style: before || after ? { maskImage: fade("bottom", before, after), scrollPaddingBlock: ARROW + FADE } : undefined,
-    arrows: <>{before && arrow(false)}{after && arrow(true)}</>,
+    style: before || after ? { maskImage: fadeColumn(before, after), scrollPaddingBlock: "40px 56px" } : undefined,
+    arrows: <>{arrow(false, before)}{arrow(true, after)}</>,
   };
 }

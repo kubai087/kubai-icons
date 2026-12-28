@@ -15,7 +15,7 @@ import { LineIcon } from "@/components/kit/line-icon";
 import { warmIcon } from "@/components/kit/icon-image";
 import { Swatches } from "@/components/kit/swatches";
 import { Glide } from "@/components/kit/glide";
-import { useScrollColumn } from "@/components/kit/scroll-row";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { navItem, tile as tileStyle } from "@/components/kit/styles";
 import { BottomNav } from "@/components/kit/bottom-nav";
 import { useCollection } from "@/lib/collection";
@@ -147,7 +147,6 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   const query = useDeferredValue(q);
   const input = useRef<HTMLInputElement>(null);
   const bar = useRef<HTMLDivElement>(null);
-  const side = useScrollColumn<HTMLElement>("me-2");
 
   const [failed, setFailed] = useState(false);
   // What the address asks for shows from the first paint, while the icons are still loading.
@@ -420,11 +419,10 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
     <>
     <div className="grid gap-8 lg:grid-cols-[220px_1fr]">
       <aside className="hidden lg:block">
-        <div className="sticky top-[calc(var(--header)+var(--stick))] -me-2">
-          <nav ref={side.ref} style={side.style} data-scrollbar className="relative isolate max-h-[calc(100dvh-var(--header)-2*var(--stick))] space-y-0.5 overflow-y-auto pe-2">
-            {categoryList()}
-          </nav>
-          {side.arrows}
+        <div className="sticky top-[calc(var(--header)+var(--stick))]">
+          <ScrollArea bar={false} className="max-h-[calc(100dvh-var(--header)-2*var(--stick))]">
+            <nav className="relative isolate space-y-0.5">{categoryList()}</nav>
+          </ScrollArea>
         </div>
       </aside>
       <div className="min-w-0 space-y-5 lg:space-y-3">

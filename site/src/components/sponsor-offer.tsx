@@ -13,6 +13,7 @@ import { box } from "@/components/kit/styles";
 import { buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Drawer, DrawerBody, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger, drawerEnd } from "@/components/ui/drawer";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { track } from "@/lib/analytics";
 import { LANGUAGES } from "@/lib/i18n";
 import { AUTHOR_MESSAGE, PARTNER_CHECKOUT, PARTNER_PRICE, SPONSOR_CARD_PRICE, SPONSOR_CHECKOUT, STARS_FALLBACK, TRAFFIC } from "@/lib/site";
@@ -176,16 +177,18 @@ function Offer({ place, title, lead, price, terms, checkout, pay, trigger, child
   return (
     <Dialog onOpenChange={onOpenChange}>
       <DialogTrigger render={trigger}>{children}</DialogTrigger>
-      <DialogContent data-scrollbar className="max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto [--scrollbar-ends:12px] p-0 sm:max-w-md">
-        <Stage />
-        <div className="flex flex-col gap-5 p-panel">
-          <div className="flex flex-col gap-0.5">
-            <DialogTitle className="text-heading font-semibold">{title}</DialogTitle>
-            <DialogDescription className="text-pretty">{lead}</DialogDescription>
+      <DialogContent className="gap-0 p-0 sm:max-w-md">
+        <ScrollArea className="max-h-[calc(100dvh-2rem)] rounded-[inherit]" viewClassName="rounded-[inherit] [--scrollbar-ends:12px]">
+          <Stage />
+          <div className="flex flex-col gap-5 p-panel">
+            <div className="flex flex-col gap-0.5">
+              <DialogTitle className="text-heading font-semibold">{title}</DialogTitle>
+              <DialogDescription className="text-pretty">{lead}</DialogDescription>
+            </div>
+            <Stats />
+            <div className="flex flex-col gap-3.5">{footer}</div>
           </div>
-          <Stats />
-          <div className="flex flex-col gap-3.5">{footer}</div>
-        </div>
+        </ScrollArea>
       </DialogContent>
     </Dialog>
   );

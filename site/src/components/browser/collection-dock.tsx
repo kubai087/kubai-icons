@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { BookmarkFillIcon, DownloadIcon, LinkIcon, XIcon } from "@/components/kit/ui-icons";
 import { Button } from "@/components/ui/button";
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle, drawerEnd } from "@/components/ui/drawer";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { copyText } from "@/components/copy-button";
 import { IconImage } from "@/components/kit/icon-image";
@@ -109,7 +110,7 @@ export function CollectionDock() {
           options={[{ value: "color", label: tr("Color", "彩色") }, { value: "soft", label: tr("Soft", "柔和") }]}
         />
       </div>
-      <div data-scrollbar className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-panel pb-4">
+      <ScrollArea arrows={!phone} className="flex-1" viewClassName="overscroll-contain px-panel pb-4">
         {failed ? (
           <div className="grid place-items-center gap-3 rounded-panel border border-dashed py-20 text-center">
             <p className="text-muted-foreground">{tr("The collection could not be loaded", "收藏夹加载失败")}</p>
@@ -128,7 +129,7 @@ export function CollectionDock() {
             <TilesWait count={shown.length} size={28} />
           </div>
         )}
-      </div>
+      </ScrollArea>
       <SheetFooter className={cn("border-t p-panel", phone && drawerEnd)}>
         <div className="flex items-center gap-2">
           <Segmented value={format} onChange={setFormat} label={tr("File format", "文件格式")} options={[{ value: "svg", label: "SVG" }, { value: "png", label: "PNG" }]} />

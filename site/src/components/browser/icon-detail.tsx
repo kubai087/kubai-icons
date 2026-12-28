@@ -238,7 +238,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
     };
   }, [meta, P, color, variant, mainBc, duo, line, lineVariant, stroke, shaped, still]);
   // A drawing is long: it scrolls in a block of a usual height.
-  const tall = (k: string) => (shaped && k === "html" ? "[&_pre]:h-36 [&_pre]:overflow-y-auto" : undefined);
+  const tall = (k: string) => shaped && k === "html";
   // A saved tab with no snippet (an unknown or retired value) shows React instead.
   const shownLang = lang in snippets ? lang : "react";
   const samples = useSmoothHeight<HTMLDivElement>(snippets[shownLang]);
@@ -410,11 +410,11 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
                 height eases from one to the next. */}
             <div ref={samples} className="grid grid-rows-[minmax(0,1fr)]">
               {Object.keys(snippets).map((k) => (
-                <CodeBlock key={k} code={snippets[k]} className={cn("invisible [grid-area:1/1] max-sm:hidden", tall(k))} />
+                <CodeBlock key={k} code={snippets[k]} short={tall(k)} className="invisible [grid-area:1/1] max-sm:hidden" />
               ))}
               {Object.keys(snippets).map((k) => (
                 <TabsContent key={k} value={k} className={cn("[grid-area:1/1] inert:hidden", tall(k) && "relative sm:[grid-area:1/1/3/2]")}>
-                  <CodeBlock code={snippets[k]} html={highlightSnippet(snippets[k])} className={cn("h-full overflow-hidden", tall(k), tall(k) && "sm:absolute sm:inset-0 sm:[&_pre]:h-full")} onCopy={() => { track("icon_copy", { icon: meta.name, format: k }); }} />
+                  <CodeBlock code={snippets[k]} html={highlightSnippet(snippets[k])} short={tall(k)} className={cn("h-full overflow-hidden", tall(k) && "sm:absolute sm:inset-0 sm:[&_[data-slot=scroll-area]]:h-full")} onCopy={() => { track("icon_copy", { icon: meta.name, format: k }); }} />
                 </TabsContent>
               ))}
               {/* The HTML code is drawn in the chosen style already, so it takes the command's place. */}

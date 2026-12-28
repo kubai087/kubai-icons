@@ -3,6 +3,7 @@
 // it closes with a swipe down as well as with its button or a tap outside.
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer";
 import { CloseButton, closeCorner } from "@/components/ui/close-button";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 
 // The same easing as the drawer's swipe, so a released swipe and a tap on the backdrop close alike.
@@ -36,9 +37,9 @@ function DrawerContent({ className, closeClassName, children, ...props }: Omit<D
   );
 }
 
-/** The part that scrolls. A swipe down closes the drawer once this is scrolled to the top. */
+/** The part that scrolls. A swipe down closes the drawer once this is scrolled to the top. Its edges fade without arrows, which would sit on the handle. */
 const DrawerBody = ({ className, ...props }: React.ComponentProps<"div">) => (
-  <div data-scrollbar className={cn("min-h-0 overflow-y-auto overscroll-contain outline-none", className)} {...props} />
+  <ScrollArea arrows={false} className="flex-initial rounded-t-[inherit]" viewClassName={cn("overscroll-contain outline-none", className)} {...props} />
 );
 
 const DrawerTitle = ({ className, ...props }: DrawerPrimitive.Title.Props) => (
