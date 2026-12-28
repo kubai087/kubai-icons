@@ -152,7 +152,7 @@ node styles/duotone/check.mjs                   # two-tone style changes; findin
 node styles/line/check.mjs                      # line style changes; findings.md must list no findings
 ```
 
-For a change to `packages/swift` or `packages/flutter`, also run its tests (see [The Swift package](#the-swift-package) and [The Flutter package](#the-flutter-package)).
+For a change to `packages/swift`, `packages/flutter` or `packages/rust`, also run its tests (see [The Swift package](#the-swift-package), [The Flutter package](#the-flutter-package) and [The Rust package](#the-rust-package)).
 
 CI runs both, builds every package and the website, and renders contact sheets. Fill in the checklist in the pull request template.
 

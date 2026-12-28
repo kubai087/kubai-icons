@@ -13,7 +13,7 @@ const FACTS: [string, string, string][] = [
   ["Icons", "1,663 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)", "More than 1,500, each in every weight"],
   ["Variants", "Line: adjustable stroke width, plus outline, line-duo, fill and solid-tint. Layered: color and soft", "Thin, light, regular, bold, fill and duotone"],
   ["Color", "One accent color; light tones, fill tints and gradients are derived from it", "One color; duotone adds a lighter fill of the same color"],
-  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, SwiftUI, Flutter and Go", "React, Vue, an icon font for the web, SVG files, and libraries for Flutter, SwiftUI and other platforms"],
+  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, SwiftUI, Flutter, Rust and Go", "React, Vue, an icon font for the web, SVG files, and libraries for Flutter, SwiftUI and other platforms"],
   ["License", "MIT", "MIT"],
 ];
 
@@ -51,7 +51,7 @@ export default function Page() {
       <ul>
         <li>You want to match icon weight to your typography, from thin to bold, or switch to fill for active states.</li>
         <li>You need one flat style across a very wide range of objects.</li>
-        <li>You build for a platform that Kubai Icons has no package for, such as Flutter.</li>
+        <li>You build for a platform that Kubai Icons has no package for.</li>
         <li>You prefer an icon font for plain HTML.</li>
       </ul>
       <h2>When to choose Kubai Icons</h2>

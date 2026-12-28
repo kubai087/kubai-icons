@@ -5,6 +5,8 @@ export const REPO = "https://github.com/kubai087/kubai-icons";
 export const SWIFT_REPO = "https://github.com/kubai087/kubai-icons-swift";
 /** The Flutter package on pub.dev. */
 export const FLUTTER_PACKAGE = "kubai_icons";
+/** The Rust package on crates.io. */
+export const RUST_PACKAGE = "kubai-icons";
 /** The icons the home page's Modules demo can import. */
 export const MODULE_DEMO = ["folder", "bell", "lock", "mail"];
 export const AUTHOR = { name: "Kubai087", x: "https://x.com/kubai087" } as const;
@@ -140,16 +142,16 @@ export const productPrompt = (locale: Locale = "en") =>
   pick(
     locale,
     `Add Kubai Icons to this project:
-1. Install the package for its framework: kubai-icons-react for React or Next.js, kubai-icons-vue for Vue or Nuxt, kubai-icons-svelte for Svelte or SvelteKit, kubai-icons-solid for Solid 1.9+ or SolidStart, the Swift package at {swift} for SwiftUI, {flutter} from pub.dev for Flutter, the Go module {repoPath}/packages/mygo or {repoPath}/packages/nsgo for MyGo or NSGo, kubai-icons for anything else.
+1. Install the package for its framework: kubai-icons-react for React or Next.js, kubai-icons-vue for Vue or Nuxt, kubai-icons-svelte for Svelte or SvelteKit, kubai-icons-solid for Solid 1.9+ or SolidStart, the Swift package at {swift} for SwiftUI, {flutter} from pub.dev for Flutter, the crate {rust} for Rust, the Go module {repoPath}/packages/mygo or {repoPath}/packages/nsgo for MyGo or NSGo, kubai-icons for anything else.
 2. Find icons by name and tags in {site}/data/index.json. Usage is at {site}/docs/.
 3. Replace the icons in the navigation and main actions with Kubai Icons of the same meaning. Keep their sizes and colors, and change no other code.
 4. Run the project's build, then tell me which icons changed. List any with no good match instead of forcing one.`,
     `把 Kubai Icons 接入这个项目：
-1. 根据项目的框架安装对应的包：React 或 Next.js 用 kubai-icons-react，Vue 或 Nuxt 用 kubai-icons-vue，Svelte 或 SvelteKit 用 kubai-icons-svelte，Solid 1.9+ 或 SolidStart 用 kubai-icons-solid，SwiftUI 用 Swift 软件包 {swift}，Flutter 用 pub.dev 上的 {flutter}，MyGo 或 NSGo 用 Go 模块 {repoPath}/packages/mygo 或 {repoPath}/packages/nsgo，其他情况用 kubai-icons。
+1. 根据项目的框架安装对应的包：React 或 Next.js 用 kubai-icons-react，Vue 或 Nuxt 用 kubai-icons-vue，Svelte 或 SvelteKit 用 kubai-icons-svelte，Solid 1.9+ 或 SolidStart 用 kubai-icons-solid，SwiftUI 用 Swift 软件包 {swift}，Flutter 用 pub.dev 上的 {flutter}，Rust 用 crates.io 上的 {rust}，MyGo 或 NSGo 用 Go 模块 {repoPath}/packages/mygo 或 {repoPath}/packages/nsgo，其他情况用 kubai-icons。
 2. 在 {site}/data/index.json 中按名称和标签查找图标，用法参考 {site}/docs/。
 3. 把导航和主要按钮上的图标换成含义相同的 Kubai Icons，保持原有的尺寸和颜色，不改动其他代码。
 4. 运行项目的构建，然后告诉我换了哪些图标。没有合适的就列出来，不要勉强替换。`,
-    { site: SITE_URL, repo: REPO, swift: SWIFT_REPO, flutter: FLUTTER_PACKAGE, repoPath: REPO.replace(/^https:\/\//, "") },
+    { site: SITE_URL, repo: REPO, swift: SWIFT_REPO, flutter: FLUTTER_PACKAGE, rust: RUST_PACKAGE, repoPath: REPO.replace(/^https:\/\//, "") },
   );
 /** A prompt that has an agent choose icon files for a slide deck or a document. */
 export const slidesPrompt = (locale: Locale = "en") =>

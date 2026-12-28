@@ -14,7 +14,7 @@ const FACTS: [string, string, string][] = [
   ["Icons", "1,663 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)", "More than 5,000 outline icons, about 1,000 of them also filled"],
   ["Variants", "Line: outline, line-duo, fill and solid-tint, for every icon", "Outline, and a separate filled icon where one exists"],
   ["Color", "One color; the light tone and fill tint are mixed from it", "One color for the stroke or the fill"],
-  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, SwiftUI, Flutter and Go", "React, Vue, Svelte, Solid, Preact, Angular, React Native, a webfont and SVG files"],
+  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, SwiftUI, Flutter, Rust and Go", "React, Vue, Svelte, Solid, Preact, Angular, React Native, a webfont and SVG files"],
   ["License", "MIT", "MIT"],
 ];
 

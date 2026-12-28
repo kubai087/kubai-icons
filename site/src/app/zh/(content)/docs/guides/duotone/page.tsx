@@ -40,6 +40,7 @@ import { Folder, BellOff } from "kubai-icons-react/line";
       </table>
       <p>静态文件位于 <code>kubai-icons-static</code> 中。双色与线性图标的总数少于含角标变体的分层图标，其中大部分与分层图标同名，少数只存在于单一风格。完整列表见 <code>kubai-icons/duotone/icons.json</code> 和 <code>kubai-icons/line/icons.json</code>，仅在单一风格中提供的图标标有 <code>only: true</code>。线性图标还支持粗细调节、四种变体，以及从圆润到锐利的<Link href="/zh/docs/guides/style-engine/">风格引擎</Link>，详见<Link href="/zh/docs/guides/line/">线性风格</Link>。</p>
       <p>在 SwiftUI 中，<Link href="/zh/docs/swift/">Swift 软件包</Link>会原生绘制双色图标。名称相同，改为驼峰写法，例如 <code>KubaiDuotoneIcon(.folderPlus)</code>。</p>
+      <p><Link href="/zh/docs/flutter/">Flutter</Link> 和 <Link href="/zh/docs/rust/">Rust</Link> 软件包也提供这些图标，分别写作 <code>KubaiDuotoneIcon(KubaiDuotoneIcons.folder)</code> 和 <code>duotone::folder()</code>。</p>
       <p>在 Go 中，<Link href="/zh/docs/mygo/">MyGo</Link> 和 <Link href="/zh/docs/nsgo/">NSGo</Link> 模块的 <code>duotone</code> 包会原生绘制双色图标，名称改为 MixedCaps 写法，例如 <code>duotone.FolderPlus()</code>。</p>
       <h2>颜色</h2>
       <p>主色取 <code>color</code>，未设置时取 <code>currentColor</code>。浅色由主色以 40% 与白色混合得到。如需自行指定浅色（例如在深色背景上），设置 <code>--kd-b</code>：</p>

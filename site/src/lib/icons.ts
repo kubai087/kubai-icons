@@ -402,6 +402,17 @@ export function dartCase(name: string) {
   if (/^[0-9]/.test(id)) return `n${id}`;
   return DART_RESERVED.has(id) ? `${id}_` : id;
 }
+
+/** Words that cannot name a function of the Rust package. Kept in step with packages/rust/names.mjs. */
+const RUST_RESERVED = new Set(["paint", "abstract", "as", "async", "await", "become", "box", "break", "const", "continue", "crate", "do", "dyn",
+  "else", "enum", "extern", "false", "final", "fn", "for", "gen", "if", "impl", "in", "let", "loop", "macro", "match", "mod", "move", "mut",
+  "override", "priv", "pub", "ref", "return", "self", "static", "struct", "super", "trait", "true", "try", "type", "typeof", "union", "unsafe",
+  "unsized", "use", "virtual", "where", "while", "yield"]);
+/** An icon's function in the Rust package: alarm-clock → alarm_clock. */
+export function rustCase(name: string) {
+  const id = name.replaceAll("-", "_").replace(/^[0-9]/, "_$&");
+  return RUST_RESERVED.has(id) ? `${id}_` : id;
+}
 export const camel = (s: string) => s.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
 
 /** Splits an unspaced Chinese query into known keywords, longest first: 下载文件 becomes 下载 文件. */

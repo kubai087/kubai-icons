@@ -38,6 +38,7 @@ import { Lock, Camera } from "kubai-icons-react/line";
       </table>
       <p>大部分线性图标都有同名的分层图标，少数只在线性风格中提供。完整列表见 <code>kubai-icons/line/icons.json</code>，其中只有线性版的图标带有 <code>only: true</code>。</p>
       <p>在 SwiftUI 中，<Link href="/zh/docs/swift/">Swift 软件包</Link>会原生绘制线性图标，线条粗细和变体与网页版相同：<code>KubaiLineIcon(.lock, strokeWidth: 1.5, variant: .lineDuo)</code>。</p>
+      <p><Link href="/zh/docs/flutter/">Flutter</Link> 和 <Link href="/zh/docs/rust/">Rust</Link> 软件包也提供这些图标，分别写作 <code>KubaiLineIcon(KubaiLineIcons.lock)</code> 和 <code>line::lock()</code>。</p>
       <p>在 Go 中，<Link href="/zh/docs/mygo/">MyGo</Link> 和 <Link href="/zh/docs/nsgo/">NSGo</Link> 模块的 <code>line</code> 包会原生绘制线性图标，支持全部四种变体和任意描边宽度：<code>{"line.Lock().View(line.Options{Variant: line.SolidTint, StrokeWidth: 1.5})"}</code>。</p>
       <h2>粗细</h2>
       <p><code>strokeWidth</code> 可取大于 0 的任意值，默认为 2；本站的图标库提供 0.25 到 3，初始为 1.75。建议与旁边文字的字重对应：细体用 1.5，常规用 2，中等用 2.25，粗体用 2.5。在 Vue 中写作 <code>:stroke-width</code>，在 Web Component 上写作 <code>stroke-width</code>。</p>

@@ -22,6 +22,7 @@ export const DOCS = [
     { href: "/docs/static/", label: "Static SVG", zh: "静态 SVG" },
     { href: "/docs/swift/", label: "Swift", zh: "Swift" },
     { href: "/docs/flutter/", label: "Flutter", zh: "Flutter" },
+    { href: "/docs/rust/", label: "Rust", zh: "Rust" },
     { href: "/docs/mygo/", label: "MyGo", zh: "MyGo" },
     { href: "/docs/nsgo/", label: "NSGo", zh: "NSGo" },
   ] },

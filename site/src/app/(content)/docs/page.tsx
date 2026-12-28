@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Prose, Title, Code } from "@/components/docs/prose";
 import { REPO } from "@/lib/site";
 
-export const metadata = pageMeta({ title: "Introduction", path: "/docs/", description: "Install Kubai Icons, a library of layered SVG icons with hover motion, and use it in React, Vue, Svelte, Solid, SwiftUI, Flutter, Go, plain JavaScript or as static SVG." });
+export const metadata = pageMeta({ title: "Introduction", path: "/docs/", description: "Install Kubai Icons, a library of layered SVG icons with hover motion, and use it in React, Vue, Svelte, Solid, SwiftUI, Flutter, Rust, Go, plain JavaScript or as static SVG." });
 
 export default function Page() {
   return (
@@ -30,6 +30,7 @@ export default function Page() {
               <tr><td><code>kubai-icons-static</code></td><td>SVG files for <code>&lt;img&gt;</code> tags, design tools and pages without JavaScript</td><td><Link href="/docs/static/">Static SVG package</Link></td></tr>
               <tr><td><code>KubaiIcons</code> (Swift)</td><td>SwiftUI on iOS, macOS, visionOS, tvOS and watchOS, in all three styles</td><td><Link href="/docs/swift/">Swift package</Link></td></tr>
               <tr><td><code>kubai_icons</code> (Flutter)</td><td>Flutter on every platform it runs on, in all three styles</td><td><Link href="/docs/flutter/">Flutter package</Link></td></tr>
+              <tr><td><code>kubai-icons</code> (Rust)</td><td>SVG frames for any Rust program, in all three styles</td><td><Link href="/docs/rust/">Rust package</Link></td></tr>
               <tr><td><code>packages/mygo</code> (Go)</td><td>MyGo native UI, in all three styles</td><td><Link href="/docs/mygo/">MyGo package</Link></td></tr>
               <tr><td><code>packages/nsgo</code> (Go)</td><td>NSGo native UI on desktop, mobile and the web, in all three styles</td><td><Link href="/docs/nsgo/">NSGo package</Link></td></tr>
             </tbody>
@@ -77,6 +78,9 @@ npm install kubai-icons-static@latest   # static SVG files`} />
           </p>
           <p>
             For the Flutter package, run <code>flutter pub upgrade --major-versions kubai_icons</code>.
+          </p>
+          <p>
+            For the Rust package, raise the version of <code>kubai-icons</code> in <code>Cargo.toml</code>.
           </p>
           <p>
             For the Go packages, run <code>go get</code> on the module with <code>@latest</code> again.

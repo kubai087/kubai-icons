@@ -13,7 +13,7 @@ const FACTS: [string, string, string][] = [
   ["Icons", "1,663 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)", "About 2,000 in the free set, including brand logos; Pro has many more"],
   ["Sizing", "A size prop in pixels", "Sizes relative to the text, such as lg or 2x"],
   ["Color", "One accent color; every shade is derived from it", "One color; duotone icons take a primary and a secondary color"],
-  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, SwiftUI, Flutter and Go", "Web fonts with CSS, SVG with JavaScript, and components for React, Vue and Angular"],
+  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, SwiftUI, Flutter, Rust and Go", "Web fonts with CSS, SVG with JavaScript, and components for React, Vue and Angular"],
   ["License", "MIT", "Free: icons CC BY 4.0, fonts SIL OFL 1.1, code MIT. Pro: a paid license"],
 ];
 

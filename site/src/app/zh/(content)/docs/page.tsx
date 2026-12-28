@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Prose, Title, Code } from "@/components/docs/prose";
 import { REPO } from "@/lib/site";
 
-export const metadata = pageMeta({ title: "简介", path: "/zh/docs/", description: "安装 Kubai Icons 分层 SVG 图标库，并在 React、Vue、Svelte、Solid、SwiftUI、Flutter、Go 和原生 JavaScript 中使用；也可直接使用静态 SVG。" });
+export const metadata = pageMeta({ title: "简介", path: "/zh/docs/", description: "安装 Kubai Icons 分层 SVG 图标库，并在 React、Vue、Svelte、Solid、SwiftUI、Flutter、Rust、Go 和原生 JavaScript 中使用；也可直接使用静态 SVG。" });
 
 export default function Page() {
   return (
@@ -30,6 +30,7 @@ export default function Page() {
               <tr><td><code>kubai-icons-static</code></td><td>SVG 文件，用于 <code>&lt;img&gt;</code> 标签、设计工具和不使用 JavaScript 的页面</td><td><Link href="/zh/docs/static/">静态 SVG 包</Link></td></tr>
               <tr><td><code>KubaiIcons</code>（Swift）</td><td>iOS、macOS、visionOS、tvOS 和 watchOS 上的 SwiftUI，提供全部三种风格</td><td><Link href="/zh/docs/swift/">Swift 包</Link></td></tr>
               <tr><td><code>kubai_icons</code>（Flutter）</td><td>Flutter 支持的所有平台，提供全部三种风格</td><td><Link href="/zh/docs/flutter/">Flutter 包</Link></td></tr>
+              <tr><td><code>kubai-icons</code>（Rust）</td><td>为任何 Rust 程序输出 SVG 画面，提供全部三种风格</td><td><Link href="/zh/docs/rust/">Rust 包</Link></td></tr>
               <tr><td><code>packages/mygo</code>（Go）</td><td>MyGo 原生界面，提供全部三种风格</td><td><Link href="/zh/docs/mygo/">MyGo 包</Link></td></tr>
               <tr><td><code>packages/nsgo</code>（Go）</td><td>桌面端、移动端和网页上的 NSGo 原生界面，提供全部三种风格</td><td><Link href="/zh/docs/nsgo/">NSGo 包</Link></td></tr>
             </tbody>
@@ -77,6 +78,9 @@ npm install kubai-icons-static@latest   # static SVG files`} />
           </p>
           <p>
             Flutter 软件包运行 <code>flutter pub upgrade --major-versions kubai_icons</code> 更新。
+          </p>
+          <p>
+            Rust 软件包在 <code>Cargo.toml</code> 中调高 <code>kubai-icons</code> 的版本号来更新。
           </p>
           <p>
             Go 软件包再次对模块运行带 <code>@latest</code> 的 <code>go get</code> 即可更新。

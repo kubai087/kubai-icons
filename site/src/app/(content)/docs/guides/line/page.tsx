@@ -38,6 +38,7 @@ import { Lock, Camera } from "kubai-icons-react/line";
       </table>
       <p>Most line icons have a layered icon of the same name; a few exist only in this style. The full list is in <code>kubai-icons/line/icons.json</code>, where those few carry <code>only: true</code>.</p>
       <p>In SwiftUI, the <Link href="/docs/swift/">Swift package</Link> draws the line icons natively, with the same stroke widths and variants: <code>KubaiLineIcon(.lock, strokeWidth: 1.5, variant: .lineDuo)</code>.</p>
+      <p>The <Link href="/docs/flutter/">Flutter</Link> and <Link href="/docs/rust/">Rust</Link> packages have them too, as <code>KubaiLineIcon(KubaiLineIcons.lock)</code> and <code>line::lock()</code>.</p>
       <p>In Go, the <code>line</code> package of the <Link href="/docs/mygo/">MyGo</Link> and <Link href="/docs/nsgo/">NSGo</Link> modules draws the line icons natively, in every variant and at any stroke width: <code>{"line.Lock().View(line.Options{Variant: line.SolidTint, StrokeWidth: 1.5})"}</code>.</p>
       <h2>Stroke width</h2>
       <p><code>strokeWidth</code> takes any width above 0, and defaults to 2; the browser on this site offers 0.25 to 3 and starts at 1.75. Match it to the weight of the text beside the icon: 1.5 for light text, 2 for regular, 2.25 for medium and 2.5 for bold. In Vue write <code>:stroke-width</code>, and on the web component <code>stroke-width</code>.</p>

@@ -19,16 +19,11 @@ import { duoMarkup } from '../core/src/duotone.js';
 import { parse, serialize } from '../core/src/render.js';
 import { loadIcons } from '../../tools/registry.mjs';
 import { layeredScenes } from './layered.mjs';
+import { rustName } from './names.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), root = path.join(here, '../..');
 const at = process.argv.indexOf('--numbers'), numbersDir = at > 0 && path.resolve(process.argv[at + 1]);
 const { version } = JSON.parse(fs.readFileSync(path.join(here, '../core/package.json'), 'utf8'));
-// Rust's keywords, and the function each style's module has beside its icons.
-const RESERVED = new Set('paint abstract as async await become box break const continue crate do dyn else enum extern false final fn for gen if impl in let loop macro match mod move mut override priv pub ref return self static struct super trait true try type typeof union unsafe unsized use virtual where while yield'.split(' '));
-const rustName = (name) => {
-  const snake = name.replaceAll('-', '_').replace(/^\d/, '_$&');
-  return RESERVED.has(snake) ? snake + '_' : snake;
-};
 const pack = (data) => zlib.deflateRawSync(JSON.stringify(data), { level: 9 }).toString('base64');
 
 /** Writes a style's icons: [{ name, data }], data the Rust expression that reads the icon. */
