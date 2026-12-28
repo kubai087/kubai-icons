@@ -488,7 +488,7 @@ Each icon moves like the object on hover: a folder opens, an envelope unseals, a
 
 Icon names are kebab-case (\`folder-plus\`). In the React, Vue, Svelte, Solid and JavaScript packages each icon is exported in PascalCase (\`FolderPlus\`); React, Vue, Svelte and Solid also export it with an \`Icon\` suffix (\`FolderPlusIcon\`). In the Go packages each icon is a function in package \`kubai\` in MixedCaps, with initialisms in capitals (\`kubai.FolderPlus()\`, \`kubai.FilePDF()\`). Only names in the icon list exist; do not guess others.
 
-Every icon, in all three styles, also comes as a Swift package for SwiftUI (iOS, macOS, visionOS, tvOS and watchOS), drawn and animated natively: https://github.com/kubai087/kubai-icons-swift. For Flutter, on every platform it runs on, they come as \`kubai_icons\` on pub.dev. For Rust, the \`kubai-icons\` crate on crates.io writes them as SVG, frame by frame.
+Every icon, in all three styles, also comes as a Swift package for SwiftUI (iOS, macOS, visionOS, tvOS and watchOS), drawn and animated natively: https://github.com/kubai087/kubai-icons-swift. For Flutter, on every platform it runs on, they come as \`kubai_icons\` on pub.dev. For Rust, the \`kubai-icons\` crate on crates.io writes them as SVG, frame by frame. For Native Shell (NSH) apps, in Rust and TSX, they come as \`kubai-icons-nsh\` on crates.io.
 `;
   const usage = `## Packages
 
@@ -503,6 +503,7 @@ Every icon, in all three styles, also comes as a Swift package for SwiftUI (iOS,
 | \`KubaiIcons\` (Swift) | SwiftUI on iOS, macOS, visionOS, tvOS and watchOS: all three styles, drawn and animated natively |
 | \`kubai_icons\` (pub.dev) | Flutter 3.32+ on every platform: all three styles, drawn and animated natively |
 | \`kubai-icons\` (crates.io) | Rust 1.82+: all three styles and their motion, as SVG frames for any renderer |
+| \`kubai-icons-nsh\` (crates.io) | Native Shell (NSH) 0.11+ apps in Rust and TSX: all three styles, drawn and animated natively |
 
 ## React
 
@@ -644,6 +645,18 @@ let (svg, more) = player.frame(layered::folder(), 16.0, &layered::paint(blue)); 
 
 Names are the web names in snake case (\`alarm-clock\` is \`alarm_clock\`); a name Rust reserves ends with an underscore (\`line::type_\`). \`layered::Paint\` has \`variant\` (\`Variant::Color\` or \`Variant::Soft\`), \`badge\` and \`ids\`, a prefix each icon needs when several share one document. Only the icons named in the code are built into the program; \`ALL\` in each module lists them all.
 
+## Native Shell (NSH)
+
+\`nsh add kubai-icons-nsh\` in a TSX app, \`cargo add kubai-icons-nsh\` in a Rust one. Versions follow the npm packages. Requires NSH 0.11.
+
+\`\`\`tsx
+import { LineIcon, TrashIcon } from "kubai-icons-nsh/line";              // also /duotone (DuotoneIcon) and /layered (LayeredIcon)
+
+<LineIcon icon={TrashIcon} size={20} strokeWidth={1.5} variant="line-duo" label="Delete" />
+\`\`\`
+
+In Rust: \`line_icon().icon(line::trash()).size(20.0)\`, with \`duotone_icon()\` and \`layered_icon()\` for the other styles and the icon names of the Rust crate. Props: \`size\`, \`color\`, \`badgeColor\`, \`hover\` (a boolean; left out, the motion follows the mouse) and \`label\`; also \`variant\` (line and layered), \`strokeWidth\` and \`fillColor\` (line), \`lightColor\` (line and two-tone), \`semanticBadge\` (line and layered) and \`active\` (layered).
+
 ## Two-tone style
 
 ${duo.length} icons also come in a two-tone style: solid shapes on a 16 grid, a light body with accents in the brand colour, each with a hover motion. Import them from the \`duotone\` path of any package; names and props are the same, so switching style is one import:
@@ -682,6 +695,7 @@ New icons come out in new releases. Icons marked "since" a version need at least
 - [Swift](${SITE}/docs/swift/): all three styles in SwiftUI
 - [Flutter](${SITE}/docs/flutter/): all three styles as Flutter widgets
 - [Rust](${SITE}/docs/rust/): all three styles as SVG frames, a crate by @ahonn
+- [NSH](${SITE}/docs/nsh/): all three styles in Native Shell apps, in Rust and TSX
 - [MyGo](${SITE}/docs/mygo/): every style in MyGo native UI, a Go module by @houko
 - [NSGo](${SITE}/docs/nsgo/): every style in NSGo native UI, a Go module
 - [Community packages](${SITE}/docs/community/): unofficial packages for other languages and frameworks

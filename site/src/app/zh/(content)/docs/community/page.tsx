@@ -19,8 +19,8 @@ export default function Page() {
           <tr><td><a href="https://github.com/OvertakeWin/kubai-icons-rune">kubai-icons-rune</a><br /><span className="inline-block ps-[1.3em] text-muted-foreground">OvertakeWin</span></td><td>基于 Rune 的 Rust 原生应用</td><td className="md:whitespace-nowrap">分层、双色、线性</td></tr>
           <tr><td><a href="https://github.com/phucdm2012/KubaiIcons">KubaiIcons</a><br /><span className="inline-block ps-[1.3em] text-muted-foreground">phucdm2012</span></td><td>Python 程序，将图标输出为 NumPy 数组格式的静态图像</td><td className="md:whitespace-nowrap">分层、双色、线性</td></tr>
           <tr><td><a href="https://github.com/Sylinko/KubaiIcons.Avalonia">KubaiIcons.Avalonia</a><br /><span className="inline-block ps-[1.3em] text-muted-foreground">Sylinko</span></td><td>基于 Avalonia 的 .NET 应用</td><td className="md:whitespace-nowrap">分层、双色</td></tr>
-          <tr><td><a href="https://github.com/native-shell/nsh-icon">nsh-icon-kubai</a><br /><span className="inline-block ps-[1.3em] text-muted-foreground">native-shell</span></td><td>基于 Native Shell（NSH）的 Rust 和 TSX 应用，仅提供静态图标</td><td className="md:whitespace-nowrap">双色、线性</td></tr>
-          <tr><td><a href="https://github.com/honsunrise/nsh-icons">nsh-icons-kubai</a><br /><span className="inline-block ps-[1.3em] text-muted-foreground">honsunrise</span></td><td>基于 Native Shell（NSH）的 Rust 和 TSX 应用</td><td className="md:whitespace-nowrap">分层、双色、线性</td></tr>
+          <tr><td><a href="https://github.com/native-shell/nsh-icon">nsh-icon-kubai</a><br /><span className="inline-block ps-[1.3em] text-muted-foreground">native-shell</span></td><td>基于 Native Shell（NSH）的 Rust 和 TSX 应用，仅提供静态图标，另有<Link href="/zh/docs/nsh/">官方软件包</Link></td><td className="md:whitespace-nowrap">双色、线性</td></tr>
+          <tr><td><a href="https://github.com/honsunrise/nsh-icons">nsh-icons-kubai</a><br /><span className="inline-block ps-[1.3em] text-muted-foreground">honsunrise</span></td><td>基于 Native Shell（NSH）的 Rust 和 TSX 应用，另有<Link href="/zh/docs/nsh/">官方软件包</Link></td><td className="md:whitespace-nowrap">分层、双色、线性</td></tr>
         </tbody>
       </table>
       <p>各软件包的版本号独立于官方软件包，可能尚未包含最新图标。安装方法和许可证以对应仓库的说明为准。</p>

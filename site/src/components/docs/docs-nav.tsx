@@ -25,6 +25,7 @@ export const DOCS = [
     { href: "/docs/swift/", label: "Swift", zh: "Swift" },
     { href: "/docs/flutter/", label: "Flutter", zh: "Flutter" },
     { href: "/docs/rust/", label: "Rust", zh: "Rust" },
+    { href: "/docs/nsh/", label: "NSH", zh: "NSH" },
     { href: "/docs/mygo/", label: "MyGo", zh: "MyGo" },
     { href: "/docs/nsgo/", label: "NSGo", zh: "NSGo" },
     { href: "/docs/community/", label: "Community packages", zh: "社区软件包" },

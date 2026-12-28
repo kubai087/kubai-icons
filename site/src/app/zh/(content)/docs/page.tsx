@@ -31,6 +31,7 @@ export default function Page() {
               <tr><td><code>KubaiIcons</code>（Swift）</td><td>iOS、macOS、visionOS、tvOS 和 watchOS 上的 SwiftUI，提供全部三种风格</td><td><Link href="/zh/docs/swift/">Swift 包</Link></td></tr>
               <tr><td><code>kubai_icons</code>（Flutter）</td><td>Flutter 支持的所有平台，提供全部三种风格</td><td><Link href="/zh/docs/flutter/">Flutter 包</Link></td></tr>
               <tr><td><code>kubai-icons</code>（Rust）</td><td>为任何 Rust 程序输出 SVG 画面，提供全部三种风格</td><td><Link href="/zh/docs/rust/">Rust 包</Link></td></tr>
+              <tr><td><code>kubai-icons-nsh</code>（NSH）</td><td>基于 Native Shell（NSH）的 Rust 和 TSX 应用，提供全部三种风格</td><td><Link href="/zh/docs/nsh/">NSH 包</Link></td></tr>
               <tr><td><code>packages/mygo</code>（Go）</td><td>MyGo 原生界面，提供全部三种风格</td><td><Link href="/zh/docs/mygo/">MyGo 包</Link></td></tr>
               <tr><td><code>packages/nsgo</code>（Go）</td><td>桌面端、移动端和网页上的 NSGo 原生界面，提供全部三种风格</td><td><Link href="/zh/docs/nsgo/">NSGo 包</Link></td></tr>
             </tbody>

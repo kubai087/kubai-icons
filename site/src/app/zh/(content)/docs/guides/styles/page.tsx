@@ -55,6 +55,7 @@ import { Folder, BellOff } from "kubai-icons-react/line";
           <tr><td><Link href="/zh/docs/swift/">Swift</Link></td><td><code>KubaiIcon</code></td><td><code>KubaiDuotoneIcon</code></td><td><code>KubaiLineIcon</code></td></tr>
           <tr><td><Link href="/zh/docs/flutter/">Flutter</Link></td><td><code>KubaiIcon</code></td><td><code>KubaiDuotoneIcon</code></td><td><code>KubaiLineIcon</code></td></tr>
           <tr><td><Link href="/zh/docs/rust/">Rust</Link></td><td><code>layered::folder()</code></td><td><code>duotone::folder()</code></td><td><code>line::folder()</code></td></tr>
+          <tr><td><Link href="/zh/docs/nsh/">NSH</Link></td><td><code>{"<LayeredIcon icon={Folder} />"}</code></td><td><code>{"<DuotoneIcon icon={Folder} />"}</code></td><td><code>{"<LineIcon icon={Folder} />"}</code></td></tr>
           <tr><td><Link href="/zh/docs/mygo/">MyGo</Link></td><td><code>kubai.Folder()</code></td><td><code>duotone.Folder()</code></td><td><code>line.Folder()</code></td></tr>
           <tr><td><Link href="/zh/docs/nsgo/">NSGo</Link></td><td><code>kubai.Folder()</code></td><td><code>duotone.Folder()</code></td><td><code>line.Folder()</code></td></tr>
         </tbody>

@@ -147,6 +147,7 @@ Ask for "line", "outline" or "stroke" icons, icons in the manner of SF Symbols, 
 | [`KubaiIcons`](packages/swift) (Swift Package) | SwiftUI on iOS, macOS, visionOS, tvOS and watchOS: every style, drawn and animated natively |
 | [`kubai_icons`](packages/flutter) (pub.dev) | Flutter 3.32+ on every platform it runs on: every style, drawn and animated natively |
 | [`kubai-icons`](packages/rust) (crates.io, by [@ahonn](https://github.com/ahonn)) | any Rust program that draws SVG: every style and its hover motion, frame by frame |
+| [`kubai-icons-nsh`](packages/nsh) (crates.io) | [Native Shell](https://github.com/longbridge/nsh) (NSH) apps in Rust and TSX: every style and its hover motion, drawn by NSH with no web view |
 | [Kubai Icons for MyGo](packages/mygo) (Go module, by [@houko](https://github.com/houko)) | [MyGo](https://github.com/egoist/mygo) native UI: every style and its hover motion, drawn by MyGo with no web view |
 | [Kubai Icons for NSGo](packages/nsgo) (Go module) | [NSGo](https://github.com/nsgo-dev/nsgo) native UI on desktop, mobile and the web: every style and its hover motion, drawn by the platform with no web view |
 
@@ -201,7 +202,7 @@ Using Iconify? The line and two-tone icons are on Iconify as [`kubai-line`](http
 
 Building a native app in Go? [Kubai Icons for MyGo](packages/mygo) and [Kubai Icons for NSGo](packages/nsgo) are Go modules with the layered, two-tone and line icons and their hover motion, drawn natively. The MyGo port was written by [@houko](https://github.com/houko), and the NSGo package is built on its generator; [@Peek-A-Booo](https://github.com/Peek-A-Booo) added the two-tone and line icons to both.
 
-In Rust, the [`kubai-icons`](packages/rust) crate writes any icon, at rest or at any moment of its motion, as an SVG string for a renderer such as `resvg`. It was written by [@ahonn](https://github.com/ahonn).
+In Rust, the [`kubai-icons`](packages/rust) crate writes any icon, at rest or at any moment of its motion, as an SVG string for a renderer such as `resvg`. It was written by [@ahonn](https://github.com/ahonn). For [Native Shell](https://github.com/longbridge/nsh) apps, [`kubai-icons-nsh`](packages/nsh) has components for Rust and TSX that are built on it.
 
 ## How an icon is built
 

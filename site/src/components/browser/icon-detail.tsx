@@ -118,6 +118,12 @@ function rustSnippet(style: "layered" | "duotone" | "line", name: string, color:
   return `use kubai_icons::${names};\n\nlet icon = ${icon};\nlet paint = Paint { ${fields.join(", ")}, ..${paint} };\nlet svg = icon${look}.svg(&paint);`;
 }
 
+/** An icon's TSX in the package for Native Shell apps, without the props that are the defaults. */
+function nshSnippet(style: "layered" | "duotone" | "line", name: string, color: string, props: string[]) {
+  const component = `${pascal(style)}Icon`, icon = `${pascal(name)}Icon`;
+  return `import { ${component}, ${icon} } from "kubai-icons-nsh/${style}";\n\n<${[component, `icon={${icon}}`, "size={32}", `color="${color}"`, ...props].join(" ")} />`;
+}
+
 /** How long a touch preview holds the hover pose, including the move there. */
 const PLAY_MS = 1100;
 /** Lets the panel finish appearing before a touch preview starts. */
@@ -199,12 +205,13 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
         // The web component draws the default shape only: another is the drawing itself.
         html: shaped && still ? still : `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" icon-style="line" size="32" color="${color}" stroke-width="${stroke}"${v ? ` variant="${v}"` : ""}${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
         js: `import { createIcon, ${P} } from "kubai-icons/line";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}", strokeWidth: ${stroke}${v ? `, variant: "${v}"` : ""}${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
-        // The Swift, Flutter, Rust and Go packages have the default shape only.
+        // The Swift, Flutter, Rust, NSH and Go packages have the default shape only.
         ...(shaped ? {} : {
           // Swift leaves out its defaults: a stroke of 2 and the outline variant.
           swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiLineIcon(.${swiftCase(meta.name)}, size: 32${stroke !== 2 ? `, strokeWidth: ${stroke}` : ""}${v ? `, variant: .${swiftCase(v)}` : ""}${swiftColor(color)}${mainBc ? ", badge: .semantic" : ""})`,
           flutter: flutterSnippet("Line", meta.name, color, "000000", [...(stroke !== 2 ? [`strokeWidth: ${stroke}`] : []), ...(v ? [`variant: KubaiLineVariant.${dartCase(v)}`] : []), ...(mainBc ? ["semanticBadge: true"] : [])]),
           rust: rustSnippet("line", meta.name, color, "000000", { look: `.look(line::Variant::${pascal(v || "outline")}, ${Number.isInteger(stroke) ? stroke.toFixed(1) : stroke})`, badge: Boolean(mainBc) }),
+          nsh: nshSnippet("line", meta.name, color, [`strokeWidth={${stroke}}`, ...(v ? [`variant="${v}"`] : []), ...(mainBc ? ["semanticBadge"] : [])]),
           // Go leaves out its defaults too.
           ...goSnippets((pkg) => goSnippet(pkg, "line", meta.name, [...goColor(pkg, color, "000000"), ...(v ? [`Variant: line.${goName(v)}`] : []), ...(stroke !== 2 ? [`StrokeWidth: ${stroke}`] : []), ...(mainBc ? ["SemanticBadge: true"] : [])])),
         }),
@@ -221,6 +228,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
       swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiDuotoneIcon(.${swiftCase(meta.name)}, size: 32${swiftColor(color, "5A76F2")}${mainBc ? ", badge: .semantic" : ""})`,
       flutter: flutterSnippet("Duotone", meta.name, color, undefined, mainBc ? ["semanticBadge: true"] : []),
       rust: rustSnippet("duotone", meta.name, color, "5A76F2", {}),
+      nsh: nshSnippet("duotone", meta.name, color, []),
       ...goSnippets((pkg) => goSnippet(pkg, "duotone", meta.name, goColor(pkg, color, "5A76F2"))),
     };
     const soft = (variant === "soft" ? ' variant="soft"' : "") + (mainBc ? ' badgeColor="semantic"' : "");
@@ -234,6 +242,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
       swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiIcon(.${swiftCase(meta.name)}, size: 32${swiftColor(color, "5393FF")}${variant === "soft" ? ", variant: .soft" : ""}${mainBc ? ", badge: .semantic" : ""})`,
       flutter: flutterSnippet("", meta.name, color, undefined, [...(variant === "soft" ? ["variant: KubaiIconVariant.soft"] : []), ...(mainBc ? ["semanticBadge: true"] : [])]),
       rust: rustSnippet("layered", meta.name, color, "5393FF", { soft: variant === "soft", badge: Boolean(mainBc) }),
+      nsh: nshSnippet("layered", meta.name, color, [...(variant === "soft" ? ['variant="soft"'] : []), ...(mainBc ? ["semanticBadge"] : [])]),
       ...goSnippets((pkg) => goSnippet(pkg, "kubai", meta.name, [...goColor(pkg, color, "5393FF"), ...(variant === "soft" ? ["Variant: kubai.Soft"] : []), ...(mainBc ? ["SemanticBadge: true"] : [])])),
     };
   }, [meta, P, color, variant, mainBc, duo, line, lineVariant, stroke, shaped, still]);
@@ -242,7 +251,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
   // A saved tab with no snippet (an unknown or retired value) shows React instead.
   const shownLang = lang in snippets ? lang : "react";
   const samples = useSmoothHeight<HTMLDivElement>(snippets[shownLang]);
-  const npm = shownLang !== "swift" && shownLang !== "flutter" && shownLang !== "rust" && !shownLang.endsWith("go");
+  const npm = shownLang !== "swift" && shownLang !== "flutter" && shownLang !== "rust" && shownLang !== "nsh" && !shownLang.endsWith("go");
   const source = duo ? `${REPO}/blob/master/icons-duotone/${meta.name}.json` : line ? `${REPO}/blob/master/icons-line/${meta.name}.json` : `${REPO}/blob/master/icons/${meta.base ?? meta.name}.js`;
 
   // A line file is drawn at 24 px, the grid its strokes sit on.
@@ -403,6 +412,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
               {"swift" in snippets && <TabsTrigger value="swift">Swift</TabsTrigger>}
               {"flutter" in snippets && <TabsTrigger value="flutter">Flutter</TabsTrigger>}
               {"rust" in snippets && <TabsTrigger value="rust">Rust</TabsTrigger>}
+              {"nsh" in snippets && <TabsTrigger value="nsh">NSH</TabsTrigger>}
               {"mygo" in snippets && <><TabsTrigger value="mygo">MyGo</TabsTrigger><TabsTrigger value="nsgo">NSGo</TabsTrigger></>}
             </TabsList>
             {/* Every snippet reserves its space, so the panel keeps its height across tabs. On phones,
@@ -436,7 +446,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
                 ? tr("Added in v{version}. Projects on an earlier version need to update first.", "v{version} 新增，已安装旧版本的项目需要先更新", { version: meta.since })
                 : tr("Coming in the next release. It can’t be installed from npm yet.", "将在下个版本发布，暂时还不能从 npm 安装")}
             </p>
-            {/* Swift, Flutter, Rust and Go have no npm package to update, so the command folds away for them. */}
+            {/* Swift, Flutter, Rust, NSH and Go have no npm package to update, so the command folds away for them. */}
             {meta.since && (
               <div className={cn("grid transition-[grid-template-rows] duration-[240ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none", npm ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
                 <div className="min-h-0 overflow-hidden" inert={!npm}>
