@@ -15,7 +15,7 @@
 go get github.com/kubai087/kubai-icons/packages/nsgo/kubai@latest
 ```
 
-需要 Go 1.27.5 和 NSGo v0.7.0 或更高版本。模块的版本号与 npm 包一致（标签为 `packages/nsgo/vX.Y.Z`），同一版本对应同一次 Kubai Icons 发布里的图标。
+需要 Go 1.27.5 和 NSGo v0.8.0 或更高版本。模块的版本号与 npm 包一致（标签为 `packages/nsgo/vX.Y.Z`），同一版本对应同一次 Kubai Icons 发布里的图标。
 
 ## 用法
 
@@ -42,7 +42,7 @@ func sidebarRow(cx *core.Scope) core.Node {
 | 字段 | 作用 |
 |---|---|
 | `Size` | 图标画布的边长，单位为点，默认 24。投影会略超出这个范围，但不占布局空间。 |
-| `Color`、`ColorFunc` | 主色，图标的所有颜色都由它推导，默认 `kubai.DefaultColor`（#5393FF）。`ColorFunc` 变化时图标随之更新，适合跟随主题。 |
+| `Color`、`ColorFunc` | 主色，图标的所有颜色都由它推导，默认 `kubai.DefaultColor`（#5393FF）。`ColorFunc` 变化时图标随之更新。两者都可以用 `core.ColorAccent` 这类主题色，`View` 会跟随主题变化。 |
 | `Variant` | `kubai.Color`，或清透风格 `kubai.Soft`。 |
 | `BadgeColor`、`SemanticBadge` | 角标圆盘的颜色，或使用各角标自带的语义色：加是绿色，删是红色。 |
 | `Hovered` | 一个函数，动效按它的值播放，相当于悬停，让父元素来驱动，比如鼠标所在的按钮。 |
@@ -52,7 +52,7 @@ func sidebarRow(cx *core.Scope) core.Node {
 | `Label` | 给辅助技术的名称；不设置时视为装饰元素。 |
 | `TestID` | 图标视图在 `nsgotest` 里的名称。 |
 
-动效按屏幕刷新逐帧推进；系统要求减少动态效果时，直接跳到结束状态。画布、菜单图标、托盘图标这类地方，用 `Icon.SVG(options, hovered)` 取静止状态或悬停结束状态的 `*core.SVG`（不含投影）。
+动效按屏幕刷新逐帧推进；系统要求减少动态效果时，直接跳到结束状态。画布、菜单图标、托盘图标这类地方，用 `Icon.SVG(options, hovered)` 取静止状态或悬停结束状态的 `*core.SVG`（不含投影）。它只接受具体颜色，主题色要先用 `cx.ResolveColor` 解析。
 
 没用到的图标不会进入可执行文件。一个基础图标和它的组合版共用一块压缩数据，第一次显示其中任意一个时才解码。`all` 包按名称列出全部图标，适合图库和选择器；导入它会保留所有图标。
 

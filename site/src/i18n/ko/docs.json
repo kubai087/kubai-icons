@@ -491,7 +491,7 @@
  "Is there an outline style like Lucide's?": "Lucide 같은 외곽선 스타일도 있나요?",
  "It does, but the `kubai-icons-react`, `kubai-icons-vue`, `kubai-icons-svelte` and `kubai-icons-solid` packages are a better fit there: they render on the server and take props.": "동작하지만, React, Vue, Svelte, Solid에서는 서버에서 렌더링되고 prop을 지원하는 `kubai-icons-react`, `kubai-icons-vue`, `kubai-icons-svelte`, `kubai-icons-solid` 패키지가 더 적합합니다.",
  "It requires Go 1.27.3 and MyGo v0.8.3 or later. Versions follow the npm packages, so each version holds the icons of the same Kubai Icons release.": "Go 1.27.3 및 MyGo v0.8.3 이상이 필요합니다. 버전은 npm 패키지와 같으므로 각 버전에는 같은 Kubai Icons 릴리스의 아이콘이 들어 있습니다.",
- "It requires Go 1.27.5 and NSGo v0.7.0 or later. Versions follow the npm packages, so each version holds the icons of the same Kubai Icons release.": "Go 1.27.5 및 NSGo v0.7.0 이상이 필요합니다. 버전은 npm 패키지와 같으므로 각 버전에는 같은 Kubai Icons 릴리스의 아이콘이 들어 있습니다.",
+ "It requires Go 1.27.5 and NSGo v0.8.0 or later. Versions follow the npm packages, so each version holds the icons of the same Kubai Icons release.": "Go 1.27.5 및 NSGo v0.8.0 이상이 필요합니다. 버전은 npm 패키지와 같으므로 각 버전에는 같은 Kubai Icons 릴리스의 아이콘이 들어 있습니다.",
  "It requires NSH 0.11 or later. Versions follow the npm packages.": "NSH 0.11 이상이 필요합니다. 버전은 npm 패키지와 같습니다.",
  "It requires iOS 17, macOS 14, tvOS 17, watchOS 10 or visionOS 1. Versions follow the npm packages.": "iOS 17, macOS 14, tvOS 17, watchOS 10 또는 visionOS 1이 필요합니다. 버전은 npm 패키지와 같습니다.",
  "Its body is the icon's color at 40% opacity, so the background shows through it. On white it matches the two-tone package. For a set light tone, use the packages and --kd-b.": "본체가 아이콘 색상의 불투명도 40%이므로 배경이 비쳐 보입니다. 흰색 배경에서는 투톤 패키지와 같습니다. 밝은 색조를 고정하려면 패키지를 사용하고 --kd-b를 설정하세요.",

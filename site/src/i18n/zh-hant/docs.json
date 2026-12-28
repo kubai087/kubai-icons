@@ -491,7 +491,7 @@
  "Is there an outline style like Lucide's?": "有像 Lucide 那樣的純輪廓風格嗎？",
  "It does, but the `kubai-icons-react`, `kubai-icons-vue`, `kubai-icons-svelte` and `kubai-icons-solid` packages are a better fit there: they render on the server and take props.": "可以，但在 React、Vue、Svelte 或 Solid 中更推薦使用 `kubai-icons-react`、`kubai-icons-vue`、`kubai-icons-svelte` 和 `kubai-icons-solid` 套件：它們支援伺服器端渲染，且可直接傳入元件屬性。",
  "It requires Go 1.27.3 and MyGo v0.8.3 or later. Versions follow the npm packages, so each version holds the icons of the same Kubai Icons release.": "需要 Go 1.27.3 和 MyGo v0.8.3 或更新版本。版本號與 npm 套件一致，因此每個版本包含的圖示與同版本的 Kubai Icons 相同。",
- "It requires Go 1.27.5 and NSGo v0.7.0 or later. Versions follow the npm packages, so each version holds the icons of the same Kubai Icons release.": "需要 Go 1.27.5 和 NSGo v0.7.0 或更新版本。版本號與 npm 套件一致，因此每個版本包含的圖示與同版本的 Kubai Icons 相同。",
+ "It requires Go 1.27.5 and NSGo v0.8.0 or later. Versions follow the npm packages, so each version holds the icons of the same Kubai Icons release.": "需要 Go 1.27.5 和 NSGo v0.8.0 或更新版本。版本號與 npm 套件一致，因此每個版本包含的圖示與同版本的 Kubai Icons 相同。",
  "It requires NSH 0.11 or later. Versions follow the npm packages.": "需要 NSH 0.11 或更新版本。版本號與 npm 套件一致。",
  "It requires iOS 17, macOS 14, tvOS 17, watchOS 10 or visionOS 1. Versions follow the npm packages.": "需要 iOS 17、macOS 14、tvOS 17、watchOS 10 或 visionOS 1。版本號與 npm 套件一致。",
  "Its body is the icon's color at 40% opacity, so the background shows through it. On white it matches the two-tone package. For a set light tone, use the packages and --kd-b.": "它的主體是圖示顏色的 40% 不透明度，所以會透出背景色。在白色背景上，它與雙色套件的效果一致。如果需要固定的淺色調，請使用套件並設定 --kd-b。",

@@ -986,7 +986,7 @@
   "It does, but the `kubai-icons-react`, `kubai-icons-vue`, `kubai-icons-svelte` and `kubai-icons-solid` packages are a better fit there: they render on the server and take props.",
   "It requires Flutter 3.32 or later. Versions follow the npm packages.",
   "It requires Go 1.27.3 and MyGo v0.8.3 or later. Versions follow the npm packages, so each version holds the icons of the same Kubai Icons release.",
-  "It requires Go 1.27.5 and NSGo v0.7.0 or later. Versions follow the npm packages, so each version holds the icons of the same Kubai Icons release.",
+  "It requires Go 1.27.5 and NSGo v0.8.0 or later. Versions follow the npm packages, so each version holds the icons of the same Kubai Icons release.",
   "It requires NSH 0.11 or later. Versions follow the npm packages.",
   "It requires React Native 0.79 or later and <0>react-native-svg</0> 15 or later.",
   "It requires Rust 1.82 or later. Versions follow the npm packages.",
