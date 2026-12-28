@@ -62,7 +62,7 @@ make sure SKILL.md exists in that folder, and tell me when it's ready.
 Restart the agent to load the skill. An agent without skill support can read `SKILL.md` from the cloned folder and follow it.
 
 > [!TIP]
-> The skill requires careful geometry and several rounds of reviewing its own screenshots, so it needs a capable model that can read images. It was developed and blind-tested with **Claude Opus 5.5**, which we recommend. Other models, such as GPT in Codex, can use the same skill. In Claude Code, run `claude --model claude-opus-5-5`.
+> The skill requires careful geometry and several rounds of reviewing its own screenshots, so it needs a capable model that can read images. We recommend **Claude Opus 5.6** or **Claude Opus 5.5**; the skill was developed and blind-tested with Opus 5.5. Other models, such as GPT in Codex, can use the same skill. In Claude Code, run `claude --model claude-opus-5-6` or `claude --model claude-opus-5-5`.
 
 <details>
 <summary><strong>Manual installation</strong></summary>
