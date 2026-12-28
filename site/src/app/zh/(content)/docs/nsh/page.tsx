@@ -1,6 +1,6 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code, Callout } from "@/components/docs/prose";
+import { Prose, Title, Code } from "@/components/docs/prose";
 import { NSH_PACKAGE, REPO } from "@/lib/site";
 
 export const metadata = pageMeta({ title: "Native Shell（NSH）动态图标", path: "/zh/docs/nsh/", description: "添加 kubai-icons-nsh 软件包，在 Native Shell（NSH）的 Rust 或 TSX 应用中原生绘制分层、双色和线性图标及其悬停动效。" });
@@ -9,11 +9,6 @@ export default function Page() {
   return (
     <Prose>
       <Title lead={<><code>kubai-icons-nsh</code> 是用于 <a href="https://github.com/longbridge/nsh">Native Shell</a>（NSH）应用的软件包，支持 Rust 和 TSX。分层、双色和线性图标由 NSH 直接绘制，悬停动效与网页版相同，不使用 WebView。</>}>NSH</Title>
-      <Callout>
-        <h2>特别推荐：<a href="https://github.com/honsunrise/nsh-icons">nsh-icons-kubai</a></h2>
-        <p>由 honsunrise 维护的社区软件包，更新频繁，支持全部三种风格及其动效，同一项目另有 260 多套图标。</p>
-        <p>作者开发的动画引擎 <a href="https://github.com/honsunrise/vecanim">vecanim</a> 还可在嵌入式设备上播放 Kubai Icons 的动效，作者在 ESP32-P4 开发板上实测超过 60 fps。</p>
-      </Callout>
       <h2>安装</h2>
       <p>TSX 应用：</p>
       <Code lang="bash" code={`nsh add ${NSH_PACKAGE}`} />
