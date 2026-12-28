@@ -22,22 +22,36 @@
 
 <p align="center"><strong>Sponsors</strong></p>
 
-<table align="center">
-  <tr>
-    <td align="center" width="200">
-      <a href="https://www.airfoil.studio/careers?utm_source=kubai-icons" rel="sponsored"><img src="site/public/sponsors/airfoil.webp" width="40" height="40" alt="" /><br /><strong>Airfoil</strong></a>
-    </td>
-    <td align="center" width="200">
-      <a href="https://lody.ai/?utm_source=kubaiicons" rel="sponsored"><img src="site/public/sponsors/lody.webp" width="40" height="40" alt="" /><br /><strong>Lody</strong></a>
-    </td>
-    <td align="center" width="200">
-      <a href="https://x.com/Kubai087/status/2120923602031919194" rel="nofollow"><img src="assets/sponsor-open.svg" width="40" height="40" alt="" /><br /><strong>Your product here</strong></a>
-    </td>
-    <td align="center" width="200">
-      <a href="https://x.com/Kubai087/status/2120923602031919194" rel="nofollow"><img src="assets/sponsor-open.svg" width="40" height="40" alt="" /><br /><strong>Your product here</strong></a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://www.airfoil.studio/careers?utm_source=kubai-icons" rel="sponsored">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/sponsor-airfoil-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="assets/readme/sponsor-airfoil-light.png">
+      <img src="assets/readme/sponsor-airfoil-light.png" alt="Airfoil" width="196">
+    </picture>
+  </a>
+  <a href="https://lody.ai/?utm_source=kubaiicons" rel="sponsored">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/sponsor-lody-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="assets/readme/sponsor-lody-light.png">
+      <img src="assets/readme/sponsor-lody-light.png" alt="Lody" width="196">
+    </picture>
+  </a>
+  <a href="https://x.com/Kubai087/status/2120923602031919194" rel="nofollow">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/sponsor-open-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="assets/readme/sponsor-open-light.png">
+      <img src="assets/readme/sponsor-open-light.png" alt="Your product here" width="196">
+    </picture>
+  </a>
+  <a href="https://x.com/Kubai087/status/2120923602031919194" rel="nofollow">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/sponsor-open-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="assets/readme/sponsor-open-light.png">
+      <img src="assets/readme/sponsor-open-light.png" alt="Your product here" width="196">
+    </picture>
+  </a>
+</p>
 
 ## What's included
 
@@ -117,16 +131,24 @@ The skill draws in any of three styles and asks which one to use when the reques
 | Line | Strokes on a 24 grid whose width follows the text weight (0.5 to 3) and whose corners reshape anywhere from round to sharp; four variants from one drawing (line, line two-tone, solid, solid tint); hover motion that acts out what the icon means | Static SVG, or SVG + JS for the motion | [`styles/line/`](styles/line), also released on its own as the `kubai-line` skill |
 
 <p align="center">
-  <img src="assets/duotone.png" alt="A selection of 504 two-tone solid icons, from a folder, a calendar and a camera to home, search, settings, a star, a paper plane, a map, a crown, a plane, line and funnel charts, status marks in circles, a database, wifi, a store and a rocket, and variants with a plus, a check, a sparkle or an off slash" width="720" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/duotone-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/readme/duotone-light.png">
+    <img src="assets/readme/duotone-light.png" alt="Sixty-four two-tone solid icons in four rows, from a folder, a calendar and a camera to a rocket, a flask and a planet, and variants with a plus, a check, a sparkle or an off slash" width="720">
+  </picture>
 </p>
 
-The skill uses the two-tone style for requests that mention "solid", "filled", "two-tone" or "duotone" icons, or small icons for an app's interface. The image shows 504 of its 822 icons.
+The skill uses the two-tone style for requests that mention "solid", "filled", "two-tone" or "duotone" icons, or small icons for an app's interface. The style has 822 icons, of which the image shows a selection.
 
 <p align="center">
-  <img src="assets/line.png" alt="A selection of 500 line icons in blue, from a check, a cross, search, settings and a star to arrows, text formatting, files and folders, mail, chat, people, locks, devices, media controls, charts, money, clocks, weather, nature, home, food, maps, transport, tools, code, science, health and basic shapes" width="720" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/line-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/readme/line-light.png">
+    <img src="assets/readme/line-light.png" alt="Sixteen line icons, among them a house, a gear, a calendar, a map pin and a rocket, each in four variants: line, line two-tone, solid and solid tint" width="720">
+  </picture>
 </p>
 
-The skill uses the line style for requests that mention "line", "outline" or "stroke" icons, icons in the manner of SF Symbols, or a stroke width that matches the text. The image shows 500 of its 1,663 icons.
+The skill uses the line style for requests that mention "line", "outline" or "stroke" icons, icons in the manner of SF Symbols, or a stroke width that matches the text. The style has 1,663 icons. The image shows sixteen of them in the four variants, from top to bottom: line, line two-tone, solid and solid tint.
 
 <p align="center">
   <img src="assets/skill.webp" alt="Six icons on hover: an alarm clock rings, a notebook opens, a scan line sweeps a QR code, a door opens to an exit arrow, a calculator key presses, a compass needle settles north" />
@@ -326,7 +348,7 @@ node scripts/check.mjs --only 剪刀,地图 --with 文件夹,邮件,下载
 
 Besides the screenshots it writes `findings.md`: each icon measured against the rules that can be measured, such as motion that stops dead or jumps, size and centring, line widths, thin gaps, outlines that peek out or meet in a spike, and edges with no outline. Each finding points at a likely problem to confirm on the screenshots.
 
-`CHROME` overrides the browser path. The animations in this README come from `node scripts/media.mjs`, which also needs `ffmpeg` and `img2webp`.
+`CHROME` overrides the browser path. The animations in this README come from `node scripts/media.mjs`, which also needs `ffmpeg` and `img2webp`, and the still images from `node tools/readme-images.mjs`.
 
 </details>
 
