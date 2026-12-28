@@ -26,8 +26,9 @@ export function ShowcaseLogo({
         draggable={false}
         className={cn(
           "size-6 shrink-0 object-contain",
-          // The monochrome files are made in advance, so they need no filter here.
-          monochrome && "opacity-65 transition-opacity duration-150 group-hover/item:opacity-100",
+          // The monochrome files are made in advance; the filter only draws a hairline around each logo's own shape, so a white one keeps its edge.
+          monochrome &&
+            "opacity-65 [--edge:rgb(0_0_0/.28)] [filter:drop-shadow(.5px_0_0_var(--edge))_drop-shadow(-.5px_0_0_var(--edge))_drop-shadow(0_.5px_0_var(--edge))_drop-shadow(0_-.5px_0_var(--edge))] transition-opacity duration-150 group-hover/item:opacity-100 dark:[--edge:rgb(255_255_255/.35)]",
           className,
         )}
       />
