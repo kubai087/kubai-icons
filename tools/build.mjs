@@ -385,7 +385,7 @@ if (targets.has('site')) {
   });
   // The showcase page's icon wall, in one small chunk of its own: every icon the listed
   // projects use (plus any duotone/line styles those projects use), then base icons to fill rows.
-  const SHOWCASE_ICONS = 320;
+  const SHOWCASE_ICONS = 330;
   const plainByName = new Map(icons.filter((ic) => !ic.base).map((ic) => [ic.name, ic]));
   const duoNames = new Set(duo.filter((x) => !x.def.base).map((x) => x.def.name));
   const lineNames = new Set(lineIcons.filter((x) => !x.def.base).map((x) => x.def.name));

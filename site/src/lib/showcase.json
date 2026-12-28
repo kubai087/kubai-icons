@@ -265,7 +265,7 @@
     "logo": "tomoru.webp",
     "site": "https://github.com/ACAne0320/Tomoru",
     "category": "opensource",
-    "featured": true,
+    "featured": false,
     "badge": "726 ★",
     "via": "kubai-icons/packages/mygo",
     "style": "line",
@@ -377,6 +377,36 @@
     "summary": {
       "en": "Open-source desktop app that connects your existing AI subscriptions to OpenAI-compatible coding tools, with Kubai duotone icons across its interface.",
       "zh": "开源桌面应用，把已有的 AI 订阅接到兼容 OpenAI 接口的编程工具上，界面使用 Kubai 双色图标。"
+    }
+  },
+  {
+    "slug": "kairo",
+    "name": "Kairo",
+    "logo": "kairo.webp",
+    "site": "https://kairo-records.vercel.app/",
+    "category": "opensource",
+    "featured": true,
+    "badge": "macOS",
+    "via": "kubai-icons-swift",
+    "style": "line",
+    "iconCount": 71,
+    "icons": [
+      "record",
+      "crop",
+      "camera",
+      "mic",
+      "cursor",
+      "mouse-pointer-click",
+      "zoom-in",
+      "film",
+      "scissors",
+      "play",
+      "music",
+      "sparkles"
+    ],
+    "summary": {
+      "en": "Open-source screen recorder and studio editor for macOS, with Kubai line icons across its interface.",
+      "zh": "开源的 macOS 录屏与视频编辑工具，界面使用 Kubai 线性图标。"
     }
   },
   {
