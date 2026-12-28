@@ -8,4 +8,4 @@
 "kubai-icons-style": minor
 ---
 
-Add the `vernier-caliper` layered icon (`tools` category) with a fixed left jaw, three sparse butt-capped scale ticks, and a sliding vernier block with movable jaw that shifts left on hover while preserving a clear clamping gap.
+Add the `vernier-caliper` layered icon (`tools` category) with a fixed left jaw, three scale ticks, and a sliding vernier block with movable jaw that shifts left on hover while preserving a clear clamping gap.
