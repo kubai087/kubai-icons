@@ -89,6 +89,20 @@ The line and two-tone runtime is ported from `packages/go/flat`, and its data co
 
 CI also runs rustfmt and clippy, in the Rust release pinned in `.github/workflows/ci.yml`, and the tests on the oldest release `packages/rust/Cargo.toml` promises.
 
+### The NSH package
+
+`packages/nsh` shows the icons of the Rust package in [Native Shell](https://github.com/longbridge/nsh) (NSH) apps, in Rust and TSX. `src/draw.rs` turns the SVG of a frame into drawing on NSH's canvas, which has no masks and no filters, and `src/motion.rs` holds the view and its clock. Generate the data first; the tests run the components in an app without a window:
+
+```bash
+node packages/rust/generate.mjs && node packages/nsh/generate.mjs
+(cd packages/nsh && cargo test)
+node packages/nsh/compare.mjs     # what is drawn against the SVG, for every icon; needs Chrome, takes a few minutes
+```
+
+After a change to `src/draw.rs`, or to an icon that uses something new in SVG, run the comparison with `--keep <folder> --sheet` and look at the pictures of the largest differences.
+
+NSH has a new version about every week. `.github/workflows/nsh-release.yml` looks for it once a day, runs the tests with it and opens an issue that says whether they pass and what to do. `node tools/nsh-release.mjs pin <version>` builds the package with a certain version. It changes `Cargo.toml`; do not commit that.
+
 Request an icon you need with the icon request form instead of a pull request if you don't plan to draw it. If you already have an icon but don't want to open a pull request, use the [submission page](https://icons.kubai.design/icons/submit/).
 
 ## The skill
@@ -152,7 +166,7 @@ node styles/duotone/check.mjs                   # two-tone style changes; findin
 node styles/line/check.mjs                      # line style changes; findings.md must list no findings
 ```
 
-For a change to `packages/swift`, `packages/flutter` or `packages/rust`, also run its tests (see [The Swift package](#the-swift-package), [The Flutter package](#the-flutter-package) and [The Rust package](#the-rust-package)).
+For a change to `packages/swift`, `packages/flutter`, `packages/rust` or `packages/nsh`, also run its tests (see [The Swift package](#the-swift-package), [The Flutter package](#the-flutter-package), [The Rust package](#the-rust-package) and [The NSH package](#the-nsh-package)).
 
 CI runs both, builds every package and the website, and renders contact sheets. Fill in the checklist in the pull request template.
 

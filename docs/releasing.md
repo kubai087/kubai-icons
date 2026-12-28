@@ -140,7 +140,7 @@ done there by hand.
 - **Publishing again,** if the workflow failed: run `flutter-publish.yml` on the version's tag
   from the Actions page. A published version cannot be replaced or removed.
 
-## The Rust crate
+## The Rust crates
 
 [`kubai-icons`](https://crates.io/crates/kubai-icons) on crates.io is published from
 `packages/rust`, with the icon data its generator writes, which is not in git.
@@ -158,7 +158,19 @@ done there by hand.
 - **A change to the crate alone** ships with the next npm release, or sooner with a patch
   changeset that says what changed for Rust users.
 - **Publishing again,** if the workflow failed: run `rust-publish.yml` on the version's tag from
-  the Actions page. A published version cannot be replaced, only yanked.
+  the Actions page. It leaves out what is on crates.io already. A published version cannot be
+  replaced, only yanked.
+
+`kubai-icons-nsh`, the package for NSH apps in `packages/nsh`, is built on it and published by the
+same workflow right after it, at the same version. What is said above holds for it too:
+
+- **Access** is set in its own settings on crates.io, with the same workflow.
+- **The first version** is published by hand, once the version of `kubai-icons` it needs is out:
+  run `node packages/rust/generate.mjs` and `node packages/nsh/generate.mjs`, then
+  `cargo publish --allow-dirty` in `packages/nsh`.
+- **New versions of NSH** need no release as long as the package works with them.
+  `nsh-release.yml` opens an issue about each. Where the package needs a change, make it, set
+  `tested` in its `Cargo.toml`, and add a patch changeset.
 
 ## The skill
 
