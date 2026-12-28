@@ -1,6 +1,6 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Prose, Title, Code, Callout } from "@/components/docs/prose";
 import { NSH_PACKAGE, REPO } from "@/lib/site";
 
 export const metadata = pageMeta({ title: "Animated icons for Native Shell (NSH)", path: "/docs/nsh/", description: "Add the kubai-icons-nsh package to draw the layered, two-tone and line icons and their hover motion natively in Native Shell (NSH) apps, in Rust or TSX." });
@@ -9,6 +9,11 @@ export default function Page() {
   return (
     <Prose>
       <Title lead={<><code>kubai-icons-nsh</code> is a package for <a href="https://github.com/longbridge/nsh">Native Shell</a> (NSH) apps in Rust and TSX. NSH draws the layered, two-tone and line icons itself, each with the same hover motion as on the web. It uses no web view.</>}>NSH</Title>
+      <Callout>
+        <h2>Also recommended: <a href="https://github.com/honsunrise/nsh-icons">nsh-icons-kubai</a></h2>
+        <p>A community package by honsunrise, updated often. It covers all three styles with their motion, and the same project offers more than 260 other icon sets.</p>
+        <p>The author’s animation engine, <a href="https://github.com/honsunrise/vecanim">vecanim</a>, also plays Kubai Icons on embedded devices, at over 60 fps on an ESP32-P4 board in the author’s tests.</p>
+      </Callout>
       <h2>Install</h2>
       <p>For an app in TSX:</p>
       <Code lang="bash" code={`nsh add ${NSH_PACKAGE}`} />

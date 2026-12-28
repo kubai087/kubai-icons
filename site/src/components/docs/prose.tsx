@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { CodeBlock } from "@/components/code-block";
+import { Card, CardContent } from "@/components/ui/card";
 import { highlight } from "@/lib/highlight";
 
 export function Prose({ children }: { children: ReactNode }) {
@@ -15,6 +16,14 @@ export function Title({ children, lead }: { children: ReactNode; lead?: ReactNod
       <h1 className="font-heading text-title font-semibold">{children}</h1>
       {lead ? <p className="text-body text-muted-foreground">{lead}</p> : null}
     </header>
+  );
+}
+/** A bordered section that stands apart from the page's own steps. */
+export function Callout({ children }: { children: ReactNode }) {
+  return (
+    <Card className="[--card-spacing:--spacing(5)]">
+      <CardContent className="space-y-3 text-body [&_h2]:mt-0! [&_h2]:text-subheading!">{children}</CardContent>
+    </Card>
   );
 }
 /** A code sample, highlighted while the page is built. */
