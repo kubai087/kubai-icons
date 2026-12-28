@@ -406,9 +406,10 @@ jobs:
       - name: Test on the oldest supported Rust
         working-directory: packages/rust
         run: cargo "+$RUST_OLDEST" test --locked
+      # The generated files are not in git, which cargo takes for uncommitted changes.
       - name: Check what would be published
         working-directory: packages/rust
-        run: cargo "+$RUST_PINNED" publish --dry-run
+        run: cargo "+$RUST_PINNED" publish --dry-run --allow-dirty
 
   # The status check required by the branch rule. A job skipped after a failed dependency
   # counts as passing, so this one always runs and reads the results itself. The skill, line,

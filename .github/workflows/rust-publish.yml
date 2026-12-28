@@ -36,4 +36,5 @@ jobs:
         working-directory: packages/rust
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.crates-io.outputs.token }}
-        run: cargo +1.99.1 publish
+        # The generated files are not in git, which cargo takes for uncommitted changes.
+        run: cargo +1.99.1 publish --allow-dirty

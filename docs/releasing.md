@@ -153,7 +153,8 @@ done there by hand.
   repository `kubai087/kubai-icons`, workflow `rust-publish.yml`, no environment.
 - **The first version** has to be published by hand, since the settings come with it; until then
   the release workflow leaves the crate out with a notice. Log in with `cargo login`, run
-  `node packages/rust/generate.mjs`, then `cargo publish` in `packages/rust`.
+  `node packages/rust/generate.mjs`, then `cargo publish --allow-dirty` in `packages/rust`: the
+  generated files are not in git, which cargo takes for uncommitted changes.
 - **A change to the crate alone** ships with the next npm release, or sooner with a patch
   changeset that says what changed for Rust users.
 - **Publishing again,** if the workflow failed: run `rust-publish.yml` on the version's tag from
