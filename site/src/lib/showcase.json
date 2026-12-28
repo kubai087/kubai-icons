@@ -200,6 +200,36 @@
     }
   },
   {
+    "slug": "artideck",
+    "name": "Artideck",
+    "logo": "artideck.webp",
+    "site": "https://artideck.dev",
+    "category": "commercial",
+    "featured": true,
+    "badge": "1.3k ★",
+    "via": "kubai-icons-react",
+    "style": "line",
+    "iconCount": 219,
+    "icons": [
+      "pen-tool",
+      "presentation",
+      "kanban",
+      "table",
+      "file-text",
+      "git-compare",
+      "shapes",
+      "message-square",
+      "clipboard-check",
+      "image",
+      "clapperboard",
+      "columns"
+    ],
+    "summary": {
+      "en": "Interactive artboards, documents and whiteboards for coding agents, with Kubai line icons across its interface.",
+      "zh": "为编程智能体提供可交互的画板、文档和白板，整个界面使用 Kubai 线性图标。"
+    }
+  },
+  {
     "slug": "homelab-os",
     "name": "HomeLab OS",
     "logo": "homelab-os.webp",
@@ -265,7 +295,7 @@
     "logo": "pulse.webp",
     "site": "https://github.com/qunqin24/Pulse",
     "category": "opensource",
-    "featured": true,
+    "featured": false,
     "badge": "713 ★",
     "via": "kubai-icons-swift",
     "style": "line",
