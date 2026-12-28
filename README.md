@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>An agent skill that draws animated icons in one consistent style.</strong><br />
-  Plus 5,400+ open-source icons drawn with it, for React, Vue, Svelte, Solid, SwiftUI, Go and plain JavaScript.
+  Plus 5,400+ open-source icons drawn with it, for React, Vue, Svelte, Solid, SwiftUI, Flutter, Go and plain JavaScript.
 </p>
 
 <p align="center">
@@ -20,12 +20,31 @@
   <img src="assets/hover.webp" alt="Sixteen icons opening one after another on hover: a folder opens, an envelope unseals, a calendar turns a page, a lock springs open, a gear turns" />
 </p>
 
+<p align="center"><strong>Sponsors</strong></p>
+
+<table align="center">
+  <tr>
+    <td align="center" width="200">
+      <a href="https://www.airfoil.studio/careers?utm_source=kubai-icons" rel="sponsored"><img src="site/public/sponsors/airfoil.webp" width="40" height="40" alt="" /><br /><strong>Airfoil</strong></a>
+    </td>
+    <td align="center" width="200">
+      <a href="https://x.com/Kubai087/status/2120923602031919194" rel="nofollow"><img src="assets/sponsor-open.svg" width="40" height="40" alt="" /><br /><strong>Your product here</strong></a>
+    </td>
+    <td align="center" width="200">
+      <a href="https://x.com/Kubai087/status/2120923602031919194" rel="nofollow"><img src="assets/sponsor-open.svg" width="40" height="40" alt="" /><br /><strong>Your product here</strong></a>
+    </td>
+    <td align="center" width="200">
+      <a href="https://x.com/Kubai087/status/2120923602031919194" rel="nofollow"><img src="assets/sponsor-open.svg" width="40" height="40" alt="" /><br /><strong>Your product here</strong></a>
+    </td>
+  </tr>
+</table>
+
 ## What's included
 
 | Part | What you get |
 | --- | --- |
 | **Agent skill** | The rules, engine and self-check that draw every icon in one hand. Give Claude Code, Codex or another coding agent a product, and it draws the icons that product needs. |
-| **Icon library** | 5,400+ icons in three styles: over 1,550 objects, plus badged and slashed "off" versions. For React, Vue, Svelte, Solid, SwiftUI, Go (MyGo and NSGo), plain JavaScript, web components and static SVG. MIT licensed. |
+| **Icon library** | 5,400+ icons in three styles: over 1,550 objects, plus badged and slashed "off" versions. For React, Vue, Svelte, Solid, SwiftUI, Flutter, Go (MyGo and NSGo), plain JavaScript, web components and static SVG. MIT licensed. |
 | **Website** | [icons.kubai.design](https://icons.kubai.design/), in 16 languages. Search every icon by name, shape or meaning, recolor or reshape it, copy its code or a prompt for your agent, download it as SVG or PNG, and save a collection as a ZIP. |
 
 ## Install the skill
@@ -56,7 +75,7 @@ Clone the repository into your skills folder. In Codex, use `~/.agents/skills` i
 git clone https://github.com/kubai087/kubai-icons.git ~/.claude/skills/kubai-icons
 ```
 
-Or download `kubai-icons-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.8.0) and unzip it there:
+Or download `kubai-icons-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.11.1) and unzip it there:
 
 ```bash
 unzip kubai-icons-v*.zip -d ~/.claude/skills/
@@ -126,6 +145,7 @@ Ask for "line", "outline" or "stroke" icons, icons in the manner of SF Symbols, 
 | [`kubai-icons`](packages/core) | Any page: a framework-free API and the `<kubai-icon>` web component |
 | [`kubai-icons-static`](packages/static) | Standalone SVG files for `<img>`, design tools and CDNs (for Apple apps, use the Swift package below) |
 | [`KubaiIcons`](packages/swift) (Swift Package) | SwiftUI on iOS, macOS, visionOS, tvOS and watchOS: every style, drawn and animated natively |
+| [`kubai_icons`](packages/flutter) (pub.dev) | Flutter 3.32+ on every platform it runs on: every style, drawn and animated natively |
 | [Kubai Icons for Rust](packages/rust) (crate, in this repository) | any Rust program that draws SVG: the line and two-tone icons and their hover motion, frame by frame |
 | [Kubai Icons for MyGo](packages/mygo) (Go module, by [@houko](https://github.com/houko)) | [MyGo](https://github.com/egoist/mygo) native UI: every style and its hover motion, drawn by MyGo with no web view |
 | [Kubai Icons for NSGo](packages/nsgo) (Go module) | [NSGo](https://github.com/nsgo-dev/nsgo) native UI on desktop, mobile and the web: every style and its hover motion, drawn by the platform with no web view |
@@ -238,7 +258,7 @@ node scripts/export.mjs --only 文件夹,日历 --palette 薄荷 --out icons/
 
 Everything for this style is in [`styles/duotone/`](styles/duotone): the rules, the geometry kit, 822 examples with their hover motion (48 of them variants with a badge: plus, minus, check, x, sparkle or an off slash), a self-check and an export script. Names are in English. [`CHANGELOG.md`](styles/duotone/CHANGELOG.md) records each change and the problem behind it.
 
-It is also a skill of its own, `kubai-duotone`. To install only this style, download `kubai-duotone-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.8.0) and unzip it into your skills folder:
+It is also a skill of its own, `kubai-duotone`. To install only this style, download `kubai-duotone-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.11.1) and unzip it into your skills folder:
 
 ```bash
 unzip kubai-duotone-v*.zip -d ~/.claude/skills/
@@ -261,9 +281,9 @@ The self-check measures what the rules can measure: whether each icon fills its 
 
 <br />
 
-Everything for this style is in [`styles/line/`](styles/line): the rules, the geometry kit, the style engine (`styles.mjs`), 1,463 examples with their hover motion, the four variants, a self-check and an export script. Names are in English. [`CATALOG.md`](styles/line/CATALOG.md) lists the icons with the Kubai Icons and SF Symbols names they match, and [`CHANGELOG.md`](styles/line/CHANGELOG.md) records each change and the problem behind it.
+Everything for this style is in [`styles/line/`](styles/line): the rules, the geometry kit, the style engine (`styles.mjs`), 1,663 examples with their hover motion, the four variants, a self-check and an export script. Names are in English. [`CATALOG.md`](styles/line/CATALOG.md) lists the icons with the Kubai Icons and SF Symbols names they match, and [`CHANGELOG.md`](styles/line/CHANGELOG.md) records each change and the problem behind it.
 
-It is also a skill of its own, `kubai-line`. To install only this style, download `kubai-line-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.8.0) and unzip it into your skills folder:
+It is also a skill of its own, `kubai-line`. To install only this style, download `kubai-line-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.11.1) and unzip it into your skills folder:
 
 ```bash
 unzip kubai-line-v*.zip -d ~/.claude/skills/
@@ -287,7 +307,7 @@ The self-check draws every icon at each stroke width from 1.5 to 2.5 and measure
 
 <br />
 
-Needs Node.js 18 or later and Chrome. Everything runs headless.
+Needs Node.js 18 or later. The self-checks also need Chrome, Chromium or Edge, run headless; the exports work without a browser (the layered style then needs `npm install jsdom`).
 
 ```bash
 node scripts/check.mjs --only 剪刀,地图 --with 文件夹,邮件,下载
@@ -324,7 +344,7 @@ npm run audit        # scores every icon against the rules, in check-out/audit
 npm run site:dev     # the website
 ```
 
-Each icon is one module in [`icons/`](icons); [`docs/authoring.md`](docs/authoring.md) explains the format, and [`docs/review.md`](docs/review.md) how icons are reviewed. The website is a static Next.js export in [`site/`](site). The Swift package in [`packages/swift`](packages/swift) has its own tests, which need Xcode; [CONTRIBUTING.md](CONTRIBUTING.md#the-swift-package) shows how to run them. The Go packages in [`packages/mygo`](packages/mygo) and [`packages/nsgo`](packages/nsgo) are generated by [`packages/go/generate.mjs`](packages/go/generate.mjs) and tested with Go; [CONTRIBUTING.md](CONTRIBUTING.md#the-go-packages) shows how.
+Each icon is one module in [`icons/`](icons); [`docs/authoring.md`](docs/authoring.md) explains the format, and [`docs/review.md`](docs/review.md) how icons are reviewed. The website is a static Next.js export in [`site/`](site). The Swift package in [`packages/swift`](packages/swift) has its own tests, which need Xcode; [CONTRIBUTING.md](CONTRIBUTING.md#the-swift-package) shows how to run them. The Flutter package in [`packages/flutter`](packages/flutter) has tests of its own too; [CONTRIBUTING.md](CONTRIBUTING.md#the-flutter-package) shows how to run them. The Go packages in [`packages/mygo`](packages/mygo) and [`packages/nsgo`](packages/nsgo) are generated by [`packages/go/generate.mjs`](packages/go/generate.mjs) and tested with Go; [CONTRIBUTING.md](CONTRIBUTING.md#the-go-packages) shows how.
 
 </details>
 
@@ -369,4 +389,4 @@ Under the Kubai Icons License:
 - **Use and share the skill freely.** You may run it for any work, change it for your own use, and share exact, unmodified copies for free.
 - **Don't republish it as something else.** Don't distribute a modified or translated version of the rules (`PROMPT.md`, `SKILL.md`), sell the skill, remove its notices, or present it under another name or as your own work.
 
-[LICENSING.md](LICENSING.md) lists which file falls under which license. The Kubai and Lumno names and logos are not licensed for reuse. The construction comes from the bookmark folder icon in [Lumno](https://github.com/kubai087/lumno-extension).
+[LICENSING.md](LICENSING.md) lists which file falls under which license. See also the [third-party notices](licenses/THIRD-PARTY-NOTICES.txt). The Kubai and Lumno names and logos are not licensed for reuse. The construction comes from the bookmark folder icon in [Lumno](https://github.com/kubai087/lumno-extension).

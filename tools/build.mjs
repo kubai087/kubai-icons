@@ -7,27 +7,31 @@
 //   packages/solid/dist    kubai-icons-solid: one component per icon
 //   packages/static        kubai-icons-static: standalone SVG files and metadata
 //   packages/style/dist    kubai-icons-style: the command that redraws line icons, and its engine
+//   packages/flutter       kubai_icons: the Flutter package's icon constants and catalogue
 //   site/public/data       chunks the docs site loads
 // Each package also carries the two-tone style (icons-duotone/) under a duotone/ path, and the
 // line style (icons-line/) under a line/ path.
 //
-//   node tools/build.mjs [--only core,react,vue,svelte,solid,static,style,swift,site]
+//   node tools/build.mjs [--only core,react,vue,svelte,solid,static,style,swift,flutter,site]
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { build, transform } from 'esbuild';
-import { loadIcons, categories, root, releases, sinceMap, compareVersions } from './registry.mjs';
+import { loadIcons, categories, root, releases, styleReleases, sinceMap, latestNames, compareVersions } from './registry.mjs';
 import { validate } from './validate.mjs';
-import { renderInner, renderSVG } from '../packages/core/src/render.js';
+import { renderInner, renderSVG, VIEWBOX } from '../packages/core/src/render.js';
+import { palette } from '../packages/core/src/color.js';
 import { duoMarkup } from '../packages/core/src/duotone.js';
 import { lineStill } from '../packages/core/src/line.js';
 import { ENGINE_VERSION } from '../styles/line/styles.mjs';
 import { writeSwift } from './swift.mjs';
 import { swiftRuntime } from './swift-runtime.mjs';
+import { writeFlutter } from './flutter.mjs';
+import { lineStrokes, packStrokes, shapeStrokes } from './sketch-strokes.mjs';
 
 const args = process.argv.slice(2);
 const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
-const targets = new Set((opt('--only') || 'core,react,vue,svelte,solid,static,style,swift,site').split(','));
+const targets = new Set((opt('--only') || 'core,react,vue,svelte,solid,static,style,swift,flutter,site').split(','));
 const t0 = Date.now();
 
 // --lenient builds what it can and lists what it left out, for local work in progress.
@@ -294,6 +298,8 @@ if (targets.has('svelte')) {
 // ---------- kubai-icons-style ----------
 // The style engine is not open source (licenses/LICENSE-ENGINE), so it has a package of its own and no
 // MIT package may carry it (tests/cli.test.js checks). The notice stays on every file it is built into.
+/** The notices of the projects some line icons follow, shipped in every package beside its license. */
+const NOTICES = 'THIRD-PARTY-NOTICES.txt';
 const ENGINE_NOTICE = `/*! Kubai style engine ${ENGINE_VERSION}. Copyright (c) 2026 Kubai087. Not open source: https://github.com/kubai087/kubai-icons/blob/master/licenses/LICENSE-ENGINE */`;
 if (targets.has('style')) {
   const pkg = path.join(root, 'packages/style'), src = path.join(pkg, 'src'), dist = path.join(pkg, 'dist');
@@ -340,6 +346,14 @@ if (targets.has('swift')) {
   console.log(`KubaiIcons (Swift) → packages/swift (${n.layered} layered, ${n.duotone} two-tone, ${n.line} line icons)`);
 }
 
+// ---------- kubai_icons (Flutter) ----------
+// The Flutter package draws every style on its canvas; the layered icons' motion is sampled at
+// keyframes here, since their definitions are JavaScript (tools/flutter.mjs).
+if (targets.has('flutter')) {
+  const n = await writeFlutter({ root, layered: icons, meta, duo, line: lineIcons, categories: publicCategories, version });
+  console.log(`kubai_icons (Flutter) → packages/flutter (${n.layered} layered, ${n.duotone} two-tone, ${n.line} line icons)`);
+}
+
 // ---------- site data ----------
 /** Enough for the default grid's opening screens on a large display. */
 const FIRST_SCREEN_ICONS = 144;
@@ -349,16 +363,26 @@ if (targets.has('site')) {
   // Pre-bundled ES modules the browser loads as icons come into view: each category's base
   // icons, and separately its badged versions, which only the detail panel and collections
   // need. _first holds the default grid's opening screens, which would otherwise touch
-  // nearly every category.
+  // nearly every category, and those icons are in no other chunk.
   clean(path.join(root, 'site/src/generated'));
   const chunks = new Map();
+  const firstScreens = icons.filter((ic) => !ic.base).slice(0, FIRST_SCREEN_ICONS);
+  const opening = new Set(firstScreens);
   for (const ic of icons) {
+    if (opening.has(ic)) continue;
     const chunk = ic.base ? `${ic.category}.badged` : ic.category;
     if (!chunks.has(chunk)) chunks.set(chunk, []);
     chunks.get(chunk).push(ic);
   }
-  const firstScreens = icons.filter((ic) => !ic.base).slice(0, FIRST_SCREEN_ICONS);
   chunks.set('_first', firstScreens);
+  // The line icons, split the same way: _line holds the opening screens of their grid.
+  const firstLine = lineIcons.filter((x) => !x.def.base).slice(0, FIRST_SCREEN_ICONS).map((x) => x.def.name);
+  const openingLine = new Set(firstLine);
+  lineIcons.forEach((x, i) => {
+    const chunk = openingLine.has(x.def.name) ? '_line' : `line.${lineMeta[i].category}`;
+    if (!chunks.has(chunk)) chunks.set(chunk, []);
+    chunks.get(chunk).push({ name: x.def.name, _dir: 'line' });
+  });
   // The showcase page's icon wall, in one small chunk of its own: every icon the listed
   // projects use (plus any duotone/line styles those projects use), then base icons to fill rows.
   const SHOWCASE_ICONS = 210;
@@ -397,28 +421,43 @@ if (targets.has('site')) {
   const duoFile = path.join(tmp, '_duotone.js');
   write(duoFile, `${duo.map((x, i) => `import i${i} from ${JSON.stringify(path.join(core, 'dist', 'duotone', 'icons', `${x.def.name}.js`))};`).join('\n')}\nexport default [${duo.map((_, i) => `i${i}`).join(',')}];\n`);
   entries.push({ in: duoFile, out: '_duotone' });
-  // The line icons, one chunk too, loaded when the browser switches to the line style.
-  const lineFile = path.join(tmp, '_line.js');
-  write(lineFile, `${lineIcons.map((x, i) => `import i${i} from ${JSON.stringify(path.join(core, 'dist', 'line', 'icons', `${x.def.name}.js`))};`).join('\n')}\nexport default [${lineIcons.map((_, i) => `i${i}`).join(',')}];\n`);
-  entries.push({ in: lineFile, out: '_line' });
   await build({ entryPoints: entries, outdir: path.join(out, 'icons'), bundle: true, format: 'esm', minify: true, target: 'es2020', legalComments: 'none', logLevel: 'warning' });
   // The line style's engine, which redraws a line icon with other corners, curves and spacing.
   // It runs in a worker (site/src/lib/line-shape.ts) and loads when a visitor changes the shape.
   await build({ entryPoints: { _shape: path.join(root, 'site/src/lib/line-shape.worker.js') }, banner: { js: ENGINE_NOTICE }, outdir: path.join(out, 'icons'), bundle: true, format: 'iife', minify: true, target: 'es2020', legalComments: 'none', logLevel: 'warning' });
   clean(path.join(core, '.gen'));
+  // Sketch search: for each style, base icons only, the strokes someone would draw an icon with,
+  // and the worker that searches them. The browser loads them the first time the sketch pad opens, so
+  // they stay out of the initial page load.
+  const sketches = {
+    layered: icons.filter((ic) => !ic.base).map((ic) => [ic.name, shapeStrokes(renderInner(ic, { k: 'l', paint: palette('#5393FF', 'color'), names: false }), 31, -3)]),
+    duotone: duo.filter((x) => !x.meta.base).map((x) => [x.def.name, shapeStrokes(duoMarkup(x.def, { colors: { a: '#5A76F2', b: '#BDC8FA' } }), 16)]),
+    line: lineIcons.filter((x) => !x.meta.base).map((x) => [x.def.name, lineStrokes(x.def)]),
+  };
+  await build({ entryPoints: { _sketch: path.join(root, 'site/src/lib/sketch.worker.ts') }, outdir: path.join(out, 'icons'), bundle: true, format: 'iife', minify: true, target: 'es2022', legalComments: 'none', logLevel: 'warning' });
+  for (const [style, list] of Object.entries(sketches)) {
+    const bare = list.filter(([, strokes]) => !strokes.length).map(([name]) => name);
+    if (bare.length) throw new Error(`sketch search: no strokes for ${style} ${bare.join(', ')}`);
+    write(path.join(out, `sketch-${style}.json`), JSON.stringify(Object.fromEntries(list.map(([name, strokes]) => [name, packStrokes(strokes)]))));
+  }
   // The index the site searches. It is revalidated on every visit and carries a hash of each
   // module, which lets the modules themselves be cached indefinitely.
-  const hashes = Object.fromEntries([...chunks.keys(), '_duotone', '_line', '_shape'].map((chunk) => [chunk, crypto.createHash('sha256').update(fs.readFileSync(path.join(out, 'icons', `${chunk}.js`))).digest('hex').slice(0, 10)]));
-  // The site marks the icons of the latest release that added any, and those not released
-  // yet, as new. The first release added every icon, so it marks none.
-  const added = Object.keys(releases).sort(compareVersions);
-  const fresh = added.length > 1 ? added[added.length - 1] : null;
-  const siteMeta = meta.map((m) => (!m.since || m.since === fresh ? { ...m, new: true } : m));
+  const hashes = Object.fromEntries([...chunks.keys(), '_duotone', '_shape', '_sketch'].map((chunk) => [chunk, crypto.createHash('sha256').update(fs.readFileSync(path.join(out, 'icons', `${chunk}.js`))).digest('hex').slice(0, 10)]));
+  for (const style of ['layered', 'duotone', 'line']) {
+    hashes[`sketch_${style}`] = crypto.createHash('sha256').update(fs.readFileSync(path.join(out, `sketch-${style}.json`))).digest('hex').slice(0, 10);
+  }
+  // The site marks each style's latest icons as new. A layered badged version goes by its base.
+  const latest = latestNames(releases, meta.filter((m) => !m.base).map((m) => m.name));
+  const siteMeta = meta.map((m) => (latest.has(m.base ?? m.name) ? { ...m, new: true } : m));
+  const withNew = (metas, style) => {
+    const since = sinceMap(styleReleases[style]), names = latestNames(styleReleases[style], metas.map((m) => m.name));
+    return metas.map((m) => (names.has(m.name) ? { ...m, ...(since.has(m.name) ? { since: since.get(m.name) } : {}), new: true } : m));
+  };
   // An icon's Chinese name comes from its search keywords. A two-tone or line icon without a
   // layered twin has none, so it carries the name from its own file.
   const allKeywords = JSON.parse(fs.readFileSync(path.join(root, 'icons', 'keywords.json'), 'utf8'));
   const withZh = (metas, defs) => metas.map((m, i) => (allKeywords[m.base ?? m.name] || !HAN.test(defs[i].zh ?? '') ? m : { ...m, zh: defs[i].zh }));
-  write(path.join(out, 'index.json'), JSON.stringify({ version, count: icons.length, bases: icons.filter((i) => !i.base).length, categories, hashes, first: firstScreens.map((ic) => ic.name), showcase: showcaseNames, icons: siteMeta, duotone: withZh(duoMeta, duoDefs), line: withZh(lineMeta, lineDefs) }));
+  write(path.join(out, 'index.json'), JSON.stringify({ version, count: icons.length, bases: icons.filter((i) => !i.base).length, categories, hashes, first: firstScreens.map((ic) => ic.name), firstLine, showcase: showcaseNames, icons: siteMeta, duotone: withNew(withZh(duoMeta, duoDefs), 'duotone'), line: withNew(withZh(lineMeta, lineDefs), 'line') }));
   // The markup behind /api/icon/<name>.svg, in one file per first two letters, so a
   // request reads only a small part of the set.
   const shards = new Map();
@@ -443,13 +482,13 @@ if (targets.has('site')) {
   for (const ic of icons) if (ic.base) badged.set(ic.base, [...(badged.get(ic.base) || []), ic.name.slice(ic.base.length + 1)]);
   const intro = `# Kubai Icons
 
-> ${icons.length.toLocaleString('en')} animated icons in one consistent style (${bases.length} objects, plus badged and slashed "off" versions), for React, Vue, Svelte, Solid, SwiftUI, Go (MyGo and NSGo), plain JavaScript, web components and static SVG. MIT licensed. Current version: ${version}.
+> ${icons.length.toLocaleString('en')} animated icons in one consistent style (${bases.length} objects, plus badged and slashed "off" versions), for React, Vue, Svelte, Solid, SwiftUI, Flutter, Go (MyGo and NSGo), plain JavaScript, web components and static SVG. MIT licensed. Current version: ${version}.
 
 Each icon moves like the object on hover: a folder opens, an envelope unseals, a lock springs open. Every color derives from one accent through CSS, so icons follow \`currentColor\`.
 
 Icon names are kebab-case (\`folder-plus\`). In the React, Vue, Svelte, Solid and JavaScript packages each icon is exported in PascalCase (\`FolderPlus\`); React, Vue, Svelte and Solid also export it with an \`Icon\` suffix (\`FolderPlusIcon\`). In the Go packages each icon is a function in package \`kubai\` in MixedCaps, with initialisms in capitals (\`kubai.FolderPlus()\`, \`kubai.FilePDF()\`). Only names in the icon list exist; do not guess others.
 
-Every icon, in all three styles, also comes as a Swift package for SwiftUI (iOS, macOS, visionOS, tvOS and watchOS), drawn and animated natively: https://github.com/kubai087/kubai-icons-swift.
+Every icon, in all three styles, also comes as a Swift package for SwiftUI (iOS, macOS, visionOS, tvOS and watchOS), drawn and animated natively: https://github.com/kubai087/kubai-icons-swift. For Flutter, on every platform it runs on, they come as \`kubai_icons\` on pub.dev.
 `;
   const usage = `## Packages
 
@@ -462,6 +501,7 @@ Every icon, in all three styles, also comes as a Swift package for SwiftUI (iOS,
 | \`kubai-icons\` | Any page: a framework-free API and the \`<kubai-icon>\` web component |
 | \`kubai-icons-static\` | Standalone SVG files for \`<img>\`, design tools, native apps and CDNs |
 | \`KubaiIcons\` (Swift) | SwiftUI on iOS, macOS, visionOS, tvOS and watchOS: all three styles, drawn and animated natively |
+| \`kubai_icons\` (pub.dev) | Flutter 3.32+ on every platform: all three styles, drawn and animated natively |
 
 ## React
 
@@ -564,6 +604,26 @@ Layered icons are \`KubaiIcon\` with \`KubaiIconName\` (badged and slashed ones 
 
 The package data for all three styles is about 1.7 MB compressed.
 
+## Flutter
+
+\`flutter pub add kubai_icons\`. Versions follow the npm packages. Requires Flutter 3.32.
+
+\`\`\`dart
+import 'package:kubai_icons/kubai_icons.dart';
+
+const KubaiIcon(KubaiIcons.folder, color: kubaiBlue)
+KubaiIcon(KubaiIcons.folderPlus, size: 32, variant: KubaiIconVariant.soft, semanticBadge: true)
+KubaiIcon(KubaiIcons.bookmark, selected: saved, onSelectedChanged: save)
+
+KubaiDuotoneIcon(KubaiDuotoneIcons.bell, trigger: unread)   // plays once per change
+KubaiLineIcon(KubaiLineIcons.wifi, active: connecting)      // plays while true
+const KubaiLineIcon(KubaiLineIcons.bell, strokeWidth: 1.5, variant: KubaiLineVariant.lineDuo)
+
+KubaiMotionArea(child: button)                              // plays the icons inside with the whole button
+\`\`\`
+
+Names are the web names in camel case (\`alarm-clock\` is \`alarmClock\`). An icon plays by itself when the mouse is over it or it is tapped. Every widget takes \`size\` and \`color\` (by default the \`IconTheme\`'s), \`badgeColor\`, \`semanticBadge\`, \`active\`, \`trigger\`, \`progress\` (0 to 1), \`interactive\` and \`semanticLabel\`. Only the icons named in the code are built into the app; \`package:kubai_icons/catalog.dart\` lists them all for a picker.
+
 ## Two-tone style
 
 ${duo.length} icons also come in a two-tone style: solid shapes on a 16 grid, a light body with accents in the brand colour, each with a hover motion. Import them from the \`duotone\` path of any package; names and props are the same, so switching style is one import:
@@ -573,7 +633,7 @@ import { Folder, BellOff } from "kubai-icons-react/duotone";
 <Folder size={24} color="#5A76F2" />
 \`\`\`
 
-Also \`kubai-icons-vue/duotone\`, \`kubai-icons-svelte/duotone\`, \`kubai-icons-solid/duotone\`, \`kubai-icons/duotone\`, \`KubaiDuotoneIcon(.folder)\` in the Swift package, \`<kubai-icon name="folder" icon-style="duotone">\` and \`kubai-icons-static/svg-duotone/<name>.svg\` (or \`svg-duotone-mono/\`, in \`currentColor\`). The light tone is the primary at 40% over white; set \`--kd-b\` for another. Two-tone names: ${duo.map((x) => x.def.name).join(', ')}.
+Also \`kubai-icons-vue/duotone\`, \`kubai-icons-svelte/duotone\`, \`kubai-icons-solid/duotone\`, \`kubai-icons/duotone\`, \`KubaiDuotoneIcon(.folder)\` in the Swift package, \`KubaiDuotoneIcon(KubaiDuotoneIcons.folder)\` in the Flutter package, \`<kubai-icon name="folder" icon-style="duotone">\` and \`kubai-icons-static/svg-duotone/<name>.svg\` (or \`svg-duotone-mono/\`, in \`currentColor\`). The light tone is the primary at 40% over white; set \`--kd-b\` for another. Two-tone names: ${duo.map((x) => x.def.name).join(', ')}.
 
 ## Line style
 
@@ -584,7 +644,7 @@ import { Lock, Camera } from "kubai-icons-react/line";
 <Lock size={24} strokeWidth={2} variant="line-duo" />
 \`\`\`
 
-Also \`kubai-icons-vue/line\`, \`kubai-icons-svelte/line\`, \`kubai-icons-solid/line\`, \`kubai-icons/line\`, \`KubaiLineIcon(.lock)\` in the Swift package, \`<kubai-icon name="lock" icon-style="line" stroke-width="2">\` and \`kubai-icons-static/svg-line/<name>.svg\`. Lines are currentColor; the light tone and the fill mix it toward \`--kl-bg\` (white), or set \`--kl-light\` and \`--kl-fill\`. Line names: ${lineIcons.map((x) => x.def.name).join(', ')}.
+Also \`kubai-icons-vue/line\`, \`kubai-icons-svelte/line\`, \`kubai-icons-solid/line\`, \`kubai-icons/line\`, \`KubaiLineIcon(.lock)\` in the Swift package, \`KubaiLineIcon(KubaiLineIcons.lock)\` in the Flutter package, \`<kubai-icon name="lock" icon-style="line" stroke-width="2">\` and \`kubai-icons-static/svg-line/<name>.svg\`. Lines are currentColor; the light tone and the fill mix it toward \`--kl-bg\` (white), or set \`--kl-light\` and \`--kl-fill\`. Line names: ${lineIcons.map((x) => x.def.name).join(', ')}.
 
 ## Updating
 
@@ -600,6 +660,7 @@ New icons come out in new releases. Icons marked "since" a version need at least
 - [JavaScript and web component](${SITE}/docs/javascript/)
 - [Static SVG](${SITE}/docs/static/)
 - [Swift](${SITE}/docs/swift/): all three styles in SwiftUI
+- [Flutter](${SITE}/docs/flutter/): all three styles as Flutter widgets
 - [MyGo](${SITE}/docs/mygo/): every style in MyGo native UI, a Go module by @houko
 - [NSGo](${SITE}/docs/nsgo/): every style in NSGo native UI, a Go module
 - [Two-tone style](${SITE}/docs/guides/duotone/): the solid two-tone icons and how to switch to them
@@ -625,12 +686,13 @@ New icons come out in new releases. Icons marked "since" a version need at least
 - [Browse and search](${SITE}/icons/): one page per icon at ${SITE}/icons/<name>/, with its hover motion and usage
 `;
   write(path.join(pub, 'llms.txt'), `${intro}\n${docs}`);
+  const firstRelease = Object.keys(releases).sort(compareVersions)[0];
   const list = categories.filter((c) => bases.some((ic) => ic.category === c.id)).map((c) => {
     const rows = bases.filter((ic) => ic.category === c.id).map((ic) => {
       const extra = badged.get(ic.name);
       const tags = (ic.tags || []).filter((t) => !HAN.test(t) && t !== ic.name).slice(0, 6);
       const when = since.get(ic.name);
-      return `- ${ic.name}${ic.zh ? ` (${ic.zh})` : ''}${tags.length ? `: ${tags.join(', ')}` : ''}${extra ? `. Also -${extra.join(', -')}` : ''}${when && added.length > 1 && when !== added[0] ? `. Since ${when}` : ''}`;
+      return `- ${ic.name}${ic.zh ? ` (${ic.zh})` : ''}${tags.length ? `: ${tags.join(', ')}` : ''}${extra ? `. Also -${extra.join(', -')}` : ''}${when && when !== firstRelease ? `. Since ${when}` : ''}`;
     });
     return `### ${c.en} (${c.id})\n\n${rows.join('\n')}`;
   });
@@ -642,4 +704,5 @@ New icons come out in new releases. Icons marked "since" a version need at least
 }
 for (const p of ['core', 'react', 'vue', 'svelte', 'solid', 'static']) fs.cpSync(path.join(root, 'licenses', 'LICENSE-ICONS'), path.join(root, 'packages', p, 'LICENSE'));
 fs.cpSync(path.join(root, 'licenses', 'LICENSE-ENGINE'), path.join(root, 'packages/style/LICENSE'));
+for (const p of ['core', 'react', 'vue', 'svelte', 'solid', 'static', 'style']) fs.cpSync(path.join(root, 'licenses', NOTICES), path.join(root, 'packages', p, NOTICES));
 console.log(`Done in ${((Date.now() - t0) / 1000).toFixed(1)}s, version ${version}`);

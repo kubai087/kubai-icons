@@ -39,6 +39,18 @@ cd packages/swift && KUBAI_MOTION_REFERENCE=$PWD/.build swift test
 
 Open `packages/swift/Package.swift` in Xcode to try the icons in its previews.
 
+### The Flutter package
+
+`packages/flutter` draws the same icons with Flutter's canvas. The build writes its icon data and constants; the layered icons' motion, which is JavaScript, is written as keyframes by `tools/flutter-layered.mjs`. Its tests hold the motion of every icon against the web runtime's, so a change to an icon or to the motion code can break them. To run them you need Flutter 3.32 or newer and Chrome:
+
+```bash
+node tools/build.mjs --only flutter                # the package's icon data and constants
+node tools/flutter-reference.mjs                   # the web motion, in packages/flutter/.reference
+cd packages/flutter && KUBAI_MOTION_REFERENCE=$PWD/.reference flutter test
+```
+
+`packages/flutter/example` is a gallery of every icon to try them in.
+
 ### The Go packages
 
 `packages/mygo` (for [MyGo](https://github.com/egoist/mygo)) and `packages/nsgo` (for [NSGo](https://github.com/nsgo-dev/nsgo)) are Go modules. Their icon data is generated from the icons here by `packages/go/generate.mjs`, which also holds the runtime code both share (`packages/go/shared`) and turns masks into clip paths for NSGo (`packages/go/masks.mjs`). A pull request that only changes icons does not need to touch them: CI generates the data afresh and runs both packages' tests, and each release's version pull request commits the data. To run them yourself you need Node and Go 1.27.5:
@@ -79,7 +91,7 @@ Request an icon you need with the icon request form instead of a pull request if
 
 ### Setup
 
-Nothing to install. Open `index.html` in a browser to see the gallery. The scripts need Node.js 18 or later and Chrome (set `CHROME` if it isn't found):
+Nothing to install. Open `index.html` in a browser to see the gallery. The scripts need Node.js 18 or later, and the self-checks Chrome, Chromium or Edge (set `CHROME` if it isn't found):
 
 ```bash
 node scripts/check.mjs --only 文件夹,邮件     # self-check, screenshots in check-out/
@@ -136,7 +148,7 @@ node styles/duotone/check.mjs                   # two-tone style changes; findin
 node styles/line/check.mjs                      # line style changes; findings.md must list no findings
 ```
 
-For a change to `packages/swift`, also run its tests (see [The Swift package](#the-swift-package)).
+For a change to `packages/swift` or `packages/flutter`, also run its tests (see [The Swift package](#the-swift-package) and [The Flutter package](#the-flutter-package)).
 
 CI runs both, builds every package and the website, and renders contact sheets. Fill in the checklist in the pull request template.
 
@@ -158,7 +170,7 @@ The npm packages are versioned together with Changesets. Merging to `master` ope
 
 A skill release ships zips built from a committed revision: the standard skill, and a copy for skill marketplaces that read `version`, `display_name`, `display_name_en`, `description_zh` and `description_en` at the top of the frontmatter instead of under `metadata`.
 
-A third zip, `-workbuddy.zip`, is for the listing on [WorkBuddy](https://open.workbuddy.cn), which wants `SKILL.md` at the root of the zip, one level of folders, an `author` and at most 3 MB. The script moves the files and rewrites the paths in them; the example prompts and the author shown on the listing are in `scripts/pack.mjs`.
+A third zip, `-workbuddy.zip`, is for the listing on [WorkBuddy](https://open.workbuddy.cn), which wants a single `SKILL.md` at the root of the zip, one level of folders, an `author` and at most 3 MB. The script moves the files, rewrites the paths in them and turns the `SKILL.md` of each style into `STYLE.md`; the example prompts and the author shown on the listing are in `scripts/pack.mjs`.
 
 1. In a pull request, raise `metadata.version` in `SKILL.md`, and update the other metadata fields if the name or description changed.
 2. After it merges, build the zips from `master`:

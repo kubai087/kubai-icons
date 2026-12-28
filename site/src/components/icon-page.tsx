@@ -3,8 +3,6 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { Container } from "@/components/kit/layout";
-import { chip } from "@/components/kit/styles";
-import { cn } from "@/lib/utils";
 import { IntentLink } from "@/components/kit/intent-link";
 import { IconLinks } from "@/components/browser/icon-links";
 import { IconPageView } from "@/components/browser/icon-page-view";
@@ -56,15 +54,15 @@ export function iconPageMeta(name: string, locale: Locale): Metadata {
   const path = localize(`/icons/${name}/`, locale);
   const motion = motionOf(name, locale);
   if (locale === "zh") {
-    return pageMeta({ title: `${label}图标`, path, description: `开源的动态图标“${label}”（${name}）。${motion ?? "带悬停动效。"}提供 React、Vue、Svelte、Solid、SwiftUI、Go 组件和 Web Component，也可下载为 SVG 或 PNG。` });
+    return pageMeta({ title: `${label}图标`, path, description: `开源的动态图标“${label}”（${name}）。${motion ?? "带悬停动效。"}提供 React、Vue、Svelte、Solid、SwiftUI、Flutter、Go 组件和 Web Component，也可下载为 SVG 或 PNG。` });
   }
   const tags = meta.tags.slice(0, 3).join(", ");
   return pageMeta({
     title: `${label} icon`,
     path,
     description: motion
-      ? `Animated ${label.toLowerCase()} icon. ${motion} Copy it for React, Vue, Svelte, Solid, SwiftUI, Go or HTML, or download it as SVG or PNG.`
-      : `Animated ${label.toLowerCase()} icon${tags ? ` (${tags})` : ""} with hover motion. Copy it for React, Vue, Svelte, Solid, SwiftUI, Go or HTML, or download it as SVG or PNG.`,
+      ? `Animated ${label.toLowerCase()} icon. ${motion} Copy it for React, Vue, Svelte, Solid, SwiftUI, Flutter, Go or HTML, or download it as SVG or PNG.`
+      : `Animated ${label.toLowerCase()} icon${tags ? ` (${tags})` : ""} with hover motion. Copy it for React, Vue, Svelte, Solid, SwiftUI, Flutter, Go or HTML, or download it as SVG or PNG.`,
   });
 }
 
@@ -109,7 +107,7 @@ export function IconPageBody({ name, locale }: { name: string; locale: Locale })
       <div className="grid gap-x-8 gap-y-12 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
         <IconPageView meta={meta} styles={stylesOf(name)} categories={categories} heading={pick(locale, "{label} icon", "{label}图标", { label })} />
         {/* A card like the panel beside it, so the two line up at the top. */}
-        <section aria-labelledby="about-icon" className="overflow-hidden rounded-panel border">
+        <section aria-labelledby="about-icon" className="overflow-hidden rounded-panel border border-box-edge bg-box">
           <h2 id="about-icon" className="border-b px-4 py-3 font-heading text-subheading font-semibold">{pick(locale, "About this icon", "关于此图标")}</h2>
           <Facts
             bare
@@ -124,9 +122,9 @@ export function IconPageBody({ name, locale }: { name: string; locale: Locale })
               ...(sets.length ? [{
                 label: pick(locale, "In icon sets", "所属合集"),
                 value: (
-                  <ul className="flex flex-wrap gap-1.5">
+                  <ul className="grid justify-items-start gap-1.5">
                     {sets.map((c) => (
-                      <li key={c.id}><IntentLink href={localize(`/icons/sets/${c.id}/`, locale)} className={cn(chip(), "border")}>{pick(locale, c.title, c.zhTitle)}</IntentLink></li>
+                      <li key={c.id}><IntentLink href={localize(`/icons/sets/${c.id}/`, locale)} className="underline underline-offset-4 hover:text-foreground">{pick(locale, c.title, c.zhTitle)}</IntentLink></li>
                     ))}
                   </ul>
                 ),
