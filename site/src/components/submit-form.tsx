@@ -8,6 +8,7 @@ import { track } from "@/lib/analytics";
 import { loadIndex } from "@/lib/icons";
 import { submitUrl } from "@/lib/site";
 import { MAX_BYTES, nameProblem, submissionFiles, svgProblems } from "@/lib/submission";
+import { textLink } from "@/components/kit/styles";
 import { cn } from "@/lib/utils";
 import { useLocale, useTr } from "@/lib/use-locale";
 
@@ -150,7 +151,7 @@ export function SubmitForm() {
           {sent ? (
             <p className="text-control text-muted-foreground">
               {tr("Your files are on the clipboard. Paste them into the Files field on GitHub.", "文件已复制到剪贴板，请粘贴到 GitHub 的 Files 字段")}{" "}
-              <button type="button" onClick={() => copyText(files())} className="tap relative text-foreground underline underline-offset-3">{tr("Copy again", "再次复制")}</button>
+              <button type="button" onClick={() => copyText(files())} className={cn("tap relative", textLink)}>{tr("Copy again", "再次复制")}</button>
             </p>
           ) : (
             <p className="text-caption text-muted-foreground">{tr("Posting needs a GitHub account.", "提交需要 GitHub 账号")}</p>

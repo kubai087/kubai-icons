@@ -684,6 +684,7 @@ New icons come out in new releases. Icons marked "since" a version need at least
 - [Rust](${SITE}/docs/rust/): all three styles as SVG frames, a crate by @ahonn
 - [MyGo](${SITE}/docs/mygo/): every style in MyGo native UI, a Go module by @houko
 - [NSGo](${SITE}/docs/nsgo/): every style in NSGo native UI, a Go module
+- [Community packages](${SITE}/docs/community/): unofficial packages for other languages and frameworks
 - [Two-tone style](${SITE}/docs/guides/duotone/): the solid two-tone icons and how to switch to them
 - [Line style](${SITE}/docs/guides/line/): the line icons, their stroke width and four variants
 - [Style engine](${SITE}/docs/guides/style-engine/): redraw the line icons anywhere between round and sharp, and use that style in a project with \`npx kubai-icons-style\`

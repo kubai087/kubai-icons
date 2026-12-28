@@ -35,6 +35,7 @@ export default function Page() {
               <tr><td><code>packages/nsgo</code>（Go）</td><td>桌面端、移动端和网页上的 NSGo 原生界面，提供全部三种风格</td><td><Link href="/zh/docs/nsgo/">NSGo 包</Link></td></tr>
             </tbody>
           </table>
+          <p>如需在其他语言或框架中使用，请参阅非官方的<Link href="/zh/docs/community/">社区软件包</Link>。</p>
           <h2>快速上手</h2>
           <p>本例使用 React，其他环境请查看上面列出的软件包。首先安装：</p>
         </div>

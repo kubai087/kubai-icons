@@ -401,5 +401,6 @@
  "{name} on X": "{name} en X",
  "{n} icon": "{n} icono",
  "{n} icons": "{n} iconos",
- "{price} / month": "{price} al mes"
+ "{price} / month": "{price} al mes",
+ "Community packages": "Paquetes de la comunidad"
 }

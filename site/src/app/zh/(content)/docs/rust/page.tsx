@@ -70,7 +70,7 @@ let svg = icon.svg(&paint);`} />
       <p>有几十个图标包含文字，例如 <code>calendar</code> 和 <code>languages</code>。这些文字用 Go Bold 字体的轮廓绘制，与网页版使用的系统字体略有不同。</p>
       <h2>更新</h2>
       <p>新图标随新版本发布。要更新，请在 <code>Cargo.toml</code> 中调高 <code>kubai-icons</code> 的版本号。</p>
-      <p>每次发布时，软件包都会从主仓库的 <a href={`${REPO}/tree/master/packages/rust`}>packages/rust</a> 发布出来。问题请提交到主仓库。它最初由 <a href="https://github.com/ahonn">@ahonn</a> 开发，双色和线性图标的动效由其移植到 Rust。</p>
+      <p>每次发布时，软件包都会从主仓库的 <a href={`${REPO}/tree/master/packages/rust`}>packages/rust</a> 发布出来。问题请提交到主仓库。它最初由 <a href="https://github.com/ahonn">ahonn</a> 开发，双色和线性图标的动效由其移植到 Rust。</p>
     </Prose>
   );
 }

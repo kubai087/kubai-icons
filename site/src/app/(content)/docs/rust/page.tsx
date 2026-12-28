@@ -70,7 +70,7 @@ let svg = icon.svg(&paint);`} />
       <p>Text in a few dozen icons, such as <code>calendar</code> and <code>languages</code>, is drawn as outlines from the Go Bold font, which differs a little from the system font on the web.</p>
       <h2>Updating</h2>
       <p>New icons come out in new releases. To update, raise the version of <code>kubai-icons</code> in <code>Cargo.toml</code>.</p>
-      <p>The package is published from <a href={`${REPO}/tree/master/packages/rust`}>packages/rust</a> in the main repository on each release. Report issues there. It was started by <a href="https://github.com/ahonn">@ahonn</a>, who ported the motion of the two-tone and line icons to Rust.</p>
+      <p>The package is published from <a href={`${REPO}/tree/master/packages/rust`}>packages/rust</a> in the main repository on each release. Report issues there. It was started by <a href="https://github.com/ahonn">ahonn</a>, who ported the motion of the two-tone and line icons to Rust.</p>
     </Prose>
   );
 }

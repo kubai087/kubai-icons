@@ -401,5 +401,6 @@
  "{name} on X": "{name} X'te",
  "{n} icon": "{n} simge",
  "{n} icons": "{n} simge",
- "{price} / month": "Aylık {price}"
+ "{price} / month": "Aylık {price}",
+ "Community packages": "Topluluk paketleri"
 }

@@ -35,6 +35,7 @@ export default function Page() {
               <tr><td><code>packages/nsgo</code> (Go)</td><td>NSGo native UI on desktop, mobile and the web, in all three styles</td><td><Link href="/docs/nsgo/">NSGo package</Link></td></tr>
             </tbody>
           </table>
+          <p>For other languages and frameworks, see the <Link href="/docs/community/">community packages</Link>, which are unofficial.</p>
           <h2>Quick start</h2>
           <p>This example uses React. For other environments, see the packages listed above. Install the package:</p>
         </div>

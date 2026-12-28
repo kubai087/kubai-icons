@@ -401,5 +401,6 @@
  "{name} on X": "X의 {name}",
  "{n} icon": "아이콘 {n}개",
  "{n} icons": "아이콘 {n}개",
- "{price} / month": "월 {price}"
+ "{price} / month": "월 {price}",
+ "Community packages": "커뮤니티 패키지"
 }

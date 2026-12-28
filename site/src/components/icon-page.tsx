@@ -6,6 +6,9 @@ import { Container } from "@/components/kit/layout";
 import { IntentLink } from "@/components/kit/intent-link";
 import { IconLinks } from "@/components/browser/icon-links";
 import { IconPageView } from "@/components/browser/icon-page-view";
+import { quietLink, textLink } from "@/components/kit/styles";
+import { GithubIcon } from "@/components/kit/ui-icons";
+import { cn } from "@/lib/utils";
 import { allCategories, familyOf, iconByName, relatedTo, stylesOf, localNameOf, zhWords } from "@/lib/catalog";
 import { localize, pick, type Locale } from "@/lib/i18n";
 import { absolute, iconLabel, pageMeta, SITE_NAME } from "@/lib/seo";
@@ -114,7 +117,7 @@ export function IconPageBody({ name, locale }: { name: string; locale: Locale })
             stackAtXl
             rows={[
               ...(motion ? [{ label: pick(locale, "Hover motion", "悬停动效"), value: <MotionDemo meta={meta} text={motion} /> }] : []),
-              ...(category ? [{ label: pick(locale, "Category", "分类"), value: <IntentLink href={localize(`/icons/category/${category.id}/`, locale)} className="underline underline-offset-4 hover:text-foreground">{categoryName}</IntentLink> }] : []),
+              ...(category ? [{ label: pick(locale, "Category", "分类"), value: <IntentLink href={localize(`/icons/category/${category.id}/`, locale)} className={textLink}>{categoryName}</IntentLink> }] : []),
               ...(badgeNames.length ? [{
                 label: pick(locale, "Badged versions ({count})", "带角标的版本（{count} 个）", { count: badgeNames.length }),
                 value: <Tags items={badgeNames} />,
@@ -124,7 +127,7 @@ export function IconPageBody({ name, locale }: { name: string; locale: Locale })
                 value: (
                   <ul className="grid justify-items-start gap-1.5">
                     {sets.map((c) => (
-                      <li key={c.id}><IntentLink href={localize(`/icons/sets/${c.id}/`, locale)} className="underline underline-offset-4 hover:text-foreground">{pick(locale, c.title, c.zhTitle)}</IntentLink></li>
+                      <li key={c.id}><IntentLink href={localize(`/icons/sets/${c.id}/`, locale)} className={textLink}>{pick(locale, c.title, c.zhTitle)}</IntentLink></li>
                     ))}
                   </ul>
                 ),
@@ -132,7 +135,7 @@ export function IconPageBody({ name, locale }: { name: string; locale: Locale })
               ...(terms.length ? [{ label: pick(locale, "Search words", "相关词"), value: <Tags items={terms} /> }] : []),
             ]}
           />
-          <p className="border-t px-4 py-3 text-control text-muted-foreground"><a href={reportIconUrl(name)} target="_blank" rel="noreferrer" className="underline underline-offset-4 transition-colors hover:text-foreground">{pick(locale, "Report a problem with this icon", "报告此图标的问题")}</a></p>
+          <p className="border-t px-4 py-3 text-control text-muted-foreground"><a href={reportIconUrl(name)} target="_blank" rel="noreferrer" className={cn("inline-flex items-center gap-1.5", quietLink)}><GithubIcon className="size-3.5 shrink-0" />{pick(locale, "Report a problem with this icon", "报告此图标的问题")}</a></p>
         </section>
       </div>
       {related.length > 0 && (

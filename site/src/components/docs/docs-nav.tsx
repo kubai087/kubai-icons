@@ -25,6 +25,7 @@ export const DOCS = [
     { href: "/docs/rust/", label: "Rust", zh: "Rust" },
     { href: "/docs/mygo/", label: "MyGo", zh: "MyGo" },
     { href: "/docs/nsgo/", label: "NSGo", zh: "NSGo" },
+    { href: "/docs/community/", label: "Community packages", zh: "社区软件包" },
   ] },
   { group: "Guides", zh: "指南", items: [
     { href: "/docs/customize/", label: "Customization", zh: "自定义" },

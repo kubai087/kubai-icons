@@ -401,5 +401,6 @@
  "{name} on X": "{name} di X",
  "{n} icon": "{n} ikon",
  "{n} icons": "{n} ikon",
- "{price} / month": "{price} per bulan"
+ "{price} / month": "{price} per bulan",
+ "Community packages": "Paket komunitas"
 }

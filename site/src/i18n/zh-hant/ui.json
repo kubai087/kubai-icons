@@ -401,5 +401,6 @@
  "{name} on X": "{name} 的 X 主頁",
  "{n} icon": "{n} 個圖示",
  "{n} icons": "{n} 個圖示",
- "{price} / month": "{price} / 月"
+ "{price} / month": "{price} / 月",
+ "Community packages": "社群套件"
 }

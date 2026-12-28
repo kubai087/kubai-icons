@@ -312,9 +312,9 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
         <header key={meta.name} className="flex flex-col">
           <div className="flex min-h-8 items-center gap-x-2.5 max-sm:flex-wrap sm:pe-10">
             <Title data-tip={readable} className="min-w-0 truncate text-heading leading-8 font-semibold">{naming && !heading ? <NameWait name={readable} className="h-4 w-12" /> : readable}</Title>
-            <Description className={cn("flex shrink-0 items-center gap-2 text-caption whitespace-nowrap text-muted-foreground *:[a]:no-underline", !onCategory && !meta.by && "sr-only")}>
+            <Description className={cn("flex shrink-0 items-center gap-2 text-caption whitespace-nowrap text-muted-foreground", !onCategory && !meta.by && "sr-only")}>
               {onCategory && <a href={asset(loc(`/icons/category/${meta.category}/`))} data-in-page onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); onCategory(meta.category); } }} className={tagLink}>{catName}</a>}
-              {meta.by && <a href={`https://github.com/${meta.by}`} target="_blank" rel="noreferrer" className={cn("tap relative", quietLink)}>by @{meta.by}</a>}
+              {meta.by && <a href={`https://github.com/${meta.by}`} target="_blank" rel="noreferrer" className={cn("tap relative inline-flex items-center gap-1", quietLink)}><GithubIcon className="size-3.5" />{meta.by}</a>}
             </Description>
           </div>
           {/* The two values to copy: the name used in code, and the colour, which also opens its panel. */}
