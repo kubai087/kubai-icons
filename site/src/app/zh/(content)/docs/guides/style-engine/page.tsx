@@ -34,7 +34,7 @@ export default function Page() {
 + import { Folder, Lock } from "./kubai-line.js";`} />
       <p>组件名称、Props 与悬停动效均保持不变，其余业务代码无需改动。请将生成的文件随项目一并提交至版本库，切勿手动编辑——后续再次运行命令时会自动覆盖更新。</p>
       <h2>常用命令</h2>
-      <table>
+      <table className="stack-phone">
         <thead><tr><th>场景</th><th>命令</th></tr></thead>
         <tbody>
           <tr><td>预览将要修改的文件，不实际写入磁盘</td><td><code>npx kubai-icons-style@latest sharp --dry-run</code></td></tr>

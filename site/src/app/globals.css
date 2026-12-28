@@ -579,21 +579,44 @@ html:is([lang="ar"], [lang="hi"]) h1 { line-height: 1.3; }
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* Docs tables of three columns, on phones: each row's first cell gets a line of its own, and
-   the other two sit side by side below it, so names stay whole and the last column has room.
-   The rows share one grid, so the columns still line up from row to row. */
+/* Docs tables on phones. Three columns side by side leave each one too narrow, so a row takes
+   one of these shapes:
+   - by default, the first cell gets a line of its own and the other two share the line below,
+     in columns that line up from row to row. This suits comparisons and short values.
+   - stack-phone: every cell gets a line of its own, without headings. This suits cells that
+     read well by themselves.
+   - props-phone: a name with its default value at the end of the line, and the description
+     below at full width. */
 @media (width < 40rem) {
-  .prose-table table:has(th:nth-child(3):last-child) { display: grid; grid-template-columns: fit-content(45%) 1fr; }
-  .prose-table table:has(th:nth-child(3):last-child) :is(thead, tbody, tr) { display: contents; }
-  .prose-table table:has(th:nth-child(3):last-child) :is(th, td):first-child { grid-column: 1 / -1; }
-  .prose-table table:has(th:nth-child(3):last-child) th:first-child:empty { display: none; }
-  .prose-table table:has(th:nth-child(3):last-child) td:first-child { padding-bottom: 0.25rem; }
-  .prose-table table:has(th:nth-child(3):last-child) td:not(:first-child) { border-top: 0; padding-top: 0; }
-  /* Wider tables whose cells read well without their headings: each row becomes a short list. */
-  .prose-table :is(table.stack-phone, .stack-phone :is(tbody, tr, td)) { display: block; }
-  .prose-table table.stack-phone thead { display: none; }
-  .prose-table table.stack-phone td:first-child { padding-bottom: 0.25rem; font-weight: 500; }
-  .prose-table table.stack-phone td:not(:first-child) { border-top: 0; padding-block: 0 0.375rem; overflow-wrap: anywhere; }
+  .prose-table :is(th, td):last-child { padding-inline-end: 0; }
+  /* Lets a list of names in the first column wrap between them where the text has no spaces. */
+  .prose-table td:first-child { overflow-wrap: anywhere; }
+  .prose-table table:not(.stack-phone, .props-phone):has(th:nth-child(3):last-child) {
+    display: grid;
+    grid-template-columns: fit-content(50%) 1fr;
+    :is(thead, tbody, tr) { display: contents; }
+    :is(th, td):first-child { grid-column: 1 / -1; }
+    th:first-child:empty { display: none; }
+    td:first-child { padding-bottom: 0.25rem; }
+    td:not(:first-child) { border-top: 0; padding-top: 0; }
+  }
+  .prose-table table.stack-phone {
+    &, :is(tbody, tr, td) { display: block; }
+    thead { display: none; }
+    td { padding-inline-end: 0; }
+    td:first-child { padding-bottom: 0.25rem; font-weight: 500; }
+    td:not(:first-child) { border-top: 0; padding-block: 0 0.375rem; overflow-wrap: anywhere; }
+    td:last-child { padding-bottom: 0.625rem; }
+  }
+  .prose-table table.props-phone {
+    &, :is(thead, tbody) { display: block; }
+    tr { display: grid; grid-template-columns: fit-content(75%) 1fr; align-items: baseline; }
+    th:nth-child(3) { display: none; }
+    td:first-child { padding-bottom: 0.25rem; }
+    :is(th, td):nth-child(2) { padding-inline-end: 0; text-align: end; }
+    td:nth-child(2) { padding-bottom: 0.25rem; color: var(--muted-foreground); }
+    td:nth-child(3) { grid-column: 1 / -1; border-top: 0; padding-block: 0 0.625rem; }
+  }
 }
 
 /* ---------- Scroll bars (lib/scrollbars.ts) ----------

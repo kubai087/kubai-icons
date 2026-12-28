@@ -34,7 +34,7 @@ export default function Page() {
 + import { Folder, Lock } from "./kubai-line.js";`} />
       <p>Component names, props and hover motion stay identical, so no other application code needs to change. Commit the generated file alongside your source code and avoid editing it by hand — subsequent runs regenerate it cleanly.</p>
       <h2>CLI reference</h2>
-      <table>
+      <table className="stack-phone">
         <thead><tr><th>Goal</th><th>Command</th></tr></thead>
         <tbody>
           <tr><td>Preview which files would change without writing to disk</td><td><code>npx kubai-icons-style@latest sharp --dry-run</code></td></tr>
