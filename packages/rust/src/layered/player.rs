@@ -47,7 +47,8 @@ impl Player {
     }
 
     /// Puts the icon in its hovered pose or at rest at once, as for a user who
-    /// asked for less motion. It stays on or off as it is.
+    /// asked for less motion. It stays on or off as it is: to change that at
+    /// once too, call [`Player::select`] first.
     pub fn jump(&mut self, hovered: bool) {
         self.hovered = hovered;
         self.change = None;

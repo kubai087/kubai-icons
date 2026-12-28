@@ -76,14 +76,18 @@ Changes to the Go packages come as pull requests from forks, like any other, and
 
 ### The Rust package
 
-`packages/rust` draws the line and two-tone icons and their motion as SVG strings for any Rust renderer. Its runtime is ported from `packages/go/flat`, so a change to either motion there needs the same change here. Its icon data comes from `packages/go/flat.mjs`, which the Go packages share. The tests compare every frame with the recorded web motion, and the line icons' stroke widths and colours, as the Go tests do:
+`packages/rust` draws every style and its motion as SVG strings for any Rust renderer. Its icon data is not in git, so generate it before you build. The tests compare every frame with the recorded web motion, and the line icons' stroke widths and colours; without `KUBAI_MOTION_REFERENCE` they skip that part:
 
 ```bash
-node packages/rust/generate.mjs
-(cd packages/rust && cargo test)                   # with KUBAI_MOTION_REFERENCE set as above
+export KUBAI_MOTION_REFERENCE="$(mktemp -d)"
+node packages/rust/generate.mjs --numbers "$KUBAI_MOTION_REFERENCE"
+node tools/flutter-reference.mjs "$KUBAI_MOTION_REFERENCE"
+(cd packages/rust && cargo test)
 ```
 
-CI also runs rustfmt and clippy, in the Rust release pinned in `.github/workflows/ci.yml`, and the tests on the oldest release `packages/rust/Cargo.toml` promises. If you change the data's format, commit the generated data with the runtime.
+The line and two-tone runtime is ported from `packages/go/flat`, and its data comes from `packages/go/flat.mjs`, so a change to either motion there needs the same change here. The layered icons come from the same drawings and keyframes as the Flutter package's (`tools/flutter-layered.mjs`), which `packages/rust/layered.mjs` writes as SVG; `src/layered` plays them as `packages/flutter/lib/src/layered` does.
+
+CI also runs rustfmt and clippy, in the Rust release pinned in `.github/workflows/ci.yml`, and the tests on the oldest release `packages/rust/Cargo.toml` promises.
 
 Request an icon you need with the icon request form instead of a pull request if you don't plan to draw it. If you already have an icon but don't want to open a pull request, use the [submission page](https://icons.kubai.design/icons/submit/).
 

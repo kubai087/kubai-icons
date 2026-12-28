@@ -27,10 +27,7 @@ pub use icons_gen::*;
 const BACK: f64 = 360.0;
 
 /// One icon: solid shapes in a light tone with accents in the main colour.
-///
-/// Deserialize it from the list with the one scene the generator wrote for it.
-#[derive(Debug, Clone, Deserialize)]
-#[serde(try_from = "[RawScene; 1]")]
+#[derive(Debug, Clone)]
 pub struct Icon {
     markup: Markup,
     moves: BTreeMap<String, Move>,
@@ -65,9 +62,14 @@ impl TryFrom<[RawScene; 1]> for Icon {
 }
 
 impl Icon {
-    /// Reads the scene the generator wrote for one icon.
-    pub fn from_json(json: &str) -> Result<Icon, serde_json::Error> {
-        serde_json::from_str(json)
+    fn unpack(data: &str) -> Icon {
+        Icon::from_json(&unpack(data)).expect("a generated icon")
+    }
+
+    /// Reads the list with the one scene the generator wrote for an icon.
+    fn from_json(json: &str) -> Result<Icon, String> {
+        let raw: [RawScene; 1] = serde_json::from_str(json).map_err(|e| e.to_string())?;
+        raw.try_into()
     }
 
     /// How long the icon takes to the pose it holds while it is hovered, in

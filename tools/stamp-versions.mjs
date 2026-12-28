@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Records the icons a release adds, and gives the Flutter package its version. Runs after `changeset version` has raised the package
+// Records the icons a release adds, and gives the Flutter and Rust packages their version. Runs after `changeset version` has raised the package
 // version: every base icon not yet listed in icons/versions.json, and every two-tone and line
 // icon not yet in its style's file beside it, is listed under the new version, so the site can mark it as new and say which version it needs.
 //
@@ -24,6 +24,7 @@ stamp('layered', 'versions.json', releases, bases.map((ic) => ic.name));
 stamp('two-tone', 'versions-duotone.json', styleReleases.duotone, namesIn('icons-duotone'));
 stamp('line', 'versions-line.json', styleReleases.line, namesIn('icons-line'));
 
-// The Flutter package goes by the version of the npm packages.
-const pubspec = path.join(root, 'packages/flutter/pubspec.yaml');
-fs.writeFileSync(pubspec, fs.readFileSync(pubspec, 'utf8').replace(/^version: .*$/m, `version: ${version}`));
+// The Flutter and Rust packages go by the version of the npm packages.
+const setVersion = (file, line, to) => { const at = path.join(root, file); fs.writeFileSync(at, fs.readFileSync(at, 'utf8').replace(line, to)); };
+setVersion('packages/flutter/pubspec.yaml', /^version: .*$/m, `version: ${version}`);
+setVersion('packages/rust/Cargo.toml', /^version = .*$/m, `version = "${version}"`);

@@ -140,8 +140,8 @@ jobs:
           out "go=$(has '^(packages/go/|packages/mygo/|packages/nsgo/|icons/|icons-line/|icons-duotone/|badges/|packages/core/src/|tools/(swift-reference|registry|chrome)\.mjs$)')"
           # the Flutter package: its source and generator, and the icons and motion it draws
           out "flutter=$(has '^(packages/flutter/|icons/|badges/|icons-duotone/|icons-line/|packages/core/src/|tools/(flutter.*|swift-reference|build|registry|chrome)\.mjs$)')"
-          # the Rust package: its source, the generator it shares with the Go packages, and the line and two-tone icons and motion it draws
-          out "rust=$(has '^(packages/rust/|packages/go/(flat|masks)\.mjs$|icons-line/|icons-duotone/|packages/core/(src/|package\.json$)|tools/(swift-reference|registry|chrome)\.mjs$)')"
+          # the Rust package: its source, the generators it shares with the Go and Flutter packages, and the icons and motion it draws
+          out "rust=$(has '^(packages/rust/|packages/go/(flat|masks)\.mjs$|icons/|badges/|icons-line/|icons-duotone/|packages/core/src/|tools/(flutter-.*|swift-reference|registry|chrome)\.mjs$)')"
 
   skill:
     name: Skill self-check
@@ -356,9 +356,10 @@ jobs:
           flutter create --platforms=web .
           flutter build web
 
-  # The Rust package (packages/rust), on icon data generated afresh as for the Go packages.
-  # rustfmt and clippy are pinned, so a new Rust release cannot fail a change that did not cause
-  # it. The tests run on that release and on the oldest one Cargo.toml promises.
+  # The Rust package (packages/rust): its tests, including the frames of every icon's motion against
+  # the web runtime, and what crates.io checks before it takes a crate. rustfmt and clippy are
+  # pinned, so a new Rust release cannot fail a change that did not cause it. The tests run on that
+  # release and on the oldest one Cargo.toml promises.
   rust:
     name: Rust package
     needs: changes
@@ -383,19 +384,16 @@ jobs:
           echo "RUST_OLDEST=$oldest" >> "$GITHUB_ENV"
           rustup toolchain install "$RUST_PINNED" --profile minimal --component rustfmt,clippy
           rustup toolchain install "$oldest" --profile minimal
-      # A git dependency gets the data in git, which may be older than the icons. The runtime has
-      # to read it too.
-      - name: Test the icon data in git
-        working-directory: packages/rust
-        run: cargo "+$RUST_PINNED" test
       - name: Generate the icon data
-        run: node packages/rust/generate.mjs
+        run: |
+          mkdir "$RUNNER_TEMP/rust-motion"
+          node packages/rust/generate.mjs --numbers "$RUNNER_TEMP/rust-motion"
       - name: Allow Chrome's sandbox
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       # Uses Chrome for the boxes of line parts that turn about their own centre.
-      - name: Record Line and Duotone motion
+      - name: Record the web runtime's motion
         run: |
-          node tools/swift-reference.mjs "$RUNNER_TEMP/rust-motion" --skip-layered
+          node tools/flutter-reference.mjs "$RUNNER_TEMP/rust-motion"
           echo "KUBAI_MOTION_REFERENCE=$RUNNER_TEMP/rust-motion" >> "$GITHUB_ENV"
       - name: rustfmt and clippy
         working-directory: packages/rust
@@ -408,6 +406,9 @@ jobs:
       - name: Test on the oldest supported Rust
         working-directory: packages/rust
         run: cargo "+$RUST_OLDEST" test --locked
+      - name: Check what would be published
+        working-directory: packages/rust
+        run: cargo "+$RUST_PINNED" publish --dry-run
 
   # The status check required by the branch rule. A job skipped after a failed dependency
   # counts as passing, so this one always runs and reads the results itself. The skill, line,

@@ -229,7 +229,7 @@ fn stroke_widths_and_colours_match_the_web() {
     for (name, icon) in ALL {
         for (look, web) in &recordings[name] {
             let (variant, width) = look.split_once('@').expect("variant@width");
-            let variant = serde_json::from_value(variant.into()).expect("variant");
+            let variant = Variant::named(variant).expect("variant");
             let svg = icon()
                 .look(variant, width.parse().expect("width"))
                 .svg(&paint);

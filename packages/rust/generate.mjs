@@ -58,7 +58,7 @@ function flat(style, images) {
   const source = path.join(root, `icons-${style}`);
   const defs = fs.readdirSync(source).filter((name) => name.endsWith('.json')).map((name) => JSON.parse(fs.readFileSync(path.join(source, name), 'utf8')));
   const scenes = (def) => flatScenes(def, style, { split: false, clipMasks: false, lineMarkup, LINE_VARIANTS, duoMarkup, parse, serialize });
-  return write(style, images, defs.map((def) => ({ name: def.name, data: `unpack("${pack(scenes(def))}")` })));
+  return write(style, images, defs.map((def) => ({ name: def.name, data: `Icon::unpack("${pack(scenes(def))}")` })));
 }
 
 async function layered() {
@@ -66,7 +66,7 @@ async function layered() {
   const family = (icon) => icon.base || icon.name, constant = (name) => rustName(name).toUpperCase();
   for (const icon of icons) families.set(family(icon), { ...families.get(family(icon)), [icon.name]: scenes.get(icon.name).icon });
   if (numbersDir) fs.writeFileSync(path.join(numbersDir, 'layered-numbers.json'), JSON.stringify(Object.fromEntries([...scenes].map(([name, { numbers }]) => [name, numbers]))));
-  return write('layered', 'svg', icons.map((icon) => ({ name: icon.name, data: `unpack_one(${constant(family(icon))}, "${icon.name}")` })),
+  return write('layered', 'svg', icons.map((icon) => ({ name: icon.name, data: `Icon::unpack(${constant(family(icon))}, "${icon.name}")` })),
     [...families].map(([name, data]) => `\nconst ${constant(name)}: &str = "${pack(data)}";\n`).join(''));
 }
 

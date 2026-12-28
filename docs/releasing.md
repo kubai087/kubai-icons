@@ -140,6 +140,25 @@ done there by hand.
 - **Publishing again,** if the workflow failed: run `flutter-publish.yml` on the version's tag
   from the Actions page. A published version cannot be replaced or removed.
 
+## The Rust crate
+
+[`kubai-icons`](https://crates.io/crates/kubai-icons) on crates.io is published from
+`packages/rust`, with the icon data its generator writes, which is not in git.
+
+- **When.** Right after Changesets publishes to npm, the release workflow starts
+  `rust-publish.yml` on the tag of the npm release, `kubai-icons@<version>`. The version pull
+  request sets the version in `Cargo.toml`.
+- **Access.** crates.io trusts the workflow through a token GitHub signs for it, so there is no
+  secret to keep. This is set once, in the crate's settings under **Trusted Publishing**:
+  repository `kubai087/kubai-icons`, workflow `rust-publish.yml`, no environment.
+- **The first version** has to be published by hand, since the settings come with it; until then
+  the release workflow leaves the crate out with a notice. Log in with `cargo login`, run
+  `node packages/rust/generate.mjs`, then `cargo publish` in `packages/rust`.
+- **A change to the crate alone** ships with the next npm release, or sooner with a patch
+  changeset that says what changed for Rust users.
+- **Publishing again,** if the workflow failed: run `rust-publish.yml` on the version's tag from
+  the Actions page. A published version cannot be replaced, only yanked.
+
 ## The skill
 
 A skill release ships zips built from a committed revision; see

@@ -1,0 +1,39 @@
+name: Publish the Rust package
+
+# Publishes packages/rust to crates.io as kubai-icons. release.yml starts it on the tag of the npm
+# release, kubai-icons@X.Y.Z; to publish again by hand, run it on that tag. crates.io trusts this
+# workflow through a token GitHub signs for the run (OIDC), set up once in the crate's settings.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the tag against the crate's version
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' packages/rust/Cargo.toml)
+          test "$GITHUB_REF" = "refs/tags/kubai-icons@$version" || { echo "::error::Run this on the tag kubai-icons@$version."; exit 1; }
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Generate the icon data
+        run: node packages/rust/generate.mjs
+      - name: Install Rust
+        run: rustup toolchain install 1.99.1 --profile minimal
+      # Gives cargo a token for crates.io that lasts for this run.
+      - uses: rust-lang/crates-io-auth-action@v1
+        id: crates-io
+      - name: Publish
+        working-directory: packages/rust
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.crates-io.outputs.token }}
+        run: cargo +1.99.1 publish

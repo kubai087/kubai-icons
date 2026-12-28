@@ -26,8 +26,7 @@ pub use icons_gen::*;
 pub const REGULAR_WIDTH: f64 = 2.0;
 
 /// How a line icon is drawn.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]
-#[serde(rename_all = "kebab-case")]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum Variant {
     /// Lines in one colour.
     #[default]
@@ -40,30 +39,37 @@ pub enum Variant {
     SolidTint,
 }
 
+impl Variant {
+    /// The variant the generator calls `name`.
+    fn named(name: &str) -> Option<Variant> {
+        Some(match name {
+            "outline" => Variant::Outline,
+            "line-duo" => Variant::LineDuo,
+            "fill" => Variant::Fill,
+            "solid-tint" => Variant::SolidTint,
+            _ => return None,
+        })
+    }
+}
+
 /// One icon: a scene for each variant at each stroke width it was drawn at.
-///
-/// Deserialize it from the list of scenes the generator wrote for the icon.
-#[derive(Debug, Clone, Deserialize)]
-#[serde(try_from = "Vec<Scene>")]
+#[derive(Debug, Clone)]
 pub struct Icon {
     scenes: Vec<Scene>,
 }
 
-impl TryFrom<Vec<Scene>> for Icon {
-    type Error = &'static str;
+impl Icon {
+    fn unpack(data: &str) -> Icon {
+        Icon::from_json(&unpack(data)).expect("a generated icon")
+    }
 
-    fn try_from(scenes: Vec<Scene>) -> Result<Icon, &'static str> {
+    /// Reads the list of scenes the generator wrote for an icon.
+    fn from_json(json: &str) -> Result<Icon, String> {
+        let scenes: Vec<Scene> = serde_json::from_str(json).map_err(|e| e.to_string())?;
         if scenes.is_empty() {
-            return Err("an icon needs a scene");
+            return Err("an icon needs a scene".into());
         }
         Ok(Icon { scenes })
-    }
-}
-
-impl Icon {
-    /// Reads the scenes the generator wrote for one icon.
-    pub fn from_json(json: &str) -> Result<Icon, serde_json::Error> {
-        serde_json::from_str(json)
     }
 
     /// The colour that stands for what the icon's corner badge means, as green
@@ -164,8 +170,8 @@ struct RawScene {
     fx: Vec<Effect>,
     #[serde(default)]
     ghost: Vec<String>,
-    #[serde(rename = "v", default)]
-    variant: Variant,
+    #[serde(rename = "v")]
+    variant: Option<String>,
     #[serde(rename = "g", default = "regular_width")]
     geometry: f64,
     tone: Option<String>,
@@ -202,7 +208,10 @@ impl TryFrom<RawScene> for Scene {
             loops: raw.fx.iter().any(Effect::loops),
             effects: raw.fx,
             ghosts: raw.ghost,
-            variant: raw.variant,
+            variant: match raw.variant {
+                Some(name) => Variant::named(&name).ok_or("unknown variant")?,
+                None => Variant::Outline,
+            },
             geometry: raw.geometry,
             tone: raw.tone,
         })

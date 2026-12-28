@@ -9,7 +9,7 @@
 // at several stroke widths (line-width-reference.json).
 //
 //   node tools/swift-reference.mjs [dir]           (default packages/swift/.build)
-//   node tools/swift-reference.mjs <dir> --skip-layered  (Go and Rust: Line and Duotone only)
+//   node tools/swift-reference.mjs <dir> --skip-layered  (Go: Line and Duotone only)
 //   KUBAI_MOTION_REFERENCE=<dir> swift test        (in packages/swift)
 import fs from 'node:fs';
 import path from 'node:path';

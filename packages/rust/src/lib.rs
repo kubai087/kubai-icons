@@ -19,3 +19,8 @@ pub use markup::Paint;
 
 #[cfg(test)]
 mod reference;
+
+/// Compiles the examples of the README.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct Readme;

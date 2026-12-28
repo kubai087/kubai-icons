@@ -35,8 +35,7 @@ fn ease(share: f64) -> f64 {
 
 /// One icon: shaded layers with an outline and a soft shadow, all in tones of
 /// one colour.
-#[derive(Debug, Clone, Deserialize)]
-#[serde(try_from = "RawIcon")]
+#[derive(Debug, Clone)]
 pub struct Icon {
     drawings: Vec<Drawing>,
     /// The way in and the way back, where that differs, for an icon that is
@@ -105,6 +104,16 @@ impl TryFrom<RawIcon> for Icon {
 }
 
 impl Icon {
+    /// Reads the icon `name` of those packed in `data`.
+    fn unpack(data: &str, name: &str) -> Icon {
+        Icon::from_json(&unpack_one(data, name)).expect("a generated icon")
+    }
+
+    fn from_json(json: &str) -> Result<Icon, String> {
+        let raw: RawIcon = serde_json::from_str(json).map_err(|e| e.to_string())?;
+        raw.try_into()
+    }
+
     /// How long the icon takes to the pose it holds while it is hovered, in
     /// milliseconds.
     pub fn span(&self) -> f64 {

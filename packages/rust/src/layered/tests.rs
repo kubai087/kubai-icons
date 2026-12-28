@@ -11,7 +11,7 @@ const LID: &str = r##"{"d":[
     "t":[[0,0,[[0,0,0,4],[0.5,0,8,4],[0.6,1,8],[1,1,10]]],[0,1,[[0,0,0,4],[0.5,0,-8,4],[0.6,1,-8],[1,1,10]]]]}"##;
 
 fn icon(json: &str) -> Icon {
-    serde_json::from_str(json).expect("icon")
+    Icon::from_json(json).expect("icon")
 }
 
 fn blue() -> Paint {
@@ -61,7 +61,7 @@ fn an_icon_that_the_runtime_cannot_draw_is_refused() {
         r#"{"d":[{"s":"{what}"}],"t":[[0,0,[[0,0],[1,0]]]]}"#,
         r#"{"d":[{"s":"$0","of":[1],"at":[[0]]}],"t":[[0,0,[[0,0,5],[1,0,5]]]]}"#,
     ] {
-        assert!(serde_json::from_str::<Icon>(json).is_err(), "{json}");
+        assert!(Icon::from_json(json).is_err(), "{json}");
     }
 }
 
