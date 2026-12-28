@@ -12,6 +12,7 @@ import { NumberInput } from "@/components/kit/number-input";
 import { StyleSlider } from "@/components/kit/style-slider";
 import { RocketIcon, SlidersIcon } from "@/components/kit/ui-icons";
 import { Button } from "@/components/ui/button";
+import { Drawer, DrawerBody, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger, drawerEnd } from "@/components/ui/drawer";
 import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "@/components/ui/popover";
 import { Slider } from "@/components/ui/slider";
 import { ENGINE_VERSION, LINE_SHAPES, pointOf, sameShape, shapeAt, shapeCommand, type LineShape } from "@/lib/line";
@@ -19,6 +20,8 @@ import { setLineSettings, useLineSettings } from "@/lib/line-settings";
 import { retryShapes, useEngineState, warmShapes } from "@/lib/line-shape";
 import { track } from "@/lib/analytics";
 import { useTr } from "@/lib/use-locale";
+import { usePhone } from "@/lib/use-phone";
+import { textLink } from "@/components/kit/styles";
 import { cn } from "@/lib/utils";
 
 /** One value of the shape: its name, a slider and a number to type. */
@@ -66,25 +69,44 @@ function Alpha() {
       <PopoverContent side="top" className="w-fit max-w-xs gap-0 rounded-md px-3 py-1.5">
         <PopoverDescription className="text-caption text-popover-foreground">
           <span className="font-medium tabular-nums">{ENGINE_VERSION}</span> · {tr("The style engine is in alpha; rendering details may still change.", "风格引擎尚处测试阶段，部分绘制细节仍在调优。")}{" "}
-          <FeedbackLink className="underline underline-offset-4">{tr("Feedback is welcome", "欢迎反馈")}</FeedbackLink>
+          <FeedbackLink className={textLink}>{tr("Feedback is welcome", "欢迎反馈")}</FeedbackLink>
         </PopoverDescription>
       </PopoverContent>
     </Popover>
   );
 }
 
+/** The command and what it works with, in a popover, or in a drawer on phones. */
 function ApplyStyle() {
   const tr = useTr();
+  const phone = usePhone();
+  const button = <Button variant="outline" className="max-sm:grow" />, name = tr("Use in project", "应用风格");
+  const title = tr("Use this style in a project", "把当前风格应用到项目");
+  const note = tr("Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid and plain JavaScript.", "在项目根目录运行。当前支持线性图标（React、Vue、Svelte、Solid 与原生 JavaScript）。");
+  const guide = <DocLink href="/docs/guides/style-engine/" about={tr("Style engine", "风格引擎")} />;
+  if (phone) {
+    return (
+      <Drawer>
+        <DrawerTrigger render={button}>{name}</DrawerTrigger>
+        <DrawerContent>
+          <DrawerBody className={cn("flex flex-col gap-4 px-panel pt-5", drawerEnd)}>
+            <DrawerTitle className="pe-10">{title}</DrawerTitle>
+            <ShapeCommand via="controls" />
+            <DrawerDescription>{note}</DrawerDescription>
+            {guide}
+          </DrawerBody>
+        </DrawerContent>
+      </Drawer>
+    );
+  }
   return (
     <Popover>
-      <PopoverTrigger render={<Button variant="outline" className="max-sm:grow" />}>{tr("Apply style", "应用风格")}</PopoverTrigger>
+      <PopoverTrigger render={button}>{name}</PopoverTrigger>
       <PopoverContent align="end" className="w-96 max-w-[calc(100vw-2rem)] gap-3 p-4">
-        <PopoverTitle>{tr("Apply this style to a project", "把当前风格应用到项目")}</PopoverTitle>
+        <PopoverTitle>{title}</PopoverTitle>
         <ShapeCommand via="controls" />
-        <PopoverDescription className="text-caption">
-          {tr("Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid and plain JavaScript.", "在项目根目录运行。当前支持线性图标（React、Vue、Svelte、Solid 与原生 JavaScript）。")}
-        </PopoverDescription>
-        <DocLink href="/docs/guides/style-engine/" about={tr("Style engine", "风格引擎")} />
+        <PopoverDescription className="text-caption">{note}</PopoverDescription>
+        {guide}
       </PopoverContent>
     </Popover>
   );
@@ -130,7 +152,7 @@ export function LineShapeControls({ className }: { className?: string }) {
       </div>
       {engine === "failed" && (
         <p role="status" className="pt-2 text-caption text-muted-foreground">
-          {tr("Could not load the style engine.", "风格引擎加载失败。")} <button type="button" onClick={retryShapes} className="text-foreground underline underline-offset-4">{tr("Try again", "重试")}</button>
+          {tr("Could not load the style engine.", "风格引擎加载失败。")} <button type="button" onClick={retryShapes} className={textLink}>{tr("Try again", "重试")}</button>
         </p>
       )}
       {/* The row opens by its height, so the icons below slide instead of jumping. */}
