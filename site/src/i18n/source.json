@@ -1194,7 +1194,7 @@
   "Preview which files would change without writing to disk",
   "Privacy",
   "Production builds remove unused icons either way. See <0>Performance</0>.",
-  "Project-wide reshaping currently applies to line icons in React, Vue, Svelte, Solid and plain JavaScript. In the <0>icon browser</0>, copying or downloading an SVG or PNG — as well as the HTML snippet — also exports the active style directly for Figma, design tools or static markup. Layered icons, two-tone icons, the <1><kubai-icon></1> web component, <2>kubai-icons-static</2>, and the Swift, Flutter, Rust and Go packages keep their default geometry.",
+  "Project-wide reshaping currently applies to line icons in React, Vue, Svelte, Solid and plain JavaScript. In the <0>icon browser</0>, copying or downloading an SVG or PNG — as well as the HTML snippet — also exports the active style directly for Figma, design tools or static markup. Layered icons, two-tone icons, the <1><kubai-icon></1> web component, <2>kubai-icons-static</2>, and the Swift, Flutter, Rust, NSH and Go packages keep their default geometry.",
   "Prop",
   "Property",
   "Props",
