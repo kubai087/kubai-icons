@@ -419,8 +419,9 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
     <>
     <div className="grid gap-8 lg:grid-cols-[220px_1fr]">
       <aside className="hidden lg:block">
-        <div className="sticky top-[calc(var(--header)+var(--stick))]">
-          <ScrollArea bar={false} className="max-h-[calc(100dvh-var(--header)-2*var(--stick))]">
+        {/* The list scrolls from the header to just above the bottom of the window; its padding lines the first row up with the panel. */}
+        <div className="sticky top-header -mt-stick">
+          <ScrollArea bar={false} arrows="plain" className="max-h-[calc(100dvh-var(--header)-0.75rem)]" viewClassName="pt-stick pb-10">
             <nav className="relative isolate space-y-0.5">{categoryList()}</nav>
           </ScrollArea>
         </div>
