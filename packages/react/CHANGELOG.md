@@ -1,5 +1,16 @@
 # kubai-icons-react
 
+## 0.36.0
+
+### Minor Changes
+
+- Add the `vernier-caliper` layered icon (`tools` category) with a fixed left jaw, three scale ticks, and a sliding vernier block with movable jaw that shifts left on hover while preserving a clear clamping gap. ([#331](https://github.com/kubai087/kubai-icons/pull/331), thanks [@xiaokunshi5-lang](https://github.com/xiaokunshi5-lang))
+
+### Patch Changes
+
+- Updated dependencies:
+  - kubai-icons@0.36.0
+
 ## 0.35.2
 
 ### Patch Changes

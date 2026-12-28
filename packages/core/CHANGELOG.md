@@ -1,5 +1,16 @@
 # kubai-icons
 
+## 0.36.0
+
+### Minor Changes
+
+- Add a package for Native Shell (NSH) apps, `kubai-icons-nsh` on crates.io, with every icon in Rust and TSX: drawn as vectors, in all three styles, with its hover motion. ([#379](https://github.com/kubai087/kubai-icons/pull/379))
+- Add the `vernier-caliper` layered icon (`tools` category) with a fixed left jaw, three scale ticks, and a sliding vernier block with movable jaw that shifts left on hover while preserving a clear clamping gap. ([#331](https://github.com/kubai087/kubai-icons/pull/331), thanks [@xiaokunshi5-lang](https://github.com/xiaokunshi5-lang))
+
+### Patch Changes
+
+- Fix the Rust package failing to read an icon in an app where another crate turns on `arbitrary_precision` of `serde_json`. ([#379](https://github.com/kubai087/kubai-icons/pull/379))
+
 ## 0.35.2
 
 ### Patch Changes
