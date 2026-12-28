@@ -319,7 +319,6 @@
  "Svelte": "Svelte",
  "Swift": "Swift",
  "Switch between Layered, 16px Two-tone, and 24px Line (0.25–3px stroke, four variants) with the same icon names and hover props.": "同じアイコン名とホバー用 props のまま、レイヤー、16px の 2 色、24px の線（線幅 0.25〜3px、4 種類）を切り替えられます。",
- "Switch style (layered / two-tone / line)": "スタイルの切り替え (レイヤー / 2 色 / 線)",
  "Switch to dark mode": "ダークモードに切り替え",
  "Switch to light mode": "ライトモードに切り替え",
  "Sync": "同期",
@@ -402,5 +401,8 @@
  "{n} icon": "{n} 個のアイコン",
  "{n} icons": "{n} 個のアイコン",
  "{price} / month": "{price} / 月",
- "Community packages": "コミュニティパッケージ"
+ "Community packages": "コミュニティパッケージ",
+ "Choose a style": "スタイルを選ぶ",
+ "Two-tone style": "2 色スタイル",
+ "Opens in a new tab": "新しいタブで開きます"
 }

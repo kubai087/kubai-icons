@@ -589,6 +589,11 @@ html:is([lang="ar"], [lang="hi"]) h1 { line-height: 1.3; }
   .prose-table table:has(th:nth-child(3):last-child) th:first-child:empty { display: none; }
   .prose-table table:has(th:nth-child(3):last-child) td:first-child { padding-bottom: 0.25rem; }
   .prose-table table:has(th:nth-child(3):last-child) td:not(:first-child) { border-top: 0; padding-top: 0; }
+  /* Wider tables whose cells read well without their headings: each row becomes a short list. */
+  .prose-table :is(table.stack-phone, .stack-phone :is(tbody, tr, td)) { display: block; }
+  .prose-table table.stack-phone thead { display: none; }
+  .prose-table table.stack-phone td:first-child { padding-bottom: 0.25rem; font-weight: 500; }
+  .prose-table table.stack-phone td:not(:first-child) { border-top: 0; padding-block: 0 0.375rem; overflow-wrap: anywhere; }
 }
 
 /* ---------- Scroll bars (lib/scrollbars.ts) ----------

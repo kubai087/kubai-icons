@@ -685,7 +685,8 @@ New icons come out in new releases. Icons marked "since" a version need at least
 - [MyGo](${SITE}/docs/mygo/): every style in MyGo native UI, a Go module by @houko
 - [NSGo](${SITE}/docs/nsgo/): every style in NSGo native UI, a Go module
 - [Community packages](${SITE}/docs/community/): unofficial packages for other languages and frameworks
-- [Two-tone style](${SITE}/docs/guides/duotone/): the solid two-tone icons and how to switch to them
+- [Choose a style](${SITE}/docs/guides/styles/): the layered, two-tone and line styles compared, and how to switch between them in every package
+- [Two-tone style](${SITE}/docs/guides/duotone/): the solid two-tone icons, their colors and motion
 - [Line style](${SITE}/docs/guides/line/): the line icons, their stroke width and four variants
 - [Style engine](${SITE}/docs/guides/style-engine/): redraw the line icons anywhere between round and sharp, and use that style in a project with \`npx kubai-icons-style\`
 - [Iconify](${SITE}/docs/guides/iconify/): the line and two-tone icons as the Iconify sets kubai-line and kubai-duotone, in Iconify components, Tailwind CSS, UnoCSS, the Iconify API and the Iconify plugin for Figma

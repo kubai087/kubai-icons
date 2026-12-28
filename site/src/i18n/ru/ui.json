@@ -319,7 +319,6 @@
  "Svelte": "Svelte",
  "Swift": "Swift",
  "Switch between Layered, 16px Two-tone, and 24px Line (0.25–3px stroke, four variants) with the same icon names and hover props.": "Переключайтесь между Многослойным, Двухцветным 16px и Линейным 24px (толщина 0.25–3px, четыре варианта) с общими именами и пропами.",
- "Switch style (layered / two-tone / line)": "Переключение стиля (многослойный / двухцветный / линейный)",
  "Switch to dark mode": "Включить тёмную тему",
  "Switch to light mode": "Включить светлую тему",
  "Sync": "Синхронизация",
@@ -402,5 +401,8 @@
  "{n} icon": "Иконок: {n}",
  "{n} icons": "Иконок: {n}",
  "{price} / month": "{price} в месяц",
- "Community packages": "Пакеты сообщества"
+ "Community packages": "Пакеты сообщества",
+ "Choose a style": "Выбор стиля",
+ "Two-tone style": "Двухцветный стиль",
+ "Opens in a new tab": "Откроется в новой вкладке"
 }

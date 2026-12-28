@@ -16,7 +16,7 @@ export default function Page() {
             每个图标的各级色调都来自同一个主色。悬停时，图标呈现相应实物的运动：文件夹打开，信封拆开。每个图标都是一个独立的 ES 模块，其中包含静止状态的 SVG 代码和悬停动效。
           </p>
           <p>
-            除了默认的分层图标外，各个软件包还提供 16 网格的<Link href="/zh/docs/guides/duotone/">双色面性图标</Link>（位于 <code>/duotone</code>）以及 24 网格、粗细可调且包含四种变体的<Link href="/zh/docs/guides/line/">线性图标</Link>（位于 <code>/line</code>）。各风格共用图标名称和悬停参数。
+            除了默认的分层图标外，各个软件包还提供 16 网格的<Link href="/zh/docs/guides/duotone/">双色面性图标</Link>（位于 <code>/duotone</code>）以及 24 网格、粗细可调且包含四种变体的<Link href="/zh/docs/guides/line/">线性图标</Link>（位于 <code>/line</code>）。各风格共用图标名称和悬停参数，区别见<Link href="/zh/docs/guides/styles/">选择风格</Link>。
           </p>
           <h2>软件包</h2>
           <table>

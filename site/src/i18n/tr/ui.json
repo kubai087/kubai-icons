@@ -319,7 +319,6 @@
  "Svelte": "Svelte",
  "Swift": "Swift",
  "Switch between Layered, 16px Two-tone, and 24px Line (0.25–3px stroke, four variants) with the same icon names and hover props.": "Aynı simge adları ve özelliklerle Katmanlı, 16px Çift renk ve 24px Çizgi (0.25–3px kalınlık, dört varyant) arasında geçiş yapın.",
- "Switch style (layered / two-tone / line)": "Stil değiştirme (katmanlı / çift renk / çizgi)",
  "Switch to dark mode": "Koyu moda geç",
  "Switch to light mode": "Açık moda geç",
  "Sync": "Eşitleme",
@@ -402,5 +401,8 @@
  "{n} icon": "{n} simge",
  "{n} icons": "{n} simge",
  "{price} / month": "Aylık {price}",
- "Community packages": "Topluluk paketleri"
+ "Community packages": "Topluluk paketleri",
+ "Choose a style": "Stil seçme",
+ "Two-tone style": "Çift renk stili",
+ "Opens in a new tab": "Yeni sekmede açılır"
 }

@@ -319,7 +319,6 @@
  "Svelte": "Svelte",
  "Swift": "Swift",
  "Switch between Layered, 16px Two-tone, and 24px Line (0.25–3px stroke, four variants) with the same icon names and hover props.": "एक ही नाम और होवर प्रॉप्स के साथ परतदार, 16px दो-रंग और 24px लाइन (0.25–3px स्ट्रोक, चार वेरिएंट) के बीच स्विच करें।",
- "Switch style (layered / two-tone / line)": "स्टाइल बदलें (परतदार / दो रंग / लाइन)",
  "Switch to dark mode": "डार्क मोड पर जाएं",
  "Switch to light mode": "लाइट मोड पर जाएं",
  "Sync": "सिंक",
@@ -402,5 +401,8 @@
  "{n} icon": "{n} आइकन",
  "{n} icons": "{n} आइकन",
  "{price} / month": "{price} प्रति माह",
- "Community packages": "कम्युनिटी पैकेज"
+ "Community packages": "कम्युनिटी पैकेज",
+ "Choose a style": "स्टाइल चुनें",
+ "Two-tone style": "दो रंग वाली स्टाइल",
+ "Opens in a new tab": "नए टैब में खुलता है"
 }

@@ -319,7 +319,6 @@
  "Svelte": "Svelte",
  "Swift": "Swift",
  "Switch between Layered, 16px Two-tone, and 24px Line (0.25–3px stroke, four variants) with the same icon names and hover props.": "بدّل بين النمط متعدد الطبقات وثنائي اللون 16px والخطي 24px (سُمك 0.25–3px وأربعة تنويعات) بنفس الأسماء والخصائص.",
- "Switch style (layered / two-tone / line)": "تبديل النمط (متعدد الطبقات / ثنائي اللون / خطي)",
  "Switch to dark mode": "التبديل إلى الوضع الداكن",
  "Switch to light mode": "التبديل إلى الوضع الفاتح",
  "Sync": "مزامنة",
@@ -402,5 +401,8 @@
  "{n} icon": "{n} أيقونة",
  "{n} icons": "{n} من الأيقونات",
  "{price} / month": "{price} شهريًا",
- "Community packages": "حزم المجتمع"
+ "Community packages": "حزم المجتمع",
+ "Choose a style": "اختيار النمط",
+ "Two-tone style": "النمط ثنائي اللون",
+ "Opens in a new tab": "يفتح في علامة تبويب جديدة"
 }

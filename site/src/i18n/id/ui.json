@@ -319,7 +319,6 @@
  "Svelte": "Svelte",
  "Swift": "Swift",
  "Switch between Layered, 16px Two-tone, and 24px Line (0.25–3px stroke, four variants) with the same icon names and hover props.": "Beralih antara Berlapis, Dua warna 16px, dan Garis 24px (ketebalan 0,25–3px, empat varian) dengan nama dan prop yang sama.",
- "Switch style (layered / two-tone / line)": "Ganti gaya (berlapis / dua warna / garis)",
  "Switch to dark mode": "Beralih ke mode gelap",
  "Switch to light mode": "Beralih ke mode terang",
  "Sync": "Sinkron",
@@ -402,5 +401,8 @@
  "{n} icon": "{n} ikon",
  "{n} icons": "{n} ikon",
  "{price} / month": "{price} per bulan",
- "Community packages": "Paket komunitas"
+ "Community packages": "Paket komunitas",
+ "Choose a style": "Memilih gaya",
+ "Two-tone style": "Gaya dua warna",
+ "Opens in a new tab": "Terbuka di tab baru"
 }

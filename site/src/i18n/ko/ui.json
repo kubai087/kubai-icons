@@ -319,7 +319,6 @@
  "Svelte": "Svelte",
  "Swift": "Swift",
  "Switch between Layered, 16px Two-tone, and 24px Line (0.25–3px stroke, four variants) with the same icon names and hover props.": "동일한 아이콘 이름과 호버 속성으로 레이어드, 16px 투톤, 24px 라인(0.25–3px 두께, 4가지 변형) 스타일을 전환하세요.",
- "Switch style (layered / two-tone / line)": "스타일 전환(레이어드 / 투톤 / 라인)",
  "Switch to dark mode": "다크 모드로 전환",
  "Switch to light mode": "라이트 모드로 전환",
  "Sync": "동기화",
@@ -402,5 +401,8 @@
  "{n} icon": "아이콘 {n}개",
  "{n} icons": "아이콘 {n}개",
  "{price} / month": "월 {price}",
- "Community packages": "커뮤니티 패키지"
+ "Community packages": "커뮤니티 패키지",
+ "Choose a style": "스타일 선택",
+ "Two-tone style": "투톤 스타일",
+ "Opens in a new tab": "새 탭에서 열립니다"
 }

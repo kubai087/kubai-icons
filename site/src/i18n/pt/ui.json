@@ -319,7 +319,6 @@
  "Svelte": "Svelte",
  "Swift": "Swift",
  "Switch between Layered, 16px Two-tone, and 24px Line (0.25–3px stroke, four variants) with the same icon names and hover props.": "Alterne entre Em camadas, Duas cores 16px e Linha 24px (traço 0.25–3px, quatro variantes) usando os mesmos nomes e props.",
- "Switch style (layered / two-tone / line)": "Trocar de estilo (em camadas / duas cores / linha)",
  "Switch to dark mode": "Mudar para o modo escuro",
  "Switch to light mode": "Mudar para o modo claro",
  "Sync": "Sincronização",
@@ -402,5 +401,8 @@
  "{n} icon": "{n} ícone",
  "{n} icons": "{n} ícones",
  "{price} / month": "{price} por mês",
- "Community packages": "Pacotes da comunidade"
+ "Community packages": "Pacotes da comunidade",
+ "Choose a style": "Escolher um estilo",
+ "Two-tone style": "Estilo de duas cores",
+ "Opens in a new tab": "Abre em uma nova aba"
 }

@@ -319,7 +319,6 @@
  "Svelte": "Svelte",
  "Swift": "Swift",
  "Switch between Layered, 16px Two-tone, and 24px Line (0.25–3px stroke, four variants) with the same icon names and hover props.": "Chuyển đổi giữa Nhiều lớp, Hai màu 16px và Nét 24px (độ dày 0.25–3px, bốn biến thể) với cùng tên và prop.",
- "Switch style (layered / two-tone / line)": "Đổi phong cách (nhiều lớp / hai màu / nét)",
  "Switch to dark mode": "Chuyển sang chế độ tối",
  "Switch to light mode": "Chuyển sang chế độ sáng",
  "Sync": "Đồng bộ",
@@ -402,5 +401,8 @@
  "{n} icon": "{n} biểu tượng",
  "{n} icons": "{n} biểu tượng",
  "{price} / month": "{price} mỗi tháng",
- "Community packages": "Gói cộng đồng"
+ "Community packages": "Gói cộng đồng",
+ "Choose a style": "Chọn phong cách",
+ "Two-tone style": "Phong cách hai màu",
+ "Opens in a new tab": "Mở trong thẻ mới"
 }
