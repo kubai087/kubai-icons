@@ -1,11 +1,24 @@
 //! The icon data the generator packed.
 
+use std::collections::HashMap;
+
 use serde::de::DeserializeOwned;
+use serde_json::value::RawValue;
 
 /// Reads the scenes of one icon: JSON, deflated, in base64.
 pub(crate) fn unpack<T: DeserializeOwned>(data: &str) -> T {
-    let json = miniz_oxide::inflate::decompress_to_vec(&base64(data)).expect("generated data");
-    serde_json::from_slice(&json).expect("generated scenes")
+    serde_json::from_slice(&inflate(data)).expect("generated scenes")
+}
+
+/// Reads one icon of several that are packed together, by its name.
+pub(crate) fn unpack_one<T: DeserializeOwned>(data: &str, name: &str) -> T {
+    let json = inflate(data);
+    let icons: HashMap<&str, &RawValue> = serde_json::from_slice(&json).expect("generated icons");
+    serde_json::from_str(icons[name].get()).expect("a generated icon")
+}
+
+fn inflate(data: &str) -> Vec<u8> {
+    miniz_oxide::inflate::decompress_to_vec(&base64(data)).expect("generated data")
 }
 
 fn base64(data: &str) -> Vec<u8> {

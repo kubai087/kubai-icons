@@ -49,6 +49,14 @@ pub(crate) fn document(size: u32, elements: &str) -> String {
     )
 }
 
+/// The canvas of a layered icon is 31 units wide and is drawn with room for its
+/// shadow, as in the files of `kubai-icons-static`.
+pub(crate) fn layered_document(elements: &str) -> String {
+    format!(
+        r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2.5 -5.5 36 36" width="36" height="36" fill="none">{elements}</svg>"#
+    )
+}
+
 #[derive(Debug, Clone, Copy)]
 enum Tone {
     Ink,
