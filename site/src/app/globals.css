@@ -463,6 +463,11 @@
   }
 }
 
+/* The home page's row of project logos: two copies side by side, moved by one copy's width. */
+@keyframes showcase-marquee {
+  to { transform: translateX(-50%); }
+}
+
 /* The header's rule appears once the page has moved under it. */
 @keyframes header-rule {
   from { border-color: transparent; }
