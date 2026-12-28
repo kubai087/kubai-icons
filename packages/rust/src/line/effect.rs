@@ -5,6 +5,7 @@ use std::f64::consts::{PI, TAU};
 
 use serde::Deserialize;
 
+use crate::data::Track;
 use crate::pose::Pose;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
@@ -24,23 +25,6 @@ enum Kind {
     Turn,
     Leaf,
     Scan,
-}
-
-/// One value or a list of them: a pose to come from, or the ones to pass.
-#[derive(Debug, Clone, Deserialize)]
-#[serde(untagged)]
-enum Track {
-    One(f64),
-    Many(Vec<f64>),
-}
-
-impl Track {
-    fn values(&self) -> &[f64] {
-        match self {
-            Track::One(value) => std::slice::from_ref(value),
-            Track::Many(values) => values,
-        }
-    }
 }
 
 #[derive(Debug, Clone, Deserialize)]

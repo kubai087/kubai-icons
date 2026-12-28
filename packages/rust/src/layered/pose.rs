@@ -1,6 +1,7 @@
 //! The drawings of a layered icon and the values of the numbers that move.
 
 use serde::Deserialize;
+use serde_json::Value;
 
 use super::markup::Markup;
 
@@ -15,11 +16,23 @@ pub(super) struct Drawing {
     at: Vec<Option<Place>>,
 }
 
+/// Read by way of a [`Value`], for the reason `Track` is.
 #[derive(Debug, Clone, Copy, Deserialize)]
-#[serde(untagged)]
+#[serde(try_from = "Value")]
 pub(super) enum Place {
     Still(f64),
     Moving([usize; 1]),
+}
+
+impl TryFrom<Value> for Place {
+    type Error = serde_json::Error;
+
+    fn try_from(value: Value) -> Result<Place, Self::Error> {
+        match value {
+            Value::Array(_) => serde_json::from_value(value).map(Place::Moving),
+            _ => serde_json::from_value(value).map(Place::Still),
+        }
+    }
 }
 
 impl Drawing {

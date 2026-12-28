@@ -2,22 +2,47 @@
 
 use std::collections::HashMap;
 
-use serde_json::value::RawValue;
+use serde::Deserialize;
+use serde_json::value::{RawValue, Value};
 
 /// The JSON of one icon.
-pub(crate) fn unpack(data: &str) -> String {
-    String::from_utf8(inflate(data)).expect("generated text")
+pub(crate) fn unpack(data: &str) -> Result<String, String> {
+    let bytes =
+        miniz_oxide::inflate::decompress_to_vec(&base64(data)).map_err(|e| e.to_string())?;
+    String::from_utf8(bytes).map_err(|e| e.to_string())
 }
 
 /// The JSON of one icon of several that are packed together, by its name.
-pub(crate) fn unpack_one(data: &str, name: &str) -> String {
-    let json = unpack(data);
-    let icons: HashMap<&str, &RawValue> = serde_json::from_str(&json).expect("generated icons");
-    icons[name].get().to_string()
+pub(crate) fn unpack_one(data: &str, name: &str) -> Result<String, String> {
+    let json = unpack(data)?;
+    let icons: HashMap<&str, &RawValue> = serde_json::from_str(&json).map_err(|e| e.to_string())?;
+    let icon = icons.get(name).ok_or("no icon of this name")?;
+    Ok(icon.get().to_string())
 }
 
-fn inflate(data: &str) -> Vec<u8> {
-    miniz_oxide::inflate::decompress_to_vec(&base64(data)).expect("generated data")
+/// One value, or a list of them to pass on the way to the last.
+///
+/// It is read by way of a [`Value`]. An untagged enum cannot read a number
+/// when another crate in the app turns on serde_json's `arbitrary_precision`.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(try_from = "Value")]
+pub(crate) struct Track(Vec<f64>);
+
+impl Track {
+    pub(crate) fn values(&self) -> &[f64] {
+        &self.0
+    }
+}
+
+impl TryFrom<Value> for Track {
+    type Error = serde_json::Error;
+
+    fn try_from(value: Value) -> Result<Track, Self::Error> {
+        match value {
+            Value::Array(_) => serde_json::from_value(value).map(Track),
+            _ => serde_json::from_value(value).map(|one| Track(vec![one])),
+        }
+    }
 }
 
 fn base64(data: &str) -> Vec<u8> {

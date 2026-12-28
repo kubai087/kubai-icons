@@ -63,7 +63,15 @@ impl TryFrom<[RawScene; 1]> for Icon {
 
 impl Icon {
     fn unpack(data: &str) -> Icon {
-        Icon::from_json(&unpack(data)).expect("a generated icon")
+        Icon::packed(data).expect("a generated icon")
+    }
+
+    /// Reads an icon from the packed data the package of a web framework or a
+    /// UI toolkit carries for it. The functions of this module are the way to
+    /// an icon in Rust.
+    #[doc(hidden)]
+    pub fn packed(data: &str) -> Result<Icon, String> {
+        Icon::from_json(&unpack(data)?)
     }
 
     /// Reads the list with the one scene the generator wrote for an icon.

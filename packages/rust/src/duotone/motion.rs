@@ -3,6 +3,7 @@
 
 use serde::Deserialize;
 
+use crate::data::Track;
 use crate::ease::bezier;
 use crate::pose::Pose;
 
@@ -22,23 +23,6 @@ pub(super) type Held = Vec<Values>;
 
 const REST: Values = [0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0];
 const CENTRE: [f64; 2] = [8.0, 8.0];
-
-/// One value or a list of them to pass on the way to the last.
-#[derive(Debug, Clone, Deserialize)]
-#[serde(untagged)]
-enum Track {
-    One(f64),
-    Many(Vec<f64>),
-}
-
-impl Track {
-    fn values(&self) -> &[f64] {
-        match self {
-            Track::One(value) => std::slice::from_ref(value),
-            Track::Many(values) => values,
-        }
-    }
-}
 
 #[derive(Debug, Clone, Default, Deserialize)]
 struct Tracks {
