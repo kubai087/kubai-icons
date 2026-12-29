@@ -1,5 +1,11 @@
 # kubai-icons-style
 
+## 0.38.0
+
+### Patch Changes
+
+- Require NSGo v0.8.0 in the NSGo module. `View` now takes theme colors such as `core.ColorAccent` in every color option and follows them as the theme changes. `SVG` takes literal colors only, so pass a theme color through `cx.ResolveColor` first. The npm packages themselves are unchanged. ([#404](https://github.com/kubai087/kubai-icons/pull/404), thanks [@oneo-me](https://github.com/oneo-me))
+
 ## 0.37.0
 
 ### Minor Changes

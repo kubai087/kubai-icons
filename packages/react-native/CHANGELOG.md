@@ -1,5 +1,17 @@
 # kubai-icons-react-native
 
+## 0.38.0
+
+### Minor Changes
+
+- Add the layered icons, at `kubai-icons-react-native/layered`. Their shadow and edge light are drawn as paths instead of SVG filters, which are slow on Android. ([#405](https://github.com/kubai087/kubai-icons/pull/405))
+
+### Patch Changes
+
+- Require NSGo v0.8.0 in the NSGo module. `View` now takes theme colors such as `core.ColorAccent` in every color option and follows them as the theme changes. `SVG` takes literal colors only, so pass a theme color through `cx.ResolveColor` first. The npm packages themselves are unchanged. ([#404](https://github.com/kubai087/kubai-icons/pull/404), thanks [@oneo-me](https://github.com/oneo-me))
+- Updated dependencies:
+  - kubai-icons@0.38.0
+
 ## 0.37.0
 
 ### Minor Changes
