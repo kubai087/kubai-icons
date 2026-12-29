@@ -164,7 +164,7 @@ The skill uses the line style for requests that mention "line", "outline" or "st
 | [`kubai-icons-vue`](packages/vue) | Vue 3 and Nuxt |
 | [`kubai-icons-svelte`](packages/svelte) | Svelte 5.20+ and SvelteKit |
 | [`kubai-icons-solid`](packages/solid) | Solid 1.9+ and SolidStart |
-| [`kubai-icons-react-native`](packages/react-native) | React Native 0.79+ and Expo: the two-tone and line styles and their motion |
+| [`kubai-icons-react-native`](packages/react-native) | React Native 0.79+ and Expo: the layered, two-tone and line styles and their motion |
 | [`kubai-icons`](packages/core) | Any page: a framework-free API and the `<kubai-icon>` web component |
 | [`kubai-icons-static`](packages/static) | Standalone SVG files for `<img>`, design tools and CDNs (for Apple apps, use the Swift package below) |
 | [`KubaiIcons`](packages/swift) (Swift Package) | SwiftUI on iOS, macOS, visionOS, tvOS and watchOS: every style, drawn and animated natively |

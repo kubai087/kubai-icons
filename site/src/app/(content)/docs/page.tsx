@@ -28,7 +28,7 @@ export default function Page() {
               <tr><td><code>kubai-icons-solid</code></td><td>Solid 1.9+ and SolidStart</td><td><Link href="/docs/solid/">Solid package</Link></td></tr>
               <tr><td><code>kubai-icons</code></td><td>Plain JavaScript and the <code>&lt;kubai-icon&gt;</code> web component</td><td><Link href="/docs/javascript/">JavaScript package</Link></td></tr>
               <tr><td><code>kubai-icons-static</code></td><td>SVG files for <code>&lt;img&gt;</code> tags, design tools and pages without JavaScript</td><td><Link href="/docs/static/">Static SVG package</Link></td></tr>
-              <tr><td><code>kubai-icons-react-native</code></td><td>React Native 0.79+ and Expo, in the two-tone and line styles</td><td><Link href="/docs/react-native/">React Native package</Link></td></tr>
+              <tr><td><code>kubai-icons-react-native</code></td><td>React Native 0.79+ and Expo, in all three styles</td><td><Link href="/docs/react-native/">React Native package</Link></td></tr>
               <tr><td><code>KubaiIcons</code> (Swift)</td><td>SwiftUI on iOS, macOS, visionOS, tvOS and watchOS, in all three styles</td><td><Link href="/docs/swift/">Swift package</Link></td></tr>
               <tr><td><code>kubai_icons</code> (Flutter)</td><td>Flutter on every platform it runs on, in all three styles</td><td><Link href="/docs/flutter/">Flutter package</Link></td></tr>
               <tr><td><code>kubai-icons</code> (Rust)</td><td>SVG frames for any Rust program, in all three styles</td><td><Link href="/docs/rust/">Rust package</Link></td></tr>
