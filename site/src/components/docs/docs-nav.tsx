@@ -88,7 +88,7 @@ export function DocsNav({ sheet = false }: { sheet?: boolean }) {
  * shows its fades and arrows. It keeps its place from page to page, and moves only to bring in a
  * current page that is out of view, such as after a direct link or the pager.
  */
-export function DocsSidebar({ className }: { className?: string }) {
+export function DocsSidebar({ className, viewClassName }: { className?: string; viewClassName?: string }) {
   const path = usePathname();
   const box = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
@@ -98,7 +98,7 @@ export function DocsSidebar({ className }: { className?: string }) {
     if (i.top >= v.top && i.bottom <= v.bottom) return;
     view.scrollTop += i.top + i.height / 2 - (v.top + v.height / 2);
   }, [path]);
-  return <ScrollArea ref={box} bar={false} className={className}><DocsNav /></ScrollArea>;
+  return <ScrollArea ref={box} bar={false} arrows="plain" className={className} viewClassName={viewClassName}><DocsNav /></ScrollArea>;
 }
 
 /** The phone layout's docs navigation: the current page and how far through it the reader is. */

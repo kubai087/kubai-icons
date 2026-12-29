@@ -19,7 +19,7 @@ export default function Page() {
             除了默认的分层图标外，各个软件包还提供 16 网格的<Link href="/zh/docs/guides/duotone/">双色面性图标</Link>（位于 <code>/duotone</code>）以及 24 网格、粗细可调且包含四种变体的<Link href="/zh/docs/guides/line/">线性图标</Link>（位于 <code>/line</code>）。各风格共用图标名称和悬停参数，区别见<Link href="/zh/docs/guides/styles/">选择风格</Link>。
           </p>
           <h2>软件包</h2>
-          <table>
+          <table className="stack-phone">
             <thead><tr><th>包名</th><th>适用场景</th><th>文档</th></tr></thead>
             <tbody>
               <tr><td><code>kubai-icons-react</code></td><td>React 18+ 和 Next.js，支持服务端渲染</td><td><Link href="/zh/docs/react/">React 包</Link></td></tr>
