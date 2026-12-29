@@ -106,10 +106,15 @@ fn the_other_styles_go_to_their_pose_and_back() {
 
 /// Moves the mouse off `name` between two frames, three times.
 fn passes_over(name: &str, (mut app, drawings): (Headless, Drawings)) {
+    // Else each step plays the motion to its end.
+    app.pause_clock().unwrap();
     for pass in 1..=3 {
         app.hover(name).unwrap();
-        app.run_for(Duration::from_millis(103)).unwrap();
-        taken(&drawings);
+        app.run_for(Duration::from_millis(100)).unwrap();
+        assert!(!taken(&drawings).is_empty(), "{name} moves, pass {pass}");
+        // Time goes on, but the frame the icon asked for has not come yet.
+        let clock = app.clock();
+        clock.advance_to(clock.now() + Duration::from_millis(5));
         app.hover("Away").unwrap();
         app.run_for(SECOND * 5).unwrap();
         let count = taken(&drawings).len();
