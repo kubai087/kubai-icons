@@ -54,21 +54,11 @@ pub(crate) fn show(shown: Shown, player: impl Player) -> View {
             * 1000.0
     };
     let over = signal(false);
-    // The time of the frame on screen, and whether the next one is asked for.
+    // The time of the frame on screen.
     let now = signal(0.0_f64);
-    let waiting = stored(false);
 
     let frames = player.clone();
     let frame = computed(move || frames.frame(now.get()));
-    let ticking = Rc::new(move || {
-        if !frame.with(|(_, moving)| *moving) || waiting.replace(true) {
-            return;
-        }
-        request_animation_frame(move |at| {
-            waiting.replace(false);
-            now.set(since(at).max(now.get_untracked()));
-        });
-    });
     let changed = player;
     effect(move || {
         let hovered = hover.get().unwrap_or_else(|| over.get());
@@ -77,10 +67,16 @@ pub(crate) fn show(shown: Shown, player: impl Player) -> View {
         changed.update(hovered, at, reduce_motion());
         now.set(at);
     });
-    // Asks for a frame after each one that is not the last.
+    // Asks for a frame after each one that is not the last. NSH cancels it when
+    // this runs again before it comes, as when the hover ends between two
+    // frames, so each run asks anew and there is never more than one.
     effect(move || {
         now.get();
-        ticking();
+        if frame.with(|(_, moving)| *moving) {
+            request_animation_frame(move |at| {
+                now.set(since(at).max(now.get_untracked()));
+            });
+        }
     });
 
     let layers = computed(move || {
