@@ -31,7 +31,7 @@ import { track } from "@/lib/analytics";
 import { toast } from "sonner";
 import { burst } from "@/lib/ceremony";
 import { sound } from "@/lib/sound";
-import { REPO, asset } from "@/lib/site";
+import { PACKAGES, REPO, asset } from "@/lib/site";
 import { iconLabel } from "@/lib/seo";
 import { languageOf } from "@/lib/i18n";
 import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
@@ -70,7 +70,7 @@ type Props = {
 
 const LANG_KEY = "kubai-icons:code";
 /** The package each code tab installs, for the update command shown on new icons. */
-const UPDATE_PACKAGE = { react: "kubai-icons-react", vue: "kubai-icons-vue", svelte: "kubai-icons-svelte", solid: "kubai-icons-solid", html: "kubai-icons", js: "kubai-icons" };
+const UPDATE_PACKAGE = { react: "kubai-icons-react", vue: "kubai-icons-vue", svelte: "kubai-icons-svelte", solid: "kubai-icons-solid", html: "kubai-icons", js: "kubai-icons", "react-native": PACKAGES.reactNative };
 
 /** The Swift package's color argument for a hex color, left out when it is the style's default. */
 /**
@@ -122,6 +122,12 @@ function rustSnippet(style: "layered" | "duotone" | "line", name: string, color:
 function nshSnippet(style: "layered" | "duotone" | "line", name: string, color: string, props: string[]) {
   const component = `${pascal(style)}Icon`, icon = `${pascal(name)}Icon`;
   return `import { ${component}, ${icon} } from "kubai-icons-nsh/${style}";\n\n<${[component, `icon={${icon}}`, "size={32}", `color="${color}"`, ...props].join(" ")} />`;
+}
+
+/** An icon's TSX in the React Native package, from the icon's own file: an import by name can bundle the whole style. */
+function reactNativeSnippet(style: "layered" | "duotone" | "line", name: string, color: string, props: string) {
+  const P = pascal(name);
+  return `import ${P} from "${PACKAGES.reactNative}/${style}/icons/${name}";\n\n<${P} size={32} color="${color}"${props} />`;
 }
 
 /** How long a touch preview holds the hover pose, including the move there. */
@@ -205,8 +211,9 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
         // The web component draws the default shape only: another is the drawing itself.
         html: shaped && still ? still : `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" icon-style="line" size="32" color="${color}" stroke-width="${stroke}"${v ? ` variant="${v}"` : ""}${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
         js: `import { createIcon, ${P} } from "kubai-icons/line";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}", strokeWidth: ${stroke}${v ? `, variant: "${v}"` : ""}${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
-        // The Swift, Flutter, Rust, NSH and Go packages have the default shape only.
+        // The React Native, Swift, Flutter, Rust, NSH and Go packages have the default shape only.
         ...(shaped ? {} : {
+          "react-native": reactNativeSnippet("line", meta.name, color, ` strokeWidth={${stroke}}${v ? ` variant="${v}"` : ""}${mainBc ? ' badgeColor="semantic"' : ""}`),
           // Swift leaves out its defaults: a stroke of 2 and the outline variant.
           swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiLineIcon(.${swiftCase(meta.name)}, size: 32${stroke !== 2 ? `, strokeWidth: ${stroke}` : ""}${v ? `, variant: .${swiftCase(v)}` : ""}${swiftColor(color)}${mainBc ? ", badge: .semantic" : ""})`,
           flutter: flutterSnippet("Line", meta.name, color, "000000", [...(stroke !== 2 ? [`strokeWidth: ${stroke}`] : []), ...(v ? [`variant: KubaiLineVariant.${dartCase(v)}`] : []), ...(mainBc ? ["semanticBadge: true"] : [])]),
@@ -225,6 +232,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
       solid: `import { ${P} } from "kubai-icons-solid/duotone";\n\n<${P} size={32} color="${color}"${mainBc ? ' badgeColor="semantic"' : ""} />`,
       html: `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" icon-style="duotone" size="32" color="${color}"${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
       js: `import { createIcon, ${P} } from "kubai-icons/duotone";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}"${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
+      "react-native": reactNativeSnippet("duotone", meta.name, color, mainBc ? ' badgeColor="semantic"' : ""),
       swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiDuotoneIcon(.${swiftCase(meta.name)}, size: 32${swiftColor(color, "5A76F2")}${mainBc ? ", badge: .semantic" : ""})`,
       flutter: flutterSnippet("Duotone", meta.name, color, undefined, mainBc ? ["semanticBadge: true"] : []),
       rust: rustSnippet("duotone", meta.name, color, "5A76F2", {}),
@@ -239,6 +247,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
       solid: `import { ${P} } from "kubai-icons-solid";\n\n<${P} size={32} color="${color}"${soft} />`,
       html: `<script type="module" src="https://cdn.jsdelivr.net/npm/kubai-icons@0/dist/cdn/element.js"></script>\n\n<kubai-icon name="${meta.name}" size="32" color="${color}"${variant === "soft" ? ' variant="soft"' : ""}${mainBc ? ' badge-color="semantic"' : ""}></kubai-icon>`,
       js: `import { createIcon, ${P} } from "kubai-icons";\n\ndocument.body.append(createIcon(${P}, { size: 32, color: "${color}"${variant === "soft" ? ', variant: "soft"' : ""}${mainBc ? ', badgeColor: "semantic"' : ""} }));`,
+      "react-native": reactNativeSnippet("layered", meta.name, color, soft),
       swift: `import SwiftUI\nimport KubaiIcons\n\nKubaiIcon(.${swiftCase(meta.name)}, size: 32${swiftColor(color, "5393FF")}${variant === "soft" ? ", variant: .soft" : ""}${mainBc ? ", badge: .semantic" : ""})`,
       flutter: flutterSnippet("", meta.name, color, undefined, [...(variant === "soft" ? ["variant: KubaiIconVariant.soft"] : []), ...(mainBc ? ["semanticBadge: true"] : [])]),
       rust: rustSnippet("layered", meta.name, color, "5393FF", { soft: variant === "soft", badge: Boolean(mainBc) }),
@@ -409,6 +418,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
               <TabsTrigger value="solid">Solid</TabsTrigger>
               <TabsTrigger value="html">HTML</TabsTrigger>
               <TabsTrigger value="js">JS</TabsTrigger>
+              {"react-native" in snippets && <TabsTrigger value="react-native">React Native</TabsTrigger>}
               {"swift" in snippets && <TabsTrigger value="swift">Swift</TabsTrigger>}
               {"flutter" in snippets && <TabsTrigger value="flutter">Flutter</TabsTrigger>}
               {"rust" in snippets && <TabsTrigger value="rust">Rust</TabsTrigger>}
