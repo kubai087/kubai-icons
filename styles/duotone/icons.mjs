@@ -2419,10 +2419,10 @@ Object.assign(ICONS, {
   'search-sparkle': badge(ICONS.search, 'sparkle', { drop: [2], label: 'AI 搜索' }),
   'image-sparkle': badge(ICONS.image, 'sparkle', { drop: [2], label: 'AI 生成图片' }),
   'bell-off': badge(ICONS.bell, 'off', { label: '免打扰' }),
-  'eye-off': badge(ICONS.eye, 'off', { label: '隐藏' }),
+  'eye-off': badge(ICONS.eye, 'off', { half: 5.25, label: '隐藏' }),
   'zoom-in': badge(ICONS.search, 'plus', { at: [6.75, 6.75], drop: [2], label: '放大' }),
   'zoom-out': badge(ICONS.search, 'minus', { at: [6.75, 6.75], drop: [2], label: '缩小' }),
-  unlink: badge(ICONS.link, 'off', { drop: [1], label: '取消链接' })
+  unlink: badge(ICONS.link, 'off', { half: 5, drop: [1], label: '取消链接' })
 });
 
 // Batch: home and tools
@@ -6388,7 +6388,7 @@ Object.assign(ICONS, {
       L(circ(8, 10.75, 1.125))
     ]
   },
-  'shield-off': badge(ICONS.shield, 'off', { drop: [1], label: '防护关闭' }),
+  'shield-off': badge(ICONS.shield, 'off', { half: 6.25, drop: [1], label: '防护关闭' }),
   'shield-plus': badge(ICONS.shield, 'plus', { at: [8, 7.5], drop: [1], label: '添加防护' }),
   'shield-x': badge(ICONS.shield, 'x', { at: [8, 7.5], drop: [1], label: '防护失败' }),
   'shield-user': {
@@ -6608,7 +6608,7 @@ Object.assign(ICONS, {
       L('M6.25 10L9.75 13.5M9.75 10L6.25 13.5', { sw: K, gap: W, part: 'mark' })
     ]
   },
-  'cloud-off': badge({ key: 'wide', layers: [L(CLOUD2, Bt)] }, 'off', { label: '云同步关闭' }),
+  'cloud-off': badge({ key: 'wide', layers: [L(CLOUD2, Bt)] }, 'off', { half: 5.75, label: '云同步关闭' }),
   'cloud-alert': {
     label: '同步异常',
     key: 'wide',
@@ -7449,7 +7449,7 @@ Object.assign(ICONS, {
     ]
   },
   'wifi-off': {
-    ...badge(ICONS.wifi, 'off', { label: '网络断开' }),
+    ...badge(ICONS.wifi, 'off', { half: 5.75, label: '网络断开' }),
     allow: { size: '斜线切下的是内圈信号带的一端，属于整条信号带，不是单独的小标记' }
   },
   'action-camera': {
@@ -7660,8 +7660,8 @@ Object.assign(ICONS, {
       L(polygon([[6.18, 4.5], [11.65, 8], [6.18, 11.5]], 1))
     ]
   },
-  'video-off': badge(ICONS.video, 'off', { label: '关闭摄像' }),
-  'image-off': badge(ICONS.image, 'off', { label: '无图片' }),
+  'video-off': badge(ICONS.video, 'off', { half: 6.25, label: '关闭摄像' }),
+  'image-off': badge(ICONS.image, 'off', { half: 6.25, label: '无图片' }),
   'image-plus': badge(ICONS.image, 'plus', { drop: [2], label: '添加图片' }),
   camcorder: {
     label: '摄像机',
@@ -8271,7 +8271,7 @@ Object.assign(ICONS, {
 // Variants of icons drawn in this block.
 Object.assign(ICONS, {
   // The slash runs through the wedge, so the wedge is left out (GUIDE 12).
-  'timer-off': badge(ICONS.timer, 'off', { drop: [2], label: '计时关闭' })
+  'timer-off': badge(ICONS.timer, 'off', { half: 5.75, drop: [2], label: '计时关闭' })
 });
 
 // Group D6 of the 2026-11 batch.

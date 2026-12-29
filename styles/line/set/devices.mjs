@@ -1521,7 +1521,7 @@ export default {
   'printer-check': { ...tidy(notched(sheetClear(badge(PRINTER_B, 'check', { label: '打印完成' })))), fx: { t: 'draw', on: ['badge'] } },
   // the antenna's left leg runs along the slash's band: only the right leg is drawn
   // a slightly rounder bottom-right corner keeps the slash's band from leaving a speck of the screen
-  'tv-off': tidy(off({ ...slash({ ...named('tv'), fillCut: [0, -2], draw: (g, ctx) => icons.tv.draw(g, ctx).map((l) => (l.n === 'antenna' ? { ...l, d: g.seg(12, 7 + g.h, 16, 2 + g.h) } : l.n === 'screen' ? { ...l, d: g.box(1, 7, 22, 15, 4) } : l)) }, { label: '电视关闭' }), allow: SLASH_CUT }, 'tv', { t: 'keys', on: ['screen'], o: [12, 14.5], sy: [0.86], ms: 240 })),
+  'tv-off': tidy(off({ ...slash({ ...named('tv'), draw: (g, ctx) => icons.tv.draw(g, ctx).map((l) => (l.n === 'antenna' ? { ...l, d: g.seg(12, 7 + g.h, 16, 2 + g.h) } : l.n === 'screen' ? { ...l, d: g.box(1, 7, 22, 15, 4) } : l)) }, { label: '电视关闭' }), allow: SLASH_CUT }, 'tv', { t: 'keys', on: ['screen'], o: [12, 14.5], sy: [0.86], ms: 240 })),
   // the slash crosses the lens near its middle: in the line variants the lens keeps one size, so
   // the band leaves a real arc of it on either side at every weight
   // (in the fill the far half of the dot in the lens goes with it)

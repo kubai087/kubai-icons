@@ -2,6 +2,16 @@
 
 本文件记录双色面性风格的历次修改。每条写明问题、改法和对应的 `GUIDE.md` 章节，遇到同类问题时可直接查阅。
 
+## 未发布
+
+### 图标
+
+- **斜线两端没有伸出物体。** 问题：斜线长度只按关键形状计算，`image-off`、`video-off`、`shield-off`、`unlink` 等图标的端头停在物体里面或刚刚露出，看上去斜线没有穿过物体。改法：`badge` 增加 `half`，按图标加长斜线，共改 8 个：`eye-off`、`unlink`、`shield-off`、`cloud-off`、`wifi-off`、`video-off`、`image-off`、`timer-off`；`bell-off`、`phone-off`、`megaphone-off` 两端已经伸出，不改。`tests/duotone.test.js` 检查两端伸出的长度。（第 12 节）
+
+### 脚本
+
+- **自检的 `keyline` 对斜线变体只报不足的一边。** 斜线伸出物体，也会伸出关键形状，这是规则要求的。
+
 ## 2.6.1（2026-12-26）
 
 没有 Chrome 的机器上也能完成绘制和导出；自检没有运行时会明确说明。图标不变。
