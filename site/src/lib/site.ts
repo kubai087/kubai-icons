@@ -154,13 +154,13 @@ export const productPrompt = (locale: Locale = "en") =>
   pick(
     locale,
     `Add Kubai Icons to this project:
-1. Install the package for its framework: kubai-icons-react for React or Next.js, kubai-icons-vue for Vue or Nuxt, kubai-icons-svelte for Svelte or SvelteKit, kubai-icons-solid for Solid 1.9+ or SolidStart, the Swift package at {swift} for SwiftUI, {flutter} from pub.dev for Flutter, the crate {rust} for Rust or {nsh} for Native Shell (NSH), the Go module {repoPath}/packages/mygo or {repoPath}/packages/nsgo for MyGo or NSGo, kubai-icons for anything else.
-2. Find icons by name and tags in {site}/data/index.json. Usage is at {site}/docs/.
+1. Install the package for its framework: kubai-icons-react for React or Next.js, kubai-icons-vue for Vue or Nuxt, kubai-icons-svelte for Svelte or SvelteKit, kubai-icons-solid for Solid 1.9+ or SolidStart, kubai-icons-react-native and react-native-svg for React Native or Expo, the Swift package at {swift} for SwiftUI, {flutter} from pub.dev for Flutter, the crate {rust} for Rust or {nsh} for Native Shell (NSH), the Go module {repoPath}/packages/mygo or {repoPath}/packages/nsgo for MyGo or NSGo, kubai-icons for anything else.
+2. Choose one style and use it throughout: layered for marketing pages and large icons, two-tone for navigation, buttons and lists, line for interface icons next to text. Find icons by name and tags in {site}/data/index.json (icons = layered, duotone = two-tone, line = line). Usage is at {site}/docs/.
 3. Replace the icons in the navigation and main actions with Kubai Icons of the same meaning. Keep their sizes and colors, and change no other code.
 4. Run the project's build, then tell me which icons changed. List any with no good match instead of forcing one.`,
     `把 Kubai Icons 接入这个项目：
-1. 根据项目的框架安装对应的包：React 或 Next.js 用 kubai-icons-react，Vue 或 Nuxt 用 kubai-icons-vue，Svelte 或 SvelteKit 用 kubai-icons-svelte，Solid 1.9+ 或 SolidStart 用 kubai-icons-solid，SwiftUI 用 Swift 软件包 {swift}，Flutter 用 pub.dev 上的 {flutter}，Rust 用 crates.io 上的 {rust}，Native Shell（NSH）用 {nsh}，MyGo 或 NSGo 用 Go 模块 {repoPath}/packages/mygo 或 {repoPath}/packages/nsgo，其他情况用 kubai-icons。
-2. 在 {site}/data/index.json 中按名称和标签查找图标，用法参考 {site}/docs/。
+1. 根据项目的框架安装对应的包：React 或 Next.js 用 kubai-icons-react，Vue 或 Nuxt 用 kubai-icons-vue，Svelte 或 SvelteKit 用 kubai-icons-svelte，Solid 1.9+ 或 SolidStart 用 kubai-icons-solid，React Native 或 Expo 用 kubai-icons-react-native 和 react-native-svg，SwiftUI 用 Swift 软件包 {swift}，Flutter 用 pub.dev 上的 {flutter}，Rust 用 crates.io 上的 {rust}，Native Shell（NSH）用 {nsh}，MyGo 或 NSGo 用 Go 模块 {repoPath}/packages/mygo 或 {repoPath}/packages/nsgo，其他情况用 kubai-icons。
+2. 选定一种风格并全程统一：分层适合营销页和大尺寸图标，双色适合导航、按钮和列表，线性适合和文字并排的界面图标。在 {site}/data/index.json 中按名称和标签查找图标（icons 是分层，duotone 是双色，line 是线性），用法参考 {site}/docs/。
 3. 把导航和主要按钮上的图标换成含义相同的 Kubai Icons，保持原有的尺寸和颜色，不改动其他代码。
 4. 运行项目的构建，然后告诉我换了哪些图标。没有合适的就列出来，不要勉强替换。`,
     { site: SITE_URL, repo: REPO, swift: SWIFT_REPO, flutter: FLUTTER_PACKAGE, rust: RUST_PACKAGE, nsh: NSH_PACKAGE, repoPath: REPO.replace(/^https:\/\//, "") },
@@ -171,13 +171,19 @@ export const slidesPrompt = (locale: Locale = "en") =>
     locale,
     `Add Kubai Icons to my slides or document. It may be something new or an existing file that needs polish. Use your judgment on where icons help; not every page needs one. Keep one style and size throughout.
 
-Icon list: {site}/data/index.json
-Download an SVG: {site}/api/icon/<name>.svg?color=<six-digit hex without #>, adding &variant=soft for a softer look
+Icon list: {site}/data/index.json (icons = layered, duotone = two-tone, line = line)
+Download an SVG:
+- Layered: {site}/api/icon/<name>.svg?color=<six-digit hex without #>, adding &variant=soft for a softer look
+- Two-tone: https://api.iconify.design/kubai-duotone/<name>.svg?height=96&color=%23<six-digit hex without #>
+- Line: https://api.iconify.design/kubai-line/<name>.svg?height=96&color=%23<six-digit hex without #>
 Match the file's main color where you can. If the tool can't use SVG, convert to a PNG with a transparent background.`,
     `用 Kubai Icons 给我的 PPT 或文档配图标。可以是正在做的新内容，也可以是美化现有文件。哪里加图标合适由你判断，不必每页都有，整份文件的风格和大小保持统一。
 
-图标清单：{site}/data/index.json，中文含义见 {site}/data/keywords.json
-下载 SVG：{site}/api/icon/<图标名>.svg?color=<不带 # 的六位色值>，想要柔和一些就加 &variant=soft
+图标清单：{site}/data/index.json（icons 是分层，duotone 是双色，line 是线性），中文含义见 {site}/data/keywords.json
+下载 SVG：
+- 分层：{site}/api/icon/<图标名>.svg?color=<不带 # 的六位色值>，想要柔和一些就加 &variant=soft
+- 双色：https://api.iconify.design/kubai-duotone/<图标名>.svg?height=96&color=%23<不带 # 的六位色值>
+- 线性：https://api.iconify.design/kubai-line/<图标名>.svg?height=96&color=%23<不带 # 的六位色值>
 颜色尽量取文件的主色。工具不支持 SVG 时，转成透明背景的 PNG。`,
     { site: SITE_URL, repo: REPO },
   );
