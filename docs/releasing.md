@@ -6,7 +6,7 @@ separately and their notes are written for different readers.
 
 | Release | Tag | Version source | Readers |
 | --- | --- | --- | --- |
-| npm packages (`kubai-icons`, `kubai-icons-react`, `kubai-icons-vue`, `kubai-icons-svelte`, `kubai-icons-solid`, `kubai-icons-static`, `kubai-icons-style`) | `<package>@<version>`, one per package | Changesets | Developers who install the packages |
+| npm packages (`kubai-icons`, `kubai-icons-react`, `kubai-icons-vue`, `kubai-icons-svelte`, `kubai-icons-solid`, `kubai-icons-react-native`, `kubai-icons-static`, `kubai-icons-style`) | `<package>@<version>`, one per package | Changesets | Developers who install the packages |
 | The skill (`kubai-icons`, `kubai-duotone`, `kubai-line`) | `v<version>` | `metadata.version` in each `SKILL.md` | People who draw icons with the skill |
 | The Swift package (`KubaiIcons`) | `<version>` in [kubai-icons-swift](https://github.com/kubai087/kubai-icons-swift) | The npm packages' version | Developers of Apple apps |
 | The Flutter package (`kubai_icons`) | `kubai_icons-v<version>` | The npm packages' version | Developers of Flutter apps |
@@ -57,6 +57,7 @@ Write the summary as one line in the form the changelog will show:
 "kubai-icons-vue": minor
 "kubai-icons-svelte": minor
 "kubai-icons-solid": minor
+"kubai-icons-react-native": minor
 "kubai-icons-static": minor
 "kubai-icons-style": minor
 ---
