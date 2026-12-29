@@ -55,7 +55,7 @@ describe('the license of the engine', () => {
   const all = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? all(path.join(d, e.name)) : /\.[cm]?js$/.test(e.name) ? [path.join(d, e.name)] : []));
   it('keeps it out of the MIT packages', () => {
     expect(text('packages/style/dist/engine.js')).toContain('shapeIcon');
-    for (const p of ['core', 'react', 'vue', 'svelte', 'solid']) {
+    for (const p of ['core', 'react', 'vue', 'svelte', 'solid', 'react-native']) {
       const dir = path.join(root, 'packages', p, 'dist');
       if (!fs.existsSync(dir)) continue;
       expect(JSON.parse(text(`packages/${p}/package.json`)).license).toBe('MIT');

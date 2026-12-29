@@ -4,6 +4,7 @@
 "kubai-icons-vue": patch
 "kubai-icons-svelte": patch
 "kubai-icons-solid": patch
+"kubai-icons-react-native": patch
 "kubai-icons-static": patch
 "kubai-icons-style": patch
 ---

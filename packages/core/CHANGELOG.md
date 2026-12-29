@@ -1,5 +1,11 @@
 # kubai-icons
 
+## 0.36.1
+
+### Patch Changes
+
+- Fix icons in `kubai-icons-nsh` freezing partway through their motion when the pointer leaves between two frames. They used to stay stuck there and skip the motion of later hovers. ([#396](https://github.com/kubai087/kubai-icons/pull/396), thanks [@gaodeng](https://github.com/gaodeng))
+
 ## 0.36.0
 
 ### Minor Changes
