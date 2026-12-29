@@ -13,9 +13,9 @@ const NAMES = {
   maskUnits: 'maskUnits', mask: 'mask', 'clip-path': 'clipPath', 'fill-rule': 'fillRule', 'clip-rule': 'clipRule',
   x1: 'x1', y1: 'y1', x2: 'x2', y2: 'y2', offset: 'offset', gradientUnits: 'gradientUnits',
   'text-anchor': 'textAnchor', 'font-size': 'fontSize', 'font-weight': 'fontWeight',
-  'stroke-width': 'strokeWidth', 'stroke-linecap': 'strokeLinecap', 'stroke-linejoin': 'strokeLinejoin'
+  'stroke-width': 'strokeWidth', 'stroke-linecap': 'strokeLinecap', 'stroke-linejoin': 'strokeLinejoin', 'stroke-miterlimit': 'strokeMiterlimit'
 };
-const NUMBERS = new Set(['x', 'y', 'width', 'height', 'cx', 'cy', 'r', 'rx', 'ry', 'opacity', 'stroke-width', 'font-size']);
+const NUMBERS = new Set(['x', 'y', 'width', 'height', 'cx', 'cy', 'r', 'rx', 'ry', 'opacity', 'stroke-width', 'stroke-miterlimit', 'font-size']);
 // Set on a group and drawn by the paths in it.
 const PASSED_DOWN = ['stroke-dasharray', 'stroke-opacity'];
 

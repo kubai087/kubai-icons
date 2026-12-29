@@ -82,7 +82,7 @@ function ApplyStyle() {
   const phone = usePhone();
   const button = <Button variant="outline" className="max-sm:grow" />, name = tr("Use in project", "应用风格");
   const title = tr("Use this style in a project", "把当前风格应用到项目");
-  const note = tr("Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid and plain JavaScript.", "在项目根目录运行。当前支持线性图标（React、Vue、Svelte、Solid 与原生 JavaScript）。");
+  const note = tr("Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid, React Native and plain JavaScript.", "在项目根目录运行。当前支持线性图标（React、Vue、Svelte、Solid、React Native 与原生 JavaScript）。");
   const guide = <DocLink href="/docs/guides/style-engine/" about={tr("Style engine", "风格引擎")} />;
   if (phone) {
     return (

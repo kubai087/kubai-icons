@@ -28,7 +28,7 @@ const HELP = `kubai-icons-style [value] [options]
   Guide: https://icons.kubai.design/docs/guides/style-engine/
   License: free to use in any product, not open source. See LICENSE.`;
 
-const FRAMEWORKS = ['react', 'vue', 'svelte', 'solid'];
+const FRAMEWORKS = ['react', 'vue', 'svelte', 'solid', 'react-native'];
 const NAMED = { round: 0, neutral: 33, crisp: 67, sharp: 100 };
 const SKIP = new Set(['node_modules', 'dist', 'build', 'out', 'coverage', 'vendor']);
 const CODE = /\.(?:[cm]?[jt]sx?|vue|svelte|astro|mdx)$/;
@@ -104,13 +104,15 @@ function importsOf(text) {
     const [all, indent, word, type, clause, quote, from, icon, semi] = m;
     const pkg = from.startsWith('kubai-icons') && !from.includes(FILE) ? from.split('/')[0] : null;
     const specs = clause[0] === '{'
-      ? clause.slice(1, -1).split(',').map((x) => x.trim()).filter(Boolean).map((x) => { const [, t, name, as] = /^(type\s+)?([\w$]+)(?:\s+as\s+([\w$]+))?$/.exec(x) ?? [, , x]; return { type: Boolean(t || type), name, as: as ?? name }; })
+      ? clause.slice(1, -1).split(',').map((x) => x.trim()).filter(Boolean).map((x) => { const [, t, name, as] = /^(type\s+)?([\w$]+)(?:\s+as\s+([\w$]+))?$/.exec(x) ?? [, , x]; return { type: Boolean(t || type), name: icon && name === 'default' ? pascal(icon) : name, as: as ?? name }; })
       : icon ? [{ name: pascal(icon), as: clause }] : null;
-    return { at: m.index, all, indent, word, type, quote, from, pkg, semi: semi ?? '', specs, braces: clause[0] === '{' };
+    return { at: m.index, all, indent, word, type, quote, from, pkg, own: Boolean(icon), semi: semi ?? '', specs, braces: clause[0] === '{' };
   }).filter((x) => x.specs);
 }
 const isIcon = (x) => !x.type && BY_COMPONENT.has(x.name);
 const list = (specs) => specs.map((x) => `${x.type ? 'type ' : ''}${x.name}${x.as !== x.name ? ` as ${x.as}` : ''}`).join(', ');
+// One import per icon, from a file of its own.
+const each = (x, specs, pkg) => specs.map((y) => `${x.indent}${x.word} ${x.word === 'export' ? `{ default as ${y.as} }` : y.as} from ${x.quote}${pkg}/line/icons/${BY_COMPONENT.get(y.name)}${x.quote}${x.semi}`).join('\n');
 const statement = (x, specs, from) => `${x.indent}${x.word} { ${list(specs)} } from ${x.quote}${from}${x.quote}${x.semi}`;
 
 /** The folder a package is installed in, looking up from dir. */
@@ -138,7 +140,7 @@ function write(framework, icons, settings, engine, ts) {
     files[`index.${ts ? 'ts' : 'js'}`] = top + icons.map((x) => `export { default as ${pascal(x)}, default as ${pascal(x)}Icon } from "./${pascal(x)}.svelte";\n`).join('');
     return files;
   }
-  let text = framework === 'react' ? `"use client";\n${top}` : top;
+  let text = framework.startsWith('react') ? `"use client";\n${top}` : top;
   if (framework !== 'core') text += `import { createKubaiIcon } from "kubai-icons-${framework}";\n`;
   text += '\n';
   for (const name of icons) {
@@ -167,6 +169,10 @@ async function style(o, log) {
   const warn = () => { if (others.length) log(`\nThese load line icons in a way this command can't change, and keep the round shape:\n${others.map((x) => `  ${x}`).join('\n')}`); };
   if (!framework || !icons.length) { warn(); throw new Problem(`No line icon imports found in ${dir}. They look like: import { Folder } from "kubai-icons-react/line"`); }
   const pkg = framework === 'core' ? 'kubai-icons' : `kubai-icons-${framework}`;
+
+  // React Native's bundler keeps every icon behind an import by name, so a project that imports them one
+  // at a time gets its imports back that way. The file made says so.
+  const single = framework === 'react-native' && Boolean(had?.single || users.some((f) => f.imports.some((x) => x.own)));
 
   const engine = await import('./engine.js');
   const shape = shapeOf(o, had?.shape ?? null, engine.shapeAt);
@@ -205,8 +211,12 @@ async function style(o, log) {
       if (x.pkg === null && x.from === target) continue;
       // an import of our own file through another path (an alias) stays as it is written
       if (x.pkg === null && !round && madeAt?.file === main) continue;
+      if (round && single && x.pkg === null) {
+        text = text.slice(0, x.at) + [each(x, x.icons, pkg), ...(x.rest.length ? [statement(x, x.rest, `${pkg}/line`)] : [])].join('\n') + text.slice(x.at + x.all.length);
+        continue;
+      }
       // an import of icons only keeps its layout: just where it is from changes
-      const next = !x.rest.length && x.braces ? x.all.replace(`${x.quote}${x.from}${x.quote}`, `${x.quote}${target}${x.quote}`) : [statement(x, x.icons, target), ...(x.rest.length ? [statement(x, x.rest, round && x.pkg === null ? `${pkg}/line` : x.from)] : [])].join('\n');
+      const next = !x.rest.length && x.braces && !x.own ? x.all.replace(`${x.quote}${x.from}${x.quote}`, `${x.quote}${target}${x.quote}`) : [statement(x, x.icons, target), ...(x.rest.length ? [statement(x, x.rest, round && x.pkg === null ? `${pkg}/line` : x.from)] : [])].join('\n');
       text = text.slice(0, x.at) + next + text.slice(x.at + x.all.length);
       if (round) back.push(next);
     }
@@ -217,7 +227,7 @@ async function style(o, log) {
     }
     if (text !== f.text) changes.push({ file: f.file, text });
   }
-  const made = round ? {} : write(framework, icons, { framework, shape, engine: engine.ENGINE_VERSION }, engine, ts);
+  const made = round ? {} : write(framework, icons, { framework, shape, engine: engine.ENGINE_VERSION, ...(single ? { single } : {}) }, engine, ts);
   const written = Object.entries(made).map(([name, text]) => ({ file: svelte ? path.join(base, name) : main, text }));
   const kept = new Set(written.map((w) => w.file));
   const stale = madeAt ? files.filter((f) => inside(f) && !kept.has(f.file)).map((f) => f.file) : [];

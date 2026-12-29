@@ -262,7 +262,7 @@
  "Right": "يمين",
  "Round": "مستدير",
  "Round ends": "أطراف مستديرة",
- "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid and plain JavaScript.": "شغّله في المجلد الجذر لمشروعك. يدعم الأيقونات الخطية في React وVue وSvelte وSolid وJavaScript الخالصة.",
+ "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid, React Native and plain JavaScript.": "شغّله في المجلد الجذر لمشروعك. يدعم الأيقونات الخطية في React وVue وSvelte وSolid وReact Native وJavaScript الخالصة.",
  "Rust": "Rust",
  "Save to collection": "حفظ في المجموعة",
  "Save {name} to collection": "حفظ {name} في المجموعة",

@@ -262,7 +262,7 @@
  "Right": "Стрелка вправо",
  "Round": "Круглая",
  "Round ends": "Круглые концы",
- "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid and plain JavaScript.": "Запускайте в корневой папке проекта. Поддерживаются линейные иконки в React, Vue, Svelte, Solid и обычном JavaScript.",
+ "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid, React Native and plain JavaScript.": "Запускайте в корневой папке проекта. Поддерживаются линейные иконки в React, Vue, Svelte, Solid, React Native и обычном JavaScript.",
  "Rust": "Rust",
  "Save to collection": "В коллекцию",
  "Save {name} to collection": "Добавить в коллекцию: {name}",

@@ -262,7 +262,7 @@
  "Right": "Kanan",
  "Round": "Bulat",
  "Round ends": "Ujung bulat",
- "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid and plain JavaScript.": "Jalankan di folder root proyek Anda. Mendukung ikon garis di React, Vue, Svelte, Solid, dan JavaScript murni.",
+ "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid, React Native and plain JavaScript.": "Jalankan di folder root proyek Anda. Mendukung ikon garis di React, Vue, Svelte, Solid, React Native, dan JavaScript murni.",
  "Rust": "Rust",
  "Save to collection": "Simpan ke koleksi",
  "Save {name} to collection": "Simpan {name} ke koleksi",

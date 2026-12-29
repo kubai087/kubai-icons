@@ -133,6 +133,28 @@ describe('npx kubai-icons-style', () => {
     expect(js.read('main.js')).toBe(`import { Folder } from "./kubai-line.js";\nimport { createIcon } from "kubai-icons/line";\n`);
   });
 
+  it('works for React Native, and puts imports of one icon each back as they were', async () => {
+    const Screen = `import Lock from 'kubai-icons-react-native/line/icons/lock';\nimport Letter from 'kubai-icons-react-native/line/icons/mail';\nimport Bell from 'kubai-icons-react-native/duotone/icons/bell';\n`;
+    const Tabs = `export { default as Home } from 'kubai-icons-react-native/line/icons/home';\n`;
+    const p = project({ 'tsconfig.json': '{}', 'App.tsx': Screen, 'tabs.ts': Tabs });
+    expect(await style(p, 'sharp')).toContain('Drew 3 line icons in kubai-line.ts');
+    expect(p.read('App.tsx')).toBe(`import { Lock } from './kubai-line';\nimport { Mail as Letter } from './kubai-line';\nimport Bell from 'kubai-icons-react-native/duotone/icons/bell';\n`);
+    expect(p.read('tabs.ts')).toBe(`export { Home } from './kubai-line';\n`);
+    expect(p.read('kubai-line.ts')).toContain('import { createKubaiIcon } from "kubai-icons-react-native";');
+    await style(p, '50');
+    await style(p, 'round');
+    expect(p.read('App.tsx')).toBe(Screen);
+    expect(p.read('tabs.ts')).toBe(Tabs);
+    expect(p.has('kubai-line.ts')).toBe(false);
+    // imports by name stay by name
+    const named = `import { Lock, MailIcon as Letter } from "kubai-icons-react-native/line";\n`;
+    const q = project({ 'App.jsx': named });
+    await style(q, 'sharp');
+    expect(q.read('App.jsx')).toBe(named.replace('kubai-icons-react-native/line', './kubai-line.js'));
+    await style(q, 'round');
+    expect(q.read('App.jsx')).toBe(named);
+  });
+
   it('writes TypeScript in a TypeScript project, with the extension Node asks for', async () => {
     const files = (config) => ({ 'tsconfig.json': config, 'src/App.tsx': `import { Folder } from "kubai-icons-react/line";\n` });
     const p = project(files('{ "compilerOptions": { "moduleResolution": "bundler" } }'));

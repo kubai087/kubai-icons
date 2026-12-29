@@ -65,6 +65,7 @@ import Lock from "kubai-icons-react-native/line/icons/lock";
         </tbody>
       </table>
       <p>其他参数会传给 <code>Svg</code> 组件；分层图标的其他参数会传给外层的 <code>View</code>。颜色可以使用 React Native 支持的任何写法。</p>
+      <p>线性图标可以通过<Link href="/zh/docs/guides/style-engine/">风格引擎</Link>在圆润与锐利之间调整造型。</p>
       <h2>应用体积</h2>
       <p>逐个导入图标时，只有用到的图标会打包进应用。也可以按名称导入：</p>
       <Code lang="tsx" code={`import { Bell } from "kubai-icons-react-native/layered";

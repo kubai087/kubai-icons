@@ -262,7 +262,7 @@
  "Right": "दाएँ",
  "Round": "गोल",
  "Round ends": "गोल सिरे",
- "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid and plain JavaScript.": "इसे अपने प्रोजेक्ट के रूट फ़ोल्डर में चलाएँ। React, Vue, Svelte, Solid और सादे JavaScript में लाइन आइकन समर्थित हैं।",
+ "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid, React Native and plain JavaScript.": "इसे अपने प्रोजेक्ट के रूट फ़ोल्डर में चलाएँ। React, Vue, Svelte, Solid, React Native और सादे JavaScript में लाइन आइकन समर्थित हैं।",
  "Rust": "Rust",
  "Save to collection": "कलेक्शन में सहेजें",
  "Save {name} to collection": "{name} को कलेक्शन में सहेजें",

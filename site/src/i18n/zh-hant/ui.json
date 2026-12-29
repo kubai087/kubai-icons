@@ -262,7 +262,7 @@
  "Right": "向右",
  "Round": "圓潤",
  "Round ends": "圓頭",
- "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid and plain JavaScript.": "請在專案根目錄執行。支援 React、Vue、Svelte、Solid 與原生 JavaScript 中的線性圖示",
+ "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid, React Native and plain JavaScript.": "請在專案根目錄執行。支援 React、Vue、Svelte、Solid、React Native 與原生 JavaScript 中的線性圖示",
  "Rust": "Rust",
  "Save to collection": "加入收藏",
  "Save {name} to collection": "將 {name} 加入收藏",

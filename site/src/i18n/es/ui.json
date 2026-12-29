@@ -262,7 +262,7 @@
  "Right": "Derecha",
  "Round": "Redondo",
  "Round ends": "Extremos redondos",
- "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid and plain JavaScript.": "Ejecútalo en la carpeta raíz de tu proyecto. Admite iconos de línea en React, Vue, Svelte, Solid y JavaScript puro.",
+ "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid, React Native and plain JavaScript.": "Ejecútalo en la carpeta raíz de tu proyecto. Admite iconos de línea en React, Vue, Svelte, Solid, React Native y JavaScript puro.",
  "Rust": "Rust",
  "Save to collection": "Guardar en la colección",
  "Save {name} to collection": "Guardar {name} en la colección",

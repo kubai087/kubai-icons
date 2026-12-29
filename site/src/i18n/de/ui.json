@@ -262,7 +262,7 @@
  "Right": "Pfeil rechts",
  "Round": "Rund",
  "Round ends": "Runde Enden",
- "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid and plain JavaScript.": "Im Stammordner Ihres Projekts ausführen. Unterstützt Linien-Icons in React, Vue, Svelte, Solid und reinem JavaScript.",
+ "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid, React Native and plain JavaScript.": "Im Stammordner Ihres Projekts ausführen. Unterstützt Linien-Icons in React, Vue, Svelte, Solid, React Native und reinem JavaScript.",
  "Rust": "Rust",
  "Save to collection": "Zur Sammlung hinzufügen",
  "Save {name} to collection": "{name} zur Sammlung hinzufügen",

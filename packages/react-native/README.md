@@ -83,6 +83,8 @@ Line icons also take:
 | `variant` | `outline` (default), `line-duo`, `fill` or `solid-tint` |
 | `background` | What the light tones of `line-duo` and `solid-tint` are mixed with. Default white |
 
+To reshape line icons anywhere from `round` to `sharp`, run `npx kubai-icons-style@latest sharp` in the project's root folder ([style engine guide](https://icons.kubai.design/docs/guides/style-engine/)).
+
 Other props go to the `<Svg>` the icon is drawn in, and for layered icons to the `<View>` round it. Colours can be any that React Native takes. A `PlatformColor` cannot be mixed, so its light tone is the colour itself, partly see-through.
 
 ## Requirements

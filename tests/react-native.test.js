@@ -16,6 +16,7 @@ import { duoDuration } from '../packages/core/src/duotone.js';
 import { duration } from '../packages/react-native/src/create.js';
 import { parse } from '../packages/react-native/src/tree.js';
 import { DURATION } from '../packages/core/src/motion.js';
+import { shapeAt, shapeIcon } from '../packages/style/src/engine.js';
 import { matrix, overlaps, pathBox, pathLength, shift } from '../packages/react-native/src/path.js';
 import { motion, seen } from './stubs/react-native.js';
 
@@ -39,6 +40,8 @@ afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(
 const step = (ms) => { clock += ms; const due = [...frames.values()]; frames.clear(); for (const f of due) f(clock); };
 
 const all = (lib) => [...new Set(Object.values(lib).filter((v) => v?.markup))];
+/** A line icon as `npx kubai-icons-style` keeps it. */
+const shaped = (ic, value) => ({ ...ic, markup: '', line: { w: {}, fx: ic.line.fx, ...shapeIcon(ic.name, shapeAt(value)) } });
 const attributes = (el) => Object.fromEntries([...el.attributes].map((a) => [a.name, a.value]).sort());
 /** Every element below a node, in order, as its name and attributes. */
 const flat = (n) => (n.attrs
@@ -79,6 +82,10 @@ describe('the tree that stands in for the page', () => {
   }, 60000);
   it('moves every line icon as the web does, each in one of the variants', () => {
     expect(all(lineIcons).map((ic, i) => compare(ic, { variant: LINE_VARIANTS[i % 4], strokeWidth: 2 })).filter(Boolean)).toEqual([]);
+  }, 60000);
+  it('moves line icons in another shape as the web does', () => {
+    const some = all(lineIcons).filter((_, i) => i % 9 === 0);
+    expect(some.map((ic, i) => compare(shaped(ic, [100, 50, 84][i % 3]), { variant: LINE_VARIANTS[i % 4], strokeWidth: 2 })).filter(Boolean)).toEqual([]);
   }, 60000);
 });
 
@@ -145,6 +152,12 @@ describe('kubai-icons-react-native', () => {
     const tags = new Set([...all(layeredIcons).map((ic) => ic.markup.replace(/<filter.*?<\/filter>/g, '')), ...all(duoIcons).map((ic) => ic.markup), ...all(lineIcons).flatMap((ic) => LINE_VARIANTS.map((variant) => lineIconMarkup(ic, { variant })))]
       .flatMap((m) => [...m.matchAll(/<([a-zA-Z]+)/g)].map((x) => x[1])));
     expect([...tags].filter((t) => !known.has(t))).toEqual([]);
+  });
+
+  it('cuts the points of sharp line icons where the web does', async () => {
+    const icon = shaped(lineIcons.Lock, 100), limit = /stroke-miterlimit="([^"]+)"/.exec(lineIconMarkup(icon))[1];
+    await show(h(KubaiIcon, { icon }));
+    expect(html()).toContain(`stroke-miterlimit="${limit}"`);
   });
 
   it('lets a system colour through where it cannot mix it', async () => {

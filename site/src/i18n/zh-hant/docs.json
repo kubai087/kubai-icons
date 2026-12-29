@@ -712,7 +712,7 @@
  "Report an icon bug": "回報圖示問題",
  "Request a new icon or contribute one to Kubai Icons: what a request needs, how to run the project, and how icons are checked.": "申請新圖示或為 Kubai Icons 貢獻圖示：申請需要提供什麼、如何執行專案，以及圖示如何檢查。",
  "Request an icon": "申請圖示",
- "Reshape Kubai line icons anywhere from round to sharp, then apply the style across a React, Vue, Svelte, Solid or JavaScript project with one command.": "在圓潤與銳利之間自由重塑 Kubai 線性圖示，並透過一條指令套用至 React、Vue、Svelte、Solid 或 JavaScript 專案。",
+ "Reshape Kubai line icons anywhere from round to sharp, then apply the style across a React, Vue, Svelte, Solid, React Native or JavaScript project with one command.": "在圓潤與銳利之間自由重塑 Kubai 線性圖示，並透過一條指令套用至 React、Vue、Svelte、Solid、React Native 或 JavaScript 專案。",
  "Revert to the default round style, restore package imports and remove the generated file": "恢復預設的圓潤風格，還原套件匯入路徑並移除產生的檔案",
  "Rounded lines in one color": "單一顏色的圓角線條",
  "Style engine": "風格引擎",
@@ -1189,7 +1189,7 @@
  "Line: the variant and the stroke width. Any width above 0 is drawn as on the web.": "線性：變體和描邊寬度。任何大於 0 的寬度都會如同網頁版一樣繪製。",
  "Names are the icon names on the website in snake case: <0>alarm-clock</0> is <1>alarm_clock</1>. A name that Rust reserves ends with an underscore, such as <2>line::type_</2>. A misspelled name fails to compile.": "名稱是網站上的圖示名稱改為底線寫法：<0>alarm-clock</0> 寫作 <1>alarm_clock</1>。與 Rust 保留字相同的名稱結尾會加底線，例如 <2>line::type_</2>。名稱拼錯時無法通過編譯。",
  "New icons come out in new releases. To update, raise the version of <0>kubai-icons</0> in <1>Cargo.toml</1>.": "新圖示隨新版本發布。要更新，請在 <1>Cargo.toml</1> 中調高 <0>kubai-icons</0> 的版本號。",
- "Project-wide reshaping currently applies to line icons in React, Vue, Svelte, Solid and plain JavaScript. In the <0>icon browser</0>, copying or downloading an SVG or PNG — as well as the HTML snippet — also exports the active style directly for Figma, design tools or static markup. Layered icons, two-tone icons, the <1><kubai-icon></1> web component, <2>kubai-icons-static</2>, and the Swift, Flutter, Rust, NSH and Go packages keep their default geometry.": "專案級的風格重塑目前適用於 React、Vue、Svelte、Solid 與原生 JavaScript 中的線性圖示。在<0>圖示庫</0>中複製或下載 SVG、PNG 以及 HTML 程式碼片段時，同樣會直接匯出目前所選風格，方便用於 Figma、設計工具或靜態標記。分層圖示、雙色圖示、<1><kubai-icon></1> Web Component、<2>kubai-icons-static</2> 以及 Swift、Flutter、Rust、NSH 與 Go 套件則維持預設幾何造型。",
+ "Project-wide reshaping currently applies to line icons in React, Vue, Svelte, Solid, React Native and plain JavaScript. In the <0>icon browser</0>, copying or downloading an SVG or PNG — as well as the HTML snippet — also exports the active style directly for Figma, design tools or static markup. Layered icons, two-tone icons, the <1><kubai-icon></1> web component, <2>kubai-icons-static</2>, and the Swift, Flutter, Rust, NSH and Go packages keep their default geometry.": "專案級的風格重塑目前適用於 React、Vue、Svelte、Solid、React Native 與原生 JavaScript 中的線性圖示。在<0>圖示庫</0>中複製或下載 SVG、PNG 以及 HTML 程式碼片段時，同樣會直接匯出目前所選風格，方便用於 Figma、設計工具或靜態標記。分層圖示、雙色圖示、<1><kubai-icon></1> Web Component、<2>kubai-icons-static</2> 以及 Swift、Flutter、Rust、NSH 與 Go 套件則維持預設幾何造型。",
  "Rust": "Rust",
  "SVG frames for any Rust program, in all three styles": "為任何 Rust 程式輸出 SVG 畫面，提供全部三種風格",
  "The color of a corner badge, such as a plus or a check. <0>tone</0> gives the color of its meaning for layered and line icons.": "角標（例如加號或勾號）的顏色。分層和線性圖示可以用 <0>tone</0> 取得與角標含義對應的顏色。",
@@ -1310,5 +1310,6 @@
  "<0>active</0> runs a layered or two-tone motion in while it is true and back when it turns false, for toggles and selected tabs. A layered icon with two states, such as <1>bookmark</1>, changes to its other state instead. A line icon plays each time it turns true, and a looping one repeats until it turns false.": "<0>active</0>：分層和雙色圖示在值為 true 時播放進入動態效果，變為 false 時返回，適合開關和已選取的分頁。有兩種狀態的分層圖示（例如 <1>bookmark</1>）則會切換到另一種狀態。線性圖示在值每次變為 true 時播放一次，循環動態效果會一直重複到值變為 false。",
  "Two-tone and line: the light tone. Without one, it is mixed from <0>color</0>.": "雙色和線性圖示：淺色調。未設定時由 <0>color</0> 混合而成。",
  "Other props are passed to the <0>Svg</0> component, and for layered icons to the <1>View</1> around it. Colors can be any that React Native accepts.": "其他屬性會傳給 <0>Svg</0> 元件；分層圖示的其他屬性會傳給外層的 <1>View</1>。顏色可以使用 React Native 支援的任何寫法。",
- "On the web, the shadow and highlight of the layered icons are SVG filters. This package draws them as paths, which is faster on Android. The result is very close to the web version, but not identical.": "在網頁上，分層圖示的陰影和高光是 SVG 濾鏡。這個套件改以路徑繪製，在 Android 上更流暢。顯示效果與網頁版非常接近，但不完全相同。"
+ "On the web, the shadow and highlight of the layered icons are SVG filters. This package draws them as paths, which is faster on Android. The result is very close to the web version, but not identical.": "在網頁上，分層圖示的陰影和高光是 SVG 濾鏡。這個套件改以路徑繪製，在 Android 上更流暢。顯示效果與網頁版非常接近，但不完全相同。",
+ "Line icons can be reshaped anywhere from round to sharp with the <0>style engine</0>.": "線性圖示可透過<0>風格引擎</0>在圓潤與銳利之間重塑造型。"
 }

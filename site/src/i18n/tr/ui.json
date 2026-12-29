@@ -262,7 +262,7 @@
  "Right": "Sağ ok",
  "Round": "Yuvarlak",
  "Round ends": "Yuvarlak uçlar",
- "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid and plain JavaScript.": "Projenizin kök klasöründe çalıştırın. React, Vue, Svelte, Solid ve sade JavaScript’teki çizgi simgeleri destekler.",
+ "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid, React Native and plain JavaScript.": "Projenizin kök klasöründe çalıştırın. React, Vue, Svelte, Solid, React Native ve sade JavaScript’teki çizgi simgeleri destekler.",
  "Rust": "Rust",
  "Save to collection": "Koleksiyona kaydet",
  "Save {name} to collection": "{name} öğesini koleksiyona kaydet",

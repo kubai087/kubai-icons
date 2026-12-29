@@ -262,7 +262,7 @@
  "Right": "Phải",
  "Round": "Tròn",
  "Round ends": "Đầu tròn",
- "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid and plain JavaScript.": "Chạy lệnh trong thư mục gốc của dự án. Hỗ trợ biểu tượng nét trong React, Vue, Svelte, Solid và JavaScript thuần.",
+ "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid, React Native and plain JavaScript.": "Chạy lệnh trong thư mục gốc của dự án. Hỗ trợ biểu tượng nét trong React, Vue, Svelte, Solid, React Native và JavaScript thuần.",
  "Rust": "Rust",
  "Save to collection": "Lưu vào bộ sưu tập",
  "Save {name} to collection": "Lưu {name} vào bộ sưu tập",

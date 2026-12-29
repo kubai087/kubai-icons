@@ -262,7 +262,7 @@
  "Right": "右矢印",
  "Round": "丸み",
  "Round ends": "丸い端",
- "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid and plain JavaScript.": "プロジェクトのルートフォルダーで実行してください。React、Vue、Svelte、Solid、プレーンな JavaScript の線アイコンに対応しています。",
+ "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid, React Native and plain JavaScript.": "プロジェクトのルートフォルダーで実行してください。React、Vue、Svelte、Solid、React Native、プレーンな JavaScript の線アイコンに対応しています。",
  "Rust": "Rust",
  "Save to collection": "コレクションに保存",
  "Save {name} to collection": "{name} をコレクションに保存",

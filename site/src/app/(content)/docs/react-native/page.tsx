@@ -65,6 +65,7 @@ import Lock from "kubai-icons-react-native/line/icons/lock";
         </tbody>
       </table>
       <p>Other props are passed to the <code>Svg</code> component, and for layered icons to the <code>View</code> around it. Colors can be any that React Native accepts.</p>
+      <p>Line icons can be reshaped anywhere from round to sharp with the <Link href="/docs/guides/style-engine/">style engine</Link>.</p>
       <h2>App size</h2>
       <p>With an import per icon, only the icons you use are built into your app. You can also import by name:</p>
       <Code lang="tsx" code={`import { Bell } from "kubai-icons-react-native/layered";

@@ -262,7 +262,7 @@
  "Right": "오른쪽",
  "Round": "둥글게",
  "Round ends": "둥근 끝",
- "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid and plain JavaScript.": "프로젝트 루트 폴더에서 실행하세요. React, Vue, Svelte, Solid 및 순수 JavaScript의 라인 아이콘을 지원합니다.",
+ "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid, React Native and plain JavaScript.": "프로젝트 루트 폴더에서 실행하세요. React, Vue, Svelte, Solid, React Native 및 순수 JavaScript의 라인 아이콘을 지원합니다.",
  "Rust": "Rust",
  "Save to collection": "컬렉션에 저장",
  "Save {name} to collection": "{name} 아이콘을 컬렉션에 저장",

@@ -262,7 +262,7 @@
  "Right": "Droite",
  "Round": "Arrondi",
  "Round ends": "Extrémités rondes",
- "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid and plain JavaScript.": "Exécutez-la à la racine de votre projet. Prend en charge les icônes au trait avec React, Vue, Svelte, Solid et JavaScript pur.",
+ "Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid, React Native and plain JavaScript.": "Exécutez-la à la racine de votre projet. Prend en charge les icônes au trait avec React, Vue, Svelte, Solid, React Native et JavaScript pur.",
  "Rust": "Rust",
  "Save to collection": "Ajouter à la collection",
  "Save {name} to collection": "Ajouter {name} à la collection",
