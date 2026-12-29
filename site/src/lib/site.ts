@@ -87,8 +87,8 @@ export async function fetchStars(init?: RequestInit): Promise<number | null> {
 export type Downloads = { total: number; week: number };
 /** The day the packages were first published; the total counts from here. */
 const FIRST_PUBLISHED = "2026-11-08";
-/** Used when npm cannot be reached at build time: the four packages' counts through 2026-11-25. */
-export const DOWNLOADS_FALLBACK: Downloads = { total: 50918, week: 18613 };
+/** Used when npm cannot be reached at build time: the counts of the packages in PACKAGES through 2026-12-27. */
+export const DOWNLOADS_FALLBACK: Downloads = { total: 254220, week: 79154 };
 
 /**
  * The npm packages' combined downloads, all time and in the last 7 days, or null when npm cannot
@@ -102,6 +102,7 @@ export async function fetchDownloads(init?: RequestInit): Promise<Downloads | nu
     if (!res.ok) throw new Error(`npm ${res.status}`);
     const counts: Record<string, { downloads: number } | null> = await res.json();
     return Object.values(PACKAGES).reduce((n, name) => {
+      if (counts[name] === null && NEW_PACKAGES.includes(name)) return n;
       const d = counts[name]?.downloads;
       if (typeof d !== "number") throw new Error(`npm: no count for ${name}`);
       return n + d;
@@ -126,12 +127,21 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://icons.kuba
 export const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 /** A path under the site's base path, for files in public/. */
 export const asset = (p: string) => `${BASE}${p.startsWith("/") ? p : `/${p}`}`;
+/**
+ * The npm packages whose downloads the site adds up. One that npm has no counts for makes the site
+ * show the saved counts instead, unless it is in NEW_PACKAGES.
+ */
 export const PACKAGES = {
   react: "kubai-icons-react",
   vue: "kubai-icons-vue",
+  svelte: "kubai-icons-svelte",
+  solid: "kubai-icons-solid",
+  reactNative: "kubai-icons-react-native",
   core: "kubai-icons",
   static: "kubai-icons-static",
 } as const;
+/** Packages just published, which count as 0 until npm has counts for them. Take one out once it does. */
+const NEW_PACKAGES: string[] = [PACKAGES.reactNative];
 /** The general feedback form, with the page it was opened from filled in. */
 export const feedbackUrl = (page: string) => `${REPO}/issues/new?template=feedback.yml&page=${encodeURIComponent(page)}`;
 /** The bug form for one icon, with its name filled in. */
