@@ -16,7 +16,7 @@ import { duoDuration } from '../packages/core/src/duotone.js';
 import { duration } from '../packages/react-native/src/create.js';
 import { parse } from '../packages/react-native/src/tree.js';
 import { DURATION } from '../packages/core/src/motion.js';
-import { shapeAt, shapeIcon } from '../packages/style/src/engine.js';
+import { drawShaped, shapeAt, shapeIcon } from '../packages/style/src/engine.js';
 import { matrix, overlaps, pathBox, pathLength, shift } from '../packages/react-native/src/path.js';
 import { motion, seen } from './stubs/react-native.js';
 
@@ -84,8 +84,14 @@ describe('the tree that stands in for the page', () => {
     expect(all(lineIcons).map((ic, i) => compare(ic, { variant: LINE_VARIANTS[i % 4], strokeWidth: 2 })).filter(Boolean)).toEqual([]);
   }, 60000);
   it('moves line icons in another shape as the web does', () => {
-    const some = all(lineIcons).filter((_, i) => i % 9 === 0);
-    expect(some.map((ic, i) => compare(shaped(ic, [100, 50, 84][i % 3]), { variant: LINE_VARIANTS[i % 4], strokeWidth: 2 })).filter(Boolean)).toEqual([]);
+    // Only the drawing that is compared: `shaped` works out every variant at several strokes. And one
+    // shape after the other, as the engine keeps what it has worked out for the last shape only.
+    const drawn = (ic, variant, value) => ({ ...ic, markup: drawShaped({ name: ic.name, variant, s: 2, shape: shapeAt(value) }), line: { w: {}, fx: ic.line.fx } });
+    const some = all(lineIcons).filter((_, i) => i % 3 === 0);
+    expect([100, 50, 84].flatMap((value, k) => some.map((ic, i) => {
+      const variant = LINE_VARIANTS[i % 4];
+      return i % 3 === k && compare(drawn(ic, variant, value), { variant });
+    })).filter(Boolean)).toEqual([]);
   }, 60000);
 });
 
