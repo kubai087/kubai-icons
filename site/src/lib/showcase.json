@@ -260,6 +260,35 @@
     }
   },
   {
+    "slug": "yingxia",
+    "name": "Yingxia",
+    "logo": "yingxia.webp",
+    "site": "https://yingxia.getmegaportal.com/",
+    "category": "opensource",
+    "featured": true,
+    "badge": "878 ★",
+    "via": "kubai-icons",
+    "iconCount": 226,
+    "icons": [
+      "tv",
+      "radio-tower",
+      "film",
+      "search",
+      "heart",
+      "library",
+      "playlist",
+      "music",
+      "book-open",
+      "subtitles",
+      "download",
+      "cast"
+    ],
+    "summary": {
+      "en": "Open-source TVBox player for Apple TV, iPhone, iPad and Mac, with Kubai layered icons across its interface and line icons in its menus.",
+      "zh": "开源的 TVBox 播放器，支持 Apple TV、iPhone、iPad 和 Mac，界面使用 Kubai 分层图标，菜单使用线性图标。"
+    }
+  },
+  {
     "slug": "tomoru",
     "name": "Tomoru",
     "logo": "tomoru.webp",
