@@ -1,7 +1,7 @@
 {
   "name": "kubai-icons-react-native",
   "version": "0.37.0",
-  "description": "Kubai Icons for React Native and Expo: two-tone and line icons drawn with react-native-svg, animated on touch.",
+  "description": "Kubai Icons for React Native and Expo: layered, two-tone and line icons drawn with react-native-svg, animated on touch.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -10,6 +10,8 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./layered": { "types": "./dist/layered/index.d.ts", "default": "./dist/layered/index.js" },
+    "./layered/icons/*": { "types": "./dist/layered-icon-module.d.ts", "default": "./dist/layered/icons/*.js" },
     "./duotone": { "types": "./dist/duotone/index.d.ts", "default": "./dist/duotone/index.js" },
     "./duotone/icons/*": { "types": "./dist/icon-module.d.ts", "default": "./dist/duotone/icons/*.js" },
     "./line": { "types": "./dist/line/index.d.ts", "default": "./dist/line/index.js" },

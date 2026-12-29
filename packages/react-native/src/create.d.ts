@@ -8,11 +8,11 @@ export interface KubaiIconProps extends Omit<SvgProps, 'ref' | 'color' | 'width'
   size?: number;
   /** The colour the icon is drawn in. Default black: React Native has no surrounding text colour to follow. */
   color?: ColorValue;
-  /** Ink of the badge: any colour, or 'semantic' for its own colour (green add, red remove …). Default: the icon's colour. */
+  /** Ink of the badge: any colour, or 'semantic' for its own colour (green add, red remove …). Default: the icon's colour, and black on layered icons. */
   badgeColor?: ColorValue | 'semantic';
-  /** The light tone. Default: `color` mixed with white. */
+  /** Two-tone and line icons: the light tone. Default: `color` mixed with white. */
   lightColor?: ColorValue;
-  /** Plays the motion from your own state: in while it is true, and back when it turns false. */
+  /** Plays the motion from your own state: in while it is true, and back when it turns false. A layered icon with two states, such as bookmark, changes to its other state instead. */
   active?: boolean;
   /** Plays the motion once each time this value changes, such as a count of unread messages. */
   trigger?: string | number | boolean | null;
@@ -20,6 +20,11 @@ export interface KubaiIconProps extends Omit<SvgProps, 'ref' | 'color' | 'width'
   interactive?: boolean;
   /** What a screen reader says. Without it the icon is decoration, and is passed over. */
   accessibilityLabel?: string;
+}
+/** Layered icons are drawn in an <Svg> inside a <View>, which takes the other props and the ref. */
+export interface KubaiLayeredIconProps extends Omit<ViewProps, 'children'>, Pick<KubaiIconProps, 'size' | 'color' | 'badgeColor' | 'active' | 'trigger' | 'interactive' | 'accessibilityLabel'> {
+  /** 'color' (default) or 'soft': lifted fills, deeper outlines, deep marks. */
+  variant?: 'color' | 'soft';
 }
 export interface KubaiLineIconProps extends KubaiIconProps {
   /** The stroke width on a 24-unit grid, any width above 0. Default 2. */
@@ -30,11 +35,12 @@ export interface KubaiLineIconProps extends KubaiIconProps {
   background?: ColorValue;
 }
 export type KubaiIconComponent = ForwardRefExoticComponent<KubaiIconProps & RefAttributes<Svg>>;
+export type KubaiLayeredIconComponent = ForwardRefExoticComponent<KubaiLayeredIconProps & RefAttributes<View>>;
 export type KubaiLineIconComponent = ForwardRefExoticComponent<KubaiLineIconProps & RefAttributes<Svg>>;
 /** Draws an icon from its data, such as one of `kubai-icons/line/icons/*`. */
-export declare const KubaiIcon: ForwardRefExoticComponent<KubaiLineIconProps & { icon: KubaiIconData } & RefAttributes<Svg>>;
+export declare const KubaiIcon: ForwardRefExoticComponent<Omit<KubaiLineIconProps, 'variant'> & { icon: KubaiIconData; variant?: KubaiLineVariant | 'color' | 'soft' } & RefAttributes<Svg>>;
 /** Makes a named component for one icon. */
-export declare function createKubaiIcon(displayName: string, icon: KubaiIconData): KubaiLineIconComponent;
+export declare function createKubaiIcon(displayName: string, icon: KubaiIconData): ForwardRefExoticComponent<Omit<KubaiLineIconProps, 'variant'> & { variant?: KubaiLineVariant | 'color' | 'soft' } & RefAttributes<Svg>>;
 
 export interface KubaiMotionAreaProps extends ViewProps {
   /** Whether the icons play. Turn it off with a disabled button. Default true. */

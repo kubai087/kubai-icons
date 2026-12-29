@@ -9,7 +9,8 @@ const host = (tag) => function Host({ children, transform, strokeDasharray, ...p
     ...(strokeDasharray ? { strokeDasharray: strokeDasharray.join(' ') } : {})
   }, children);
 };
-export const Circle = host('circle'), ClipPath = host('clipPath'), Defs = host('defs'), G = host('g'), Mask = host('mask'), Path = host('path'), Rect = host('rect');
+export const Circle = host('circle'), ClipPath = host('clipPath'), Defs = host('defs'), Ellipse = host('ellipse'), G = host('g'),
+  LinearGradient = host('linearGradient'), Mask = host('mask'), Path = host('path'), Rect = host('rect'), Stop = host('stop'), Text = host('text');
 export const Svg = forwardRef(function Svg({ children, testID, width, height, viewBox, ...props }, ref) {
   seen[testID] = props;
   return createElement('svg', { ref, width, height, viewBox, 'data-testid': testID }, children);

@@ -2,19 +2,29 @@
 import fs from 'node:fs';
 import { act, createElement as h } from 'react';
 import { createRoot } from 'react-dom/client';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { animate, lineIconMarkup, LINE_VARIANTS } from 'kubai-icons/runtime';
+import * as layeredIcons from 'kubai-icons';
 import * as duoIcons from 'kubai-icons/duotone';
 import * as lineIcons from 'kubai-icons/line';
 import { KubaiIcon, KubaiMotionArea } from 'kubai-icons-react-native';
 import DuoBell from 'kubai-icons-react-native/duotone/icons/bell';
+import LayeredBell from 'kubai-icons-react-native/layered/icons/bell';
 import LineBell from 'kubai-icons-react-native/line/icons/bell';
 import { duoDuration } from '../packages/core/src/duotone.js';
 import { duration } from '../packages/react-native/src/create.js';
 import { parse } from '../packages/react-native/src/tree.js';
-import { matrix, pathBox, pathLength } from '../packages/react-native/src/path.js';
+import { DURATION } from '../packages/core/src/motion.js';
+import { matrix, overlaps, pathBox, pathLength, shift } from '../packages/react-native/src/path.js';
 import { motion, seen } from './stubs/react-native.js';
 
+// The layered runtime keeps the frame functions it finds when it loads, so what it finds are these,
+// which go on to the clock below.
+vi.hoisted(() => {
+  globalThis.requestAnimationFrame = (f) => globalThis.testFrames.request(f);
+  globalThis.cancelAnimationFrame = (n) => globalThis.testFrames.cancel(n);
+});
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 // A clock the tests move by hand.
@@ -23,13 +33,12 @@ beforeEach(() => {
   clock = 0; frames = new Map();
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
   vi.spyOn(performance, 'now').mockImplementation(() => clock);
-  vi.stubGlobal('requestAnimationFrame', (f) => { frames.set(++id, f); return id; });
-  vi.stubGlobal('cancelAnimationFrame', (n) => frames.delete(n));
+  vi.stubGlobal('testFrames', { request: (f) => { frames.set(++id, f); return id; }, cancel: (n) => frames.delete(n) });
 });
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 const step = (ms) => { clock += ms; const due = [...frames.values()]; frames.clear(); for (const f of due) f(clock); };
 
-const all = (lib) => Object.values(lib).filter((v) => v?.markup);
+const all = (lib) => [...new Set(Object.values(lib).filter((v) => v?.markup))];
 const attributes = (el) => Object.fromEntries([...el.attributes].map((a) => [a.name, a.value]).sort());
 /** Every element below a node, in order, as its name and attributes. */
 const flat = (n) => (n.attrs
@@ -49,16 +58,22 @@ describe('the tree that stands in for the page', () => {
     const a = animate(svg, icon, options), b = animate(tree, icon, options);
     const same = () => JSON.stringify(flat(tree)) === JSON.stringify(flat(svg));
     if (!same()) return `${icon.name} at rest`;
+    const rest = JSON.stringify(flat(svg));
+    let moved = false;
     a.hover(true); b.hover(true);
-    for (const ms of [40, 150, 300, 400]) { step(ms); if (!same()) return `${icon.name} ${options?.variant ?? ''} moving in`; }
+    for (const ms of [40, 150, 300, 400]) { step(ms); moved ||= JSON.stringify(flat(svg)) !== rest; if (!same()) return `${icon.name} ${options?.variant ?? ''} moving in`; }
     a.hover(false); b.hover(false);
     for (const ms of [60, 200, 900]) { step(ms); if (!same()) return `${icon.name} ${options?.variant ?? ''} moving out`; }
     a.destroy(); b.destroy(); frames.clear();
-    return null;
+    // A line icon's effect may show in some variants only.
+    return moved || icon.style === 'line' ? null : `${icon.name} did not move`;
   };
   const kept = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(parse('')), 'getBBox');
   afterEach(() => Object.defineProperty(Object.getPrototypeOf(parse('')), 'getBBox', kept));
 
+  it('moves every layered icon as the web does', () => {
+    expect(all(layeredIcons).map((ic) => compare(ic)).filter(Boolean)).toEqual([]);
+  }, 60000);
   it('moves every two-tone icon as the web does', () => {
     expect(all(duoIcons).map((ic) => compare(ic)).filter(Boolean)).toEqual([]);
   }, 60000);
@@ -82,6 +97,21 @@ describe('path measuring', () => {
   it('turns about a point', () => {
     matrix('rotate(90 1 1)').forEach((v, i) => expect(v).toBeCloseTo([0, 1, -1, 0, 2, 0][i], 6));
     expect(matrix('translate(8 8) scale(2) translate(-8 -8)')).toEqual([2, 0, 0, 2, -8, -8]);
+  });
+});
+
+describe('path moving', () => {
+  it('moves absolute commands, and of relative ones only the first', () => {
+    expect(shift('M1 2L3 4H5V6A1 1 0 0 1 7 8Z', 1, 10)).toBe('M2 12L4 14H6V16A1 1 0 0 1 8 18Z');
+    expect(shift('m1 2l3 4h1z', 1, 10)).toBe('m2 12l3 4h1Z');
+    expect(shift('M0 0 1 1', 0, 2)).toBe('M0 2L1 3');
+  });
+  it('tells pieces that overlap from holes', () => {
+    const square = (x, w) => `M${x} ${x}h${w}v${w}h${-w}Z`, turned = (x, w) => `M${x} ${x}v${w}h${w}v${-w}Z`;
+    expect(overlaps(square(0, 4))).toBe(false);
+    expect(overlaps(square(0, 4) + square(2, 4))).toBe(true);
+    expect(overlaps(square(0, 4) + square(5, 4))).toBe(false);
+    expect(overlaps(square(0, 4) + turned(1, 2))).toBe(false);
   });
 });
 
@@ -111,8 +141,8 @@ describe('kubai-icons-react-native', () => {
   });
 
   it('knows every element the icons are drawn with', () => {
-    const known = new Set(['g', 'path', 'defs', 'mask', 'clipPath', 'rect', 'circle']);
-    const tags = new Set([...all(duoIcons).map((ic) => ic.markup), ...all(lineIcons).flatMap((ic) => LINE_VARIANTS.map((variant) => lineIconMarkup(ic, { variant })))]
+    const known = new Set(['g', 'path', 'defs', 'mask', 'clipPath', 'rect', 'circle', 'ellipse', 'text', 'linearGradient', 'stop']);
+    const tags = new Set([...all(layeredIcons).map((ic) => ic.markup.replace(/<filter.*?<\/filter>/g, '')), ...all(duoIcons).map((ic) => ic.markup), ...all(lineIcons).flatMap((ic) => LINE_VARIANTS.map((variant) => lineIconMarkup(ic, { variant })))]
       .flatMap((m) => [...m.matchAll(/<([a-zA-Z]+)/g)].map((x) => x[1])));
     expect([...tags].filter((t) => !known.has(t))).toEqual([]);
   });
@@ -249,12 +279,67 @@ describe('kubai-icons-react-native', () => {
     for (const f of motion.listeners) f(false);
   });
 
-  it('turns away layered icons with a reason', () => {
-    expect(() => KubaiIcon.render({ icon: { name: 'folder', markup: '' } }, null)).toThrow(/layered/);
+  it('draws every layered icon without filters, in colours it has worked out', async () => {
+    const wrong = [];
+    for (const variant of ['color', 'soft']) {
+      for (const icon of all(layeredIcons)) {
+        const out = renderToStaticMarkup(h(KubaiIcon, { icon, color: '#5A76F2', variant }));
+        if (/filter|currentColor|color-mix|var\(|__K__|undefined|NaN/.test(out)) wrong.push(icon.name);
+        const ids = [...out.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]), used = [...out.matchAll(/url\(#([^)]+)\)/g)].map((m) => m[1]);
+        if (new Set(ids).size !== ids.length || used.some((id) => !ids.includes(id))) wrong.push(`${icon.name} ids`);
+      }
+    }
+    expect(wrong).toEqual([]);
+  }, 60000);
+
+  it('gives a layered icon room to move past its frame, and keeps its size in the layout', async () => {
+    await show(h(LayeredBell, { size: 31, testID: 'icon', style: { margin: 4 }, opacity: 0.5 }));
+    expect(Object.assign({}, ...seen.icon.style)).toEqual({ width: 31, height: 31, margin: 4 });
+    expect(seen.icon.opacity).toBeUndefined();
+    const svg = host.querySelector('svg');
+    expect(['width', 'height', 'viewBox'].map((k) => svg.getAttribute(k))).toEqual(['39', '39', '-4 -7 39 39']);
+  });
+
+  it('puts the shadow of a layered icon below it and the light on top', async () => {
+    await show(h(LayeredBell, { color: '#5A76F2' }));
+    const group = [...host.querySelectorAll('g')].find((g) => g.firstChild.getAttribute('fill-opacity') === '0.0503' || Number(g.firstChild.getAttribute('fill-opacity')) < 0.06 && g.firstChild.tagName === 'path');
+    const [first, ...rest] = [...group.children];
+    expect(first.getAttribute('transform')).toBe('matrix(1 0 0 1 0 2)');
+    expect(rest.slice(0, 3).map((n) => n.getAttribute('stroke-width'))).toEqual(['2', '4', '7']);
+    const lit = rest[3].lastChild;
+    expect(lit.children[0].getAttribute('fill-rule')).toBe('evenodd');
+    expect(lit.children[0].getAttribute('fill')).toBe('#ffffff');
+  });
+
+  it('plays a layered icon on a tap and comes back to rest', async () => {
+    await show(h(LayeredBell, { testID: 'icon' }));
+    const rest = html();
+    await touch(seen.icon);
+    await run(100);
+    expect(html()).not.toBe(rest);
+    await run(DURATION);
+    await run(500);
+    await run(500);
+    expect(html()).toBe(rest);
+    expect(duration(layeredIcons.Bell)).toBe(DURATION);
+  });
+
+  it('turns a layered icon with two states over with `active`', async () => {
+    const icon = layeredIcons.Bookmark, at = (active) => h(KubaiIcon, { icon, active });
+    await show(at(false));
+    const off = html();
+    await show(at(true));
+    await run(0);
+    await run(1000);
+    const on = html();
+    expect(on).not.toBe(off);
+    await show(h('i'));
+    await show(h(KubaiIcon, { icon }));
+    expect(html()).toBe(off);
   });
 
   it('has a module, an export and a type for every icon', () => {
-    for (const [style, lib] of [['duotone', duoIcons], ['line', lineIcons]]) {
+    for (const [style, lib] of [['layered', layeredIcons], ['duotone', duoIcons], ['line', lineIcons]]) {
       const dir = `packages/react-native/dist/${style}`, js = fs.readFileSync(`${dir}/index.js`, 'utf8'), types = fs.readFileSync(`${dir}/index.d.ts`, 'utf8');
       const names = Object.entries(lib).filter(([, v]) => v?.markup).map(([k]) => k);
       expect(fs.readdirSync(`${dir}/icons`)).toHaveLength(names.length);

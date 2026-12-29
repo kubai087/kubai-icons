@@ -1,4 +1,4 @@
-// Measures path data. react-native-svg has no pathLength and no getBBox that answers at once, so
+// Measures and moves path data. react-native-svg has no pathLength and no getBBox that answers at once, so
 // the draw effect and the effects that turn a part about its centre work from these instead.
 
 const ARGS = { m: 2, l: 2, h: 1, v: 1, c: 6, s: 4, q: 4, t: 2, a: 7, z: 0 };
@@ -107,6 +107,40 @@ export function pathBox(d) {
   return box[0] <= box[2] ? box : null;
 }
 
+/** Two matrices as one: `t` first, then `m`. */
+export const multiply = (m, t) => [
+  m[0] * t[0] + m[2] * t[1], m[1] * t[0] + m[3] * t[1],
+  m[0] * t[2] + m[2] * t[3], m[1] * t[2] + m[3] * t[3],
+  m[0] * t[4] + m[2] * t[5] + m[4], m[1] * t[4] + m[3] * t[5] + m[5]
+];
+
+const overlapping = new Map();
+/**
+ * Whether path data is put together from pieces that lie over each other, such as the lobes of a
+ * tree. Pieces drawn the other way round are holes, and do not count.
+ */
+export function overlaps(d) {
+  if (d.indexOf('M', 1) < 0 && d.indexOf('m', 1) < 0) return false;
+  let v = overlapping.get(d);
+  if (v !== undefined) return v;
+  const parts = [];
+  let x, y;
+  for (const s of segments(d)) {
+    if (s[0] !== x || s[1] !== y) parts.push({ area: 0, box: [Infinity, Infinity, -Infinity, -Infinity] });
+    const p = parts[parts.length - 1];
+    for (let i = 0; i < s.length; i += 2) {
+      p.box = [Math.min(p.box[0], s[i]), Math.min(p.box[1], s[i + 1]), Math.max(p.box[2], s[i]), Math.max(p.box[3], s[i + 1])];
+      if (i) p.area += s[i - 2] * s[i + 1] - s[i] * s[i - 1];
+    }
+    x = s[s.length - 2]; y = s[s.length - 1];
+  }
+  v = parts.some((a, i) => parts.slice(i + 1).some((b) => a.area * b.area > 0
+    && a.box[0] < b.box[2] && b.box[0] < a.box[2] && a.box[1] < b.box[3] && b.box[1] < a.box[3]));
+  if (overlapping.size > 500) overlapping.clear();
+  overlapping.set(d, v);
+  return v;
+}
+
 /** An SVG transform list as a matrix [a, b, c, d, e, f]. */
 export function matrix(list) {
   let m = [1, 0, 0, 1, 0, 0];
@@ -116,15 +150,48 @@ export function matrix(list) {
     if (name === 'translate') t = [1, 0, 0, 1, v[0], v[1] ?? 0];
     else if (name === 'scale') t = [v[0], 0, 0, v[1] ?? v[0], 0, 0];
     else if (name === 'matrix') t = v;
+    else if (name === 'skewX') t = [1, 0, Math.tan((v[0] * Math.PI) / 180), 1, 0, 0];
+    else if (name === 'skewY') t = [1, Math.tan((v[0] * Math.PI) / 180), 0, 1, 0, 0];
     else if (name === 'rotate') {
       const r = (v[0] * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r), [x, y] = [v[1] ?? 0, v[2] ?? 0];
       t = [c, s, -s, c, x - c * x + s * y, y - s * x - c * y];
     } else throw new Error(`Unknown transform ${name}`);
-    m = [
-      m[0] * t[0] + m[2] * t[1], m[1] * t[0] + m[3] * t[1],
-      m[0] * t[2] + m[2] * t[3], m[1] * t[2] + m[3] * t[3],
-      m[0] * t[4] + m[2] * t[5] + m[4], m[1] * t[4] + m[3] * t[5] + m[5]
-    ];
+    m = multiply(m, t);
   }
   return m;
+}
+
+const short = (n) => String(+n.toFixed(4));
+/** Path data moved by (dx, dy). Relative commands stay as they are, but for the first, which starts the path. */
+export function shift(d, dx, dy) {
+  const tok = d.match(TOKEN) || [];
+  let out = '', cmd = '', i = 0, first = true;
+  while (i < tok.length) {
+    if (/[a-z]/i.test(tok[i])) { cmd = tok[i++]; if (cmd === 'z' || cmd === 'Z') { out += 'Z'; continue; } }
+    const c = cmd.toLowerCase(), n = ARGS[c];
+    if (!n) break;
+    const a = tok.slice(i, i + n).map(Number), moves = cmd !== c || first;
+    i += n;
+    if (moves) {
+      if (c === 'h') a[0] += dx;
+      else if (c === 'v') a[0] += dy;
+      else for (let k = c === 'a' ? 5 : 0; k < n; k += 2) { a[k] += dx; a[k + 1] += dy; }
+    }
+    out += cmd + a.map(short).join(' ');
+    first = false;
+    // Further pairs after a move are lines.
+    if (cmd === 'M') cmd = 'L'; else if (cmd === 'm') cmd = 'l';
+  }
+  return out;
+}
+
+/** An element's outline as path data; '' for one that draws no shape. */
+export function shapePath(tagName, attrs) {
+  if (tagName === 'path') return attrs.d || '';
+  const v = (name) => Number(attrs[name] ?? 0);
+  if (tagName === 'circle' || tagName === 'ellipse') {
+    const rx = v(tagName === 'circle' ? 'r' : 'rx'), ry = v(tagName === 'circle' ? 'r' : 'ry'), x = v('cx'), y = v('cy');
+    return rx > 0 && ry > 0 ? `M${x - rx} ${y}A${rx} ${ry} 0 1 1 ${x + rx} ${y}A${rx} ${ry} 0 1 1 ${x - rx} ${y}Z` : '';
+  }
+  return tagName === 'rect' ? `M${v('x')} ${v('y')}h${v('width')}v${v('height')}h${-v('width')}Z` : '';
 }

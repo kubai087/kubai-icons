@@ -5,7 +5,7 @@
 //   packages/vue/dist      kubai-icons-vue: one component per icon
 //   packages/svelte/dist   kubai-icons-svelte: one Svelte component per icon
 //   packages/solid/dist    kubai-icons-solid: one component per icon
-//   packages/react-native/dist  kubai-icons-react-native: one component per two-tone and line icon
+//   packages/react-native/dist  kubai-icons-react-native: one component per icon, in layered/, duotone/ and line/
 //   packages/static        kubai-icons-static: standalone SVG files and metadata
 //   packages/style/dist    kubai-icons-style: the command that redraws line icons, and its engine
 //   packages/flutter       kubai_icons: the Flutter package's icon constants and catalogue
@@ -297,7 +297,7 @@ if (targets.has('svelte')) {
 }
 
 // ---------- kubai-icons-react-native ----------
-// The two-tone and line styles; the layered one needs filters that are slow on Android.
+// Each style has an entry of its own: Metro keeps all that an entry lists.
 if (targets.has('react-native')) {
   const pkg = path.join(root, 'packages/react-native');
   const dist = path.join(pkg, 'dist');
@@ -307,16 +307,17 @@ if (targets.has('react-native')) {
   write(path.join(dist, 'index.js'), `export { ${shared} } from './create.js';\n`);
   write(path.join(dist, 'index.d.ts'), "export * from './create.js';\n");
   for (const [style, type, module, names] of [
+    ['layered', 'KubaiLayeredIconComponent', 'layered-icon-module', icons.map((ic) => ic.name)],
     ['duotone', 'KubaiIconComponent', 'icon-module', duo.map((x) => x.def.name)],
     ['line', 'KubaiLineIconComponent', 'line-icon-module', lineIcons.map((x) => x.def.name)]
   ]) {
     const dir = path.join(dist, style);
     write(path.join(dist, `${module}.d.ts`), `import type { ${type} } from './create.js';\ndeclare const icon: ${type};\nexport default icon;\n`);
-    for (const name of names) write(path.join(dir, 'icons', `${name}.js`), `'use client';\nimport data from 'kubai-icons/${style}/icons/${name}';\nimport { createKubaiIcon } from '../../create.js';\nexport default /* @__PURE__ */ createKubaiIcon('${pascal(name)}', data);\n`);
+    for (const name of names) write(path.join(dir, 'icons', `${name}.js`), `'use client';\nimport data from 'kubai-icons/${style === 'layered' ? '' : `${style}/`}icons/${name}';\nimport { createKubaiIcon } from '../../create.js';\nexport default /* @__PURE__ */ createKubaiIcon('${pascal(name)}', data);\n`);
     write(path.join(dir, 'index.js'), `export { ${shared} } from '../create.js';\n${names.map((name) => `export { default as ${pascal(name)}, default as ${pascal(name)}Icon } from './icons/${name}.js';`).join('\n')}\n`);
     write(path.join(dir, 'index.d.ts'), `export * from '../create.js';\nimport type { ${type} } from '../create.js';\n${names.map((name) => `/** ${name} */\nexport declare const ${pascal(name)}: ${type};\nexport declare const ${pascal(name)}Icon: ${type};`).join('\n')}\n`);
   }
-  console.log('kubai-icons-react-native → packages/react-native/dist (duotone/, line/)');
+  console.log('kubai-icons-react-native → packages/react-native/dist (layered/, duotone/, line/)');
 }
 
 // ---------- kubai-icons-style ----------
