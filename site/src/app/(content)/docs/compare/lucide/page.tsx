@@ -13,7 +13,7 @@ const FACTS: [string, string, string][] = [
   ["Icons", "1,663 line, 822 two-tone and 1,002 layered (3,168 with badged and slashed versions)", "More than 1,600"],
   ["Variants", "Line: outline, line-duo, fill and solid-tint, with any stroke width above 0. Layered: color and soft, plus badged versions", "One style, with adjustable stroke width"],
   ["Color", "One accent color; light tones, fill tints and gradients are derived from it", "One color for the stroke"],
-  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, SwiftUI, Flutter, Rust and Go", "React, React Native, Vue, Svelte, Preact, Solid, Angular, Astro, plain JavaScript and static SVG"],
+  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, React Native (two-tone and line), SwiftUI, Flutter, Rust and Go", "React, React Native, Vue, Svelte, Preact, Solid, Angular, Astro, plain JavaScript and static SVG"],
   ["License", "MIT", "ISC"],
 ];
 
@@ -51,7 +51,7 @@ export default function Page() {
       <ul>
         <li>Your interface uses thin line icons, and icons should stay quiet next to text.</li>
         <li>You need an object that only a very large set has, or many icons for niche technical topics.</li>
-        <li>You build for a framework that Kubai Icons has no package for, such as React Native or Angular. Kubai&apos;s web component covers the web ones.</li>
+        <li>You build for a framework that Kubai Icons has no package for, such as Angular or Preact. Kubai&apos;s web component works in both.</li>
         <li>You want the smallest possible markup per icon: a Lucide icon is a few stroked paths with no runtime.</li>
       </ul>
       <h2>When to choose Kubai Icons</h2>
