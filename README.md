@@ -395,7 +395,7 @@ Thanks to everyone who has contributed code and icons:
 - [@Innei](https://github.com/Innei): `trigger="auto"`, which plays an icon from the button or link around it ([#211](https://github.com/kubai087/kubai-icons/pull/211))
 - [@smile-alive](https://github.com/smile-alive): the Svelte and Solid packages, `kubai-icons-svelte` and `kubai-icons-solid` ([#172](https://github.com/kubai087/kubai-icons/pull/172), [#170](https://github.com/kubai087/kubai-icons/pull/170))
 - [@yuyinws](https://github.com/yuyinws): search by sketch on the website ([#297](https://github.com/kubai087/kubai-icons/pull/297), merged in [#333](https://github.com/kubai087/kubai-icons/pull/333))
-- [@oneo-me](https://github.com/oneo-me): support for NSGo 0.7 ([#267](https://github.com/kubai087/kubai-icons/pull/267))
+- [@oneo-me](https://github.com/oneo-me): support for NSGo 0.7 and 0.8 ([#267](https://github.com/kubai087/kubai-icons/pull/267), [#404](https://github.com/kubai087/kubai-icons/pull/404))
 - [@Visualizeit](https://github.com/Visualizeit): `trigger="auto"` for the options of a list box ([#228](https://github.com/kubai087/kubai-icons/pull/228))
 - [@douxc](https://github.com/douxc): the rotation center of two line icons ([#154](https://github.com/kubai087/kubai-icons/pull/154))
 - [@GptsApp](https://github.com/GptsApp): finding Chrome on Windows in the skill scripts ([#46](https://github.com/kubai087/kubai-icons/pull/46))
