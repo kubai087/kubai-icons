@@ -19,7 +19,7 @@ export default function Page() {
             Besides the default layered icons, the packages include <Link href="/docs/guides/duotone/">two-tone solid icons</Link> on a 16 grid (under <code>/duotone</code>) and <Link href="/docs/guides/line/">line icons</Link> on a 24 grid with adjustable stroke width and four variants (under <code>/line</code>). Icons share names and hover props across styles. <Link href="/docs/guides/styles/">Choose a style</Link> compares them.
           </p>
           <h2>Packages</h2>
-          <table>
+          <table className="stack-phone">
             <thead><tr><th>Package</th><th>Use it for</th><th>Docs</th></tr></thead>
             <tbody>
               <tr><td><code>kubai-icons-react</code></td><td>React 18+ and Next.js, including server rendering</td><td><Link href="/docs/react/">React package</Link></td></tr>

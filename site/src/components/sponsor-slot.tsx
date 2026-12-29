@@ -59,14 +59,15 @@ export function SponsorCards({ className }: { className?: string }) {
   const locale = useLocale();
   const places = Array.from({ length: SPONSOR_PLACES }, (_, i) => SPONSORS[i] ?? null);
   // Below xl a card is too narrow for text beside its icon, so the icon goes on top.
-  const place = "focus-inset flex flex-col gap-3.5 bg-background p-panel transition-colors dark:bg-box xl:flex-row xl:items-center hover:bg-surface";
+  // Each card also takes the pointer on the lines around it, so its hover holds between two cards.
+  const place = "relative before:absolute before:-inset-px focus-inset flex flex-col gap-3.5 bg-background p-panel transition-colors dark:bg-box xl:flex-row xl:items-center hover:bg-surface dark:hover:bg-popover";
   return (
     <section className={cn("space-y-2.5", className)}>
       <h2 className="text-control font-medium text-muted-foreground">{tr("Sponsors", "赞助")}</h2>
       <div className="grid gap-px overflow-hidden rounded-panel border border-box-edge bg-border bg-clip-padding md:grid-cols-3">
         {places.map((sponsor, i) =>
           sponsor ? (
-            <a key={i} href={withSource(sponsor.site)} target="_blank" rel="sponsored noopener" onClick={() => trackOpen(`card_${i + 1}`, sponsor)} data-kubai-trigger className={cn("group/place relative", place)}>
+            <a key={i} href={withSource(sponsor.site)} target="_blank" rel="sponsored noopener" onClick={() => trackOpen(`card_${i + 1}`, sponsor)} data-kubai-trigger className={cn("group/place", place)}>
               {/* The link mark sits in the card's corner, or as a badge on the icon where the icon is beside the text. */}
               <span className="size-12 shrink-0 xl:relative">
                 <img src={asset(sponsor.icon)} alt="" width={48} height={48} className="size-12 rounded-lg" />

@@ -17,30 +17,48 @@ type Scroller<T> = { ref: React.RefObject<T | null>; style: CSSProperties | unde
 const fadeRow = (to: string, before: boolean, after: boolean) =>
   `linear-gradient(to ${to}, ${before ? `transparent ${ARROW}px, #000 ${ARROW + FADE}px` : "#000"}, ${after ? `#000 calc(100% - ${ARROW + FADE}px), transparent calc(100% - ${ARROW}px)` : "#000"})`;
 
+/** How far a plain column scrolls before the fade at an edge reaches its full depth. */
+const GROW = 40;
+
 /**
  * The same for the top and bottom of a column. A narrow clear strip at the edge and a long ramp
  * that eases in, passing behind the arrow, so a line of text near the edge dims as a whole
- * instead of being cut in half.
+ * instead of being cut in half. A plain arrow has no disc to cover the text, so its ramp is
+ * longer, and deepens as the column leaves that edge (`--fade-before` and `--fade-after`, 0 to 1):
+ * the first and last lines dim gradually instead of vanishing.
  */
-const fadeColumn = (before: boolean, after: boolean) => {
-  const ramp = (at: (depth: string) => string, clear: number, full: number) => [`transparent ${at(`${clear}px`)}`, `rgb(0 0 0 / 0.3) ${at(`${(clear + full) / 2}px`)}`, `#000 ${at(`${full}px`)}`];
+const fadeColumn = (before: boolean, after: boolean, plain: boolean) => {
+  const ramp = (at: (depth: string) => string, grown: string, clear: number, full: number) => {
+    const stop = (depth: number) => at(plain ? `${depth}px * var(${grown}, 1)` : `${depth}px`);
+    return [`transparent ${stop(clear)}`, `rgb(0 0 0 / 0.3) ${stop((clear + full) / 2)}`, `#000 ${stop(full)}`];
+  };
   return `linear-gradient(to bottom, ${[
-    ...(before ? ramp((d) => d, 8, 40) : ["#000"]),
-    ...(after ? ramp((d) => `calc(100% - ${d})`, 12, 56).reverse() : ["#000"]),
+    ...(before ? ramp((d) => `calc(${d})`, "--fade-before", plain ? 4 : 8, plain ? 48 : 40) : ["#000"]),
+    ...(after ? ramp((d) => `calc(100% - ${d})`, "--fade-after", plain ? 10 : 12, plain ? 64 : 56).reverse() : ["#000"]),
   ].join(", ")})`;
 };
 
-/** Follows which edges of a scrolling element have more content past them, and scrolls it by most of its size. */
-function useScrollEdges<T extends HTMLElement>(vertical: boolean) {
+/**
+ * Follows which edges of a scrolling element have more content past them, and scrolls it by most
+ * of its size. `up` and `down` say whether each edge of a column shows its arrow: a plain one waits
+ * for the text under it to fade.
+ */
+function useScrollEdges<T extends HTMLElement>(vertical: boolean, plain = false) {
   const ref = useRef<T>(null);
-  const [edges, setEdges] = useState({ before: false, after: false, rtl: false });
+  const [edges, setEdges] = useState({ before: false, after: false, up: false, down: false, rtl: false });
   useEffect(() => {
     const el = ref.current!;
     const update = () => {
       const past = vertical ? el.scrollTop : Math.abs(el.scrollLeft); // negative on right-to-left pages
       const range = vertical ? el.scrollHeight - el.clientHeight : el.scrollWidth - el.clientWidth;
-      const next = { before: past > 1, after: past < range - 1, rtl: getComputedStyle(el).direction === "rtl" };
-      setEdges((e) => (e.before === next.before && e.after === next.after && e.rtl === next.rtl ? e : next));
+      const left = range - past;
+      if (plain) {
+        el.style.setProperty("--fade-before", String(Math.min(Math.max(past / GROW, 0), 1)));
+        el.style.setProperty("--fade-after", String(Math.min(Math.max(left / GROW, 0), 1)));
+      }
+      const arrowFrom = plain ? 30 : 1;
+      const next = { before: past > 1, after: left > 1, up: past > arrowFrom, down: left > arrowFrom, rtl: getComputedStyle(el).direction === "rtl" };
+      setEdges((e) => ((Object.keys(next) as (keyof typeof next)[]).every((k) => e[k] === next[k]) ? e : next));
     };
     update();
     el.addEventListener("scroll", update, { passive: true });
@@ -55,7 +73,7 @@ function useScrollEdges<T extends HTMLElement>(vertical: boolean) {
       resize.disconnect();
       items.disconnect();
     };
-  }, [vertical]);
+  }, [vertical, plain]);
   const scroll = (towardsEnd: boolean) => {
     const el = ref.current!;
     const step = (towardsEnd ? 1 : -1) * 0.6;
@@ -71,15 +89,15 @@ function useScrollEdges<T extends HTMLElement>(vertical: boolean) {
   return { ref, edges, scroll };
 }
 
-/** The round button at a faded edge. */
-function EdgeArrow({ onClick, children }: { onClick: () => void; children: ReactNode }) {
+/** The button at a faded edge: a raised disc, or only the arrow when `plain`. */
+function EdgeArrow({ onClick, plain = false, children }: { onClick: () => void; plain?: boolean; children: ReactNode }) {
   return (
     <button
       type="button"
       tabIndex={-1}
       aria-hidden
       onClick={onClick}
-      className={cn("tap pointer-events-auto relative grid size-6 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground", raised)}
+      className={cn("tap pointer-events-auto relative grid size-6 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground", !plain && raised)}
     >
       {children}
     </button>
@@ -110,18 +128,18 @@ export function useScrollRow<T extends HTMLElement>(arrowClassName?: string): Sc
 }
 
 /** The same for a box taller than its place, with an arrow up at its top and one down at its bottom. <ScrollArea> puts it together. */
-export function useScrollColumn<T extends HTMLElement>(): Scroller<T> {
-  const { ref, edges: { before, after }, scroll } = useScrollEdges<T>(true);
+export function useScrollColumn<T extends HTMLElement>(plain = false): Scroller<T> {
+  const { ref, edges: { before, after, up, down }, scroll } = useScrollEdges<T>(true, plain);
   const arrow = (towardsEnd: boolean, shown: boolean) => (
-    <div className={cn("pointer-events-none absolute inset-x-0 z-10 flex h-9 items-center justify-center transition-opacity duration-150 motion-reduce:transition-none", towardsEnd ? "bottom-0" : "top-0", !shown && "opacity-0 *:pointer-events-none")}>
-      <EdgeArrow onClick={() => scroll(towardsEnd)}>
+    <div className={cn("pointer-events-none absolute inset-x-0 z-10 flex items-center justify-center transition-opacity duration-150 motion-reduce:transition-none", towardsEnd ? "bottom-0" : "top-0", plain && !towardsEnd ? "h-6" : "h-9", !shown && "opacity-0 *:pointer-events-none")}>
+      <EdgeArrow plain={plain} onClick={() => scroll(towardsEnd)}>
         {towardsEnd ? <ChevronDownIcon className="size-3.5" /> : <ChevronUpIcon className="size-3.5" />}
       </EdgeArrow>
     </div>
   );
   return {
     ref,
-    style: before || after ? { maskImage: fadeColumn(before, after), scrollPaddingBlock: "40px 56px" } : undefined,
-    arrows: <>{arrow(false, before)}{arrow(true, after)}</>,
+    style: before || after ? { maskImage: fadeColumn(before, after, plain), scrollPaddingBlock: plain ? "48px 64px" : "40px 56px" } : undefined,
+    arrows: <>{arrow(false, up)}{arrow(true, down)}</>,
   };
 }

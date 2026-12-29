@@ -15,9 +15,9 @@ import { cn } from "@/lib/utils"
  * `className` is for the frame, which takes the height limit; `viewClassName`, `ref` and the
  * other props go to the part that scrolls, which takes the padding. The fade is a mask, so a
  * background belongs on the frame or around it. `arrows={false}` keeps only the fades, for a
- * small box or one with something else at its edges. `bar={false}` is for a list beside a page
- * that scrolls too, such as a sidebar: only the page has a bar there. `variant="menu"` keeps the
- * bar in a lane beside the rows.
+ * small box or one with something else at its edges; `arrows="plain"` draws the arrows without
+ * their discs. `bar={false}` is for a list beside a page that scrolls too, such as a sidebar: only
+ * the page has a bar there. `variant="menu"` keeps the bar in a lane beside the rows.
  */
 function ScrollArea({
   className,
@@ -28,8 +28,8 @@ function ScrollArea({
   style,
   ref,
   ...props
-}: React.ComponentProps<"div"> & { viewClassName?: string; variant?: "" | "menu" | "menu stable"; arrows?: boolean; bar?: boolean }) {
-  const column = useScrollColumn<HTMLDivElement>()
+}: React.ComponentProps<"div"> & { viewClassName?: string; variant?: "" | "menu" | "menu stable"; arrows?: boolean | "plain"; bar?: boolean }) {
+  const column = useScrollColumn<HTMLDivElement>(arrows === "plain")
   const own = column.ref
   // Kept the same between renders, so a caller's ref callback runs once per mount, not on every scroll.
   const both = useCallback((el: HTMLDivElement | null) => {
