@@ -90,8 +90,24 @@ Add 7 two-tone icons: terminal, code, brackets, umbrella, cloud-rain, cloud-snow
 
 Commit hashes are not included. Authors listed in `maintainers` in
 `.changeset/config.json` are not named; anyone else is thanked after the link:
-`([#62](…), thanks [@name](…))`. When a pull request has several authors, list them in
-the changeset with one `author: @name` line each, above the summary.
+`([#62](…), thanks [@name](…))`.
+
+The author is whoever opened the pull request. To thank someone else, such as the
+reporter who found the cause of a bug, or several people, name them in the changeset's
+front matter by their GitHub login, without the `@`:
+
+```md
+---
+"kubai-icons": patch
+_:
+  author: [first-login, second-login]
+---
+
+Fix icons freezing partway through their motion.
+```
+
+This list replaces the pull request's author, so include them too if they should be
+thanked. For one person, `author: first-login` is enough.
 
 ## The Swift package
 
