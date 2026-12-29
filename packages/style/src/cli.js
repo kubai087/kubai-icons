@@ -127,12 +127,18 @@ function installed(dir, pkg) {
 const HEAD = '// Kubai line icons in this project\'s shape. Made by `npx kubai-icons-style`; run it again to change them.\n// Free to use in any product, not to publish as an icon library: https://github.com/kubai087/kubai-icons/blob/master/licenses/LICENSE-ENGINE';
 const settingsOf = (text) => { const m = /^\/\/ kubai-icons: (\{.*\})$/m.exec(text); return m ? JSON.parse(m[1]) : null; };
 
-/** The files that hold the icons: { name: text }, names relative to the project's own file. */
-function write(framework, icons, settings, engine, ts) {
+/**
+ * The files that hold the icons: { name: text }, names relative to the project's own file. An icon the
+ * engine fails to draw in the shape is written round, and its name added to failed: the others still change.
+ */
+function write(framework, icons, settings, engine, ts, failed) {
   const top = `/* eslint-disable */\n${ts ? '// @ts-nocheck\n' : ''}${HEAD}\n// kubai-icons: ${JSON.stringify(settings)}\n`;
+  const shaped = (name) => {
+    try { return engine.shapeIcon(name, settings.shape); } catch { failed.push(name); return engine.shapeIcon(name, engine.shapeAt(0)); }
+  };
   const data = (name) => {
     const [fx, tone] = ICONS[name];
-    return `{ name: ${JSON.stringify(name)}, viewBox: "0 0 24 24", style: "line", tap: false,${tone ? ` tone: ${JSON.stringify(tone)},` : ''} markup: "", line: ${JSON.stringify({ w: {}, fx, ...engine.shapeIcon(name, settings.shape) })} }`;
+    return `{ name: ${JSON.stringify(name)}, viewBox: "0 0 24 24", style: "line", tap: false,${tone ? ` tone: ${JSON.stringify(tone)},` : ''} markup: "", line: ${JSON.stringify({ w: {}, fx, ...shaped(name) })} }`;
   };
   const files = {};
   if (framework === 'svelte') {
@@ -227,7 +233,7 @@ async function style(o, log) {
     }
     if (text !== f.text) changes.push({ file: f.file, text });
   }
-  const made = round ? {} : write(framework, icons, { framework, shape, engine: engine.ENGINE_VERSION, ...(single ? { single } : {}) }, engine, ts);
+  const failed = [], made = round ? {} : write(framework, icons, { framework, shape, engine: engine.ENGINE_VERSION, ...(single ? { single } : {}) }, engine, ts, failed);
   const written = Object.entries(made).map(([name, text]) => ({ file: svelte ? path.join(base, name) : main, text }));
   const kept = new Set(written.map((w) => w.file));
   const stale = madeAt ? files.filter((f) => inside(f) && !kept.has(f.file)).map((f) => f.file) : [];
@@ -239,9 +245,10 @@ async function style(o, log) {
   }
   const say = (n, what) => `${n} ${what}${n === 1 ? '' : 's'}`, would = o['dry-run'] ? 'Would draw' : 'Drew';
   if (round) log(`${o['dry-run'] ? 'Would put' : 'Put'} ${say(icons.length, 'line icon')} back to the round shape of ${pkg}.`);
-  else log(`${would} ${say(icons.length, 'line icon')} in ${path.relative(dir, svelte ? base : main)}: corners ${Math.round(shape.corner * 100)}, curves ${Math.round(shape.smooth * 100)}, spacing ${Math.round(shape.space * 100)}, ${shape.cap} ends (style engine ${engine.ENGINE_VERSION}).`);
+  else log(`${would} ${say(icons.length - failed.length, 'line icon')} in ${path.relative(dir, svelte ? base : main)}: corners ${Math.round(shape.corner * 100)}, curves ${Math.round(shape.smooth * 100)}, spacing ${Math.round(shape.space * 100)}, ${shape.cap} ends (style engine ${engine.ENGINE_VERSION}).`);
   if (changes.length) log(`${o['dry-run'] ? 'Would change' : 'Changed'} the imports in ${say(changes.length, 'file')}:\n${changes.map((c) => `  ${path.relative(dir, c.file)}`).join('\n')}`);
   if (!round && !had && !o['dry-run']) log('\nRun npx kubai-icons-style again after you import more line icons.');
+  if (failed.length) log(`\nThe style engine could not draw these icons in this shape, and they keep the round one:\n${failed.map((x) => `  ${pascal(x)}`).join('\n')}\nPlease report them: https://github.com/kubai087/kubai-icons/issues`);
   if (newer.length) log(`\nThese icons are newer than this version of the style engine, and keep the round shape:\n${newer.map((x) => `  ${x}`).join('\n')}\nRun ${LATEST} to draw them.`);
   warn();
 }

@@ -96,6 +96,21 @@ describe('line icon shapes', () => {
     expect(pointOf({ ...ROUND, corner: 0.4 })).toBe(null);
   });
 
+  it('holds a line end back evenly as the stroke grows', () => {
+    // the end of one line beside the part in front of it: followed over the strokes, it moves without jumping
+    const jump = (name, layer, at) => {
+      const xs = [];
+      for (let s = 2; s <= 3.001; s += 0.05) {
+        const d = [...drawShaped({ name, variant: 'outline', s: +s.toFixed(2), geo: 2.5, shape: SHARP }).matchAll(new RegExp(`<g data-l="${layer}"><path d="([^"]+)"`, 'g'))].at(-1)[1];
+        xs.push(+d.match(/-?[\d.]+/g).at(at));
+      }
+      return Math.max(...xs.slice(1).map((x, i) => Math.abs(x - xs[i])));
+    };
+    expect(jump('landmark-ai', 'base', -2)).toBeLessThan(0.25);
+    expect(jump('folder-output', 'folder', 0)).toBeLessThan(0.25);
+    expect(jump('server-crash', 'rack', 0)).toBeLessThan(0.25);
+  });
+
   it('closes the joins of sharp icons', () => {
     // a side of no length is left out, so the corner beside it keeps its point
     expect(dropEmpty('M2 17V17A10 10 0 0 1 22 17V17Z')).toBe('M2 17A10 10 0 0 1 22 17Z');

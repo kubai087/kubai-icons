@@ -230,6 +230,8 @@ const END_CLOSE = 0.4;
 // how deep a corner of a clear band may lie in a stroke behind, and the two corners of a band's flat end
 const NICK = 0.03;
 const bandCorners = ([x, y], [ux, uy], out, w) => [-1, 1].map((k) => [x + ux * out - uy * w * k, y + uy * out + ux * w * k]);
+// the steps an end is followed in, from its end point to its full reach
+const OUT = 16;
 function holdEnds(L, s, free, fill = false) {
   const h = s / 2, live = L.filter((l) => !l.ghost && l.d && !l.tf), clear = clearOf(s), near1 = space().near ?? 0, keep = Math.max(clear * END_CLOSE, CORNER * near1);
   // every subpath with its half width, the points its corners reach and, where its ends are free, their flat faces
@@ -253,10 +255,28 @@ function holdEnds(L, s, free, fill = false) {
         return o.had > 0.1 && o.had < 3 * h + clear;
       }).map(({ o, b }) => ({ o, b, least: Math.min(o.had, near1 && (q.l.part === 'badge' || row) ? clear * END_CLOSE : keep), tips: (o.tips ??= o.r ? miterTips([{ ...o.l, d: o.l.d.split(/(?=M)/).filter((d) => d.trim())[o.i] }], s) : []) }));
       if (!near.length) return;
-      const short = (k) => { const F = face(q, e, k); return Math.max(...near.map(({ o, b, least, tips }) => least - Math.min(...F.map((p) => Math.min(distance(p, [o.P]) - o.r, ...tips.map((t) => Math.hypot(t[0] - p[0], t[1] - p[1])), ...faces[b].map((G) => distance(p, [G]))))))); };
-      if (short(1) < 0.1) return;
-      let lo = 0, hi = 1;
-      for (let pass = 0; pass < 8; pass++) { const k = (lo + hi) / 2; if (short(k) <= 0) lo = k; else hi = k; }
+      // the space each of them has to the flat face at k, and its points to that face
+      const spaces = (k) => { const F = face(q, e, k); return near.map(({ o, b }) => Math.min(...F.map((p) => Math.min(distance(p, [o.P]) - o.r, ...faces[b].map((G) => distance(p, [G])))))); };
+      const points = (k) => { const F = face(q, e, k); return near.map(({ tips }) => Math.min(...F.flatMap((p) => tips.map((t) => Math.hypot(t[0] - p[0], t[1] - p[1]))))); };
+      const full = spaces(1), fullPoints = points(1);
+      // A face that has gone past a point is clear of it again, with that point against the side of the line:
+      // what it came closest to on the way counts too. (Not for a line cut out of a filled shape, which runs
+      // along that shape's own corners, nor for one shorter than its stroke is wide, a sun's ray: it would be
+      // left a stub.)
+      const first = points(0), way = [first], close = clear * END_CLOSE;
+      const long = !(fill && q.l.on) && q.P.reduce((sum, p, i) => sum + (i ? Math.hypot(p[0] - q.P[i - 1][0], p[1] - q.P[i - 1][1]) : 0), 0) > s;
+      if (long && near.some(({ tips }) => tips.length)) for (let i = 1; i <= OUT; i++) way.push(points(i / OUT).map((v, o) => Math.min(v, way[i - 1][o])));
+      const passed = near.map((_, o) => way.length > 1 && way[OUT][o] < Math.min(close, first[o] - 0.1));
+      if (!near.some(({ least }, o) => least - Math.min(full[o], fullPoints[o]) >= 0.1 || passed[o])) return;
+      // The farthest it reaches with each at its space. Where that is less at the end point already, going
+      // back gives nothing more, and the end has only to leave it as it is.
+      const keeps = spaces(0).map((v, o) => Math.min(near[o].least - 1e-6, v - 1e-3, first[o] - 1e-3));
+      const fits = (k, i) => { const tip = points(k); return tip.every((v, o) => v >= keeps[o] && (!passed[o] || Math.min(v, way[i][o]) >= Math.min(close, keeps[o]))) && spaces(k).every((v, o) => v >= keeps[o]); };
+      let i = OUT;
+      while (i > 0 && !fits(i / OUT, i)) i--;
+      if (i === OUT) return;
+      let lo = i / OUT, hi = (i + 1) / OUT;
+      for (let pass = 0; pass < 4; pass++) { const k = (lo + hi) / 2; if (fits(k, i)) lo = k; else hi = k; }
       q.free[e] = { k: +lo.toFixed(3) };
     });
   });

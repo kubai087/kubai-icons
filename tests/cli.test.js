@@ -1,5 +1,5 @@
 // npx kubai-icons-style: the icons it writes, and what it does to a project's files.
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -39,6 +39,19 @@ describe('icons kept in a shape', () => {
       }
     }
     expect(off).toEqual([]);
+  }, 120000);
+
+  // near a kept stroke an end of these is held back all the way to its end point, so the drawing has a
+  // point less on one side of it, and no pair of strokes across it is drawn alike
+  it('are learnt on one side of a stroke where a line end stops short', () => {
+    for (const name of ['cloud-sun-rain', 'cloud-upload', 'folder-output', 'server-crash', 'landmark-ai', 'audio-lines-ai', 'briefcase-ai']) for (const v of [100, 91]) {
+      const shape = shapeAt(v), icon = shapeIcon(name, shape);
+      for (const variant of VARIANTS) for (const s of Object.keys(icon.t[variant]).map(Number)) {
+        const [a, b] = [shapedMarkup(icon, { s, variant }), drawShaped({ name, variant, s, shape })].map((m) => m.match(/-?\d+(\.\d+)?/g).map(Number));
+        expect(a.length, `${name} ${v} ${variant} ${s}`).toBe(b.length);
+        expect(Math.max(...a.map((x, i) => Math.abs(x - b[i]))), `${name} ${v} ${variant} ${s}`).toBeLessThan(0.05);
+      }
+    }
   }, 120000);
 
   it('go by the names of the components', async () => {
@@ -164,6 +177,19 @@ describe('npx kubai-icons-style', () => {
     const node = project(files('{ "compilerOptions": { "module": "nodenext" } }'));
     await style(node, '50');
     expect(node.read('src/App.tsx')).toContain('"./kubai-line.js"');
+  });
+
+  it('keeps an icon round that the engine fails to draw, names it, and draws the others', async () => {
+    const engine = await import('../packages/style/dist/engine.js');
+    vi.doMock('../packages/style/dist/engine.js', () => ({ ...engine, shapeIcon: (name, shape) => { if (name === 'lock' && shape.corner < 1) throw new Error('lock is not drawn alike at any two strokes'); return engine.shapeIcon(name, shape); } }));
+    try {
+      const p = project({ 'src/App.jsx': `import { Folder, Lock } from "kubai-icons-react/line";\n` });
+      expect(await style(p, 'sharp')).toMatch(/Drew 1 line icon in src\/kubai-line\.js[\s\S]*keep the round one:\n  Lock\n/);
+      expect(p.read('src/App.jsx')).toBe(`import { Folder, Lock } from "./kubai-line.js";\n`);
+      const text = p.read('src/kubai-line.js');
+      expect(text).toContain(JSON.stringify(shapeIcon('lock', shapeAt(0))).slice(1, -1));
+      expect(text).toContain(JSON.stringify(shapeIcon('folder', shapeAt(100))).slice(1, -1));
+    } finally { vi.doUnmock('../packages/style/dist/engine.js'); }
   });
 
   it('says what it cannot do, and then changes nothing', async () => {
