@@ -1,5 +1,16 @@
 # kubai-icons-react-native
 
+## 0.39.0
+
+### Minor Changes
+
+- React Native line icons can be drawn from round to sharp: `npx kubai-icons-style` now redraws the icons a project imports from `kubai-icons-react-native/line`. ([#411](https://github.com/kubai087/kubai-icons/pull/411))
+
+### Patch Changes
+
+- Updated dependencies:
+  - kubai-icons@0.39.0
+
 ## 0.38.0
 
 ### Minor Changes
