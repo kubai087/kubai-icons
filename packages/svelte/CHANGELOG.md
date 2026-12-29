@@ -1,5 +1,12 @@
 # kubai-icons-svelte
 
+## 0.36.1
+
+### Patch Changes
+
+- Updated dependencies:
+  - kubai-icons@0.36.1
+
 ## 0.36.0
 
 ### Minor Changes
