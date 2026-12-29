@@ -1,6 +1,6 @@
 {
   "name": "kubai-icons-react-native",
-  "version": "0.36.1",
+  "version": "0.37.0",
   "description": "Kubai Icons for React Native and Expo: two-tone and line icons drawn with react-native-svg, animated on touch.",
   "license": "MIT",
   "type": "module",
@@ -19,7 +19,7 @@
   "files": ["dist", "LICENSE", "README.md", "THIRD-PARTY-NOTICES.txt"],
   "peerDependencies": { "react": ">=18", "react-native": ">=0.79", "react-native-svg": ">=15" },
   "peerDependenciesMeta": { "react-native": { "optional": true }, "react-native-svg": { "optional": true } },
-  "dependencies": { "kubai-icons": "0.36.1" },
+  "dependencies": { "kubai-icons": "0.37.0" },
   "keywords": ["icons", "react-native", "expo", "svg", "animated-icons", "kubai"],
   "homepage": "https://icons.kubai.design/",
   "repository": { "type": "git", "url": "git+https://github.com/kubai087/kubai-icons.git", "directory": "packages/react-native" },

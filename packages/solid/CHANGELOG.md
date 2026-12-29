@@ -1,5 +1,20 @@
 # kubai-icons-solid
 
+## 0.37.0
+
+### Minor Changes
+
+- Add `kubai-icons-react-native`, a package for React Native and Expo with the two-tone and line icons and their motion, drawn with `react-native-svg`. ([#397](https://github.com/kubai087/kubai-icons/pull/397))
+
+### Patch Changes
+
+- End a repeating line motion, such as `wifi`, after the cycle it is let go in. On a slow page it could miss the end and play whole cycles more. ([#397](https://github.com/kubai087/kubai-icons/pull/397))
+- Fix a faint light seam between the slash and the object in the 53 line icons with a slash, such as `bell-off`. It showed most in the `fill` variant. The gap on the other side of the slash keeps its width. ([#398](https://github.com/kubai087/kubai-icons/pull/398))
+  
+  In the line and two-tone styles both ends of the slash now come clear out of the object. `headphones-off` has slightly shorter ear cups for it, and `flask-off` loses a stray scrap in the `fill` variant.
+- Updated dependencies:
+  - kubai-icons@0.37.0
+
 ## 0.36.1
 
 ### Patch Changes
