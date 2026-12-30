@@ -227,9 +227,19 @@ function coverCorners(corners, lines, h, limit, apart, fill, out) {
  * beside them gives way.
  */
 const END_CLOSE = 0.4;
+// the share of it an end keeps to the sides of a sharp point, which run on past the end: less than to the point itself
+const SIDE_CLOSE = 0.3;
 // how deep a corner of a clear band may lie in a stroke behind, and the two corners of a band's flat end
 const NICK = 0.03;
 const bandCorners = ([x, y], [ux, uy], out, w) => [-1, 1].map((k) => [x + ux * out - uy * w * k, y + uy * out + ux * w * k]);
+// the two sides of a sharp point t, from where they leave the round of radius r about its corner c
+const tipSides = (t, c, r) => {
+  const dx = c[0] - t[0], dy = c[1] - t[1], m = Math.hypot(dx, dy);
+  if (m <= r + 1e-3) return null;
+  const sin = r / m, cos = Math.sqrt(1 - sin * sin);
+  const [a, b] = [-1, 1].map((k) => [t[0] + cos * (dx * cos - k * dy * sin), t[1] + cos * (dy * cos + k * dx * sin)]);
+  return [a, t, b];
+};
 // the steps an end is followed in, from its end point to its full reach
 const OUT = 16;
 function holdEnds(L, s, free, fill = false) {
@@ -253,11 +263,12 @@ function holdEnds(L, s, free, fill = false) {
         if (b === a || (o.l !== q.l && (front.gap || front.occ || front.cut || front.cutD))) return false;
         o.had = distance(q.ends[e], [o.P]) - h - o.r;
         return o.had > 0.1 && o.had < 3 * h + clear;
-      }).map(({ o, b }) => ({ o, b, least: Math.min(o.had, near1 && (q.l.part === 'badge' || row) ? clear * END_CLOSE : keep), tips: (o.tips ??= o.r ? miterTips([{ ...o.l, d: o.l.d.split(/(?=M)/).filter((d) => d.trim())[o.i] }], s) : []) }));
+      }).map(({ o, b }) => ({ o, b, least: Math.min(o.had, near1 && (q.l.part === 'badge' || row) ? clear * END_CLOSE : keep), tips: (o.tips ??= o.r ? miterTips([{ ...o.l, d: o.l.d.split(/(?=M)/).filter((d) => d.trim())[o.i] }], s) : []), sides: (o.sides ??= o.tips.map((t) => tipSides(t, nearestOn(t, o.P), o.r)).filter(Boolean)) }));
       if (!near.length) return;
-      // the space each of them has to the flat face at k, and its points to that face
+      // the space each of them has to the flat face at k, its points to that face, and the sides of those points
       const spaces = (k) => { const F = face(q, e, k); return near.map(({ o, b }) => Math.min(...F.map((p) => Math.min(distance(p, [o.P]) - o.r, ...faces[b].map((G) => distance(p, [G])))))); };
       const points = (k) => { const F = face(q, e, k); return near.map(({ tips }) => Math.min(...F.flatMap((p) => tips.map((t) => Math.hypot(t[0] - p[0], t[1] - p[1]))))); };
+      const beside = (k) => { const F = face(q, e, k); return near.map(({ sides }) => Math.min(...F.flatMap((p) => sides.map((G) => distance(p, [G]))))); };
       const full = spaces(1), fullPoints = points(1);
       // A face that has gone past a point is clear of it again, with that point against the side of the line:
       // what it came closest to on the way counts too. (Not for a line cut out of a filled shape, which runs
@@ -270,8 +281,9 @@ function holdEnds(L, s, free, fill = false) {
       if (!near.some(({ least }, o) => least - Math.min(full[o], fullPoints[o]) >= 0.1 || passed[o])) return;
       // The farthest it reaches with each at its space. Where that is less at the end point already, going
       // back gives nothing more, and the end has only to leave it as it is.
+      const off = beside(0).map((v) => Math.min(v - 1e-3, clear * SIDE_CLOSE));
       const keeps = spaces(0).map((v, o) => Math.min(near[o].least - 1e-6, v - 1e-3, first[o] - 1e-3));
-      const fits = (k, i) => { const tip = points(k); return tip.every((v, o) => v >= keeps[o] && (!passed[o] || Math.min(v, way[i][o]) >= Math.min(close, keeps[o]))) && spaces(k).every((v, o) => v >= keeps[o]); };
+      const fits = (k, i) => { const tip = points(k); return tip.every((v, o) => v >= keeps[o] && (!passed[o] || Math.min(v, way[i][o]) >= Math.min(close, keeps[o]))) && spaces(k).every((v, o) => v >= keeps[o]) && beside(k).every((v, o) => v >= off[o]); };
       let i = OUT;
       while (i > 0 && !fits(i / OUT, i)) i--;
       if (i === OUT) return;
