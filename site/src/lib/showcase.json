@@ -439,6 +439,37 @@
     }
   },
   {
+    "slug": "lovern",
+    "name": "Lovern",
+    "logo": "lovern.webp",
+    "mark": "lovern.svg",
+    "site": "https://lovern.muhraufan.com/",
+    "category": "commercial",
+    "featured": true,
+    "badge": "macOS",
+    "via": "kubai-icons-swift",
+    "style": "line",
+    "iconCount": 26,
+    "icons": [
+      "inbox",
+      "folder",
+      "quote",
+      "lightbulb",
+      "pencil",
+      "eye",
+      "search",
+      "filter",
+      "plug",
+      "bot",
+      "moon",
+      "play"
+    ],
+    "summary": {
+      "en": "Mac app for saving good design and writing down why you like it, with Kubai line icons across its interface.",
+      "zh": "收藏好设计并写下喜欢理由的 Mac 应用，界面使用 Kubai 线性图标。"
+    }
+  },
+  {
     "slug": "devot",
     "name": "Devot",
     "logo": "devot.svg",
