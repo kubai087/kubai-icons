@@ -815,6 +815,35 @@
     }
   },
   {
+    "slug": "livedoki",
+    "name": "LiveDoki",
+    "site": "https://github.com/Lonely0710/live-doki-app",
+    "category": "opensource",
+    "featured": false,
+    "badge": "MyGo",
+    "via": "kubai-icons/packages/mygo",
+    "style": "line",
+    "iconCount": 28,
+    "icons": [
+      "ticket",
+      "megaphone",
+      "map-pinned",
+      "sync",
+      "history",
+      "sliders",
+      "flask",
+      "disc",
+      "radio-tower",
+      "rss",
+      "command",
+      "file-text"
+    ],
+    "summary": {
+      "en": "Native macOS and Windows calendar for concerts in Japan, with ticket lottery deadlines and results, using Kubai line icons.",
+      "zh": "原生 macOS 和 Windows 日历，记录日本演唱会的场次、抽票截止和结果，界面使用 Kubai 线性图标。"
+    }
+  },
+  {
     "slug": "inferyard",
     "name": "InferYard",
     "logo": "inferyard.svg",
