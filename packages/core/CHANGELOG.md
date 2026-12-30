@@ -1,5 +1,15 @@
 # kubai-icons
 
+## 0.40.0
+
+### Minor Changes
+
+- Add two line icons, `rotate-to-landscape` and `rotate-to-portrait`: a phone, the outline of where it will lie, and the way it turns. On hover the phone turns a quarter about a fixed point, rests and turns back. Submitted by @AprDeci. ([#424](https://github.com/kubai087/kubai-icons/pull/424))
+
+### Patch Changes
+
+- Move the badges of the line folders down to the folder's own corner, clear of the line inside it: `folder-plus`, `folder-minus`, `folder-check`, `folder-x`, `folder-search`, `folder-lock`, `folder-up`, `folder-down`, `folder-symlink`, `folder-input` and `folder-output`. The position comes from an icon submitted by @AprDeci. ([#424](https://github.com/kubai087/kubai-icons/pull/424))
+
 ## 0.39.1
 
 ### Patch Changes

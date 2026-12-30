@@ -1679,5 +1679,9 @@
     "steering-wheel-2",
     "ungroup-shapes",
     "workflow-steps"
+  ],
+  "0.40.0": [
+    "rotate-to-landscape",
+    "rotate-to-portrait"
   ]
 }
