@@ -928,6 +928,8 @@ export const CATALOG = [
   {name: "smartphone-nfc", zh: "手机感应", category: "devices", sf: ""},
   {name: "phone-vibrate", zh: "振动", category: "devices", sf: "iphone.radiowaves.left.and.right"},
   {name: "tablet-smartphone", zh: "多设备", category: "devices", sf: "ipad.and.iphone"},
+  {name: "rotate-to-landscape", zh: "旋转至横屏", category: "devices", sf: "rectangle.landscape.rotate"},
+  {name: "rotate-to-portrait", zh: "旋转至竖屏", category: "devices", sf: "rectangle.portrait.rotate"},
   {name: "projector", zh: "投影仪", category: "devices", sf: "videoprojector"},
   {name: "projector-screen", zh: "投影幕布", category: "devices", sf: ""},
   {name: "joystick", zh: "摇杆", category: "games", sf: ""},

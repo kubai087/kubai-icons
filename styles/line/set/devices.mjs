@@ -825,6 +825,18 @@ const icons = {
     },
     fx: [{ t: 'shake', on: ['phone', 'island'], x: 0.7, ms: 520 }, { t: 'keys', on: ['v1', 'v2'], a: [0.2, 1, 0.2, 1], ms: 520 }]
   },
+  'rotate-to-landscape': {
+    label: '旋转至横屏', key: 'live', swap: 'rotate-to-portrait',
+    plan: '主体：竖放的手机；辅助：右侧露出一端的横放轮廓，和右上角顺时针的弯箭头',
+    weights: { [P]: 0.55, [S]: 0.45 },
+    ...turnPhone(true)
+  },
+  'rotate-to-portrait': {
+    label: '旋转至竖屏', key: 'live', swap: 'rotate-to-landscape',
+    plan: '旋转至横屏沿对角线的镜像：主体：横放的手机；辅助：上方露出一端的竖放轮廓，和右上角逆时针的弯箭头',
+    weights: { [P]: 0.55, [S]: 0.45 },
+    ...turnPhone(false)
+  },
   'tablet-smartphone': {
     label: '多设备', key: 'live',
     plan: '主体：后面的平板（被挡住右下角）；辅助：前面的手机（右下，切开平板）；细节：手机的听筒条（很短，粗字重下收成一个点）。平板的听筒条会被手机的间隙切到，不画',
@@ -1511,6 +1523,41 @@ Object.assign(icons, {
     allow: { keyline: '防丢器挂在钥匙圈下，圆本身比方框窄' }
   }
 });
+
+// A phone turned from one way up to the other (rotate-to-landscape, rotate-to-portrait): the phone
+// as it is held now, beside it the end of the phone as it will lie, and a bent arrow the way it
+// turns. The second icon is the first one mirrored over the rising diagonal.
+function turnPhone(toLandscape) {
+  const flip = ([x, y, ...c]) => (toLandscape ? [x, y, ...c] : [24 - y, 24 - x, ...c]);
+  // the closed shape of the outline beside the phone, for the fill and the tint
+  const block = (g, box) => { const x = 13 + g.g; return toLandscape ? box(x, 11, 22 - x, 12, [1, 3.5, 3.5, 1]) : box(1, 2, 12, 22 - x, [3.5, 3.5, 1, 1]); };
+  const deg = toLandscape ? 90 : -90, AXIS = [7.5, 16.5], BACK = 860;
+  return {
+    draw(g) {
+      const { h } = g, x0 = 13 + g.g + h, x1 = 22 - h, x = 21 - h, c = g.arcOf(3.5 - h);
+      return [
+        line(g.bent([[x0, 11 + h], [x1, 11 + h, c], [x1, 23 - h, c], [x0, 23 - h]].map(flip)), { n: 'after', role: S, only: 'outline' }),
+        shell(block(g, g.box), { n: 'after', role: S, only: 'fill' }),
+        line(g.bent([[x0, 1 + h], [x, 1 + h, g.arcOf(4 - h)], [x, 8]].map(flip)) + g.pl([[x - 2, 6], [x, 8], [x + 2, 6]].map(flip)), { n: 'arrow', role: S }),
+        shell(toLandscape ? g.box(2, 3, 11, 20, 4) : g.box(1, 11, 20, 11, 4), { n: 'phone', role: P })
+      ];
+    },
+    area: (g) => [{ n: 'after', d: block(g, g.area) }],
+    light: ['after', 'arrow'],
+    allow: { keyline: '手机的外缘比参考线收进 1，给右上角的箭头留出位置' },
+    // the phone turns a quarter about one fixed point, into the place the outline beside it marks,
+    // rests there and turns back: two springs added together, there and back again. The outline
+    // makes way for it; the arrow draws back into its corner, clear of the phone's, and keeps its
+    // direction, since it still says which way this icon turns things. The turned state itself is
+    // the other icon (swap).
+    fx: [
+      { t: 'from', on: ['phone'], o: AXIS, r: -deg, hz: 1.7, z: 0.68 },
+      { t: 'from', on: ['phone'], o: AXIS, r: deg, delay: BACK, hz: 1.7, z: 0.68 },
+      { t: 'keys', on: ['after'], o: flip([18.4, 17]), s: Array(8).fill(0.6), a: Array(8).fill(0), ms: BACK + 200 },
+      { t: 'keys', on: ['arrow'], o: [23, 1], s: Array(9).fill(0.76), ms: BACK + 220 }
+    ]
+  };
+}
 
 export default {
   ...icons,

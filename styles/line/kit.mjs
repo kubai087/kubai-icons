@@ -1996,12 +1996,12 @@ const MARKS = {
   check: (g, x, y) => line(g.pl([[x - MARK + g.h, y + 0.15], [x - 1.05, y + 2.6 - g.h / 2], [x + MARK - g.h, y - 2.4 + g.h / 2]])),
   x: (g, x, y) => { const k = MARK * 0.78 - g.h * 0.7; return line(`${g.seg(x - k, y - k, x + k, y + k)}${g.seg(x + k, y - k, x - k, y + k)}`); }
 };
-/** The icon with a mark (plus, minus, check, x) in the bottom-right corner, in a round notch. */
+/** The icon with a mark (plus, minus, check, x) in the bottom-right corner, in a round notch: the corner of its key shape, or icon.corner [x, y] for an object that reaches past that. */
 export function badge(icon, mark, { label, drop = [] } = {}) {
   return {
     ...icon, label: label ?? icon.label, base: icon.name, kind: 'badge', weights: null,
     draw(g, ctx) {
-      const [, , x1, y1] = keyBox(icon.key);
+      const [x1, y1] = icon.corner ?? keyBox(icon.key).slice(2);
       const x = x1 - MARK, y = y1 - MARK;
       const b = MARKS[mark](g, x, y);
       const own = icon.draw(g, ctx).filter((l) => !drop.includes(l.n));

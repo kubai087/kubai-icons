@@ -1,4 +1,4 @@
-# 1663 个图标清单
+# 1665 个图标清单
 
 语义取自 Kubai Icons 已有的图标（名称、中文名、分类），以及 Lucide、Hugeicons 和 SF Symbols 中常用的功能图标，并对照 SF Symbols 中含义相同的符号（只作理解语义的参考，不照搬外形）。✓ 表示已经画好。
 
@@ -12,7 +12,7 @@
 | 沟通 | 90 | 90 |
 | 人物 | 54 | 54 |
 | 安全 | 54 | 54 |
-| 设备 | 74 | 74 |
+| 设备 | 76 | 76 |
 | 电源与连接 | 38 | 38 |
 | 游戏与玩具 | 8 | 8 |
 | 音乐与音频 | 33 | 33 |
@@ -37,7 +37,7 @@
 | 运动 | 22 | 22 |
 | 形状 | 28 | 28 |
 | 服饰与美妆 | 9 | 9 |
-| **合计** | **1663** | **1663** |
+| **合计** | **1665** | **1665** |
 
 ## 界面（130）
 
@@ -794,7 +794,7 @@
 | fingerprint-ai | 智能指纹 | — | ✓ |
 | lock-ai | 智能加密 | — | ✓ |
 
-## 设备（74）
+## 设备（76）
 
 | 名称 | 中文 | SF Symbols | 已画 |
 | --- | --- | --- | --- |
@@ -823,6 +823,8 @@
 | smartphone-nfc | 手机感应 | — | ✓ |
 | phone-vibrate | 振动 | `iphone.radiowaves.left.and.right` | ✓ |
 | tablet-smartphone | 多设备 | `ipad.and.iphone` | ✓ |
+| rotate-to-landscape | 旋转至横屏 | `rectangle.landscape.rotate` | ✓ |
+| rotate-to-portrait | 旋转至竖屏 | `rectangle.portrait.rotate` | ✓ |
 | projector | 投影仪 | `videoprojector` | ✓ |
 | projector-screen | 投影幕布 | — | ✓ |
 | remote | 遥控器 | `appletvremote.gen4` | ✓ |

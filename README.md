@@ -148,7 +148,7 @@ The skill uses the two-tone style for requests that mention "solid", "filled", "
   </picture>
 </p>
 
-The skill uses the line style for requests that mention "line", "outline" or "stroke" icons, icons in the manner of SF Symbols, or a stroke width that matches the text. The style has 1,663 icons. The image shows sixteen of them in the four variants, from top to bottom: line, line two-tone, solid and solid tint.
+The skill uses the line style for requests that mention "line", "outline" or "stroke" icons, icons in the manner of SF Symbols, or a stroke width that matches the text. The style has 1,665 icons. The image shows sixteen of them in the four variants, from top to bottom: line, line two-tone, solid and solid tint.
 
 <p align="center">
   <img src="assets/skill.webp" alt="Six icons on hover: an alarm clock rings, a notebook opens, a scan line sweeps a QR code, a door opens to an exit arrow, a calculator key presses, a compass needle settles north" />
@@ -307,7 +307,7 @@ The self-check measures what the rules can measure: whether each icon fills its 
 
 <br />
 
-Everything for this style is in [`styles/line/`](styles/line): the rules, the geometry kit, the style engine (`styles.mjs`), 1,663 examples with their hover motion, the four variants, a self-check and an export script. Names are in English. [`CATALOG.md`](styles/line/CATALOG.md) lists the icons with the Kubai Icons and SF Symbols names they match, and [`CHANGELOG.md`](styles/line/CHANGELOG.md) records each change and the problem behind it.
+Everything for this style is in [`styles/line/`](styles/line): the rules, the geometry kit, the style engine (`styles.mjs`), 1,665 examples with their hover motion, the four variants, a self-check and an export script. Names are in English. [`CATALOG.md`](styles/line/CATALOG.md) lists the icons with the Kubai Icons and SF Symbols names they match, and [`CHANGELOG.md`](styles/line/CHANGELOG.md) records each change and the problem behind it.
 
 It is also a skill of its own, `kubai-line`. To install this style alone, download `kubai-line-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.11.2) and unzip it into your skills folder:
 
