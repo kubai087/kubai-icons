@@ -114,7 +114,7 @@ const lineIcons = lineDefs.map((d) => {
   if (!categories.some((c) => c.id === d.category)) throw new Error(`icons-line/${d.name}.json: unknown category "${d.category}"`);
   const { name, w, fx, enter, tone } = d;  // base and badge go to the site's metadata only
   const badge = d.base ? { base: d.base, badge: d.badge } : {};
-  return { def: { name, w, fx, ...(enter ? { enter } : {}), ...(tone ? { tone } : {}) }, meta: { name, category: d.category, tags: (d.tags || []).filter((t) => !HAN.test(t)), ...badge, ...(layeredNames.has(name) ? {} : { only: true }) } };
+  return { def: { name, w, fx, ...(enter ? { enter } : {}), ...(tone ? { tone } : {}) }, meta: { name, category: d.category, tags: (d.tags || []).filter((t) => !HAN.test(t)), ...badge, ...(d.by ? { by: d.by } : {}), ...(layeredNames.has(name) ? {} : { only: true }) } };
 });
 const lineMeta = lineIcons.map((x) => x.meta);
 const lineModule = (x, kit) => `import{line as i}from'${kit}';export default/*@__PURE__*/i(${JSON.stringify(x.def.name)},${JSON.stringify(x.def)});\n`;

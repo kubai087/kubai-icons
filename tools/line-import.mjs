@@ -97,6 +97,7 @@ for (const name of names) {
   const tags = twin?.tags ?? [entry?.sf].filter(Boolean);
   const def = {
     name, zh: icon.label, key: icon.key, category, tags,
+    ...(icon.by ? { by: icon.by } : {}),
     fx: icon.fx ?? null,
     ...(icon.enter ? { enter: icon.enter } : {}),
     ...(toneOf(name, icon) ? { tone: toneOf(name, icon) } : {}),

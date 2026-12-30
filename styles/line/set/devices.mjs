@@ -826,13 +826,13 @@ const icons = {
     fx: [{ t: 'shake', on: ['phone', 'island'], x: 0.7, ms: 520 }, { t: 'keys', on: ['v1', 'v2'], a: [0.2, 1, 0.2, 1], ms: 520 }]
   },
   'rotate-to-landscape': {
-    label: '旋转至横屏', key: 'live', swap: 'rotate-to-portrait',
+    label: '旋转至横屏', key: 'live', by: 'AprDeci', swap: 'rotate-to-portrait',
     plan: '主体：竖放的手机；辅助：右侧露出一端的横放轮廓，和右上角顺时针的弯箭头',
     weights: { [P]: 0.55, [S]: 0.45 },
     ...turnPhone(true)
   },
   'rotate-to-portrait': {
-    label: '旋转至竖屏', key: 'live', swap: 'rotate-to-landscape',
+    label: '旋转至竖屏', key: 'live', by: 'AprDeci', swap: 'rotate-to-landscape',
     plan: '旋转至横屏沿对角线的镜像：主体：横放的手机；辅助：上方露出一端的竖放轮廓，和右上角逆时针的弯箭头',
     weights: { [P]: 0.55, [S]: 0.45 },
     ...turnPhone(false)

@@ -9,4 +9,4 @@
 "kubai-icons-style": patch
 ---
 
-Move the badges of the line folders down to the folder's own corner, clear of the line inside it: `folder-plus`, `folder-minus`, `folder-check`, `folder-x`, `folder-search`, `folder-lock`, `folder-up`, `folder-down`, `folder-symlink`, `folder-input` and `folder-output`.
+Move the badges of the line folders down to the folder's own corner, clear of the line inside it: `folder-plus`, `folder-minus`, `folder-check`, `folder-x`, `folder-search`, `folder-lock`, `folder-up`, `folder-down`, `folder-symlink`, `folder-input` and `folder-output`. The position comes from an icon submitted by @AprDeci.
