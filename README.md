@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>An agent skill that draws animated icons in one consistent style.</strong><br />
-  It comes with more than 5,600 open-source icons for React, Vue, Svelte, Solid, SwiftUI, Flutter, Go, Rust and plain JavaScript.
+  It comes with more than 6,000 open-source icons for React, Vue, Svelte, Solid, SwiftUI, Flutter, Go, Rust and plain JavaScript.
 </p>
 
 <p align="center">
@@ -58,7 +58,7 @@
 | Part | What you get |
 | --- | --- |
 | **Agent skill** | The rules, engine and self-check behind every icon in the library. With the skill installed, Claude Code, Codex or another coding agent can draw the icons a product needs in the same style. |
-| **Icon library** | More than 5,600 icons in three styles, covering over 1,550 objects, with badged and slashed "off" versions. Available for React, Vue, Svelte, Solid, SwiftUI, Flutter, Go (MyGo and NSGo), Rust, plain JavaScript, web components and static SVG. MIT licensed. |
+| **Icon library** | More than 6,000 icons in three styles, covering over 1,550 objects, with badged and slashed "off" versions. Available for React, Vue, Svelte, Solid, SwiftUI, Flutter, Go (MyGo and NSGo), Rust, plain JavaScript, web components and static SVG. MIT licensed. |
 | **Website** | [icons.kubai.design](https://icons.kubai.design/), in 16 languages. Icons can be searched by name, shape or meaning, recolored and reshaped, copied as code or as a prompt for an agent, downloaded as SVG or PNG, and saved as a collection in a ZIP file. |
 
 ## Install the skill
@@ -138,7 +138,7 @@ The skill draws in any of three styles and asks which one to use when the reques
   </picture>
 </p>
 
-The skill uses the two-tone style for requests that mention "solid", "filled", "two-tone" or "duotone" icons, or small icons for an app's interface. The style has 822 icons, of which the image shows a selection.
+The skill uses the two-tone style for requests that mention "solid", "filled", "two-tone" or "duotone" icons, or small icons for an app's interface. The style has 934 icons, of which the image shows a selection.
 
 <p align="center">
   <picture>
@@ -148,7 +148,7 @@ The skill uses the two-tone style for requests that mention "solid", "filled", "
   </picture>
 </p>
 
-The skill uses the line style for requests that mention "line", "outline" or "stroke" icons, icons in the manner of SF Symbols, or a stroke width that matches the text. The style has 1,665 icons. The image shows sixteen of them in the four variants, from top to bottom: line, line two-tone, solid and solid tint.
+The skill uses the line style for requests that mention "line", "outline" or "stroke" icons, icons in the manner of SF Symbols, or a stroke width that matches the text. The style has 1,770 icons. The image shows sixteen of them in the four variants, from top to bottom: line, line two-tone, solid and solid tint.
 
 <p align="center">
   <img src="assets/skill.webp" alt="Six icons on hover: an alarm clock rings, a notebook opens, a scan line sweeps a QR code, a door opens to an exit arrow, a calculator key presses, a compass needle settles north" />
@@ -282,7 +282,7 @@ node scripts/export.mjs --only 文件夹,日历 --palette 薄荷 --out icons/
 
 <br />
 
-Everything for this style is in [`styles/duotone/`](styles/duotone): the rules, the geometry kit, 822 examples with their hover motion (48 of them variants with a badge: plus, minus, check, x, sparkle or an off slash), a self-check and an export script. Names are in English. [`CHANGELOG.md`](styles/duotone/CHANGELOG.md) records each change and the problem behind it.
+Everything for this style is in [`styles/duotone/`](styles/duotone): the rules, the geometry kit, 934 examples with their hover motion (48 of them variants with a badge: plus, minus, check, x, sparkle or an off slash), a self-check and an export script. Names are in English. [`CHANGELOG.md`](styles/duotone/CHANGELOG.md) records each change and the problem behind it.
 
 It is also a skill of its own, `kubai-duotone`. To install this style alone, download `kubai-duotone-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.12.0) and unzip it into your skills folder:
 
@@ -307,7 +307,7 @@ The self-check measures what the rules can measure: whether each icon fills its 
 
 <br />
 
-Everything for this style is in [`styles/line/`](styles/line): the rules, the geometry kit, the style engine (`styles.mjs`), 1,665 examples with their hover motion, the four variants, a self-check and an export script. Names are in English. [`CATALOG.md`](styles/line/CATALOG.md) lists the icons with the Kubai Icons and SF Symbols names they match, and [`CHANGELOG.md`](styles/line/CHANGELOG.md) records each change and the problem behind it.
+Everything for this style is in [`styles/line/`](styles/line): the rules, the geometry kit, the style engine (`styles.mjs`), 1,770 examples with their hover motion, the four variants, a self-check and an export script. Names are in English. [`CATALOG.md`](styles/line/CATALOG.md) lists the icons with the Kubai Icons and SF Symbols names they match, and [`CHANGELOG.md`](styles/line/CHANGELOG.md) records each change and the problem behind it.
 
 It is also a skill of its own, `kubai-line`. To install this style alone, download `kubai-line-v*.zip` from the [skill release](https://github.com/kubai087/kubai-icons/releases/tag/v3.12.0) and unzip it into your skills folder:
 

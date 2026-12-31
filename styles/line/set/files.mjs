@@ -455,7 +455,7 @@ const set = {
 // is shorter there, so two lines still fit under it a stroke apart.
 const clipBottom = (g) => 7 - 2 * Math.max(0, g.s - 2);
 // dx moves the board across (clipboard-copy leaves room for its arrow on the right).
-function board(g, ctx, dx = 0) {
+export function board(g, ctx, dx = 0) {
   const { h } = g, x0 = 3 + dx + h, x1 = 21 + dx - h, y0 = 3 + h, yb = 23 - h, c = 4.25 - h, cl = 8 + dx + h, cr = 16 + dx - h;
   const fill = ctx?.variant === 'fill';
   return [
