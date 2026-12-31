@@ -844,6 +844,36 @@
     }
   },
   {
+    "slug": "myvnc",
+    "name": "MyVNC",
+    "logo": "myvnc.webp",
+    "site": "https://github.com/si-mods/MyVNC",
+    "category": "opensource",
+    "featured": false,
+    "badge": "MyGo",
+    "via": "kubai-icons/packages/mygo",
+    "style": "duotone",
+    "iconCount": 40,
+    "icons": [
+      "monitor",
+      "app-window",
+      "keyboard",
+      "clipboard",
+      "key-round",
+      "lock",
+      "shield",
+      "plug",
+      "sync",
+      "power",
+      "bot",
+      "settings"
+    ],
+    "summary": {
+      "en": "Open-source remote desktop client for Windows and macOS, covering VNC, Apple Remote Desktop and RDP, with Kubai duotone icons that move on hover.",
+      "zh": "开源的 Windows 和 macOS 远程桌面客户端，支持 VNC、Apple 远程桌面和 RDP，界面使用带悬停动效的 Kubai 双色图标。"
+    }
+  },
+  {
     "slug": "inferyard",
     "name": "InferYard",
     "logo": "inferyard.svg",
