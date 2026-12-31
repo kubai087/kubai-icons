@@ -27,11 +27,12 @@ function project(files) {
 const style = async (p, ...args) => { const out = []; await run([...args, '--dir', p.dir], (x) => out.push(x)); return out.join('\n'); };
 
 describe('icons kept in a shape', () => {
-  it('are what the engine draws, in every variant and between the kept strokes', () => {
-    const off = [];
-    for (const [i, name] of names.entries()) {
-      if (i % 9) continue;
-      const shape = shapeAt([100, 50, 84, 20][(i / 9) % 4]), icon = shapeIcon(name, shape);
+  // every ninth icon, split by shape so that no one test grows with the library past its time limit
+  it.each([[100, 0], [50, 1], [84, 2], [20, 3]])('are what the engine draws, in every variant and between the kept strokes: shape %i', (v, part) => {
+    const off = [], shape = shapeAt(v), mine = names.filter((_, i) => i % 9 === 0 && (i / 9) % 4 === part);
+    expect(mine.length).toBeGreaterThan(0);
+    for (const name of mine) {
+      const icon = shapeIcon(name, shape);
       for (const variant of VARIANTS) for (const s of [1, 1.75, 2, 3]) {
         const a = shapedMarkup(icon, { s, variant }), b = drawShaped({ name, variant, s, shape });
         const na = a.match(/-?\d+(\.\d+)?/g), nb = b.match(/-?\d+(\.\d+)?/g);
