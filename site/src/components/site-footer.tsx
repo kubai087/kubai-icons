@@ -47,7 +47,8 @@ export function SiteFooter() {
           </Link>
           <p className="max-w-64 text-control text-pretty text-muted-foreground">{tr("Open-source animated SVG icons, each with its own motion.", "开源动态 SVG 图标，各有专属动效")}</p>
           <p className="pt-1 text-caption text-muted-foreground">
-            © {new Date().getFullYear()}{" "}
+            {/* The page is built in UTC, so around New Year its year can differ from the visitor's; the built one stays. */}
+            © <span suppressHydrationWarning>{new Date().getFullYear()}</span>{" "}
             <AuthorLink place="footer" className={cn(ghostLink, "tap relative font-semibold text-foreground")}>{authorName(locale)}</AuthorLink>
           </p>
         </div>
