@@ -846,7 +846,7 @@
   {
     "slug": "myvnc",
     "name": "MyVNC",
-    "logo": "myvnc.webp",
+    "logo": "myvnc.svg",
     "site": "https://github.com/si-mods/MyVNC",
     "category": "opensource",
     "featured": false,
