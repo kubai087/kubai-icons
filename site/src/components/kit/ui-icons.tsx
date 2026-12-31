@@ -61,7 +61,7 @@ import Sliders from "kubai-icons-react/line/icons/sliders";
 import Sparkles from "kubai-icons-react/line/icons/sparkles";
 import SunLine from "kubai-icons-react/line/icons/sun";
 import Upload from "kubai-icons-react/line/icons/upload";
-import Volume2 from "kubai-icons-react/line/icons/volume-2";
+import Volume from "kubai-icons-react/line/icons/volume";
 import VolumeX from "kubai-icons-react/line/icons/volume-x";
 
 type Variant = "outline" | "fill";
@@ -163,7 +163,7 @@ export const SlidersIcon = moving(Sliders, "SlidersIcon");
 export const SparklesIcon = moving(Sparkles, "SparklesIcon");
 export const SunIcon = moving(SunLine, "SunIcon");
 export const UploadIcon = moving(Upload, "UploadIcon");
-export const VolumeIcon = moving(Volume2, "VolumeIcon");
+export const VolumeIcon = moving(Volume, "VolumeIcon");
 export const VolumeOffIcon = moving(VolumeX, "VolumeOffIcon");
 
 /**
