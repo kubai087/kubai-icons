@@ -1,7 +1,8 @@
 "use client";
 // What the search window looks through: the icons of all three styles, and the docs in the page's
 // language. Everything loads when the window opens, or a moment before.
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { savedStyle } from "@/components/browser/prefs";
 import { indexDocs, nearest, searchDocs, wordsOf, type DocResult, type DocsIndex, type DocsText, type DocText } from "@/lib/docs-search";
 import type { Locale } from "@/lib/i18n";
 import { loadIndex, loadKeywords, prepare, searchObjects, type IconIndex, type IconMeta, type IconStyle, type KeywordIndex, type Searchable } from "@/lib/icons";
@@ -24,11 +25,6 @@ function loadDocs(locale: Locale) {
 }
 // Icons can still be found by name and tag without the keywords.
 const loadIcons = (locale: Locale) => Promise.all([loadIndex(), loadKeywords(locale).catch((): KeywordIndex => ({}))]);
-
-/** Loads everything ahead of the window opening. */
-export function preloadSearch(locale: Locale) {
-  Promise.all([loadIcons(locale), loadDocs(locale)]).catch(() => { /* asked again by the window */ });
-}
 
 const LISTS = { layered: "icons", duotone: "duotone", line: "line" } as const;
 /** Each icon once, in the first of the styles that draws it: the one the visitor chose, then the others. */
@@ -63,26 +59,59 @@ type Data = {
   docs: DocsIndex;
 };
 
-export function useSearchData(locale: Locale, style: IconStyle) {
-  const [data, setData] = useState<Data | null>(null);
+/** The last data made, so a window opened again has its results from the first frame. */
+let made: { key: string; data: Data } | null = null;
+const keyOf = (locale: Locale, style: IconStyle) => `${locale}|${style}`;
+const peekData = (locale: Locale, style: IconStyle) => (made?.key === keyOf(locale, style) ? made.data : null);
+
+function makeData(locale: Locale, style: IconStyle, index: IconIndex, keywords: KeywordIndex, docs: DocsIndex): Data {
+  const ready = peekData(locale, style);
+  if (ready) return ready;
+  const icons = prepare(eachIcon(index, style), keywords, locale);
+  let words: Map<string, number> | null = null;
+  const data: Data = {
+    icons,
+    keywords,
+    docs,
+    pages: new Set(index.icons.flatMap((i) => (i.base ? [] : [i.name]))),
+    iconWords: () => (words ??= wordsOf(icons.flatMap((i) => [i.nameWords.join(" "), ...i.fields.flatMap((f) => f.phrases.map((p) => p.text))]))),
+  };
+  made = { key: keyOf(locale, style), data };
+  return data;
+}
+
+/** Loads everything ahead of the window opening, and makes its data. */
+export function preloadSearch(locale: Locale) {
+  Promise.all([loadIcons(locale), loadDocs(locale)]).then(
+    ([[index, keywords], docs]) => { makeData(locale, savedStyle(), index, keywords, docs); },
+    () => { /* asked again by the window */ },
+  );
+}
+
+/** How long the window (ui/dialog.tsx) and the drawer (ui/drawer.tsx) take to come in, and a few frames more. */
+const OPENING = { window: 220, drawer: 380 };
+
+/**
+ * The data for the window that has just opened. Making it and drawing the results hold the page for long
+ * enough to be seen, so unless it is there already, it waits until the window has come in.
+ */
+export function useSearchData(locale: Locale, style: IconStyle, drawer: boolean) {
+  const [data, setData] = useState<Data | null>(() => peekData(locale, style));
   const [failed, setFailed] = useState(false);
+  const opened = useRef(0);
   const load = useCallback(() => {
     let live = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    opened.current ||= performance.now();
     setFailed(false);
+    const ready = peekData(locale, style);
+    if (ready) { setData(ready); return; }
     Promise.all([loadIcons(locale), loadDocs(locale)]).then(([[index, keywords], docs]) => {
-      if (!live) return;
-      const icons = prepare(eachIcon(index, style), keywords, locale);
-      let words: Map<string, number> | null = null;
-      setData({
-        icons,
-        keywords,
-        docs,
-        pages: new Set(index.icons.flatMap((i) => (i.base ? [] : [i.name]))),
-        iconWords: () => (words ??= wordsOf(icons.flatMap((i) => [i.nameWords.join(" "), ...i.fields.flatMap((f) => f.phrases.map((p) => p.text))]))),
-      });
+      const wait = opened.current + (drawer ? OPENING.drawer : OPENING.window) - performance.now();
+      if (live) timer = setTimeout(() => setData(makeData(locale, style, index, keywords, docs)), Math.max(0, wait));
     }, () => { if (live) setFailed(true); });
-    return () => { live = false; };
-  }, [locale, style]);
+    return () => { live = false; clearTimeout(timer); };
+  }, [locale, style, drawer]);
   useEffect(load, [load]);
   return { data, failed, retry: load };
 }

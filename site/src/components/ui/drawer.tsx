@@ -12,11 +12,11 @@ const EASE = "ease-[cubic-bezier(0.32,0.72,0,1)]";
 const Drawer = (props: DrawerPrimitive.Root.Props) => <DrawerPrimitive.Root {...props} />;
 const DrawerTrigger = (props: DrawerPrimitive.Trigger.Props) => <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...props} />;
 
-/** The panel with its handle and close button. Put what scrolls in a DrawerBody; anything beside it stays in reach. */
-function DrawerContent({ className, closeClassName, showCloseButton = true, children, ...props }: Omit<DrawerPrimitive.Popup.Props, "className"> & { className?: string; closeClassName?: string; showCloseButton?: boolean }) {
+/** The panel with its handle and close button. Put what scrolls in a DrawerBody; anything beside it stays in reach. Without a `backdrop` the page behind isn't dimmed; a tap on it closes the drawer either way. */
+function DrawerContent({ className, closeClassName, showCloseButton = true, backdrop = true, children, ...props }: Omit<DrawerPrimitive.Popup.Props, "className"> & { className?: string; closeClassName?: string; showCloseButton?: boolean; backdrop?: boolean }) {
   return (
     <DrawerPrimitive.Portal>
-      <DrawerPrimitive.Backdrop className={cn("fixed inset-0 z-50 bg-black opacity-[calc(var(--backdrop-opacity)*(1-var(--drawer-swipe-progress)))] transition-opacity duration-300 [--backdrop-opacity:0.35] data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*300ms)] data-starting-style:opacity-0 data-swiping:duration-0 dark:[--backdrop-opacity:0.55]", EASE)} />
+      {backdrop && <DrawerPrimitive.Backdrop className={cn("fixed inset-0 z-50 bg-black opacity-[calc(var(--backdrop-opacity)*(1-var(--drawer-swipe-progress)))] transition-opacity duration-300 [--backdrop-opacity:0.35] data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*300ms)] data-starting-style:opacity-0 data-swiping:duration-0 dark:[--backdrop-opacity:0.55]", EASE)} />}
       <DrawerPrimitive.Viewport className="fixed inset-0 z-50 flex items-end">
         {/* The popup reaches 3rem below the screen, so pulling it up past the top shows no gap. */}
         <DrawerPrimitive.Popup

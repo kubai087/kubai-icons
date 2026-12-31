@@ -1,6 +1,6 @@
 "use client";
 // The site's search: icons of every style and the docs, from any page. On a wide screen it is a
-// window near the top of the page, on a phone a drawer.
+// window near the top of the page, on a phone a drawer. Neither dims the page behind.
 //
 // Keys: up and down move through the results, and once moving, left and right cross a row of icons;
 // Enter opens, ⌘/Ctrl+Enter opens in a new tab; Escape clears the field, then closes.
@@ -50,7 +50,7 @@ export function SearchWindow({ open, onOpenChange, input, mac }: SearchWindowPro
   if (phone) {
     return (
       <Drawer open={open} onOpenChange={change}>
-        <DrawerContent initialFocus={input} finalFocus={finalFocus} className="h-[calc(100dvh-2.5rem+3rem)]" showCloseButton={false}>
+        <DrawerContent initialFocus={input} finalFocus={finalFocus} backdrop={false} className="h-[calc(100dvh-2.5rem+3rem)] shadow-2xl" showCloseButton={false}>
           <DrawerTitle className="sr-only">{title}</DrawerTitle>
           {panel}
         </DrawerContent>
@@ -64,6 +64,7 @@ export function SearchWindow({ open, onOpenChange, input, mac }: SearchWindowPro
         initialFocus={input}
         finalFocus={finalFocus}
         showCloseButton={false}
+        backdrop={false}
         className="top-[clamp(3rem,12vh,8rem)] flex h-[min(38rem,calc(100dvh-clamp(3rem,12vh,8rem)-2rem))] translate-y-0 flex-col gap-0 overflow-hidden p-0 shadow-2xl sm:max-w-[min(42.5rem,calc(100%-2rem))]"
       >
         <DialogTitle className="sr-only">{title}</DialogTitle>
@@ -105,7 +106,7 @@ function SearchPanel({ phone, mac, input, clear, left, onClose }: { phone: boole
   const [scope, setScope] = useState<Scope | null>(null);
   const [recent, setRecent] = useState(readRecent);
   const [picked, setPicked] = useState<Picked | null>(null);
-  const { data, failed, retry } = useSearchData(locale, style);
+  const { data, failed, retry } = useSearchData(locale, style, phone);
   const query = useDeferredValue(q).trim();
   const id = useId();
   const list = useRef<HTMLDivElement>(null);
