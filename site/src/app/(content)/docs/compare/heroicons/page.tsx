@@ -44,7 +44,7 @@ export default function Page() {
         <thead><tr><th /><th>Kubai Icons</th><th>Heroicons</th></tr></thead>
         <tbody>
           {FACTS.map(([label, kubai, other]) => (
-            <tr key={label}><td className="font-medium whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
+            <tr key={label}><td className="font-semibold whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
           ))}
         </tbody>
       </table>

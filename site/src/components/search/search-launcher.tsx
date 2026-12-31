@@ -68,7 +68,8 @@ export function SearchLauncher() {
   const label = tr("Search icons and docs", "搜索图标和文档");
   return (
     <>
-      {/* On phones it is as wide as its icon, set apart from the framed button beside it by the space between the nav's labels. */}
+      {/* A field where the bar has all its links, which gives way first when they are long. On phones it is as wide as its icon,
+          set apart from the framed button beside it by the space between the nav's labels. */}
       <button
         type="button"
         aria-label={label}
@@ -78,12 +79,12 @@ export function SearchLauncher() {
         onPointerEnter={prepare}
         onFocus={prepare}
         onClick={show}
-        className="tap relative flex h-8 w-4.5 shrink-0 max-sm:me-1 items-center justify-center gap-2 rounded-control text-control text-muted-foreground transition-colors hover:text-foreground sm:w-8 sm:hover:bg-muted xl:ms-1 xl:w-auto xl:min-w-35 xl:justify-start xl:border xl:border-input-edge xl:bg-input-fill xl:ps-2.5 xl:pe-1.5 xl:shadow-(--control-field-shadow)"
+        className="tap relative flex h-8 w-4.5 shrink-0 max-sm:me-1 items-center justify-center gap-2 rounded-control text-control text-muted-foreground transition-colors hover:text-foreground sm:w-8 sm:hover:bg-muted lg:w-64 lg:min-w-35 lg:shrink lg:justify-start lg:border lg:border-input-edge lg:bg-input-fill lg:ps-2.5 lg:pe-1.5 lg:shadow-(--control-field-shadow) lg:hover:bg-input-fill"
       >
-        <SearchIcon className="size-[18px] shrink-0 xl:size-4" />
-        <span className="hidden xl:inline">{tr("Search…", "搜索…")}</span>
-        {/* Room for the wider of the two, so the button keeps its width once the key is known. */}
-        <span className="ms-auto hidden w-11 justify-end xl:flex"><Kbd className="min-w-8">{mac === null ? "" : mac ? "⌘K" : "Ctrl K"}</Kbd></span>
+        <SearchIcon className="size-[18px] shrink-0 lg:size-4" />
+        <span className="hidden min-w-0 truncate lg:inline">{tr("Search icons", "搜索图标")}</span>
+        {/* Room for the wider of the two, so the words keep theirs once the key is known. */}
+        <span className="ms-auto hidden w-11 shrink-0 justify-end lg:flex"><Kbd className="min-w-8">{mac === null ? "" : mac ? "⌘K" : "Ctrl K"}</Kbd></span>
       </button>
       {Window && <Window open={open} onOpenChange={setOpen} input={input} mac={mac !== false} />}
     </>

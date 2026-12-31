@@ -1,6 +1,6 @@
 "use client";
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ElementType, type ReactNode } from "react";
-import { BookmarkFillIcon, BookmarkIcon, ChevronDownIcon, ChevronRightIcon, CopyIcon, GithubIcon, PlayFillIcon } from "@/components/kit/ui-icons";
+import { BookmarkFillIcon, BookmarkIcon, ChevronDownIcon, CopyIcon, GithubIcon, PlayFillIcon } from "@/components/kit/ui-icons";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -8,7 +8,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { CodeBlock } from "@/components/code-block";
 import { CopyButton, copyText } from "@/components/copy-button";
 import { ColorPopover } from "@/components/kit/color-picker";
-import { PopoverTrigger } from "@/components/ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { HoverIcon, IconImage, prefetchIcon } from "@/components/kit/icon-image";
 import { LineIcon } from "@/components/kit/line-icon";
 import { lineStill } from "kubai-icons";
@@ -22,7 +22,7 @@ import { Segmented } from "@/components/kit/segmented";
 import { Glide } from "@/components/kit/glide";
 import { scrollRow, useScrollRow } from "@/components/kit/scroll-row";
 import { useSmoothHeight } from "@/components/kit/use-smooth-height";
-import { quietLink, tagLink, tile } from "@/components/kit/styles";
+import { inset, quietLink, tagLink, tile } from "@/components/kit/styles";
 import { toggleSaved, useSaved } from "@/lib/collection";
 import { FACETS, loadKeywords, peekKeywords, dartCase, goName, pascal, rustCase, swiftCase, type IconMeta, type Category, type Keywords } from "@/lib/icons";
 import { download, resolvedSvg, svgToPng } from "@/lib/export";
@@ -35,6 +35,7 @@ import { PACKAGES, REPO, asset } from "@/lib/site";
 import { iconLabel } from "@/lib/seo";
 import { languageOf } from "@/lib/i18n";
 import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
+import { NewMark } from "@/components/kit/new-mark";
 import { cn } from "@/lib/utils";
 import { PREVIEW_SIZE, swatchesFor, type Badge as BadgeMode } from "./prefs";
 import { useDark } from "@/lib/use-dark";
@@ -316,102 +317,145 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
   const readable = heading ?? local ?? iconLabel(meta.name);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] sm:grid-cols-[16rem_minmax(0,1fr)] lg:grid-cols-[20rem_minmax(0,1fr)]">
-      {/* The preview and its size samples are one panel, set into the card with corners that follow
-          the card's. Phones show the preview alone, on the same side margins as everything below it. */}
-      <div className="m-4 mb-0 flex flex-col rounded-card bg-surface sm:m-2 sm:me-0">
-        {controls && <div className="flex justify-center px-3 pt-3">{controls}</div>}
-        <button
-          type="button"
-          data-kubai-trigger
-          onClick={() => { if (matchMedia("(hover: none)").matches) play(); else setPinned((v) => !v); }}
-          className="focus-area relative [--area:1.4] grid h-40 w-full place-items-center sm:h-auto sm:min-h-64 sm:flex-1 max-sm:[&>:is(span,svg,img)]:scale-[0.6]"
-          aria-label={tr("Play the hover motion", "播放悬停动效")}
-        >
-          {line ? <LineIcon name={meta.name} size={PREVIEW_SIZE} color={color} hover={pinned} badgeColor={mainBc} /> : icon ? <HoverIcon icon={icon} size={PREVIEW_SIZE} color={color} variant={variant} badgeColor={mainBc} hover={pinned} /> : placeholder ?? (icon === null ? null : <IconWait size={PREVIEW_SIZE} />)}
-          <small aria-hidden className={cn("absolute inset-x-0 bottom-2 hidden items-center justify-center gap-0.5 text-caption text-muted-foreground transition-opacity sm:pointer-coarse:flex", pinned && "opacity-0")}>
-            <PlayFillIcon className="size-3" />{tr("Tap to play", "点击播放")}
-          </small>
-        </button>
-        {/* Equal tiles along the panel's foot, every sample centred on one line and every label on another. */}
-        <div className="m-2 grid grid-cols-4 gap-2 max-sm:hidden">
-          {[16, 24, 32, 48].map((s) => (
-            <div key={s} className="flex flex-col items-center gap-1 rounded-control bg-background py-2 dark:bg-foreground/5">
-              <div className="grid h-12 place-items-center">
-                {line ? <LineIcon name={meta.name} size={s} color={color} badgeColor={mainBc} /> : icon ? <IconImage icon={icon} size={s} color={color} variant={variant} badgeColor={mainBc} /> : icon === null ? <span style={{ width: s, height: s }} /> : <IconWait size={s} />}
+    <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[19.5rem_minmax(0,1fr)]">
+      {/* The preview and its size samples lie on the soft ground itself: beside the details, or above them in a narrower window,
+          where the samples stand next to the preview. Phones show the preview alone. */}
+      <div className="flex flex-col">
+        {controls && <div className="flex justify-center px-3 pt-gutter">{controls}</div>}
+        <div className="flex flex-1 flex-col sm:max-lg:flex-row sm:max-lg:items-center">
+          <button
+            type="button"
+            data-kubai-trigger
+            onClick={() => { if (matchMedia("(hover: none)").matches) play(); else setPinned((v) => !v); }}
+            className="focus-area relative grid h-40 w-full min-w-0 place-items-center sm:h-52 sm:flex-1 lg:h-auto lg:min-h-64 max-sm:[&>:is(span,svg,img)]:scale-[0.6]"
+            aria-label={tr("Play the hover motion", "播放悬停动效")}
+          >
+            {line ? <LineIcon name={meta.name} size={PREVIEW_SIZE} color={color} hover={pinned} badgeColor={mainBc} /> : icon ? <HoverIcon icon={icon} size={PREVIEW_SIZE} color={color} variant={variant} badgeColor={mainBc} hover={pinned} /> : placeholder ?? (icon === null ? null : <IconWait size={PREVIEW_SIZE} />)}
+            <small aria-hidden className={cn("absolute inset-x-0 bottom-2 hidden items-center justify-center gap-0.5 text-caption text-muted-foreground transition-opacity sm:pointer-coarse:flex", pinned && "opacity-0")}>
+              <PlayFillIcon className="size-3" />{tr("Tap to play", "点击播放")}
+            </small>
+          </button>
+          {/* Equal columns, every sample centred on one line and every label on another, which ends level with the code. */}
+          <div className="mx-4 mb-gutter grid grid-cols-4 gap-2 max-sm:hidden sm:max-lg:my-0 sm:max-lg:me-gutter sm:max-lg:w-72">
+            {[16, 24, 32, 48].map((s) => (
+              <div key={s} className="flex flex-col items-center gap-1 py-2">
+                <div className="grid h-12 place-items-center">
+                  {line ? <LineIcon name={meta.name} size={s} color={color} badgeColor={mainBc} /> : icon ? <IconImage icon={icon} size={s} color={color} variant={variant} badgeColor={mainBc} /> : icon === null ? <span style={{ width: s, height: s }} /> : <IconWait size={s} />}
+                </div>
+                <span className="text-caption text-muted-foreground tabular-nums">{s}</span>
               </div>
-              <span className="text-caption text-muted-foreground tabular-nums">{s}</span>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-col gap-5 px-4 pt-4 pb-5 sm:gap-6 sm:p-panel">
+      {/* The details are a panel set into the ground, its corners following the outer ones. One distance lies inside its
+          edge and between its groups, and a third of it inside a group. Every row reaches both edges, and the code takes the height left over. */}
+      <div className={cn(inset, "flex flex-col gap-gutter max-lg:mt-0 lg:ms-0")}>
         {/* Every line here keeps one line's height, so switching versions never moves
             the controls below. */}
         <header key={meta.name} className="flex flex-col">
-          <div className="flex min-h-8 items-center gap-x-2.5 max-sm:flex-wrap sm:pe-10">
-            <Title data-tip={readable} className="min-w-0 truncate text-heading leading-8 font-semibold">{naming && !heading ? <NameWait name={readable} className="h-4 w-12" /> : readable}</Title>
-            <Description className={cn("flex shrink-0 items-center gap-2 text-caption whitespace-nowrap text-muted-foreground", !onCategory && !meta.by && "sr-only")}>
-              {onCategory && <a href={asset(loc(`/icons/category/${meta.category}/`))} data-in-page onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); onCategory(meta.category); } }} className={tagLink}>{catName}</a>}
+          {/* On its own page the name is the page's title: larger, and on a second line rather than cut short. */}
+          <Title data-tip={readable} className={cn("min-w-0 text-title font-semibold", heading ? "text-balance [overflow-wrap:anywhere]" : "truncate lg:pe-10")}>{naming && !heading ? <NameWait name={readable} className="h-5 w-20" /> : readable}</Title>
+          <div className="mt-1 flex flex-wrap items-center gap-x-4">
+            <Description className={cn("flex h-6 items-center gap-4 text-caption whitespace-nowrap text-muted-foreground pointer-coarse:h-8", !onCategory && !meta.by && "sr-only")}>
+              {onCategory && <a href={asset(loc(`/icons/category/${meta.category}/`))} data-in-page onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); onCategory(meta.category); } }} className={cn("tap relative", quietLink)}>{catName}</a>}
               {meta.by && <a href={`https://github.com/${meta.by}`} target="_blank" rel="noreferrer" className={cn("tap relative inline-flex items-center gap-1", quietLink)}><GithubIcon className="size-3.5" />{meta.by}</a>}
             </Description>
+            {/* Every layered icon has keywords, so their button keeps its place while they load. */}
+            {!keywords && !meta.style && !noKeywords && <span aria-hidden className="skeleton-in flex h-6 items-center pointer-coarse:h-8"><span className="h-2.5 w-14 rounded-sm bg-skeleton" /></span>}
+            {keywords && (
+              <Popover open={showKeywords} onOpenChange={setShowKeywords}>
+                <PopoverTrigger className={cn("tap relative flex h-6 items-center gap-0.5 text-caption aria-expanded:text-foreground pointer-coarse:h-8", quietLink)}>
+                  {tr("Keywords", "关键词")}
+                  <ChevronDownIcon aria-hidden className="size-3.5" />
+                </PopoverTrigger>
+                <PopoverContent align="start" className="w-80 max-w-[calc(100vw-2rem)] p-0">
+                  <dl className="grid max-h-[min(20rem,var(--available-height))] grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-2 overflow-y-auto p-4">
+                    {facets.map(({ key, label, zh }) => (
+                      <Fragment key={key}>
+                        <dt className="flex h-6 items-center text-caption text-muted-foreground pointer-coarse:h-8">{tr(label, zh)}</dt>
+                        <dd className="flex flex-wrap gap-1">
+                          {keywords[key].map((word) => (
+                            <Tooltip key={word}>
+                              <TooltipTrigger
+                                delay={200}
+                                render={
+                                  <a
+                                    href={asset(loc(`/icons/?q=${encodeURIComponent(word)}`))}
+                                    data-in-page
+                                    onClick={(e) => { if (onKeyword && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); setShowKeywords(false); onKeyword(word); } }}
+                                    className={tagLink}
+                                  />
+                                }
+                              >
+                                {word}
+                              </TooltipTrigger>
+                              <TooltipContent>{tr("Search for “{word}”", "搜索“{word}”", { word })}</TooltipContent>
+                            </Tooltip>
+                          ))}
+                        </dd>
+                      </Fragment>
+                    ))}
+                  </dl>
+                </PopoverContent>
+              </Popover>
+            )}
           </div>
-          {/* The two values to copy: the name used in code, and the colour, which also opens its panel. */}
-          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
-            <div className="flex max-w-full min-w-0 items-center gap-2">
-              <CopyField text={meta.name} label={tr("Copy name", "复制英文名")} onCopy={() => track("icon_copy", { icon: meta.name, format: "name" })}>
-                <span data-tip={meta.name} className="min-w-0 truncate ps-2.5 pe-2">{meta.name}</span>
-              </CopyField>
-              <CopyField className="shrink-0" text={hex} label={tr("Copy color {hex}", "复制色值 {hex}", { hex })} onCopy={() => track("icon_copy", { icon: meta.name, format: "color" })}>
+        </header>
+
+        <div className="space-y-2">
+          {/* The two values to copy: the name used in code, and the colour, which also opens its panel. The name takes the
+              room left over; where it doesn't fit beside the rest, they go below it. */}
+          <div className="flex flex-wrap gap-2">
+            <CopyField className="max-w-full grow" text={meta.name} label={tr("Copy name", "复制英文名")} onCopy={() => track("icon_copy", { icon: meta.name, format: "name" })}>
+              <span data-tip={meta.name} className="min-w-0 flex-1 truncate ps-2.5 pe-2">{meta.name}</span>
+            </CopyField>
+            <div className="flex gap-2 max-md:grow">
+              <CopyField className="max-md:grow" text={hex} label={tr("Copy color {hex}", "复制色值 {hex}", { hex })} onCopy={() => track("icon_copy", { icon: meta.name, format: "color" })}>
                 <ColorPopover value={hex} onChange={onColor} hexLabel={tr("Hex color", "十六进制颜色")} presets={{ options: swatchesFor(meta.style ?? "layered", dark), label: tr("Accent color", "主色") }}>
-                  <PopoverTrigger aria-label={`${tr("Custom color", "自定义颜色")} ${hex}`} data-tip={tr("Custom color", "自定义颜色")} className="tap focus-inset relative flex h-full items-center gap-1.5 rounded-s-(--radius-in-1) ps-2.5 pe-2 transition-colors hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground">
+                  <PopoverTrigger aria-label={`${tr("Custom color", "自定义颜色")} ${hex}`} data-tip={tr("Custom color", "自定义颜色")} className="tap focus-inset relative flex h-full flex-1 items-center gap-1.5 rounded-s-(--radius-in-1) ps-2.5 pe-2 transition-colors hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground">
                     <span aria-hidden className="size-3.5 rounded-pill" style={{ background: color }} />
                     {hex}
                   </PopoverTrigger>
                 </ColorPopover>
               </CopyField>
-            </div>
-            {/* Set out by the icons' inset, so they start at the edge of the fields when they wrap below them. */}
-            <div className="-ms-2 flex shrink-0">
               {pageLink}
               <IconLink label={tr("View source on GitHub", "在 GitHub 上查看源码")} link={<a href={source} target="_blank" rel="noreferrer" />}>
                 <GithubIcon className="size-4" />
               </IconLink>
             </div>
           </div>
-        </header>
-
-        <div className="flex gap-2">
-          {/* One button in two parts: the wide part copies, the end part opens the downloads. The
-              frame draws the button, and each part only tints its own area. It fills the row on
-              phones only. */}
-          <div className="flex h-11 min-w-0 rounded-lg border border-(--button-solid-border) bg-[image:var(--button-solid)] bg-clip-border [background-origin:border-box] text-primary-foreground shadow-(--button-solid-shadow) max-sm:flex-1">
-            <button type="button" onClick={actions.copySvg} data-kubai-trigger className={cn(splitPart, "min-w-0 flex-1 gap-2 rounded-s-(--radius-in-1) px-5 text-control font-medium whitespace-nowrap sm:min-w-48")}>
-              <CopyIcon className="size-[18px]" />
-              {tr("Copy SVG", "复制 SVG")}
-            </button>
-            <span aria-hidden className="my-3 w-px shrink-0 bg-primary-foreground/20" />
-            <DropdownMenu>
-              <DropdownMenuTrigger aria-label={tr("Download", "下载")} data-tip={tr("Download", "下载")} className={cn(splitPart, "w-11 shrink-0 rounded-e-(--radius-in-1)")}>
-                <ChevronDownIcon className="size-4" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" sideOffset={6} className="w-auto min-w-36">
-                <DropdownMenuItem className="px-2.5 py-2" onClick={actions.svg}>{tr("Download {format}", "下载 {format}", { format: "SVG" })}</DropdownMenuItem>
-                <DropdownMenuItem className="px-2.5 py-2" onClick={actions.png}>{tr("Download {format}", "下载 {format}", { format: "PNG" })}</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+          <div className="flex gap-2">
+            {/* One button in two parts: the wide part copies, the end part opens the downloads. The
+                frame draws the button, and each part only tints its own area. */}
+            <div className="flex h-11 min-w-0 flex-1 rounded-lg border border-(--button-solid-border) bg-[image:var(--button-solid)] bg-clip-border [background-origin:border-box] text-primary-foreground shadow-(--button-solid-shadow)">
+              <button type="button" onClick={actions.copySvg} data-kubai-trigger className={cn(splitPart, "min-w-0 flex-1 gap-2 rounded-s-(--radius-in-1) px-5 text-control font-semibold whitespace-nowrap")}>
+                <CopyIcon className="size-[18px]" />
+                {tr("Copy SVG", "复制 SVG")}
+              </button>
+              <span aria-hidden className="my-3 w-px shrink-0 bg-primary-foreground/20" />
+              <DropdownMenu>
+                <DropdownMenuTrigger aria-label={tr("Download", "下载")} data-tip={tr("Download", "下载")} className={cn(splitPart, "w-11 shrink-0 rounded-e-(--radius-in-1)")}>
+                  <ChevronDownIcon className="size-4" />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" sideOffset={6} className="w-auto min-w-36">
+                  <DropdownMenuItem className="px-2.5 py-2" onClick={actions.svg}>{tr("Download {format}", "下载 {format}", { format: "SVG" })}</DropdownMenuItem>
+                  <DropdownMenuItem className="px-2.5 py-2" onClick={actions.png}>{tr("Download {format}", "下载 {format}", { format: "PNG" })}</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+            {/* Collections hold layered icons. */}
+            {!duo && !line && (
+              <Button size="icon-xl" variant="outline" onClick={() => toggleSaved({ name: meta.name, color, variant, badge: mainBc })} aria-pressed={saved} aria-label={tr("Save to collection", "加入收藏夹")} data-tip={saved ? tr("Remove from collection", "移出收藏夹") : tr("Save to collection", "加入收藏夹")}>
+                {saved ? <BookmarkFillIcon /> : <BookmarkIcon />}
+              </Button>
+            )}
           </div>
-          {/* Collections hold layered icons. */}
-          {!duo && !line && (
-            <Button size="icon-xl" variant="outline" onClick={() => toggleSaved({ name: meta.name, color, variant, badge: mainBc })} aria-pressed={saved} aria-label={tr("Save to collection", "加入收藏夹")} data-tip={saved ? tr("Remove from collection", "移出收藏夹") : tr("Save to collection", "加入收藏夹")}>
-              {saved ? <BookmarkFillIcon /> : <BookmarkIcon />}
-            </Button>
-          )}
         </div>
 
         {variants.length > 0 && (
-          <section className="space-y-3">
+          <section className="space-y-2">
             <Segmented
               value={badge}
               onChange={onBadge}
@@ -422,7 +466,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
               ]}
             />
             <BadgeRow>
-              <Glide still selector="[aria-current=true]" className="rounded-card bg-surface-hover ring-1 ring-foreground/20" />
+              <Glide still selector="[aria-current=true]" className={cn("rounded-control", chosenChip)} />
               {root && <VariantChip meta={root} active={root.name === meta.name} color={color} variant={variant} onOpen={onOpen} />}
               {variants.map((r) => (
                 <VariantChip key={r.name} meta={r} active={r.name === meta.name} color={color} variant={variant} badge={bc} onOpen={onOpen} />
@@ -432,7 +476,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
         )}
 
         {snippets && (
-          <Tabs value={shownLang} onValueChange={pickLang} className="min-w-0 gap-2">
+          <Tabs value={shownLang} onValueChange={pickLang} className="min-w-0 grow gap-0">
             <TabsList>
               <TabsTrigger value="react">React</TabsTrigger>
               <TabsTrigger value="vue">Vue</TabsTrigger>
@@ -450,13 +494,13 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
             {/* Every snippet reserves its space, so the panel keeps its height across tabs. On phones,
                 where that would leave much of the screen empty, only the chosen one takes room, and the
                 height eases from one to the next. */}
-            <div ref={samples} className="grid grid-rows-[minmax(0,1fr)]">
+            <div ref={samples} className="grid grow grid-rows-[minmax(0,1fr)]">
               {Object.keys(snippets).map((k) => (
-                <CodeBlock key={k} code={snippets[k]} short={tall(k)} className="invisible [grid-area:1/1] max-sm:hidden" />
+                <CodeBlock key={k} joined code={snippets[k]} short={tall(k)} className="invisible [grid-area:1/1] max-sm:hidden" />
               ))}
               {Object.keys(snippets).map((k) => (
                 <TabsContent key={k} value={k} className={cn("[grid-area:1/1] inert:hidden", tall(k) && "relative sm:[grid-area:1/1/3/2]")}>
-                  <CodeBlock code={snippets[k]} html={highlightSnippet(snippets[k])} short={tall(k)} className={cn("h-full overflow-hidden", tall(k) && "sm:absolute sm:inset-0 sm:[&_[data-slot=scroll-area]]:h-full")} onCopy={() => { track("icon_copy", { icon: meta.name, format: k }); }} />
+                  <CodeBlock joined code={snippets[k]} html={highlightSnippet(snippets[k])} short={tall(k)} className={cn("h-full overflow-hidden", tall(k) && "sm:absolute sm:inset-0 sm:[&_[data-slot=scroll-area]]:h-full")} onCopy={() => { track("icon_copy", { icon: meta.name, format: k }); }} />
                 </TabsContent>
               ))}
               {/* The HTML code is drawn in the chosen style already, so it takes the command's place. */}
@@ -473,7 +517,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
         {meta.new && (
           <section>
             <p className="flex items-start gap-2 text-caption text-muted-foreground">
-              <span className="shrink-0 rounded-pill bg-brand px-1.5 text-[10px] leading-4 font-semibold text-white">{tr("New", "新")}</span>
+              <NewMark />
               {meta.since
                 ? tr("Added in v{version}. Projects on an earlier version need to update first.", "v{version} 新增，已安装旧版本的项目需要先更新", { version: meta.since })
                 : tr("Coming in the next release. It can’t be installed from npm yet.", "将在下个版本发布，暂时还不能从 npm 安装")}
@@ -482,54 +526,10 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
             {meta.since && (
               <div className={cn("grid transition-[grid-template-rows] duration-[240ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none", npm ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
                 <div className="min-h-0 overflow-hidden" inert={!npm}>
-                  <CodeBlock code={`npm i ${UPDATE_PACKAGE[shownLang as keyof typeof UPDATE_PACKAGE] ?? "kubai-icons"}@latest`} className="mt-2" onCopy={() => track("install_copy", { icon: meta.name, via: "update" })} />
+                  <CodeBlock code={`npm i ${UPDATE_PACKAGE[shownLang as keyof typeof UPDATE_PACKAGE] ?? "kubai-icons"}@latest`} className="mt-2 rounded-control [&>button]:end-1" onCopy={() => track("install_copy", { icon: meta.name, via: "update" })} />
                 </div>
               </div>
             )}
-          </section>
-        )}
-
-        {/* Every layered icon has keywords, so their row keeps its place while they load. */}
-        {!keywords && !meta.style && !noKeywords && (
-          <span aria-hidden className="skeleton-in flex h-[1.125rem] items-center"><span className="h-2.5 w-14 rounded-sm bg-skeleton" /></span>
-        )}
-        {keywords && (
-          <section>
-            <button type="button" aria-expanded={showKeywords} onClick={() => setShowKeywords((v) => !v)} className={cn("tap relative flex items-center gap-0.5 text-caption font-medium", quietLink)}>
-              {tr("Keywords", "关键词")}
-              <ChevronRightIcon aria-hidden className={cn("size-4 transition-transform duration-200 motion-reduce:transition-none", showKeywords ? "rotate-90" : "rtl:rotate-180")} />
-            </button>
-            <div className={cn("grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none", showKeywords ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
-              <div className="min-h-0 overflow-hidden" inert={!showKeywords}>
-            <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-2 pt-3">
-              {facets.map(({ key, label, zh }) => (
-                <Fragment key={key}>
-                  <dt className="flex h-6 items-center text-caption text-muted-foreground pointer-coarse:h-8">{tr(label, zh)}</dt>
-                  <dd className="flex flex-wrap gap-1">
-                    {keywords[key].map((word) => (
-                      <Tooltip key={word}>
-                        <TooltipTrigger
-                          delay={200}
-                          render={
-                            <a
-                              href={asset(loc(`/icons/?q=${encodeURIComponent(word)}`))}
-                              data-in-page
-                              onClick={(e) => { if (onKeyword && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); onKeyword(word); } }}
-                              className={tagLink}
-                            />
-                          }
-                        >
-                          {word}
-                        </TooltipTrigger>
-                        <TooltipContent>{tr("Search for “{word}”", "搜索“{word}”", { word })}</TooltipContent>
-                      </Tooltip>
-                    ))}
-                  </dd>
-                </Fragment>
-              ))}
-            </dl>
-              </div>
-            </div>
           </section>
         )}
       </div>
@@ -551,13 +551,16 @@ function CopyField({ text, label, className, onCopy, children }: { text: string;
   );
 }
 
+/** The version on show: a deeper fill than the others', without an outline. */
+const chosenChip = "bg-foreground/10";
+
 /** An icon's badged versions: one row that scrolls on phones, whole rows from edge to edge elsewhere. */
 function BadgeRow({ children }: { children: ReactNode }) {
   const { ref, style, arrows } = useScrollRow<HTMLDivElement>();
   return (
     <div className="relative">
       {arrows}
-      {/* Room around the tiles, so the row doesn't cut the chosen tile's ring or a focus outline. */}
+      {/* Room around the tiles, so the row doesn't cut a focus outline. */}
       <div ref={ref} style={style} className={cn("relative isolate -m-1 grid gap-2 p-1 max-sm:auto-cols-[3rem] max-sm:grid-flow-col sm:grid-cols-[repeat(auto-fill,minmax(3rem,1fr))]", scrollRow)}>
         {children}
       </div>
@@ -576,7 +579,7 @@ function VariantChip({ meta, active, color, variant, badge, onOpen }: { meta: Ic
       data-kubai-trigger
       onClick={() => onOpen(meta)}
       onPointerEnter={() => { if (icon) prefetchIcon(icon, { color, variant, badgeColor: badge }, PREVIEW_SIZE); }}
-      className={cn(tile({ active }), "aspect-square w-full rounded-card")}
+      className={cn(tile(), "aspect-square w-full rounded-control", active && [chosenChip, "hover:bg-foreground/10 in-[[data-glide]]:bg-transparent"])}
     >
       {meta.style === "line" ? <LineIcon name={meta.name} size={28} color={color} badgeColor={badge} /> : icon ? <HoverIcon icon={icon} size={28} color={color} variant={variant} badgeColor={badge} /> : icon === null ? null : <IconWait size={28} />}
     </button>

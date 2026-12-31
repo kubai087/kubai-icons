@@ -4,6 +4,7 @@
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer";
 import { CloseButton, closeCorner } from "@/components/ui/close-button";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { heading } from "@/components/kit/styles";
 import { cn } from "@/lib/utils";
 
 // The same easing as the drawer's swipe, so a released swipe and a tap on the backdrop close alike.
@@ -22,7 +23,7 @@ function DrawerContent({ className, closeClassName, showCloseButton = true, back
         <DrawerPrimitive.Popup
           data-slot="drawer-content"
           className={cn(
-            "relative -mb-12 flex max-h-[calc(100dvh-2.5rem+3rem)] w-full flex-col rounded-t-panel bg-popover pb-12 text-control text-popover-foreground ring-1 ring-float-edge outline-none [transform:translateY(var(--drawer-swipe-movement-y))] transition-transform duration-300 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*300ms)] data-ending-style:[transform:translateY(calc(100%-3rem+2px))] data-starting-style:[transform:translateY(calc(100%-3rem+2px))] data-swiping:select-none",
+            "relative -mb-12 flex max-h-[calc(100dvh-2.5rem+3rem)] w-full flex-col rounded-t-card bg-popover pb-12 text-control text-popover-foreground ring-1 ring-float-edge outline-none [transform:translateY(var(--drawer-swipe-movement-y))] transition-transform duration-300 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*300ms)] data-ending-style:[transform:translateY(calc(100%-3rem+2px))] data-starting-style:[transform:translateY(calc(100%-3rem+2px))] data-swiping:select-none",
             // Closed, it lies lower than its own height, so none of the shadow shows over the screen's edge.
             !backdrop && "shadow-[0_-10px_40px_rgb(0_0_0/0.14)] data-ending-style:[transform:translateY(100%)] data-starting-style:[transform:translateY(100%)] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.05),0_-10px_40px_rgb(0_0_0/0.5)]",
             EASE,
@@ -45,7 +46,7 @@ const DrawerBody = ({ className, ...props }: React.ComponentProps<"div">) => (
 );
 
 const DrawerTitle = ({ className, ...props }: DrawerPrimitive.Title.Props) => (
-  <DrawerPrimitive.Title data-slot="drawer-title" className={cn("font-heading text-subheading font-medium text-foreground", className)} {...props} />
+  <DrawerPrimitive.Title data-slot="drawer-title" className={cn(heading, className)} {...props} />
 );
 
 const DrawerDescription = ({ className, ...props }: DrawerPrimitive.Description.Props) => (

@@ -5,8 +5,8 @@ import { track } from "@/lib/analytics";
 import { FLUTTER_PACKAGE, NSH_PACKAGE, PACKAGES, REPO, RUST_PACKAGE, SWIFT_REPO } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { scrollRow, useScrollRow } from "./kit/scroll-row";
-import { card } from "./kit/styles";
 import { Glide } from "./kit/glide";
+import { sample, tab, tabArrows, tabLabel, tabLine, tabRow } from "./kit/styles";
 
 type Id = "react" | "vue" | "svelte" | "react-native" | "swift" | "flutter" | "rust" | "nsh" | "nsh-rust" | "solid" | "mygo" | "nsgo" | "js" | "svg";
 
@@ -33,32 +33,29 @@ const PKGS: { id: Id; label: string; cmd: string; shown?: string }[] = [
 
 export function InstallTabs() {
   const [cur, setCur] = useState(PKGS[0]);
-  // Padded like the tabs, so the arrows centre on their labels.
-  const { ref, style, arrows } = useScrollRow<HTMLDivElement>("bottom-px pt-2 pb-1.5 pointer-coarse:pt-4 pointer-coarse:pb-3");
+  const { ref, style, arrows } = useScrollRow<HTMLDivElement>(tabArrows);
   return (
     // As wide as its tabs, narrower only when the page is, where the tabs scroll.
-    <div className={cn("w-fit max-w-full overflow-hidden", card)}>
+    <div className={cn("w-fit max-w-full overflow-hidden", sample)}>
       <div className="relative">
         {arrows}
-        {/* The rule under the tabs is an inset shadow, not a border, so the underline can cover it without overflowing the row, which would let it scroll up and down. */}
-        <div ref={ref} style={style} className={cn("relative isolate flex gap-0.5 px-1.5 pt-2 shadow-[inset_0_-1px_0_var(--color-border)]", scrollRow)}>
+        <div ref={ref} style={style} className={cn(tabRow, scrollRow)}>
           {PKGS.map((p) => (
             <button
               key={p.id}
               type="button"
               aria-pressed={cur.id === p.id}
               onClick={() => setCur(p)}
-              className={cn("group shrink-0 px-2 text-caption transition-colors pointer-coarse:pt-2", cur.id === p.id ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
+              className={tab}
             >
-              {/* The underline spans the label, not the button's padding. */}
-              <span className="block border-b-2 border-transparent pb-1.5 pointer-coarse:pb-3 group-aria-pressed:border-foreground group-aria-pressed:in-[[data-glide]]:border-transparent">{p.label}</span>
+              <span className={tabLabel}>{p.label}</span>
             </button>
           ))}
-          <Glide line selector="[aria-pressed=true] > span" className="bottom-0 h-0.5 bg-foreground" />
+          <Glide line selector="[aria-pressed=true] > span" className={tabLine} />
         </div>
       </div>
-      {/* Left out of the card's width, so a long command is cut short rather than widening the card. */}
-      <div className="flex items-center gap-2 py-1.5 pe-1.5 ps-4 contain-inline-size">
+      {/* Left out of the width, so a long command is cut short rather than widening the box. The end padding centres the copy button under the arrow. */}
+      <div className="flex items-center gap-2 py-1.5 pe-1 ps-4 contain-inline-size">
         <code key={cur.id} className="min-w-0 flex-1 truncate font-mono text-control">{cur.shown ?? cur.cmd}</code>
         <CopyButton text={cur.cmd} onCopy={() => track("install_copy", { pkg: cur.id })} />
       </div>

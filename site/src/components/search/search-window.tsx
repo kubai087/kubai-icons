@@ -9,9 +9,8 @@ import { usePathname } from "next/navigation";
 import { showPassage } from "@/components/docs/found-passage";
 import { usePrefs } from "@/components/browser/prefs";
 import { IntentLink } from "@/components/kit/intent-link";
-import { chip } from "@/components/kit/styles";
+import { chip, textLink } from "@/components/kit/styles";
 import { ArrowDownIcon, ArrowLeftIcon, ArrowUpIcon, CircleXFillIcon, CommandIcon, EnterKeyIcon, FileTextIcon, SearchIcon } from "@/components/kit/ui-icons";
-import { Button, buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
@@ -286,7 +285,7 @@ function SearchPanel({ phone, mac, input, clear, left, onClose }: { phone: boole
             autoCapitalize="off"
             spellCheck={false}
             enterKeyHint="go"
-            className="h-full min-w-0 flex-1 bg-transparent text-field outline-none placeholder:text-muted-foreground"
+            className="h-full min-w-0 flex-1 bg-transparent text-body outline-none placeholder:text-muted-foreground"
           />
           {q && (
             <button type="button" aria-label={tr("Clear", "清除")} {...clearing} className={cn("group/clear tap relative -ms-3 grid h-full w-10 shrink-0 place-items-center text-muted-foreground", !phone && "-me-3")}>
@@ -319,19 +318,19 @@ function SearchPanel({ phone, mac, input, clear, left, onClose }: { phone: boole
         {waiting && <Waiting cols={cols} />}
         {failed && !data && (
           <Message title={tr("The search could not be loaded.", "搜索未能加载。")}>
-            <Button variant="outline" onClick={retry}>{tr("Try again", "重试")}</Button>
+            <button type="button" onClick={retry} className={cn("tap relative", textLink)}>{tr("Try again", "重试")}</button>
           </Message>
         )}
         {empty && (
           <Message title={tr("No results for “{query}”", "未找到与“{query}”相关的结果", { query })}>
-            {scope && <Button variant="outline" onMouseDown={(e) => e.preventDefault()} onClick={() => setScope(null)}>{tr("Search icons and docs", "搜索图标和文档")}</Button>}
-            {scope !== "docs" && <a href={requestUrl(query)} target="_blank" rel="noreferrer" onClick={() => track("request_icon", { q: query })} className={buttonVariants()}>{tr("Request this icon", "申请此图标")}</a>}
+            {scope && <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => setScope(null)} className={cn("tap relative", textLink)}>{tr("Search icons and docs", "搜索图标和文档")}</button>}
+            {scope !== "docs" && <a href={requestUrl(query)} target="_blank" rel="noreferrer" onClick={() => track("request_icon", { q: query })} className={cn("tap relative", textLink)}>{tr("Request this icon", "申请此图标")}</a>}
           </Message>
         )}
         {groups.map((g) => (
           <div key={g.id} role="group" aria-labelledby={`${id}-${g.id}`} className="not-first:mt-3">
             <div className={cn("flex h-9 items-center justify-between", phone ? "px-2" : "px-2.5")}>
-              <p id={`${id}-${g.id}`} className="text-caption font-semibold text-muted-foreground">{g.label}</p>
+              <p id={`${id}-${g.id}`} className="text-caption text-muted-foreground">{g.label}</p>
               {g.clearable && <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { clearRecent(); setRecent([]); }} className={textButton}>{tr("Clear", "清除")}</button>}
             </div>
             {Boolean(g.icons?.length) && (
@@ -392,11 +391,11 @@ function DocRow({ doc, picked, line }: { doc: DocItem["doc"]; picked: boolean; l
       <span aria-hidden className={cn("grid size-9 shrink-0 place-items-center rounded-control bg-surface text-muted-foreground", !line && "self-start")}><FileTextIcon className="size-[18px]" /></span>
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline gap-2">
-          <span className="truncate text-control font-medium text-foreground"><Marked parts={doc.title} /></span>
+          <span className="truncate text-control font-semibold text-foreground"><Marked parts={doc.title} /></span>
           <span className="shrink-0 text-caption text-muted-foreground">{doc.group}</span>
         </span>
         <span lang={doc.english ? "en" : undefined} className={cn("text-caption text-muted-foreground [overflow-wrap:anywhere]", line ? "line-clamp-1" : "mt-0.5 line-clamp-2")}>
-          {doc.heading && !line && <span className="me-1.5 font-medium text-foreground/80">{doc.heading}</span>}
+          {doc.heading && !line && <span className="me-1.5 text-foreground">{doc.heading}</span>}
           <Marked parts={line ? trimLead(doc.passage) : doc.passage} />
         </span>
       </span>
@@ -417,9 +416,9 @@ const MoreRow = ({ label, picked }: { label: string; picked: boolean }) => (
 
 /** What fills the list when there are no results to. */
 const Message = ({ title, children }: { title: string; children: ReactNode }) => (
-  <div className="grid justify-items-center gap-5 px-6 pt-20 text-center">
-    <p className="max-w-full text-subheading font-semibold [overflow-wrap:anywhere]">{title}</p>
-    <div className="flex flex-wrap justify-center gap-2">{children}</div>
+  <div className="grid justify-items-center gap-2 px-6 pt-16 text-center text-control text-muted-foreground">
+    <p className="max-w-full [overflow-wrap:anywhere]">{title}</p>
+    <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-foreground">{children}</div>
   </div>
 );
 
