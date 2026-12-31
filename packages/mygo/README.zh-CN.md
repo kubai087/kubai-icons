@@ -19,7 +19,7 @@
 go get github.com/kubai087/kubai-icons/packages/mygo/kubai@latest
 ```
 
-需要 Go 1.27.3 和 MyGo v0.8.3 或更高版本，与 MyGo 本身的要求一致。模块的版本号与 npm 包一致（标签为 `packages/mygo/vX.Y.Z`），同一版本对应同一次 Kubai Icons 发布里的图标；再次 `go get` 这个模块的 `@latest` 即可升级。
+需要 Go 1.27.3 和 MyGo v1.0.0-beta.13 或更高版本，与 MyGo 本身的要求一致。模块的版本号与 npm 包一致（标签为 `packages/mygo/vX.Y.Z`），同一版本对应同一次 Kubai Icons 发布里的图标；再次 `go get` 这个模块的 `@latest` 即可升级。
 
 ## 用法
 
@@ -27,14 +27,15 @@ go get github.com/kubai087/kubai-icons/packages/mygo/kubai@latest
 
 ```go
 import (
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/kubai087/kubai-icons/packages/mygo/kubai"
 )
 
-func sidebar(c *ui.Context) {
-	ui.Row(c).Gap(8).Children(func() {
-		kubai.Folder().View(c, kubai.Options{Size: 24})
-		ui.Text(c, "Documents")
+func sidebar() {
+	ui.Row().Style(style.Gap(8)).Children(func() {
+		kubai.Folder().View(kubai.Options{Size: 24})
+		ui.Text("Documents")
 	})
 }
 ```
@@ -46,12 +47,12 @@ func sidebar(c *ui.Context) {
 | 字段 | 作用 |
 |---|---|
 | `Size` | 图标画布的边长，单位 DIP，默认 24。阴影会略超出这个范围。 |
-| `Color` | 主色，图标的所有颜色都由它推导，默认 `kubai.DefaultColor`（#5393FF）。 |
+| `Color`、`ColorFunc` | 主色，图标的所有颜色都由它推导，默认 `kubai.DefaultColor`（#5393FF）。支持主题 `style.Color` 语义色；设置 `ColorFunc` 时按信号响应式更新。 |
 | `Variant` | `kubai.Color`，或清透风格 `kubai.Soft`。 |
 | `BadgeColor`、`SemanticBadge` | 角标圆盘的颜色，或使用各角标自带的语义色：加是绿色，删是红色。 |
-| `Hovered` | 按悬停状态播放动画，让父元素来驱动：`Options{Hovered: row.Hovered()}`。 |
+| `Hovered` | `func() bool`，返回 true 时按悬停状态播放动画，让父元素来驱动：`Options{Hovered: hovered.Get}`。 |
 | `Still` | 不响应指针。 |
-| `Active` | 点击切换类图标（`Icon.Tap()`，比如书签）的已选中状态。 |
+| `Active` | `func() bool`，点击切换类图标（`Icon.Tap()`，比如书签）的已选中状态。 |
 | `NoShadow` | 不画投影。 |
 | `Label` | 给辅助技术的名称；不设置时视为装饰元素。 |
 
@@ -73,10 +74,10 @@ import (
     "github.com/kubai087/kubai-icons/packages/mygo/line"
 )
 
-outline := line.Camera().View(c, line.Options{Size: 24})
-filled := line.Camera().View(c, line.Options{Size: 24, Variant: line.Fill})
-tinted := line.Camera().View(c, line.Options{Size: 24, Variant: line.SolidTint, StrokeWidth: 1.5})
-twoTone := duotone.Camera().View(c, duotone.Options{Size: 24})
+outline := line.Camera().View(line.Options{Size: 24})
+filled := line.Camera().View(line.Options{Size: 24, Variant: line.Fill})
+tinted := line.Camera().View(line.Options{Size: 24, Variant: line.SolidTint, StrokeWidth: 1.5})
+twoTone := duotone.Camera().View(duotone.Options{Size: 24})
 ```
 
 线性图标提供与网页版相同的四种变体，用 `Variant` 选择：`line.Outline`（默认）、`line.LineDuo`、`line.Fill` 和 `line.SolidTint`；`StrokeWidth` 设置描边宽度，大于 0 的任意值都可以，默认 2。`Color` 设置线性图标的描边颜色（默认黑色）或双色图标的主色（默认 #5A76F2）；浅色默认按网页版的方式由它调出，也可以用 `Light`（双色图标的主体、线性双色图标的浅色部分）和 `FillColor`（面性填充图标的填色区域）指定。`BadgeColor` 设置角标颜色，默认与 `Color` 相同；`SemanticBadge: true` 让线性图标的角标使用各自含义的颜色：加是绿色，删是红色。`Still: true` 关闭悬停动效，`SVG(options, false)` 返回静止状态的图标。双色图标保持悬停姿态，直到指针离开；线性动效播放一次，循环动效在指针停留时重复。

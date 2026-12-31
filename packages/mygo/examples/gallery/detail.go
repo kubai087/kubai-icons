@@ -4,143 +4,199 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/kubai087/kubai-icons/packages/mygo/all"
 	"github.com/kubai087/kubai-icons/packages/mygo/kubai"
 )
 
 // detail shows the chosen icon: large, its names, the Go code that shows it as the toolbar sets it, and the other versions of its base icon.
-func (g *gallery) detail(c *ui.Context, w words) {
-	t := c.Theme()
-	e, ok := g.chosen()
-	ui.Scroll(c).Grow(1).Children(func() {
-		ui.Column(c).Padding(20).Gap(16).Children(func() {
-			if !ok {
-				ui.Column(c).Gap(14).Padding(40, 8).Center().Children(func() {
-					kubai.Shapes().View(c, kubai.Options{Size: 72, Color: accents[g.accent].color, Variant: kubai.Variant(g.variant), Hovered: g.demo(c, "", false), Still: true})
-					ui.Text(c, w.pick).FontSize(13).TextColor(t.TextMuted).Wrap()
-				})
-				return
-			}
-			ic := e.Icon()
-
-			ui.Column(c).Gap(4).Children(func() {
-				ui.Text(c, w.label(e)).FontSize(18).Bold().Wrap()
-				ui.Text(c, w.categoryName(e.Category)).FontSize(12).TextColor(t.TextMuted)
-			})
-
-			stage := ui.Column(c).Height(220).Center().Gap(14).Radius(14).Background(t.Background).Border(1, t.Border)
-			stage.Children(func() {
-				o := g.options()
-				o.Size = 112
-				o.Hovered = g.demo(c, e.Name, stage.Hovered())
-				o.Active = g.active
-				o.Label = w.label(e)
-				ic.View(c, o)
-				hint := w.previewDemo
-				switch prefs := c.Preferences(); {
-				case prefs.ReduceMotion:
-					hint = w.previewHint // no loop then, the pointer plays it
-				case !prefs.Hover():
-					hint = w.previewDemoTouch
+func (g *gallery) detail(v *galleryView) {
+	c := ui.Current()
+	ui.ScrollView().Style(style.Grow(1)).Children(func() {
+		ui.Column().Style(style.Padding(20), style.Gap(16)).Children(func() {
+			ui.Dynamic(func() {
+				w := say(c)
+				t := c.Theme()
+				selName := v.selName.Get()
+				e, ok := g.entryByName(selName)
+				if !ok {
+					ui.Column().Style(style.Gap(14), style.Padding(40, 8), style.Align(style.Center), style.Justify(style.Center)).Children(func() {
+						kubai.Shapes().View(kubai.Options{
+							Size:      72,
+							ColorFunc: func() style.Color { return accents[v.accent.Get()].color },
+							Variant:   kubai.Variant(v.variant.Get()),
+							Hovered:   v.demoOn.Get,
+							Still:     true,
+						})
+						ui.Text(w.pick).Style(style.FontSize(13), style.TextColor(t.TextMuted))
+					})
+					return
 				}
-				ui.Text(c, hint).FontSize(11).TextColor(t.TextMuted)
-			})
-			if ic.Tap() {
-				ui.Toggle(c, &g.active, w.active)
-			}
+				ic := e.Icon()
 
-			ui.Column(c).Gap(8).Children(func() {
-				row := func(k, v string, mono bool) {
-					ui.Row(c).Gap(10).AlignItems(ui.Baseline).Children(func() {
-						ui.Text(c, k).FontSize(12).TextColor(t.TextMuted).Width(52)
-						txt := ui.Text(c, v).FontSize(12).Selectable().Wrap().Shrink(1)
-						if mono {
-							txt.Font("monospace")
-						}
+				ui.Column().Style(style.Gap(4)).Children(func() {
+					ui.Text(w.label(e)).Style(style.FontSize(18), style.FontWeight(style.Bold))
+					ui.Text(w.categoryName(e.Category)).Style(style.FontSize(12), style.TextColor(t.TextMuted))
+				})
+
+				stageHovered := ui.NewSignal(false)
+				ui.Watch(stageHovered.Get, func(in, _ bool) {
+					v.stageHovered.Set(in)
+				})
+				ui.OnCleanup(func() {
+					v.stageHovered.Set(false)
+				})
+				stage := ui.Column().Style(
+					style.Height(220),
+					style.Align(style.Center),
+					style.Justify(style.Center),
+					style.Gap(14),
+					style.Radius(14),
+					style.Background(t.Background),
+					style.BorderWidth(1),
+					style.BorderColor(t.Border),
+				).OnHover(stageHovered.Set)
+				stage.Children(func() {
+					ic.View(kubai.Options{
+						Size:          112,
+						ColorFunc:     func() style.Color { return accents[v.accent.Get()].color },
+						Variant:       kubai.Variant(v.variant.Get()),
+						SemanticBadge: true,
+						Hovered: func() bool {
+							return stageHovered.Get() || v.demoOn.Get()
+						},
+						Active: v.active.Get,
+						Label:  w.label(e),
+					})
+					hint := w.previewDemo
+					switch prefs := c.Preferences(); {
+					case prefs.ReduceMotion:
+						hint = w.previewHint // no loop then, the pointer plays it
+					case !prefs.Hover():
+						hint = w.previewDemoTouch
+					}
+					ui.Text(hint).Style(style.FontSize(11), style.TextColor(t.TextMuted))
+				})
+				if ic.Tap() {
+					ui.Toggle(v.active, w.active)
+				}
+
+				ui.Column().Style(style.Gap(8)).Children(func() {
+					row := func(k, val string, mono bool) {
+						ui.Row().Style(style.Gap(10), style.Align(style.Baseline)).Children(func() {
+							ui.Text(k).Style(style.FontSize(12), style.TextColor(t.TextMuted), style.Width(52))
+							attrs := []style.Attr{style.FontSize(12), style.Shrink(1)}
+							if mono {
+								attrs = append(attrs, style.Font("monospace"))
+							}
+							ui.Text(val).Style(attrs...).Selectable()
+						})
+					}
+					row(w.name, e.Name, true)
+					row(w.function, "kubai."+e.GoName+"()", true)
+					row(w.inCategory, w.categoryName(e.Category), false)
+				})
+
+				codeMemo := ui.NewMemo(func() string {
+					return g.codeFor(e, ic, v.size.Get(), v.accent.Get(), v.variant.Get(), v.active.Get())
+				})
+				ui.Column().Style(style.Gap(8)).Children(func() {
+					ui.Row().Style(style.Align(style.Center)).Children(func() {
+						ui.Text(w.code).Style(style.FontSize(12), style.FontWeight(style.Bold))
+						ui.Spacer()
+						ui.PrimaryButton(func() string {
+							if v.copied.Get() == codeMemo.Get() {
+								return w.copied
+							}
+							return w.copyCode
+						}).OnClick(func() {
+							v.copy(c, codeMemo.Peek())
+						})
+					})
+					pal := lightCode
+					if t.Dark {
+						pal = darkCode
+					}
+					ui.Box().Style(
+						style.Padding(12, 14),
+						style.Radius(10),
+						style.Background(t.Background),
+						style.BorderWidth(1),
+						style.BorderColor(t.Border),
+					).Children(func() {
+						ui.Spans(func() []ui.Span {
+							return highlight(strings.ReplaceAll(codeMemo.Get(), "\t", "  "), pal)
+						}).Style(style.Font("monospace"), style.FontSize(12), style.LineHeight(1.5)).Selectable()
+					})
+				})
+
+				versions := g.versions(e)
+				if len(versions) > 1 {
+					ui.Column().Style(style.Gap(8)).Children(func() {
+						ui.Textf("%s · %d", w.variants, len(versions)).Style(style.FontSize(12), style.FontWeight(style.Bold))
+						ui.Box().Style(style.Columns(style.Repeat(5, style.Fr(1))), style.Gap(6)).Children(func() {
+							for _, ver := range versions {
+								ver := ver
+								cellHovered := ui.NewSignal(false)
+								selected := ver.Name == e.Name
+								attrs := []style.Attr{
+									style.Align(style.Center),
+									style.Justify(style.Center),
+									style.Padding(8),
+									style.Radius(8),
+									style.Cursor(style.CursorPointer),
+								}
+								if selected {
+									attrs = append(attrs, style.Background(t.SurfacePressed), style.BorderWidth(1), style.BorderColor(t.Accent))
+								} else {
+									attrs = append(attrs, style.Hover(style.Background(t.SurfaceHover)))
+								}
+								cell := ui.Column().Style(attrs...).Tooltip(w.label(ver)).OnHover(cellHovered.Set).OnClick(func() {
+									v.choose(ver.Name)
+								})
+								cell.Children(func() {
+									ver.Icon().View(kubai.Options{
+										Size:          28,
+										ColorFunc:     func() style.Color { return accents[v.accent.Get()].color },
+										Variant:       kubai.Variant(v.variant.Get()),
+										SemanticBadge: true,
+										Hovered:       cellHovered.Get,
+									})
+								})
+							}
+						})
 					})
 				}
-				row(w.name, e.Name, true)
-				row(w.function, "kubai."+e.GoName+"()", true)
-				row(w.inCategory, w.categoryName(e.Category), false)
 			})
-
-			code := g.code(e, ic)
-			ui.Column(c).Gap(8).Children(func() {
-				ui.Row(c).AlignItems(ui.Center).Children(func() {
-					ui.Text(c, w.code).FontSize(12).Bold()
-					ui.Spacer(c)
-					label := w.copyCode
-					if g.copied == code {
-						label = w.copied
-					}
-					if ui.PrimaryButton(c, label).Clicked() {
-						g.copy(c, code)
-					}
-				})
-				pal := lightCode
-				if t.Dark {
-					pal = darkCode
-				}
-				ui.Box(c).Padding(12, 14).Radius(10).Background(t.Background).Border(1, t.Border).Children(func() {
-					ui.RichText(c, highlight(strings.ReplaceAll(code, "\t", "  "), pal)...).Font("monospace").FontSize(12).LineHeight(1.5).Selectable()
-				})
-			})
-
-			versions := g.versions(e)
-			if len(versions) > 1 {
-				ui.Column(c).Gap(8).Children(func() {
-					ui.Textf(c, "%s · %d", w.variants, len(versions)).FontSize(12).Bold()
-					ui.Grid(c).Columns(5).Gap(6).Children(func() {
-						for _, v := range versions {
-							cell := ui.Column(c.Key("v-" + v.Name)).Center().Padding(8).Radius(8).Cursor(ui.CursorPointer).Tooltip(w.label(v))
-							switch {
-							case v.Name == e.Name:
-								cell.Background(t.SurfacePressed).Border(1, t.Accent)
-							case cell.Hovered():
-								cell.Background(t.SurfaceHover)
-							}
-							if cell.Clicked() {
-								g.choose(v.Name)
-							}
-							cell.Children(func() {
-								o := g.options()
-								o.Size = 28
-								o.Hovered = cell.Hovered()
-								v.Icon().View(c, o)
-							})
-						}
-					})
-				})
-			}
 		})
 	})
 }
 
-// code is the Go call that shows the icon with the toolbar's settings, leaving out the defaults.
-func (g *gallery) code(e all.Entry, ic *kubai.Icon) string {
+// codeFor is the Go call that shows the icon with the toolbar's settings, leaving out the defaults.
+func (g *gallery) codeFor(e all.Entry, ic *kubai.Icon, size float64, accent, variant int, active bool) string {
 	var opts []string
-	if g.size != 24 {
-		opts = append(opts, fmt.Sprintf("Size: %.0f", g.size))
+	if size != 24 {
+		opts = append(opts, fmt.Sprintf("Size: %.0f", size))
 	}
-	if g.accent != 0 {
-		c := accents[g.accent].color
-		opts = append(opts, fmt.Sprintf(`Color: ui.Hex("#%02X%02X%02X")`, c.R, c.G, c.B))
+	if accent != 0 {
+		c := accents[accent].color
+		opts = append(opts, fmt.Sprintf(`Color: style.Hex("#%02X%02X%02X")`, c.R, c.G, c.B))
 	}
-	if g.variant == 1 {
+	if variant == 1 {
 		opts = append(opts, "Variant: kubai.Soft")
 	}
 	if ic.Tone() != "" {
 		opts = append(opts, "SemanticBadge: true")
 	}
-	if ic.Tap() && g.active {
-		opts = append(opts, "Active: true")
+	if ic.Tap() && active {
+		opts = append(opts, "Active: func() bool { return true }")
 	}
 	// The call breaks after the icon so that each line fits the panel, whatever the icon's name.
 	if len(opts) == 0 {
-		return fmt.Sprintf("kubai.%s().\n\tView(c, kubai.Options{})", e.GoName)
+		return fmt.Sprintf("kubai.%s().\n\tView(kubai.Options{})", e.GoName)
 	}
-	return fmt.Sprintf("kubai.%s().\n\tView(c, kubai.Options{\n\t\t%s,\n\t})", e.GoName, strings.Join(opts, ",\n\t\t"))
+	return fmt.Sprintf("kubai.%s().\n\tView(kubai.Options{\n\t\t%s,\n\t})", e.GoName, strings.Join(opts, ",\n\t\t"))
 }
 
 // versions lists the base icon of e and every composite of it.

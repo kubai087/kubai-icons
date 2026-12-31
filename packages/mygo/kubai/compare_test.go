@@ -10,6 +10,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/kubai087/kubai-icons/packages/mygo/all"
 	"github.com/kubai087/kubai-icons/packages/mygo/kubai"
@@ -46,10 +47,10 @@ func TestWriteFrames(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			img := ui.Render(func(c *ui.Context) {
-				ui.Box(c).Size(px, px).Children(func() {
-					ui.Box(c).Absolute().Left(off).Top(off).Size(size, size).Children(func() {
-						ic.Frame(c, kubai.Options{}, size, v)
+			img := ui.Render(func() {
+				ui.Box().Style(style.Width(px), style.Height(px)).Children(func() {
+					ui.Box().Style(style.Position(style.Absolute), style.Left(off), style.Top(off), style.Width(size), style.Height(size)).Children(func() {
+						ic.Frame(kubai.Options{}, size, v)
 					})
 				})
 			}, px, px, 1)

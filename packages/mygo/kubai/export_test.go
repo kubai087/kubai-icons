@@ -4,13 +4,14 @@ import (
 	"testing"
 	"time"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
 // Frame draws the icon at hover progress v (0 to 1) on its way in, size DIPs square, for tests that compare poses.
-func (ic *Icon) Frame(c *ui.Context, o Options, size float32, v float64) {
+func (ic *Icon) Frame(o Options, size float32, v float64) {
 	at := &motion{from: v, to: v}
-	ui.Box(c).Size(size, size).Draw(ic.painter(ic.paint(o), at, nil, false, !o.NoShadow))
+	ui.Box().Style(style.Width(size), style.Height(size)).Draw(ic.painter(ic.paint(o), at, nil, false, !o.NoShadow))
 }
 
 // Pose renders the icon at hover progress v and toggle progress a, on its way out (back to rest) or in.

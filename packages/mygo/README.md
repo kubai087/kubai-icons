@@ -19,7 +19,7 @@ Written by [@houko](https://github.com/houko) (小莫) as [yldm-tech/mygo-kubai-
 go get github.com/kubai087/kubai-icons/packages/mygo/kubai@latest
 ```
 
-Requires Go 1.27.3 and MyGo v0.8.3 or later, as MyGo does. The module's versions are those of the npm packages (tags `packages/mygo/vX.Y.Z`), so a version holds the icons of the same Kubai Icons release; `go get` the module `@latest` again to upgrade.
+Requires Go 1.27.3 and MyGo v1.0.0-beta.13 or later, as MyGo does. The module's versions are those of the npm packages (tags `packages/mygo/vX.Y.Z`), so a version holds the icons of the same Kubai Icons release; `go get` the module `@latest` again to upgrade.
 
 ## Use
 
@@ -27,14 +27,15 @@ Each icon is a function returning a shared `*kubai.Icon`. `View` shows it and pl
 
 ```go
 import (
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/kubai087/kubai-icons/packages/mygo/kubai"
 )
 
-func sidebar(c *ui.Context) {
-	ui.Row(c).Gap(8).Children(func() {
-		kubai.Folder().View(c, kubai.Options{Size: 24})
-		ui.Text(c, "Documents")
+func sidebar() {
+	ui.Row().Style(style.Gap(8)).Children(func() {
+		kubai.Folder().View(kubai.Options{Size: 24})
+		ui.Text("Documents")
 	})
 }
 ```
@@ -46,12 +47,12 @@ Names follow upstream's ids in MixedCaps: `folder-plus` is `FolderPlus`, `wifi-o
 | Field | Effect |
 |---|---|
 | `Size` | Side of the icon's canvas in DIPs, 24 by default. The shadow reaches a little past it. |
-| `Color` | The accent every colour of the icon derives from, `kubai.DefaultColor` (#5393FF) by default. |
+| `Color`, `ColorFunc` | The accent every colour of the icon derives from, `kubai.DefaultColor` (#5393FF) by default. Accepts themed `style.Color` tokens; `ColorFunc`, when set, is followed reactively. |
 | `Variant` | `kubai.Color`, or `kubai.Soft` for the clear look. |
 | `BadgeColor`, `SemanticBadge` | Ink of a corner badge's disc, or each badge's own colour: green for add, red for remove. |
-| `Hovered` | Plays the motion as if hovered, so a parent can drive it: `Options{Hovered: row.Hovered()}`. |
+| `Hovered` | `func() bool` that plays the motion while it reports true, so a parent can drive it: `Options{Hovered: hovered.Get}`. |
 | `Still` | Ignores the pointer. |
-| `Active` | The toggled state of an icon a click toggles (`Icon.Tap()`), such as a saved bookmark. |
+| `Active` | `func() bool` for the toggled state of an icon a click toggles (`Icon.Tap()`), such as a saved bookmark. |
 | `NoShadow` | Leaves out the drop shadow. |
 | `Label` | Names the icon for assistive technology; without one it is a decoration. |
 
@@ -73,10 +74,10 @@ import (
     "github.com/kubai087/kubai-icons/packages/mygo/line"
 )
 
-outline := line.Camera().View(c, line.Options{Size: 24})
-filled := line.Camera().View(c, line.Options{Size: 24, Variant: line.Fill})
-tinted := line.Camera().View(c, line.Options{Size: 24, Variant: line.SolidTint, StrokeWidth: 1.5})
-twoTone := duotone.Camera().View(c, duotone.Options{Size: 24})
+outline := line.Camera().View(line.Options{Size: 24})
+filled := line.Camera().View(line.Options{Size: 24, Variant: line.Fill})
+tinted := line.Camera().View(line.Options{Size: 24, Variant: line.SolidTint, StrokeWidth: 1.5})
+twoTone := duotone.Camera().View(duotone.Options{Size: 24})
 ```
 
 Line icons come in the same four variants as on the web, `line.Outline` (the default), `line.LineDuo`, `line.Fill` and `line.SolidTint`, chosen with `Variant`, and at any stroke width above 0 with `StrokeWidth` (2 by default). `Color` sets the stroke color (black by default) or the two-tone accent (#5A76F2 by default); the light tones are mixed from it as on the web unless you set `Light` (a two-tone icon's body, a line-duo icon's light parts) or `FillColor` (a solid-tint icon's areas). `BadgeColor` sets the corner badge, which takes `Color` by default, and `SemanticBadge: true` inks a line icon's badge in its meaning's color, green for add and red for remove. `Still: true` turns off the motion on hover, and `SVG(options, false)` returns an icon at rest. A two-tone icon holds its hover pose until the pointer leaves; a line motion plays once, and looping ones repeat while the pointer stays.
