@@ -4,12 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Collapsible } from "@base-ui/react/collapsible";
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
-import { ChevronDownIcon, ExternalLinkIcon, GithubIcon, LanguagesIcon, LayoutGridIcon, MessageIcon, MoreIcon, UploadIcon, Link2Icon, XBrandIcon, XIcon } from "@/components/kit/ui-icons";
+import { ChevronDownIcon, ExternalLinkIcon, GithubIcon, LanguagesIcon, LayoutGridIcon, MessageIcon, MoreIcon, SparklesIcon, UploadIcon, Link2Icon, XBrandIcon, XIcon } from "@/components/kit/ui-icons";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { track } from "@/lib/analytics";
 import { absolute } from "@/lib/seo";
+import { LONG_NAV } from "@/lib/i18n";
 import { AUTHOR, authorName, feedbackUrl, REPO } from "@/lib/site";
 import { LanguageItems, useLanguages } from "./language-switch";
 import { ThemeMenuItem } from "./theme-toggle";
@@ -58,6 +59,12 @@ function HeaderMenuPanel({ className }: { className?: string }) {
             )}
           >
             <ScrollArea variant="menu stable" viewClassName="overscroll-contain p-(--menu-pad) [--scrollbar-ends:14px]">
+              {/* In the bar from md, as SiteHeader has it. */}
+              {LONG_NAV.has(locale) && (
+                <DropdownMenuItem className={cn(ITEM, "md:hidden")} render={<Link href={loc("/skill/")} />}>
+                  <SparklesIcon />{tr("Skill", "Skill")}
+                </DropdownMenuItem>
+              )}
               <DropdownMenuItem className={ITEM} render={<Link href={loc("/icons/submit/")} />}>
                 <UploadIcon />{tr("Submit an icon", "提交图标")}
               </DropdownMenuItem>

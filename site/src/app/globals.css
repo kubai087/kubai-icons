@@ -434,6 +434,13 @@
 }
 .swap-pop { animation: swap-pop 0.28s cubic-bezier(.34, 1.56, .64, 1) backwards; }
 
+/* The passage a search result led to (docs/found-passage.tsx), lit up for a moment. The spread reaches
+   past the text without moving it. */
+@keyframes found {
+  0%, 45% { background-color: color-mix(in oklab, var(--brand) 18%, transparent); box-shadow: 0 0 0 6px color-mix(in oklab, var(--brand) 18%, transparent); }
+}
+[data-found] { border-radius: 2px; animation: found 2.4s ease-out; }
+
 /* A name that takes another's place in a short list: both slide the way the list goes (--way, 1 or -1),
    out of sight at the edges. The easing is Material 3's "emphasized". */
 @keyframes slide-in {

@@ -6,7 +6,7 @@ import { buttonVariants } from "./ui/button";
 import { REPO, fetchStars } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { useLocale, useTr } from "@/lib/use-locale";
-import type { Locale } from "@/lib/i18n";
+import { LONG_NAV } from "@/lib/i18n";
 
 /** v2: the first key stamped a failed request as a new reading, so its counts cannot be trusted. */
 const KEY = "kubai-github-stars-v2";
@@ -17,9 +17,6 @@ const FRESH = 5 * 60 * 1000;
 const AT_BUILD = Number(process.env.NEXT_PUBLIC_GITHUB_STARS) || null;
 /** When AT_BUILD was read; 0 when the build could not read it. */
 const BUILT_AT = Number(process.env.NEXT_PUBLIC_GITHUB_STARS_AT) || 0;
-
-/** Languages whose nav labels fill a phone's bar. The logo waits for a wider screen there, so the nav keeps its room. */
-const LONG_NAV = new Set<Locale>(["de", "ru", "tr", "id", "vi", "ja"]);
 
 /** `at` is when `stars` was read from GitHub; `tried` is the last request, which may have failed. */
 type Reading = { stars: number | null; at: number; tried: number };
@@ -43,6 +40,7 @@ function savedStars(reading: Reading | null): number | null {
 /** A link to the repository showing its current star count. */
 export function GitHubStars({ className }: { className?: string }) {
   const tr = useTr();
+  // The logo waits for a wider screen there, so the nav keeps its room.
   const longNav = LONG_NAV.has(useLocale());
   const [stars, setStars] = useState(AT_BUILD);
 

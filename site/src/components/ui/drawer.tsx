@@ -13,7 +13,7 @@ const Drawer = (props: DrawerPrimitive.Root.Props) => <DrawerPrimitive.Root {...
 const DrawerTrigger = (props: DrawerPrimitive.Trigger.Props) => <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...props} />;
 
 /** The panel with its handle and close button. Put what scrolls in a DrawerBody; anything beside it stays in reach. */
-function DrawerContent({ className, closeClassName, children, ...props }: Omit<DrawerPrimitive.Popup.Props, "className"> & { className?: string; closeClassName?: string }) {
+function DrawerContent({ className, closeClassName, showCloseButton = true, children, ...props }: Omit<DrawerPrimitive.Popup.Props, "className"> & { className?: string; closeClassName?: string; showCloseButton?: boolean }) {
   return (
     <DrawerPrimitive.Portal>
       <DrawerPrimitive.Backdrop className={cn("fixed inset-0 z-50 bg-black opacity-[calc(var(--backdrop-opacity)*(1-var(--drawer-swipe-progress)))] transition-opacity duration-300 [--backdrop-opacity:0.35] data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*300ms)] data-starting-style:opacity-0 data-swiping:duration-0 dark:[--backdrop-opacity:0.55]", EASE)} />
@@ -30,7 +30,7 @@ function DrawerContent({ className, closeClassName, children, ...props }: Omit<D
         >
           <span aria-hidden className="pointer-events-none absolute inset-x-0 top-1.5 z-10 mx-auto h-1 w-9 rounded-pill bg-foreground/20" />
           {children}
-          <DrawerPrimitive.Close render={<CloseButton className={cn(closeCorner, closeClassName)} />} />
+          {showCloseButton && <DrawerPrimitive.Close render={<CloseButton className={cn(closeCorner, closeClassName)} />} />}
         </DrawerPrimitive.Popup>
       </DrawerPrimitive.Viewport>
     </DrawerPrimitive.Portal>

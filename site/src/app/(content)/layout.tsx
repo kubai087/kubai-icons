@@ -1,4 +1,5 @@
 import { DocsFooter } from "@/components/docs/docs-footer";
+import { FoundPassage } from "@/components/docs/found-passage";
 import { DocsBottomNav, DocsSidebar } from "@/components/docs/docs-nav";
 import { Container } from "@/components/kit/layout";
 import { PageFade } from "@/components/kit/page-fade";
@@ -15,6 +16,7 @@ export default function ContentLayout({ children }: { children: React.ReactNode 
       </aside>
       <div id="docs-content" className="min-w-0"><PageFade>{children}<DocsFooter /></PageFade></div>
       <DocsBottomNav />
+      <FoundPassage />
     </Container>
   );
 }

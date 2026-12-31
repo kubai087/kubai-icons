@@ -24,6 +24,7 @@ import { setPath, type BrowserSet } from "@/learn/set-paths";
 import { useLineSetting } from "@/lib/line-settings";
 import { latestIn, loadIcon, loadIndex, loadKeywords, loadKeywordsLater, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
 import { track } from "@/lib/analytics";
+import { onBrowseRequest } from "@/lib/browse-request";
 import { markFeatureSeen, markIconSeen, markNewSetSeen, useFeatureSeen, useNewSetSeen } from "@/lib/seen-new";
 import { decodeSketchQuery, encodeSketchStrokes, loadSketch, searchSketch } from "@/lib/sketch";
 import type { Stroke } from "@/lib/sketch-ink";
@@ -176,6 +177,13 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   }, []);
   useEffect(load, [load]);
   useEffect(() => { if (index) writeUrl({ q, cat, icon: open?.name ?? "", style: prefs.style, sketch: encodeSketchStrokes(strokes) }); }, [q, cat, open, index, prefs.style, strokes]);
+  // An icon found with the site's search on this page opens here.
+  useEffect(() => onBrowseRequest(({ style, icon }) => {
+    setPrefs({ style });
+    setOpenColor(null);
+    setOpen((index && listOf(index, style).find((i) => i.name === icon)) ?? null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }), [index]);
   const sketchActive = strokes.length > 0;
   const needSketch = sketchOpen || sketchActive;
   useEffect(() => {
@@ -245,7 +253,8 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   const styleCats = useMemo(() => (duo && index ? cats.filter((c) => listOf(index, styleKey).some((i) => i.category === c.id)) : cats), [duo, index, cats, styleKey]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.key === "/" || (e.key === "k" && (e.metaKey || e.ctrlKey))) && document.activeElement?.tagName !== "INPUT") {
+      // ⌘K opens the site's search, on this page too.
+      if (e.key === "/" && !e.metaKey && !e.ctrlKey && document.activeElement?.tagName !== "INPUT") {
         e.preventDefault();
         input.current?.focus();
         // The shortcut puts the caret in the field as a click would, so the field's edge stays plain too.
@@ -437,6 +446,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
             <SearchIcon className="pointer-events-none absolute top-1/2 start-3.5 size-[18px] -translate-y-1/2 text-muted-foreground" />
             <Input
               ref={input}
+              data-own-search
               value={q}
               onChange={(e) => { setQ(e.target.value); }}
               onFocus={() => { loadKeywords(locale).catch(() => { /* names and tags still search */ }); }}
