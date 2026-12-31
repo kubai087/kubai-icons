@@ -65,7 +65,7 @@ export function SearchWindow({ open, onOpenChange, input, mac }: SearchWindowPro
         finalFocus={finalFocus}
         showCloseButton={false}
         backdrop={false}
-        className="top-[clamp(3rem,12vh,8rem)] flex h-[min(38rem,calc(100dvh-clamp(3rem,12vh,8rem)-2rem))] translate-y-0 flex-col gap-0 overflow-hidden p-0 shadow-2xl sm:max-w-[min(42.5rem,calc(100%-2rem))]"
+        className="top-[clamp(3rem,12vh,8rem)] flex h-[min(30rem,calc(100dvh-clamp(3rem,12vh,8rem)-2rem))] translate-y-0 flex-col gap-0 overflow-hidden p-0 shadow-2xl sm:max-w-[min(35rem,calc(100%-2rem))]"
       >
         <DialogTitle className="sr-only">{title}</DialogTitle>
         {panel}
@@ -86,7 +86,7 @@ type Picked = { key: string; view: string; by: "keys" | "pointer"; col: number }
 
 /** The pages offered before anything is typed. */
 const STARTERS = ["/docs/", "/docs/react/", "/docs/guides/styles/", "/docs/customize/", "/docs/guides/button-hover/", "/skill/"];
-const COLS = { phone: 4, wide: 6 };
+const COLS = { phone: 4, wide: 5 };
 /** The most icons listed at once. */
 const MOST = 300;
 
@@ -263,21 +263,11 @@ function SearchPanel({ phone, mac, input, clear, left, onClose }: { phone: boole
   const waiting = !data && !failed;
   const empty = Boolean(data && query && !rows.length);
   const scopes: { id: Scope; label: string }[] = [{ id: "icons", label: tr("Icons", "图标") }, { id: "docs", label: tr("Docs", "文档") }];
-  // Beside the field, or on a phone, which has no room there, under it. On a phone all are as wide as the
-  // longest label; beside the field only the short ones are alike, or long labels would leave it no room.
-  const tabs = (
-    <div role="group" aria-label={tr("Search in", "搜索范围")} className={cn("shrink-0 gap-1", phone ? "grid w-fit auto-cols-fr grid-flow-col" : "flex *:min-w-13")}>
-      {[{ id: null, label: tr("All", "全部") }, ...scopes].map((s) => (
-        // A press leaves the focus in the field, so typing carries on.
-        <button key={s.id ?? "all"} type="button" aria-pressed={scope === s.id} onMouseDown={(e) => e.preventDefault()} onClick={() => setScope(s.id)} className={cn(chip({ active: scope === s.id }), "justify-center")}>{s.label}</button>
-      ))}
-    </div>
-  );
   return (
     <>
-      <div className={cn("flex shrink-0 items-center", phone ? "gap-3.5 ps-3 pe-4.5 pt-5 pb-2" : "gap-3 border-b ps-4.5 pe-2.5")}>
+      <div className={cn("flex shrink-0 items-center", phone ? "gap-3.5 ps-3 pe-4.5 pt-5 pb-2" : "border-b px-4.5")}>
         {/* On a phone the field has a box, with the way out beside it. */}
-        <div className={cn("flex min-w-0 flex-1 items-center gap-3", phone ? "h-10 rounded-lg border border-input-edge bg-input-fill ps-3 shadow-(--control-field-shadow)" : "h-12")}>
+        <div className={cn("flex min-w-0 flex-1 items-center gap-3", phone ? "h-10 rounded-lg border border-input-edge bg-input-fill ps-3 shadow-(--control-field-shadow)" : "h-11.5")}>
           <SearchIcon className="size-[18px] shrink-0 text-muted-foreground" />
           <input
             ref={input}
@@ -299,15 +289,24 @@ function SearchPanel({ phone, mac, input, clear, left, onClose }: { phone: boole
             className="h-full min-w-0 flex-1 bg-transparent text-field outline-none placeholder:text-muted-foreground"
           />
           {q && (
-            <button type="button" aria-label={tr("Clear", "清除")} {...clearing} className="group/clear tap relative -ms-3 grid h-full w-10 shrink-0 place-items-center text-muted-foreground">
+            <button type="button" aria-label={tr("Clear", "清除")} {...clearing} className={cn("group/clear tap relative -ms-3 grid h-full w-10 shrink-0 place-items-center text-muted-foreground", !phone && "-me-3")}>
               {/* Faded as a whole: a clear colour would show darker where its line lies over its fill. */}
               <CircleXFillIcon className="size-4 opacity-50 transition-opacity group-hover/clear:opacity-100" />
             </button>
           )}
         </div>
-        {phone ? <button type="button" onClick={onClose} className="tap relative shrink-0 text-control text-foreground">{tr("Cancel", "取消")}</button> : tabs}
+        {phone && <button type="button" onClick={onClose} className="tap relative shrink-0 text-control text-foreground">{tr("Cancel", "取消")}</button>}
       </div>
-      {phone && <div className="shrink-0 border-b px-3 pb-2.5">{tabs}</div>}
+      {/* The line parts the field from what is under it. On a phone the field's own box does, and the line is under the tabs. */}
+      <div className={cn("shrink-0", phone ? "border-b px-3 pb-2.5" : "px-2 pt-2")}>
+        {/* All as wide as the longest label. */}
+        <div role="group" aria-label={tr("Search in", "搜索范围")} className="grid w-fit auto-cols-fr grid-flow-col gap-1">
+          {[{ id: null, label: tr("All", "全部") }, ...scopes].map((s) => (
+            // A press leaves the focus in the field, so typing carries on.
+            <button key={s.id ?? "all"} type="button" aria-pressed={scope === s.id} onMouseDown={(e) => e.preventDefault()} onClick={() => setScope(s.id)} className={cn(chip({ active: scope === s.id }), "justify-center")}>{s.label}</button>
+          ))}
+        </div>
+      </div>
       <ScrollArea
         ref={list}
         id={`${id}-list`}
@@ -347,8 +346,8 @@ function SearchPanel({ phone, mac, input, clear, left, onClose }: { phone: boole
             )}
             {g.rows?.map((item) => {
               const picked = item.key === current;
-              const row = { ...option(item), className: cn("flex w-full items-center gap-3 rounded-control px-2.5 text-start outline-none", item.type === "doc" ? "py-2" : "h-10", picked && "bg-muted") };
-              const content = item.type === "doc" ? <DocRow doc={item.doc} picked={picked} /> : <MoreRow label={item.label} picked={picked} />;
+              const row = { ...option(item), className: cn("flex w-full items-center gap-3 rounded-control px-2.5 text-start outline-none", item.type === "doc" ? (phone ? "py-2" : "py-1.5") : phone ? "h-10" : "h-9", picked && "bg-muted") };
+              const content = item.type === "doc" ? <DocRow doc={item.doc} picked={picked} line={!phone} /> : <MoreRow label={item.label} picked={picked} />;
               return item.href ? <IntentLink key={item.key} href={item.href} {...row}>{content}</IntentLink> : <button key={item.key} type="button" {...row}>{content}</button>;
             })}
           </div>
@@ -375,18 +374,30 @@ const Key = ({ icon: Icon, className }: { icon: typeof EnterKeyIcon; className?:
 /** The mark at the end of the picked row. Its place is kept, so nothing moves as the pick does. */
 const Enter = ({ shown }: { shown: boolean }) => <Key icon={EnterKeyIcon} className={cn("pointer-coarse:hidden", !shown && "invisible")} />;
 
-function DocRow({ doc, picked }: { doc: DocItem["doc"]; picked: boolean }) {
+/** A passage on one line: only a few words stay before its first match, so the match shows before the line ends. */
+const LEAD = 24;
+function trimLead(parts: Part[]): Part[] {
+  const at = parts.findIndex((p) => p.hit);
+  const lead = parts.slice(0, Math.max(at, 0)).map((p) => p.text).join("");
+  const size = /[\u2e80-\uffef]/.test(lead) ? LEAD / 2 : LEAD;
+  if (lead.length <= size) return parts;
+  const tail = lead.slice(-size);
+  return [{ text: `…${tail.slice(tail.trimEnd().indexOf(" ") + 1)}` }, ...parts.slice(at)];
+}
+
+/** `line`: its passage takes one line, without the heading it is under. */
+function DocRow({ doc, picked, line }: { doc: DocItem["doc"]; picked: boolean; line: boolean }) {
   return (
     <>
-      <span aria-hidden className="grid size-9 shrink-0 place-items-center self-start rounded-control bg-surface text-muted-foreground"><FileTextIcon className="size-[18px]" /></span>
+      <span aria-hidden className={cn("grid size-9 shrink-0 place-items-center rounded-control bg-surface text-muted-foreground", !line && "self-start")}><FileTextIcon className="size-[18px]" /></span>
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline gap-2">
           <span className="truncate text-control font-medium text-foreground"><Marked parts={doc.title} /></span>
           <span className="shrink-0 text-caption text-muted-foreground">{doc.group}</span>
         </span>
-        <span lang={doc.english ? "en" : undefined} className="mt-0.5 line-clamp-2 text-caption text-muted-foreground [overflow-wrap:anywhere]">
-          {doc.heading && <span className="me-1.5 font-medium text-foreground/80">{doc.heading}</span>}
-          <Marked parts={doc.passage} />
+        <span lang={doc.english ? "en" : undefined} className={cn("text-caption text-muted-foreground [overflow-wrap:anywhere]", line ? "line-clamp-1" : "mt-0.5 line-clamp-2")}>
+          {doc.heading && !line && <span className="me-1.5 font-medium text-foreground/80">{doc.heading}</span>}
+          <Marked parts={line ? trimLead(doc.passage) : doc.passage} />
         </span>
       </span>
       <Enter shown={picked} />
