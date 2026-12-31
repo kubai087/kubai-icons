@@ -1,5 +1,13 @@
 # kubai-icons-solid
 
+## 0.41.1
+
+### Patch Changes
+
+- Clicking an icon in Chromium browsers no longer draws a focus ring around it, and Tab no longer stops at an icon that has no `tabindex`. An icon with a `tabindex` still takes focus, plays its motion on keyboard focus and shows the ring. ([#444](https://github.com/kubai087/kubai-icons/pull/444))
+- Updated dependencies:
+  - kubai-icons@0.41.1
+
 ## 0.41.0
 
 ### Minor Changes
