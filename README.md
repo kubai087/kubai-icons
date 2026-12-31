@@ -58,7 +58,7 @@
 | Part | What you get |
 | --- | --- |
 | **Agent skill** | The rules, engine and self-check behind every icon in the library. With the skill installed, Claude Code, Codex or another coding agent can draw the icons a product needs in the same style. |
-| **Icon library** | More than 6,000 icons in three styles, covering over 1,550 objects, with badged and slashed "off" versions. Available for React, Vue, Svelte, Solid, SwiftUI, Flutter, Go (MyGo and NSGo), Rust, plain JavaScript, web components and static SVG. MIT licensed. |
+| **Icon library** | More than 6,000 icons in three styles, covering over 1,600 objects, with badged and slashed "off" versions. Available for React, Vue, Svelte, Solid, SwiftUI, Flutter, Go (MyGo and NSGo), Rust, plain JavaScript, web components and static SVG. MIT licensed. |
 | **Website** | [icons.kubai.design](https://icons.kubai.design/), in 16 languages. Icons can be searched by name, shape or meaning, recolored and reshaped, copied as code or as a prompt for an agent, downloaded as SVG or PNG, and saved as a collection in a ZIP file. |
 
 ## Install the skill

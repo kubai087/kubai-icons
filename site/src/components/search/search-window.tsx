@@ -295,11 +295,14 @@ function SearchPanel({ phone, mac, input, clear, left, onClose }: { phone: boole
         </div>
         {phone && <button type="button" onClick={onClose} className="tap relative shrink-0 text-control text-foreground">{tr("Cancel", "取消")}</button>}
       </div>
-      <div role="group" aria-label={tr("Search in", "搜索范围")} className="flex shrink-0 gap-1 border-b px-3 pb-2.5">
-        {[{ id: null, label: tr("All", "全部") }, ...scopes].map((s) => (
-          // A press leaves the focus in the field, so typing carries on.
-          <button key={s.id ?? "all"} type="button" aria-pressed={scope === s.id} onMouseDown={(e) => e.preventDefault()} onClick={() => setScope(s.id)} className={chip({ active: scope === s.id })}>{s.label}</button>
-        ))}
+      <div className="shrink-0 border-b px-3 pb-2.5">
+        {/* All as wide as the longest label. */}
+        <div role="group" aria-label={tr("Search in", "搜索范围")} className="grid w-fit auto-cols-fr grid-flow-col gap-1">
+          {[{ id: null, label: tr("All", "全部") }, ...scopes].map((s) => (
+            // A press leaves the focus in the field, so typing carries on.
+            <button key={s.id ?? "all"} type="button" aria-pressed={scope === s.id} onMouseDown={(e) => e.preventDefault()} onClick={() => setScope(s.id)} className={cn(chip({ active: scope === s.id }), "justify-center")}>{s.label}</button>
+          ))}
+        </div>
       </div>
       <ScrollArea
         ref={list}
