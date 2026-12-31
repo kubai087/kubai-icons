@@ -50,7 +50,7 @@ export function SearchWindow({ open, onOpenChange, input, mac }: SearchWindowPro
   if (phone) {
     return (
       <Drawer open={open} onOpenChange={change}>
-        <DrawerContent initialFocus={input} finalFocus={finalFocus} backdrop={false} className="h-[calc(100dvh-2.5rem+3rem)] shadow-2xl" showCloseButton={false}>
+        <DrawerContent initialFocus={input} finalFocus={finalFocus} backdrop={false} className="h-[calc(100dvh-2.5rem+3rem)]" showCloseButton={false}>
           <DrawerTitle className="sr-only">{title}</DrawerTitle>
           {panel}
         </DrawerContent>
@@ -265,7 +265,7 @@ function SearchPanel({ phone, mac, input, clear, left, onClose }: { phone: boole
   const scopes: { id: Scope; label: string }[] = [{ id: "icons", label: tr("Icons", "图标") }, { id: "docs", label: tr("Docs", "文档") }];
   return (
     <>
-      <div className={cn("flex shrink-0 items-center", phone ? "gap-3.5 ps-3 pe-4.5 pt-5 pb-2" : "border-b px-4.5")}>
+      <div className={cn("flex shrink-0 items-center", phone ? "gap-3 px-4 pt-5 pb-2.5" : "border-b px-4.5")}>
         {/* On a phone the field has a box, with the way out beside it. */}
         <div className={cn("flex min-w-0 flex-1 items-center gap-3", phone ? "h-10 rounded-lg border border-input-edge bg-input-fill ps-3 shadow-(--control-field-shadow)" : "h-11.5")}>
           <SearchIcon className="size-[18px] shrink-0 text-muted-foreground" />
@@ -298,7 +298,7 @@ function SearchPanel({ phone, mac, input, clear, left, onClose }: { phone: boole
         {phone && <button type="button" onClick={onClose} className="tap relative shrink-0 text-control text-foreground">{tr("Cancel", "取消")}</button>}
       </div>
       {/* The line parts the field from what is under it. On a phone the field's own box does, and the line is under the tabs. */}
-      <div className={cn("shrink-0", phone ? "border-b px-3 pb-2.5" : "px-2 pt-2")}>
+      <div className={cn("shrink-0", phone ? "border-b px-4 pb-2.5" : "px-2 pt-2")}>
         {/* All as wide as the longest label. */}
         <div role="group" aria-label={tr("Search in", "搜索范围")} className="grid w-fit auto-cols-fr grid-flow-col gap-1">
           {[{ id: null, label: tr("All", "全部") }, ...scopes].map((s) => (
@@ -330,7 +330,7 @@ function SearchPanel({ phone, mac, input, clear, left, onClose }: { phone: boole
         )}
         {groups.map((g) => (
           <div key={g.id} role="group" aria-labelledby={`${id}-${g.id}`} className="not-first:mt-3">
-            <div className="flex h-9 items-center justify-between px-2.5">
+            <div className={cn("flex h-9 items-center justify-between", phone ? "px-2" : "px-2.5")}>
               <p id={`${id}-${g.id}`} className="text-caption font-semibold text-muted-foreground">{g.label}</p>
               {g.clearable && <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { clearRecent(); setRecent([]); }} className={textButton}>{tr("Clear", "清除")}</button>}
             </div>
@@ -346,7 +346,7 @@ function SearchPanel({ phone, mac, input, clear, left, onClose }: { phone: boole
             )}
             {g.rows?.map((item) => {
               const picked = item.key === current;
-              const row = { ...option(item), className: cn("flex w-full items-center gap-3 rounded-control px-2.5 text-start outline-none", item.type === "doc" ? (phone ? "py-2" : "py-1.5") : phone ? "h-10" : "h-9", picked && "bg-muted") };
+              const row = { ...option(item), className: cn("flex w-full items-center gap-3 rounded-control text-start outline-none", phone ? "px-2" : "px-2.5", item.type === "doc" ? (phone ? "py-2" : "py-1.5") : phone ? "h-10" : "h-9", picked && "bg-muted") };
               const content = item.type === "doc" ? <DocRow doc={item.doc} picked={picked} line={!phone} /> : <MoreRow label={item.label} picked={picked} />;
               return item.href ? <IntentLink key={item.key} href={item.href} {...row}>{content}</IntentLink> : <button key={item.key} type="button" {...row}>{content}</button>;
             })}

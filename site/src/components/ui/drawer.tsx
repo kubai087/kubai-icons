@@ -12,7 +12,7 @@ const EASE = "ease-[cubic-bezier(0.32,0.72,0,1)]";
 const Drawer = (props: DrawerPrimitive.Root.Props) => <DrawerPrimitive.Root {...props} />;
 const DrawerTrigger = (props: DrawerPrimitive.Trigger.Props) => <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...props} />;
 
-/** The panel with its handle and close button. Put what scrolls in a DrawerBody; anything beside it stays in reach. Without a `backdrop` the page behind isn't dimmed; a tap on it closes the drawer either way. */
+/** The panel with its handle and close button. Put what scrolls in a DrawerBody; anything beside it stays in reach. Without a `backdrop` the page behind isn't dimmed and a shadow above the panel sets it apart; a tap on the page closes the drawer either way. */
 function DrawerContent({ className, closeClassName, showCloseButton = true, backdrop = true, children, ...props }: Omit<DrawerPrimitive.Popup.Props, "className"> & { className?: string; closeClassName?: string; showCloseButton?: boolean; backdrop?: boolean }) {
   return (
     <DrawerPrimitive.Portal>
@@ -23,6 +23,8 @@ function DrawerContent({ className, closeClassName, showCloseButton = true, back
           data-slot="drawer-content"
           className={cn(
             "relative -mb-12 flex max-h-[calc(100dvh-2.5rem+3rem)] w-full flex-col rounded-t-panel bg-popover pb-12 text-control text-popover-foreground ring-1 ring-float-edge outline-none [transform:translateY(var(--drawer-swipe-movement-y))] transition-transform duration-300 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*300ms)] data-ending-style:[transform:translateY(calc(100%-3rem+2px))] data-starting-style:[transform:translateY(calc(100%-3rem+2px))] data-swiping:select-none",
+            // Closed, it lies lower than its own height, so none of the shadow shows over the screen's edge.
+            !backdrop && "shadow-[0_-10px_40px_rgb(0_0_0/0.14)] data-ending-style:[transform:translateY(100%)] data-starting-style:[transform:translateY(100%)] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.05),0_-10px_40px_rgb(0_0_0/0.5)]",
             EASE,
             className,
           )}
