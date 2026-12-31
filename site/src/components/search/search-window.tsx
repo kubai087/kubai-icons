@@ -10,7 +10,7 @@ import { showPassage } from "@/components/docs/found-passage";
 import { usePrefs } from "@/components/browser/prefs";
 import { IntentLink } from "@/components/kit/intent-link";
 import { chip } from "@/components/kit/styles";
-import { ArrowDownIcon, ArrowLeftIcon, ArrowUpIcon, CircleXIcon, CommandIcon, EnterKeyIcon, FileTextIcon, SearchIcon } from "@/components/kit/ui-icons";
+import { ArrowDownIcon, ArrowLeftIcon, ArrowUpIcon, CircleXFillIcon, CommandIcon, EnterKeyIcon, FileTextIcon, SearchIcon } from "@/components/kit/ui-icons";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
@@ -263,10 +263,20 @@ function SearchPanel({ phone, mac, input, clear, left, onClose }: { phone: boole
   const waiting = !data && !failed;
   const empty = Boolean(data && query && !rows.length);
   const scopes: { id: Scope; label: string }[] = [{ id: "icons", label: tr("Icons", "图标") }, { id: "docs", label: tr("Docs", "文档") }];
+  // Beside the field, or on a phone, which has no room there, under it. On a phone all are as wide as the
+  // longest label; beside the field only the short ones are alike, or long labels would leave it no room.
+  const tabs = (
+    <div role="group" aria-label={tr("Search in", "搜索范围")} className={cn("shrink-0 gap-1", phone ? "grid w-fit auto-cols-fr grid-flow-col" : "flex *:min-w-13")}>
+      {[{ id: null, label: tr("All", "全部") }, ...scopes].map((s) => (
+        // A press leaves the focus in the field, so typing carries on.
+        <button key={s.id ?? "all"} type="button" aria-pressed={scope === s.id} onMouseDown={(e) => e.preventDefault()} onClick={() => setScope(s.id)} className={cn(chip({ active: scope === s.id }), "justify-center")}>{s.label}</button>
+      ))}
+    </div>
+  );
   return (
     <>
-      <div className={cn("flex shrink-0 items-center", phone ? "gap-3.5 ps-3 pe-4.5 pt-5 pb-2" : "px-4.5 pt-1.5")}>
-        {/* On a phone the field has a box, with the cross that clears it inside and the way out beside it. */}
+      <div className={cn("flex shrink-0 items-center", phone ? "gap-3.5 ps-3 pe-4.5 pt-5 pb-2" : "gap-3 border-b ps-4.5 pe-2.5")}>
+        {/* On a phone the field has a box, with the way out beside it. */}
         <div className={cn("flex min-w-0 flex-1 items-center gap-3", phone ? "h-10 rounded-lg border border-input-edge bg-input-fill ps-3 shadow-(--control-field-shadow)" : "h-12")}>
           <SearchIcon className="size-[18px] shrink-0 text-muted-foreground" />
           <input
@@ -288,23 +298,16 @@ function SearchPanel({ phone, mac, input, clear, left, onClose }: { phone: boole
             enterKeyHint="go"
             className="h-full min-w-0 flex-1 bg-transparent text-field outline-none placeholder:text-muted-foreground"
           />
-          {q && (phone ? (
-            <button type="button" aria-label={tr("Clear", "清除")} {...clearing} className="tap relative -ms-3 grid h-full w-10 shrink-0 place-items-center text-muted-foreground">
-              <CircleXIcon className="size-4" />
+          {q && (
+            <button type="button" aria-label={tr("Clear", "清除")} {...clearing} className="group/clear tap relative -ms-3 grid h-full w-10 shrink-0 place-items-center text-muted-foreground">
+              {/* Faded as a whole: a clear colour would show darker where its line lies over its fill. */}
+              <CircleXFillIcon className="size-4 opacity-50 transition-opacity group-hover/clear:opacity-100" />
             </button>
-          ) : <button type="button" {...clearing} className={cn(textButton, "shrink-0")}>{tr("Clear", "清除")}</button>)}
+          )}
         </div>
-        {phone && <button type="button" onClick={onClose} className="tap relative shrink-0 text-control text-foreground">{tr("Cancel", "取消")}</button>}
+        {phone ? <button type="button" onClick={onClose} className="tap relative shrink-0 text-control text-foreground">{tr("Cancel", "取消")}</button> : tabs}
       </div>
-      <div className="shrink-0 border-b px-3 pb-2.5">
-        {/* All as wide as the longest label. */}
-        <div role="group" aria-label={tr("Search in", "搜索范围")} className="grid w-fit auto-cols-fr grid-flow-col gap-1">
-          {[{ id: null, label: tr("All", "全部") }, ...scopes].map((s) => (
-            // A press leaves the focus in the field, so typing carries on.
-            <button key={s.id ?? "all"} type="button" aria-pressed={scope === s.id} onMouseDown={(e) => e.preventDefault()} onClick={() => setScope(s.id)} className={cn(chip({ active: scope === s.id }), "justify-center")}>{s.label}</button>
-          ))}
-        </div>
-      </div>
+      {phone && <div className="shrink-0 border-b px-3 pb-2.5">{tabs}</div>}
       <ScrollArea
         ref={list}
         id={`${id}-list`}

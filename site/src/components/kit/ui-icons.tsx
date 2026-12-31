@@ -121,6 +121,7 @@ export const CircleAlertIcon = still(circleAlert, "CircleAlertIcon");
 export const CircleCheckIcon = still(circleCheck, "CircleCheckIcon");
 export const CircleCheckFillIcon = still(circleCheck, "CircleCheckFillIcon", "fill");
 export const CircleXIcon = still(circleX, "CircleXIcon");
+export const CircleXFillIcon = still(circleX, "CircleXFillIcon", "fill");
 export const CommandIcon = still(command, "CommandIcon");
 export const EnterKeyIcon = still(cornerDownLeft, "EnterKeyIcon");
 export const EraserIcon = still(eraser, "EraserIcon");
