@@ -1,5 +1,14 @@
 # kubai-icons-static
 
+## 0.42.0
+
+### Patch Changes
+
+- The line `bookmark` no longer squashes its top edge on hover: the ribbon draws up and hangs down again with its top edge in place, at the same stroke width. ([#451](https://github.com/kubai087/kubai-icons/pull/451))
+- In the fill variant, search icons, keys and scissors keep their lenses, bows and finger rings open, so they read as what they are. ([#451](https://github.com/kubai087/kubai-icons/pull/451))
+- Redraw the line icon `shapes` larger, and `shapes-ai` with it: the square and circle grow by a quarter and the gaps between the three shapes are even. They used to be so small that they nearly closed at heavier strokes. ([#451](https://github.com/kubai087/kubai-icons/pull/451))
+- In the `solid-tint` variant, the round user icons with a badge (`user-round-check`, `user-round-plus` and six others) no longer show a light circle below the ring. ([#451](https://github.com/kubai087/kubai-icons/pull/451))
+
 ## 0.41.1
 
 ### Patch Changes

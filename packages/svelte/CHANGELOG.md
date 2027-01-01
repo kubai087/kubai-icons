@@ -1,5 +1,24 @@
 # kubai-icons-svelte
 
+## 0.42.0
+
+### Minor Changes
+
+- Line icons that turn a device between portrait and landscape and keep it there: `OrientationToggle`, `PhoneOrientationToggle`, `TabletOrientationToggle` and `FrameOrientationToggle` in `line/toggles`. The idea comes from the motion submitted in [#421](https://github.com/kubai087/kubai-icons/issues/421) and [#422](https://github.com/kubai087/kubai-icons/issues/422). ([#451](https://github.com/kubai087/kubai-icons/pull/451), thanks [@AprDeci](https://github.com/AprDeci))
+- Line icons with two states: `line/toggles` has 134 icons that turn from one state into the other when `active` changes or they are clicked, such as `HeartToggle`, `MicToggle`, `LockToggle` and `PlayToggle`. Each change follows the object: a door, a folder, a book, an envelope and a lock open in depth, a slash is drawn on or wiped off with the gap beside it, an arrow goes where it points and comes back as the other one, and an outline grows or draws back along its own line to make room for a badge. Hovering a toggle only stirs it; the state changes on a click. A click never makes the picture jump: what is left of a hover motion dies away on top of the change, and a change clicked again goes back from where it is. A mark moves in a way that suits it while it fills: the heart beats, the star spins, the bookmark's ribbon hangs down and the pin is pressed in. `CopyToggle`, `DownloadToggle` and the others that report a finished action go back by themselves, and those for navigation stay chosen when they are clicked again. `createIcon` takes `onActiveChange`, which reports a click that turned the icon. Toggles have an entry of their own, so ordinary icons stay the same size. ([#451](https://github.com/kubai087/kubai-icons/pull/451))
+  
+  The native packages have them too, with the same motion. Each passes the state the way it does elsewhere: `active` in React Native, `isOn` in SwiftUI, `selected` in Flutter, `Player::select` in Rust, `active` in NSH, and `Active` in MyGo and NSGo.
+- `rtl.css` mirrors the icons that point along the line of reading, such as back, reply, send and sidebars, where the text runs right to left. Add the class `kubai-keep` to leave an icon as it is, or `kubai-mirror` to mirror any other one. ([#451](https://github.com/kubai087/kubai-icons/pull/451))
+
+### Patch Changes
+
+- The line `bookmark` no longer squashes its top edge on hover: the ribbon draws up and hangs down again with its top edge in place, at the same stroke width. ([#451](https://github.com/kubai087/kubai-icons/pull/451))
+- In the fill variant, search icons, keys and scissors keep their lenses, bows and finger rings open, so they read as what they are. ([#451](https://github.com/kubai087/kubai-icons/pull/451))
+- Redraw the line icon `shapes` larger, and `shapes-ai` with it: the square and circle grow by a quarter and the gaps between the three shapes are even. They used to be so small that they nearly closed at heavier strokes. ([#451](https://github.com/kubai087/kubai-icons/pull/451))
+- In the `solid-tint` variant, the round user icons with a badge (`user-round-check`, `user-round-plus` and six others) no longer show a light circle below the ring. ([#451](https://github.com/kubai087/kubai-icons/pull/451))
+- Updated dependencies:
+  - kubai-icons@0.42.0
+
 ## 0.41.1
 
 ### Patch Changes
