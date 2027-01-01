@@ -1,12 +1,13 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 
 export const metadata = pageMeta({ title: "JavaScript icons & web component", path: "/docs/javascript/", description: "Create animated SVG icons from plain JavaScript or the kubai-icon web component, with no framework and tree-shakable imports." });
 
 export default function Page() {
   return (
     <Prose>
+      <Banner name="javascript" />
       <Title lead={<><code>kubai-icons</code> creates icons from plain JavaScript and provides the <code>&lt;kubai-icon&gt;</code> web component.</>}>
         JavaScript
       </Title>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Code, Prose, Title } from "@/components/docs/prose";
+import { Banner, Code, Prose, Title } from "@/components/docs/prose";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({ title: "Solid 动态图标", path: "/zh/docs/solid/", description: "安装 kubai-icons-solid，在 Solid 1.9+ 和 SolidStart 中使用带悬停动效的 SVG 组件。" });
@@ -7,6 +7,7 @@ export const metadata = pageMeta({ title: "Solid 动态图标", path: "/zh/docs/
 export default function Page() {
   return (
     <Prose>
+      <Banner name="solid" />
       <Title lead={<><code>kubai-icons-solid</code> 提供带动效的 SVG 组件，适用于 Solid 1.9+ 和 SolidStart。</>}>
         Solid
       </Title>

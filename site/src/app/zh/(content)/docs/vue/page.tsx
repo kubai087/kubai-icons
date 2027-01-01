@@ -1,12 +1,13 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 
 export const metadata = pageMeta({ title: "Vue 3 动态图标", path: "/zh/docs/vue/", description: "安装 kubai-icons-vue，以 Vue 3 组件的形式使用 SVG 动态图标，并可设置悬停动效、颜色和角标。" });
 
 export default function Page() {
   return (
     <Prose>
+      <Banner name="vue" />
       <Title lead={<><code>kubai-icons-vue</code> 将每个图标封装为一个 Vue 组件，要求 Vue 3.3 或更高版本。</>}>
         Vue
       </Title>

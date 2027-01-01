@@ -1,6 +1,6 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 import { PACKAGES, REPO } from "@/lib/site";
 
 export const metadata = pageMeta({ title: "React Native 动态图标", path: "/zh/docs/react-native/", description: "安装 kubai-icons-react-native，在 React Native 和 Expo 应用中以组件形式使用分层、双色和线性图标，点按时播放动效。" });
@@ -8,6 +8,7 @@ export const metadata = pageMeta({ title: "React Native 动态图标", path: "/z
 export default function Page() {
   return (
     <Prose>
+      <Banner name="react-native" />
       <Title lead={<><code>kubai-icons-react-native</code> 以 React Native 组件的形式提供分层、双色和线性图标，动效与网页版相同。图标用 <code>react-native-svg</code> 绘制，支持 Expo。</>}>React Native</Title>
       <h2>安装</h2>
       <p>使用 Expo：</p>

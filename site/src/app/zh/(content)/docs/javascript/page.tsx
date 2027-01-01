@@ -1,12 +1,13 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 
 export const metadata = pageMeta({ title: "JavaScript 图标与 Web Component", path: "/zh/docs/javascript/", description: "无需框架，通过原生 JavaScript 或 kubai-icon Web Component 创建 SVG 动态图标，导入方式支持摇树优化。" });
 
 export default function Page() {
   return (
     <Prose>
+      <Banner name="javascript" />
       <Title lead={<><code>kubai-icons</code> 通过原生 JavaScript 创建图标，并提供 <code>&lt;kubai-icon&gt;</code> Web Component。</>}>
         JavaScript
       </Title>

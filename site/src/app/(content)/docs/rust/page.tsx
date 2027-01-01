@@ -1,5 +1,5 @@
 import { pageMeta } from "@/lib/seo";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 import { REPO, RUST_PACKAGE } from "@/lib/site";
 
 export const metadata = pageMeta({ title: "Animated icons for Rust", path: "/docs/rust/", description: "Add the kubai-icons crate to draw the layered, two-tone and line icons and their hover motion as SVG in any Rust program." });
@@ -7,6 +7,7 @@ export const metadata = pageMeta({ title: "Animated icons for Rust", path: "/doc
 export default function Page() {
   return (
     <Prose>
+      <Banner name="rust" />
       <Title lead={<><code>kubai-icons</code> is a Rust crate that writes the layered, two-tone and line icons as SVG, at rest or at any moment of the same motion as on the web. It runs no JavaScript and depends on no UI toolkit.</>}>Rust</Title>
       <h2>Install</h2>
       <Code lang="bash" code={`cargo add ${RUST_PACKAGE}`} />

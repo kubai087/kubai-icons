@@ -1,6 +1,6 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 import { REPO, SWIFT_REPO } from "@/lib/site";
 import { PACKAGE_VERSION } from "@/lib/version";
 
@@ -9,6 +9,7 @@ export const metadata = pageMeta({ title: "Animated SwiftUI icons", path: "/docs
 export default function Page() {
   return (
     <Prose>
+      <Banner name="swift" />
       <Title lead={<><code>KubaiIcons</code> is a Swift package that draws the icons natively in SwiftUI, each with the same motion as on the web. It uses no web view and no SVG renderer, and has no dependencies.</>}>Swift</Title>
       <h2>Install</h2>
       <p>In Xcode, choose <strong>File › Add Package Dependencies…</strong> and enter the package URL:</p>

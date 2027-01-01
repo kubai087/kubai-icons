@@ -1,5 +1,5 @@
 import { pageMeta } from "@/lib/seo";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 import { FLUTTER_PACKAGE, REPO } from "@/lib/site";
 
 export const metadata = pageMeta({ title: "Animated icons for Flutter", path: "/docs/flutter/", description: "Add the kubai_icons package to draw the layered, two-tone and line icons and play their motion natively in a Flutter app, on every platform." });
@@ -7,6 +7,7 @@ export const metadata = pageMeta({ title: "Animated icons for Flutter", path: "/
 export default function Page() {
   return (
     <Prose>
+      <Banner name="flutter" />
       <Title lead={<><code>kubai_icons</code> is a Flutter package that draws the layered, two-tone and line icons itself, each with the same motion as on the web. It uses no SVG files and no icon font, and has no dependencies.</>}>Flutter</Title>
       <h2>Install</h2>
       <Code lang="bash" code={`flutter pub add ${FLUTTER_PACKAGE}`} />

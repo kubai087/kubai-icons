@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Code, Prose, Title } from "@/components/docs/prose";
+import { Banner, Code, Prose, Title } from "@/components/docs/prose";
+import { ShapesIcon } from "@/components/kit/ui-icons";
 import { StyleCommandNote } from "@/components/style-command-note";
 import { learnMeta, learnPage } from "@/learn/pages";
 
@@ -10,7 +11,8 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
-      <Title lead="The style engine reshapes the line set anywhere between round and sharp — dial in a look in the icon browser, then run one command to bring it into your project.">
+      <Banner name="style-engine" />
+      <Title icon={<ShapesIcon strokeWidth={2.5} />} lead="The style engine reshapes the line set anywhere between round and sharp — dial in a look in the icon browser, then run one command to bring it into your project.">
         {page.title}
       </Title>
       <h2>Dial in a style</h2>

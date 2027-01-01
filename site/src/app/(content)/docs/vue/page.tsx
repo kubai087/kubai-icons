@@ -1,12 +1,13 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 
 export const metadata = pageMeta({ title: "Animated Vue 3 icons", path: "/docs/vue/", description: "Install kubai-icons-vue and use animated SVG icons as Vue 3 components, with hover motion, color and badge options." });
 
 export default function Page() {
   return (
     <Prose>
+      <Banner name="vue" />
       <Title lead={<><code>kubai-icons-vue</code> provides each icon as a Vue component. It requires Vue 3.3 or later.</>}>
         Vue
       </Title>

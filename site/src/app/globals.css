@@ -626,13 +626,15 @@
      in columns that line up from row to row. This suits comparisons and short values.
    - stack-phone: every cell gets a line of its own, without headings. This suits cells that
      read well by themselves.
+   - links-phone: the row is one link, to the page its last cell links to: a name over its
+     description, with a chevron in place of the link's text. This suits lists of pages.
    - props-phone: a name with its default value at the end of the line, and the description
      below at full width. */
 @media (width < 40rem) {
   .prose-table :is(th, td):last-child { padding-inline-end: 0; }
   /* Lets a list of names in the first column wrap between them where the text has no spaces. */
   .prose-table td:first-child { overflow-wrap: anywhere; }
-  .prose-table table:not(.stack-phone, .props-phone):has(th:nth-child(3):last-child) {
+  .prose-table table:not(.stack-phone, .links-phone, .props-phone):has(th:nth-child(3):last-child) {
     display: grid;
     grid-template-columns: fit-content(50%) 1fr;
     :is(thead, tbody, tr) { display: contents; }
@@ -648,6 +650,27 @@
     td:first-child { padding-bottom: 0.25rem; font-weight: 600; }
     td:not(:first-child) { border-top: 0; padding-block: 0 0.375rem; overflow-wrap: anywhere; }
     td:last-child { padding-bottom: 0.625rem; }
+  }
+  .prose-table table.links-phone {
+    &, tbody { display: block; }
+    thead { display: none; }
+    tr { position: relative; display: grid; grid-template-columns: 1fr auto; column-gap: 0.75rem; border-top: 1px solid var(--border); padding-block: 0.625rem; }
+    td { border-top: 0; padding: 0; }
+    td:first-child { font-weight: 600; }
+    td:first-child code { background: none; padding: 0; }
+    td:nth-child(2) { grid-row: 2; color: var(--muted-foreground); }
+    td:last-child { grid-area: 1 / 2 / span 2; align-self: center; }
+    /* The link covers the row and keeps its text for screen readers. */
+    td:last-child a { position: absolute; inset: 0; overflow: hidden; white-space: nowrap; text-indent: calc(100% + 1rem); }
+    td:last-child::after {
+      content: "";
+      display: block;
+      width: 1rem;
+      height: 1rem;
+      background: var(--muted-foreground);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 20L16 12L8 4'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+    [dir="rtl"] & td:last-child::after { scale: -1 1; }
   }
   .prose-table table.props-phone {
     &, :is(thead, tbody) { display: block; }

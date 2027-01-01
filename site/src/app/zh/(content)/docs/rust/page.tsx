@@ -1,5 +1,5 @@
 import { pageMeta } from "@/lib/seo";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 import { REPO, RUST_PACKAGE } from "@/lib/site";
 
 export const metadata = pageMeta({ title: "Rust 动态图标", path: "/zh/docs/rust/", description: "添加 kubai-icons 软件包，在任何 Rust 程序中以 SVG 绘制分层、双色和线性图标及其悬停动效。" });
@@ -7,6 +7,7 @@ export const metadata = pageMeta({ title: "Rust 动态图标", path: "/zh/docs/r
 export default function Page() {
   return (
     <Prose>
+      <Banner name="rust" />
       <Title lead={<><code>kubai-icons</code> 是一个 Rust 软件包，以 SVG 输出分层、双色和线性图标，可以是静止画面，也可以是动效中任意时刻的画面，动效与网页版相同。它不运行 JavaScript，也不依赖任何界面框架。</>}>Rust</Title>
       <h2>安装</h2>
       <Code lang="bash" code={`cargo add ${RUST_PACKAGE}`} />

@@ -1,12 +1,13 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 
 export const metadata = pageMeta({ title: "Animated React icons", path: "/docs/react/", description: "Install kubai-icons-react and use animated SVG icons as React components, with props for size, color, variant, badges and hover control." });
 
 export default function Page() {
   return (
     <Prose>
+      <Banner name="react" />
       <Title lead={<><code>kubai-icons-react</code> provides each icon as a React component. It requires React 18 or later.</>}>
         React
       </Title>

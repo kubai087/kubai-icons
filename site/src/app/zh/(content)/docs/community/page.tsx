@@ -1,6 +1,6 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title } from "@/components/docs/prose";
+import { Banner, Prose, Title } from "@/components/docs/prose";
 import { COMMUNITY_UPDATED, longDate } from "@/lib/doc-date";
 import { REPO } from "@/lib/site";
 
@@ -9,6 +9,7 @@ export const metadata = pageMeta({ title: "社区软件包", path: "/zh/docs/com
 export default function Page() {
   return (
     <Prose>
+      <Banner name="community" />
       <Title lead={"本页收录由社区开发者制作和维护的非官方软件包，用于在其他语言和框架中使用 Kubai Icons。"}>社区软件包</Title>
       <p className="text-control text-muted-foreground">更新时间：<time dateTime={COMMUNITY_UPDATED}>{longDate(COMMUNITY_UPDATED, "zh")}</time></p>
       <table className="stack-phone">

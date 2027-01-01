@@ -1,12 +1,13 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 
 export const metadata = pageMeta({ title: "静态 SVG 图标", path: "/zh/docs/static/", description: "每个 Kubai 图标的独立 SVG 文件，颜色固定，可用于图片标签、设计工具和不使用 JavaScript 的页面。" });
 
 export default function Page() {
   return (
     <Prose>
+      <Banner name="static" />
       <Title lead={<><code>kubai-icons-static</code> 将每个图标提供为一个独立的 SVG 文件。颜色直接写入文件，无需脚本或样式表。</>}>
         静态 SVG
       </Title>

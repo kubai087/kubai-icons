@@ -1,6 +1,7 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
+import { CubeIcon } from "@/components/kit/ui-icons";
 import type { Locale } from "@/lib/i18n";
 import { installSkillPrompt, REPO } from "@/lib/site";
 
@@ -9,7 +10,8 @@ export const metadata = pageMeta({ title: "Agent skill for drawing icons", path:
 export default function Page({ locale = "en" }: { locale?: Locale } = {}) {
   return (
     <Prose>
-      <Title lead={"Draws new icons in the style of the library. Works with Claude Code, Codex and other coding agents."}>
+      <Banner name="skill" />
+      <Title icon={<CubeIcon strokeWidth={2.5} />} lead={"Draws new icons in the style of the library. Works with Claude Code, Codex and other coding agents."}>
         Kubai Icons skill
       </Title>
       <div className="my-5 space-y-5">

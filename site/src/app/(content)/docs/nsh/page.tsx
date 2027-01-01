@@ -1,6 +1,6 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 import { NSH_PACKAGE, REPO } from "@/lib/site";
 
 export const metadata = pageMeta({ title: "Animated icons for Native Shell (NSH)", path: "/docs/nsh/", description: "Add the kubai-icons-nsh package to draw the layered, two-tone and line icons and their hover motion natively in Native Shell (NSH) apps, in Rust or TSX." });
@@ -8,6 +8,7 @@ export const metadata = pageMeta({ title: "Animated icons for Native Shell (NSH)
 export default function Page() {
   return (
     <Prose>
+      <Banner name="nsh" />
       <Title lead={<><code>kubai-icons-nsh</code> is a package for <a href="https://github.com/longbridge/nsh">Native Shell</a> (NSH) apps in Rust and TSX. NSH draws the layered, two-tone and line icons itself, each with the same hover motion as on the web. It uses no web view.</>}>NSH</Title>
       <h2>Install</h2>
       <p>For an app in TSX:</p>

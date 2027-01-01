@@ -1,12 +1,13 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 
 export const metadata = pageMeta({ title: "Animated Svelte icons", path: "/docs/svelte/", description: "Install kubai-icons-svelte and use animated SVG icons as Svelte 5 components, with hover motion, color and badge options." });
 
 export default function Page() {
   return (
     <Prose>
+      <Banner name="svelte" />
       <Title lead={<><code>kubai-icons-svelte</code> provides each icon as a Svelte component. It requires Svelte 5.20 or later.</>}>Svelte</Title>
       <h2>Install</h2>
       <Code lang="bash" code="npm install kubai-icons-svelte" />

@@ -1,6 +1,6 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 import { REPO } from "@/lib/site";
 
 export const metadata = pageMeta({ title: "Animated icons for NSGo", path: "/docs/nsgo/", description: "Add the Kubai Icons Go module to draw the layered, two-tone and line icons and their hover motion natively in an NSGo app on desktop, mobile and the web, with no web view." });
@@ -8,6 +8,7 @@ export const metadata = pageMeta({ title: "Animated icons for NSGo", path: "/doc
 export default function Page() {
   return (
     <Prose>
+      <Banner name="nsgo" />
       <Title lead={<>Kubai Icons for NSGo is a Go module for <a href="https://github.com/nsgo-dev/nsgo">NSGo</a> native UI. The platform draws the layered, two-tone and line icons through NSGo, each with the same hover motion as on the web, on every target NSGo builds for. It uses no web view.</>}>NSGo</Title>
       <p>It shares its generator and the core of its runtime with the <Link href="/docs/mygo/">MyGo package</Link>, written by <a href="https://github.com/houko">houko</a> (小莫). The two-tone and line packages were written by <a href="https://github.com/Peek-A-Booo">Peek-A-Booo</a> (Ethan).</p>
       <h2>Install</h2>

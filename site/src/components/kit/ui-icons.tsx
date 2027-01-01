@@ -24,6 +24,7 @@ import circleCheck from "kubai-icons/line/icons/circle-check";
 import circleX from "kubai-icons/line/icons/circle-x";
 import command from "kubai-icons/line/icons/command";
 import cornerDownLeft from "kubai-icons/line/icons/corner-down-left";
+import cube from "kubai-icons/line/icons/cube";
 import eraser from "kubai-icons/line/icons/eraser";
 import fileCode from "kubai-icons/line/icons/file-code";
 import info from "kubai-icons/line/icons/info";
@@ -35,6 +36,7 @@ import play from "kubai-icons/line/icons/play";
 import redo from "kubai-icons/line/icons/redo";
 import ruler from "kubai-icons/line/icons/ruler";
 import search from "kubai-icons/line/icons/search";
+import shapes from "kubai-icons/line/icons/shapes";
 import strokeWidth from "kubai-icons/line/icons/stroke-width";
 import trash from "kubai-icons/line/icons/trash";
 import triangleAlert from "kubai-icons/line/icons/triangle-alert";
@@ -65,7 +67,7 @@ import Upload from "kubai-icons-react/line/icons/upload";
 import Volume from "kubai-icons-react/line/icons/volume";
 import VolumeX from "kubai-icons-react/line/icons/volume-x";
 
-type Variant = "outline" | "fill";
+type Variant = "outline" | "fill" | "solid-tint";
 export type UiIconProps = Omit<SVGProps<SVGSVGElement>, "ref" | "color"> & { size?: number | string; strokeWidth?: number; title?: string };
 
 /** A still line icon: its markup and nothing else. */
@@ -125,6 +127,7 @@ export const CircleCheckFillIcon = still(circleCheck, "CircleCheckFillIcon", "fi
 export const CircleXIcon = still(circleX, "CircleXIcon");
 export const CircleXFillIcon = still(circleX, "CircleXFillIcon", "fill");
 export const CommandIcon = still(command, "CommandIcon");
+export const CubeIcon = still(cube, "CubeIcon", "solid-tint");
 export const EnterKeyIcon = still(cornerDownLeft, "EnterKeyIcon");
 export const EraserIcon = still(eraser, "EraserIcon");
 export const FileCodeIcon = still(fileCode, "FileCodeIcon");
@@ -138,6 +141,7 @@ export const PlayFillIcon = still(play, "PlayFillIcon", "fill");
 export const RedoIcon = still(redo, "RedoIcon");
 export const RulerIcon = still(ruler, "RulerIcon");
 export const SearchIcon = still(search, "SearchIcon");
+export const ShapesIcon = still(shapes, "ShapesIcon", "solid-tint");
 export const StrokeWidthIcon = still(strokeWidth, "StrokeWidthIcon");
 export const TrashIcon = still(trash, "TrashIcon");
 export const TriangleAlertIcon = still(triangleAlert, "TriangleAlertIcon");

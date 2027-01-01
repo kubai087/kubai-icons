@@ -1,6 +1,6 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 import { REPO, SWIFT_REPO } from "@/lib/site";
 import { PACKAGE_VERSION } from "@/lib/version";
 
@@ -9,6 +9,7 @@ export const metadata = pageMeta({ title: "SwiftUI 动态图标", path: "/zh/doc
 export default function Page() {
   return (
     <Prose>
+      <Banner name="swift" />
       <Title lead={<><code>KubaiIcons</code> 是一个 Swift 软件包，用 SwiftUI 原生绘制图标，动效与网页版相同。它不使用 Web View，也不依赖 SVG 渲染器，没有任何第三方依赖。</>}>Swift</Title>
       <h2>安装</h2>
       <p>在 Xcode 中选择 <strong>File › Add Package Dependencies…</strong>，然后输入软件包地址：</p>

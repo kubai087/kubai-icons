@@ -1,12 +1,13 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 
 export const metadata = pageMeta({ title: "Svelte 动态图标", path: "/zh/docs/svelte/", description: "安装 kubai-icons-svelte，在 Svelte 5 和 SvelteKit 中使用 SVG 动态图标组件。" });
 
 export default function Page() {
   return (
     <Prose>
+      <Banner name="svelte" />
       <Title lead={<><code>kubai-icons-svelte</code> 将每个图标封装为一个 Svelte 组件，要求 Svelte 5.20 或更高版本。</>}>Svelte</Title>
       <h2>安装</h2>
       <Code lang="bash" code="npm install kubai-icons-svelte" />

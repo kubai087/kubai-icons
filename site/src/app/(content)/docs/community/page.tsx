@@ -1,6 +1,6 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title } from "@/components/docs/prose";
+import { Banner, Prose, Title } from "@/components/docs/prose";
 import { COMMUNITY_UPDATED, longDate } from "@/lib/doc-date";
 import type { Locale } from "@/lib/i18n";
 import { REPO } from "@/lib/site";
@@ -10,6 +10,7 @@ export const metadata = pageMeta({ title: "Community packages", path: "/docs/com
 export default function Page({ locale = "en" }: { locale?: Locale } = {}) {
   return (
     <Prose>
+      <Banner name="community" />
       <Title lead={"These packages bring Kubai Icons to more languages and frameworks. They are unofficial: other people make and maintain them."}>Community packages</Title>
       <p className="text-control text-muted-foreground">Last updated: <time dateTime={COMMUNITY_UPDATED}>{longDate(COMMUNITY_UPDATED, locale)}</time></p>
       <table className="stack-phone">

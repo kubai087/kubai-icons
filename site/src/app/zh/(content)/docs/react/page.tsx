@@ -1,12 +1,13 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 
 export const metadata = pageMeta({ title: "React 动态图标", path: "/zh/docs/react/", description: "安装 kubai-icons-react，以 React 组件的形式使用 SVG 动态图标，并通过 props 控制尺寸、颜色、样式、角标和悬停行为。" });
 
 export default function Page() {
   return (
     <Prose>
+      <Banner name="react" />
       <Title lead={<><code>kubai-icons-react</code> 将每个图标封装为一个 React 组件，要求 React 18 或更高版本。</>}>
         React
       </Title>

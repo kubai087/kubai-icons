@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { navItem } from "@/components/kit/styles";
 import { ClipTip } from "@/components/kit/clip-tip";
 import { Glide } from "@/components/kit/glide";
+import { CubeIcon, ShapesIcon } from "@/components/kit/ui-icons";
 import { BottomNav, useReadingProgress } from "@/components/kit/bottom-nav";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
@@ -17,9 +18,12 @@ export function useDocs() {
   return withLearnPages(DOCS);
 }
 
+/** Pages marked in the nav, by their English address, with the icon that follows their own title. */
+const MARKS: Record<string, typeof CubeIcon> = { "/docs/guides/style-engine/": ShapesIcon, "/skill/": CubeIcon };
+
 /** A page in the nav: a long title ends in an ellipsis and shows in full in a tooltip. The sheet's rows are taller. */
-function NavLink({ href, active, label, sheet }: { href: string; active: boolean; label: string; sheet: boolean }) {
-  return <ClipTip label={label} row={<Link href={href} aria-current={active ? "page" : undefined} className={cn(navItem({ active }), sheet && "py-2.5 text-body")} />} />;
+function NavLink({ href, active, label, sheet, mark: Mark }: { href: string; active: boolean; label: string; sheet: boolean; mark?: typeof CubeIcon }) {
+  return <ClipTip label={label} mark={Mark && <Mark className="size-4 shrink-0" />} row={<Link href={href} aria-current={active ? "page" : undefined} className={cn(navItem({ active }), sheet && "py-2.5 text-body")} />} />;
 }
 
 /** The docs pages in their groups. The wide layout shows them as a sidebar; phones open them from the bottom bar. */
@@ -35,7 +39,7 @@ export function DocsNav({ sheet = false }: { sheet?: boolean }) {
         <div key={g.group} className="space-y-1">
           <p className="px-2.5 pb-1 text-control font-semibold text-foreground">{tr(g.group, g.zh)}</p>
           {g.items.map((i) => (
-            <NavLink key={i.href} href={loc(i.href)} active={current(i.href)} label={docLabel(i, tr)} sheet={sheet} />
+            <NavLink key={i.href} href={loc(i.href)} active={current(i.href)} label={docLabel(i, tr)} sheet={sheet} mark={MARKS[i.href]} />
           ))}
         </div>
       ))}

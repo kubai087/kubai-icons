@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Code, Prose, Title } from "@/components/docs/prose";
+import { Banner, Code, Prose, Title } from "@/components/docs/prose";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({ title: "Animated Solid icons", path: "/docs/solid/", description: "Install kubai-icons-solid and use animated SVG components in Solid 1.9+ and SolidStart." });
@@ -7,6 +7,7 @@ export const metadata = pageMeta({ title: "Animated Solid icons", path: "/docs/s
 export default function Page() {
   return (
     <Prose>
+      <Banner name="solid" />
       <Title lead={<><code>kubai-icons-solid</code> provides animated SVG components for Solid 1.9+ and SolidStart.</>}>
         Solid
       </Title>

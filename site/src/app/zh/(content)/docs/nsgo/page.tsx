@@ -1,6 +1,6 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 import { REPO } from "@/lib/site";
 
 export const metadata = pageMeta({ title: "NSGo 动态图标", path: "/zh/docs/nsgo/", description: "添加 Kubai Icons 的 Go 模块，在桌面端、移动端和网页上的 NSGo 应用中原生绘制分层、双色和线性图标及其悬停动效，不使用 Web View。" });
@@ -8,6 +8,7 @@ export const metadata = pageMeta({ title: "NSGo 动态图标", path: "/zh/docs/n
 export default function Page() {
   return (
     <Prose>
+      <Banner name="nsgo" />
       <Title lead={<>Kubai Icons for NSGo 是用于 <a href="https://github.com/nsgo-dev/nsgo">NSGo</a> 原生界面的 Go 模块。分层、双色和线性图标经 NSGo 由系统绘制，悬停动效与网页版相同，NSGo 支持的平台都能使用。它不使用 Web View。</>}>NSGo</Title>
       <p>它的生成器和运行时的核心部分与 <Link href="/zh/docs/mygo/">MyGo 软件包</Link>共用，后者由 <a href="https://github.com/houko">houko</a>（小莫）开发。双色和线性包由 <a href="https://github.com/Peek-A-Booo">Peek-A-Booo</a>（Ethan） 开发。</p>
       <h2>安装</h2>

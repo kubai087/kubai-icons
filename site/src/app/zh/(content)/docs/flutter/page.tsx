@@ -1,5 +1,5 @@
 import { pageMeta } from "@/lib/seo";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 import { FLUTTER_PACKAGE, REPO } from "@/lib/site";
 
 export const metadata = pageMeta({ title: "Flutter 动态图标", path: "/zh/docs/flutter/", description: "添加 kubai_icons 软件包，在 Flutter 应用中原生绘制分层、双色和线性图标并播放动效，支持所有平台。" });
@@ -7,6 +7,7 @@ export const metadata = pageMeta({ title: "Flutter 动态图标", path: "/zh/doc
 export default function Page() {
   return (
     <Prose>
+      <Banner name="flutter" />
       <Title lead={<><code>kubai_icons</code> 是一个 Flutter 软件包，直接绘制分层、双色和线性图标，动效与网页版相同。它不使用 SVG 文件和图标字体，也没有任何第三方依赖。</>}>Flutter</Title>
       <h2>安装</h2>
       <Code lang="bash" code={`flutter pub add ${FLUTTER_PACKAGE}`} />

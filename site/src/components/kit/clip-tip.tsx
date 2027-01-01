@@ -1,13 +1,13 @@
 "use client";
-import { cloneElement, useLayoutEffect, useRef, useState, type ReactElement } from "react";
+import { cloneElement, useLayoutEffect, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 /**
  * A row label that ends in an ellipsis when it is too long for its row (from `md` up, where
  * sidebars are narrow), and then shows in full in a tooltip. `row` is the link or button
- * without children; the label goes inside it.
+ * without children; the label goes inside it, and `mark`, such as an icon, after the label.
  */
-export function ClipTip({ label, row }: { label: string; row: ReactElement }) {
+export function ClipTip({ label, row, mark }: { label: string; row: ReactElement; mark?: ReactNode }) {
   const text = useRef<HTMLSpanElement>(null);
   const [cut, setCut] = useState(false);
   useLayoutEffect(() => {
@@ -19,7 +19,7 @@ export function ClipTip({ label, row }: { label: string; row: ReactElement }) {
     ro.observe(el);
     return () => ro.disconnect();
   }, [label, cut]);
-  const inner = <span ref={text} className="min-w-0 md:truncate">{label}</span>;
+  const inner = <><span ref={text} className="min-w-0 md:truncate">{label}</span>{mark}</>;
   if (!cut) return cloneElement(row, undefined, inner);
   return (
     <Tooltip>

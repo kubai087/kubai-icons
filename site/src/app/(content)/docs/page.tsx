@@ -1,6 +1,6 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 import { REPO } from "@/lib/site";
 
 export const metadata = pageMeta({ title: "Introduction", path: "/docs/", description: "Install Kubai Icons, a library of layered SVG icons with hover motion, and use it in React, Vue, Svelte, Solid, React Native, SwiftUI, Flutter, Rust, Go, plain JavaScript or as static SVG." });
@@ -8,6 +8,7 @@ export const metadata = pageMeta({ title: "Introduction", path: "/docs/", descri
 export default function Page() {
   return (
     <Prose>
+      <Banner name="intro" alt="Icons that come alive" />
       <Title lead={"Kubai Icons is an open-source library of layered SVG icons with hover motion. This page lists the packages and explains how icons are named and versioned."}>
         Introduction
       </Title>
@@ -19,7 +20,7 @@ export default function Page() {
             Besides the default layered icons, the packages include <Link href="/docs/guides/duotone/">two-tone solid icons</Link> on a 16 grid (under <code>/duotone</code>) and <Link href="/docs/guides/line/">line icons</Link> on a 24 grid with adjustable stroke width and four variants (under <code>/line</code>). Icons share names and hover props across styles. <Link href="/docs/guides/styles/">Choose a style</Link> compares them.
           </p>
           <h2>Packages</h2>
-          <table className="stack-phone">
+          <table className="links-phone">
             <thead><tr><th>Package</th><th>Use it for</th><th>Docs</th></tr></thead>
             <tbody>
               <tr><td><code>kubai-icons-react</code></td><td>React 18+ and Next.js, including server rendering</td><td><Link href="/docs/react/">React package</Link></td></tr>

@@ -1,12 +1,13 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 
 export const metadata = pageMeta({ title: "Static SVG icons", path: "/docs/static/", description: "Self-contained SVG files of every Kubai icon with fixed colors, for image tags, design tools and pages without JavaScript." });
 
 export default function Page() {
   return (
     <Prose>
+      <Banner name="static" />
       <Title lead={<><code>kubai-icons-static</code> provides each icon as a self-contained SVG file. Colors are written into the file, so no script or stylesheet is needed.</>}>
         Static SVG
       </Title>

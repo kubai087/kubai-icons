@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Code, Prose, Title } from "@/components/docs/prose";
+import { Banner, Code, Prose, Title } from "@/components/docs/prose";
 import { Faq } from "@/learn/faq";
 import { learnMeta, learnPage } from "@/learn/pages";
 import { SharedWall } from "@/learn/style-walls";
@@ -11,6 +11,7 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
+      <Banner name="styles" />
       <Title lead="本页说明三种图标风格的外观、适用场景和切换方法。">
         {page.zhTitle}
       </Title>

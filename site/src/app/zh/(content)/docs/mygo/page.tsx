@@ -1,6 +1,6 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 import { REPO } from "@/lib/site";
 
 export const metadata = pageMeta({ title: "MyGo 动态图标", path: "/zh/docs/mygo/", description: "添加 Kubai Icons 的 Go 模块，在 MyGo 应用中原生绘制分层、双色和线性图标及其悬停动效，不使用 Web View。" });
@@ -8,6 +8,7 @@ export const metadata = pageMeta({ title: "MyGo 动态图标", path: "/zh/docs/m
 export default function Page() {
   return (
     <Prose>
+      <Banner name="mygo" />
       <Title lead={<>Kubai Icons for MyGo 是用于 <a href="https://github.com/egoist/mygo">MyGo</a> 原生界面的 Go 模块。分层、双色和线性图标都由 MyGo 自己绘制，悬停动效与网页版相同，不使用 Web View。</>}>MyGo</Title>
       <p>它由 <a href="https://github.com/houko">houko</a>（小莫）开发，最早以 <a href="https://github.com/yldm-tech/mygo-kubai-icons">yldm-tech/mygo-kubai-icons</a> 发布，是图标的第一个 Go 移植，现已并入 Kubai Icons 主仓库。见<a href="#credits">致谢</a>。</p>
       <h2>安装</h2>

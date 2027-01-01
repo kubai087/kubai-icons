@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Code, Prose, Title } from "@/components/docs/prose";
+import { Banner, Code, Prose, Title } from "@/components/docs/prose";
 import { Faq } from "@/learn/faq";
 import { learnMeta, learnPage } from "@/learn/pages";
 import { SharedWall } from "@/learn/style-walls";
@@ -11,6 +11,7 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
+      <Banner name="styles" />
       <Title lead="What each icon style looks like, where it fits and how to switch from one to another.">
         {page.title}
       </Title>

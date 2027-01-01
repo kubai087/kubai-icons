@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { CodeBlock } from "@/components/code-block";
 import { highlight } from "@/lib/highlight";
+import { asset } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 export function Prose({ children }: { children: ReactNode }) {
   return (
@@ -9,13 +11,22 @@ export function Prose({ children }: { children: ReactNode }) {
     </article>
   );
 }
-export function Title({ children, lead }: { children: ReactNode; lead?: ReactNode }) {
+/** The page's title and lead. An icon, when there is one, follows the title's last word. */
+export function Title({ children, lead, icon }: { children: ReactNode; lead?: ReactNode; icon?: ReactNode }) {
   return (
     <header className="mb-8 space-y-3">
-      <h1 className="font-heading text-title font-semibold">{children}</h1>
+      <h1 className="font-heading text-title font-semibold [&_svg]:ms-[0.35em] [&_svg]:inline-block [&_svg]:size-[0.9em] [&_svg]:align-[-0.08em]">{children}{icon}</h1>
       {lead ? <p className="text-body text-muted-foreground">{lead}</p> : null}
     </header>
   );
+}
+/** The picture at the top of an article, with one file for each theme. It is lazy so that only the theme on show is fetched. `alt` is for a picture with words in it. */
+export function Banner({ name, alt = "" }: { name: string; alt?: string }) {
+  const picture = (file: string, className: string) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={asset(`/banners/${file}.webp`)} alt={alt} width={1536} height={480} loading="lazy" decoding="async" className={cn("mb-8 h-auto w-full rounded-card", className)} />
+  );
+  return <>{picture(name, "dark:hidden")}{picture(`${name}-dark`, "hidden dark:block")}</>;
 }
 /** A code sample, highlighted while the page is built. */
 export async function Code({ code, lang }: { code: string; lang?: string }) {

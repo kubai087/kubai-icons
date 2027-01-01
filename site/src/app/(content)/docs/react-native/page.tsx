@@ -1,6 +1,6 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 import { PACKAGES, REPO } from "@/lib/site";
 
 export const metadata = pageMeta({ title: "Animated icons for React Native", path: "/docs/react-native/", description: "Install kubai-icons-react-native to use the layered, two-tone and line icons as components in React Native and Expo apps, with motion that plays on tap." });
@@ -8,6 +8,7 @@ export const metadata = pageMeta({ title: "Animated icons for React Native", pat
 export default function Page() {
   return (
     <Prose>
+      <Banner name="react-native" />
       <Title lead={<><code>kubai-icons-react-native</code> provides the layered, two-tone and line icons as React Native components, with the same motion as on the web. It draws them with <code>react-native-svg</code> and works in Expo.</>}>React Native</Title>
       <h2>Install</h2>
       <p>With Expo:</p>

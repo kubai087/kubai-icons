@@ -1,6 +1,7 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Prose, Title, Code } from "@/components/docs/prose";
+import { Banner, Prose, Title, Code } from "@/components/docs/prose";
+import { CubeIcon } from "@/components/kit/ui-icons";
 import { installSkillPrompt, REPO } from "@/lib/site";
 
 export const metadata = pageMeta({ title: "绘制图标的 Agent Skill", path: "/zh/skill/", description: "适用于 Claude Code 与 Codex 的图标绘制 Skill，按 Kubai 分层、双色、线性规范自动生成动态 SVG 图标。" });
@@ -8,7 +9,8 @@ export const metadata = pageMeta({ title: "绘制图标的 Agent Skill", path: "
 export default function Page() {
   return (
     <Prose>
-      <Title lead={"按图标库的风格绘制新图标，可用于 Claude Code、Codex 和其他编程 Agent。"}>
+      <Banner name="skill" />
+      <Title icon={<CubeIcon strokeWidth={2.5} />} lead={"按图标库的风格绘制新图标，可用于 Claude Code、Codex 和其他编程 Agent。"}>
         Kubai Icons Skill
       </Title>
       <div className="my-5 space-y-5">
