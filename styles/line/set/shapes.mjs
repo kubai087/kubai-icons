@@ -74,6 +74,8 @@ const PENTA = 11.8;
 // The outer radius of the infinity sign's loops: the loops stay apart, so the lines tangent to both
 // can cross between them.
 const INF = 5.5;
+// The triangle of shapes: its outer circumradius and centre. Its tip is at y = 1 and its base on y = 11.
+const TRI = { R: 8.133, c: [12, 6.933] };
 
 const SET = {
   circle: {
@@ -315,19 +317,20 @@ const SET = {
     fx: { t: 'wiggle', on: 'all', o: [12, 23], deg: 8 }
   },
   shapes: {
-    label: '形状', key: 'square',
+    label: '形状', key: 'live',
     light: [],
-    plan: '主体：三个基本形状：上方的三角形（最大）、左下的方块、右下的圆，彼此隔开 2 以上。下方两个小一些，分量才不偏下',
+    plan: '主体：三个基本形状：上方居中的正三角形（外高 10）、左下的方块 10、右下直径 10.5 的圆，合起来撑满 1..23，彼此的间距 1.5 到 2',
     weights: { [P]: 1 },
     draw(g) {
       return [
-        shell(ngon(g, 3, 8.2, 12, 7.9, -90, 2.2), { n: 'tri', role: P }),
-        shell(g.box(2, 14, 8, 8, 2), { n: 'sq', role: P }),
-        shell(g.ring(18, 18, 4), { n: 'circ', role: P })
+        shell(ngon(g, 3, TRI.R, ...TRI.c, -90, 2.2), { n: 'tri', role: P }),
+        shell(g.box(1, 13, 10, 10, 2.5), { n: 'sq', role: P }),
+        shell(g.ring(17.75, 17.75, 5.25), { n: 'circ', role: P })
       ];
     },
-    allow: { optical: '下方并排两个形状，分量偏下约 0.8；三角形再放大就伸出画布' },
-    fx: [{ t: 'rotate', on: ['tri'], deg: 120, o: [12, 7.9] }, { t: 'rotate', on: ['sq'], deg: 90, o: [6, 18], delay: 80 }, { t: 'keys', on: ['circ'], o: [18, 18], s: [0.8, 1.05], delay: 160 }]
+    allow: { optical: '下方并排两个大的形状，分量偏下约 1.3，是三个形状堆叠的结构本身；外框已经撑满 1..23，不能再上移，缩小下面两个又不够饱满' },
+    space: false, // the square and the triangle turn about their own centres, which do not move with the parts
+    fx: [{ t: 'rotate', on: ['tri'], deg: 120, o: TRI.c }, { t: 'rotate', on: ['sq'], deg: 90, o: [6, 18], dip: 0.08, delay: 80 }, { t: 'keys', on: ['circ'], o: [17.75, 17.75], s: [0.8, 1.05], delay: 160 }]
   }
 };
 

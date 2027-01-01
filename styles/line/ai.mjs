@@ -212,7 +212,7 @@ export function aiIcons(I) {
     'layout-template': ['智能布局', {}],
     'layout-dashboard': ['智能看板', { ...low, run: true, allow: { ...JOINT, ...SEAM }, fit: inFill({ v: (l, g) => ({ d: g.seg(12, 3 + inset(g), 12, 19) }), hl: (l, g) => ({ d: g.seg(1 + inset(g), 15, 12, 15) }), hr: (l, g) => ({ d: g.seg(12, 7.35, 23 - inset(g), 7.35) }) }) }],
     'layout-grid': ['智能应用中心', { place: 0.94, drop: ['t1'] }],
-    shapes: ['智能图形', { ...low, drop: ['circ'], allow: REDRAWN, fit: edit({ tri: shift(0.4, 0.1, 0.93) }) }],
+    shapes: ['智能图形', { ...low, drop: ['circ'], fit: edit({ sq: (l, g) => ({ d: g.box(1, 14, 9, 9, 2.5) }), tri: shift(-0.5, 0) }) }],
     shirt: ['智能试衣', low],
     user: ['数字人', low],
     sun: ['智能补光', { place: { k: 0.74, dx: 0.75, dy: 5.35 }, own: true }],
