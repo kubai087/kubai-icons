@@ -85,15 +85,15 @@ const F = {
   coffee: {
     anchor: 'base',
     label: '咖啡', key: 'square',
-    plan: '主体：杯身（同马克杯的杯形，矮一些）；辅助：把手和托盘（托盘比杯子宽，两者合起来和杯身差不多）；细节：两道热气',
-    weights: { [P]: 0.46, [S]: 0.44, [D]: 0.1 },
+    plan: '主体：杯身（平口，底部收圆，坐在托盘上）；辅助：把手和托盘（与杯底连成一条线）；细节：两道热气',
+    weights: { [P]: 0.5, [S]: 0.42, [D]: 0.08 },
     draw(g) {
       return [
-        shell(g.box(3, 8, 14, 10, BODY_C), { n: 'cup', role: P }),
-        line(handle(g, 17 - g.h, 10, 16, 22 - g.h), { n: 'handle', role: S }),
-        line(g.span(2, 21, 22, 21), { n: 'saucer', role: S }),
-        line(g.span(8, 2, 8, 6), { n: 's1', role: D }),
-        line(g.span(12, 2, 12, 6), { n: 's2', role: D })
+        shell(g.box(2, 7, 16, 15, [2, 2, 6, 6]), { n: 'cup', role: P }),
+        line(handle(g, 18 - g.h, 9, 16, 22 - g.h), { n: 'handle', role: S }),
+        line(g.span(2, 21, 18, 21), { n: 'saucer', role: S }),
+        line(g.span(8, 1.75, 8, 5.25), { n: 's1', role: D }),
+        line(g.span(12, 1.75, 12, 5.25), { n: 's2', role: D })
       ];
     },
     light: ['s1', 's2'],

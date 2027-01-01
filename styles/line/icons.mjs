@@ -59,8 +59,8 @@ const CORE = {
     weights: { [P]: 0.8, [D]: 0.2 },
     draw(g) {
       // The eaves reach past the square so their rounded tips end on it; the apex, a right angle,
-      // pokes a little above it.
-      const { h } = g, top = 1 + h, ex = 23 - h, ey = top + (ex - 12), wl = 4 + h, wr = 20 - h, yb = 22 - h, dw = 3 - h;
+      // pokes a little above it. The walls stand 1 in from the square, so the eaves still reach out.
+      const { h } = g, top = 1.1 + h, ex = 23 - h, ey = top + (ex - 12) * 0.9, wl = 3 + h, wr = 21 - h, yb = 22 - h, dw = 3 - h;
       const door = `M${n(12 - dw)} ${n(yb)}V${n(15.5 + dw)}A${n(dw)} ${n(dw)} 0 0 1 ${n(12 + dw)} ${n(15.5 + dw)}V${n(yb)}`;
       return [
         shell(g.polygon([[12, top], [ex, ey], [wr, ey], [wr, yb], [wl, yb], [wl, ey], [24 - ex, ey]], [1.6, 0.8, 0, 3.5 - h, 3.5 - h, 0, 0.8]), { n: 'house', role: P }),
@@ -823,8 +823,8 @@ const CORE = {
     draw(g, ctx) {
       // In the fill only an L of the back sheet shows past the front one's clear band; the two
       // corners where it ends are no rounder than the strip is wide, so no thin tip is left.
-      const c = 3.5, e = ctx?.variant === 'fill' ? Math.min(c, 6 - g.g) : c;
-      return [shell(g.box(2, 2, 14, 14, [c, e, c, e]), { n: 'back', role: S }), shell(g.box(8, 8, 14, 14, c), { n: 'front', role: P, occ: true })];
+      const c = 3.5, e = ctx?.variant === 'fill' ? Math.min(c, 5 - g.g) : c;
+      return [shell(g.box(2, 2, 15, 15, [c, e, c, e]), { n: 'back', role: S }), shell(g.box(7, 7, 15, 15, c), { n: 'front', role: P, occ: true })];
     },
     fx: [{ t: 'keys', on: ['front'], x: [1], y: [1] }, { t: 'keys', on: ['back'], x: [-0.9], y: [-0.9] }]
   },

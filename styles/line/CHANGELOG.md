@@ -4,10 +4,12 @@
 
 ## 4.10.0（2027-01-01）
 
-搜索类图标、钥匙和剪刀的面性变体改为保留中空；重画形状；新增两种状态图标的归类与检查。
+加大 40 个图标的主体；搜索类图标、钥匙和剪刀的面性变体改为保留中空；重画形状；新增两种状态图标的归类与检查。
 
 ### 图标
 
+- **主体偏细、中宫偏小（40 个）。** 问题：外框已经贴住参考线，但主体只是细杆或扁条，与同类图标并排时显得单薄。改法：线宽和间距不变，外框基本不变，只加大主体。`hammer`、`axe`、`pickaxe`、`wrench`、`paintbrush`、`wand-sparkles` 的柄改为有内部空间的圆头长条；`key`、`key-round` 的柄和齿合为一个轮廓；`briefcase`、`briefcase-business`、`video`、`printer`、`hard-drive`、`copy`、`store`、`home`、`coffee`、`trophy`、`hourglass`、`thermometer`、`siren`、`shovel`、`screwdriver`、`flashlight`、`footprints` 的主体加宽或加高。由它们派生的智能、关闭、带角标的图标同步更新；`video-ai` 要给四角星留出位置，机身仍用原来的大小。（第 1.2.1 节）
+- **火焰窄而呆板。** 问题：`flame` 是左右对称的窄杏仁形，宽 15，偏瘦，也容易认成水滴或种子。改法：改为圆底加一高一低两个火舌，宽 18，与双色风格的火焰一致；内焰保留。`campfire` 的火焰同时加宽、拉高。（第 1.2.1 节）
 - **形状不够饱满。** 问题：下方的方块和圆外径只有 8，粗字重下内部空间接近闭合，面性填充几乎看不到填色，部件之间又留有较大空白。改法：顺序不变，改用 `live` 参考线，方块 10、圆 10.5，三角形外高 10，间距收到 1.5 到 2，合起来撑满 1..23；方块转动时略微缩小，尖角不超出画布（第 1.2.1、3.1 节）。智能图形同步更新，方块缩到 9，为四角星留出位置。
 - **面性中的镜片、钥匙柄和指环难以辨认（15 个）。** 问题：`search`、`search-ai`、`scan-search`、`text-search`、`calendar-search`、`device-inspection`、`mail-search`、`user-search`、`user-round-search` 的镜片，以及 `key`、`key-skeleton`、`key-square`、`passkey` 的柄环和 `scissors`、`scissors-ai` 的指环，填实后仅呈现为实心圆和短线，失去了物体的识别特征。改法：上述部件在面性中保留中空，以 `opening` 定义孔，以 `rimmed` 计算外圈宽度。（第 4.1.1 节）
 - **圆形头像的浅色底超出圆框（8 个）。** 问题：`user-round-plus`、`user-round-check`、`user-round-x`、`user-round-minus`、`user-round-search`、`user-round-cog`、`user-round-pen`、`user-round-lock` 的面性填充变体将面性中用于挖空的身体圆绘制为浅色底，超出外框。改法：仅用于挖空的形状不再上浅色；`circle-fast-forward` 和 `circle-rewind` 间隙中多余的浅色一并去除。

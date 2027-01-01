@@ -205,8 +205,8 @@ const icons = {
     draw(g) {
       const { h } = g;
       return [
-        shell(g.box(1, 5, 13, 14, 4), { n: 'body', role: P }),
-        shell(g.polygon([[16 + h, 9 + h * 0.5], [23 - h, 5 + h], [23 - h, 19 - h], [16 + h, 15 - h * 0.5]], [0.75, 1.75, 1.75, 0.75]), { n: 'lens', role: S }),
+        shell(g.box(1, 4, 14, 16, 4), { n: 'body', role: P }),
+        shell(g.polygon([[17 + h, 8 + h * 0.5], [23 - h, 4 + h], [23 - h, 20 - h], [17 + h, 16 - h * 0.5]], [0.75, 1.75, 1.75, 0.75]), { n: 'lens', role: S }),
         solid(g.dot(7, 11, 1), { n: 'rec', role: D, on: 'body', ghost: true })
       ];
     },
@@ -992,7 +992,7 @@ export default {
   // slash comes out at
   'headphones-off': off({ ...slash(lineFix({ ...named('headphones'), draw: (g, ctx) => named('headphones').draw(g, ctx).map((l) => (l.n === 'c1' || l.n === 'c2' ? { ...l, d: g.box(l.n === 'c1' ? 1 : 17, 14, 6, 7, 2.25) } : l)) }, (L, g) => [...L, eraseUp(g, [15, 12.5, 19.7, 16.5])]), { label: '耳机关闭' }), allow: SLASH_CUT }, 'headphones', { t: 'keys', on: ['band', 'c1', 'c2'], o: [12, 14], s: [0.92], ms: 240 }),
   // the body's top right corner is left alone above the slash's band: it goes
-  'video-off': off({ ...slash(lineFix(named('video'), (L, g) => [...L, eraseUp(g, [7.5, 3, 15, 12])]), { label: '关闭摄像' }), allow: { ...SLASH_CUT, clear: '镜头在斜线左下一侧，这一侧斜线按规则与物体相连，细字重下贴近镜头的一角' } }, 'video', { t: 'keys', on: ['lens'], o: [20, 12], s: [0.8], ms: 240 }),
+  'video-off': off({ ...slash(lineFix(named('video'), (L, g) => [...L, eraseUp(g, [4.5, 2, 16, 13.5])]), { label: '关闭摄像' }), allow: { ...SLASH_CUT, clear: '镜头在斜线左下一侧，这一侧斜线按规则与物体相连，细字重下贴近镜头的一角' } }, 'video', { t: 'keys', on: ['lens'], o: [20, 12], s: [0.8], ms: 240 }),
   'square-pause': { ...enclose(named('pause'), 'square', { label: '暂停（方形）', k: 0.5 }), fx: { t: 'keys', on: ['p1', 'p2'], by: true, sy: [0.8], o: [12, 12], ms: 420 } },
   // the lens: only the arc below the slash is long enough to keep
   'camera-off': off({ ...slash(lineFix(named('camera'), (L, g) => L.map((l) => (l.n === 'lens' ? { ...l, d: ringSide(g, 12, 13, 3 - (g.s - 2)) } : l))), { label: '关闭相机' }), allow: { ...SLASH_CUT, keyline: '顶部凸起高出横向参考线 1，给镜头留出位置' } }, 'camera', { t: 'keys', on: ['lens'], o: [12, 13], s: [0.55], ms: 260 }),

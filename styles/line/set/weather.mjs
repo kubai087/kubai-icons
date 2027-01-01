@@ -247,21 +247,21 @@ const W = {
   },
   thermometer: {
     label: '温度计', key: 'portrait', fit: 'y',
-    plan: '主体：温度计（细管和底部的圆泡连成一个轮廓）；细节：圆泡里的水银（实心点，随字重缩小以保持间距）。细管内宽只有 2，画不下水银柱',
+    plan: '主体：温度计（细管和底部的圆泡连成一个轮廓）；细节：圆泡里的水银（实心点，随字重缩小以保持间距）',
     weights: { [P]: 0.9, [D]: 0.1 },
-    allow: { size: '温度计本身细长：圆泡宽 12，细管宽 6' },
+    allow: { size: '温度计本身细长：圆泡宽 14，细管宽 8' },
     draw(g) {
-      // tube x 9..15 (centre lines 10 and 14), bulb of 6 round (12, 17)
-      const { h, s } = g, x0 = 10, x1 = 14, cx = 12, cy = 17, R = 6 - h, top = 1 + h, rt = (x1 - x0) / 2;
+      // tube x 8..16 (centre lines 9 and 15), bulb of 7 round (12, 16)
+      const { h, s } = g, x0 = 9, x1 = 15, cx = 12, cy = 16, R = 7 - h, top = 1 + h, rt = (x1 - x0) / 2;
       const yj = cy - Math.sqrt(R * R - (cx - x0) ** 2);
       const body = `M${x0} ${n(yj)}V${n(top + rt)}A${n(rt)} ${n(rt)} 0 0 1 ${x1} ${n(top + rt)}V${n(yj)}A${n(R)} ${n(R)} 0 1 1 ${x0} ${n(yj)}Z`;
       return [
         shell(body, { n: 'tube', role: P }),
-        solid(g.dot(cx, cy, 1.1 - (s - 2) * 0.6), { n: 'mercury', role: D, on: 'tube' })
+        solid(g.dot(cx, cy, 1.3 - (s - 2) * 0.6), { n: 'mercury', role: D, on: 'tube' })
       ];
     },
     // 升温: the mercury swells and settles
-    fx: { t: 'keys', on: ['mercury'], o: [12, 17], s: [1.45, 1.3], ms: 420 }
+    fx: { t: 'keys', on: ['mercury'], o: [12, 16], s: [1.45, 1.3], ms: 420 }
   },
   zap: {
     label: '闪电', key: 'portrait', fit: 'y',

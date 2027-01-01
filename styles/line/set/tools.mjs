@@ -58,6 +58,20 @@ const diagShape = (g, pts, sh = [0, 0]) => inward(pts.map(diag(0, sh)), g.h);
 // brush: a wide head and a short handle on the diagonal, by outer edges in (u, v) from the origin o:
 // the head u0..u1 and W either side, the handle on to u2 and wh either side, the band at ub.
 const BRUSH = { o: [0, 24], W: 7.5, u0: 7.5, u1: 23, u2: 30.5, wh: 3.25, ub: 18.5 };
+// The handle of a long tool (GUIDE.md §1.2.1, a bar with an inside): a round-ended bar on the
+// diagonal, W either side of it by its outer edge, from the canvas corner at the bottom left to u1,
+// where the tool's head closes it. In the fill it is a closed shape, slimmer, since a solid bar
+// reads heavier than an outlined one and the head has to stand out from it. haftEnd and haftTip
+// are where the centre of its round end lies, at the bottom left and at the top right.
+const SLIM = 0.74;
+const haftEnd = (T, W) => { const [x, y] = T([0, 0]); return Math.max(1 + W - x, y - 23 + W) * Math.SQRT2; };
+const haftTip = (T, W) => { const [x, y] = T([0, 0]); return Math.min(23 - W - x, y - 1 - W) * Math.SQRT2; };
+const haftArea = (g, T, u1, W) => { const hw = W - g.h, e = haftEnd(T, W) - hw; return g.polygon([[e, -hw], [u1, -hw], [u1, hw], [e, hw]].map(T), [g.form(hw), 0, 0, g.form(hw)]); };
+function haft(g, ctx, T, u1, W = 2.9) {
+  const hw = W - g.h, e = haftEnd(T, W), p = (u, v) => g.pt(...T([u, v])), o = { n: 'handle', role: S };
+  return ctx?.variant === 'fill' ? shell(haftArea(g, T, u1, W * SLIM), o)
+    : line(`M${p(u1, -hw)}L${p(e, -hw)}A${n(hw)} ${n(hw)} 0 0 0 ${p(e, hw)}L${p(u1, hw)}`, o);
+}
 // How far each leg of compass-drawing turns open in its motion (degrees).
 const OPEN = 6;
 
@@ -65,43 +79,38 @@ const SET = {
   hammer: {
     nudge: [-0.25, 0.25],
     label: '锤子', key: 'live',
-    plan: '主体：锤头（横在柄端的方块，斜放 45°，和编辑的笔同一个方向）；辅助：锤柄（一条线）。锤头重，整体向左下移 0.25',
+    plan: '主体：锤头（横在柄端的方块，斜放 45°，和编辑的笔同一个方向）；辅助：锤柄（圆头长条，里面留空，和锤头相接）。锤头重，整体向左下移 0.25',
     allow: { size: '斜放的细长工具，凸包面积小', optical: '锤头重，外形已顶满画布，只能向左下移 0.25' },
-    weights: { [P]: 0.66, [S]: 0.34 },
+    weights: { [P]: 0.52, [S]: 0.48 },
     light: [],
-    draw(g) {
-      const { h } = g, T = diag(h, [-0.25, 0.25]), U = 20.9, tw = 7.15, L = 13.75;
+    draw(g, ctx) {
+      const { h } = g, T = diag(h, [-0.25, 0.25]), U = 20.1, tw = 8, L = 14.9;
       const head = [[U - tw / 2 + h, -L / 2 + h], [U + tw / 2 - h, -L / 2 + h], [U + tw / 2 - h, L / 2 - h], [U - tw / 2 + h, L / 2 - h]].map(T);
       return [
-        line(g.pl([[0.8, 0], [U - tw / 2 + h, 0]].map(T)), { n: 'handle', role: S }),
-        shell(g.polygon(head, 1.4), { n: 'head', role: P })
+        haft(g, ctx, T, U - tw / 2 + h),
+        shell(g.polygon(head, 1.8), { n: 'head', role: P })
       ];
     },
+    area: (g) => [{ n: 'handle', d: haftArea(g, diag(g.h, [-0.25, 0.25]), 16.1 + g.h, 2.9) }],
     // 敲击: the hammer is raised, then strikes past rest and settles
     fx: { t: 'keys', on: 'all', o: [3, 21], r: [-6, 4], ms: 360 }
   },
   wrench: {
     label: '扳手', key: 'live',
     allow: { size: '斜放的细长工具，凸包面积小' },
-    plan: '主体：开口的扳手头（圆弧，开口朝右上）；辅助：扳手柄（圆头长条，和扳手头连成一体）',
-    weights: { [P]: 0.5, [S]: 0.5 },
+    plan: '主体：整把扳手，一个闭合形（圆头开槽，槽口朝右上，柄是圆头长条）',
+    weights: { [P]: 1 },
     light: [],
-    draw(g, ctx) {
-      const { h } = g, T = diag(h), Uc = 19.65, R = 7.15, r = R - h, w = 3.3, open = 52, e = w + 0.55;
-      const c = T([Uc, 0]), hw = w - h, ue = Uc - Math.sqrt(r * r - hw * hw);
-      return [
-        ctx?.variant === 'fill'
-          ? shell(g.polygon([[2, -hw], [Uc - 2, -hw], [Uc - 2, hw], [2, hw]].map(T), [g.form(hw), 0, 0, g.form(hw)]), { n: 'handle', role: S })
-          : line(`M${g.pt(...T([ue, -hw]))}L${g.pt(...T([e, -hw]))}A${n(hw)} ${n(hw)} 0 0 0 ${g.pt(...T([e, hw]))}L${g.pt(...T([ue, hw]))}`, { n: 'handle', role: S }),
-        line(g.arc(c[0], c[1], r, -45 + open, 315 - open), { n: 'head', role: P })
-      ];
-    },
-    area: (g) => {
-      const { h } = g, T = diag(h), hw = 3.3 - h;
-      return [{ n: 'handle', d: g.polygon([[2, -hw], [17.65, -hw], [17.65, hw], [2, hw]].map(T), [g.form(hw), 0, 0, g.form(hw)]) }];
+    draw(g) {
+      // The head is a circle touching the top and right of the canvas, the jaw a round-ended slot
+      // in it, 2.2 wide inside at the regular stroke; the handle runs straight into the circle.
+      const { h } = g, T = diag(h), R = 7.75, W = 3.3, r = R - h, hw = W - h, e = haftEnd(T, W);
+      const Uc = (22 - R - h * 0.8) * Math.SQRT2, nw = 1.1 + h, ub = Uc - 0.4 + nw;
+      const ue = Uc - Math.sqrt(r * r - hw * hw), um = Uc + Math.sqrt(r * r - nw * nw), p = (u, v) => g.pt(...T([u, v])), A = (q, sw) => `A${n(q)} ${n(q)} 0 0 ${sw} `;
+      return [shell(`M${p(e, -hw)}L${p(ue, -hw)}${A(r, 1)}${p(um, -nw)}L${p(ub, -nw)}${A(nw, 0)}${p(ub, nw)}L${p(um, nw)}${A(r, 1)}${p(ue, hw)}L${p(e, hw)}${A(hw, 1)}${p(e, -hw)}Z`, { n: 'head', role: P })];
     },
     // 拧: the wrench turns about the bolt in its jaw, then springs back
-    fx: { t: 'keys', on: 'all', o: [15.6, 8.3], r: [7, -3], ms: 380 }
+    fx: { t: 'keys', on: 'all', o: [15.25, 8.75], r: [5, -2], ms: 380 }
   },
   screwdriver: {
     nudge: [-0.25, 0.25],
@@ -109,9 +118,9 @@ const SET = {
     allow: { size: '斜放的细长工具，凸包面积小', optical: '手柄重，外形已顶满画布，只能向左下移 0.25' },
     ends: 'out',
     plan: '主体：手柄（圆角长条）；辅助：刀杆（一条线，头朝左下，长，约占四成）；细节：手柄前端的一道箍。手柄重，整体向左下移 0.25',
-    weights: { [P]: 0.48, [S]: 0.38, [D]: 0.14 },
+    weights: { [P]: 0.53, [S]: 0.31, [D]: 0.16 },
     draw(g) {
-      const { h } = g, T = diag(h, [-0.25, 0.25]), u0 = 16.9, u1 = 28.1, w = 3.75;
+      const { h } = g, T = diag(h, [-0.25, 0.25]), u0 = 15.4, u1 = 27.7, w = 4.5;
       const body = [[u0 + h, -w + h], [u1 - h, -w + h], [u1 - h, w - h], [u0 + h, w - h]].map(T);
       return [
         line(g.pl([[0.75, 0], [u0, 0]].map(T)), { n: 'shaft', role: S }),
@@ -183,21 +192,21 @@ const SET = {
     nudge: [0.2, -0.2],
     label: '画笔', key: 'live',
     allow: { size: '斜放的细长工具，凸包面积小', optical: '笔头重，外形已顶满画布，只能向右上移 0.2' },
-    plan: '主体：笔头（刷毛，圆鼓的尖头朝左下，和编辑的笔同一个方向）；辅助：金属箍（实心窄条）和笔杆（一条线，长，墨量约六成）。笔头重，整体向右上移 0.2',
-    weights: { [P]: 0.42, [S]: 0.58 },
+    plan: '主体：笔头（刷毛，圆鼓的尖头朝左下，和编辑的笔同一个方向）；辅助：金属箍（实心窄条）和笔杆（圆头长条，里面留空）。笔头重，整体向右上移 0.2',
+    weights: { [P]: 0.4, [S]: 0.6 },
     light: [],
-    draw(g) {
-      const { h, s } = g, T = diag(h, [0.2, -0.2]), W = 3.75, b = 9.5, f = 3.95;
+    draw(g, ctx) {
+      const { h, s } = g, T = diag(h, [0.2, -0.2]), W = 4.75, b = 10.5, f = 2.6, wh = 2.9 * (ctx?.variant === 'fill' ? SLIM : 1), hw = wh - h, e = haftTip(T, wh), p = (u, v) => g.pt(...T([u, v]));
       const tuft = [[0.4, 0], [4, -W + h], [b - h, -W + h], [b - h, W - h], [4, W - h]].map(T);
-      const fw = 2.75 + (s - 2) * 0.2;
+      const fw = wh;
       return [
-        line(g.pl([[b + f - 0.5, 0], [30.6 - h * 2.4, 0]].map(T)), { n: 'handle', role: S }),
+        shell(`M${p(b, -hw)}L${p(e, -hw)}A${n(hw)} ${n(hw)} 0 0 1 ${p(e, hw)}L${p(b, hw)}Z`, { n: 'handle', role: S, part: 'tuft' }),
         shell(g.polygon(tuft, [1, 3.3, 0.65, 0.65, 3.3]), { n: 'tuft', role: P }),
-        solid(g.polygon([[b - h, -fw], [b + f, -fw], [b + f, fw], [b - h, fw]].map(T), [0, 0.8, 0.8, 0]), { n: 'ferrule', role: S, part: 'tuft' })
+        solid(g.polygon([[b - h, -fw], [b + f, -fw], [b + f, fw], [b - h, fw]].map(T), [0, 0, 0, 0]), { n: 'ferrule', role: S, part: 'tuft' })
       ];
     },
     // 刷: the brush sweeps about the end of its handle, back and forth
-    fx: { t: 'keys', on: 'all', o: [21.5, 2.5], r: [-5, 4], ms: 440 }
+    fx: { t: 'keys', on: 'all', o: [21.5, 2.5], r: [-3.5, 3], ms: 440 }
   },
   brush: {
     label: '刷子', key: 'live', ends: 'out',
@@ -314,13 +323,13 @@ const SET = {
     plan: '主体：手电筒（斜放 45°，灯头宽、筒身窄，一个闭合形）；辅助：灯头前的三道光线；细节：筒身上的一道箍',
     weights: { [P]: 0.64, [S]: 0.26, [D]: 0.1 },
     draw(g) {
-      const { h } = g, T = diag(h), w = 3.3, W = 5.5, a = 9.9, b = 13.2, f = 17.05 - (g.back ?? 0), t = 1.1, r0 = 19.9;
+      const { h } = g, T = diag(h), w = 4, W = 6.5, a = 9.9, b = 13.2, f = 17.05 - (g.back ?? 0), t = 1.4 + (1 - h) * 1.6, r0 = 19.9;
       const body = [[t + h, -w + h], [a, -w + h], [b, -W + h], [f - h, -W + h], [f - h, W - h], [b, W - h], [a, w - h], [t + h, w - h]].map(T);
       const ray = (v0, u1, v1) => g.pl([[r0, v0], [u1, v1]].map(T));
       return [
         shell(g.polygon(body, [1.65, 0.9, 0.9, 1.5, 1.5, 0.9, 0.9, 1.65]), { n: 'torch', role: P }),
         line(g.pl([[6.8, -w + h], [6.8, w - h]].map(T)), { n: 'band', role: D, on: 'torch' }),
-        line(ray(0, 26.05 - h * 2.6, 0) + ray(-4.2, 24.75 - h * 2.6, -6.4) + ray(4.2, 24.75 - h * 2.6, 6.4), { n: 'rays', role: S })
+        line(ray(0, 26.05 - h * 2.6, 0) + ray(-4.6, 24.75 - h * 2.6, -6.35) + ray(4.6, 24.75 - h * 2.6, 6.35), { n: 'rays', role: S })
       ];
     },
     // 打开: the beam flickers on
@@ -346,21 +355,23 @@ const SET = {
   'wand-sparkles': {
     label: '魔法棒特效', key: 'live',
     light: ['stick'],
-    plan: '主体：棒身两侧的两颗四角星（一大一小，与魔法棒一样，星说明是魔法和特效）；辅助：斜放的魔法棒（棒身和隔开的一截棒头，从左下角到右上角，没有星）',
-    weights: { [P]: 0.58, [S]: 0.42 },
+    plan: '主体：棒身两侧的两颗四角星（一大一小，与魔法棒一样，星说明是魔法和特效）；辅助：斜放的魔法棒（圆头长条，里面留空，从左下角到右上角，没有星）；细节：棒头下沿的一道线',
+    weights: { [P]: 0.37, [S]: 0.56, [D]: 0.07 },
+    ends: 'out',
     draw(g) {
-      const { h } = g, e = 1.6 + h * 0.7;
+      const { h } = g, T = diag(0), hw = 2.9 - h, e = 2.9 * Math.SQRT2 - hw, u1 = 22 * Math.SQRT2 - e, b = u1 - 6.2;
       return [
-        line(g.seg(e, 24 - e, 13.75, 10.25) + g.seg(16.25, 7.75, 24 - e, e), { n: 'stick', role: S }),
-        shell(sparkle(g, 6.5, 6.5, 7.15, 0.4), { n: 's1', role: P }),
-        shell(sparkle(g, 18, 18, 5.5, 0.4), { n: 's2', role: P })
+        shell(g.polygon([[e, -hw], [u1, -hw], [u1, hw], [e, hw]].map(T), g.form(hw)), { n: 'stick', role: S }),
+        line(g.pl([[b, -hw], [b, hw]].map(T)), { n: 'tip', role: D, on: 'stick' }),
+        shell(sparkle(g, 6, 6, 6.1, 0.42), { n: 's1', role: P }),
+        shell(sparkle(g, 18.5, 18.5, 5.1, 0.42), { n: 's2', role: P })
       ];
     },
     // A spell: the wand flicks about its handle and the two sparkles twinkle one after the other.
     fx: [
-      { t: 'wiggle', on: ['stick'], o: [2.3, 21.7], deg: 5, hz: 2.6 },
-      { t: 'keys', on: ['s1'], o: [6.5, 6.5], s: [0.55, 1.1, 1, 1], ms: 640 },
-      { t: 'keys', on: ['s2'], o: [18, 18], s: [1, 0.55, 1.1, 1], ms: 640 }
+      { t: 'wiggle', on: ['stick', 'tip'], o: [2.3, 21.7], deg: 5, hz: 2.6 },
+      { t: 'keys', on: ['s1'], o: [6, 6], s: [0.55, 1.1, 1, 1], ms: 640 },
+      { t: 'keys', on: ['s2'], o: [18.5, 18.5], s: [1, 0.55, 1.1, 1], ms: 640 }
     ]
   },
   pipette: {
@@ -435,19 +446,20 @@ const SET = {
   axe: {
     nudge: [2.5, 0.3],
     label: '斧头', key: 'live', fit: 'y',
-    plan: '主体：斧头（横在柄的上端，向左上张开成扇形，刃口和柄平行）；辅助：斧柄（斜放的线，和锤子同一个方向）。斧头在左上，整体向右移 2.5、向下移 0.3',
+    plan: '主体：斧头（横在柄的上端，向左上张开成扇形，刃口和柄平行）；辅助：斧柄（圆头长条，里面留空，和锤子同一个方向）。斧头在左上，整体向右移 2.5、向下移 0.3',
     allow: { size: '斜放的细长工具，凸包面积小', optical: '斧头在左上，外形已顶满画布，只能向下移 0.3' },
-    weights: { [P]: 0.6, [S]: 0.4 },
+    weights: { [P]: 0.58, [S]: 0.42 },
     light: [],
-    draw(g) {
+    draw(g, ctx) {
       // the head moves down the handle as the stroke grows, so its far corner stays put
       const { h } = g, T = diag(h, [2.5, 0.3]), e = (h - 1) * 1.3;
-      const head = [[14.5, 2.65 - h], [18.9, 2.65 - h], [18.9, -2.85], [21.8, -9.9 + h], [11.65, -9.9 + h], [14.5, -2.85]].map(([u, v]) => T([u - e, v]));
+      const head = [[14, 4.4 - h], [19.2, 4.4 - h], [19.2, -2.85], [21.8, -9.8 + h], [10, -9.8 + h], [14, -2.85]].map(([u, v]) => T([u - e, v]));
       return [
-        line(g.pl([[0.8, 0], [21.8 - e, 0]].map(T)), { n: 'handle', role: S }),
+        haft(g, ctx, T, 14 - e),
         shell(g.polygon(head, [0.9, 0.9, 0, 1.5, 1.5, 0]), { n: 'head', role: P })
       ];
     },
+    area: (g) => [{ n: 'handle', d: haftArea(g, diag(g.h, [2.5, 0.3]), 14 - (g.h - 1) * 1.3, 2.9) }],
     // 劈: the axe is raised, then chops past rest and settles
     fx: { t: 'keys', on: 'all', o: [5.5, 22], r: [-7, 4], ms: 360 }
   },
@@ -456,13 +468,13 @@ const SET = {
     label: '铲子', key: 'live',
     plan: '主体：铲头（尖头朝左下的五边形）；辅助：铲柄（斜放的线）和柄端的横把。铲头重，整体向右上移 0.25',
     allow: { size: '斜放的细长工具，凸包面积小', optical: '铲头重，外形已顶满画布，只能向右上移 0.25' },
-    weights: { [P]: 0.5, [S]: 0.5 },
+    weights: { [P]: 0.58, [S]: 0.42 },
     light: [],
     draw(g) {
-      const { h } = g, T = diag(h, [0.25, -0.25]), W = 4.2, U = 24.7 - (h - 1) * 2.4;
-      const blade = [[0.45, 0], [3.75, -W + h], [9.9 - h, -W + h], [9.9 - h, W - h], [3.75, W - h]].map(T);
+      const { h } = g, T = diag(h, [0.25, -0.25]), W = 5.5, U = 24.7 - (h - 1) * 2.4, b = 12 - h;
+      const blade = [[0.45, 0], [4.75, -W + h], [b, -W + h], [b, W - h], [4.75, W - h]].map(T);
       return [
-        line(g.pl([[9.9 - h, 0], [U, 0]].map(T)) + g.pl([[U, -3.4], [U, 3.4]].map(T)), { n: 'handle', role: S }),
+        line(g.pl([[b, 0], [U, 0]].map(T)) + g.pl([[U, -3.4], [U, 3.4]].map(T)), { n: 'handle', role: S }),
         shell(g.polygon(blade, [1, 1.3, 1.1, 1.1, 1.3]), { n: 'blade', role: P })
       ];
     },
@@ -472,20 +484,21 @@ const SET = {
   pickaxe: {
     nudge: [-0.25, 0.25],
     label: '镐', key: 'live',
-    plan: '主体：镐头（横在柄端的月牙形，两头尖）；辅助：镐柄（斜放的线）。镐头重，整体向左下移 0.25',
+    plan: '主体：镐头（横在柄端的月牙形，两头尖）；辅助：镐柄（圆头长条，里面留空）。镐头重，整体向左下移 0.25',
     allow: { optical: '镐头重，外形已顶满画布，只能向左下移 0.25' },
-    weights: { [P]: 0.6, [S]: 0.4 },
+    weights: { [P]: 0.56, [S]: 0.44 },
     light: [],
-    draw(g) {
-      const { h } = g, T = diag(h, [-0.25, 0.25]), c = 11.55 - (h - 1) * 1.1, R = 13.2 - h, r = 9.9 + h;
-      const head = [...arcPts(c, 0, R, -52, 52, 18), ...arcPts(c, 0, r, 44, -44, 14)].map(T);
+    draw(g, ctx) {
+      const { h } = g, T = diag(h, [-0.25, 0.25]), c = 11.55 - (h - 1) * 1.1, R = 13.2 - h, r = 7.5 + h;
+      const head = [...arcPts(c, 0, R, -52, 52, 18), ...arcPts(c, 0, r, 47, -47, 14)].map(T);
       // the four corners of the head's two points are corners; the points between lie on its arcs
       const rad = head.map((_, i) => (i === 0 || i === 18 || i === 19 || i === head.length - 1 ? g.round(0.7) : 0));
       return [
-        line(g.pl([[0.8, 0], [c + r, 0]].map(T)), { n: 'handle', role: S }),
+        haft(g, ctx, T, c + Math.sqrt(r * r - (2.9 - h) ** 2)),
         shell(g.polygon(head, rad), { n: 'head', role: P })
       ];
     },
+    area: (g) => [{ n: 'handle', d: haftArea(g, diag(g.h, [-0.25, 0.25]), 19, 2.9) }],
     // 挖: the pick swings down and settles
     fx: { t: 'keys', on: 'all', o: [3, 21], r: [-9, 5], ms: 360 }
   },

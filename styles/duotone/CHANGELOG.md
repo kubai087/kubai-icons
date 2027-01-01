@@ -4,6 +4,7 @@
 
 ## 2.7.1（2027-01-01）
 
+- **主体偏细（39 个）。** 问题：外框贴住关键形状，但主体只占中间窄窄一条，与同类图标并排时显得单薄。改法：间隔不变，外框基本不变，加宽主体。斜放的工具和长条有 `wrench`、`screwdriver`、`shovel`、`paintbrush`、`eraser`、`spatula`、`rolling-pin`、`wand`、`stylus`、`pipette`、`pill`、`syringe`、`test-tube`、`flashlight`、`guitar`、`pin`、`leaf`；竖放和横放的有 `hammer`、`nail`、`drill`、`paint-roller`、`trophy`、`hourglass`、`chess-king`、`lighthouse`、`rocket`、`navigation`、`siren`、`car`、`briefcase`、`plug`、`piggy-bank`。`key` 平放时高度不足，改为 45° 斜放，与其他长工具一致，柄在左下，与 `key-round` 方向相反。`flame` 由 10 宽改为 12 宽，左侧由直线改为先鼓后收的两段圆弧，`gas-detector` 和 `water-heater` 上的火焰同步更新；`campfire` 的火焰、`sprout` 和 `plant` 的叶子加大。（第 2 节）
 - **绘制前列出关联词。** 从形状、语义、场景和行业用语四个方面列出关联词，用于确定物体和名称，并作为搜索词。（`SKILL.md` 流程第 4 步）
 
 ## 2.7.0（2026-12-31）

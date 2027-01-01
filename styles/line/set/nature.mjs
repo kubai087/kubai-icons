@@ -233,17 +233,17 @@ const set = {
   },
   flame: {
     label: '火焰', key: 'portrait', fit: 'y',
-    plan: '主体：外焰（圆底，两侧圆弧收成尖顶）；细节：内焰（同样的形状，缩小，放在底部）',
+    plan: '主体：外焰（圆底，上面一高一低两个火舌，中间凹下）；细节：内焰（圆底尖顶，放在底部）',
     weights: { [P]: 0.74, [D]: 0.26 },
     draw(g) {
       return [
-        shell(flameShape(g, 12, 15.5, 7.5, 1 + g.h * 1.2), { n: 'outer', role: P }),
-        shell(flameShape(g, 12, 16 - (g.s - 2) * 0.6, 3 - (g.s - 2) * 0.4, 10.5 + g.h * 1.2), { n: 'inner', role: D, on: 'outer' })
+        shell(flex(g, [3, 1, 21, 23], [[10.2, 2.1], ['C', 11.6, 4.9, 13.9, 5.8, 14.8, 8.7], ['C', 16.1, 8.3, 17, 7.4, 17.5, 6.1], ['C', 19.2, 8.2, 20, 11, 20, 14], ['C', 20, 18.4, 16.4, 22, 12, 22], ['C', 7.6, 22, 4, 18.4, 4, 14], ['C', 4, 9, 8.9, 6.9, 10.2, 2.1]]), { n: 'outer', role: P }),
+        shell(flameShape(g, 12, 15.6 - (g.s - 2) * 0.6, 3.3 - (g.s - 2) * 0.5, 9.8 + g.h * 1.8), { n: 'inner', role: D, on: 'outer' })
       ];
     },
     // 燃烧: the flame flickers upward
     fx: [{ t: 'keys', on: ['outer', 'inner'], o: [12, 23], sy: [1.04, 0.96, 1.02], sx: [0.95, 1.03], ms: 520 }, { t: 'keys', on: ['inner'], o: [12, 19], sy: [1.2, 0.9, 1.1], ms: 520 }],
-    allow: { size: '火焰上尖下圆，上半截收窄，墨面积比外框小' }
+    allow: { optical: '火焰撑满竖向参考线，分量在下方的圆底，没有余地再上移' }
   },
   waves: {
     label: '海浪', key: 'square',

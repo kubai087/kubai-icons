@@ -656,7 +656,7 @@ Object.assign(set, {
       const { h } = g;
       return [
         line(g.seg(3, 16 + h, 21, 22 - h) + g.seg(3, 22 - h, 21, 16 + h), { n: 'logs', role: S }),
-        shell(flame(g, 12, 9, 5, 2), { n: 'flame', role: P })
+        shell(flame(g, 12, 8.75, 5.25, 1.35), { n: 'flame', role: P })
       ];
     },
     // 生火: the flame flickers
@@ -720,10 +720,10 @@ Object.assign(set, {
     weights: { [P]: 0.73, [S]: 0.27 },
     draw(g) {
       return [
-        shell(g.box(3, 9, 7, 8, 3.5), { n: 'sl', role: P }),
-        shell(g.box(4, 19, 5, 4, g.form(2)), { n: 'hl', role: S }),
-        shell(g.box(14, 1, 7, 8, 3.5), { n: 'sr', role: P }),
-        shell(g.box(15, 11, 5, 4, g.form(2)), { n: 'hr', role: S })
+        shell(g.box(2, 7, 9, 10, 4.5), { n: 'sl', role: P }),
+        shell(g.box(3.5, 19, 6, 4, g.form(2)), { n: 'hl', role: S }),
+        shell(g.box(13, 1, 9, 10, 4.5), { n: 'sr', role: P }),
+        shell(g.box(14.5, 13, 6, 4, g.form(2)), { n: 'hr', role: S })
       ];
     },
     // 走: one foot steps, then the other

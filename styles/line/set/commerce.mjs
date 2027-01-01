@@ -268,7 +268,8 @@ const COMMERCE = {
       const { h } = g, x0 = 2 + h, x1 = 22 - h, top = 2 + h, base = 8, w = (x1 - x0) / 3, r = w / 2, yb = 22 - h, c = 4 - h;
       let awn = g.bent([[x0, base], [x0, top, g.arcOf(2)], [x1, top, g.arcOf(2)], [x1, base]]);
       for (let i = 0; i < 3; i++) awn += `A${n(r)} ${n(r)} 0 0 1 ${n(x1 - (i + 1) * w)} ${base}`;
-      const wl = 5, wr = 19, wy = base + Math.sqrt(r * r - (x0 + r - wl) ** 2), dy = Math.max(16.5, base + r + h + gapOf(g.s) + g.s + 3);
+      // in the fill the walls stand further in, clear of the ends of the awning's band
+      const wl = ctx?.variant === 'fill' ? 5 : 4, wr = 24 - wl, wy = base + Math.sqrt(r * r - (x0 + r - wl) ** 2), dy = Math.max(16.5, base + r + h + gapOf(g.s) + g.s + 3);
       return [
         line(cup(wl, wy, wr, yb, c), { n: 'body', role: S, only: 'outline' }),
         shell(g.rr(wl, wy, wr - wl, yb - wy, [0, 0, c, c]), { n: 'body', role: S, only: 'fill' }),
@@ -565,20 +566,20 @@ const COMMERCE = {
   },
   briefcase: {
     anchor: 'base',
-    label: '公文包', key: 'square',
+    label: '公文包', key: 'live', fit: 'x',
     ends: 'out',
-    plan: '主体：箱体（20×15，高是宽的四分之三，不压扁）；辅助：提手；细节：箱盖下沿的一道接缝',
+    plan: '主体：箱体（22×16，左右撑满，高是宽的四分之三，不压扁）；辅助：提手；细节：箱盖下沿的一道接缝',
     weights: { [P]: 0.64, [S]: 0.11, [D]: 0.25 },
     draw(g) {
       const { h } = g;
       return [
         // the handle's legs end on the case's top centre line
-        line(g.bent([[9, 7 + h], [9, 2 + h, g.arcOf(2)], [15, 2 + h, g.arcOf(2)], [15, 7 + h]]), { n: 'handle', role: S }),
-        shell(g.box(2, 7, 20, 15, 4), { n: 'case', role: P }),
-        line(g.seg(2 + h, 13, 22 - h, 13), { n: 'seam', role: D, on: 'case' })
+        line(g.bent([[8, 6 + h], [8, 2 + h, g.arcOf(2)], [16, 2 + h, g.arcOf(2)], [16, 6 + h]]), { n: 'handle', role: S }),
+        shell(g.box(1, 6, 22, 16, 4), { n: 'case', role: P }),
+        line(g.seg(1 + h, 13, 23 - h, 13), { n: 'seam', role: D, on: 'case' })
       ];
     },
-    fx: { t: 'wiggle', on: 'all', o: [12, 2], deg: 7, hz: 2.4 }
+    fx: { t: 'wiggle', on: 'all', o: [12, 2], deg: 4.5, hz: 2.4 }
   },
 
   landmark: {
@@ -959,7 +960,7 @@ const WEAR = {
   },
   'briefcase-business': {
     anchor: 'base',
-    label: '商务公文包', key: 'square',
+    label: '商务公文包', key: 'live', fit: 'x',
     ends: 'out',
     plan: '主体：箱体和提手（同公文包，提手是箱子的一部分）；细节：接缝和接缝上的锁扣（线框的小圆角矩形，接缝从两侧连到锁扣上）',
     weights: { [P]: 0.7, [D]: 0.3 },
@@ -967,12 +968,12 @@ const WEAR = {
       // The latch sits on the seam and grows a little with the stroke, so it stays open and clear
       // of the case's top and bottom at every weight. In the line variants the seam runs from the
       // case's sides to the latch's sides; in the fill it is cut through whole.
-      const { h, s } = g, H = 2.5 + 1.25 * s, y0 = Math.max(11, 7 + s + counterOf(s));
-      const L = COMMERCE.briefcase.draw(g, ctx).map((l) => (l.n === 'seam' && ctx?.variant !== 'fill' ? { ...l, d: g.seg(2 + h, 13, 9 + h, 13) + g.seg(15 - h, 13, 22 - h, 13) } : l.n === 'handle' ? { ...l, role: P } : l));
+      const { h, s } = g, H = 2.5 + 1.25 * s, y0 = Math.max(11, 6 + s + counterOf(s));
+      const L = COMMERCE.briefcase.draw(g, ctx).map((l) => (l.n === 'seam' && ctx?.variant !== 'fill' ? { ...l, d: g.seg(1 + h, 13, 9 + h, 13) + g.seg(15 - h, 13, 23 - h, 13) } : l.n === 'handle' ? { ...l, role: P } : l));
       return [...L, shell(g.box(9, y0, 6, H, 1.5), { n: 'latch', role: D, on: 'case' })];
     },
     // The case is carried by its handle and swings, as the briefcase does.
-    fx: { t: 'wiggle', on: 'all', o: [12, 2], deg: 7, hz: 2.4 }
+    fx: { t: 'wiggle', on: 'all', o: [12, 2], deg: 4.5, hz: 2.4 }
   },
   'currency-lira': {
     level: ['bars'],

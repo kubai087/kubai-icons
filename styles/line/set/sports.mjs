@@ -15,7 +15,7 @@ const set = {
     plan: '主体：杯身（平口，底部半圆）；辅助：两侧把手、杯脚和底座',
     weights: { [P]: 0.55, [S]: 0.45 },
     draw(g) {
-      const { h } = g, cx = 12, cy = 6, rb = 7 - h, yh = 4, yl = 9;
+      const { h } = g, cx = 12, cy = 8, rb = 7 - h, yh = 4, yl = 10;
       // a handle runs from the cup's straight side out and round to where the bowl curves in
       const xin = (y) => cx - Math.sqrt(rb * rb - Math.max(y - cy, 0) ** 2);
       const hr = (yl - yh) / 2, hx = 2 + h + hr;
@@ -25,8 +25,8 @@ const set = {
       };
       return [
         line(handle(-1) + handle(1), { n: 'handles', role: S }),
-        line(g.seg(12, 13, 12, 22 - h) + g.span(6, 22 - h, 18, 22 - h), { n: 'stand', role: S }),
-        shell(g.box(5, 2, 14, 11, [1.75, 1.75, 7, 7]), { n: 'cup', role: P })
+        line(g.seg(12, 15 - h, 12, 22 - h) + g.span(6, 22 - h, 18, 22 - h), { n: 'stand', role: S }),
+        shell(g.box(5, 2, 14, 13, [1.75, 1.75, 7, 7]), { n: 'cup', role: P })
       ];
     },
     // 夺冠: the trophy is lifted and tilted, then set back down

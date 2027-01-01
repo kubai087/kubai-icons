@@ -213,7 +213,7 @@ const PLANE = pill(6.75, 2, 2.5, 12) + polygon([[2, 8.25], [8, 4.5], [14, 8.25],
 const CONE = polygon([[6.75, 1], [9.25, 1], [12.75, 12], [3.25, 12]], [1, 1, S, S]);
 
 // An hourglass's glass: two bulbs that taper to a waist.
-const GLASS = polygon([[3.5, 3.5], [12.5, 3.5], [9.25, 8], [12.5, 12.5], [3.5, 12.5], [6.75, 8]], [1, 1, 1.5, 1, 1, 1.5]);
+const GLASS = polygon([[3, 3.5], [13, 3.5], [13, 5], [9.75, 8], [13, 11], [13, 12.5], [3, 12.5], [3, 11], [6.25, 8], [3, 5]], [1, 1, 1, 1.5, 1, 1, 1, 1, 1.5, 1]);
 
 // The cloud of cloud-upload and its family: a large round crown on the left and a smaller round
 // end on the right, both on a flat base (x 1..15, y 2.5..12.5), the top running from the crown
@@ -734,13 +734,14 @@ export const ICONS = {
   },
   key: {
     label: '钥匙',
-    key: 'flat',
+    key: 'square',
     layers: [
-      // A light ring for the bow (a light stroke, as the link's half-rings) filling the height,
-      // in front of a blue shaft 2.5 thick with two square teeth of equal width; the ring cuts a
-      // gap of W round itself, so the shaft starts 1 out.
-      L(polygon([[7.5, 6.75], [15, 6.75], [15, 12], [13.5, 12], [13.5, 9.25], [12.5, 9.25], [12.5, 12], [11, 12], [11, 9.25], [7.5, 9.25]], [0, 1, 0.5, 0.5, 0, 0, 0.5, 0.5, 0, 0])),
-      L(circ(5, 8, 2.75), { sw: 2.5, ...Bt, gap: W })
+      // A key laid at 45°, as the other long tools: a large light bow at the lower left with a
+      // white hole, in front of a blue shaft 2.75 thick with two square teeth; the bow cuts a gap
+      // of W round itself, so the shaft starts 1 out. key-round points the other way.
+      L(polygon([[-7.5, -1.375], [1, -1.375], [1, 1.375], [-2.9, 1.375], [-2.9, 2.85], [-4.1, 2.85], [-4.1, 1.375], [-4.9, 1.375], [-4.9, 2.85], [-6.1, 2.85], [-6.1, 1.375], [-7.5, 1.375]]
+        .map(([u, v]) => [8 - (u + v) * Math.SQRT1_2, 8 - (v - u) * Math.SQRT1_2]), [0.75, 0, 0, 0, 0.5, 0.5, 0, 0, 0.5, 0.5, 0, 0.75])),
+      L(circ(6.25, 9.75, 4.25), { ...Bt, gap: W, cut: [C(circ(5.5, 10.5, 1.375))] })
     ]
   },
   'credit-card': {
@@ -1065,9 +1066,9 @@ export const ICONS = {
     layers: [
       // A blue handle behind a light case, which cuts a gap of W round itself; a blue clasp
       // centred on the case, 3 in from its top and bottom.
-      L('M5.75 6V3.75A1 1 0 0 1 6.75 2.75H9.25A1 1 0 0 1 10.25 3.75V6', { sw: K }),
-      L(rr(1, 5.5, 14, 8.5, M), { ...Bt, gap: W }),
-      L(rr(6.5, 8.5, 3, 2.5, 1))
+      L('M5.25 6V3.75A1 1 0 0 1 6.25 2.75H9.75A1 1 0 0 1 10.75 3.75V6', { sw: K }),
+      L(rr(1, 5, 14, 9, M), { ...Bt, gap: W }),
+      L(rr(6.25, 8, 3.5, 3, 1))
     ]
   },
   keyboard: {
@@ -1778,9 +1779,9 @@ export const ICONS = {
     layers: [
       // Two blue prongs, one gap above a light body whose bottom corners are rounded right down,
       // and one gap below it a short blue cable on the centre line.
-      L(pill(5.25, 2, 1.5, 3.5) + pill(9.25, 2, 1.5, 3.5)),
-      L(rr(2, 6.5, 12, 4, [1, 1, 2, 2]), Bt),
-      L(rr(7, 11.5, 2, 2.5, [0, 0, 1, 1]))
+      L(pill(5, 2, 1.75, 3) + pill(9.25, 2, 1.75, 3)),
+      L(rr(2, 6, 12, 5, [1, 1, 3, 3]), Bt),
+      L(rr(7, 12, 2, 2, [0, 0, 1, 1]))
     ]
   },
   disc: {
@@ -2041,9 +2042,9 @@ export const ICONS = {
     layers: [
       // A cup that tapers down to its stem with two slopes (a round-bottomed cup with handles read
       // as headphones), blue handles behind it cut by its gap, and a blue stem and foot one gap below.
-      L('M5.5 3H4.5A1.75 1.75 0 0 0 4.5 6.5H5.5M10.5 3H11.5A1.75 1.75 0 0 1 11.5 6.5H10.5', { sw: K }),
-      L(polygon([[4.5, 2], [11.5, 2], [11.5, 5.5], [9, 9.75], [7, 9.75], [4.5, 5.5]], [1, 1, 2, 1, 1, 2]), { ...Bt, gap: W }),
-      L(body(4.5, 12.25, 7, 1.75, t, [{ x: 7.25, w: 1.5, h: 1.5, c: 0.5 }]))
+      L('M5.5 3.25H4.75A2 2 0 0 0 4.75 7.25H5.5M10.5 3.25H11.25A2 2 0 0 1 11.25 7.25H10.5', { sw: K }),
+      L(polygon([[4, 2], [12, 2], [12, 6.5], [9.75, 10.25], [6.25, 10.25], [4, 6.5]], [1, 1, 2.5, 1.5, 1.5, 2.5]), { ...Bt, gap: W }),
+      L(body(4, 12.25, 8, 1.75, t, [{ x: 7, w: 2, h: 1, c: 0.5 }]))
     ]
   },
   'cloud-lightning': {
@@ -2069,12 +2070,12 @@ export const ICONS = {
   },
   navigation: {
     label: '导航',
-    key: 'tall',
+    key: 'portrait',
     layers: [
       // The navigation arrow: two slopes meet in a point, with a notch at the foot; the right half
       // in blue. Tip and feet sit past the keyline.
-      L(polygon([[8, -0.5], [13.8, 16.2], [8, 12.25], [2.2, 16.2]], [0.75, 0.75, 0.5, 0.75]), Bt),
-      L(polygon([[8, -0.5], [13.8, 16.2], [8, 12.25], [2.2, 16.2]], [0.75, 0.75, 0.5, 0.75]), { clip: rr(8, 0, 8, 16) })
+      L(polygon([[8, -0.5], [14.75, 15.9], [8, 12.5], [1.25, 15.9]], [1, 0.75, 0.5, 0.75]), Bt),
+      L(polygon([[8, -0.5], [14.75, 15.9], [8, 12.5], [1.25, 15.9]], [1, 0.75, 0.5, 0.75]), { clip: rr(8, 0, 8, 16) })
     ]
   },
   compass: {
@@ -2381,8 +2382,8 @@ export const ICONS = {
     layers: [
       // An eraser laid at 45°, as pencil: a blue rubber end and a light sleeve, cut straight
       // across by a gap of 1.
-      L(polygon(AXIS(8, 8, -45, -6.9, -2.25, 5), [r, 0, 0, r])),
-      L(polygon(AXIS(8, 8, -45, -1.25, 6.9, 5), [0, r, r, 0]), Bt)
+      L(polygon(AXIS(8, 8, -45, -6.15, -1.9, 6.5), [M, 0, 0, M])),
+      L(polygon(AXIS(8, 8, -45, -0.9, 6.15, 6.5), [0, M, M, 0]), Bt)
     ]
   },
   wand: {
@@ -2391,8 +2392,8 @@ export const ICONS = {
     layers: [
       // A light stick laid at 45° with a blue tip printed on it, and the badge's sparkle one gap
       // past the tip.
-      L(polygon(AXIS(8, 8, -45, -8.1, 1.66, 2.75), 1.375), Bt),
-      L(polygon(AXIS(8, 8, -45, -8.1, 1.66, 2.75), 1.375), { clip: polygon(AXIS(8, 8, -45, -1.5, 4, 6)) }),
+      L(polygon(AXIS(8, 8, -45, -7.78, 1.6, 3.4), 1.7), Bt),
+      L(polygon(AXIS(8, 8, -45, -7.78, 1.6, 3.4), 1.7), { clip: polygon(AXIS(8, 8, -45, -1.75, 4, 6)) }),
       L(sparkleAt(11, 5, 3))
     ]
   },
@@ -2542,11 +2543,11 @@ Object.assign(ICONS, {
     label: '盆栽',
     key: 'portrait',
     layers: [
-      // A blue stem and two blue leaves (squares with two opposite corners rounded right off), one
+      // A blue stem and two blue leaves (rectangles with two opposite corners rounded right off), one
       // gap from the stem; a light pot with a rim stands in front of the stem.
       L(pill(7.25, 4, 1.5, 7)),
-      L(rr(2, 4.25, 4.25, 4.25, [0.5, 4.25, 0.5, 4.25])),
-      L(rr(9.75, 1, 4.25, 4.25, [4.25, 0.5, 4.25, 0.5])),
+      L(rr(2, 3.5, 4.25, 5, [0.5, 4.25, 0.5, 4.25])),
+      L(rr(9.75, 1, 4.25, 5, [4.25, 0.5, 4.25, 0.5])),
       L(rr(3.5, 9.5, 9, 2, t) + rr(4.5, 11, 7, 4, [0, 0, r, r]), { ...Bt, gap: W })
     ]
   },
@@ -2607,8 +2608,8 @@ Object.assign(ICONS, {
     layers: [
       // A light head, its claw on the left a little thinner, and one gap below it a blue handle
       // on the centre line of the striking block.
-      L(rr(5, 2, 9, 4.5, r) + rr(2, 2.75, 3.5, 3, [1.5, 0, 0, 1.5]), Bt),
-      L(rr(8.25, 7.5, 2.5, 6.5, 1))
+      L(rr(5, 2, 9, 5, r) + rr(2, 2.75, 3.5, 3.5, [1.5, 0, 0, 1.5]), Bt),
+      L(rr(7.75, 8, 3.5, 6, r))
     ]
   },
   wrench: {
@@ -2617,8 +2618,8 @@ Object.assign(ICONS, {
     layers: [
       // A light handle laid at 45° and a blue open-ended head in front of it, the jaw a slot cut
       // along the handle's line.
-      L(polygon(AXIS(8, 8, -45, -7.9, 1.5, 2.75), 1.375), Bt),
-      L(circ(...along(4.25), 3), { gap: W, cut: [C(rot(...along(6.5), 4.5, 2.25, -45, 1.125))] })
+      L(polygon(AXIS(8, 8, -45, -7.75, 1.5, 3.5), 1.75), Bt),
+      L(circ(...along(3.54), 3.5), { gap: W, cut: [C(rot(...along(6), 5, 2.5, -45, 1.25))] })
     ]
   },
   screwdriver: {
@@ -2626,8 +2627,8 @@ Object.assign(ICONS, {
     key: 'square',
     layers: [
       // A thick light handle laid at 45° and, one gap past its end, a thin blue shaft.
-      L(polygon(AXIS(8, 8, -45, -7.75, -0.75, 3.5), 1.75), Bt),
-      L(polygon(AXIS(8, 8, -45, 0.25, 7.8, 1.75), 0.5))
+      L(polygon(AXIS(8, 8, -45, -7.6, -0.5, 5), 2.25), Bt),
+      L(polygon(AXIS(8, 8, -45, 0.5, 7.7, 2.25), 0.5))
     ]
   },
   ruler: {
@@ -2666,9 +2667,9 @@ Object.assign(ICONS, {
     label: '画笔',
     key: 'square',
     layers: [
-      // Laid at 45°: blue bristles with a round tip, and one gap past them a thin light handle.
-      L(polygon(AXIS(8, 8, -45, -7.6, -2.75, 4), [2, 0, 0, 2])),
-      L(polygon(AXIS(8, 8, -45, -1.75, 7.95, 2.5), 1.25), Bt)
+      // Laid at 45°: blue bristles with a round tip, and one gap past them a light handle.
+      L(polygon(AXIS(8, 8, -45, -7.4, -2, 5.25), [2.625, 0, 0, 2.625])),
+      L(polygon(AXIS(8, 8, -45, -1, 7.76, 3.5), 1.75), Bt)
     ]
   },
   'paint-roller': {
@@ -2677,9 +2678,9 @@ Object.assign(ICONS, {
     layers: [
       // A light roller, a blue frame bent from its end down to the centre, and a light grip in
       // front of the frame's end, cutting a gap of W round itself.
-      L('M10 4H12.5A0.75 0.75 0 0 1 13.25 4.75V6.75A1 1 0 0 1 12.25 7.75H9A1 1 0 0 0 8 8.75V11', { sw: K }),
-      L(rr(2, 2, 9.5, 4, r), { ...Bt, gap: W }),
-      L(rr(6.75, 10, 2.5, 4, 1.25), { ...Bt, gap: W })
+      L('M10 4.5H12.5A0.75 0.75 0 0 1 13.25 5.25V7.75A1 1 0 0 1 12.25 8.75H9A1 1 0 0 0 8 9.75V11.5', { sw: K }),
+      L(rr(2, 2, 9.5, 5, r), { ...Bt, gap: W }),
+      L(rr(6.25, 10.5, 3.5, 3.5, 1.5), { ...Bt, gap: W })
     ]
   },
   nail: {
@@ -2689,7 +2690,7 @@ Object.assign(ICONS, {
       // A blue head and, one gap below, a light shank ending in a point (slopes: a nail is known
       // by its point). The point is drawn past the keyline so its rounded tip reaches it.
       L(rr(3, 1, 10, 2.5, q)),
-      L(polygon([[6.25, 4.5], [9.75, 4.5], [9.75, 11.5], [8, 15.7], [6.25, 11.5]], [0.75, 0.75, 0, 0.5, 0]), Bt)
+      L(polygon([[5.5, 4.5], [10.5, 4.5], [10.5, 11.25], [8, 15.55], [5.5, 11.25]], [0.75, 0.75, 0, 0.5, 0]), Bt)
     ]
   },
   'hard-hat': {
@@ -2721,7 +2722,7 @@ Object.assign(ICONS, {
       // gap below its back half.
       L(rr(5, 2, 10, 6, M), Bt),
       L(pill(1, 4.375, 3, D)),
-      L(rr(9.5, 9, 4, 5, [S, S, r, r]))
+      L(rr(8.75, 9, 5, 5, [S, S, r, r]))
     ]
   },
   'spirit-level': {
@@ -2887,8 +2888,8 @@ Object.assign(ICONS, {
     key: 'square',
     layers: [
       // Laid at 45°: a light barrel and, one gap off each end, a thin blue handle.
-      L(polygon(AXIS(8, 8, -45, -3.75, 3.75, 5), r), Bt),
-      L(polygon(AXIS(8, 8, -45, -8.1, -4.75, 1.75), 0.875) + polygon(AXIS(8, 8, -45, 4.75, 8.1, 1.75), 0.875))
+      L(polygon(AXIS(8, 8, -45, -3.75, 3.75, 5.75), r), Bt),
+      L(polygon(AXIS(8, 8, -45, -8, -4.75, 2.25), 1.125) + polygon(AXIS(8, 8, -45, 4.75, 8, 2.25), 1.125))
     ]
   },
   spatula: {
@@ -2896,8 +2897,8 @@ Object.assign(ICONS, {
     key: 'square',
     layers: [
       // Laid at 45°: a blue blade with two slots cut along it, and one gap past it a light handle.
-      L(polygon(AXIS(8, 8, -45, -6.6, -1.5, 5), [r, 1, 1, r]), { cut: [-1.25, 1.25].map((s) => C(polygon(AXIS(8 + s * SQ, 8 + s * SQ, -45, -5.25, -2.75, 1), 0.5))) }),
-      L(polygon(AXIS(8, 8, -45, -0.5, 7.95, 2), 1), Bt)
+      L(polygon(AXIS(8, 8, -45, -6.5, -0.9, 6), [M, 1, 1, M]), { cut: [-1.4, 1.4].map((s) => C(polygon(AXIS(8 + s * SQ, 8 + s * SQ, -45, -5, -2.35, 1), 0.5))) }),
+      L(polygon(AXIS(8, 8, -45, 0.1, 7.85, 3), 1.5), Bt)
     ]
   },
   comb: {
@@ -3740,8 +3741,8 @@ Object.assign(ICONS, {
     layers: [
       // A car from the side: a light body with a cabin on top, a blue window printed on the cabin
       // (1.25 in from its sides and top), and the vehicles' blue wheels.
-      L(body(1, 6.5, 14, 5, r, [{ x: 4.25, w: 7.5, h: 4, c: M }]), Bt),
-      L(rr(5.5, 3.75, 5, 2.25, 0.75)),
+      L(body(1, 6.25, 14, 5.75, [M, M, r, r], [{ x: 3, w: 10, h: 3.75, c: R }]), Bt),
+      L(rr(4.25, 3.75, 7.5, 2.5, 0.75)),
       wheels([4.5, 11.5])
     ]
   },
@@ -3987,7 +3988,7 @@ const PUMP = rr(2, 1, 8, 14, [M, M, S, S]);
 const HOSE = L('M11.75 4.75H12.25A1 1 0 0 1 13.25 5.75V11.75A1 1 0 0 1 12.25 12.75H11.75', { sw: K });
 // A road running away from the viewer: it narrows toward the top (the slopes).
 const ROAD = polygon([[6, 1], [10, 1], [14.4, 15], [1.6, 15]], [0.5, 0.5, 0.75, 0.75]);
-const TOWER = polygon([[5.75, 6], [10.25, 6], [13.17, 15], [2.83, 15]], [0, 0, 0.5, 0.5]) + rr(4, 5, 8, 1.5, 0.5);
+const TOWER = polygon([[4.5, 6], [11.5, 6], [13.1, 15], [2.9, 15]], [0, 0, 0.5, 0.5]) + rr(3.25, 5, 9.5, 1.75, 0.5);
 
 Object.assign(ICONS, {
   fuel: {
@@ -4072,7 +4073,7 @@ Object.assign(ICONS, {
     layers: [
       // A blue lantern with a round top, one gap above a light tower: a gallery wider than its top,
       // then the tower widening to its base (the slopes), with a blue band printed across it.
-      L(rr(5.75, 1, 4.5, 3, [2.25, 2.25, 0.5, 0.5])),
+      L(rr(5, 1, 6, 3, [2.5, 2.5, 0.5, 0.5])),
       L(TOWER, Bt),
       L(TOWER, { clip: rr(0, 9.5, 16, 2.25) })
     ]
@@ -4463,14 +4464,14 @@ const PLUS = (cx, cy, len, th) => {
 };
 const PLUS_R = (c) => [c, c, 0, c, c, 0, c, c, 0, c, c, 0];
 // A pill (capsule) at -45°, 5 wide, split across its middle by a gap of 1.
-const CAPSULE = { lo: polygon(AXIS(8, 8, -45, -7.45, -0.5, 5), [2.5, 0, 0, 2.5]), hi: polygon(AXIS(8, 8, -45, 0.5, 7.45, 5), [0, 2.5, 2.5, 0]) };
+const CAPSULE = { lo: polygon(AXIS(8, 8, -45, -7.25, -0.5, 6.25), [3.125, 0, 0, 3.125]), hi: polygon(AXIS(8, 8, -45, 0.5, 7.25, 6.25), [0, 3.125, 3.125, 0]) };
 // A sticking plaster at -45°, 6 wide, with round ends.
 const BAND = polygon(AXIS(8, 8, -45, -7.243, 7.243, 6), 3);
 // A syringe at -45°: barrel, needle at the lower left, plunger rod and thumb plate at the upper right.
-const BARREL = polygon(AXIS(8, 8, -45, -4.5, 2.25, 5), r);
+const BARREL = polygon(AXIS(8, 8, -45, -4.5, 2.25, 6), r);
 const NEEDLE = polygon(AXIS(8, 8, -45, -8.22, -4.4, D), D / 2);
 // A test tube at -45°: round bottom at the lower left, a rim one gap past its open end.
-const TUBE = polygon(AXIS(8, 8, -45, -7.55, 3.25, 4.5), [2.25, S, S, 2.25]);
+const TUBE = polygon(AXIS(8, 8, -45, -7.3, 2.75, 5.75), [2.875, S, S, 2.875]);
 // A conical flask: a neck that widens with two slopes to a flat base.
 const FLASK = polygon([[6, 2], [10, 2], [10, 5.75], [14, 11.75], [14, 14], [2, 14], [2, 11.75], [6, 5.75]], [1, 1, r, r, r, r, r, r]);
 // A beaker: a rim wider than the glass by 1 on each side, straight sides, round bottom corners.
@@ -4567,7 +4568,7 @@ Object.assign(ICONS, {
       // clipped), and a blue rim one gap past its open end.
       L(TUBE, Bt),
       L(TUBE, { clip: polygon(AXIS(8, 8, -45, -9, -2.5, 9)) }),
-      L(polygon(AXIS(8, 8, -45, 4.25, 5.75, 6), 0.5))
+      L(polygon(AXIS(8, 8, -45, 3.75, 5.25, 7.25), 0.5))
     ]
   }
 });
@@ -4762,7 +4763,7 @@ Object.assign(ICONS, {
       // A leaf laid at 45°: two arcs whose tips are rounded at 0.75. A blue stalk runs behind it
       // (the leaf cuts a gap of W round itself), and a blue midrib is drawn on it.
       L(`M${AP(-7.4).join(' ')}L${AP(-3.5).join(' ')}`, { sw: K }),
-      L(lens(...AP(1.9), 12.8, 6.5, 0.75, -45), { ...Bt, gap: W }),
+      L(lens(...AP(1.6), 12.4, 8, 0.75, -45), { ...Bt, gap: W }),
       L(`M${AP(-0.6).join(' ')}L${AP(4.4).join(' ')}`, { sw: D })
     ]
   },
@@ -4773,7 +4774,7 @@ Object.assign(ICONS, {
       // A blue stem and two light leaves (two arcs each) opening from its top; the leaves cut a
       // gap of W round themselves.
       L('M8 13.25V9.85', { sw: K }),
-      L(lens(4.83, 5.19, 8, 3.5, 0.75, 50) + lens(11.17, 5.19, 8, 3.5, 0.75, -50), { ...Bt, gap: W })
+      L(lens(4.83, 5.29, 7.9, 4.5, 0.75, 50) + lens(11.17, 5.29, 7.9, 4.5, 0.75, -50), { ...Bt, gap: W })
     ]
   },
   mountain: {
@@ -5593,12 +5594,13 @@ Object.assign(ICONS, {
   siren: {
     label: '警报',
     key: 'square',
+    allow: { size: '三道光线同样大小，斜放的两道按外接框测量，被当成另一种部件' },
     layers: [
       // A light dome on a blue base a gap of 1 below it, and three short blue rays a gap out:
-      // one above, one either side.
-      L(rr(5.25, 5, 5.5, 6, [2.75, 2.75, 0, 0]), Bt),
+      // one above, one at 45° either side.
+      L(rr(4, 5, 8, 6, [4, 4, 0, 0]), Bt),
       L(rr(2, 12, 12, 2, t)),
-      L(pill(7.25, 2, K, 2) + pill(2, 7.25, 2.25, K) + pill(11.75, 7.25, 2.25, K))
+      L(pill(7.25, 2, K, 2) + rot(3.5, 4.5, 2, K, 45, K / 2) + rot(12.5, 4.5, 2, K, -45, K / 2))
     ]
   },
   braces: {
@@ -6958,7 +6960,7 @@ const PIN = (() => {
   const P = (u, v) => [f3(H[0] + k * (-u + v) * s), f3(H[1] + k * (u + v) * s)];
   return {
     // The light head in one outline: a cap, a narrower grip and a wide collar, inner joints square.
-    head: polygon([P(0, -2.25), P(0, 2.25), P(2, 2.25), P(2, 1.25), P(5, 1.25), P(5, 3.25), P(7, 3.25), P(7, -3.25), P(5, -3.25), P(5, -1.25), P(2, -1.25), P(2, -2.25)],
+    head: polygon([P(0, -2.25), P(0, 2.25), P(2, 2.25), P(2, 1.85), P(4.75, 1.85), P(4.75, 3.5), P(7, 3.5), P(7, -3.5), P(4.75, -3.5), P(4.75, -1.85), P(2, -1.85), P(2, -2.25)],
       [0.75, 0.75, 0.75, 0, 0, 0.75, 0.75, 0.75, 0.75, 0, 0, 0.75]),
     // The blue needle, a gap of 1 past the collar, its free end rounded off.
     needle: `M${P(8.52, 0).join(' ')}L${P(11.6, 0).join(' ')}`
@@ -7332,7 +7334,7 @@ const fanSlits = (cx, cy) => rot(cx, cy, 0.75, 6, 45) + rot(cx, cy, 0.75, 6, -45
 const GUITAR = (() => {
   const u = [Math.SQRT1_2, -Math.SQRT1_2], v = [Math.SQRT1_2, Math.SQRT1_2];
   const at = (x, y, tt) => [f3(x + tt * u[0]), f3(y + tt * u[1])];
-  const [bx, by] = [5.25, 10.75], r1 = 3.25, r2 = 2.25, d = 3.25, up = at(bx, by, d), hole = at(bx, by, 0.75);
+  const [bx, by] = [5.4, 10.6], r1 = 3.4, r2 = 2.4, d = 3.3, up = at(bx, by, d), hole = at(bx, by, 0.75);
   // One outline: the far arcs of both bouts, joined where the two circles cross.
   const a = (r1 * r1 - r2 * r2 + d * d) / (2 * d), h = Math.sqrt(r1 * r1 - a * a);
   const P = (s) => `${f3(bx + a * u[0] + s * h * v[0])} ${f3(by + a * u[1] + s * h * v[1])}`;
@@ -7532,9 +7534,9 @@ Object.assign(ICONS, {
     layers: [
       // A slim light pen laid at 45° (as pencil) with a round blue nib printed on its tip, and a
       // blue quarter arc round the nib, a gap of 1 out: the tap (as mouse-pointer-click's).
-      L('M12.5 3.5L5.75 10.25', { sw: 3, ...Bt, part: 'pen' }),
-      L('M12.5 3.5L5.75 10.25', { sw: 3, clip: polygon([[-10, -6.914], [20, 23.086], [-10, 30]]), part: 'pen' }),
-      L('M5.75 13.375A3.125 3.125 0 0 1 2.625 10.25', { sw: D })
+      L('M12 4L6.25 9.75', { sw: 4, ...Bt, part: 'pen' }),
+      L('M12 4L6.25 9.75', { sw: 4, clip: polygon([[-10, -8], [20, 22], [-10, 30]]), part: 'pen' }),
+      L('M6.25 13.375A3.625 3.625 0 0 1 2.625 9.75', { sw: D })
     ]
   },
   'drawing-tablet': {
@@ -7681,8 +7683,8 @@ Object.assign(ICONS, {
       // A blue neck and head running up to the right from behind the light body, which cuts a
       // gap of W round itself, and a blue sound hole on the body. The lean is what lets the long
       // neck fit (GUIDE §1, as pencil).
-      L(`M${GUITAR.up.join(' ')}L${GUITAR.at(5.25, 10.75, 9).join(' ')}`, { sw: 1.75, part: 'neck' }),
-      L(rot(...GUITAR.at(5.25, 10.75, 9.9), 2.75, 3, 45, 0.75), { part: 'neck' }),
+      L(`M${GUITAR.up.join(' ')}L${GUITAR.at(5.4, 10.6, 9).join(' ')}`, { sw: 1.75, part: 'neck' }),
+      L(rot(...GUITAR.at(5.4, 10.6, 9.6), 3, 3, 45, 0.75), { part: 'neck' }),
       L(GUITAR.outline, { ...Bt, gap: W }),
       L(circ(...GUITAR.hole, 1.25))
     ]
@@ -7764,25 +7766,29 @@ const xform = (d, k, deg, tx, ty, ox = 8, oy = 8) => {
     return cmd + out.join(' ');
   });
 };
-// flame's outline: a round foot (centre (8, 10), radius 5) whose sides run up in straight lines
-// to two tongues, a tall one leaning left and a short one at the right, with a dip between them.
+// flame's outline: a round foot (centre (8, 9), radius 6) whose sides run up to two tongues, a
+// tall one left of the middle and a short one at the right, with a dip between them. The left
+// side is two arcs, bulging out and then curving in to the tip; the right side is one.
 // The foot is traced as many short sides, so the whole flame is one outline whose tips and dip
 // are rounded by polygon.
 const flameAt = (k = 1, x0 = 0, y0 = 0) => {
-  const c = [8, 10], rad = 5, T1 = [6.4, 0.25], V = [9.4, 5.1], T2 = [12.9, 2.9];
-  // The angle of the point where a line from P touches the circle: s = 1 on the far side going
-  // clockwise from P's direction, s = -1 going anticlockwise.
-  const touch = (P, s) => {
-    const dx = P[0] - c[0], dy = P[1] - c[1], d = Math.hypot(dx, dy), a = Math.atan2(dy, dx), b = Math.acos(rad / d);
-    return a + s * b;
-  };
-  const aR = touch(T2, 1), aL = touch(T1, -1) + 2 * Math.PI;
-  const pts = [[...T1, 0.75], [...V, 1], [...T2, 0.6]];
+  const c = [8, 9], rad = 6, T1 = [6.9, 0.35], V = [10.1, 5], T2 = [12.9, 2.9];
+  // m points on an arc: centre o, radius q, from angle a to b, short of its end by skip steps.
+  const arc = (o, q, a, b, m = 12, skip = 0) => Array.from({ length: m }, (_, i) => { const t = a + ((b - a) * i) / (m - 1 + skip); return [f3(o[0] + q * Math.cos(t)), f3(o[1] + q * Math.sin(t)), 0]; });
+  // right: tangent to the upright at the foot's side
+  const dx = c[0] + rad - T2[0], dy = c[1] - T2[1], qr = (dx * dx + dy * dy) / (2 * dx);
+  const right = arc([c[0] + rad - qr, c[1]], qr, 0, -Math.asin(dy / qr), 12, 3).reverse();
+  // left: an arc of radius 6.5 turning by th, then one the other way, tangent to it, through T1
+  const q1 = 6.5, th = 0.85, M = [c[0] - rad + q1 * (1 - Math.cos(th)), c[1] - q1 * Math.sin(th)], N = [-Math.cos(th), -Math.sin(th)];
+  const mt = [T1[0] - M[0], T1[1] - M[1]], q2 = (mt[0] ** 2 + mt[1] ** 2) / (2 * (mt[0] * N[0] + mt[1] * N[1])), o2 = [M[0] + N[0] * q2, M[1] + N[1] * q2];
+  const left = [...arc([c[0] - rad + q1, c[1]], q1, Math.PI, Math.PI + th, 10), ...arc(o2, q2, th, Math.atan2(T1[1] - o2[1], T1[0] - o2[0]), 10, 2).slice(1)];
+  const pts = [[...T1, 0.75], [...V, 1], [...T2, 0.6], ...right];
   const n = 40;
-  for (let i = 0; i <= n; i++) {
-    const a = aR + ((aL - aR) * i) / n;
+  for (let i = 1; i < n; i++) {
+    const a = (Math.PI * i) / n;
     pts.push([f3(c[0] + rad * Math.cos(a)), f3(c[1] + rad * Math.sin(a)), 0]);
   }
+  pts.push(...left);
   return polygon(pts.map(([x, y]) => (k === 1 ? [x, y] : [f3(x0 + x * k), f3(y0 + y * k)])), pts.map((p) => (k === 1 ? p[2] : p[2] && Math.max(0.5, p[2] * k))));
 };
 const FLAME = flameAt();
@@ -7821,7 +7827,7 @@ Object.assign(ICONS, {
       // A light pig seen from the side: a round body with a snout at the right and an ear standing
       // on its back (the ear's slopes make it a pig's), two blue legs one gap below it and a blue
       // coin slot printed on its back.
-      L(pill(1, 3.5, 12.5, 7.5) + rr(12.5, 5.5, 2.5, 3.5, [0, 1, 1, 0]) + polygon([[7.75, 4], [10.25, 1.25], [12, 4.75]], [0, 1, 0]), { ...Bt, gap: W }),
+      L(pill(1, 3, 12.5, 8) + rr(12.5, 5.5, 2.5, 3.5, [0, 1, 1, 0]) + polygon([[7.75, 4], [10.25, 1.25], [12, 4.75]], [0, 1, 0]), { ...Bt, gap: W }),
       L(rr(3.25, 12, 2.25, 2, [0, 0, 1, 1]) + rr(9, 12, 2.25, 2, [0, 0, 1, 1])),
       L(pill(4.5, 5.5, 3.5, D))
     ]
@@ -8152,12 +8158,12 @@ Object.assign(ICONS, {
   },
   flame: {
     label: '火焰',
-    key: 'tall',
+    key: 'portrait',
     layers: [
       // A light flame of two tongues in one outline (the points are what make it a flame), and a
-      // blue core: a drop round the same centre as the flame's round foot, 2.5 in from its edge.
+      // blue core: a drop round the same centre as the flame's round foot, 3 in from its edge.
       L(FLAME, Bt),
-      L(dropPath(10, 2.5, 6.25, 0.5))
+      L(dropPath(9.25, 2.75, 4.9, 0.5))
     ]
   },
   cat: {
@@ -8346,7 +8352,7 @@ const d6Plane = (cx, cy, deg, k) => {
 };
 const d6Up = d6Plane(8, 6.25, 60, 0.85), d6Down = d6Plane(8, 7.25, 120, 0.85);
 // The two flames of campfire: a light flame (a drop) with a blue tongue inside.
-const d6Flame = dropPath(6.5, 3, 1.55, 0.75);
+const d6Flame = dropPath(6.25, 3.25, 1.55, 0.75);
 // van's body: a cargo box whose front slopes down to a short bonnet (the slope tells it from
 // camper-van and truck).
 const d6Van = polygon([[1, 2.5], [9.5, 2.5], [13, 6.5], [15, 7], [15, 11.5], [1, 11.5]], [M, 1, 1, 1, r, r]);
@@ -8732,7 +8738,7 @@ Object.assign(ICONS, {
       L(rot(8, 11.5, 12.5, 1.5, -17, 0.75)),
       L(rot(8, 11.5, 12.5, 1.5, 17, 0.75), { gap: W }),
       L(d6Flame, Bt),
-      L(dropPath(6.6, 1.4, 4.25, 0.5))
+      L(dropPath(6.25, 1.5, 3.15, 0.5))
     ]
   },
   motorcycle: {
@@ -8780,13 +8786,13 @@ Object.assign(ICONS, {
   },
   rocket: {
     label: '火箭',
-    key: 'tall',
+    key: 'portrait',
     layers: [
       // A rocket on the pad: a light body whose nose curves in to a point (the slopes), a blue
       // round window, and two blue fins sloping out from its sides, one gap away.
-      L(polygon([[8, -0.1], [10.25, 4.25], [10.25, 12.5], [5.75, 12.5], [5.75, 4.25]], [1, 3, 1, 1, 3]), Bt),
-      L(circ(8, 6.75, 1.25)),
-      L(polygon([[3, 12], [4.75, 8.5], [4.75, 15], [3, 15]], [0.75, 0.5, 0.5, 0.5]) + polygon([[11.25, 8.5], [13, 12], [13, 15], [11.25, 15]], [0.5, 0.75, 0.5, 0.5]))
+      L(polygon([[8, 0.2], [11.25, 4.5], [11.25, 13], [4.75, 13], [4.75, 4.5]], [1.25, 3.5, r, r, 3.5]), Bt),
+      L(circ(8, 6.75, 1.5)),
+      L(polygon([[2, 11.5], [3.75, 8], [3.75, 15], [2, 15]], [0.75, 0.5, 0.5, 0.5]) + polygon([[12.25, 8], [14, 11.5], [14, 15], [12.25, 15]], [0.5, 0.75, 0.5, 0.5]))
     ]
   },
   'bus-front': {
@@ -8892,7 +8898,7 @@ const D7_CAN = rr(2, 5.5, 12, 9.5, M);
 // pen-tool: the nib, square at the top and closing to a point at the bottom.
 const D7_NIB = polygon([[2, 5], [14, 5], [14, 8.5], [8, 15.7], [2, 8.5]], [1, 1, r, 1, r]);
 // flashlight and pipette lie at 45°, their working end at the upper right.
-const D7_TORCH_HEAD = d7Turned(-45, [[1.75, -1.75], [3.75, -3], [5.95, -3], [5.95, 3], [3.75, 3], [1.75, 1.75]], [0.5, 1, 1, 1, 1, 0.5]);
+const D7_TORCH_HEAD = d7Turned(-45, [[0.9, -2.25], [2.6, -4], [5, -4], [5, 4], [2.6, 4], [0.9, 2.25]], [0.5, 1, 1, 1, 1, 0.5]);
 const D7_TUBE = d7Turned(-45, [[-5.25, -1.5], [0.25, -1.5], [0.25, 1.5], [-5.25, 1.5], [-8.15, 0.625], [-8.15, -0.625]], [S, 0, 0, S, 0.5, 0.5]);
 // saw: a blade that narrows towards its tip.
 const D7_SAW = polygon([[5.75, 1.4], [15, 6.5], [15, 12], [5.75, 12]], [1, 1, 0.5, 0]);
@@ -8931,7 +8937,7 @@ const D7_FOOTBALL = lens(8, 8, 15.6, 9.2, 1.25, -45);
 // bowling: a pin (a round head, a neck and a full body) behind the ball.
 const D7_PIN = circ(10.75, 4, 2) + rr(9.75, 5, 2, 2.5, 0) + circ(10.75, 10, 3.25) + rr(7.5, 10, 6.5, 4, [0, 0, 1, 1]);
 // chess-king: the body flares out from its collar to the base.
-const D7_KING = polygon([[6.25, 8.5], [9.75, 8.5], [11, 12], [5, 12]], [0.5, 0.5, 0.5, 0.5]);
+const D7_KING = polygon([[5, 8.75], [11, 8.75], [12, 12], [4, 12]], [0.5, 0.5, 0.5, 0.5]);
 // kettlebell: the bell, a circle of radius 5 about (8, 11) cut flat at y 15, the two corners of
 // its foot rounded at 1.
 const KETTLE_BELL = (() => {
@@ -9002,10 +9008,10 @@ Object.assign(ICONS, {
     layers: [
       // A torch laid at 45°, lamp to the upper right: a light barrel with a blue switch on it and,
       // one gap past its end, a wider light head that flares out to a blue rim.
-      L(polygon(AXIS(8, 8, -45, -7.6, 0.75, 3.5), [r, 0, 0, r]), Bt),
-      L(rot(5.7, 10.3, 3, 1.5, -45, 0.75)),
+      L(polygon(AXIS(8, 8, -45, -7.15, -0.1, 4.5), [r, 0, 0, r]), Bt),
+      L(rot(5.3, 10.7, 3, 1.5, -45, 0.75)),
       L(D7_TORCH_HEAD, Bt),
-      L(D7_TORCH_HEAD, { clip: polygon(AXIS(8, 8, -45, 4.7, 9, 9)) })
+      L(D7_TORCH_HEAD, { clip: polygon(AXIS(8, 8, -45, 3.7, 9, 10)) })
     ]
   },
   pipette: {
@@ -9015,7 +9021,7 @@ Object.assign(ICONS, {
       // An eyedropper laid at 45°: a light glass tube narrowing to its tip at the lower left and,
       // one gap past its top, a blue collar and rubber bulb.
       L(D7_TUBE, Bt),
-      L(polygon(AXIS(8, 8, -45, 1.25, 2.75, 6), 0.5) + polygon(AXIS(8, 8, -45, 2.5, 7.75, 4), [0, 2, 2, 0]))
+      L(polygon(AXIS(8, 8, -45, 1.25, 2.75, 7), 0.5) + polygon(AXIS(8, 8, -45, 2.5, 7.45, 5), [0, 2.5, 2.5, 0]))
     ]
   },
   shovel: {
@@ -9024,8 +9030,8 @@ Object.assign(ICONS, {
     layers: [
       // A spade laid at 45°, as paintbrush: a light blade with a rounded point at the lower left
       // and, one gap past its shoulders, a blue shaft ending in a T-grip.
-      L(d7Turned(-45, [[-5.5, -2.5], [-1.75, -2.5], [-1.75, 2.5], [-5.5, 2.5], [-8.6, 0]], [M, 1, 1, M, 1]), Bt),
-      L(polygon(AXIS(8, 8, -45, -0.75, 5.5, 1.75), [0.75, 0, 0, 0.75]) + polygon(AXIS(8, 8, -45, 5, 6.3, 4.5), 0.5))
+      L(d7Turned(-45, [[-5.2, -3.1], [-0.25, -3.1], [-0.25, 3.1], [-5.2, 3.1], [-8.6, 0]], [M, 1, 1, M, 1]), Bt),
+      L(polygon(AXIS(8, 8, -45, 0.75, 5.5, 2), [0.75, 0, 0, 0.75]) + polygon(AXIS(8, 8, -45, 4.75, 6.3, 5), 0.5))
     ]
   },
   'spray-can': {
@@ -9337,7 +9343,7 @@ Object.assign(ICONS, {
       // A chess king: a blue cross on top, a light crown and a light body flaring out to a blue
       // base, each part one gap from the next.
       L(polygon(PLUS(8, 2.5, 3.5, 1.5), PLUS_R(0.5))),
-      L(rr(4.75, 5.25, 6.5, 2.25, [1, 1, 0.5, 0.5]), Bt),
+      L(rr(3.75, 5.25, 8.5, 2.5, [r, r, 0.75, 0.75]), Bt),
       L(D7_KING, Bt),
       L(rr(3, 13, 10, 2, t))
     ]
@@ -9477,7 +9483,7 @@ Object.assign(ICONS, {
     key: 'portrait',
     layers: [
       // key's blue shaft and teeth turned to 45°, head top right and teeth to the lower right, as
-      // the layered key-round; the slant is what tells it from key, which lies flat. A short, wide
+      // the layered key-round; key lies the other way round, head at the lower left. A short, wide
       // shaft and a large head keep it stout. The solid light round head cuts a gap of W round
       // itself and carries a blue dot at its centre; the shaft starts flat just outside that gap,
       // so the gap never cuts it, and runs a little way before the teeth.

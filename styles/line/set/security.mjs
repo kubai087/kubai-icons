@@ -32,6 +32,26 @@ function keyParts(g, { o, R, dir, side, len, teeth, t = 2.25 }) {
   return { bow: g.ring(o[0], o[1], R), shaft: g.pl([at(r), at(len)]) + teeth.map((u) => g.pl([at(u), at(u, t)])).join('') };
 }
 
+// The small key, for a frame or a badge, where the wide shaft below has no room for its inside: a
+// ring, a line and two teeth. hole is the radius of its opening in the fill.
+function thinKey(g, hole) {
+  const k = keyParts(g, { o: [8.4, 15.6], R: 6.4, dir: [1, -1], side: [1, 1], len: 18.85, teeth: [15.8, 12.6], t: 2.4 });
+  return [shell(k.bow, { n: 'bow', role: P }), opening(g, 7.2, 16.8, hole, 'bow', P), line(k.shaft, { n: 'shaft', role: S })];
+}
+// A key as one outline, by its outer edge: a round bow touching the top and right of the canvas and
+// a wide shaft at 45° down to the bottom left corner, whose lower side is cut in two steps, the
+// teeth. The shaft keeps an inside at every weight. turned draws it half a turn round, the bow at
+// the bottom left.
+function keyBody(g, turned = false) {
+  const { h } = g, R = 7.6, r = R - h, c = [23 - R, 1 + R], k = Math.SQRT1_2, up = 4 - h, lo = 3.5 - h;
+  // where the shaft's side, w off its axis (sg -1 above it, 1 below), meets the bow
+  const meet = (w, sg) => { const q = Math.sqrt(r * r - w * w); return [c[0] - q * k + sg * w * k, c[1] + q * k + sg * w * k]; };
+  const a = meet(up, -1), b = meet(lo, 1), x = 1 + h, y = 23 - h, y2 = 17 - h;
+  const pts = [a, [x, a[0] + a[1] - x, g.arcOf(1.5)], [x, y, g.arcOf(1)], [7 - h, y, g.arcOf(0.5)], [7 - h, 20 - h], [10 - h, 20 - h, g.arcOf(0.5)], [10 - h, y2], [b[0] + b[1] - y2, y2], b];
+  const at = ([px, py, ...o]) => (turned ? [24 - px, 24 - py, ...o] : [px, py, ...o]);
+  return `${g.bent(pts.map(at))}A${n(r)} ${n(r)} 0 1 0 ${g.pt(...at(a))}Z`;
+}
+
 // Corner brackets of a scan frame on the square key shape, arms reaching to `arm`.
 // The scan line of scan-face, scan-eye and scan-user: wider than the frame and parted from what
 // it passes by a clear band, so it reads as passing in front (GUIDE.md §5.1); hidden at rest.
@@ -72,7 +92,7 @@ const USER = {
   draw: (g) => [shell(g.ring(12, 7.1, 5.4), { n: 'head', role: P }), shell(g.box(3, 14, 18, 8, [7, 7, 2.75, 2.75]), { n: 'body', role: S })]
 };
 // A key drawn small about (x, y): the key icon at k, at the same stroke.
-const keyMark = (k) => ({ draw: (g, x, y) => SET.key.draw(geo(g.s / k)).map((l) => line(xform(l.d, k, x, y))), reach: () => 5 });
+const keyMark = (k) => ({ draw: (g, x, y) => thinKey(geo(g.s / k), 2).map((l) => line(xform(l.d, k, x, y))), reach: () => 5 });
 
 const SET = {
   shield: {
@@ -96,32 +116,24 @@ const SET = {
   key: {
     label: '钥匙', key: 'live',
     light: [], // one object (GUIDE.md §4.2)
-    plan: '主体：圆形钥匙柄；辅助：45° 斜放的钥匙杆和两个齿（与杆垂直，离杆端留一段）。柄重杆轻',
-    weights: { [P]: 0.62, [S]: 0.38 },
+    plan: '主体：整把钥匙，一个闭合形（圆形钥匙柄在左下，45° 的宽钥匙杆，一侧切出两级齿）；细节：柄上的挂孔（实心点）',
+    weights: { [P]: 0.92, [D]: 0.08 },
     draw(g) {
-      const k = keyParts(g, { o: [8.4, 15.6], R: 6.4, dir: [1, -1], side: [1, 1], len: 18.85, teeth: [15.8, 12.6], t: 2.4 });
-      return [shell(k.bow, { n: 'bow', role: P }), opening(g, 7.2, 16.8, g.sc < 1 ? 2.5 : 2, 'bow', P), line(k.shaft, { n: 'shaft', role: S })];
+      if (g.sc < 1) return thinKey(g, 2.5);
+      return [shell(keyBody(g, true), { n: 'bow', role: P }), solid(g.dot(7.6, 16.4, 1.1 - (g.s - 2) * 0.5), { n: 'hole', role: D, on: 'bow' })];
     },
     // 钥匙: pushed into the lock and pulled back
     fx: { t: 'keys', on: 'all', x: [0.9, 0], y: [-0.9, 0], ms: 360 },
-    allow: { keyline: '柄重杆轻，整体向右上移 0.5 让视觉居中，柄离左下边线多出 0.5', size: '钥匙斜放，杆是一条线，外框大而墨少' }
+    allow: { optical: '柄重杆轻，外形已顶满画布' }
   },
   'key-round': {
     label: '密钥', key: 'live',
     light: [], // one object (GUIDE.md §4.2)
-    plan: '主体：较大的圆形钥匙柄（在右上）；辅助：伸向左下的钥匙杆和两个齿；细节：柄上的挂孔（实心点）。柄重杆轻',
-    weights: { [P]: 0.58, [S]: 0.32, [D]: 0.1 },
-    draw(g) {
-      const k = keyParts(g, { o: [15.1, 8.9], R: 6.9, dir: [-1, 1], side: [1, 1], len: 18.15, teeth: [15.2, 12], t: 2.4 });
-      const q = 1 - (g.s - 2) * 0.5;
-      return [
-        shell(k.bow, { n: 'bow', role: P }),
-        solid(g.dot(15.9, 8.1, q), { n: 'hole', role: D, on: 'bow' }),
-        line(k.shaft, { n: 'shaft', role: S })
-      ];
-    },
+    plan: '主体：整把钥匙，与钥匙同形，柄在右上、杆伸向左下；细节：柄上的挂孔（实心点）',
+    weights: { [P]: 0.92, [D]: 0.08 },
+    draw(g) { return [shell(keyBody(g), { n: 'bow', role: P }), solid(g.dot(16.4, 7.6, 1.1 - (g.s - 2) * 0.5), { n: 'hole', role: D, on: 'bow' })]; },
     fx: { t: 'keys', on: 'all', x: [-0.8, 0], y: [0.8, 0], ms: 360 },
-    allow: { keyline: '柄重杆轻，整体向左下移 0.5 让视觉居中，柄离右上边线多出 0.5', size: '钥匙斜放，杆是一条线，外框大而墨少' }
+    allow: { optical: '柄重杆轻，外形已顶满画布' }
   },
   password: {
     label: '密码', key: 'landscape', fit: 'x',
@@ -259,12 +271,12 @@ const SET = {
     draw(g) {
       const d = g.s - 2, ray = (a, r0, r1) => { const u = [Math.cos((a * Math.PI) / 180), Math.sin((a * Math.PI) / 180)]; return g.span(12 + r0 * u[0], 14.5 + r0 * u[1], 12 + r1 * u[0], 14.5 + r1 * u[1]); };
       return [
-        shell('M6 21V14.5A6 6 0 0 1 18 14.5V21Z', { n: 'dome', role: P }),
-        line(g.seg(12, 13.5, 12, 17 - d), { n: 'glint', role: D, on: 'dome' }),
+        shell('M5 21V15A7 7 0 0 1 19 15V21Z', { n: 'dome', role: P }),
+        line(g.seg(12, 14, 12, 17 - d), { n: 'glint', role: D, on: 'dome' }),
         line(g.span(2, 21, 22, 21), { n: 'base', role: S }),
-        line(ray(-135, 8.5, 11.75), { n: 'r0', role: S, vc: 0 }),
-        line(g.span(12, 2, 12, 6), { n: 'r1', role: S, vc: 1 }),
-        line(ray(-45, 8.5, 11.75), { n: 'r2', role: S, vc: 2 })
+        line(ray(-138, 10, 13.25), { n: 'r0', role: S, vc: 0 }),
+        line(g.span(12, 2, 12, 5.25), { n: 'r1', role: S, vc: 1 }),
+        line(ray(-42, 10, 13.25), { n: 'r2', role: S, vc: 2 })
       ];
     },
     light: ['glint', 'r0', 'r1', 'r2'],

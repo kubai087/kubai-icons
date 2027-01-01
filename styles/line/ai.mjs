@@ -196,7 +196,7 @@ export function aiIcons(I) {
     crop: ['智能裁剪', {}],
     scissors: ['智能抠图', { place: 0.9, fit: edit({ blade1: (l) => ({ d: l.d.replace(/L.*/, 'L11 10.53') }) }) }],
     lasso: ['智能选区', {}],
-    paintbrush: ['智能绘画', left],
+    paintbrush: ['智能绘画', { ...left, place: 0.88 }],
     palette: ['智能配色', { ...own, fit: spots({ p0: [6.6, 13.6], p1: [7, 8.6] }, 1.44) }],
     'paint-bucket': ['智能填充', { fit: edit({ drop: shift(0.6, 0.9) }) }],
     'pen-tool': ['智能矢量', { ...left, place: 0.9 }],
@@ -219,7 +219,8 @@ export function aiIcons(I) {
     sliders: ['智能调节', { ...left, fit: edit({ k1: (l, g) => ({ d: g.ring(17, 6, 4) }) }) }],
     cube: ['智能建模', { ...low, place: 0.84, run: true, allow: { ...SEAM, ...JOINT } }],
     // Sound and film
-    video: ['智能视频', { place: { k: 0.76, dx: 0.3, dy: 7.2 } }],
+    // The badge needs the room above the lens, so the camera here is lower than video's.
+    video: ['智能视频', { place: { k: 0.76, dx: 0.3, dy: 7.2 }, fit: edit({ body: (l, g) => ({ d: g.box(1, 11, 9.94, 10.64, 3.04) }), lens: (l, g) => ({ d: g.polygon([[12.46 + g.h, 14.04 + g.h * 0.5], [17.78 - g.h, 11 + g.h], [17.78 - g.h, 21.64 - g.h], [12.46 + g.h, 18.6 - g.h * 0.5]], [0.57, 1.33, 1.33, 0.57]) }) }) }],
     film: ['智能剪辑', low],
     clapperboard: ['智能短片', low],
     mic: ['语音输入', { place: { k: 0.78, dx: -1.2, dy: 5.06 } }],
@@ -271,7 +272,7 @@ export function aiIcons(I) {
     cpu: ['智能芯片', { place: 0.86, allow: JOINT, fit: edit({ core: (l, g, ctx) => ({ k: 'solid', d: ctx?.variant === 'fill' ? g.area(8.2, 12.6, 3.4, 3.4, 0.9) : g.area(8.96, 12.04, 3, 3, 0.75) }) }) }],
     settings: ['智能设置', { place: 0.86, fit: edit({ hole: hole(10.46, 13.54, 3.4) }) }],
     wrench: ['智能修复', { ...left, place: { k: 0.8, dx: 4.35, dy: 4.6 } }],
-    hammer: ['智能构建', { ...left, place: 0.92 }],
+    hammer: ['智能构建', { ...left, place: 0.87 }],
     toolbox: ['智能工具箱', { ...low, allow: SEAM }],
     cursor: ['智能操作', low],
     server: ['智能运维', { allow: SEAM }],

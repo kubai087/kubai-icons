@@ -299,7 +299,7 @@ const icons = {
     fx: { t: 'keys', on: ['wheel'], y: [1.2, 0, 1.2], ms: 560 }
   },
   printer: {
-    label: '打印', key: 'square',
+    label: '打印', key: 'live', fit: 'x',
     plan: '主体：机身；辅助：上方的进纸和下方送出的纸（送出的纸挡住机身下沿）。两张纸合起来比机身略多',
     weights: { [P]: 0.44, [S]: 0.56 },
     draw(g, ctx) {
@@ -312,15 +312,15 @@ const icons = {
       const cb = fill ? Math.min(3, h + (w - h) / 1.8) : 3;
       // outline: the body's bottom edge lies wholly behind the sheet, so it is left out and the
       // body is open there (nothing of it shows where a badge trims the sheet)
-      const body = g.box(2, 8, 20, 11, [3.5, 3.5, cb, cb]);
+      const body = g.box(1, 8, 22, 11, [3.5, 3.5, cb, cb]);
       return [
-        line(g.bent([[6 + h, 8 + h], [6 + h, 2 + h, g.arcOf(1)], [18 - h, 2 + h, g.arcOf(1)], [18 - h, 8 + h]]), { n: 'paper', role: S }),
-        line(toEnds(openBox(body, 'bottom'), openBox(withStyle(null, () => g.box(2, 8, 20, 11, [3.5, 3.5, cb, cb])), 'bottom')), { n: 'body', role: P, only: 'outline' }),
+        line(g.bent([[5 + h, 8 + h], [5 + h, 2 + h, g.arcOf(1)], [19 - h, 2 + h, g.arcOf(1)], [19 - h, 8 + h]]), { n: 'paper', role: S }),
+        line(toEnds(openBox(body, 'bottom'), openBox(withStyle(null, () => g.box(1, 8, 22, 11, [3.5, 3.5, cb, cb])), 'bottom')), { n: 'body', role: P, only: 'outline' }),
         shell(body, { n: 'body', role: P, only: 'fill' }),
-        shell(g.box(6 + e, 14, 12 - 2 * e, 8, [0, 0, 1.5, 1.5]), { n: 'sheet', role: S, occ: true })
+        shell(g.box(5 + e, 14, 14 - 2 * e, 8, [0, 0, 1.5, 1.5]), { n: 'sheet', role: S, occ: true })
       ];
     },
-    area: (g) => [{ n: 'paper', d: g.rr(6 + g.h, 2 + g.h, 12 - g.s, 6, [1, 1, 0, 0]) }],
+    area: (g) => [{ n: 'paper', d: g.rr(5 + g.h, 2 + g.h, 14 - g.s, 6, [1, 1, 0, 0]) }],
     // 打印好的纸向下送出
     fx: { t: 'keys', on: ['sheet'], y: [1.5], ms: 380 }
   },
@@ -373,7 +373,7 @@ const icons = {
     draw(g) {
       const r = Math.min(g.dr * 0.7, 1.15);
       return [
-        shell(g.box(1, 5, 22, 14, 4), { n: 'case', role: P }),
+        shell(g.box(1, 4, 22, 16, 4), { n: 'case', role: P }),
         solid(g.circ(6.5, 12, r), { n: 'led', role: D, on: 'case' }),
         line(g.seg(11, 12, 23 - g.s - counterOf(g.s) - g.h, 12), { n: 'bar', role: D, on: 'case' })
       ];
