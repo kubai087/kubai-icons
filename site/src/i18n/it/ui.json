@@ -442,5 +442,6 @@
  "For actions such as following someone or adding to a cart. A click adds it and the icon shows a check; another click takes it back.": "Per azioni come seguire qualcuno o aggiungere al carrello. Un clic aggiunge l'elemento e l'icona mostra un segno di spunta; un altro lo annulla.",
  "For actions such as copying and downloading. A click shows a check, and the icon goes back after about 1.6 seconds.": "Per azioni come copiare e scaricare. Un clic mostra un segno di spunta e l'icona torna indietro dopo circa 1,6 secondi.",
  "Category: {name}": "Categoria: {name}",
- "Type of state change: {name}": "Tipo di cambio di stato: {name}"
+ "Type of state change: {name}": "Tipo di cambio di stato: {name}",
+ "Read the guide": "Leggi la guida"
 }

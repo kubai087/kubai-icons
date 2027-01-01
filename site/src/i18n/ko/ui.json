@@ -442,5 +442,6 @@
  "For actions such as following someone or adding to a cart. A click adds it and the icon shows a check; another click takes it back.": "팔로우나 장바구니 담기 같은 동작에 사용합니다. 클릭하면 추가되고 체크 표시가 나타나며, 다시 클릭하면 취소됩니다.",
  "For actions such as copying and downloading. A click shows a check, and the icon goes back after about 1.6 seconds.": "복사나 다운로드 같은 동작에 사용합니다. 클릭하면 체크 표시가 나타나고 약 1.6초 후에 돌아옵니다.",
  "Category: {name}": "카테고리: {name}",
- "Type of state change: {name}": "상태 전환 유형: {name}"
+ "Type of state change: {name}": "상태 전환 유형: {name}",
+ "Read the guide": "가이드 읽기"
 }

@@ -1,7 +1,7 @@
 // The search words of every icon (tools/keywords.mjs).
 import { describe, expect, it } from 'vitest';
 import { loadIcons } from '../tools/registry.mjs';
-import { checkKeywords, loadChinese, loadKeywords, loadScenes, nearest, scenesByIcon } from '../tools/keywords.mjs';
+import { checkKeywords, checkTranslation, loadChinese, loadKeywords, loadScenes, loadTranslation, nearest, phrasesOf, scenesByIcon, TRANSLATED } from '../tools/keywords.mjs';
 
 const { icons } = await loadIcons();
 const keywords = loadKeywords(), chinese = loadChinese(), scenes = loadScenes();
@@ -46,5 +46,16 @@ describe('scenes', () => {
     const near = nearest(['slow', '慢'], { keywords, scenes });
     expect(near.scenes.map(([id]) => id)).toContain('play-slowly');
     expect(near.icons.map(([id]) => id)).toContain('turtle');
+  });
+});
+
+describe('translated search words', () => {
+  const phrases = phrasesOf({ keywords, scenes });
+  it.each(TRANSLATED)('%s covers every phrase', (language) => expect(checkTranslation(language, loadTranslation(language), phrases)).toEqual([]));
+  it('may differ for one icon that has the phrase', () => {
+    const few = phrasesOf({ keywords: { piano: { ...bookmark, looks: [], shape: [], object: [], meaning: [], action: ['play'] } }, scenes: { song: { en: ['play a song'], icons: ['piano'] } } });
+    const said = { play: 'spielen', 'play a song': 'ein Lied spielen' };
+    expect(checkTranslation('de', { ...said, 'piano/play': 'spielen', 'piano/play a song': 'Lied spielen' }, few)).toEqual([]);
+    expect(checkTranslation('de', { ...said, 'drum/play': 'trommeln', stop: 'Stopp', play: '' }, few).join()).toMatch(/"play" \(piano\) needs.*"drum\/play" is not in use.*"stop" is not in use/);
   });
 });

@@ -442,5 +442,6 @@
  "For actions such as following someone or adding to a cart. A click adds it and the icon shows a check; another click takes it back.": "किसी को फ़ॉलो करने या कार्ट में जोड़ने जैसी कार्रवाइयों के लिए। क्लिक करने पर वह जुड़ जाता है और आइकन सही का निशान दिखाता है; दोबारा क्लिक करने पर वापस हो जाता है।",
  "For actions such as copying and downloading. A click shows a check, and the icon goes back after about 1.6 seconds.": "कॉपी और डाउनलोड जैसी कार्रवाइयों के लिए। क्लिक करने पर सही का निशान दिखता है और लगभग 1.6 सेकंड बाद आइकन वापस आ जाता है।",
  "Category: {name}": "श्रेणी: {name}",
- "Type of state change: {name}": "स्थिति बदलने का प्रकार: {name}"
+ "Type of state change: {name}": "स्थिति बदलने का प्रकार: {name}",
+ "Read the guide": "गाइड पढ़ें"
 }

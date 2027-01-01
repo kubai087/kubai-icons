@@ -442,5 +442,6 @@
  "For actions such as following someone or adding to a cart. A click adds it and the icon shows a check; another click takes it back.": "Birini takip etme veya sepete ekleme gibi işlemler için. Tıklayınca eklenir ve simge onay işareti gösterir; yeniden tıklayınca geri alınır.",
  "For actions such as copying and downloading. A click shows a check, and the icon goes back after about 1.6 seconds.": "Kopyalama ve indirme gibi işlemler için. Tıklayınca onay işareti görünür ve simge yaklaşık 1,6 saniye sonra geri döner.",
  "Category: {name}": "Kategori: {name}",
- "Type of state change: {name}": "Durum değişikliği türü: {name}"
+ "Type of state change: {name}": "Durum değişikliği türü: {name}",
+ "Read the guide": "Rehberi okuyun"
 }

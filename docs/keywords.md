@@ -1,13 +1,15 @@
 # Search words
 
 People search for an icon by its appearance, by its meaning and by the task they want to
-complete. Every icon therefore needs words for each of these. They are kept in three files:
+complete. Every icon therefore needs words for each of these. They are kept in these files:
 
 - `icons/keywords.json`: what one icon shows, looks like, is, means and does, in English, and its
   Chinese names.
 - `icons/keywords.zh.json`: the same groups of words in Chinese. The English and Chinese pages
   search both files.
 - `icons/scenes.json`: what people set out to do, and the icons that serve each purpose.
+- `site/src/i18n/<lang>/keywords.json`: the English words of the first and third file in each of the
+  other 14 languages.
 
 Write the words before you draw, and use them to choose the object and the name. They also show
 whether the icon is needed: an icon without a scene may be unnecessary, and an icon whose scene
@@ -45,6 +47,20 @@ Ask one question for each side. Three or four entries a side are enough.
 `action`. Write the words a Chinese user would type for this icon rather than a literal translation,
 and merge English words that become the same word in Chinese. Keep a name in Latin letters only where
 Chinese does (USB, Wi-Fi). `shape` uses the same Chinese word for a shape on every icon.
+
+### Other languages
+
+`site/src/i18n/<lang>/keywords.json` gives one translation for each English phrase, whichever icon or
+scene it belongs to. Write what a user would type in that language, in lower case unless the language
+capitalizes the word. Where a phrase has another sense on one icon, add an entry for that icon beside
+the common one:
+
+```json
+"play": "reproducir",
+"piano/play": "tocar"
+```
+
+Reuse an English phrase that exists before you write a new one: it is already translated.
 
 ## Scenes
 
@@ -92,7 +108,9 @@ To find an icon's scenes, go through these in turn:
 2. Add the entry to `icons/keywords.json`, and its Chinese words to `icons/keywords.zh.json`. Write
    `looks` last, from the finished drawing.
 3. Put the icon in at least one scene in `icons/scenes.json`.
-4. Run `node tools/keywords.mjs` to check every entry, and the command above once more with the
+4. Translate the new phrases in `site/src/i18n/<lang>/keywords.json`. `node tools/keywords.mjs` lists
+   the ones that are missing.
+5. Run `node tools/keywords.mjs` to check every entry, and the command above once more with the
    icon's name to see it beside its neighbours.
 
 This applies to every icon that is its own object, in all three styles. Badged, slashed and framed

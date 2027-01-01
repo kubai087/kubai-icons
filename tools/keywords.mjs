@@ -4,7 +4,7 @@
 // icons/scenes.json (what people set out to do when they need it). docs/keywords.md says how to
 // choose them.
 //
-//   node tools/keywords.mjs                      checks every icon's words
+//   node tools/keywords.mjs                      checks every icon's words and their translations
 //   node tools/keywords.mjs <name> [word ...]    what one icon has, what it lacks, the scenes
 //                                                that may suit it and the icons nearest to it;
 //                                                the words describe an icon with no entry yet
@@ -104,6 +104,30 @@ export function checkKeywords(layered, { keywords = loadKeywords(), chinese = lo
   return out;
 }
 
+/** Every English phrase of the icons and scenes: phrase → the icons and scenes that have it. */
+export function phrasesOf({ keywords = loadKeywords(), scenes = loadScenes() } = {}) {
+  const out = new Map();
+  const add = (list, where) => list.forEach((p) => (out.get(p) ?? out.set(p, new Set()).get(p)).add(where));
+  for (const [name, words] of Object.entries(keywords)) for (const group of GROUPS) add(words[group], name);
+  // (an icon has the phrases of its scenes too, so those can be translated for it alone)
+  for (const [id, { en, icons }] of Object.entries(scenes)) for (const where of [`scene ${id}`, ...icons]) add(en, where);
+  return out;
+}
+
+/** What is wrong with a language's site/src/i18n/<lang>/keywords.json, as a list of messages. */
+export function checkTranslation(language, words, phrases = phrasesOf()) {
+  const out = [], bad = (msg) => out.push(`site/src/i18n/${language}/keywords.json: ${msg}`);
+  for (const [phrase, where] of phrases) if (typeof words[phrase] !== 'string' || !words[phrase].trim()) bad(`"${phrase}" (${[...where][0]}) needs a translation`);
+  for (const key of Object.keys(words)) {
+    if (phrases.has(key)) continue;
+    const at = key.indexOf('/');
+    if (!phrases.get(key.slice(at + 1))?.has(key.slice(0, at))) bad(`"${key}" is not in use`);
+  }
+  return out;
+}
+export const TRANSLATED = fs.readdirSync(path.join(root, 'site/src/i18n'), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+export const loadTranslation = (language) => read(`site/src/i18n/${language}/keywords.json`);
+
 const split = (list) => list.flatMap((w) => w.toLowerCase().split(/[\s-]+/)).filter((w) => w.length > 1);
 
 /** The scenes and icons whose words are nearest to the given ones, best first. */
@@ -121,7 +145,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const { icons } = await loadIcons();
   const [name, ...words] = process.argv.slice(2), keywords = loadKeywords(), chinese = loadChinese(), scenes = loadScenes();
   if (!name) {
-    const problems = checkKeywords(icons, { keywords, chinese, scenes });
+    const phrases = phrasesOf({ keywords, scenes });
+    const problems = [...checkKeywords(icons, { keywords, chinese, scenes }), ...TRANSLATED.flatMap((l) => checkTranslation(l, loadTranslation(l), phrases))];
     if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
     console.log(`${Object.keys(keywords).length} icons have search words; ${Object.keys(scenes).length} scenes.`);
   } else {

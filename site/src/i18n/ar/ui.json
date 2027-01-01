@@ -442,5 +442,6 @@
  "For actions such as following someone or adding to a cart. A click adds it and the icon shows a check; another click takes it back.": "لإجراءات مثل متابعة شخص أو الإضافة إلى السلة. النقر يضيف العنصر وتعرض الأيقونة علامة صح، والنقر مرة أخرى يتراجع عن ذلك.",
  "For actions such as copying and downloading. A click shows a check, and the icon goes back after about 1.6 seconds.": "لإجراءات مثل النسخ والتنزيل. النقر يعرض علامة صح، ثم تعود الأيقونة بعد نحو 1.6 ثانية.",
  "Category: {name}": "الفئة: {name}",
- "Type of state change: {name}": "نوع تغيير الحالة: {name}"
+ "Type of state change: {name}": "نوع تغيير الحالة: {name}",
+ "Read the guide": "قراءة الدليل"
 }

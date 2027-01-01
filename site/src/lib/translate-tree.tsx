@@ -6,7 +6,8 @@ import Link from "next/link";
 import { Title } from "@/components/docs/prose";
 
 type Qa = { q: string; a: string };
-type Element = ReactElement<{ children?: ReactNode; href?: string; lead?: ReactNode; heading?: string; items?: Qa[] }>;
+type Row = { kind: string; icons: { name: string; on?: string }[] };
+type Element = ReactElement<{ children?: ReactNode; href?: string; lead?: ReactNode; heading?: string; items?: Qa[]; rows?: Row[] }>;
 type Tools = { text: (english: string) => string; href: (path: string) => string };
 
 const BLOCKS = new Set<unknown>(["h1", "h2", "h3", "h4", "p", "li", "th", "td", "dt", "dd", "caption", "figcaption", "summary", Title]);
@@ -77,6 +78,9 @@ function walk(node: ReactNode, tools: Tools): ReactNode {
     ...(typeof el.props.heading === "string" ? { heading: tools.text(el.props.heading) } : {}),
     ...(Array.isArray(el.props.items) && el.props.items.every((i) => typeof i?.q === "string" && typeof i?.a === "string")
       ? { items: el.props.items.map((i) => ({ q: tools.text(i.q), a: tools.text(i.a) })) }
+      : {}),
+    ...(Array.isArray(el.props.rows) && el.props.rows.every((r) => typeof r?.kind === "string" && Array.isArray(r.icons))
+      ? { rows: el.props.rows.map((r) => ({ ...r, kind: tools.text(r.kind), icons: r.icons.map((i) => ({ ...i, name: tools.text(i.name), ...(i.on ? { on: tools.text(i.on) } : {}) })) })) }
       : {}),
   };
   const translated = BLOCKS.has(el.type) ? unit(el.props.children, tools) : null;

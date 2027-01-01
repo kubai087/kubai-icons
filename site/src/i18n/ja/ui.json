@@ -442,5 +442,6 @@
  "For actions such as following someone or adding to a cart. A click adds it and the icon shows a check; another click takes it back.": "フォローやカートへの追加などに使います。クリックすると追加されてチェックマークが表示され、もう一度クリックすると元に戻ります。",
  "For actions such as copying and downloading. A click shows a check, and the icon goes back after about 1.6 seconds.": "コピーやダウンロードなどに使います。クリックするとチェックマークが表示され、約 1.6 秒後に元に戻ります。",
  "Category: {name}": "カテゴリ：{name}",
- "Type of state change: {name}": "状態切り替えの種類：{name}"
+ "Type of state change: {name}": "状態切り替えの種類：{name}",
+ "Read the guide": "ガイドを読む"
 }

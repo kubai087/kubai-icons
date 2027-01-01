@@ -81,8 +81,8 @@ describe('scenes', () => {
     expect(searchObjects(all, 'card').map((i) => i.name)).not.toContain('party-popper');
   });
   it('leaves Chinese phrases out of the other languages', () => {
-    const fr = withLocalWords({ x: { shape: [], object: [], meaning: [], action: [], zh: ['叉号'], scene: ['close', '关闭'] } }, { x: ['Croix'] });
-    expect(fr.x).toMatchObject({ scene: ['close'], local: ['Croix'] });
+    const fr = withLocalWords({ x: { looks: [], shape: [], object: [], meaning: [], action: [], zh: ['叉号'], scene: ['close', '关闭'] } }, { names: { x: ['Croix'] }, words: { close: 'fermer' } });
+    expect(fr.x).toMatchObject({ scene: ['close', 'fermer'], local: ['Croix'] });
   });
 });
 
@@ -108,6 +108,44 @@ describe('the keywords an icon lists', () => {
   it('are English on English pages, with the Chinese ones last', () => {
     const groups = keywordGroups(words, 'en'), last = groups.at(-1);
     expect(groups.slice(0, -1).flatMap((g) => g.words).filter((w) => HAN.test(w))).toEqual([]);
-    expect(last.words).toEqual(expect.arrayContaining([...words.zh.looks, ...words.zh.action]));
+    expect(last.words).toEqual(expect.arrayContaining([...words.own.looks, ...words.own.action]));
+  });
+});
+
+describe('words in the other languages', () => {
+  const raw = {
+    piano: { looks: ['piano with black keys'], shape: ['wide'], object: ['piano'], meaning: ['music'], action: ['play', 'save'], zh: ['钢琴'], lead: ['play a song'] },
+    video: { looks: ['triangle in a circle'], shape: ['round'], object: ['clip'], meaning: ['film'], action: ['play'], zh: ['视频'] },
+  };
+  const list = (names, words, locale) => prepare(Object.keys(raw).map((name) => ({ name, category: 'media', tags: [] })), withLocalWords(raw, { names, words }), locale);
+  const found = (all, q) => searchObjects(all, q).map((i) => i.name);
+
+  it('follow the sense a word has on one icon', () => {
+    const es = list({ piano: ['Piano'], video: ['Vídeo'] }, { play: 'reproducir', 'piano/play': 'tocar', 'play a song': 'tocar una canción' }, 'es');
+    expect(found(es, 'tocar')).toEqual(['piano']);
+    expect(found(es, 'reproducir')).toEqual(['video']);
+    expect(found(es, 'tocar una cancion')).toEqual(['piano']);
+    expect(found(es, 'play')).toHaveLength(2);
+  });
+  it('are found without accents, vowel marks and the nukta', () => {
+    expect(found(list({}, { film: 'vídeo' }, 'es'), 'video')).toContain('video');
+    expect(found(list({}, { music: 'أغنية' }, 'ar'), 'اغنية')).toEqual(['piano']);
+    expect(found(list({}, { film: 'फ़िल्म' }, 'hi'), 'फिल्म')).toEqual(['video']);
+    expect(found(list({}, { music: 'nhạc' }, 'vi'), 'nhac')).toEqual(['piano']);
+  });
+  it.each([['fr', 'cœur', 'coeur'], ['de', 'Fußball', 'fussball'], ['vi', 'điện thoại', 'dien thoai'], ['tr', 'kapı', 'kapi'], ['hi', 'दिखाएँ', 'दिखाएं'], ['fr', 'clé d’accès', "clé d'accès"]])('are found in either spelling: %s %s', (locale, word, typed) => {
+    expect(found(list({}, { music: word }, locale), typed)).toEqual(['piano']);
+    expect(found(list({}, { music: typed }, locale), word)).toEqual(['piano']);
+  });
+  it('are found inside Japanese phrases, at the start of a word', () => {
+    const ja = list({}, { music: 'きれいなピアノ曲', film: 'オンライン動画', save: '保存', piano: 'ピアノ' }, 'ja');
+    expect(found(ja, 'ピアノ')).toEqual(['piano']);
+    expect(found(ja, '動画')).toEqual(['video']);
+    expect(found(ja, 'イン')).toEqual([]);
+    expect(found(ja, 'ピアノを保存')).toEqual(['piano']);
+  });
+  it('are listed in the panel in place of the English', () => {
+    const words = withLocalWords(raw, { names: { piano: ['Klavier'] }, words: { music: 'Musik', play: 'spielen', save: 'speichern', wide: 'breit', piano: 'Klavier', 'piano with black keys': 'Klavier mit schwarzen Tasten' } }).piano;
+    expect(keywordGroups(words, 'de').flatMap((g) => g.words)).toEqual(['Klavier', 'Klavier mit schwarzen Tasten', 'Klavier', 'breit', 'Musik', 'spielen', 'speichern']);
   });
 });

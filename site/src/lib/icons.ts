@@ -97,13 +97,15 @@ export function loadShowcaseIcons(): Promise<void> {
 
 // ---------- Search ----------
 const HAN = /\p{Script=Han}/u;
-/** The groups of search words, which Chinese has as well (icons/keywords.zh.json). */
+/** Scripts written without spaces between words. */
+const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+/** The groups of search words. Chinese has its own (icons/keywords.zh.json); the other languages translate the English. */
 export type Words = { looks?: string[]; shape: string[]; object: string[]; meaning: string[]; action: string[] };
 /** An icon's search words. `local` holds its names in the page's language; on English pages, the Chinese ones. */
 export type Keywords = Words & {
   local: string[];
-  /** The same groups in Chinese, on the English and Chinese pages. */
-  zh?: Words;
+  /** The same groups in the page's language; on English pages, in Chinese. */
+  own?: Words;
   /** What people set out to do when they need the icon ("save for later"), from icons/scenes.json. */
   scene?: string[];
   /** The scenes this icon is the first choice for. */
@@ -112,11 +114,20 @@ export type Keywords = Words & {
 export type KeywordIndex = Record<string, Keywords>;
 export type RawKeywords = Record<string, Omit<Keywords, "local" | "zh"> & { zh: string[] }>;
 
-/** The published keywords, with the words of the page's language if it has its own, or with every group in Chinese. */
-export const withLocalWords = (raw: RawKeywords, words?: Record<string, string[]>, chinese?: Record<string, Words>): KeywordIndex =>
+/**
+ * What a translated language publishes: the names of every icon, and its word for each English
+ * phrase. A phrase that means something else on one icon has an entry of its own, "icon/phrase".
+ */
+export type LocalWords = { names: Record<string, string[]>; words: Record<string, string> };
+
+/** The published keywords, with every group in the page's language if it is translated, or else in Chinese. */
+export const withLocalWords = (raw: RawKeywords, local?: LocalWords, chinese?: Record<string, Words>): KeywordIndex =>
   Object.fromEntries(Object.entries(raw).map(([name, { zh, scene, lead, ...rest }]) => {
-    const spoken = (list?: string[]) => (words ? list?.filter((p) => !HAN.test(p)) : list);
-    return [name, { ...rest, ...(scene && { scene: spoken(scene) }), ...(lead && { lead: spoken(lead) }), local: words ? (words[name] ?? []) : zh, ...(chinese?.[name] && { zh: chinese[name] }) }];
+    if (!local) return [name, { ...rest, ...(scene && { scene }), ...(lead && { lead }), local: zh, ...(chinese?.[name] && { own: chinese[name] }) }];
+    const say = (list: string[] = []) => [...new Set(list.flatMap((p) => local.words[`${name}/${p}`] ?? local.words[p] ?? []))];
+    const spoken = (list: string[]) => { const english = list.filter((p) => !HAN.test(p)); return [...english, ...say(english)]; };
+    const own: Words = { looks: say(rest.looks), shape: say(rest.shape), object: say(rest.object), meaning: say(rest.meaning), action: say(rest.action) };
+    return [name, { ...rest, ...(scene && { scene: spoken(scene) }), ...(lead && { lead: spoken(lead) }), local: local.names[name] ?? [], own }];
   }));
 
 const keywordsPromises = new Map<Locale, Promise<KeywordIndex>>();
@@ -135,10 +146,10 @@ export function loadKeywords(locale: Locale = "en"): Promise<KeywordIndex> {
       if (!r.ok) throw new Error(`${path}: ${r.status}`);
       return r.json();
     });
-    const own = hasIconPages(locale);
-    promise = Promise.all([json("/data/keywords.json"), json(`/data/keywords/${own ? "zh" : locale}.json`)])
+    const chinese = hasIconPages(locale);
+    promise = Promise.all([json("/data/keywords.json"), json(`/data/keywords/${chinese ? "zh" : locale}.json`)])
       .then(([raw, words]) => {
-        const all = own ? withLocalWords(raw, undefined, words) : withLocalWords(raw, words);
+        const all = chinese ? withLocalWords(raw, undefined, words) : withLocalWords(raw, words);
         keywordsLoaded.set(locale, all);
         keywordListeners.forEach((listener) => listener());
         return all;
@@ -171,12 +182,12 @@ export const FACETS = [
   { key: "action", label: "Used for", zh: "用途" },
 ] as const;
 
-/** An icon's keywords as its panel lists them: in the page's language where there are any, and on English pages the Chinese ones last. */
+/** An icon's keywords as its panel lists them: in the page's language, and on English pages the Chinese ones last. */
 export function keywordGroups(kw: Keywords, locale: Locale): { label: string; zh: string; words: string[] }[] {
-  const own = locale === "zh" ? kw.zh : undefined;
-  const groups = FACETS.map(({ key, label, zh }) => ({ label, zh, words: own?.[key] ?? kw[key] ?? [] }));
+  const own = locale === "en" ? undefined : kw.own;
+  const groups = FACETS.map(({ key, label, zh }) => ({ label, zh, words: own?.[key]?.length ? own[key] : (kw[key] ?? []) }));
   const names = { label: languageOf(locale === "en" ? "zh" : locale).name, zh: "名称", words: kw.local };
-  const chinese = locale === "en" && kw.zh ? FACETS.flatMap(({ key }) => kw.zh?.[key] ?? []) : [];
+  const chinese = locale === "en" && kw.own ? FACETS.flatMap(({ key }) => kw.own?.[key] ?? []) : [];
   const all = locale === "en" ? [...groups, { ...names, words: [...new Set([...names.words, ...chinese])] }] : [names, ...groups];
   return all.filter((g) => g.words.length);
 }
@@ -185,11 +196,24 @@ type Phrase = { text: string; words: string[] };
 type Field = { phrases: Phrase[]; weight: number };
 export type Searchable = IconMeta & { nameWords: string[]; fields: Field[]; scene: Phrase[]; lead: Phrase[]; looks: string[] };
 
-const phrase = (raw: string): Phrase => {
-  const text = raw.toLowerCase();
-  // Chinese is matched without the spaces around Latin letters and digits: 字母 A, 字母a.
-  return { text: HAN.test(text) ? text.replace(/\s+/g, "") : text, words: text.split(/[\s-]+/).filter(Boolean) };
+/** Letters that are also typed another way: cœur and coeur, Fußball and Fussball, điện and dien, दिखाएँ and दिखाएं. */
+const SPELLINGS: Record<string, string> = { œ: "oe", æ: "ae", ß: "ss", đ: "d", ı: "i", "\u0901": "\u0902" };
+/** Text as it is compared: lower case, without the marks people leave out when they type (corazón, أيقونة, फ़ोल्डर). */
+const fold = (text: string) => {
+  const low = text.toLowerCase().replace(/[’‘ʼ]/g, "'");
+  return /^[\x00-\x7f]*$/.test(low) ? low : low.normalize("NFKD").replace(/([\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{Script=Arabic}])\p{M}+/gu, "$1").replace(/\u093c/g, "").replace(/[œæßđı\u0901]/g, (c) => SPELLINGS[c]).normalize("NFC");
 };
+const phrases = new Map<string, Phrase>();
+function phrase(raw: string): Phrase {
+  let made = phrases.get(raw);
+  if (!made) {
+    const text = fold(raw);
+    // Chinese and Japanese are matched without the spaces around Latin letters and digits: 字母 A, 字母a.
+    made = { text: UNSPACED.test(text) ? text.replace(/\s+/g, "") : text, words: text.split(/[\s-]+/).filter(Boolean) };
+    phrases.set(raw, made);
+  }
+  return made;
+}
 const field = (values: string[] | undefined, weight: number): Field => ({ phrases: (values ?? []).map(phrase), weight });
 
 /** Chinese words for each badge, and for "off" on a slashed icon. */
@@ -331,24 +355,31 @@ export function localName(meta: IconMeta, keywords: KeywordIndex, locale: Locale
 export const prepare = (icons: IconMeta[], keywords: KeywordIndex = {}, locale: Locale = "en"): Searchable[] =>
   icons.map((ic) => {
     const kw = keywords[ic.base ?? ic.name];
-    const both = (key: keyof Words) => kw && [...(kw[key] ?? []), ...(kw.zh?.[key] ?? [])];
+    const both = (key: keyof Words) => kw && [...(kw[key] ?? []), ...(kw.own?.[key] ?? [])];
     return {
       ...ic,
       nameWords: ic.name.split("-"),
       scene: (kw?.scene ?? []).map(phrase),
       lead: (kw?.lead ?? []).map(phrase),
       // What the picture shows, in full phrases: "person in a circle", 圆圈里有一个人.
-      looks: [...(kw?.looks ?? []), ...(kw?.zh?.looks ?? [])],
+      looks: [...(kw?.looks ?? []), ...(kw?.own?.looks ?? [])],
       fields: [field(both("object"), 30), field(kw?.local.slice(0, 1) ?? (ic.zh && hasIconPages(locale) ? [ic.zh] : undefined), 34), field(kw?.local, 30), field(ic.base ? (hasIconPages(locale) ? BADGE_ZH[ic.badge ?? "off"] : [localBadgeName(ic, locale)]) : undefined, 24), field(ic.tags, 20), field(both("meaning"), 18), field(both("action"), 14), field(both("shape"), 12), field(both("looks"), 10)],
     };
   });
 
+const KANA = [/\p{Script=Katakana}|ー/u, /\p{Script=Hiragana}/u];
+/** Whether unspaced text holds a term. One that starts in kana starts where a run of kana does, so イン skips ライン. */
+function holds(text: string, term: string) {
+  const kana = KANA.find((k) => k.test(term[0]));
+  for (let at = text.indexOf(term); at >= 0; at = text.indexOf(term, at + 1)) if (!kana || !at || !kana.test(text[at - 1])) return true;
+  return false;
+}
 /** How well a phrase answers a term, from 0 to 1. Matches start at a word, so "art" skips "cart". */
 function closeness({ text, words }: Phrase, term: string, prefixFrom: number) {
   if (text === term) return 1;
   if (words.includes(term)) return 0.85;
   // A lone character must sit at the end of a phrase, so 人 skips 仙人掌.
-  if (HAN.test(term)) return (term.length > 1 ? text.includes(term) : text.startsWith(term) || text.endsWith(term)) ? 0.7 : 0;
+  if (UNSPACED.test(term)) return (term.length > 1 ? holds(text, term) : text.startsWith(term) || text.endsWith(term)) ? 0.7 : 0;
   return term.length >= prefixFrom && words.some((w) => w.startsWith(term)) ? 0.55 : 0;
 }
 
@@ -378,7 +409,7 @@ const termScore = (ic: Searchable, term: string, prefixFrom = 2) =>
 /** A short word in a longer query ("in" in "sign in") must be a whole word. */
 const prefixFromFor = (terms: string[]) => (terms.length > 1 ? 3 : 2);
 const hasPhrase = (ic: Searchable, q: string) => ic.fields.some((f) => f.phrases.some((p) => p.text === q));
-const termsOf = (query: string) => query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+const termsOf = (query: string) => fold(query.trim()).split(/\s+/).filter(Boolean);
 
 /** Words that say nothing about the scene. */
 const FILLER = new Set(["a", "an", "the", "to", "for", "of", "my", "your", "me", "i", "it", "is", "how", "do", "with", "and", "or", "icon"]);
@@ -393,7 +424,7 @@ const telling = (words: string[]) => {
  */
 function sceneFit(p: Phrase, q: string) {
   if (p.text === q) return 1;
-  if (HAN.test(q)) {
+  if (UNSPACED.test(q)) {
     const [short, long] = p.text.length < q.length ? [p.text, q] : [q, p.text];
     return short.length > 1 && long.includes(short) && short.length * 2 >= long.length ? 0.5 : 0;
   }
@@ -409,7 +440,7 @@ const sceneScore = (ic: Searchable, q: string) =>
  * the whole query; the name counts most, then what the icon is, then its uses and shape.
  */
 export function search(list: Searchable[], query: string, pictured?: Map<string, number>): Searchable[] {
-  const q = query.trim().toLowerCase();
+  const q = fold(query.trim());
   if (!q) return list;
   const terms = termsOf(q);
   const prefixFrom = prefixFromFor(terms);
@@ -481,35 +512,41 @@ export function rustCase(name: string) {
 }
 export const camel = (s: string) => s.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
 
-/** Splits an unspaced Chinese query into known keywords, longest first: 下载文件 becomes 下载 文件. */
+/** Japanese particles, which join keywords: 画像を保存. */
+const PARTICLE = /[のをにでがはへと]/;
+/** Splits an unspaced query into known keywords, longest first: 下载文件 becomes 下载 文件. */
 function segment(query: string, all: Searchable[]) {
   const known = new Set(all.flatMap((i) => i.fields.flatMap((f) => f.phrases.map((p) => p.text))));
   const parts: string[] = [];
   for (let at = 0; at < query.length;) {
     let end = Math.min(query.length, at + 8);
     while (end > at && !known.has(query.slice(at, end))) end--;
-    if (end === at) return null;
+    if (end === at) {
+      if (!PARTICLE.test(query[at])) return null;
+      at++;
+      continue;
+    }
     parts.push(query.slice(at, end));
     at = end;
   }
   return parts.length > 1 ? parts : null;
 }
 
-/** Search for the grid. Chinese is written without spaces, so a query that finds nothing is split into keywords. */
+/** Search for the grid. Chinese and Japanese are written without spaces, so a query that finds nothing is split into keywords. */
 export function searchObjects(all: Searchable[], query: string, category = ""): Searchable[] {
   const found = findObjects(all, query, category, describedBy(all, query));
-  if (found.length || !HAN.test(query)) return found;
-  const parts = segment(query.trim().toLowerCase(), all);
+  if (found.length || !UNSPACED.test(query)) return found;
+  const parts = segment(fold(query.trim()), all);
   return parts ? findObjects(all, parts.join(" "), category) : found;
 }
 
 /** Words of a description that say nothing about the picture. */
-const PLAIN_ZH = /图标|图形|图案|形状|样子|里面|里边|中间|当中|之中|其中|一个|一条|一只|一根|一支|一张|一把|一颗|带有|带着|[的有在和与个里内中着是像了把被形框圈状号向朝]/g;
+const PLAIN_ZH = /图标|圖標|圖示|图形|圖形|图案|圖案|形状|形狀|样子|樣子|里面|裡面|里边|裡邊|中间|中間|当中|當中|之中|其中|一个|一個|一条|一條|一只|一隻|一根|一支|一张|一張|一把|一颗|一顆|带有|帶有|带着|帶著|[的有在和与與个個里裡内內中着著是像了把被形框圈状狀号號向朝]/g;
 const PLAIN_EN = new Set([...FILLER, "in", "inside", "on", "at", "has", "that", "there", "looks", "like", "shape", "shaped", "one"]);
-/** What a description is made of: the telling characters in Chinese, the telling words elsewhere. */
-const partsOf = (text: string) => new Set(HAN.test(text)
-  ? text.toLowerCase().replace(/小人|人物|人像/g, "人").replace(/矩|长方/g, "方").replace(/双|2/g, "两").replace(/对勾|打勾|对号|打钩|对钩/g, "勾").replace(/圈|环/g, "圆").replace(PLAIN_ZH, "").replace(/[\s\p{P}]/gu, "")
-  : text.toLowerCase().split(/[\s-]+/).filter((w) => w && !PLAIN_EN.has(w)).map((w) => forms(w).at(-1)!));
+/** What a description is made of: the telling characters in Chinese and Japanese, the telling words elsewhere. */
+const partsOf = (text: string) => new Set(UNSPACED.test(text)
+  ? text.toLowerCase().replace(/小人|人物|人像/g, "人").replace(/矩|长方|長方/g, "方").replace(/双|雙|两|2/g, "兩").replace(/对勾|打勾|对号|打钩|对钩|對勾|對號|打鉤/g, "勾").replace(/圈|环|環|圆/g, "圓").replace(PLAIN_ZH, "").replace(/[\s\p{P}]/gu, "")
+  : fold(text).split(/[\s-]+/).filter((w) => w && !PLAIN_EN.has(w)).map((w) => forms(w).at(-1)!));
 
 type Pictures = { icons: { icon: Searchable; looks: Set<string>[] }[]; weight: (part: string) => number };
 const pictures = new WeakMap<Searchable[], Pictures>();
@@ -529,7 +566,7 @@ function picturesOf(all: Searchable[]) {
 /** The icons whose picture a longer query describes (圆形里面有一个小人, "two arrows in a circle"), and how well: up to 1.3. */
 function describedBy(all: Searchable[], query: string): Map<string, number> {
   const asked = partsOf(query.trim());
-  if (asked.size < 2 || (HAN.test(query) ? query.trim().length < 4 : termsOf(query).length < 3)) return new Map();
+  if (asked.size < 2 || (UNSPACED.test(query) ? query.trim().length < 4 : termsOf(query).length < 3)) return new Map();
   const { icons, weight } = picturesOf(all);
   const sum = (parts: Iterable<string>) => [...parts].reduce((n, p) => n + weight(p), 0);
   const whole = sum(asked);
@@ -557,7 +594,7 @@ export function latestIn(all: Searchable[], query: string): Searchable[] {
  */
 function findObjects(all: Searchable[], query: string, category: string, pictured?: Map<string, number>): Searchable[] {
   const inCat = (i: Searchable) => !category || i.category === category;
-  const q = query.trim().toLowerCase();
+  const q = fold(query.trim());
   if (!q) return all.filter((i) => !i.base && inCat(i));
   const terms = termsOf(q);
   const byName = new Map(all.map((i) => [i.name, i]));

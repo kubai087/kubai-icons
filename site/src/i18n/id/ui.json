@@ -442,5 +442,6 @@
  "For actions such as following someone or adding to a cart. A click adds it and the icon shows a check; another click takes it back.": "Untuk tindakan seperti mengikuti seseorang atau menambahkan ke keranjang. Satu klik menambahkannya dan ikon menampilkan tanda centang; klik berikutnya membatalkannya.",
  "For actions such as copying and downloading. A click shows a check, and the icon goes back after about 1.6 seconds.": "Untuk tindakan seperti menyalin dan mengunduh. Satu klik menampilkan tanda centang, dan ikon kembali setelah sekitar 1,6 detik.",
  "Category: {name}": "Kategori: {name}",
- "Type of state change: {name}": "Jenis perubahan status: {name}"
+ "Type of state change: {name}": "Jenis perubahan status: {name}",
+ "Read the guide": "Baca panduan"
 }

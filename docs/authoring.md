@@ -80,7 +80,8 @@ node tools/directional.mjs         # checks the lists and prints the icons that 
 The website also lists the icons in 14 other languages. Each has
 `site/src/i18n/<lang>/icons.json`, which maps every base icon to a list of words: the first
 is the icon's name on that language's pages, the rest are search words. A new icon needs an
-entry in every one of these files.
+entry in every one of these files. The phrases of `icons/keywords.json` and `icons/scenes.json` are
+translated in `keywords.json` beside it, as described in [keywords.md](keywords.md#other-languages).
 
 - Within one language, no two icons may show the same name, ignoring case; the same goes
   for the first `zh` word in `icons/keywords.json`. When a name clashes, give one or both

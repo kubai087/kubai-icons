@@ -533,9 +533,12 @@ if (targets.has('site')) {
   write(path.join(out, 'keywords.json'), JSON.stringify(Object.fromEntries(Object.entries(allKeywords).filter(([name]) => shown.has(name)).map(([name, words]) => [name, { ...words, ...scenes.get(name) }]))));
   // The same groups of words in Chinese, for the English and Chinese pages.
   write(path.join(out, 'keywords', 'zh.json'), JSON.stringify(Object.fromEntries(Object.entries(loadChinese()).filter(([name]) => shown.has(name)))));
-  // Each translated language's words for the icons, loaded only on that language's pages.
+  // Each translated language's names for the icons and its search words, loaded only on that language's pages.
   const i18n = path.join(root, 'site/src/i18n');
-  for (const { name: language } of fs.readdirSync(i18n, { withFileTypes: true }).filter((e) => e.isDirectory())) write(path.join(out, 'keywords', `${language}.json`), fs.readFileSync(path.join(i18n, language, 'icons.json'), 'utf8'));
+  for (const { name: language } of fs.readdirSync(i18n, { withFileTypes: true }).filter((e) => e.isDirectory())) {
+    const read = (file) => JSON.parse(fs.readFileSync(path.join(i18n, language, file), 'utf8'));
+    write(path.join(out, 'keywords', `${language}.json`), JSON.stringify({ names: read('icons.json'), words: read('keywords.json') }));
+  }
   // Plain-text guides for language models: llms.txt says what the library is and where to
   // look, llms-full.txt adds usage and every icon's exact name, so an agent writing code
   // can find an icon without running the site's script.

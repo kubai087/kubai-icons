@@ -442,5 +442,6 @@
  "For actions such as following someone or adding to a cart. A click adds it and the icon shows a check; another click takes it back.": "Dùng cho thao tác như theo dõi ai đó hoặc thêm vào giỏ hàng. Nhấp để thêm và biểu tượng hiện dấu kiểm; nhấp lần nữa để hoàn tác.",
  "For actions such as copying and downloading. A click shows a check, and the icon goes back after about 1.6 seconds.": "Dùng cho thao tác như sao chép và tải xuống. Khi nhấp, dấu kiểm xuất hiện và biểu tượng trở lại sau khoảng 1,6 giây.",
  "Category: {name}": "Danh mục: {name}",
- "Type of state change: {name}": "Kiểu đổi trạng thái: {name}"
+ "Type of state change: {name}": "Kiểu đổi trạng thái: {name}",
+ "Read the guide": "Đọc hướng dẫn"
 }

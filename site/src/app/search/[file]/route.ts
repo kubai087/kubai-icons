@@ -32,7 +32,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ file: stri
   const text = await loadDocsText(locale);
   const tr = (en: string, zh: string) => pick(locale, en, zh);
   const pages: DocText[] = [];
-  for (const group of withLearnPages(DOCS, locale)) {
+  for (const group of withLearnPages(DOCS)) {
     for (const item of group.items) {
       const { page, description } = await pageIn(locale, item.href.slice(1, -1), (english) => text[english] ?? english);
       const { lead, sections } = docOutline(page);

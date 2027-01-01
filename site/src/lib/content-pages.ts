@@ -35,6 +35,7 @@ import * as guide9 from "@/app/(content)/docs/guides/line/page";
 import * as guide10 from "@/app/(content)/docs/guides/iconify/page";
 import * as guide11 from "@/app/(content)/docs/guides/style-engine/page";
 import * as guide12 from "@/app/(content)/docs/guides/styles/page";
+import * as guide13 from "@/app/(content)/docs/guides/using-icons/page";
 import * as compare0 from "@/app/(content)/docs/compare/lucide/page";
 import * as compare1 from "@/app/(content)/docs/compare/heroicons/page";
 import * as compare2 from "@/app/(content)/docs/compare/phosphor/page";
@@ -70,6 +71,7 @@ export const CONTENT_PAGES: Record<string, { default: (props?: { locale?: Locale
   "docs/community": page20,
   "license": page11,
   "skill": page12,
+  "docs/guides/using-icons": guide13,
   "docs/guides/nextjs": guide0,
   "docs/guides/button-hover": guide1,
   "docs/guides/tailwind": guide2,

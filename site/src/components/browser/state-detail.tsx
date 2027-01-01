@@ -15,7 +15,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { IconPageLink } from "@/learn/icon-page-link";
 import { track } from "@/lib/analytics";
 import { highlightSnippet } from "@/lib/highlight-snippet";
-import { hasIconPages } from "@/lib/i18n";
 import { peekKeywords, type Category, type IconMeta, type LineToggle } from "@/lib/icons";
 import { useLineSettings } from "@/lib/line-settings";
 import { REPO } from "@/lib/site";
@@ -127,7 +126,7 @@ export function StateDetail({ toggle, component, Icon, off, on, icons, color, ki
               <PopoverTrigger openOnHover delay={150} closeDelay={150} className={cn(small, "gap-1", quietLink)}>{tr("Type of state change: {name}", "状态切换分类：{name}", { name: kindLabel })}<span ref={info} aria-hidden><InfoIcon className="size-3.5" /></span></PopoverTrigger>
               <PopoverContent anchor={info} className="w-72 max-w-[calc(100vw-2rem)] gap-1.5 px-4 py-3 text-caption text-muted-foreground">
                 <p>{usage}</p>
-                {hasIconPages(locale) && <p><Link href={loc("/docs/guides/using-icons/#states")} className={textLink}>{locale === "zh" ? "查看使用说明" : "Read the guide"}</Link></p>}
+                <p><Link href={loc("/docs/guides/using-icons/#states")} className={textLink}>{tr("Read the guide", "查看使用说明")}</Link></p>
               </PopoverContent>
             </Popover>
           </div>

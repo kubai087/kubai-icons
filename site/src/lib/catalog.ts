@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
 import { hasIconPages, type Locale } from "./i18n";
-import { localName, withLocalWords, type Category, type IconIndex, type IconMeta, type IconStyle, type KeywordIndex, type RawKeywords } from "./icons";
+import { localName, withLocalWords, type Category, type IconIndex, type IconMeta, type IconStyle, type KeywordIndex, type LocalWords, type RawKeywords } from "./icons";
 
 let cached: IconIndex | null = null;
 const index = () => (cached ??= JSON.parse(fs.readFileSync(path.join(process.cwd(), "public/data/index.json"), "utf8")) as IconIndex);
@@ -34,7 +34,7 @@ const keywordsCache = new Map<Locale, KeywordIndex>();
 function keywords(locale: Locale) {
   let all = keywordsCache.get(locale);
   if (!all) {
-    all = withLocalWords(readData<RawKeywords>("keywords.json"), hasIconPages(locale) ? undefined : readData(`keywords/${locale}.json`), hasIconPages(locale) ? readData("keywords/zh.json") : undefined);
+    all = withLocalWords(readData<RawKeywords>("keywords.json"), hasIconPages(locale) ? undefined : readData<LocalWords>(`keywords/${locale}.json`), hasIconPages(locale) ? readData("keywords/zh.json") : undefined);
     keywordsCache.set(locale, all);
   }
   return all;

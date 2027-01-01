@@ -15,7 +15,7 @@ import { DOCS, docLabel } from "@/lib/docs-list";
 
 /** The full docs nav, including framework guides, usage guides and comparisons. */
 export function useDocs() {
-  return withLearnPages(DOCS, useLocale());
+  return withLearnPages(DOCS);
 }
 
 /** Pages marked in the nav, by their English address, with the icon that follows their own title. */

@@ -442,5 +442,6 @@
  "For actions such as following someone or adding to a cart. A click adds it and the icon shows a check; another click takes it back.": "用於追蹤、加入購物車等操作。點擊後圖示顯示勾號，表示已加入，再次點擊恢復。",
  "For actions such as copying and downloading. A click shows a check, and the icon goes back after about 1.6 seconds.": "用於複製、下載等操作。點擊後顯示勾號，約 1.6 秒後自動恢復。",
  "Category: {name}": "分類：{name}",
- "Type of state change: {name}": "狀態切換分類：{name}"
+ "Type of state change: {name}": "狀態切換分類：{name}",
+ "Read the guide": "閱讀使用指南"
 }

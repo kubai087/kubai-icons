@@ -442,5 +442,6 @@
  "For actions such as following someone or adding to a cart. A click adds it and the icon shows a check; another click takes it back.": "Für Aktionen wie Folgen oder In den Warenkorb. Ein Klick fügt hinzu und das Icon zeigt ein Häkchen; ein weiterer macht es rückgängig.",
  "For actions such as copying and downloading. A click shows a check, and the icon goes back after about 1.6 seconds.": "Für Aktionen wie Kopieren und Herunterladen. Ein Klick zeigt ein Häkchen, und nach etwa 1,6 Sekunden kehrt das Icon zurück.",
  "Category: {name}": "Kategorie: {name}",
- "Type of state change: {name}": "Art des Zustandswechsels: {name}"
+ "Type of state change: {name}": "Art des Zustandswechsels: {name}",
+ "Read the guide": "Leitfaden lesen"
 }

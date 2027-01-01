@@ -1,7 +1,7 @@
 // Guides and comparisons. They live in the docs and take their title, description and nav label
 // from here; other languages translate them through CONTENT_PAGES and ui.json.
 import type { Locale } from "@/lib/i18n";
-import { hasIconPages, isEnZhOnly, localize } from "@/lib/i18n";
+import { localize } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 
 export type LearnPage = { href: string; label: string; zh: string; title: string; zhTitle: string; description: string; zhDescription: string };
@@ -209,11 +209,10 @@ const byHref = (hrefs: string[]) => hrefs.map((h) => GUIDES.find((g) => g.href =
 
 /**
  * The docs nav with the guides and comparisons added. Framework guides follow the packages,
- * usage guides join the existing Guides group, and the comparisons follow it. A guide written in
- * English and Simplified Chinese only is left out elsewhere.
+ * usage guides join the existing Guides group, and the comparisons follow it.
  */
-export function withLearnPages(docs: NavGroup[], locale: Locale): NavGroup[] {
-  const usage = GUIDES.filter((g) => !FRAMEWORKS.includes(g.href) && (hasIconPages(locale) || !isEnZhOnly(g.href)));
+export function withLearnPages(docs: NavGroup[]): NavGroup[] {
+  const usage = GUIDES.filter((g) => !FRAMEWORKS.includes(g.href));
   return docs.flatMap((g) => {
     if (g.group === "Packages") return [g, { group: "Frameworks", zh: "框架集成", items: byHref(FRAMEWORKS) }];
     if (g.group === "Guides") return [{ ...g, items: [...g.items, ...usage] }, { group: "Compare", zh: "对比与迁移", items: COMPARISONS }];
