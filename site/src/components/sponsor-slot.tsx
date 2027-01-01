@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useRef, useState } from "react";
 import { ExternalLinkIcon, PlusIcon, XBrandIcon } from "@/components/kit/ui-icons";
 import { cells, heading, quietLink } from "@/components/kit/styles";
 import { SponsorOffer } from "@/components/sponsor-offer";
@@ -53,16 +54,39 @@ export function SponsorSlot({ className }: { className?: string }) {
   );
 }
 
+/** The home page's address with this hash shows the sponsor cards and opens the first open place. */
+const OFFER_HASH = "#sponsor";
+
 /** The home page's sponsor cards: one per place, an open place showing what it costs and the site's traffic. */
 export function SponsorCards({ className }: { className?: string }) {
   const tr = useTr();
   const locale = useLocale();
   const places = Array.from({ length: SPONSOR_PLACES }, (_, i) => SPONSORS[i] ?? null);
+  const firstOpen = places.findIndex((sponsor) => !sponsor);
+  const section = useRef<HTMLElement>(null);
+  const [opened, setOpened] = useState<number | null>(null);
+  useEffect(() => {
+    const openLinked = () => {
+      // The page holds these cards twice, for phones and for wider screens; only the ones in view answer.
+      if (window.location.hash !== OFFER_HASH || firstOpen < 0 || !section.current?.getClientRects().length) return;
+      section.current.scrollIntoView({ block: "center", behavior: "instant" });
+      setOpened(firstOpen);
+      trackOpen(`card_${firstOpen + 1}`, null);
+    };
+    openLinked();
+    window.addEventListener("hashchange", openLinked);
+    return () => window.removeEventListener("hashchange", openLinked);
+  }, [firstOpen]);
+  const changeOpened = (i: number, open: boolean) => {
+    setOpened(open ? i : null);
+    // Without the hash, a reload stays closed and the same link opens the offer again.
+    if (!open && window.location.hash === OFFER_HASH) window.history.replaceState(null, "", window.location.pathname + window.location.search);
+  };
   // Below xl a card is too narrow for text beside its icon, so the icon goes on top.
   // Each card also takes the pointer on the lines around it, so its hover holds between two cards.
   const place = "relative before:absolute before:-inset-px focus-inset flex flex-col gap-3.5 bg-background p-panel transition-colors dark:bg-box xl:flex-row xl:items-center hover:bg-surface dark:hover:bg-popover";
   return (
-    <section className={cn("space-y-2.5", className)}>
+    <section ref={section} className={cn("space-y-2.5", className)}>
       <h2 className="text-control font-semibold text-muted-foreground">{tr("Sponsors", "赞助")}</h2>
       <div className={cn(cells, "md:grid-cols-3")}>
         {places.map((sponsor, i) =>
@@ -88,7 +112,9 @@ export function SponsorCards({ className }: { className?: string }) {
             <SponsorOffer
               key={i}
               place={`card_${i + 1}`}
-              trigger={<button type="button" data-kubai-trigger data-tip={tr("Message on X", "在 X 上联系")} className={cn("group/place text-start", place)} />}
+              open={opened === i}
+              onOpenChange={(open) => changeOpened(i, open)}
+              trigger={<button type="button" data-kubai-trigger className={cn("group/place text-start", place)} />}
             >
               <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-lg border border-dashed border-muted-foreground/60 text-muted-foreground transition-colors group-hover/place:border-foreground/60 group-hover/place:text-foreground">
                 <PlusIcon className="size-4" />

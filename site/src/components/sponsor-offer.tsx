@@ -123,13 +123,19 @@ type OfferProps = {
   pay: string;
   trigger: ReactElement;
   children: ReactNode;
+  /** Both are set where the page opens the offer itself, as well as its trigger. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 };
 
 /** Opens a paid place's price and the site's numbers, with links to get in touch and to pay: a dialog, or a drawer on phones. */
-function Offer({ place, title, lead, price, terms, checkout, pay, trigger, children }: OfferProps) {
+function Offer({ place, title, lead, price, terms, checkout, pay, trigger, children, open, onOpenChange }: OfferProps) {
   const tr = useTr();
   const phone = usePhone();
-  const onOpenChange = (open: boolean) => { if (open) track("sponsor_open", { place, sponsor: "open" }); };
+  const change = (next: boolean) => {
+    if (next) track("sponsor_open", { place, sponsor: "open" });
+    onOpenChange?.(next);
+  };
   const [before, after] = terms.split("{price}");
   const footer = (
     <>
@@ -153,7 +159,7 @@ function Offer({ place, title, lead, price, terms, checkout, pay, trigger, child
 
   if (phone) {
     return (
-      <Drawer onOpenChange={onOpenChange}>
+      <Drawer open={open} onOpenChange={change}>
         <DrawerTrigger render={trigger}>{children}</DrawerTrigger>
         <DrawerContent>
           <DrawerBody className="rounded-t-[inherit]">
@@ -175,7 +181,7 @@ function Offer({ place, title, lead, price, terms, checkout, pay, trigger, child
     );
   }
   return (
-    <Dialog onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={change}>
       <DialogTrigger render={trigger}>{children}</DialogTrigger>
       <DialogContent className="gap-0 p-0 sm:max-w-md">
         <ScrollArea className="max-h-[calc(100dvh-2rem)] rounded-[inherit]" viewClassName="rounded-[inherit] [--scrollbar-ends:12px]">
@@ -200,7 +206,7 @@ const Title = ({ children }: { children: string }) => (
 );
 
 /** What an open sponsor card on the home page costs. */
-export function SponsorOffer(props: Pick<OfferProps, "place" | "trigger" | "children">) {
+export function SponsorOffer(props: Pick<OfferProps, "place" | "trigger" | "children" | "open" | "onOpenChange">) {
   const tr = useTr();
   return (
     <Offer

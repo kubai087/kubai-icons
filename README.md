@@ -23,34 +23,10 @@
 <p align="center"><strong>Sponsors</strong></p>
 
 <p align="center">
-  <a href="https://www.airfoil.studio/careers?utm_source=kubai-icons" rel="sponsored">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/sponsor-airfoil-dark.png">
-      <source media="(prefers-color-scheme: light)" srcset="assets/readme/sponsor-airfoil-light.png">
-      <img src="assets/readme/sponsor-airfoil-light.png" alt="Airfoil" width="196">
-    </picture>
-  </a>
-  <a href="https://lody.ai/?utm_source=kubaiicons" rel="sponsored">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/sponsor-lody-dark.png">
-      <source media="(prefers-color-scheme: light)" srcset="assets/readme/sponsor-lody-light.png">
-      <img src="assets/readme/sponsor-lody-light.png" alt="Lody" width="196">
-    </picture>
-  </a>
-  <a href="https://x.com/Kubai087/status/2120923602031919194" rel="nofollow">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/sponsor-open-dark.png">
-      <source media="(prefers-color-scheme: light)" srcset="assets/readme/sponsor-open-light.png">
-      <img src="assets/readme/sponsor-open-light.png" alt="Your product here" width="196">
-    </picture>
-  </a>
-  <a href="https://x.com/Kubai087/status/2120923602031919194" rel="nofollow">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/sponsor-open-dark.png">
-      <source media="(prefers-color-scheme: light)" srcset="assets/readme/sponsor-open-light.png">
-      <img src="assets/readme/sponsor-open-light.png" alt="Your product here" width="196">
-    </picture>
-  </a>
+  <a href="https://www.airfoil.studio/careers?utm_source=kubai-icons" rel="sponsored"><img src="assets/readme/sponsor-airfoil.png" alt="Airfoil" width="196"></a>
+  <a href="https://lody.ai/?utm_source=kubaiicons" rel="sponsored"><img src="assets/readme/sponsor-lody.png" alt="Lody" width="196"></a>
+  <a href="https://icons.kubai.design/#sponsor"><img src="assets/readme/sponsor-open.png" alt="Your product here" width="196"></a>
+  <a href="https://icons.kubai.design/#sponsor"><img src="assets/readme/sponsor-open.png" alt="Your product here" width="196"></a>
 </p>
 
 ## What's included
