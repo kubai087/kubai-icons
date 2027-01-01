@@ -88,7 +88,10 @@ describe('site text', () => {
   it('source.json lists the current English', () => expect(JSON.parse(fs.readFileSync(sourceFile, 'utf8'))).toEqual({ ui, docs }));
 });
 
-const baseIcons: string[] = JSON.parse(fs.readFileSync(path.resolve('site/public/data/index.json'), 'utf8')).icons.filter((i: { base?: string }) => !i.base).map((i: { name: string }) => i.name);
+type Listed = { name: string; base?: string };
+const index: Record<'icons' | 'duotone' | 'line', Listed[]> = JSON.parse(fs.readFileSync(path.resolve('site/public/data/index.json'), 'utf8'));
+// An icon that is its own base in any style, so that it has a name of its own.
+const baseIcons = [...new Set([...index.icons, ...index.duotone, ...index.line].filter((i) => !i.base).map((i) => i.name))];
 
 describe.each(languages.map((l) => l.code).filter((c) => c !== 'en' && c !== 'zh'))('%s', (code) => {
   it.each([['ui.json', ui], ['docs.json', docs]] as const)('%s translates everything', (file, keys) => {
@@ -103,5 +106,14 @@ describe.each(languages.map((l) => l.code).filter((c) => c !== 'en' && c !== 'zh
   it('names every icon', () => {
     const words = read(code, 'icons.json');
     expect(baseIcons.filter((name) => !words[name]?.length)).toEqual([]);
+  });
+  it('gives no two icons the same name', () => {
+    const seen = new Map<string, string>(), twice: string[] = [];
+    for (const [name, [label]] of Object.entries<string[]>(read(code, 'icons.json'))) {
+      const same = seen.get(label.toLowerCase());
+      if (same) twice.push(`${label}: ${same}, ${name}`);
+      seen.set(label.toLowerCase(), name);
+    }
+    expect(twice).toEqual([]);
   });
 });

@@ -5435,5 +5435,1784 @@
  "scada-screen": [
   "SCADA 画面",
   "監視画面"
+ ],
+ "a-arrow-down": [
+  "文字を小さく"
+ ],
+ "a-arrow-up": [
+  "文字を大きく"
+ ],
+ "arrow-down-a-z": [
+  "アルファベット昇順"
+ ],
+ "arrow-down-z-a": [
+  "アルファベット降順"
+ ],
+ "baseline": [
+  "文字色"
+ ],
+ "case-lower": [
+  "小文字"
+ ],
+ "case-sensitive": [
+  "大文字と小文字を区別"
+ ],
+ "case-upper": [
+  "大文字"
+ ],
+ "heading-1": [
+  "見出し 1"
+ ],
+ "heading-2": [
+  "見出し 2"
+ ],
+ "heading-3": [
+  "見出し 3"
+ ],
+ "heading-4": [
+  "見出し 4"
+ ],
+ "heading-5": [
+  "見出し 5"
+ ],
+ "heading-6": [
+  "見出し 6"
+ ],
+ "letter-spacing": [
+  "文字間隔"
+ ],
+ "letters": [
+  "アルファベット"
+ ],
+ "ligature": [
+  "合字"
+ ],
+ "line-height": [
+  "行の高さ"
+ ],
+ "line-squiggle": [
+  "波線"
+ ],
+ "line-style": [
+  "線のスタイル"
+ ],
+ "list-check": [
+  "完了済みリスト"
+ ],
+ "list-minus": [
+  "リストから削除"
+ ],
+ "list-plus": [
+  "リストに追加"
+ ],
+ "list-todo": [
+  "ToDoリスト"
+ ],
+ "list-tree": [
+  "階層リスト"
+ ],
+ "list-x": [
+  "リストのクリア"
+ ],
+ "message-square-quote": [
+  "引用返信"
+ ],
+ "overline": [
+  "上線"
+ ],
+ "pencil-line": [
+  "執筆"
+ ],
+ "pencil-scribble": [
+  "落書き"
+ ],
+ "pilcrow-left": [
+  "右から左へ"
+ ],
+ "pilcrow-right": [
+  "左から右へ"
+ ],
+ "remove-formatting": [
+  "書式のクリア"
+ ],
+ "section": [
+  "節記号"
+ ],
+ "space": [
+  "スペース"
+ ],
+ "square-pen": [
+  "新規作成"
+ ],
+ "stroke-width": [
+  "線の太さ"
+ ],
+ "table-of-contents": [
+  "目次"
+ ],
+ "text-cursor-input": [
+  "入力欄"
+ ],
+ "text-initial": [
+  "ドロップキャップ"
+ ],
+ "text-quote": [
+  "引用ブロック"
+ ],
+ "text-search": [
+  "テキスト検索"
+ ],
+ "type-outline": [
+  "中抜き文字"
+ ],
+ "type-square": [
+  "テキストボックス"
+ ],
+ "whole-word": [
+  "単語単位で一致"
+ ],
+ "ad": [
+  "広告"
+ ],
+ "banknotes": [
+  "紙幣の束"
+ ],
+ "briefcase-business": [
+  "書類かばん"
+ ],
+ "circle-yuan": [
+  "丸型人民元"
+ ],
+ "credit-card-off": [
+  "カード無効"
+ ],
+ "credit-cards": [
+  "複数カード"
+ ],
+ "currency-bitcoin": [
+  "ビットコイン"
+ ],
+ "currency-cent": [
+  "セント"
+ ],
+ "currency-franc": [
+  "フラン"
+ ],
+ "currency-lira": [
+  "リラ"
+ ],
+ "currency-pound": [
+  "ポンド"
+ ],
+ "currency-ruble": [
+  "ルーブル"
+ ],
+ "currency-rupee": [
+  "ルピー"
+ ],
+ "currency-won": [
+  "ウォン"
+ ],
+ "gem-emerald": [
+  "エメラルドカット"
+ ],
+ "hang-tag": [
+  "下げ札"
+ ],
+ "percent": [
+  "パーセント"
+ ],
+ "qr-code": [
+  "QRコード"
+ ],
+ "wallet-cards": [
+  "カードケース"
+ ],
+ "airplay-audio": [
+  "ワイヤレス音声出力"
+ ],
+ "audio-waveform": [
+  "音波"
+ ],
+ "music-2": [
+  "音符"
+ ],
+ "volume-1": [
+  "音量小"
+ ],
+ "volume-2": [
+  "音量中"
+ ],
+ "volume-minus": [
+  "音量を下げる"
+ ],
+ "volume-plus": [
+  "音量を上げる"
+ ],
+ "volume-x": [
+  "ミュート"
+ ],
+ "airplay": [
+  "画面ミラーリング"
+ ],
+ "camera-rotate": [
+  "カメラの回転"
+ ],
+ "closed-caption": [
+  "クローズドキャプション"
+ ],
+ "film-play": [
+  "動画再生"
+ ],
+ "hd": [
+  "高画質"
+ ],
+ "image-upscale": [
+  "画像の拡大"
+ ],
+ "list-video": [
+  "動画リスト"
+ ],
+ "live-photo": [
+  "ライブフォト"
+ ],
+ "panorama": [
+  "パノラマ写真"
+ ],
+ "play-pause": [
+  "再生/一時停止"
+ ],
+ "rectangle-horizontal-play": [
+  "動画サムネイル"
+ ],
+ "repeat-1": [
+  "1曲リピート"
+ ],
+ "screen-share-off": [
+  "画面共有の停止"
+ ],
+ "screen-share": [
+  "画面共有"
+ ],
+ "shutter": [
+  "シャッター"
+ ],
+ "step-back": [
+  "前のフレーム"
+ ],
+ "step-forward": [
+  "次のフレーム"
+ ],
+ "switch-camera": [
+  "カメラ切り替え"
+ ],
+ "video-library": [
+  "動画ライブラリ"
+ ],
+ "square-play": [
+  "四角い再生ボタン"
+ ],
+ "alarm-clock-off": [
+  "アラームオフ"
+ ],
+ "calendar-1": [
+  "今日"
+ ],
+ "calendar-clock": [
+  "予定時刻"
+ ],
+ "calendar-heart": [
+  "記念日"
+ ],
+ "calendar-off": [
+  "予定なし"
+ ],
+ "calendar-range": [
+  "日付範囲"
+ ],
+ "calendar-search": [
+  "予定の検索"
+ ],
+ "calendars": [
+  "複数カレンダー"
+ ],
+ "clock-alert": [
+  "期限超過"
+ ],
+ "clock-arrow-down": [
+  "時刻の降順"
+ ],
+ "clock-arrow-up": [
+  "時刻の昇順"
+ ],
+ "clock-dot": [
+  "リマインダー"
+ ],
+ "clock-fading": [
+  "待機中"
+ ],
+ "timeline": [
+  "タイムライン"
+ ],
+ "timer-off": [
+  "タイマーオフ"
+ ],
+ "timer-reset": [
+  "タイマーリセット"
+ ],
+ "align-center-horizontal": [
+  "オブジェクトの上下中央揃え"
+ ],
+ "align-center-vertical": [
+  "オブジェクトの左右中央揃え"
+ ],
+ "align-end-horizontal": [
+  "オブジェクトの下揃え"
+ ],
+ "align-end-vertical": [
+  "オブジェクトの右揃え"
+ ],
+ "align-horizontal-distribute-center": [
+  "水平方向の等間隔配置"
+ ],
+ "align-horizontal-justify-center": [
+  "水平方向の中央配置"
+ ],
+ "align-horizontal-space-between": [
+  "水平方向の両端配置"
+ ],
+ "align-start-horizontal": [
+  "オブジェクトの上揃え"
+ ],
+ "align-start-vertical": [
+  "オブジェクトの左揃え"
+ ],
+ "align-vertical-distribute-center": [
+  "垂直方向の等間隔配置"
+ ],
+ "align-vertical-justify-center": [
+  "垂直方向の中央配置"
+ ],
+ "align-vertical-space-between": [
+  "垂直方向の両端配置"
+ ],
+ "app-window-mac": [
+  "デスクトップウィンドウ"
+ ],
+ "app-windows": [
+  "複数ウィンドウ"
+ ],
+ "apps": [
+  "アプリ"
+ ],
+ "aspect-ratio": [
+  "アスペクト比"
+ ],
+ "bring-to-front": [
+  "最前面へ移動"
+ ],
+ "carousel-vertical": [
+  "縦カルーセル"
+ ],
+ "carousel": [
+  "カルーセル"
+ ],
+ "columns-2": [
+  "2列"
+ ],
+ "form": [
+  "フォーム"
+ ],
+ "frame": [
+  "フレーム"
+ ],
+ "fullscreen": [
+  "全画面表示"
+ ],
+ "gallery-horizontal-end": [
+  "横ギャラリーの末尾"
+ ],
+ "gallery-horizontal": [
+  "横ギャラリー"
+ ],
+ "gallery-thumbnails": [
+  "サムネイル"
+ ],
+ "gallery-vertical-end": [
+  "縦ギャラリーの末尾"
+ ],
+ "gallery-vertical": [
+  "縦ギャラリー"
+ ],
+ "gap-horizontal": [
+  "水平方向の間隔"
+ ],
+ "gap-vertical": [
+  "垂直方向の間隔"
+ ],
+ "grid-3x3": [
+  "3×3グリッド"
+ ],
+ "grip-horizontal": [
+  "横向きドラッグハンドル"
+ ],
+ "grip-vertical": [
+  "縦向きドラッグハンドル"
+ ],
+ "group": [
+  "グループ化"
+ ],
+ "layout-grid": [
+  "グリッドレイアウト"
+ ],
+ "layout-header": [
+  "ヘッダーレイアウト"
+ ],
+ "layout-list": [
+  "リストレイアウト"
+ ],
+ "layout-masonry": [
+  "メイソンリーレイアウト"
+ ],
+ "layout-panel-left": [
+  "左メインのレイアウト"
+ ],
+ "layout-panel-top": [
+  "上メインのレイアウト"
+ ],
+ "layout-sidebar": [
+  "サイドバーレイアウト"
+ ],
+ "layout-template": [
+  "レイアウトテンプレート"
+ ],
+ "margin": [
+  "マージン"
+ ],
+ "panel-bottom-close": [
+  "下部パネルを閉じる"
+ ],
+ "panel-bottom-open": [
+  "下部パネルを開く"
+ ],
+ "panel-left-close": [
+  "左サイドバーを閉じる"
+ ],
+ "panel-left-open": [
+  "左サイドバーを開く"
+ ],
+ "panel-right-close": [
+  "右サイドバーを閉じる"
+ ],
+ "panel-right-open": [
+  "右サイドバーを開く"
+ ],
+ "panel-right": [
+  "右サイドバー"
+ ],
+ "panel-top-close": [
+  "上部パネルを閉じる"
+ ],
+ "panel-top-open": [
+  "上部パネルを開く"
+ ],
+ "panels-left-bottom": [
+  "左と下のパネル"
+ ],
+ "panels-right-bottom": [
+  "右と下のパネル"
+ ],
+ "panels-top-left": [
+  "上と左のパネル"
+ ],
+ "ratio": [
+  "比率"
+ ],
+ "rectangle-ellipsis": [
+  "認証コード入力欄"
+ ],
+ "send-to-back": [
+  "最背面へ移動"
+ ],
+ "separator-horizontal": [
+  "水平区切り線"
+ ],
+ "separator-vertical": [
+  "垂直区切り線"
+ ],
+ "sheet": [
+  "ワークシート"
+ ],
+ "square-split-horizontal": [
+  "左右分割"
+ ],
+ "square-split-vertical": [
+  "上下分割"
+ ],
+ "squares-exclude": [
+  "図形の中マド"
+ ],
+ "squares-intersect": [
+  "図形の交差"
+ ],
+ "squares-subtract": [
+  "図形の減算"
+ ],
+ "squares-unite": [
+  "図形の結合"
+ ],
+ "stretch-horizontal": [
+  "横方向の引き伸ばし"
+ ],
+ "stretch-vertical": [
+  "縦方向の引き伸ばし"
+ ],
+ "ungroup-shapes": [
+  "図形の分離"
+ ],
+ "ungroup": [
+  "グループ解除"
+ ],
+ "ampersand": [
+  "アンパサンド"
+ ],
+ "asterisk": [
+  "アスタリスク"
+ ],
+ "backspace": [
+  "バックスペース"
+ ],
+ "badge-info": [
+  "情報バッジ"
+ ],
+ "badge-minus": [
+  "バッジの削除"
+ ],
+ "badge-plus": [
+  "バッジの追加"
+ ],
+ "blend": [
+  "ブレンド"
+ ],
+ "bookmark-check": [
+  "ブックマーク済み"
+ ],
+ "bookmark-minus": [
+  "ブックマークの解除"
+ ],
+ "bookmark-plus": [
+  "ブックマークの追加"
+ ],
+ "bookmark-x": [
+  "ブックマークの削除"
+ ],
+ "check-check": [
+  "二重チェック"
+ ],
+ "check": [
+  "チェックマーク"
+ ],
+ "circle-dot-dashed": [
+  "進行中"
+ ],
+ "circle-ellipsis": [
+  "丸いその他ボタン"
+ ],
+ "circle-slash": [
+  "なし"
+ ],
+ "contrast": [
+  "コントラスト"
+ ],
+ "crosshair": [
+  "照準"
+ ],
+ "cursor-arrow": [
+  "矢印カーソル"
+ ],
+ "delete": [
+  "削除キー"
+ ],
+ "diamond-alert": [
+  "ひし形の注意"
+ ],
+ "diamond-minus": [
+  "ひし形の削除"
+ ],
+ "diamond-plus": [
+  "ひし形の追加"
+ ],
+ "divide": [
+  "除算記号"
+ ],
+ "equal-not": [
+  "ノットイコール"
+ ],
+ "equal": [
+  "等号"
+ ],
+ "exclamation-mark": [
+  "感嘆符"
+ ],
+ "eye-closed": [
+  "閉じた目"
+ ],
+ "funnel": [
+  "じょうご"
+ ],
+ "hand-tap": [
+  "タップ"
+ ],
+ "lasso-select": [
+  "投げ縄選択"
+ ],
+ "loader-circle": [
+  "円形ローダー"
+ ],
+ "loader-pinwheel": [
+  "風車型ローダー"
+ ],
+ "minus": [
+  "マイナス"
+ ],
+ "mouse-pointer-ban": [
+  "クリック禁止"
+ ],
+ "octagon-alert": [
+  "八角形の警告"
+ ],
+ "octagon-minus": [
+  "進入禁止"
+ ],
+ "octagon-pause": [
+  "八角形の一時停止"
+ ],
+ "octagon-x": [
+  "八角形の停止"
+ ],
+ "pencil-sparkles": [
+  "AIライティング"
+ ],
+ "pin-off": [
+  "ピン留め解除"
+ ],
+ "pin-tilt": [
+  "斜めのピン"
+ ],
+ "plus-small": [
+  "小さいプラス"
+ ],
+ "plus": [
+  "プラス"
+ ],
+ "question-mark": [
+  "疑問符"
+ ],
+ "replace-all": [
+  "すべて置換"
+ ],
+ "replace": [
+  "置換"
+ ],
+ "scaling": [
+  "サイズ変更"
+ ],
+ "search-ai": [
+  "AI検索"
+ ],
+ "search-check": [
+  "検索完了"
+ ],
+ "search-slash": [
+  "検索結果なし"
+ ],
+ "search-x": [
+  "検索のクリア"
+ ],
+ "settings-hexagon": [
+  "六角形の設定"
+ ],
+ "sliders-vertical": [
+  "縦スライダー"
+ ],
+ "sparkle-rays": [
+  "輝き"
+ ],
+ "sparkle": [
+  "きらめき"
+ ],
+ "square-dot": [
+  "四角い選択ボタン"
+ ],
+ "square-minus": [
+  "四角い削除ボタン"
+ ],
+ "square-slash": [
+  "斜線付きの四角"
+ ],
+ "square-x": [
+  "四角い閉じるボタン"
+ ],
+ "star-tilt": [
+  "傾いた星"
+ ],
+ "toggle-left": [
+  "トグルオフ"
+ ],
+ "x-small": [
+  "小さいバツ印"
+ ],
+ "x": [
+  "バツ印"
+ ],
+ "heart-circle": [
+  "丸型ハート"
+ ],
+ "star-circle": [
+  "丸型スター"
+ ],
+ "annoyed": [
+  "不満顔"
+ ],
+ "contact": [
+  "連絡先"
+ ],
+ "hat-glasses": [
+  "シークレットモード"
+ ],
+ "id-photo": [
+  "証明写真"
+ ],
+ "mars": [
+  "男性"
+ ],
+ "person-waving": [
+  "手を振る人"
+ ],
+ "user-square": [
+  "四角いプロフィール画像"
+ ],
+ "venus": [
+  "女性"
+ ],
+ "id-card": [
+  "身分証"
+ ],
+ "arrow-big-down-dash": [
+  "横線付きの太い下矢印"
+ ],
+ "arrow-big-down": [
+  "太い下矢印"
+ ],
+ "arrow-big-left": [
+  "太い左矢印"
+ ],
+ "arrow-big-right": [
+  "太い右矢印"
+ ],
+ "arrow-big-up-dash": [
+  "横線付きの太い上矢印"
+ ],
+ "arrow-big-up": [
+  "太い上矢印"
+ ],
+ "arrow-down-from-line": [
+  "上端から下へ"
+ ],
+ "arrow-down-to-dot": [
+  "点への下矢印"
+ ],
+ "arrow-down-to-line": [
+  "下端へ"
+ ],
+ "arrow-left-from-line": [
+  "右端から左へ"
+ ],
+ "arrow-left-to-line": [
+  "左端へ"
+ ],
+ "arrow-right-from-line": [
+  "左端から右へ"
+ ],
+ "arrow-right-to-line": [
+  "右端へ"
+ ],
+ "arrow-up-from-dot": [
+  "点からの上矢印"
+ ],
+ "arrow-up-from-line": [
+  "下端から上へ"
+ ],
+ "arrow-up-to-line": [
+  "上端へ"
+ ],
+ "arrows-from-axis-horizontal": [
+  "中央から左右へ"
+ ],
+ "arrows-to-axis-horizontal": [
+  "左右から中央へ"
+ ],
+ "arrows-up-from-line": [
+  "公開"
+ ],
+ "chevron-first": [
+  "最初へ"
+ ],
+ "chevron-last": [
+  "最後へ"
+ ],
+ "chevrons-down-up": [
+  "上下内向きシェブロン"
+ ],
+ "chevrons-left-right": [
+  "左右外向きシェブロン"
+ ],
+ "chevrons-right-left": [
+  "左右内向きシェブロン"
+ ],
+ "chevrons-up-down": [
+  "上下外向きシェブロン"
+ ],
+ "corner-down-left": [
+  "改行"
+ ],
+ "corner-left-down": [
+  "下へ折れる左矢印"
+ ],
+ "corner-left-up": [
+  "上へ折れる左矢印"
+ ],
+ "corner-right-down": [
+  "下へ折れる右矢印"
+ ],
+ "corner-right-up": [
+  "上へ折れる右矢印"
+ ],
+ "corner-up-right": [
+  "右上へ折れる矢印"
+ ],
+ "external-link-circle": [
+  "丸型外部リンク"
+ ],
+ "fold-horizontal": [
+  "左右の折りたたみ"
+ ],
+ "fold-vertical": [
+  "上下の折りたたみ"
+ ],
+ "iteration-ccw": [
+  "反時計回りの反復"
+ ],
+ "iteration-cw": [
+  "時計回りの反復"
+ ],
+ "move-diagonal-2": [
+  "左上・右下に移動"
+ ],
+ "move-diagonal": [
+  "左下・右上に移動"
+ ],
+ "move-horizontal": [
+  "左右に移動"
+ ],
+ "move-vertical": [
+  "上下に移動"
+ ],
+ "redo-2": [
+  "進む"
+ ],
+ "rotate-3d": [
+  "3D回転"
+ ],
+ "undo-2": [
+  "戻る"
+ ],
+ "unfold-horizontal": [
+  "左右の展開"
+ ],
+ "unfold-vertical": [
+  "上下の展開"
+ ],
+ "upload": [
+  "アップロード"
+ ],
+ "circle-arrow-down": [
+  "丸型下矢印"
+ ],
+ "circle-arrow-left": [
+  "丸型左矢印"
+ ],
+ "circle-arrow-right": [
+  "丸型右矢印"
+ ],
+ "circle-arrow-up": [
+  "丸型上矢印"
+ ],
+ "circle-chevron-down": [
+  "丸型下向きシェブロン"
+ ],
+ "circle-chevron-right": [
+  "丸型右向きシェブロン"
+ ],
+ "square-arrow-up-right": [
+  "四角の右上矢印"
+ ],
+ "axis-3d": [
+  "3D座標軸"
+ ],
+ "bot-off": [
+  "ロボットオフ"
+ ],
+ "bot-visor": [
+  "バイザー付きロボット"
+ ],
+ "bug-off": [
+  "デバッグオフ"
+ ],
+ "circuit-board": [
+  "回路基板"
+ ],
+ "cube-2": [
+  "層状の立方体"
+ ],
+ "diff": [
+  "差分"
+ ],
+ "git-branch-minus": [
+  "ブランチの削除"
+ ],
+ "git-branch-plus": [
+  "ブランチの作成"
+ ],
+ "git-commit-vertical": [
+  "縦型コミット"
+ ],
+ "git-compare-arrows": [
+  "変更の比較"
+ ],
+ "git-conflict": [
+  "Gitの競合"
+ ],
+ "git-graph": [
+  "コミットグラフ"
+ ],
+ "git-merge-conflict": [
+  "マージの競合"
+ ],
+ "git-pull-request-closed": [
+  "クローズ済みプルリクエスト"
+ ],
+ "git-pull-request-create": [
+  "プルリクエストの作成"
+ ],
+ "git-pull-request-draft": [
+  "プルリクエストの下書き"
+ ],
+ "inspect": [
+  "要素の検証"
+ ],
+ "lambda": [
+  "ラムダ"
+ ],
+ "logs": [
+  "ログ"
+ ],
+ "parentheses": [
+  "丸括弧"
+ ],
+ "scale-3d": [
+  "3D拡大縮小"
+ ],
+ "search-code": [
+  "コード検索"
+ ],
+ "square-code": [
+  "四角のコード"
+ ],
+ "square-terminal": [
+  "四角のターミナル"
+ ],
+ "webhook-off": [
+  "Webhookオフ"
+ ],
+ "workflow-steps": [
+  "ワークフローの手順"
+ ],
+ "badge-alert": [
+  "認証の警告"
+ ],
+ "badge-x": [
+  "認証失敗"
+ ],
+ "cctv-off": [
+  "防犯カメラオフ"
+ ],
+ "key-skeleton": [
+  "アンティークキー"
+ ],
+ "key-square": [
+  "四角のキー"
+ ],
+ "lock-keyhole-open": [
+  "鍵穴付きの解除済みの錠"
+ ],
+ "lock-off": [
+  "ロック無効"
+ ],
+ "scan-eye": [
+  "虹彩認証"
+ ],
+ "scan-fingerprint": [
+  "指紋スキャン"
+ ],
+ "scan-line": [
+  "スキャン"
+ ],
+ "scan-search": [
+  "スキャン検索"
+ ],
+ "scan-user": [
+  "人物スキャン"
+ ],
+ "shield-alert": [
+  "セキュリティ警告"
+ ],
+ "shield-ban": [
+  "セキュリティブロック"
+ ],
+ "shield-half": [
+  "半分の盾"
+ ],
+ "shield-heart": [
+  "盾にハート"
+ ],
+ "shield-keyhole": [
+  "盾に鍵穴"
+ ],
+ "shield-lock": [
+  "盾に錠前"
+ ],
+ "shield-minus": [
+  "保護の削減"
+ ],
+ "shield-off": [
+  "保護オフ"
+ ],
+ "shield-plus": [
+  "保護の追加"
+ ],
+ "shield-question-mark": [
+  "セキュリティの質問"
+ ],
+ "shield-search": [
+  "セキュリティスキャン"
+ ],
+ "shield-x": [
+  "保護失敗"
+ ],
+ "two-factor": [
+  "二要素認証"
+ ],
+ "battery-plus": [
+  "電池残量の追加"
+ ],
+ "battery": [
+  "電池"
+ ],
+ "bluetooth-connected": [
+  "Bluetooth接続済み"
+ ],
+ "bluetooth-searching": [
+  "Bluetooth検索中"
+ ],
+ "signal-high": [
+  "電波強"
+ ],
+ "signal-low": [
+  "電波弱"
+ ],
+ "signal-medium": [
+  "電波中"
+ ],
+ "signal-zero": [
+  "圏外"
+ ],
+ "usb-port": [
+  "USB端子"
+ ],
+ "wifi-high": [
+  "Wi-Fi電波中"
+ ],
+ "wifi-low": [
+  "Wi-Fi電波弱"
+ ],
+ "bed-single": [
+  "シングルベッド"
+ ],
+ "broom-sparkles": [
+  "自動クリーンアップ"
+ ],
+ "brush-cleaning": [
+  "掃除用ブラシ"
+ ],
+ "chaise-longue": [
+  "シェーズロング"
+ ],
+ "map-pin-house": [
+  "自宅の住所"
+ ],
+ "book-a": [
+  "辞書"
+ ],
+ "book-open-text": [
+  "文字入りの開いた本"
+ ],
+ "book-spine": [
+  "ハードカバー"
+ ],
+ "book-text": [
+  "文字入りの本"
+ ],
+ "globe-stand": [
+  "地球儀"
+ ],
+ "bot-message-square": [
+  "チャットボット"
+ ],
+ "contact-round": [
+  "連絡先カード"
+ ],
+ "forward": [
+  "転送"
+ ],
+ "inbox-arrow-down": [
+  "受信"
+ ],
+ "inbox-arrow-up": [
+  "送信トレイ"
+ ],
+ "mail-question-mark": [
+  "不明なメール"
+ ],
+ "megaphone-off": [
+  "メガホンオフ"
+ ],
+ "message-circle-heart": [
+  "ハート付きメッセージ"
+ ],
+ "message-circle-off": [
+  "メッセージオフ"
+ ],
+ "message-circle-plus": [
+  "新規メッセージ"
+ ],
+ "message-circle-question": [
+  "問い合わせ"
+ ],
+ "message-circle-reply": [
+  "メッセージへの返信"
+ ],
+ "message-circle-x": [
+  "メッセージの削除"
+ ],
+ "message-square-code": [
+  "コードコメント"
+ ],
+ "message-square-diff": [
+  "変更コメント"
+ ],
+ "message-square-heart": [
+  "ハート付きコメント"
+ ],
+ "message-square-off": [
+  "コメントオフ"
+ ],
+ "message-square-plus": [
+  "新規コメント"
+ ],
+ "message-square-reply": [
+  "コメントへの返信"
+ ],
+ "message-square-text": [
+  "テキストコメント"
+ ],
+ "message-square-warning": [
+  "コメントの警告"
+ ],
+ "message-square-x": [
+  "コメントの削除"
+ ],
+ "phone-forwarded": [
+  "通話転送"
+ ],
+ "phone-hang-up": [
+  "通話終了"
+ ],
+ "phone-incoming": [
+  "着信"
+ ],
+ "phone-log": [
+  "通話履歴"
+ ],
+ "phone-missed": [
+  "不在着信"
+ ],
+ "phone-off": [
+  "電話オフ"
+ ],
+ "phone-outgoing": [
+  "発信"
+ ],
+ "reply-all": [
+  "全員に返信"
+ ],
+ "send-horizontal": [
+  "メッセージの送信"
+ ],
+ "share-2": [
+  "共有 2"
+ ],
+ "brush": [
+  "刷毛"
+ ],
+ "flashlight-off": [
+  "懐中電灯オフ"
+ ],
+ "lasso": [
+  "投げ縄"
+ ],
+ "pickaxe": [
+  "つるはし"
+ ],
+ "rubber-stamp": [
+  "ゴム印"
+ ],
+ "spline-pointer": [
+  "曲線ツール"
+ ],
+ "spline": [
+  "曲線"
+ ],
+ "swatch-book": [
+  "色見本"
+ ],
+ "triangle-ruler": [
+  "三角定規"
+ ],
+ "vector-polygon": [
+  "ベクター多角形"
+ ],
+ "vector-square": [
+  "ベクター四角形"
+ ],
+ "wand-sparkles": [
+  "きらめく魔法の杖"
+ ],
+ "bus-front": [
+  "バスの正面"
+ ],
+ "car-battery": [
+  "カーバッテリー"
+ ],
+ "car-taxi-front": [
+  "タクシーの正面"
+ ],
+ "construction": [
+  "工事用バリケード"
+ ],
+ "headlights": [
+  "ヘッドライト"
+ ],
+ "oil-can": [
+  "オイル差し"
+ ],
+ "ship-wheel": [
+  "舵輪"
+ ],
+ "shipping-container": [
+  "輸送コンテナ"
+ ],
+ "steering-wheel-2": [
+  "四角いハブのハンドル"
+ ],
+ "train-track": [
+  "線路"
+ ],
+ "truck-front": [
+  "トラックの正面"
+ ],
+ "van": [
+  "バン"
+ ],
+ "cake-slice": [
+  "カットケーキ"
+ ],
+ "glass-water": [
+  "水の入ったグラス"
+ ],
+ "ice-cream-bowl": [
+  "カップアイス"
+ ],
+ "salad": [
+  "サラダ"
+ ],
+ "calendar-fold": [
+  "角を折ったカレンダー"
+ ],
+ "clipboard-copy": [
+  "クリップボードにコピー"
+ ],
+ "clipboard-list": [
+  "クリップボードのリスト"
+ ],
+ "clipboard-minus": [
+  "記録の削除"
+ ],
+ "clipboard-plus": [
+  "記録の追加"
+ ],
+ "clipboard-type": [
+  "クリップボードの文字"
+ ],
+ "clipboard-x": [
+  "チェック不合格"
+ ],
+ "cloud-alert": [
+  "同期エラー"
+ ],
+ "cloud-backup": [
+  "クラウドバックアップ"
+ ],
+ "cloud-check": [
+  "クラウド同期済み"
+ ],
+ "cloud-cog": [
+  "クラウド設定"
+ ],
+ "cloud-download": [
+  "クラウドダウンロード"
+ ],
+ "cloud-lock": [
+  "クラウド暗号化"
+ ],
+ "cloud-sync": [
+  "クラウド同期"
+ ],
+ "cloud-x": [
+  "同期失敗"
+ ],
+ "file-box": [
+  "パッケージファイル"
+ ],
+ "file-database": [
+  "データベースファイル"
+ ],
+ "file-down": [
+  "ファイルのダウンロード"
+ ],
+ "file-heart": [
+  "お気に入りファイル"
+ ],
+ "file-input": [
+  "ファイルのインポート"
+ ],
+ "file-lock": [
+  "暗号化ファイル"
+ ],
+ "file-music": [
+  "音楽ファイル"
+ ],
+ "file-output": [
+  "ファイルのエクスポート"
+ ],
+ "file-pie-chart": [
+  "分析レポート"
+ ],
+ "file-scan": [
+  "ファイルスキャン"
+ ],
+ "file-search": [
+  "ファイル検索"
+ ],
+ "file-sliders": [
+  "ファイル設定"
+ ],
+ "file-stack": [
+  "ファイルの束"
+ ],
+ "file-symlink": [
+  "ファイルのショートカット"
+ ],
+ "file-terminal": [
+  "スクリプトファイル"
+ ],
+ "file-type": [
+  "フォントファイル"
+ ],
+ "file-up": [
+  "ファイルのアップロード"
+ ],
+ "file-user": [
+  "プロフィールファイル"
+ ],
+ "file-warning": [
+  "ファイルエラー"
+ ],
+ "folder-archive": [
+  "アーカイブフォルダ"
+ ],
+ "folder-bookmark": [
+  "お気に入りフォルダ"
+ ],
+ "folder-code": [
+  "コードフォルダ"
+ ],
+ "folder-git": [
+  "リポジトリフォルダ"
+ ],
+ "folder-kanban": [
+  "プロジェクトフォルダ"
+ ],
+ "folder-network": [
+  "ネットワークフォルダ"
+ ],
+ "folder-user": [
+  "個人用フォルダ"
+ ],
+ "notebook-tabs": [
+  "インデックス付きノート"
+ ],
+ "notebook-text": [
+  "文字入りのノート"
+ ],
+ "save-all": [
+  "すべて保存"
+ ],
+ "chart-average": [
+  "平均線"
+ ],
+ "chart-bar-decreasing": [
+  "減少する横棒グラフ"
+ ],
+ "chart-bar-horizontal": [
+  "横棒グラフ"
+ ],
+ "chart-bar-increasing": [
+  "増加する横棒グラフ"
+ ],
+ "chart-bar-stacked": [
+  "積み上げ横棒グラフ"
+ ],
+ "chart-bell-curve": [
+  "正規分布"
+ ],
+ "chart-boxplot": [
+  "箱ひげ図"
+ ],
+ "chart-bubble": [
+  "バブルチャート"
+ ],
+ "chart-column-decreasing": [
+  "減少する棒グラフ"
+ ],
+ "chart-column-increasing": [
+  "増加する棒グラフ"
+ ],
+ "chart-combined": [
+  "複合グラフ"
+ ],
+ "chart-histogram": [
+  "ヒストグラム"
+ ],
+ "chart-line-dots": [
+  "データ点付き折れ線グラフ"
+ ],
+ "chart-line-down": [
+  "下降トレンド"
+ ],
+ "chart-line-up": [
+  "上昇トレンド"
+ ],
+ "chart-network": [
+  "ネットワーク図"
+ ],
+ "chart-pyramid": [
+  "ピラミッド図"
+ ],
+ "chart-quadrant": [
+  "4象限チャート"
+ ],
+ "chart-spline": [
+  "曲線グラフ"
+ ],
+ "chart-step": [
+  "階段グラフ"
+ ],
+ "circle-gauge": [
+  "丸型ゲージ"
+ ],
+ "diagram-flow-horizontal": [
+  "横型フローチャート"
+ ],
+ "diagram-flow-vertical": [
+  "縦型フローチャート"
+ ],
+ "diagram-sankey": [
+  "サンキー図"
+ ],
+ "graph-hub": [
+  "ハブ型ネットワーク図"
+ ],
+ "square-activity": [
+  "四角のアクティビティ"
+ ],
+ "target-arrow": [
+  "目標達成"
+ ],
+ "trending-up-down": [
+  "値動き"
+ ],
+ "circle-dashed": [
+  "破線の円"
+ ],
+ "circle-off": [
+  "斜線付きの円"
+ ],
+ "cone": [
+  "円錐"
+ ],
+ "cross": [
+  "十字"
+ ],
+ "cuboid": [
+  "直方体"
+ ],
+ "cylinder": [
+  "円柱"
+ ],
+ "dot": [
+  "点"
+ ],
+ "oval": [
+  "楕円"
+ ],
+ "parallelogram": [
+  "平行四辺形"
+ ],
+ "rectangle-horizontal": [
+  "横長の長方形"
+ ],
+ "rectangle-vertical": [
+  "縦長の長方形"
+ ],
+ "semicircle": [
+  "半円"
+ ],
+ "square-dashed": [
+  "破線の四角"
+ ],
+ "squircle": [
+  "超楕円"
+ ],
+ "trapezoid": [
+  "台形"
+ ],
+ "triangle-right": [
+  "直角三角形"
+ ],
+ "cloud-lightning-rain": [
+  "雷雨"
+ ],
+ "cloud-rain-heavy": [
+  "大雨"
+ ],
+ "cloud-rain-wind": [
+  "暴風雨"
+ ],
+ "cloud-sleet": [
+  "みぞれ"
+ ],
+ "droplets": [
+  "湿度"
+ ],
+ "eclipse": [
+  "日食"
+ ],
+ "haze": [
+  "もや"
+ ],
+ "hurricane": [
+  "台風"
+ ],
+ "sun-dim": [
+  "低輝度"
+ ],
+ "sun-horizon": [
+  "地平線"
+ ],
+ "sun-medium": [
+  "中輝度"
+ ],
+ "sun-moon": [
+  "昼と夜"
+ ],
+ "thermometer-snowflake": [
+  "低温"
+ ],
+ "thermometer-sun": [
+  "高温"
+ ],
+ "wind-snow": [
+  "吹雪"
+ ],
+ "compass-3": [
+  "探索"
+ ],
+ "concierge-bell": [
+  "呼び鈴"
+ ],
+ "directions": [
+  "道案内"
+ ],
+ "flag-triangle-right": [
+  "右向きの三角旗"
+ ],
+ "locate-2": [
+  "円環の現在地"
+ ],
+ "locate-fixed": [
+  "測位済み"
+ ],
+ "locate": [
+  "現在地の照準"
+ ],
+ "location-arrow": [
+  "現在地"
+ ],
+ "pocket-compass": [
+  "懐中コンパス"
+ ],
+ "signpost-big": [
+  "分かれ道の標識"
+ ],
+ "suitcase-rolling": [
+  "キャリーケース"
+ ],
+ "tickets": [
+  "複数チケット"
+ ],
+ "waypoints": [
+  "経由地"
+ ],
+ "computer": [
+  "パソコン"
+ ],
+ "conference-camera": [
+  "会議用カメラ"
+ ],
+ "hard-drive-download": [
+  "ハードディスクへダウンロード"
+ ],
+ "hard-drive-upload": [
+  "ハードディスクからアップロード"
+ ],
+ "monitor-check": [
+  "モニター接続済み"
+ ],
+ "monitor-cloud": [
+  "クラウドデスクトップ"
+ ],
+ "monitor-pause": [
+  "キャスト一時停止"
+ ],
+ "monitor-play": [
+  "モニターで再生"
+ ],
+ "monitor-smartphone": [
+  "パソコンとスマホ"
+ ],
+ "monitor-stop": [
+  "キャスト停止"
+ ],
+ "monitor-x": [
+  "モニター切断"
+ ],
+ "mouse-wired": [
+  "有線マウス"
+ ],
+ "pc-case": [
+  "PCケース"
+ ],
+ "rotate-to-landscape": [
+  "横向きに回転"
+ ],
+ "rotate-to-portrait": [
+  "縦向きに回転"
+ ],
+ "server-nas": [
+  "ネットワークストレージ"
+ ],
+ "smartphone-charging": [
+  "スマホ充電"
+ ],
+ "smartphone-nfc": [
+  "スマホのNFC"
+ ],
+ "d-pad": [
+  "十字キー"
+ ],
+ "gamepad-directional": [
+  "方向ボタン"
+ ],
+ "dna-off": [
+  "DNAオフ"
+ ],
+ "flask-off": [
+  "フラスコオフ"
+ ],
+ "flask-round": [
+  "丸底フラスコ"
+ ],
+ "radiation": [
+  "放射線"
+ ],
+ "square-root": [
+  "平方根"
+ ],
+ "test-tube-diagonal": [
+  "斜めの試験管"
+ ],
+ "test-tubes": [
+  "複数試験管"
+ ],
+ "hospital-bed": [
+  "病院用ベッド"
+ ],
+ "mortar-pestle": [
+  "薬局"
+ ],
+ "pill-bottle": [
+  "処方薬ボトル"
+ ],
+ "sleep": [
+  "睡眠"
+ ],
+ "thermometer-medical": [
+  "体温計"
+ ],
+ "walker": [
+  "歩行器"
+ ],
+ "kettlebell": [
+  "ケトルベル"
+ ],
+ "mountain-snow": [
+  "雪山"
+ ],
+ "trees": [
+  "林"
+ ],
+ "utensils-crossed": [
+  "レストラン"
  ]
 }

@@ -5433,5 +5433,1784 @@
 "scada-screen": [
 "SCADA 화면",
 "공정 화면"
+],
+"a-arrow-down": [
+"글자 작게"
+],
+"a-arrow-up": [
+"글자 크게"
+],
+"arrow-down-a-z": [
+"오름차순 정렬"
+],
+"arrow-down-z-a": [
+"내림차순 정렬"
+],
+"baseline": [
+"글자 색"
+],
+"case-lower": [
+"소문자"
+],
+"case-sensitive": [
+"대소문자 구분"
+],
+"case-upper": [
+"대문자"
+],
+"heading-1": [
+"제목 1"
+],
+"heading-2": [
+"제목 2"
+],
+"heading-3": [
+"제목 3"
+],
+"heading-4": [
+"제목 4"
+],
+"heading-5": [
+"제목 5"
+],
+"heading-6": [
+"제목 6"
+],
+"letter-spacing": [
+"자간"
+],
+"letters": [
+"알파벳"
+],
+"ligature": [
+"합자"
+],
+"line-height": [
+"줄 높이"
+],
+"line-squiggle": [
+"물결선"
+],
+"line-style": [
+"선 스타일"
+],
+"list-check": [
+"완료된 목록"
+],
+"list-minus": [
+"목록에서 제거"
+],
+"list-plus": [
+"목록에 추가"
+],
+"list-todo": [
+"할 일 목록"
+],
+"list-tree": [
+"계층 목록"
+],
+"list-x": [
+"목록 비우기"
+],
+"message-square-quote": [
+"인용 답장"
+],
+"overline": [
+"윗줄"
+],
+"pencil-line": [
+"쓰기"
+],
+"pencil-scribble": [
+"낙서"
+],
+"pilcrow-left": [
+"오른쪽에서 왼쪽으로"
+],
+"pilcrow-right": [
+"왼쪽에서 오른쪽으로"
+],
+"remove-formatting": [
+"서식 지우기"
+],
+"section": [
+"절 기호"
+],
+"space": [
+"공백"
+],
+"square-pen": [
+"작성"
+],
+"stroke-width": [
+"선 굵기"
+],
+"table-of-contents": [
+"목차"
+],
+"text-cursor-input": [
+"텍스트 입력란"
+],
+"text-initial": [
+"드롭 캡"
+],
+"text-quote": [
+"인용 블록"
+],
+"text-search": [
+"텍스트 찾기"
+],
+"type-outline": [
+"윤곽선 글자"
+],
+"type-square": [
+"텍스트 상자"
+],
+"whole-word": [
+"단어 단위 일치"
+],
+"ad": [
+"광고"
+],
+"banknotes": [
+"지폐 뭉치"
+],
+"briefcase-business": [
+"비즈니스 가방"
+],
+"circle-yuan": [
+"원형 위안"
+],
+"credit-card-off": [
+"카드 사용 중지"
+],
+"credit-cards": [
+"카드 여러 장"
+],
+"currency-bitcoin": [
+"비트코인"
+],
+"currency-cent": [
+"센트"
+],
+"currency-franc": [
+"프랑"
+],
+"currency-lira": [
+"리라"
+],
+"currency-pound": [
+"파운드"
+],
+"currency-ruble": [
+"루블"
+],
+"currency-rupee": [
+"루피"
+],
+"currency-won": [
+"원화"
+],
+"gem-emerald": [
+"에메랄드"
+],
+"hang-tag": [
+"행택"
+],
+"percent": [
+"퍼센트"
+],
+"qr-code": [
+"QR 코드"
+],
+"wallet-cards": [
+"카드 지갑"
+],
+"airplay-audio": [
+"무선 오디오 전송"
+],
+"audio-waveform": [
+"음파"
+],
+"music-2": [
+"음표"
+],
+"volume-1": [
+"볼륨 낮음"
+],
+"volume-2": [
+"볼륨 중간"
+],
+"volume-minus": [
+"볼륨 줄이기"
+],
+"volume-plus": [
+"볼륨 높이기"
+],
+"volume-x": [
+"음소거"
+],
+"airplay": [
+"화면 미러링"
+],
+"camera-rotate": [
+"카메라 회전"
+],
+"closed-caption": [
+"CC 자막"
+],
+"film-play": [
+"영화 재생"
+],
+"hd": [
+"HD"
+],
+"image-upscale": [
+"이미지 확대"
+],
+"list-video": [
+"동영상 목록"
+],
+"live-photo": [
+"라이브 포토"
+],
+"panorama": [
+"파노라마"
+],
+"play-pause": [
+"재생/일시 정지"
+],
+"rectangle-horizontal-play": [
+"동영상 섬네일"
+],
+"repeat-1": [
+"한 곡 반복"
+],
+"screen-share-off": [
+"화면 공유 중지"
+],
+"screen-share": [
+"화면 공유"
+],
+"shutter": [
+"셔터"
+],
+"step-back": [
+"이전 프레임"
+],
+"step-forward": [
+"다음 프레임"
+],
+"switch-camera": [
+"카메라 전환"
+],
+"video-library": [
+"동영상 보관함"
+],
+"square-play": [
+"재생 상자"
+],
+"alarm-clock-off": [
+"알람 꺼짐"
+],
+"calendar-1": [
+"오늘"
+],
+"calendar-clock": [
+"일정 시간"
+],
+"calendar-heart": [
+"기념일"
+],
+"calendar-off": [
+"일정 없음"
+],
+"calendar-range": [
+"날짜 범위"
+],
+"calendar-search": [
+"일정 검색"
+],
+"calendars": [
+"달력 여러 개"
+],
+"clock-alert": [
+"시간 초과 알림"
+],
+"clock-arrow-down": [
+"시간 내림차순"
+],
+"clock-arrow-up": [
+"시간 오름차순"
+],
+"clock-dot": [
+"시계 알림"
+],
+"clock-fading": [
+"대기 중"
+],
+"timeline": [
+"타임라인"
+],
+"timer-off": [
+"타이머 꺼짐"
+],
+"timer-reset": [
+"타이머 초기화"
+],
+"align-center-horizontal": [
+"개체 세로 가운데 맞춤"
+],
+"align-center-vertical": [
+"개체 가로 가운데 맞춤"
+],
+"align-end-horizontal": [
+"개체 아래쪽 맞춤"
+],
+"align-end-vertical": [
+"개체 오른쪽 맞춤"
+],
+"align-horizontal-distribute-center": [
+"가로 균등 분배"
+],
+"align-horizontal-justify-center": [
+"가로 중앙 배치"
+],
+"align-horizontal-space-between": [
+"가로 양끝 배치"
+],
+"align-start-horizontal": [
+"개체 위쪽 맞춤"
+],
+"align-start-vertical": [
+"개체 왼쪽 맞춤"
+],
+"align-vertical-distribute-center": [
+"세로 균등 분배"
+],
+"align-vertical-justify-center": [
+"세로 중앙 배치"
+],
+"align-vertical-space-between": [
+"세로 양끝 배치"
+],
+"app-window-mac": [
+"데스크톱 창"
+],
+"app-windows": [
+"앱 창 여러 개"
+],
+"apps": [
+"앱"
+],
+"aspect-ratio": [
+"화면 비율"
+],
+"bring-to-front": [
+"맨 앞으로 가져오기"
+],
+"carousel-vertical": [
+"세로 캐러셀"
+],
+"carousel": [
+"캐러셀"
+],
+"columns-2": [
+"2열"
+],
+"form": [
+"양식"
+],
+"frame": [
+"프레임"
+],
+"fullscreen": [
+"전체 화면"
+],
+"gallery-horizontal-end": [
+"가로 갤러리 끝"
+],
+"gallery-horizontal": [
+"가로 갤러리"
+],
+"gallery-thumbnails": [
+"섬네일"
+],
+"gallery-vertical-end": [
+"세로 갤러리 끝"
+],
+"gallery-vertical": [
+"세로 갤러리"
+],
+"gap-horizontal": [
+"가로 간격"
+],
+"gap-vertical": [
+"세로 간격"
+],
+"grid-3x3": [
+"3x3 격자"
+],
+"grip-horizontal": [
+"가로 드래그 핸들"
+],
+"grip-vertical": [
+"세로 드래그 핸들"
+],
+"group": [
+"개체 그룹"
+],
+"layout-grid": [
+"격자 레이아웃"
+],
+"layout-header": [
+"헤더 레이아웃"
+],
+"layout-list": [
+"목록 레이아웃"
+],
+"layout-masonry": [
+"벽돌형 레이아웃"
+],
+"layout-panel-left": [
+"왼쪽 큰 패널 레이아웃"
+],
+"layout-panel-top": [
+"위쪽 큰 패널 레이아웃"
+],
+"layout-sidebar": [
+"사이드바 레이아웃"
+],
+"layout-template": [
+"레이아웃 템플릿"
+],
+"margin": [
+"바깥 여백"
+],
+"panel-bottom-close": [
+"하단 패널 접기"
+],
+"panel-bottom-open": [
+"하단 패널 펼치기"
+],
+"panel-left-close": [
+"왼쪽 사이드바 접기"
+],
+"panel-left-open": [
+"왼쪽 사이드바 펼치기"
+],
+"panel-right-close": [
+"오른쪽 사이드바 접기"
+],
+"panel-right-open": [
+"오른쪽 사이드바 펼치기"
+],
+"panel-right": [
+"오른쪽 사이드바"
+],
+"panel-top-close": [
+"상단 패널 접기"
+],
+"panel-top-open": [
+"상단 패널 펼치기"
+],
+"panels-left-bottom": [
+"왼쪽 및 하단 패널"
+],
+"panels-right-bottom": [
+"오른쪽 및 하단 패널"
+],
+"panels-top-left": [
+"상단 및 왼쪽 패널"
+],
+"ratio": [
+"비율"
+],
+"rectangle-ellipsis": [
+"인증 코드 입력란"
+],
+"send-to-back": [
+"맨 뒤로 보내기"
+],
+"separator-horizontal": [
+"가로 구분선"
+],
+"separator-vertical": [
+"세로 구분선"
+],
+"sheet": [
+"시트"
+],
+"square-split-horizontal": [
+"좌우 분할"
+],
+"square-split-vertical": [
+"상하 분할"
+],
+"squares-exclude": [
+"도형 교차 제외"
+],
+"squares-intersect": [
+"도형 교차"
+],
+"squares-subtract": [
+"도형 빼기"
+],
+"squares-unite": [
+"도형 합치기"
+],
+"stretch-horizontal": [
+"가로로 늘이기"
+],
+"stretch-vertical": [
+"세로로 늘이기"
+],
+"ungroup-shapes": [
+"도형 분리"
+],
+"ungroup": [
+"그룹 해제"
+],
+"ampersand": [
+"앰퍼샌드"
+],
+"asterisk": [
+"별표"
+],
+"backspace": [
+"백스페이스 키"
+],
+"badge-info": [
+"정보 배지"
+],
+"badge-minus": [
+"배지 제거"
+],
+"badge-plus": [
+"배지 추가"
+],
+"blend": [
+"혼합"
+],
+"bookmark-check": [
+"북마크됨"
+],
+"bookmark-minus": [
+"북마크 제거"
+],
+"bookmark-plus": [
+"북마크 추가"
+],
+"bookmark-x": [
+"북마크 삭제"
+],
+"check-check": [
+"이중 체크 표시"
+],
+"check": [
+"체크 표시"
+],
+"circle-dot-dashed": [
+"진행 중"
+],
+"circle-ellipsis": [
+"원형 더 보기"
+],
+"circle-slash": [
+"없음"
+],
+"contrast": [
+"대비"
+],
+"crosshair": [
+"조준선"
+],
+"cursor-arrow": [
+"화살표 커서"
+],
+"delete": [
+"Delete 키"
+],
+"diamond-alert": [
+"마름모 주의"
+],
+"diamond-minus": [
+"마름모 빼기"
+],
+"diamond-plus": [
+"마름모 추가"
+],
+"divide": [
+"나누기 기호"
+],
+"equal-not": [
+"같지 않음 기호"
+],
+"equal": [
+"등호"
+],
+"exclamation-mark": [
+"느낌표"
+],
+"eye-closed": [
+"감은 눈"
+],
+"funnel": [
+"깔때기"
+],
+"hand-tap": [
+"터치"
+],
+"lasso-select": [
+"올가미 선택"
+],
+"loader-circle": [
+"원형 로딩"
+],
+"loader-pinwheel": [
+"바람개비 로딩"
+],
+"minus": [
+"빼기 기호"
+],
+"mouse-pointer-ban": [
+"클릭 금지"
+],
+"octagon-alert": [
+"오류"
+],
+"octagon-minus": [
+"진입 금지"
+],
+"octagon-pause": [
+"일시 정지 표지"
+],
+"octagon-x": [
+"정지 표지"
+],
+"pencil-sparkles": [
+"AI 글쓰기"
+],
+"pin-off": [
+"고정 해제"
+],
+"pin-tilt": [
+"기울어진 핀"
+],
+"plus-small": [
+"작은 더하기 기호"
+],
+"plus": [
+"더하기 기호"
+],
+"question-mark": [
+"물음표"
+],
+"replace-all": [
+"모두 바꾸기"
+],
+"replace": [
+"바꾸기"
+],
+"scaling": [
+"크기 조절"
+],
+"search-ai": [
+"AI 검색"
+],
+"search-check": [
+"검색 완료"
+],
+"search-slash": [
+"검색 결과 없음"
+],
+"search-x": [
+"검색 지우기"
+],
+"settings-hexagon": [
+"육각형 설정"
+],
+"sliders-vertical": [
+"세로 슬라이더"
+],
+"sparkle-rays": [
+"빛나는 별"
+],
+"sparkle": [
+"반짝이는 별"
+],
+"square-dot": [
+"점 상자"
+],
+"square-minus": [
+"빼기 상자"
+],
+"square-slash": [
+"사선 상자"
+],
+"square-x": [
+"닫기 상자"
+],
+"star-tilt": [
+"기울어진 별"
+],
+"toggle-left": [
+"토글 꺼짐"
+],
+"x-small": [
+"작은 X 표시"
+],
+"x": [
+"X 표시"
+],
+"heart-circle": [
+"원형 하트"
+],
+"star-circle": [
+"원형 별"
+],
+"annoyed": [
+"불만스러운 얼굴"
+],
+"contact": [
+"연락처"
+],
+"hat-glasses": [
+"시크릿 모드"
+],
+"id-photo": [
+"증명사진"
+],
+"mars": [
+"남성"
+],
+"person-waving": [
+"손 흔드는 사람"
+],
+"user-square": [
+"사각 프로필 사진"
+],
+"venus": [
+"여성"
+],
+"id-card": [
+"신분증"
+],
+"arrow-big-down-dash": [
+"선이 있는 굵은 아래 화살표"
+],
+"arrow-big-down": [
+"굵은 아래 화살표"
+],
+"arrow-big-left": [
+"굵은 왼쪽 화살표"
+],
+"arrow-big-right": [
+"굵은 오른쪽 화살표"
+],
+"arrow-big-up-dash": [
+"선이 있는 굵은 위 화살표"
+],
+"arrow-big-up": [
+"굵은 위 화살표"
+],
+"arrow-down-from-line": [
+"위쪽 선에서 아래로"
+],
+"arrow-down-to-dot": [
+"점까지 아래로"
+],
+"arrow-down-to-line": [
+"맨 아래로 이동"
+],
+"arrow-left-from-line": [
+"오른쪽 선에서 왼쪽으로"
+],
+"arrow-left-to-line": [
+"맨 왼쪽으로 이동"
+],
+"arrow-right-from-line": [
+"왼쪽 선에서 오른쪽으로"
+],
+"arrow-right-to-line": [
+"맨 오른쪽으로 이동"
+],
+"arrow-up-from-dot": [
+"점에서 위로"
+],
+"arrow-up-from-line": [
+"아래쪽 선에서 위로"
+],
+"arrow-up-to-line": [
+"맨 위로 이동"
+],
+"arrows-from-axis-horizontal": [
+"가로로 벌리기"
+],
+"arrows-to-axis-horizontal": [
+"가로로 모으기"
+],
+"arrows-up-from-line": [
+"위로 게시"
+],
+"chevron-first": [
+"처음으로"
+],
+"chevron-last": [
+"마지막으로"
+],
+"chevrons-down-up": [
+"상하 안쪽 쐐기 화살표"
+],
+"chevrons-left-right": [
+"좌우 바깥쪽 쐐기 화살표"
+],
+"chevrons-right-left": [
+"좌우 안쪽 쐐기 화살표"
+],
+"chevrons-up-down": [
+"상하 바깥쪽 쐐기 화살표"
+],
+"corner-down-left": [
+"줄바꿈"
+],
+"corner-left-down": [
+"왼쪽으로 가다 아래로 꺾임"
+],
+"corner-left-up": [
+"왼쪽으로 가다 위로 꺾임"
+],
+"corner-right-down": [
+"오른쪽으로 가다 아래로 꺾임"
+],
+"corner-right-up": [
+"오른쪽으로 가다 위로 꺾임"
+],
+"corner-up-right": [
+"오른쪽 위 꺾임"
+],
+"external-link-circle": [
+"원형 외부 링크"
+],
+"fold-horizontal": [
+"좌우로 접기"
+],
+"fold-vertical": [
+"위아래로 접기"
+],
+"iteration-ccw": [
+"반시계 방향 반복"
+],
+"iteration-cw": [
+"시계 방향 반복"
+],
+"move-diagonal-2": [
+"역대각선 이동"
+],
+"move-diagonal": [
+"대각선 이동"
+],
+"move-horizontal": [
+"좌우 이동"
+],
+"move-vertical": [
+"상하 이동"
+],
+"redo-2": [
+"U자형 다시 실행"
+],
+"rotate-3d": [
+"3D 회전"
+],
+"undo-2": [
+"U자형 실행 취소"
+],
+"unfold-horizontal": [
+"좌우로 펼치기"
+],
+"unfold-vertical": [
+"위아래로 펼치기"
+],
+"upload": [
+"업로드"
+],
+"circle-arrow-down": [
+"원형 아래 화살표"
+],
+"circle-arrow-left": [
+"원형 왼쪽 화살표"
+],
+"circle-arrow-right": [
+"원형 오른쪽 화살표"
+],
+"circle-arrow-up": [
+"원형 위 화살표"
+],
+"circle-chevron-down": [
+"원형 아래 쐐기 화살표"
+],
+"circle-chevron-right": [
+"원형 오른쪽 쐐기 화살표"
+],
+"square-arrow-up-right": [
+"오른쪽 위 화살표 상자"
+],
+"axis-3d": [
+"3D 좌표축"
+],
+"bot-off": [
+"로봇 꺼짐"
+],
+"bot-visor": [
+"바이저 로봇"
+],
+"bug-off": [
+"디버깅 꺼짐"
+],
+"circuit-board": [
+"회로 기판"
+],
+"cube-2": [
+"층이 나뉜 큐브"
+],
+"diff": [
+"차이"
+],
+"git-branch-minus": [
+"브랜치 삭제"
+],
+"git-branch-plus": [
+"새 브랜치"
+],
+"git-commit-vertical": [
+"세로 커밋"
+],
+"git-compare-arrows": [
+"변경 사항 비교"
+],
+"git-conflict": [
+"Git 충돌"
+],
+"git-graph": [
+"커밋 그래프"
+],
+"git-merge-conflict": [
+"병합 충돌"
+],
+"git-pull-request-closed": [
+"닫힌 풀 리퀘스트"
+],
+"git-pull-request-create": [
+"새 풀 리퀘스트"
+],
+"git-pull-request-draft": [
+"풀 리퀘스트 초안"
+],
+"inspect": [
+"요소 검사"
+],
+"lambda": [
+"람다"
+],
+"logs": [
+"로그"
+],
+"parentheses": [
+"소괄호"
+],
+"scale-3d": [
+"3D 크기 조절"
+],
+"search-code": [
+"코드 검색"
+],
+"square-code": [
+"코드 상자"
+],
+"square-terminal": [
+"터미널 상자"
+],
+"webhook-off": [
+"웹훅 꺼짐"
+],
+"workflow-steps": [
+"워크플로 단계"
+],
+"badge-alert": [
+"인증 이상"
+],
+"badge-x": [
+"인증 실패"
+],
+"cctv-off": [
+"CCTV 꺼짐"
+],
+"key-skeleton": [
+"옛날 열쇠"
+],
+"key-square": [
+"열쇠 상자"
+],
+"lock-keyhole-open": [
+"열린 열쇠 구멍 자물쇠"
+],
+"lock-off": [
+"잠금 꺼짐"
+],
+"scan-eye": [
+"홍채 인식"
+],
+"scan-fingerprint": [
+"지문 스캔"
+],
+"scan-line": [
+"스캔 라인"
+],
+"scan-search": [
+"스캔 검색"
+],
+"scan-user": [
+"인물 스캔"
+],
+"shield-alert": [
+"보안 경고"
+],
+"shield-ban": [
+"보안 차단"
+],
+"shield-half": [
+"반쪽 방패"
+],
+"shield-heart": [
+"안심 보장"
+],
+"shield-keyhole": [
+"열쇠 구멍 방패"
+],
+"shield-lock": [
+"자물쇠 방패"
+],
+"shield-minus": [
+"보호 줄이기"
+],
+"shield-off": [
+"보호 꺼짐"
+],
+"shield-plus": [
+"보호 추가"
+],
+"shield-question-mark": [
+"보안 질문"
+],
+"shield-search": [
+"보안 검사"
+],
+"shield-x": [
+"보호 실패"
+],
+"two-factor": [
+"2단계 인증"
+],
+"battery-plus": [
+"배터리 추가"
+],
+"battery": [
+"배터리"
+],
+"bluetooth-connected": [
+"블루투스 연결됨"
+],
+"bluetooth-searching": [
+"블루투스 검색 중"
+],
+"signal-high": [
+"신호 강함"
+],
+"signal-low": [
+"신호 약함"
+],
+"signal-medium": [
+"신호 중간"
+],
+"signal-zero": [
+"신호 없음"
+],
+"usb-port": [
+"USB 포트"
+],
+"wifi-high": [
+"Wi-Fi 중간"
+],
+"wifi-low": [
+"Wi-Fi 약함"
+],
+"bed-single": [
+"싱글 침대"
+],
+"broom-sparkles": [
+"스마트 정리"
+],
+"brush-cleaning": [
+"청소 솔"
+],
+"chaise-longue": [
+"긴 안락의자"
+],
+"map-pin-house": [
+"집 주소"
+],
+"book-a": [
+"사전"
+],
+"book-open-text": [
+"글이 있는 펼친 책"
+],
+"book-spine": [
+"양장본"
+],
+"book-text": [
+"글이 있는 책"
+],
+"globe-stand": [
+"탁상용 지구본"
+],
+"bot-message-square": [
+"로봇 메시지"
+],
+"contact-round": [
+"연락처 카드"
+],
+"forward": [
+"전달"
+],
+"inbox-arrow-down": [
+"받은편지함으로 받기"
+],
+"inbox-arrow-up": [
+"편지함에서 보내기"
+],
+"mail-question-mark": [
+"메일 문의"
+],
+"megaphone-off": [
+"확성기 꺼짐"
+],
+"message-circle-heart": [
+"하트 말풍선"
+],
+"message-circle-off": [
+"채팅 꺼짐"
+],
+"message-circle-plus": [
+"새 채팅"
+],
+"message-circle-question": [
+"문의"
+],
+"message-circle-reply": [
+"채팅 답장"
+],
+"message-circle-x": [
+"채팅 종료"
+],
+"message-square-code": [
+"코드 메시지"
+],
+"message-square-diff": [
+"변경 메시지"
+],
+"message-square-heart": [
+"하트 메시지"
+],
+"message-square-off": [
+"메시지 꺼짐"
+],
+"message-square-plus": [
+"새 메시지"
+],
+"message-square-reply": [
+"메시지 답장"
+],
+"message-square-text": [
+"문자 메시지"
+],
+"message-square-warning": [
+"메시지 경고"
+],
+"message-square-x": [
+"메시지 삭제"
+],
+"phone-forwarded": [
+"착신 전환"
+],
+"phone-hang-up": [
+"통화 종료"
+],
+"phone-incoming": [
+"수신 전화"
+],
+"phone-log": [
+"통화 기록"
+],
+"phone-missed": [
+"부재중 전화"
+],
+"phone-off": [
+"전화 꺼짐"
+],
+"phone-outgoing": [
+"발신 전화"
+],
+"reply-all": [
+"전체 답장"
+],
+"send-horizontal": [
+"메시지 보내기"
+],
+"share-2": [
+"공유 2"
+],
+"brush": [
+"브러시"
+],
+"flashlight-off": [
+"손전등 꺼짐"
+],
+"lasso": [
+"올가미"
+],
+"pickaxe": [
+"곡괭이"
+],
+"rubber-stamp": [
+"고무도장"
+],
+"spline-pointer": [
+"곡선 도구"
+],
+"spline": [
+"곡선"
+],
+"swatch-book": [
+"색상 견본"
+],
+"triangle-ruler": [
+"삼각자"
+],
+"vector-polygon": [
+"벡터 다각형"
+],
+"vector-square": [
+"벡터 사각형"
+],
+"wand-sparkles": [
+"마법봉 효과"
+],
+"bus-front": [
+"버스 정면"
+],
+"car-battery": [
+"자동차 배터리"
+],
+"car-taxi-front": [
+"택시 정면"
+],
+"construction": [
+"공사 바리케이드"
+],
+"headlights": [
+"전조등"
+],
+"oil-can": [
+"엔진 오일"
+],
+"ship-wheel": [
+"조타륜"
+],
+"shipping-container": [
+"화물 컨테이너"
+],
+"steering-wheel-2": [
+"사각 허브 핸들"
+],
+"train-track": [
+"철로"
+],
+"truck-front": [
+"트럭 정면"
+],
+"van": [
+"밴"
+],
+"cake-slice": [
+"조각 케이크"
+],
+"glass-water": [
+"물컵"
+],
+"ice-cream-bowl": [
+"컵 아이스크림"
+],
+"salad": [
+"샐러드"
+],
+"calendar-fold": [
+"모서리 접힌 달력"
+],
+"clipboard-copy": [
+"클립보드에 복사"
+],
+"clipboard-list": [
+"클립보드 목록"
+],
+"clipboard-minus": [
+"기록 제거"
+],
+"clipboard-plus": [
+"기록 추가"
+],
+"clipboard-type": [
+"클립보드 텍스트"
+],
+"clipboard-x": [
+"미통과 클립보드"
+],
+"cloud-alert": [
+"클라우드 오류"
+],
+"cloud-backup": [
+"클라우드 백업"
+],
+"cloud-check": [
+"클라우드 동기화됨"
+],
+"cloud-cog": [
+"클라우드 설정"
+],
+"cloud-download": [
+"클라우드 다운로드"
+],
+"cloud-lock": [
+"클라우드 암호화"
+],
+"cloud-sync": [
+"클라우드 동기화"
+],
+"cloud-x": [
+"클라우드 동기화 실패"
+],
+"file-box": [
+"패키지 파일"
+],
+"file-database": [
+"데이터 파일"
+],
+"file-down": [
+"파일 다운로드"
+],
+"file-heart": [
+"즐겨찾는 파일"
+],
+"file-input": [
+"파일 가져오기"
+],
+"file-lock": [
+"암호화된 파일"
+],
+"file-music": [
+"음악 파일"
+],
+"file-output": [
+"파일 내보내기"
+],
+"file-pie-chart": [
+"분석 파일"
+],
+"file-scan": [
+"파일 스캔"
+],
+"file-search": [
+"파일 검색"
+],
+"file-sliders": [
+"파일 설정"
+],
+"file-stack": [
+"파일 더미"
+],
+"file-symlink": [
+"파일 바로가기"
+],
+"file-terminal": [
+"스크립트 파일"
+],
+"file-type": [
+"글꼴 파일"
+],
+"file-up": [
+"파일 업로드"
+],
+"file-user": [
+"개인 파일"
+],
+"file-warning": [
+"파일 오류"
+],
+"folder-archive": [
+"압축 폴더"
+],
+"folder-bookmark": [
+"즐겨찾기 폴더"
+],
+"folder-code": [
+"코드 폴더"
+],
+"folder-git": [
+"Git 폴더"
+],
+"folder-kanban": [
+"프로젝트 폴더"
+],
+"folder-network": [
+"네트워크 폴더"
+],
+"folder-user": [
+"개인 폴더"
+],
+"notebook-tabs": [
+"구분 탭 노트"
+],
+"notebook-text": [
+"글이 있는 노트"
+],
+"save-all": [
+"모두 저장"
+],
+"chart-average": [
+"평균선"
+],
+"chart-bar-decreasing": [
+"감소하는 가로 막대 차트"
+],
+"chart-bar-horizontal": [
+"가로 막대 차트"
+],
+"chart-bar-increasing": [
+"증가하는 가로 막대 차트"
+],
+"chart-bar-stacked": [
+"누적 가로 막대 차트"
+],
+"chart-bell-curve": [
+"정규 분포"
+],
+"chart-boxplot": [
+"상자 그림"
+],
+"chart-bubble": [
+"버블 차트"
+],
+"chart-column-decreasing": [
+"감소하는 세로 막대 차트"
+],
+"chart-column-increasing": [
+"증가하는 세로 막대 차트"
+],
+"chart-combined": [
+"혼합 차트"
+],
+"chart-histogram": [
+"히스토그램"
+],
+"chart-line-dots": [
+"점 꺾은선형 차트"
+],
+"chart-line-down": [
+"하락 추세"
+],
+"chart-line-up": [
+"상승 추세"
+],
+"chart-network": [
+"네트워크 차트"
+],
+"chart-pyramid": [
+"피라미드 차트"
+],
+"chart-quadrant": [
+"사분면 차트"
+],
+"chart-spline": [
+"곡선 차트"
+],
+"chart-step": [
+"계단형 차트"
+],
+"circle-gauge": [
+"원형 계기판"
+],
+"diagram-flow-horizontal": [
+"가로 순서도"
+],
+"diagram-flow-vertical": [
+"세로 순서도"
+],
+"diagram-sankey": [
+"산키 다이어그램"
+],
+"graph-hub": [
+"허브 다이어그램"
+],
+"square-activity": [
+"활동 상자"
+],
+"target-arrow": [
+"목표 달성"
+],
+"trending-up-down": [
+"등락"
+],
+"circle-dashed": [
+"점선 원"
+],
+"circle-off": [
+"사선 원"
+],
+"cone": [
+"원뿔"
+],
+"cross": [
+"십자"
+],
+"cuboid": [
+"직육면체"
+],
+"cylinder": [
+"원기둥"
+],
+"dot": [
+"점"
+],
+"oval": [
+"타원"
+],
+"parallelogram": [
+"평행사변형"
+],
+"rectangle-horizontal": [
+"가로 직사각형"
+],
+"rectangle-vertical": [
+"세로 직사각형"
+],
+"semicircle": [
+"반원"
+],
+"square-dashed": [
+"점선 사각형"
+],
+"squircle": [
+"스쿼클"
+],
+"trapezoid": [
+"사다리꼴"
+],
+"triangle-right": [
+"직각삼각형"
+],
+"cloud-lightning-rain": [
+"뇌우"
+],
+"cloud-rain-heavy": [
+"폭우"
+],
+"cloud-rain-wind": [
+"비바람"
+],
+"cloud-sleet": [
+"진눈깨비"
+],
+"droplets": [
+"습도"
+],
+"eclipse": [
+"일식"
+],
+"haze": [
+"연무"
+],
+"hurricane": [
+"태풍"
+],
+"sun-dim": [
+"낮은 밝기"
+],
+"sun-horizon": [
+"지평선"
+],
+"sun-medium": [
+"중간 밝기"
+],
+"sun-moon": [
+"낮과 밤"
+],
+"thermometer-snowflake": [
+"저온"
+],
+"thermometer-sun": [
+"고온"
+],
+"wind-snow": [
+"눈보라"
+],
+"compass-3": [
+"탐색"
+],
+"concierge-bell": [
+"프런트 벨"
+],
+"directions": [
+"길 안내"
+],
+"flag-triangle-right": [
+"오른쪽 삼각 깃발"
+],
+"locate-2": [
+"고리형 위치 찾기"
+],
+"locate-fixed": [
+"위치 확인됨"
+],
+"locate": [
+"위치 찾기"
+],
+"location-arrow": [
+"현재 위치"
+],
+"pocket-compass": [
+"휴대용 나침반"
+],
+"signpost-big": [
+"갈림길 이정표"
+],
+"suitcase-rolling": [
+"캐리어"
+],
+"tickets": [
+"티켓 여러 장"
+],
+"waypoints": [
+"경유지"
+],
+"computer": [
+"컴퓨터"
+],
+"conference-camera": [
+"회의용 카메라"
+],
+"hard-drive-download": [
+"하드 드라이브로 다운로드"
+],
+"hard-drive-upload": [
+"하드 드라이브에서 업로드"
+],
+"monitor-check": [
+"모니터 연결됨"
+],
+"monitor-cloud": [
+"클라우드 데스크톱"
+],
+"monitor-pause": [
+"화면 전송 일시 정지"
+],
+"monitor-play": [
+"모니터 재생"
+],
+"monitor-smartphone": [
+"컴퓨터와 스마트폰"
+],
+"monitor-stop": [
+"화면 전송 중지"
+],
+"monitor-x": [
+"모니터 연결 끊김"
+],
+"mouse-wired": [
+"유선 마우스"
+],
+"pc-case": [
+"컴퓨터 본체"
+],
+"rotate-to-landscape": [
+"가로 화면으로 회전"
+],
+"rotate-to-portrait": [
+"세로 화면으로 회전"
+],
+"server-nas": [
+"NAS 서버"
+],
+"smartphone-charging": [
+"스마트폰 충전"
+],
+"smartphone-nfc": [
+"스마트폰 NFC"
+],
+"d-pad": [
+"십자 키"
+],
+"gamepad-directional": [
+"게임패드 방향 버튼"
+],
+"dna-off": [
+"DNA 꺼짐"
+],
+"flask-off": [
+"플라스크 꺼짐"
+],
+"flask-round": [
+"둥근바닥 플라스크"
+],
+"radiation": [
+"방사능"
+],
+"square-root": [
+"제곱근"
+],
+"test-tube-diagonal": [
+"기울어진 시험관"
+],
+"test-tubes": [
+"시험관 여러 개"
+],
+"hospital-bed": [
+"병상"
+],
+"mortar-pestle": [
+"약국"
+],
+"pill-bottle": [
+"처방 약병"
+],
+"sleep": [
+"수면"
+],
+"thermometer-medical": [
+"체온계"
+],
+"walker": [
+"보행 보조기"
+],
+"kettlebell": [
+"케틀벨"
+],
+"mountain-snow": [
+"설산"
+],
+"trees": [
+"숲"
+],
+"utensils-crossed": [
+"식당"
 ]
 }

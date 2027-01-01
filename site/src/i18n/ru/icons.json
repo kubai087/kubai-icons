@@ -5856,5 +5856,1784 @@
 "scada-screen": [
 "Экран SCADA",
 "Мнемосхема"
+],
+"a-arrow-down": [
+"Уменьшить шрифт"
+],
+"a-arrow-up": [
+"Увеличить шрифт"
+],
+"arrow-down-a-z": [
+"Сортировка от A до Z"
+],
+"arrow-down-z-a": [
+"Сортировка от Z до A"
+],
+"baseline": [
+"Цвет текста"
+],
+"case-lower": [
+"Строчные буквы"
+],
+"case-sensitive": [
+"Учитывать регистр"
+],
+"case-upper": [
+"Прописные буквы"
+],
+"heading-1": [
+"Заголовок H1"
+],
+"heading-2": [
+"Заголовок H2"
+],
+"heading-3": [
+"Заголовок H3"
+],
+"heading-4": [
+"Заголовок H4"
+],
+"heading-5": [
+"Заголовок H5"
+],
+"heading-6": [
+"Заголовок H6"
+],
+"letter-spacing": [
+"Межбуквенный интервал"
+],
+"letters": [
+"Буквы"
+],
+"ligature": [
+"Лигатура"
+],
+"line-height": [
+"Межстрочный интервал"
+],
+"line-squiggle": [
+"Волнистая линия"
+],
+"line-style": [
+"Стиль линии"
+],
+"list-check": [
+"Список выполнен"
+],
+"list-minus": [
+"Убрать из списка"
+],
+"list-plus": [
+"Добавить в список"
+],
+"list-todo": [
+"Список дел"
+],
+"list-tree": [
+"Вложенный список"
+],
+"list-x": [
+"Очистить список"
+],
+"message-square-quote": [
+"Ответ с цитатой"
+],
+"overline": [
+"Надчёркнутый"
+],
+"pencil-line": [
+"Редактировать"
+],
+"pencil-scribble": [
+"Набросок"
+],
+"pilcrow-left": [
+"Справа налево"
+],
+"pilcrow-right": [
+"Слева направо"
+],
+"remove-formatting": [
+"Очистить формат"
+],
+"section": [
+"Знак параграфа"
+],
+"space": [
+"Пробел"
+],
+"square-pen": [
+"Написать"
+],
+"stroke-width": [
+"Толщина линии"
+],
+"table-of-contents": [
+"Оглавление"
+],
+"text-cursor-input": [
+"Поле ввода"
+],
+"text-initial": [
+"Буквица"
+],
+"text-quote": [
+"Блок цитаты"
+],
+"text-search": [
+"Поиск в тексте"
+],
+"type-outline": [
+"Контурный текст"
+],
+"type-square": [
+"Текстовое поле"
+],
+"whole-word": [
+"Слово целиком"
+],
+"ad": [
+"Реклама"
+],
+"banknotes": [
+"Банкноты"
+],
+"briefcase-business": [
+"Деловой портфель"
+],
+"circle-yuan": [
+"Юань в круге"
+],
+"credit-card-off": [
+"Карта отключена"
+],
+"credit-cards": [
+"Банковские карты"
+],
+"currency-bitcoin": [
+"Биткойн"
+],
+"currency-cent": [
+"Цент"
+],
+"currency-franc": [
+"Франк"
+],
+"currency-lira": [
+"Лира"
+],
+"currency-pound": [
+"Фунт стерлингов"
+],
+"currency-ruble": [
+"Рубль"
+],
+"currency-rupee": [
+"Рупия"
+],
+"currency-won": [
+"Вона"
+],
+"gem-emerald": [
+"Изумруд"
+],
+"hang-tag": [
+"Бирка"
+],
+"percent": [
+"Процент"
+],
+"qr-code": [
+"QR-код"
+],
+"wallet-cards": [
+"Картхолдер"
+],
+"airplay-audio": [
+"AirPlay-аудио"
+],
+"audio-waveform": [
+"Аудиосигнал"
+],
+"music-2": [
+"Нота"
+],
+"volume-1": [
+"Низкая громкость"
+],
+"volume-2": [
+"Средняя громкость"
+],
+"volume-minus": [
+"Убавить громкость"
+],
+"volume-plus": [
+"Прибавить громкость"
+],
+"volume-x": [
+"Без звука"
+],
+"airplay": [
+"AirPlay"
+],
+"camera-rotate": [
+"Повернуть камеру"
+],
+"closed-caption": [
+"Скрытые субтитры"
+],
+"film-play": [
+"Смотреть фильм"
+],
+"hd": [
+"HD"
+],
+"image-upscale": [
+"Увеличить изображение"
+],
+"list-video": [
+"Список видео"
+],
+"live-photo": [
+"Живое фото"
+],
+"panorama": [
+"Панорама"
+],
+"play-pause": [
+"Воспроизведение/пауза"
+],
+"rectangle-horizontal-play": [
+"Превью видео"
+],
+"repeat-1": [
+"Повтор трека"
+],
+"screen-share-off": [
+"Остановить показ экрана"
+],
+"screen-share": [
+"Показ экрана"
+],
+"shutter": [
+"Затвор"
+],
+"step-back": [
+"Предыдущий кадр"
+],
+"step-forward": [
+"Следующий кадр"
+],
+"switch-camera": [
+"Переключить камеру"
+],
+"video-library": [
+"Видеотека"
+],
+"square-play": [
+"Воспроизведение в квадрате"
+],
+"alarm-clock-off": [
+"Будильник выключен"
+],
+"calendar-1": [
+"Сегодня"
+],
+"calendar-clock": [
+"Время события"
+],
+"calendar-heart": [
+"Памятная дата"
+],
+"calendar-off": [
+"Нет событий"
+],
+"calendar-range": [
+"Диапазон дат"
+],
+"calendar-search": [
+"Поиск событий"
+],
+"calendars": [
+"Календари"
+],
+"clock-alert": [
+"Просрочено"
+],
+"clock-arrow-down": [
+"Сначала новые"
+],
+"clock-arrow-up": [
+"Сначала старые"
+],
+"clock-dot": [
+"Напоминание"
+],
+"clock-fading": [
+"Ожидание"
+],
+"timeline": [
+"Хронология"
+],
+"timer-off": [
+"Таймер выключен"
+],
+"timer-reset": [
+"Сбросить таймер"
+],
+"align-center-horizontal": [
+"Выровнять по середине"
+],
+"align-center-vertical": [
+"Выровнять по центру"
+],
+"align-end-horizontal": [
+"Выровнять по нижнему краю"
+],
+"align-end-vertical": [
+"Выровнять по правому краю"
+],
+"align-horizontal-distribute-center": [
+"Распределить по горизонтали"
+],
+"align-horizontal-justify-center": [
+"Центрировать по горизонтали"
+],
+"align-horizontal-space-between": [
+"Прижать к краям по горизонтали"
+],
+"align-start-horizontal": [
+"Выровнять по верхнему краю"
+],
+"align-start-vertical": [
+"Выровнять по левому краю"
+],
+"align-vertical-distribute-center": [
+"Распределить по вертикали"
+],
+"align-vertical-justify-center": [
+"Центрировать по вертикали"
+],
+"align-vertical-space-between": [
+"Прижать к краям по вертикали"
+],
+"app-window-mac": [
+"Окно рабочего стола"
+],
+"app-windows": [
+"Несколько окон"
+],
+"apps": [
+"Приложения"
+],
+"aspect-ratio": [
+"Соотношение сторон"
+],
+"bring-to-front": [
+"На передний план"
+],
+"carousel-vertical": [
+"Вертикальная карусель"
+],
+"carousel": [
+"Карусель"
+],
+"columns-2": [
+"Две колонки"
+],
+"form": [
+"Форма"
+],
+"frame": [
+"Фрейм"
+],
+"fullscreen": [
+"Полный экран"
+],
+"gallery-horizontal-end": [
+"Конец горизонтальной галереи"
+],
+"gallery-horizontal": [
+"Горизонтальная галерея"
+],
+"gallery-thumbnails": [
+"Миниатюры"
+],
+"gallery-vertical-end": [
+"Конец вертикальной галереи"
+],
+"gallery-vertical": [
+"Вертикальная галерея"
+],
+"gap-horizontal": [
+"Горизонтальный отступ"
+],
+"gap-vertical": [
+"Вертикальный отступ"
+],
+"grid-3x3": [
+"Сетка 3×3"
+],
+"grip-horizontal": [
+"Горизонтальная ручка перетаскивания"
+],
+"grip-vertical": [
+"Вертикальная ручка перетаскивания"
+],
+"group": [
+"Сгруппировать"
+],
+"layout-grid": [
+"Макет сеткой"
+],
+"layout-header": [
+"Макет с шапкой"
+],
+"layout-list": [
+"Макет списком"
+],
+"layout-masonry": [
+"Макет кладкой"
+],
+"layout-panel-left": [
+"Макет с крупным блоком слева"
+],
+"layout-panel-top": [
+"Макет с крупным блоком сверху"
+],
+"layout-sidebar": [
+"Макет с боковой панелью"
+],
+"layout-template": [
+"Шаблон макета"
+],
+"margin": [
+"Внешний отступ"
+],
+"panel-bottom-close": [
+"Свернуть нижнюю панель"
+],
+"panel-bottom-open": [
+"Развернуть нижнюю панель"
+],
+"panel-left-close": [
+"Свернуть левую панель"
+],
+"panel-left-open": [
+"Развернуть левую панель"
+],
+"panel-right-close": [
+"Свернуть правую панель"
+],
+"panel-right-open": [
+"Развернуть правую панель"
+],
+"panel-right": [
+"Правая панель"
+],
+"panel-top-close": [
+"Свернуть верхнюю панель"
+],
+"panel-top-open": [
+"Развернуть верхнюю панель"
+],
+"panels-left-bottom": [
+"Левая и нижняя панели"
+],
+"panels-right-bottom": [
+"Правая и нижняя панели"
+],
+"panels-top-left": [
+"Верхняя и левая панели"
+],
+"ratio": [
+"Пропорции"
+],
+"rectangle-ellipsis": [
+"Поле для кода"
+],
+"send-to-back": [
+"На задний план"
+],
+"separator-horizontal": [
+"Горизонтальный разделитель"
+],
+"separator-vertical": [
+"Вертикальный разделитель"
+],
+"sheet": [
+"Лист таблицы"
+],
+"square-split-horizontal": [
+"Левая и правая части"
+],
+"square-split-vertical": [
+"Верхняя и нижняя части"
+],
+"squares-exclude": [
+"Исключение фигур"
+],
+"squares-intersect": [
+"Пересечение фигур"
+],
+"squares-subtract": [
+"Вычитание фигур"
+],
+"squares-unite": [
+"Объединение фигур"
+],
+"stretch-horizontal": [
+"Растянуть по ширине"
+],
+"stretch-vertical": [
+"Растянуть по высоте"
+],
+"ungroup-shapes": [
+"Разделить фигуры"
+],
+"ungroup": [
+"Разгруппировать"
+],
+"ampersand": [
+"Амперсанд"
+],
+"asterisk": [
+"Звёздочка"
+],
+"backspace": [
+"Клавиша Backspace"
+],
+"badge-info": [
+"Значок с информацией"
+],
+"badge-minus": [
+"Убрать значок"
+],
+"badge-plus": [
+"Добавить значок"
+],
+"blend": [
+"Смешивание"
+],
+"bookmark-check": [
+"В закладках"
+],
+"bookmark-minus": [
+"Убрать закладку"
+],
+"bookmark-plus": [
+"Добавить закладку"
+],
+"bookmark-x": [
+"Удалить закладку"
+],
+"check-check": [
+"Двойная галочка"
+],
+"check": [
+"Галочка"
+],
+"circle-dot-dashed": [
+"В процессе"
+],
+"circle-ellipsis": [
+"Ещё в круге"
+],
+"circle-slash": [
+"Пусто"
+],
+"contrast": [
+"Контраст"
+],
+"crosshair": [
+"Прицел"
+],
+"cursor-arrow": [
+"Курсор-стрелка"
+],
+"delete": [
+"Клавиша Delete"
+],
+"diamond-alert": [
+"Внимание в ромбе"
+],
+"diamond-minus": [
+"Удалить в ромбе"
+],
+"diamond-plus": [
+"Добавить в ромбе"
+],
+"divide": [
+"Знак деления"
+],
+"equal-not": [
+"Не равно"
+],
+"equal": [
+"Равно"
+],
+"exclamation-mark": [
+"Восклицательный знак"
+],
+"eye-closed": [
+"Закрытый глаз"
+],
+"funnel": [
+"Воронка"
+],
+"hand-tap": [
+"Касание"
+],
+"lasso-select": [
+"Выделение лассо"
+],
+"loader-circle": [
+"Индикатор загрузки"
+],
+"loader-pinwheel": [
+"Загрузка-вертушка"
+],
+"minus": [
+"Минус"
+],
+"mouse-pointer-ban": [
+"Клик запрещён"
+],
+"octagon-alert": [
+"Ошибка"
+],
+"octagon-minus": [
+"Въезд запрещён"
+],
+"octagon-pause": [
+"Приостановлено"
+],
+"octagon-x": [
+"Остановлено"
+],
+"pencil-sparkles": [
+"Умное редактирование"
+],
+"pin-off": [
+"Открепить"
+],
+"pin-tilt": [
+"Наклонная булавка"
+],
+"plus-small": [
+"Маленький плюс"
+],
+"plus": [
+"Плюс"
+],
+"question-mark": [
+"Вопросительный знак"
+],
+"replace-all": [
+"Заменить всё"
+],
+"replace": [
+"Заменить"
+],
+"scaling": [
+"Масштабирование"
+],
+"search-ai": [
+"Умный поиск"
+],
+"search-check": [
+"Найдено"
+],
+"search-slash": [
+"Ничего не найдено"
+],
+"search-x": [
+"Очистить поиск"
+],
+"settings-hexagon": [
+"Настройки в шестиугольнике"
+],
+"sliders-vertical": [
+"Вертикальные ползунки"
+],
+"sparkle-rays": [
+"Сияние"
+],
+"sparkle": [
+"Искра"
+],
+"square-dot": [
+"Точка в квадрате"
+],
+"square-minus": [
+"Удалить в квадрате"
+],
+"square-slash": [
+"Пусто в квадрате"
+],
+"square-x": [
+"Закрыть в квадрате"
+],
+"star-tilt": [
+"Наклонная звезда"
+],
+"toggle-left": [
+"Переключатель выключен"
+],
+"x-small": [
+"Маленький крестик"
+],
+"x": [
+"Крестик"
+],
+"heart-circle": [
+"Сердце в круге"
+],
+"star-circle": [
+"Звезда в круге"
+],
+"annoyed": [
+"Недовольство"
+],
+"contact": [
+"Контакт"
+],
+"hat-glasses": [
+"Инкогнито"
+],
+"id-photo": [
+"Фото на документы"
+],
+"mars": [
+"Мужской пол"
+],
+"person-waving": [
+"Приветствие"
+],
+"user-square": [
+"Пользователь в квадрате"
+],
+"venus": [
+"Женский пол"
+],
+"id-card": [
+"Удостоверение личности"
+],
+"arrow-big-down-dash": [
+"Толстая стрелка вниз с чертой"
+],
+"arrow-big-down": [
+"Толстая стрелка вниз"
+],
+"arrow-big-left": [
+"Толстая стрелка влево"
+],
+"arrow-big-right": [
+"Толстая стрелка вправо"
+],
+"arrow-big-up-dash": [
+"Толстая стрелка вверх с чертой"
+],
+"arrow-big-up": [
+"Толстая стрелка вверх"
+],
+"arrow-down-from-line": [
+"Стрелка вниз от линии"
+],
+"arrow-down-to-dot": [
+"Стрелка вниз к точке"
+],
+"arrow-down-to-line": [
+"Стрелка вниз к линии"
+],
+"arrow-left-from-line": [
+"Стрелка влево от линии"
+],
+"arrow-left-to-line": [
+"Стрелка влево к линии"
+],
+"arrow-right-from-line": [
+"Стрелка вправо от линии"
+],
+"arrow-right-to-line": [
+"Стрелка вправо к линии"
+],
+"arrow-up-from-dot": [
+"Стрелка вверх от точки"
+],
+"arrow-up-from-line": [
+"Стрелка вверх от линии"
+],
+"arrow-up-to-line": [
+"Стрелка вверх к линии"
+],
+"arrows-from-axis-horizontal": [
+"Развести по горизонтали"
+],
+"arrows-to-axis-horizontal": [
+"Свести по горизонтали"
+],
+"arrows-up-from-line": [
+"Опубликовать"
+],
+"chevron-first": [
+"К началу"
+],
+"chevron-last": [
+"К концу"
+],
+"chevrons-down-up": [
+"Свернуть по вертикали"
+],
+"chevrons-left-right": [
+"Шевроны влево и вправо"
+],
+"chevrons-right-left": [
+"Свернуть по горизонтали"
+],
+"chevrons-up-down": [
+"Шевроны вверх и вниз"
+],
+"corner-down-left": [
+"Новая строка"
+],
+"corner-left-down": [
+"Поворот влево и вниз"
+],
+"corner-left-up": [
+"Поворот влево и вверх"
+],
+"corner-right-down": [
+"Поворот вправо и вниз"
+],
+"corner-right-up": [
+"Поворот вправо и вверх"
+],
+"corner-up-right": [
+"Поворот вверх и вправо"
+],
+"external-link-circle": [
+"Внешняя ссылка в круге"
+],
+"fold-horizontal": [
+"Сложить по горизонтали"
+],
+"fold-vertical": [
+"Сложить по вертикали"
+],
+"iteration-ccw": [
+"Итерация против часовой"
+],
+"iteration-cw": [
+"Итерация по часовой"
+],
+"move-diagonal-2": [
+"Перемещение по обратной диагонали"
+],
+"move-diagonal": [
+"Перемещение по диагонали"
+],
+"move-horizontal": [
+"Перемещение по горизонтали"
+],
+"move-vertical": [
+"Перемещение по вертикали"
+],
+"redo-2": [
+"Возврат действия"
+],
+"rotate-3d": [
+"3D-вращение"
+],
+"undo-2": [
+"Отмена действия"
+],
+"unfold-horizontal": [
+"Разложить по горизонтали"
+],
+"unfold-vertical": [
+"Разложить по вертикали"
+],
+"upload": [
+"Загрузить"
+],
+"circle-arrow-down": [
+"Стрелка вниз в круге"
+],
+"circle-arrow-left": [
+"Стрелка влево в круге"
+],
+"circle-arrow-right": [
+"Стрелка вправо в круге"
+],
+"circle-arrow-up": [
+"Стрелка вверх в круге"
+],
+"circle-chevron-down": [
+"Шеврон вниз в круге"
+],
+"circle-chevron-right": [
+"Шеврон вправо в круге"
+],
+"square-arrow-up-right": [
+"Кнопка-стрелка вверх-вправо"
+],
+"axis-3d": [
+"3D-оси"
+],
+"bot-off": [
+"Бот отключён"
+],
+"bot-visor": [
+"Бот с визором"
+],
+"bug-off": [
+"Отладка отключена"
+],
+"circuit-board": [
+"Печатная плата"
+],
+"cube-2": [
+"Многослойный куб"
+],
+"diff": [
+"Различия"
+],
+"git-branch-minus": [
+"Удалить ветку"
+],
+"git-branch-plus": [
+"Создать ветку"
+],
+"git-commit-vertical": [
+"Вертикальный коммит"
+],
+"git-compare-arrows": [
+"Сравнение изменений"
+],
+"git-conflict": [
+"Конфликт Git"
+],
+"git-graph": [
+"Граф коммитов"
+],
+"git-merge-conflict": [
+"Конфликт слияния"
+],
+"git-pull-request-closed": [
+"Закрытый пулл-реквест"
+],
+"git-pull-request-create": [
+"Новый пулл-реквест"
+],
+"git-pull-request-draft": [
+"Черновик пулл-реквеста"
+],
+"inspect": [
+"Инспектор элементов"
+],
+"lambda": [
+"Лямбда"
+],
+"logs": [
+"Логи"
+],
+"parentheses": [
+"Круглые скобки"
+],
+"scale-3d": [
+"3D-масштабирование"
+],
+"search-code": [
+"Поиск по коду"
+],
+"square-code": [
+"Код в квадрате"
+],
+"square-terminal": [
+"Терминал в квадрате"
+],
+"webhook-off": [
+"Вебхук отключён"
+],
+"workflow-steps": [
+"Этапы процесса"
+],
+"badge-alert": [
+"Проблема с подтверждением"
+],
+"badge-x": [
+"Подтверждение отклонено"
+],
+"cctv-off": [
+"Камера наблюдения отключена"
+],
+"key-skeleton": [
+"Старинный ключ"
+],
+"key-square": [
+"Ключ в квадрате"
+],
+"lock-keyhole-open": [
+"Открытый замок со скважиной"
+],
+"lock-off": [
+"Блокировка отключена"
+],
+"scan-eye": [
+"Сканирование радужки"
+],
+"scan-fingerprint": [
+"Сканирование отпечатка"
+],
+"scan-line": [
+"Сканирование"
+],
+"scan-search": [
+"Визуальный поиск"
+],
+"scan-user": [
+"Сканирование человека"
+],
+"shield-alert": [
+"Предупреждение безопасности"
+],
+"shield-ban": [
+"Заблокировано защитой"
+],
+"shield-half": [
+"Половина щита"
+],
+"shield-heart": [
+"Щит с сердцем"
+],
+"shield-keyhole": [
+"Щит со скважиной"
+],
+"shield-lock": [
+"Щит с замком"
+],
+"shield-minus": [
+"Ослабить защиту"
+],
+"shield-off": [
+"Защита отключена"
+],
+"shield-plus": [
+"Усилить защиту"
+],
+"shield-question-mark": [
+"Вопрос безопасности"
+],
+"shield-search": [
+"Проверка безопасности"
+],
+"shield-x": [
+"Сбой защиты"
+],
+"two-factor": [
+"Двухфакторная аутентификация"
+],
+"battery-plus": [
+"Добавить заряд"
+],
+"battery": [
+"Батарея"
+],
+"bluetooth-connected": [
+"Bluetooth подключён"
+],
+"bluetooth-searching": [
+"Поиск Bluetooth"
+],
+"signal-high": [
+"Сильный сигнал"
+],
+"signal-low": [
+"Слабый сигнал"
+],
+"signal-medium": [
+"Средний сигнал"
+],
+"signal-zero": [
+"Нет сигнала"
+],
+"usb-port": [
+"Порт USB"
+],
+"wifi-high": [
+"Средний сигнал Wi-Fi"
+],
+"wifi-low": [
+"Слабый сигнал Wi-Fi"
+],
+"bed-single": [
+"Односпальная кровать"
+],
+"broom-sparkles": [
+"Умная уборка"
+],
+"brush-cleaning": [
+"Щётка для уборки"
+],
+"chaise-longue": [
+"Кушетка"
+],
+"map-pin-house": [
+"Домашний адрес"
+],
+"book-a": [
+"Словарь"
+],
+"book-open-text": [
+"Открытая книга с текстом"
+],
+"book-spine": [
+"Книга в твёрдом переплёте"
+],
+"book-text": [
+"Книга с текстом"
+],
+"globe-stand": [
+"Глобус на подставке"
+],
+"bot-message-square": [
+"Сообщение бота"
+],
+"contact-round": [
+"Карточка контакта"
+],
+"forward": [
+"Переслать"
+],
+"inbox-arrow-down": [
+"Получить"
+],
+"inbox-arrow-up": [
+"Исходящие"
+],
+"mail-question-mark": [
+"Письмо с вопросом"
+],
+"megaphone-off": [
+"Объявления отключены"
+],
+"message-circle-heart": [
+"Тёплое сообщение"
+],
+"message-circle-off": [
+"Чат отключён"
+],
+"message-circle-plus": [
+"Начать чат"
+],
+"message-circle-question": [
+"Задать вопрос"
+],
+"message-circle-reply": [
+"Ответ на сообщение"
+],
+"message-circle-x": [
+"Завершить чат"
+],
+"message-square-code": [
+"Комментарий к коду"
+],
+"message-square-diff": [
+"Предложенное изменение"
+],
+"message-square-heart": [
+"Тёплый отзыв"
+],
+"message-square-off": [
+"Комментарии отключены"
+],
+"message-square-plus": [
+"Новый комментарий"
+],
+"message-square-reply": [
+"Ответ на комментарий"
+],
+"message-square-text": [
+"Текстовое сообщение"
+],
+"message-square-warning": [
+"Важное сообщение"
+],
+"message-square-x": [
+"Удалить комментарий"
+],
+"phone-forwarded": [
+"Переадресация вызова"
+],
+"phone-hang-up": [
+"Завершить вызов"
+],
+"phone-incoming": [
+"Входящий вызов"
+],
+"phone-log": [
+"Журнал вызовов"
+],
+"phone-missed": [
+"Пропущенный вызов"
+],
+"phone-off": [
+"Телефон отключён"
+],
+"phone-outgoing": [
+"Исходящий вызов"
+],
+"reply-all": [
+"Ответить всем"
+],
+"send-horizontal": [
+"Отправить сообщение"
+],
+"share-2": [
+"Поделиться 2"
+],
+"brush": [
+"Плоская кисть"
+],
+"flashlight-off": [
+"Фонарик выключен"
+],
+"lasso": [
+"Лассо"
+],
+"pickaxe": [
+"Кирка"
+],
+"rubber-stamp": [
+"Резиновый штамп"
+],
+"spline-pointer": [
+"Инструмент «кривая»"
+],
+"spline": [
+"Кривая"
+],
+"swatch-book": [
+"Веер цветов"
+],
+"triangle-ruler": [
+"Угольник"
+],
+"vector-polygon": [
+"Векторный многоугольник"
+],
+"vector-square": [
+"Векторный квадрат"
+],
+"wand-sparkles": [
+"Волшебная палочка с искрами"
+],
+"bus-front": [
+"Автобус спереди"
+],
+"car-battery": [
+"Автомобильный аккумулятор"
+],
+"car-taxi-front": [
+"Такси спереди"
+],
+"construction": [
+"Дорожное ограждение"
+],
+"headlights": [
+"Фары"
+],
+"oil-can": [
+"Моторное масло"
+],
+"ship-wheel": [
+"Штурвал"
+],
+"shipping-container": [
+"Грузовой контейнер"
+],
+"steering-wheel-2": [
+"Руль с квадратной ступицей"
+],
+"train-track": [
+"Рельсы"
+],
+"truck-front": [
+"Грузовик спереди"
+],
+"van": [
+"Фургон"
+],
+"cake-slice": [
+"Кусок торта"
+],
+"glass-water": [
+"Стакан воды"
+],
+"ice-cream-bowl": [
+"Креманка с мороженым"
+],
+"salad": [
+"Салат"
+],
+"calendar-fold": [
+"Календарь с загнутым углом"
+],
+"clipboard-copy": [
+"Копировать в буфер"
+],
+"clipboard-list": [
+"Чек-лист"
+],
+"clipboard-minus": [
+"Удалить запись"
+],
+"clipboard-plus": [
+"Добавить запись"
+],
+"clipboard-type": [
+"Текст из буфера"
+],
+"clipboard-x": [
+"Проверка не пройдена"
+],
+"cloud-alert": [
+"Проблема синхронизации"
+],
+"cloud-backup": [
+"Резервная копия в облаке"
+],
+"cloud-check": [
+"Сохранено в облаке"
+],
+"cloud-cog": [
+"Настройки облака"
+],
+"cloud-download": [
+"Скачать из облака"
+],
+"cloud-lock": [
+"Шифрование в облаке"
+],
+"cloud-sync": [
+"Облачная синхронизация"
+],
+"cloud-x": [
+"Ошибка синхронизации"
+],
+"file-box": [
+"Файл пакета"
+],
+"file-database": [
+"Файл данных"
+],
+"file-down": [
+"Скачать файл"
+],
+"file-heart": [
+"Избранный файл"
+],
+"file-input": [
+"Импорт файла"
+],
+"file-lock": [
+"Зашифрованный файл"
+],
+"file-music": [
+"Музыкальный файл"
+],
+"file-output": [
+"Экспорт файла"
+],
+"file-pie-chart": [
+"Аналитический отчёт"
+],
+"file-scan": [
+"Сканирование файла"
+],
+"file-search": [
+"Поиск файла"
+],
+"file-sliders": [
+"Настройки файла"
+],
+"file-stack": [
+"Стопка файлов"
+],
+"file-symlink": [
+"Ярлык файла"
+],
+"file-terminal": [
+"Файл скрипта"
+],
+"file-type": [
+"Файл шрифта"
+],
+"file-up": [
+"Загрузить файл"
+],
+"file-user": [
+"Резюме"
+],
+"file-warning": [
+"Ошибка файла"
+],
+"folder-archive": [
+"Архивная папка"
+],
+"folder-bookmark": [
+"Избранная папка"
+],
+"folder-code": [
+"Папка с кодом"
+],
+"folder-git": [
+"Папка репозитория"
+],
+"folder-kanban": [
+"Папка проекта"
+],
+"folder-network": [
+"Сетевая папка"
+],
+"folder-user": [
+"Личная папка"
+],
+"notebook-tabs": [
+"Блокнот с разделителями"
+],
+"notebook-text": [
+"Блокнот с текстом"
+],
+"save-all": [
+"Сохранить всё"
+],
+"chart-average": [
+"Линия среднего"
+],
+"chart-bar-decreasing": [
+"Убывающая линейчатая диаграмма"
+],
+"chart-bar-horizontal": [
+"Линейчатая диаграмма"
+],
+"chart-bar-increasing": [
+"Возрастающая линейчатая диаграмма"
+],
+"chart-bar-stacked": [
+"Линейчатая диаграмма с накоплением"
+],
+"chart-bell-curve": [
+"Нормальное распределение"
+],
+"chart-boxplot": [
+"Ящик с усами"
+],
+"chart-bubble": [
+"Пузырьковая диаграмма"
+],
+"chart-column-decreasing": [
+"Убывающая столбчатая диаграмма"
+],
+"chart-column-increasing": [
+"Возрастающая столбчатая диаграмма"
+],
+"chart-combined": [
+"Комбинированная диаграмма"
+],
+"chart-histogram": [
+"Гистограмма"
+],
+"chart-line-dots": [
+"График с точками"
+],
+"chart-line-down": [
+"Нисходящий тренд"
+],
+"chart-line-up": [
+"Восходящий тренд"
+],
+"chart-network": [
+"Сетевой граф"
+],
+"chart-pyramid": [
+"Пирамидальная диаграмма"
+],
+"chart-quadrant": [
+"Четыре квадранта"
+],
+"chart-spline": [
+"Сглаженный график"
+],
+"chart-step": [
+"Ступенчатый график"
+],
+"circle-gauge": [
+"Круглый индикатор"
+],
+"diagram-flow-horizontal": [
+"Горизонтальная блок-схема"
+],
+"diagram-flow-vertical": [
+"Вертикальная блок-схема"
+],
+"diagram-sankey": [
+"Диаграмма Санкей"
+],
+"graph-hub": [
+"Граф с центральным узлом"
+],
+"square-activity": [
+"Активность в квадрате"
+],
+"target-arrow": [
+"Цель достигнута"
+],
+"trending-up-down": [
+"Колебания"
+],
+"circle-dashed": [
+"Пунктирный круг"
+],
+"circle-off": [
+"Зачёркнутый круг"
+],
+"cone": [
+"Конус"
+],
+"cross": [
+"Крест"
+],
+"cuboid": [
+"Параллелепипед"
+],
+"cylinder": [
+"Цилиндр"
+],
+"dot": [
+"Точка"
+],
+"oval": [
+"Овал"
+],
+"parallelogram": [
+"Параллелограмм"
+],
+"rectangle-horizontal": [
+"Горизонтальный прямоугольник"
+],
+"rectangle-vertical": [
+"Вертикальный прямоугольник"
+],
+"semicircle": [
+"Полукруг"
+],
+"square-dashed": [
+"Пунктирный квадрат"
+],
+"squircle": [
+"Сквиркл"
+],
+"trapezoid": [
+"Трапеция"
+],
+"triangle-right": [
+"Прямоугольный треугольник"
+],
+"cloud-lightning-rain": [
+"Гроза с дождём"
+],
+"cloud-rain-heavy": [
+"Сильный дождь"
+],
+"cloud-rain-wind": [
+"Дождь с ветром"
+],
+"cloud-sleet": [
+"Дождь со снегом"
+],
+"droplets": [
+"Влажность"
+],
+"eclipse": [
+"Затмение"
+],
+"haze": [
+"Дымка"
+],
+"hurricane": [
+"Ураган"
+],
+"sun-dim": [
+"Низкая яркость"
+],
+"sun-horizon": [
+"Солнце на горизонте"
+],
+"sun-medium": [
+"Средняя яркость"
+],
+"sun-moon": [
+"День и ночь"
+],
+"thermometer-snowflake": [
+"Низкая температура"
+],
+"thermometer-sun": [
+"Высокая температура"
+],
+"wind-snow": [
+"Метель"
+],
+"compass-3": [
+"Обзор"
+],
+"concierge-bell": [
+"Звонок на ресепшен"
+],
+"directions": [
+"Как добраться"
+],
+"flag-triangle-right": [
+"Вымпел вправо"
+],
+"locate-2": [
+"Геолокация в кольце"
+],
+"locate-fixed": [
+"Местоположение найдено"
+],
+"locate": [
+"Моё местоположение"
+],
+"location-arrow": [
+"Текущее местоположение"
+],
+"pocket-compass": [
+"Карманный компас"
+],
+"signpost-big": [
+"Дорожный указатель"
+],
+"suitcase-rolling": [
+"Чемодан на колёсах"
+],
+"tickets": [
+"Билеты"
+],
+"waypoints": [
+"Точки маршрута"
+],
+"computer": [
+"Компьютер"
+],
+"conference-camera": [
+"Камера для конференций"
+],
+"hard-drive-download": [
+"Скачать на диск"
+],
+"hard-drive-upload": [
+"Загрузить с диска"
+],
+"monitor-check": [
+"Монитор подключён"
+],
+"monitor-cloud": [
+"Облачный рабочий стол"
+],
+"monitor-pause": [
+"Приостановить трансляцию"
+],
+"monitor-play": [
+"Воспроизведение на экране"
+],
+"monitor-smartphone": [
+"Компьютер и смартфон"
+],
+"monitor-stop": [
+"Остановить трансляцию"
+],
+"monitor-x": [
+"Монитор отключён"
+],
+"mouse-wired": [
+"Проводная мышь"
+],
+"pc-case": [
+"Системный блок"
+],
+"rotate-to-landscape": [
+"Повернуть горизонтально"
+],
+"rotate-to-portrait": [
+"Повернуть вертикально"
+],
+"server-nas": [
+"Сетевое хранилище"
+],
+"smartphone-charging": [
+"Зарядка смартфона"
+],
+"smartphone-nfc": [
+"Смартфон с NFC"
+],
+"d-pad": [
+"Крестовина"
+],
+"gamepad-directional": [
+"Кнопки направления"
+],
+"dna-off": [
+"ДНК отключена"
+],
+"flask-off": [
+"Эксперимент отключён"
+],
+"flask-round": [
+"Круглодонная колба"
+],
+"radiation": [
+"Радиация"
+],
+"square-root": [
+"Квадратный корень"
+],
+"test-tube-diagonal": [
+"Наклонная пробирка"
+],
+"test-tubes": [
+"Пробирки"
+],
+"hospital-bed": [
+"Больничная койка"
+],
+"mortar-pestle": [
+"Ступка и пестик"
+],
+"pill-bottle": [
+"Флакон с лекарством"
+],
+"sleep": [
+"Сон"
+],
+"thermometer-medical": [
+"Медицинский термометр"
+],
+"walker": [
+"Ходунки"
+],
+"kettlebell": [
+"Гиря"
+],
+"mountain-snow": [
+"Заснеженная гора"
+],
+"trees": [
+"Деревья"
+],
+"utensils-crossed": [
+"Ресторан"
 ]
 }

@@ -5886,5 +5886,1784 @@
 "scada-screen": [
 "SCADA-Bildschirm",
 "Prozessbild"
+],
+"a-arrow-down": [
+"Schrift verkleinern"
+],
+"a-arrow-up": [
+"Schrift vergrößern"
+],
+"arrow-down-a-z": [
+"Sortierung A–Z"
+],
+"arrow-down-z-a": [
+"Sortierung Z–A"
+],
+"baseline": [
+"Textfarbe"
+],
+"case-lower": [
+"Kleinbuchstaben"
+],
+"case-sensitive": [
+"Groß-/Kleinschreibung"
+],
+"case-upper": [
+"Großbuchstaben"
+],
+"heading-1": [
+"Überschrift 1"
+],
+"heading-2": [
+"Überschrift 2"
+],
+"heading-3": [
+"Überschrift 3"
+],
+"heading-4": [
+"Überschrift 4"
+],
+"heading-5": [
+"Überschrift 5"
+],
+"heading-6": [
+"Überschrift 6"
+],
+"letter-spacing": [
+"Zeichenabstand"
+],
+"letters": [
+"Buchstaben"
+],
+"ligature": [
+"Ligatur"
+],
+"line-height": [
+"Zeilenhöhe"
+],
+"line-squiggle": [
+"Wellenlinie"
+],
+"line-style": [
+"Linienart"
+],
+"list-check": [
+"Liste mit Haken"
+],
+"list-minus": [
+"Aus Liste entfernen"
+],
+"list-plus": [
+"Zur Liste hinzufügen"
+],
+"list-todo": [
+"To-do-Liste"
+],
+"list-tree": [
+"Gliederung"
+],
+"list-x": [
+"Liste leeren"
+],
+"message-square-quote": [
+"Zitierte Antwort"
+],
+"overline": [
+"Überstrichen"
+],
+"pencil-line": [
+"Schreiben"
+],
+"pencil-scribble": [
+"Kritzeln"
+],
+"pilcrow-left": [
+"Rechts nach links"
+],
+"pilcrow-right": [
+"Links nach rechts"
+],
+"remove-formatting": [
+"Formatierung löschen"
+],
+"section": [
+"Paragrafenzeichen"
+],
+"space": [
+"Leerzeichen"
+],
+"square-pen": [
+"Verfassen"
+],
+"stroke-width": [
+"Linienstärke"
+],
+"table-of-contents": [
+"Inhaltsverzeichnis"
+],
+"text-cursor-input": [
+"Eingabefeld"
+],
+"text-initial": [
+"Initiale"
+],
+"text-quote": [
+"Blockzitat"
+],
+"text-search": [
+"Text suchen"
+],
+"type-outline": [
+"Konturschrift"
+],
+"type-square": [
+"Textfeld"
+],
+"whole-word": [
+"Ganzes Wort"
+],
+"ad": [
+"Werbung"
+],
+"banknotes": [
+"Geldscheine"
+],
+"briefcase-business": [
+"Business-Aktentasche"
+],
+"circle-yuan": [
+"Yuan im Kreis"
+],
+"credit-card-off": [
+"Kreditkarte deaktiviert"
+],
+"credit-cards": [
+"Mehrere Kreditkarten"
+],
+"currency-bitcoin": [
+"Bitcoin"
+],
+"currency-cent": [
+"Cent"
+],
+"currency-franc": [
+"Franken"
+],
+"currency-lira": [
+"Lira"
+],
+"currency-pound": [
+"Pfund"
+],
+"currency-ruble": [
+"Rubel"
+],
+"currency-rupee": [
+"Rupie"
+],
+"currency-won": [
+"Won"
+],
+"gem-emerald": [
+"Smaragdschliff"
+],
+"hang-tag": [
+"Hängeetikett"
+],
+"percent": [
+"Prozent"
+],
+"qr-code": [
+"QR-Code"
+],
+"wallet-cards": [
+"Kartenetui"
+],
+"airplay-audio": [
+"AirPlay-Audio"
+],
+"audio-waveform": [
+"Schallwelle"
+],
+"music-2": [
+"Musiknote"
+],
+"volume-1": [
+"Lautstärke niedrig"
+],
+"volume-2": [
+"Lautstärke mittel"
+],
+"volume-minus": [
+"Leiser"
+],
+"volume-plus": [
+"Lauter"
+],
+"volume-x": [
+"Stumm"
+],
+"airplay": [
+"AirPlay"
+],
+"camera-rotate": [
+"Kamera drehen"
+],
+"closed-caption": [
+"Untertitel (CC)"
+],
+"film-play": [
+"Film abspielen"
+],
+"hd": [
+"HD"
+],
+"image-upscale": [
+"Bild hochskalieren"
+],
+"list-video": [
+"Videoliste"
+],
+"live-photo": [
+"Live Photo"
+],
+"panorama": [
+"Panorama"
+],
+"play-pause": [
+"Wiedergabe/Pause"
+],
+"rectangle-horizontal-play": [
+"Video-Vorschaubild"
+],
+"repeat-1": [
+"Titel wiederholen"
+],
+"screen-share-off": [
+"Bildschirmfreigabe beenden"
+],
+"screen-share": [
+"Bildschirm teilen"
+],
+"shutter": [
+"Kameraverschluss"
+],
+"step-back": [
+"Vorheriges Bild"
+],
+"step-forward": [
+"Nächstes Bild"
+],
+"switch-camera": [
+"Kamera wechseln"
+],
+"video-library": [
+"Videobibliothek"
+],
+"square-play": [
+"Wiedergabe im Quadrat"
+],
+"alarm-clock-off": [
+"Wecker aus"
+],
+"calendar-1": [
+"Heute"
+],
+"calendar-clock": [
+"Termin"
+],
+"calendar-heart": [
+"Jahrestag"
+],
+"calendar-off": [
+"Keine Termine"
+],
+"calendar-range": [
+"Datumsbereich"
+],
+"calendar-search": [
+"Termin suchen"
+],
+"calendars": [
+"Mehrere Kalender"
+],
+"clock-alert": [
+"Zeitüberschreitung"
+],
+"clock-arrow-down": [
+"Zeit absteigend"
+],
+"clock-arrow-up": [
+"Zeit aufsteigend"
+],
+"clock-dot": [
+"Uhr mit Punkt"
+],
+"clock-fading": [
+"Ausstehend"
+],
+"timeline": [
+"Zeitachse"
+],
+"timer-off": [
+"Timer aus"
+],
+"timer-reset": [
+"Timer zurücksetzen"
+],
+"align-center-horizontal": [
+"Objekte vertikal zentrieren"
+],
+"align-center-vertical": [
+"Objekte horizontal zentrieren"
+],
+"align-end-horizontal": [
+"Objekte unten ausrichten"
+],
+"align-end-vertical": [
+"Objekte rechts ausrichten"
+],
+"align-horizontal-distribute-center": [
+"Horizontal verteilen"
+],
+"align-horizontal-justify-center": [
+"Horizontal zentriert anordnen"
+],
+"align-horizontal-space-between": [
+"Horizontal an Ränder verteilen"
+],
+"align-start-horizontal": [
+"Objekte oben ausrichten"
+],
+"align-start-vertical": [
+"Objekte links ausrichten"
+],
+"align-vertical-distribute-center": [
+"Vertikal verteilen"
+],
+"align-vertical-justify-center": [
+"Vertikal zentriert anordnen"
+],
+"align-vertical-space-between": [
+"Vertikal an Ränder verteilen"
+],
+"app-window-mac": [
+"Desktop-Fenster"
+],
+"app-windows": [
+"Mehrere Fenster"
+],
+"apps": [
+"Apps"
+],
+"aspect-ratio": [
+"Seitenverhältnis"
+],
+"bring-to-front": [
+"In den Vordergrund"
+],
+"carousel-vertical": [
+"Vertikales Karussell"
+],
+"carousel": [
+"Karussell"
+],
+"columns-2": [
+"Zwei Spalten"
+],
+"form": [
+"Formular"
+],
+"frame": [
+"Rahmen"
+],
+"fullscreen": [
+"Vollbild"
+],
+"gallery-horizontal-end": [
+"Ende der horizontalen Galerie"
+],
+"gallery-horizontal": [
+"Horizontale Galerie"
+],
+"gallery-thumbnails": [
+"Miniaturansichten"
+],
+"gallery-vertical-end": [
+"Ende der vertikalen Galerie"
+],
+"gallery-vertical": [
+"Vertikale Galerie"
+],
+"gap-horizontal": [
+"Horizontaler Abstand"
+],
+"gap-vertical": [
+"Vertikaler Abstand"
+],
+"grid-3x3": [
+"3×3-Raster"
+],
+"grip-horizontal": [
+"Horizontaler Ziehgriff"
+],
+"grip-vertical": [
+"Vertikaler Ziehgriff"
+],
+"group": [
+"Gruppieren"
+],
+"layout-grid": [
+"Kachellayout"
+],
+"layout-header": [
+"Layout mit Kopfbereich"
+],
+"layout-list": [
+"Listenlayout"
+],
+"layout-masonry": [
+"Masonry-Layout"
+],
+"layout-panel-left": [
+"Layout mit großem Feld links"
+],
+"layout-panel-top": [
+"Layout mit großem Feld oben"
+],
+"layout-sidebar": [
+"Layout mit Seitenleiste"
+],
+"layout-template": [
+"Layoutvorlage"
+],
+"margin": [
+"Außenabstand"
+],
+"panel-bottom-close": [
+"Unteres Bedienfeld schließen"
+],
+"panel-bottom-open": [
+"Unteres Bedienfeld öffnen"
+],
+"panel-left-close": [
+"Linke Seitenleiste schließen"
+],
+"panel-left-open": [
+"Linke Seitenleiste öffnen"
+],
+"panel-right-close": [
+"Rechte Seitenleiste schließen"
+],
+"panel-right-open": [
+"Rechte Seitenleiste öffnen"
+],
+"panel-right": [
+"Rechte Seitenleiste"
+],
+"panel-top-close": [
+"Oberes Bedienfeld schließen"
+],
+"panel-top-open": [
+"Oberes Bedienfeld öffnen"
+],
+"panels-left-bottom": [
+"Bedienfelder links und unten"
+],
+"panels-right-bottom": [
+"Bedienfelder rechts und unten"
+],
+"panels-top-left": [
+"Bedienfelder oben und links"
+],
+"ratio": [
+"Hoch- und Querformat"
+],
+"rectangle-ellipsis": [
+"Codeeingabe"
+],
+"send-to-back": [
+"In den Hintergrund"
+],
+"separator-horizontal": [
+"Horizontale Trennlinie"
+],
+"separator-vertical": [
+"Vertikale Trennlinie"
+],
+"sheet": [
+"Tabellenblatt"
+],
+"square-split-horizontal": [
+"Nebeneinander geteilt"
+],
+"square-split-vertical": [
+"Übereinander geteilt"
+],
+"squares-exclude": [
+"Überlappung ausschließen"
+],
+"squares-intersect": [
+"Schnittmenge"
+],
+"squares-subtract": [
+"Form abziehen"
+],
+"squares-unite": [
+"Formen vereinen"
+],
+"stretch-horizontal": [
+"Horizontal strecken"
+],
+"stretch-vertical": [
+"Vertikal strecken"
+],
+"ungroup-shapes": [
+"Einzelne Formen"
+],
+"ungroup": [
+"Gruppierung aufheben"
+],
+"ampersand": [
+"Und-Zeichen"
+],
+"asterisk": [
+"Sternchen"
+],
+"backspace": [
+"Rücktaste"
+],
+"badge-info": [
+"Siegel mit Info"
+],
+"badge-minus": [
+"Siegel mit Minus"
+],
+"badge-plus": [
+"Siegel mit Plus"
+],
+"blend": [
+"Mischmodus"
+],
+"bookmark-check": [
+"Lesezeichen gesetzt"
+],
+"bookmark-minus": [
+"Lesezeichen mit Minus"
+],
+"bookmark-plus": [
+"Lesezeichen hinzufügen"
+],
+"bookmark-x": [
+"Lesezeichen löschen"
+],
+"check-check": [
+"Doppelter Haken"
+],
+"check": [
+"Häkchen"
+],
+"circle-dot-dashed": [
+"In Bearbeitung"
+],
+"circle-ellipsis": [
+"Mehr im Kreis"
+],
+"circle-slash": [
+"Schrägstrich im Kreis"
+],
+"contrast": [
+"Kontrast"
+],
+"crosshair": [
+"Fadenkreuz"
+],
+"cursor-arrow": [
+"Pfeilcursor"
+],
+"delete": [
+"Löschtaste"
+],
+"diamond-alert": [
+"Hinweis in der Raute"
+],
+"diamond-minus": [
+"Minus in der Raute"
+],
+"diamond-plus": [
+"Plus in der Raute"
+],
+"divide": [
+"Geteiltzeichen"
+],
+"equal-not": [
+"Ungleichheitszeichen"
+],
+"equal": [
+"Gleichheitszeichen"
+],
+"exclamation-mark": [
+"Ausrufezeichen"
+],
+"eye-closed": [
+"Geschlossenes Auge"
+],
+"funnel": [
+"Trichter"
+],
+"hand-tap": [
+"Tippen"
+],
+"lasso-select": [
+"Lasso-Auswahl"
+],
+"loader-circle": [
+"Ladekreis"
+],
+"loader-pinwheel": [
+"Windrad-Ladeanzeige"
+],
+"minus": [
+"Minus"
+],
+"mouse-pointer-ban": [
+"Klicken gesperrt"
+],
+"octagon-alert": [
+"Hinweis im Achteck"
+],
+"octagon-minus": [
+"Minus im Achteck"
+],
+"octagon-pause": [
+"Pause im Achteck"
+],
+"octagon-x": [
+"Kreuz im Achteck"
+],
+"pencil-sparkles": [
+"KI-Schreiben"
+],
+"pin-off": [
+"Pin lösen"
+],
+"pin-tilt": [
+"Schräge Reißzwecke"
+],
+"plus-small": [
+"Kleines Plus"
+],
+"plus": [
+"Plus"
+],
+"question-mark": [
+"Fragezeichen"
+],
+"replace-all": [
+"Alle ersetzen"
+],
+"replace": [
+"Ersetzen"
+],
+"scaling": [
+"Skalieren"
+],
+"search-ai": [
+"KI-Suche"
+],
+"search-check": [
+"Suche erfolgreich"
+],
+"search-slash": [
+"Keine Suchergebnisse"
+],
+"search-x": [
+"Suche löschen"
+],
+"settings-hexagon": [
+"Einstellungen im Sechseck"
+],
+"sliders-vertical": [
+"Vertikale Schieberegler"
+],
+"sparkle-rays": [
+"Funkelstern mit Strahlen"
+],
+"sparkle": [
+"Funkelstern"
+],
+"square-dot": [
+"Punkt im Quadrat"
+],
+"square-minus": [
+"Minus im Quadrat"
+],
+"square-slash": [
+"Schrägstrich im Quadrat"
+],
+"square-x": [
+"Kreuz im Quadrat"
+],
+"star-tilt": [
+"Schräger Stern"
+],
+"toggle-left": [
+"Schalter aus"
+],
+"x-small": [
+"Kleines X"
+],
+"x": [
+"X"
+],
+"heart-circle": [
+"Herz im Kreis"
+],
+"star-circle": [
+"Stern im Kreis"
+],
+"annoyed": [
+"Genervt"
+],
+"contact": [
+"Kontakt"
+],
+"hat-glasses": [
+"Inkognito"
+],
+"id-photo": [
+"Passfoto"
+],
+"mars": [
+"Männlich"
+],
+"person-waving": [
+"Winkende Person"
+],
+"user-square": [
+"Benutzer im Quadrat"
+],
+"venus": [
+"Weiblich"
+],
+"id-card": [
+"Personalausweis"
+],
+"arrow-big-down-dash": [
+"Dicker Pfeil unten mit Strich"
+],
+"arrow-big-down": [
+"Dicker Pfeil nach unten"
+],
+"arrow-big-left": [
+"Dicker Pfeil nach links"
+],
+"arrow-big-right": [
+"Dicker Pfeil nach rechts"
+],
+"arrow-big-up-dash": [
+"Dicker Pfeil oben mit Strich"
+],
+"arrow-big-up": [
+"Dicker Pfeil nach oben"
+],
+"arrow-down-from-line": [
+"Pfeil von Linie nach unten"
+],
+"arrow-down-to-dot": [
+"Pfeil nach unten zum Punkt"
+],
+"arrow-down-to-line": [
+"Pfeil nach unten zur Linie"
+],
+"arrow-left-from-line": [
+"Pfeil von Linie nach links"
+],
+"arrow-left-to-line": [
+"Pfeil nach links zur Linie"
+],
+"arrow-right-from-line": [
+"Pfeil von Linie nach rechts"
+],
+"arrow-right-to-line": [
+"Pfeil nach rechts zur Linie"
+],
+"arrow-up-from-dot": [
+"Pfeil vom Punkt nach oben"
+],
+"arrow-up-from-line": [
+"Pfeil von Linie nach oben"
+],
+"arrow-up-to-line": [
+"Pfeil nach oben zur Linie"
+],
+"arrows-from-axis-horizontal": [
+"Pfeile von der Achse weg"
+],
+"arrows-to-axis-horizontal": [
+"Pfeile zur Achse hin"
+],
+"arrows-up-from-line": [
+"Zwei Pfeile nach oben"
+],
+"chevron-first": [
+"Zum Anfang"
+],
+"chevron-last": [
+"Zum Ende"
+],
+"chevrons-down-up": [
+"Winkel vertikal nach innen"
+],
+"chevrons-left-right": [
+"Winkel horizontal nach außen"
+],
+"chevrons-right-left": [
+"Winkel horizontal nach innen"
+],
+"chevrons-up-down": [
+"Winkel vertikal nach außen"
+],
+"corner-down-left": [
+"Eingabetaste"
+],
+"corner-left-down": [
+"Abbiegepfeil links, dann unten"
+],
+"corner-left-up": [
+"Abbiegepfeil links, dann oben"
+],
+"corner-right-down": [
+"Abbiegepfeil rechts, dann unten"
+],
+"corner-right-up": [
+"Abbiegepfeil rechts, dann oben"
+],
+"corner-up-right": [
+"Abbiegepfeil oben, dann rechts"
+],
+"external-link-circle": [
+"Externer Link im Kreis"
+],
+"fold-horizontal": [
+"Horizontal einklappen"
+],
+"fold-vertical": [
+"Vertikal einklappen"
+],
+"iteration-ccw": [
+"Iteration gegen Uhrzeigersinn"
+],
+"iteration-cw": [
+"Iteration im Uhrzeigersinn"
+],
+"move-diagonal-2": [
+"Diagonal nach rechts unten"
+],
+"move-diagonal": [
+"Diagonal nach rechts oben"
+],
+"move-horizontal": [
+"Horizontal verschieben"
+],
+"move-vertical": [
+"Vertikal verschieben"
+],
+"redo-2": [
+"U-Pfeil nach rechts"
+],
+"rotate-3d": [
+"3D-Drehung"
+],
+"undo-2": [
+"U-Pfeil nach links"
+],
+"unfold-horizontal": [
+"Horizontal ausklappen"
+],
+"unfold-vertical": [
+"Vertikal ausklappen"
+],
+"upload": [
+"Upload"
+],
+"circle-arrow-down": [
+"Pfeil unten im Kreis"
+],
+"circle-arrow-left": [
+"Pfeil links im Kreis"
+],
+"circle-arrow-right": [
+"Pfeil rechts im Kreis"
+],
+"circle-arrow-up": [
+"Pfeil oben im Kreis"
+],
+"circle-chevron-down": [
+"Winkel unten im Kreis"
+],
+"circle-chevron-right": [
+"Winkel rechts im Kreis"
+],
+"square-arrow-up-right": [
+"Pfeil rechts oben im Quadrat"
+],
+"axis-3d": [
+"3D-Achsen"
+],
+"bot-off": [
+"Roboter aus"
+],
+"bot-visor": [
+"Roboter mit Visier"
+],
+"bug-off": [
+"Debugging aus"
+],
+"circuit-board": [
+"Leiterplatte"
+],
+"cube-2": [
+"Geschichteter Kubus"
+],
+"diff": [
+"Unterschiede"
+],
+"git-branch-minus": [
+"Git-Branch löschen"
+],
+"git-branch-plus": [
+"Neuer Git-Branch"
+],
+"git-commit-vertical": [
+"Git-Commit vertikal"
+],
+"git-compare-arrows": [
+"Git-Vergleich mit Pfeilen"
+],
+"git-conflict": [
+"Git-Konflikt"
+],
+"git-graph": [
+"Git-Graph"
+],
+"git-merge-conflict": [
+"Merge-Konflikt"
+],
+"git-pull-request-closed": [
+"Geschlossener Pull Request"
+],
+"git-pull-request-create": [
+"Neuer Pull Request"
+],
+"git-pull-request-draft": [
+"Pull-Request-Entwurf"
+],
+"inspect": [
+"Element untersuchen"
+],
+"lambda": [
+"Lambda"
+],
+"logs": [
+"Protokolle"
+],
+"parentheses": [
+"Runde Klammern"
+],
+"scale-3d": [
+"3D-Skalierung"
+],
+"search-code": [
+"Codesuche"
+],
+"square-code": [
+"Code im Quadrat"
+],
+"square-terminal": [
+"Terminal im Quadrat"
+],
+"webhook-off": [
+"Webhook aus"
+],
+"workflow-steps": [
+"Workflow-Schritte"
+],
+"badge-alert": [
+"Siegel mit Ausrufezeichen"
+],
+"badge-x": [
+"Siegel mit Kreuz"
+],
+"cctv-off": [
+"Überwachungskamera aus"
+],
+"key-skeleton": [
+"Alter Schlüssel"
+],
+"key-square": [
+"Schlüssel im Quadrat"
+],
+"lock-keyhole-open": [
+"Offenes Schloss mit Schlüsselloch"
+],
+"lock-off": [
+"Sperre aus"
+],
+"scan-eye": [
+"Iris-Scan"
+],
+"scan-fingerprint": [
+"Fingerabdruck scannen"
+],
+"scan-line": [
+"Scannen"
+],
+"scan-search": [
+"Visuelle Suche"
+],
+"scan-user": [
+"Person scannen"
+],
+"shield-alert": [
+"Sicherheitswarnung"
+],
+"shield-ban": [
+"Schild mit Verbot"
+],
+"shield-half": [
+"Halber Schild"
+],
+"shield-heart": [
+"Schild mit Herz"
+],
+"shield-keyhole": [
+"Schild mit Schlüsselloch"
+],
+"shield-lock": [
+"Schild mit Schloss"
+],
+"shield-minus": [
+"Schild mit Minus"
+],
+"shield-off": [
+"Schutz aus"
+],
+"shield-plus": [
+"Schild mit Plus"
+],
+"shield-question-mark": [
+"Schild mit Fragezeichen"
+],
+"shield-search": [
+"Sicherheitsscan"
+],
+"shield-x": [
+"Schild mit Kreuz"
+],
+"two-factor": [
+"Zwei-Faktor-Authentifizierung"
+],
+"battery-plus": [
+"Akku mit Plus"
+],
+"battery": [
+"Akku"
+],
+"bluetooth-connected": [
+"Bluetooth verbunden"
+],
+"bluetooth-searching": [
+"Bluetooth-Suche"
+],
+"signal-high": [
+"Signal stark"
+],
+"signal-low": [
+"Signal schwach"
+],
+"signal-medium": [
+"Signal mittel"
+],
+"signal-zero": [
+"Kein Signal"
+],
+"usb-port": [
+"USB-Anschluss"
+],
+"wifi-high": [
+"WLAN mittel"
+],
+"wifi-low": [
+"WLAN schwach"
+],
+"bed-single": [
+"Einzelbett"
+],
+"broom-sparkles": [
+"Automatisch aufräumen"
+],
+"brush-cleaning": [
+"Scheuerbürste"
+],
+"chaise-longue": [
+"Chaiselongue"
+],
+"map-pin-house": [
+"Privatadresse"
+],
+"book-a": [
+"Wörterbuch"
+],
+"book-open-text": [
+"Aufgeschlagenes Buch mit Text"
+],
+"book-spine": [
+"Gebundenes Buch"
+],
+"book-text": [
+"Buch mit Text"
+],
+"globe-stand": [
+"Tischglobus"
+],
+"bot-message-square": [
+"Chatbot"
+],
+"contact-round": [
+"Kontaktkarte"
+],
+"forward": [
+"Weiterleiten"
+],
+"inbox-arrow-down": [
+"Empfangen"
+],
+"inbox-arrow-up": [
+"Postausgang"
+],
+"mail-question-mark": [
+"E-Mail mit Fragezeichen"
+],
+"megaphone-off": [
+"Megafon aus"
+],
+"message-circle-heart": [
+"Runde Sprechblase mit Herz"
+],
+"message-circle-off": [
+"Chat deaktiviert"
+],
+"message-circle-plus": [
+"Neuer Chat"
+],
+"message-circle-question": [
+"Anfrage"
+],
+"message-circle-reply": [
+"Im Chat antworten"
+],
+"message-circle-x": [
+"Chat beenden"
+],
+"message-square-code": [
+"Codenachricht"
+],
+"message-square-diff": [
+"Änderungsvorschlag"
+],
+"message-square-heart": [
+"Sprechblase mit Herz"
+],
+"message-square-off": [
+"Nachrichten aus"
+],
+"message-square-plus": [
+"Neue Nachricht"
+],
+"message-square-reply": [
+"Auf Nachricht antworten"
+],
+"message-square-text": [
+"Textnachricht"
+],
+"message-square-warning": [
+"Wichtige Nachricht"
+],
+"message-square-x": [
+"Nachricht löschen"
+],
+"phone-forwarded": [
+"Rufumleitung"
+],
+"phone-hang-up": [
+"Auflegen"
+],
+"phone-incoming": [
+"Eingehender Anruf"
+],
+"phone-log": [
+"Anrufliste"
+],
+"phone-missed": [
+"Verpasster Anruf"
+],
+"phone-off": [
+"Telefon aus"
+],
+"phone-outgoing": [
+"Ausgehender Anruf"
+],
+"reply-all": [
+"Allen antworten"
+],
+"send-horizontal": [
+"Nachricht senden"
+],
+"share-2": [
+"Teilen 2"
+],
+"brush": [
+"Flachpinsel"
+],
+"flashlight-off": [
+"Taschenlampe aus"
+],
+"lasso": [
+"Lasso"
+],
+"pickaxe": [
+"Spitzhacke"
+],
+"rubber-stamp": [
+"Gummistempel"
+],
+"spline-pointer": [
+"Kurvenwerkzeug"
+],
+"spline": [
+"Kurve"
+],
+"swatch-book": [
+"Farbfächer"
+],
+"triangle-ruler": [
+"Geodreieck"
+],
+"vector-polygon": [
+"Vektorpolygon"
+],
+"vector-square": [
+"Vektorquadrat"
+],
+"wand-sparkles": [
+"Zauberstab mit Funkeln"
+],
+"bus-front": [
+"Bus von vorn"
+],
+"car-battery": [
+"Autobatterie"
+],
+"car-taxi-front": [
+"Taxi von vorn"
+],
+"construction": [
+"Baustellenabsperrung"
+],
+"headlights": [
+"Autoscheinwerfer"
+],
+"oil-can": [
+"Ölkanne"
+],
+"ship-wheel": [
+"Steuerrad"
+],
+"shipping-container": [
+"Frachtcontainer"
+],
+"steering-wheel-2": [
+"Lenkrad mit drei Speichen"
+],
+"train-track": [
+"Bahngleis"
+],
+"truck-front": [
+"Lastwagen von vorn"
+],
+"van": [
+"Lieferwagen"
+],
+"cake-slice": [
+"Kuchenstück"
+],
+"glass-water": [
+"Wasserglas"
+],
+"ice-cream-bowl": [
+"Eisbecher"
+],
+"salad": [
+"Salat"
+],
+"calendar-fold": [
+"Kalenderblatt"
+],
+"clipboard-copy": [
+"In Zwischenablage kopieren"
+],
+"clipboard-list": [
+"Klemmbrett mit Liste"
+],
+"clipboard-minus": [
+"Klemmbrett mit Minus"
+],
+"clipboard-plus": [
+"Klemmbrett mit Plus"
+],
+"clipboard-type": [
+"Klemmbrett mit Text"
+],
+"clipboard-x": [
+"Klemmbrett mit Kreuz"
+],
+"cloud-alert": [
+"Cloud-Fehler"
+],
+"cloud-backup": [
+"Cloud-Backup"
+],
+"cloud-check": [
+"Cloud synchronisiert"
+],
+"cloud-cog": [
+"Cloud-Einstellungen"
+],
+"cloud-download": [
+"Cloud-Download"
+],
+"cloud-lock": [
+"Cloud-Sicherheit"
+],
+"cloud-sync": [
+"Cloud-Synchronisierung"
+],
+"cloud-x": [
+"Cloud-Synchronisierung fehlgeschlagen"
+],
+"file-box": [
+"Paketdatei"
+],
+"file-database": [
+"Datenbankdatei"
+],
+"file-down": [
+"Datei herunterladen"
+],
+"file-heart": [
+"Lieblingsdatei"
+],
+"file-input": [
+"Datei importieren"
+],
+"file-lock": [
+"Verschlüsselte Datei"
+],
+"file-music": [
+"Musikdatei"
+],
+"file-output": [
+"Datei exportieren"
+],
+"file-pie-chart": [
+"Analysebericht"
+],
+"file-scan": [
+"Gescannte Datei"
+],
+"file-search": [
+"Datei suchen"
+],
+"file-sliders": [
+"Dateieinstellungen"
+],
+"file-stack": [
+"Dateistapel"
+],
+"file-symlink": [
+"Dateiverknüpfung"
+],
+"file-terminal": [
+"Skriptdatei"
+],
+"file-type": [
+"Schriftdatei"
+],
+"file-up": [
+"Datei hochladen"
+],
+"file-user": [
+"Lebenslauf"
+],
+"file-warning": [
+"Dateifehler"
+],
+"folder-archive": [
+"Archivordner"
+],
+"folder-bookmark": [
+"Ordner mit Lesezeichen"
+],
+"folder-code": [
+"Codeordner"
+],
+"folder-git": [
+"Git-Ordner"
+],
+"folder-kanban": [
+"Projektordner"
+],
+"folder-network": [
+"Netzwerkordner"
+],
+"folder-user": [
+"Benutzerordner"
+],
+"notebook-tabs": [
+"Notizbuch mit Register"
+],
+"notebook-text": [
+"Notizbuch mit Text"
+],
+"save-all": [
+"Alles speichern"
+],
+"chart-average": [
+"Durchschnittslinie"
+],
+"chart-bar-decreasing": [
+"Balkendiagramm abnehmend"
+],
+"chart-bar-horizontal": [
+"Horizontales Balkendiagramm"
+],
+"chart-bar-increasing": [
+"Balkendiagramm zunehmend"
+],
+"chart-bar-stacked": [
+"Gestapelte Balken"
+],
+"chart-bell-curve": [
+"Normalverteilung"
+],
+"chart-boxplot": [
+"Boxplot"
+],
+"chart-bubble": [
+"Blasendiagramm"
+],
+"chart-column-decreasing": [
+"Säulendiagramm abnehmend"
+],
+"chart-column-increasing": [
+"Säulendiagramm zunehmend"
+],
+"chart-combined": [
+"Kombidiagramm"
+],
+"chart-histogram": [
+"Histogramm"
+],
+"chart-line-dots": [
+"Liniendiagramm mit Punkten"
+],
+"chart-line-down": [
+"Liniendiagramm fallend"
+],
+"chart-line-up": [
+"Liniendiagramm steigend"
+],
+"chart-network": [
+"Netzwerkdiagramm"
+],
+"chart-pyramid": [
+"Pyramidendiagramm"
+],
+"chart-quadrant": [
+"Quadrantendiagramm"
+],
+"chart-spline": [
+"Kurvendiagramm"
+],
+"chart-step": [
+"Stufendiagramm"
+],
+"circle-gauge": [
+"Tachometer"
+],
+"diagram-flow-horizontal": [
+"Horizontales Flussdiagramm"
+],
+"diagram-flow-vertical": [
+"Vertikales Flussdiagramm"
+],
+"diagram-sankey": [
+"Sankey-Diagramm"
+],
+"graph-hub": [
+"Zentraler Knoten"
+],
+"square-activity": [
+"Aktivität im Quadrat"
+],
+"target-arrow": [
+"Zielscheibe mit Pfeil"
+],
+"trending-up-down": [
+"Schwankender Trend"
+],
+"circle-dashed": [
+"Gestrichelter Kreis"
+],
+"circle-off": [
+"Durchgestrichener Kreis"
+],
+"cone": [
+"Kegel"
+],
+"cross": [
+"Kreuzform"
+],
+"cuboid": [
+"Quader"
+],
+"cylinder": [
+"Zylinder"
+],
+"dot": [
+"Punkt"
+],
+"oval": [
+"Oval"
+],
+"parallelogram": [
+"Parallelogramm"
+],
+"rectangle-horizontal": [
+"Rechteck quer"
+],
+"rectangle-vertical": [
+"Rechteck hochkant"
+],
+"semicircle": [
+"Halbkreis"
+],
+"square-dashed": [
+"Gestricheltes Quadrat"
+],
+"squircle": [
+"Superellipse"
+],
+"trapezoid": [
+"Trapez"
+],
+"triangle-right": [
+"Rechtwinkliges Dreieck"
+],
+"cloud-lightning-rain": [
+"Gewitterregen"
+],
+"cloud-rain-heavy": [
+"Starkregen"
+],
+"cloud-rain-wind": [
+"Regen und Wind"
+],
+"cloud-sleet": [
+"Schneeregen"
+],
+"droplets": [
+"Luftfeuchtigkeit"
+],
+"eclipse": [
+"Sonnenfinsternis"
+],
+"haze": [
+"Dunst"
+],
+"hurricane": [
+"Hurrikan"
+],
+"sun-dim": [
+"Geringe Helligkeit"
+],
+"sun-horizon": [
+"Sonne am Horizont"
+],
+"sun-medium": [
+"Mittlere Helligkeit"
+],
+"sun-moon": [
+"Tag und Nacht"
+],
+"thermometer-snowflake": [
+"Kälte"
+],
+"thermometer-sun": [
+"Hitze"
+],
+"wind-snow": [
+"Schneesturm"
+],
+"compass-3": [
+"Erkunden"
+],
+"concierge-bell": [
+"Rezeptionsklingel"
+],
+"directions": [
+"Wegbeschreibung"
+],
+"flag-triangle-right": [
+"Wimpel nach rechts"
+],
+"locate-2": [
+"Ortung mit Ring"
+],
+"locate-fixed": [
+"Standort gefunden"
+],
+"locate": [
+"Ortung"
+],
+"location-arrow": [
+"Aktueller Standort"
+],
+"pocket-compass": [
+"Taschenkompass"
+],
+"signpost-big": [
+"Großer Wegweiser"
+],
+"suitcase-rolling": [
+"Rollkoffer"
+],
+"tickets": [
+"Eintrittskarten"
+],
+"waypoints": [
+"Wegpunkte"
+],
+"computer": [
+"Computer"
+],
+"conference-camera": [
+"Konferenzkamera"
+],
+"hard-drive-download": [
+"Auf Festplatte laden"
+],
+"hard-drive-upload": [
+"Von Festplatte hochladen"
+],
+"monitor-check": [
+"Monitor verbunden"
+],
+"monitor-cloud": [
+"Cloud-Desktop"
+],
+"monitor-pause": [
+"Bildschirmfreigabe pausieren"
+],
+"monitor-play": [
+"Monitor mit Wiedergabe"
+],
+"monitor-smartphone": [
+"Monitor und Smartphone"
+],
+"monitor-stop": [
+"Monitor mit Stopp"
+],
+"monitor-x": [
+"Monitor getrennt"
+],
+"mouse-wired": [
+"Kabelmaus"
+],
+"pc-case": [
+"PC-Gehäuse"
+],
+"rotate-to-landscape": [
+"Ins Querformat drehen"
+],
+"rotate-to-portrait": [
+"Ins Hochformat drehen"
+],
+"server-nas": [
+"NAS-Server"
+],
+"smartphone-charging": [
+"Smartphone wird geladen"
+],
+"smartphone-nfc": [
+"Smartphone mit NFC"
+],
+"d-pad": [
+"Steuerkreuz"
+],
+"gamepad-directional": [
+"Richtungstasten"
+],
+"dna-off": [
+"DNA aus"
+],
+"flask-off": [
+"Kolben aus"
+],
+"flask-round": [
+"Rundkolben"
+],
+"radiation": [
+"Radioaktivität"
+],
+"square-root": [
+"Quadratwurzel"
+],
+"test-tube-diagonal": [
+"Schräges Reagenzglas"
+],
+"test-tubes": [
+"Reagenzgläser"
+],
+"hospital-bed": [
+"Krankenhausbett"
+],
+"mortar-pestle": [
+"Mörser und Stößel"
+],
+"pill-bottle": [
+"Arzneiflasche"
+],
+"sleep": [
+"Schlaf"
+],
+"thermometer-medical": [
+"Fieberthermometer"
+],
+"walker": [
+"Gehhilfe"
+],
+"kettlebell": [
+"Kettlebell"
+],
+"mountain-snow": [
+"Schneeberg"
+],
+"trees": [
+"Wald"
+],
+"utensils-crossed": [
+"Gekreuztes Besteck"
 ]
 }
