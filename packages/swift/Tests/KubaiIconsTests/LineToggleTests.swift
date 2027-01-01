@@ -97,8 +97,8 @@ final class LineToggleTests: XCTestCase {
     }
 
     func testTheNewStatePlaysItsOwnMotion() throws {
-        let name = try XCTUnwrap(KubaiLineToggleName.allCases.first { try! look($0).film(from: false).own })
-        let look = try look(name), length = look.film(from: false).length
+        let name = try XCTUnwrap(KubaiLineToggleName.allCases.first { try! self.look($0).film(from: false).own })
+        let look = try self.look(name), length = look.film(from: false).length
         var p = TogglePlayback(on: false)
         p.turn(true, look, at: 0, reduceMotion: false)
         XCTAssertEqual(p.stage(look, at: length + 40), .state(true, hover: 40))
