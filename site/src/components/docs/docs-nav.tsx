@@ -9,13 +9,13 @@ import { CubeIcon, ShapesIcon } from "@/components/kit/ui-icons";
 import { BottomNav, useReadingProgress } from "@/components/kit/bottom-nav";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
-import { useLocalize, useTr } from "@/lib/use-locale";
+import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
 import { withLearnPages } from "@/learn/pages";
 import { DOCS, docLabel } from "@/lib/docs-list";
 
 /** The full docs nav, including framework guides, usage guides and comparisons. */
 export function useDocs() {
-  return withLearnPages(DOCS);
+  return withLearnPages(DOCS, useLocale());
 }
 
 /** Pages marked in the nav, by their English address, with the icon that follows their own title. */

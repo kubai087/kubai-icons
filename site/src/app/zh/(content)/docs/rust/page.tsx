@@ -1,4 +1,5 @@
 import { pageMeta } from "@/lib/seo";
+import Link from "next/link";
 import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 import { REPO, RUST_PACKAGE } from "@/lib/site";
 
@@ -42,6 +43,24 @@ let (svg, more) = player.frame(icon, now, &paint);`} />
         <li>不使用 <code>Player</code> 时，<code>svg_at</code> 可以绘制指定时刻的画面，时间从悬停开始算起，单位为毫秒。</li>
       </ul>
       <p>软件包不读取系统的“减弱动态效果”设置。该设置开启时，分层和双色图标请用 <code>jump</code> 代替 <code>hover</code>，线性图标保持静止。</p>
+      <h2 id="states">具有两种状态的图标</h2>
+      <p>部分线性图标可以变为另一个图标，例如心形由线性变为面性、麦克风添加斜线、播放变为暂停。</p>
+      <p>这类图标的名称以 <code>_toggle</code> 结尾。状态由应用保存，图标通过 <code>select</code> 显示该状态：</p>
+      <Code lang="rust" code={`use kubai_icons::line;
+
+let look = line::mic_toggle().look(line::Variant::Outline, 2.0);
+let paint = line::paint([0x53, 0x93, 0xFF]);
+let mut player = line::Player::default();
+
+// Show the state the icon starts in at once.
+player.select(look, listening, now);
+player.reset();
+
+// Call this whenever the state changes, then draw frames while more is true.
+player.select(look, listening, now);
+let (svg, more) = player.frame(look, now, &paint);`} />
+      <p>完成反馈类图标（例如 <code>line::copy_toggle()</code>）在开启时显示对勾，应在 <code>Icon::back</code> 返回的时长之后将状态恢复为关闭。</p>
+      <p>在<Link href="/zh/icons/?style=line&category=states">图标库</Link>中可以复制每个此类图标的代码。适用场景和按钮的命名方式见<Link href="/zh/docs/guides/using-icons/#states">图标使用指南</Link>。</p>
       <h2>选项</h2>
       <Code lang="rust" code={`use kubai_icons::layered::{self, Paint, Variant};
 
@@ -59,7 +78,7 @@ let svg = icon.svg(&paint);`} />
           <tr><td><code>badge</code></td><td>角标（例如加号或对勾）的颜色。分层和线性图标可以用 <code>tone</code> 取得与角标含义对应的颜色。</td></tr>
           <tr><td><code>Variant</code></td><td>分层图标：<code>Color</code>（默认）或 <code>Soft</code>。线性图标：<code>Outline</code>（默认）、<code>LineDuo</code>、<code>Fill</code> 或 <code>SolidTint</code>。</td></tr>
           <tr><td><code>look</code></td><td>线性图标：变体和线条粗细。任何大于 0 的粗细都与网页版的绘制结果相同。</td></tr>
-          <tr><td><code>select</code></td><td>分层图标：切换有开启状态的图标（例如书签）。</td></tr>
+          <tr><td><code>select</code></td><td>切换具有开启状态的图标，例如分层风格的书签和线性图标 <code>mic_toggle</code>。</td></tr>
           <tr><td><code>elements</code></td><td>不含 <code>&lt;svg&gt;</code> 元素的图形内容，可放进你自己的 SVG。</td></tr>
           <tr><td><code>ids</code></td><td>SVG 中 id 的前缀。多个图标放在同一个文档或网页中时，每个图标需要各自的前缀。</td></tr>
         </tbody>

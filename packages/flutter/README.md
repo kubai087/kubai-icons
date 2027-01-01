@@ -55,6 +55,31 @@ Icons only watch the pointer, so the buttons and lists around them get their tap
 
 The motion follows the system's setting to reduce motion.
 
+## Two states
+
+`KubaiLineToggles` has the line icons that turn into another: a heart that fills, a microphone that gets its slash, play that becomes pause. The button keeps the state, and `selected` shows it:
+
+```dart
+IconButton(
+  isSelected: on,
+  tooltip: 'Microphone',
+  onPressed: () => setState(() => on = !on),
+  icon: KubaiLineIcon(KubaiLineToggles.mic, selected: on),
+)
+```
+
+Without `selected` the icon keeps the state by itself and turns over when it is tapped, and `onSelectedChanged` reports it. Icons that report a finished action, such as `KubaiLineToggles.copy`, then go back after a moment:
+
+```dart
+KubaiMotionArea(
+  child: IconButton(
+    tooltip: 'Copy link',
+    onPressed: copyLink,
+    icon: const KubaiLineIcon(KubaiLineToggles.copy),
+  ),
+)
+```
+
 ## Properties
 
 All three widgets take these:
@@ -78,6 +103,7 @@ And each style has its own:
 | `KubaiLineIcon` | `strokeWidth` | Any width above 0 on a 24-unit grid. Defaults to 2 |
 | | `variant` | `KubaiLineVariant.outline`, `.lineDuo`, `.fill` or `.solidTint` |
 | | `background` | What the light tones of `lineDuo` and `solidTint` are mixed with |
+| | `selected`, `onSelectedChanged` | The state of an icon with two states, as above |
 
 The icons take the text colour of your theme unless you give them another. `kubaiBlue` and `kubaiIndigo` are the colours on the website. The shadow of a layered icon reaches a little outside its `size`.
 

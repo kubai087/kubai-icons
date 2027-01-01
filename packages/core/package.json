@@ -5,7 +5,8 @@
   "license": "MIT",
   "type": "module",
   "sideEffects": [
-    "./dist/element.js"
+    "./dist/element.js",
+    "*.css"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -24,8 +25,11 @@
     "./duotone/icons.json": "./dist/duotone/icons.json",
     "./line": { "types": "./dist/line/index.d.ts", "default": "./dist/line/index.js" },
     "./line/icons/*": { "types": "./dist/icon-module.d.ts", "default": "./dist/line/icons/*.js" },
+    "./line/toggles": { "types": "./dist/line/toggles/index.d.ts", "default": "./dist/line/toggles/index.js" },
+    "./line/toggles/*": { "types": "./dist/icon-module.d.ts", "default": "./dist/line/toggles/*.js" },
     "./line/dynamic": { "types": "./dist/line/dynamic.d.ts", "default": "./dist/line/dynamic.js" },
     "./line/icons.json": "./dist/line/icons.json",
+    "./rtl.css": "./dist/rtl.css",
     "./package.json": "./package.json"
   },
   "files": ["dist", "LICENSE", "THIRD-PARTY-NOTICES.txt", "README.md"],

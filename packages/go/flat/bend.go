@@ -13,6 +13,9 @@ var bendPath = regexp.MustCompile(`@\[([^\]]+)\]([^"]*)`)
 // Apply the same coordinate scaling as scalePath in line-motion.js. In
 // particular an arc reverses its sweep when exactly one axis flips.
 func bend(svg string, l layers) string {
+	if !strings.Contains(svg, "@[") {
+		return svg
+	}
 	return bendPath.ReplaceAllStringFunc(svg, func(slot string) string {
 		key, d, _ := strings.Cut(slot[2:], "]")
 		v := l[key]

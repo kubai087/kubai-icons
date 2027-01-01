@@ -69,6 +69,19 @@ A line motion plays once and returns to rest; looping ones (Wi-Fi bars, a turnin
 
 Parameters: `size`, `strokeWidth` (any width above 0, default 2), `variant` (`.outline`, `.lineDuo`, `.fill` or `.solidTint`), `color` (default `.primary`), `background` (what the light tone and fill of `.lineDuo` and `.solidTint` are mixed toward: white, or black in dark mode, unless given), `badge`, `label`.
 
+### Two states
+
+Some line icons turn into another: a heart that fills, a microphone that gets its slash, play that becomes pause. Their names end in `Toggle`. The button keeps the state, and `isOn` shows it:
+
+```swift
+Button { isListening.toggle() } label: {
+    KubaiLineIcon(.micToggle, isOn: isListening)
+}
+.accessibilityLabel("Microphone")
+```
+
+Without `isOn`, a tap on the icon itself turns it over. An icon that reports a finished action, such as `.copyToggle`, then goes back after a moment; inside a button, set `isOn` to true and back to false yourself. `KubaiLineToggleName` lists these icons.
+
 ## Every style
 
 Names are the icon names on the website in camel case (`alarm-clock` is `.alarmClock`), so a misspelt name fails to compile. `KubaiIconName(rawValue:)`, `KubaiDuotoneName(rawValue:)` and `KubaiLineName(rawValue:)` look one up by its web name, and `allCases` lists them all, each with its `category` and `tags`.

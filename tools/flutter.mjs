@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { layeredDrawings } from './flutter-layered.mjs';
+import { filmToggle } from './line-film.mjs';
 
 // Words Dart reserves, which cannot name a constant. (import, export, factory … can.)
 const RESERVED = new Set(['assert', 'await', 'break', 'case', 'catch', 'class', 'const', 'continue', 'default', 'do', 'else', 'enum',
@@ -51,10 +52,11 @@ function iconClass({ type, name, doc, dir, icons }) {
 /**
  * Writes the package's generated source.
  * layered: the composed layered icons, bases first; meta: their metadata; duo: the two-tone list
- * ({ def, tone, meta }); line: the line list ({ def, meta }); categories: { id, en }; version: the
+ * ({ def, tone, meta }); line: the line list ({ def, meta }); toggles: the line icons with two states
+ * (styles/line/states.mjs); categories: { id, en }; version: the
  * npm version.
  */
-export async function writeFlutter({ root, layered, meta, duo, line, categories, version }) {
+export async function writeFlutter({ root, layered, meta, duo, line, toggles, categories, version }) {
   const pkg = path.join(root, 'packages/flutter');
   const write = (file, text) => { const to = path.join(pkg, file); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.writeFileSync(to, text); };
 
@@ -94,6 +96,19 @@ ${iconClass({
     icons: line.map(({ def }) => ({ name: def.name, data: `_${dartName(def.name)}` }))
   })}
 ${blobs(line.map(({ def }) => [def.name, { ...(def.tone ? { tone: def.tone } : {}), fx: [].concat(def.fx || []), w: def.w }]))}
+`);
+  const defs = new Map(line.map(({ def }) => [def.name, def]));
+  write('lib/src/line/toggles.g.dart', `${HEADER(version)}part of 'line_data.dart';
+
+/// Every line icon with two states.
+///
+/// The names are those on [icons.kubai.design](https://icons.kubai.design/) in camel case.
+abstract final class KubaiLineToggles {
+${toggles.map(({ name, off, on }) => `  /// ![${off}](${CDN}/svg-line/${off}.svg)${on === off ? ', filled or turned' : ` ![${on}](${CDN}/svg-line/${on}.svg)`} while it is on
+  static const KubaiLineToggleData ${dartName(name)} = KubaiLineToggleData._(${str(`${name}-toggle`)}, _${dartName(`${name}-toggle`)}, KubaiLineIcons.${dartName(off)}, KubaiLineIcons.${dartName(on)});`).join('\n\n')}
+}
+
+${toggles.map((t) => { const { name, off, on, ...film } = filmToggle(t, (n) => defs.get(n)); return `const String _${dartName(`${name}-toggle`)} = '${pack(film)}';`; }).join('\n')}
 `);
 
   const entry = (cls, name, meta) => `  KubaiCatalogEntry(${cls}.${dartName(name)}, category: ${str(meta.category ?? '')},${meta.base ? ` base: ${str(meta.base)},` : ''} tags: [${(meta.tags ?? []).map(str).join(', ')}]),`;

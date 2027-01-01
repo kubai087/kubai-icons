@@ -1,8 +1,10 @@
 //! The line icons, a function each.
 
 mod effect;
+mod film;
 mod player;
 
+use std::borrow::Cow;
 use std::sync::LazyLock;
 
 use serde::Deserialize;
@@ -11,6 +13,7 @@ use crate::data::unpack;
 use crate::markup::{self, Markup, Paint};
 use crate::pose::Layers;
 use effect::Effect;
+use film::{Moment, Toggle};
 pub use player::Player;
 
 // Formatting would only wrap the data.
@@ -52,10 +55,12 @@ impl Variant {
     }
 }
 
-/// One icon: a scene for each variant at each stroke width it was drawn at.
+/// One icon: a scene for each variant at each stroke width it was drawn at, or
+/// two states that have such scenes, and the changes between them.
 #[derive(Debug, Clone)]
 pub struct Icon {
     scenes: Vec<Scene>,
+    toggle: Option<Box<Toggle>>,
 }
 
 impl Icon {
@@ -63,12 +68,32 @@ impl Icon {
         Icon::packed(data).expect("a generated icon")
     }
 
+    /// Reads an icon that changes from the icon `off` to the icon `on`.
+    fn unpack_toggle(data: &str, off: &'static Icon, on: &'static Icon) -> Icon {
+        let [off, on] = [off, on].map(|icon| Cow::Borrowed(icon.scenes.as_slice()));
+        Icon::changing(Toggle::packed(data, off, on).expect("a generated icon"))
+    }
+
+    fn changing(toggle: Toggle) -> Icon {
+        Icon {
+            scenes: Vec::new(),
+            toggle: Some(Box::new(toggle)),
+        }
+    }
+
     /// Reads an icon from the packed data the package of a web framework or a
-    /// UI toolkit carries for it. The functions of this module are the way to
-    /// an icon in Rust.
+    /// UI toolkit carries for it. That of an icon with two states is followed
+    /// by those of the icons it changes between, with spaces between them. The
+    /// functions of this module are the way to an icon in Rust.
     #[doc(hidden)]
     pub fn packed(data: &str) -> Result<Icon, String> {
-        Icon::from_json(&unpack(data)?)
+        let Some((films, states)) = data.split_once(' ') else {
+            return Icon::from_json(&unpack(data)?);
+        };
+        let (off, on) = states.split_once(' ').ok_or("a state is missing")?;
+        let (off, on) = (Icon::packed(off)?, Icon::packed(on)?);
+        let [off, on] = [off, on].map(|icon| Cow::Owned(icon.scenes));
+        Toggle::packed(films, off, on).map(Icon::changing)
     }
 
     /// Reads the list of scenes the generator wrote for an icon.
@@ -77,41 +102,68 @@ impl Icon {
         if scenes.is_empty() {
             return Err("an icon needs a scene".into());
         }
-        Ok(Icon { scenes })
+        Ok(Icon {
+            scenes,
+            toggle: None,
+        })
     }
 
     /// The colour that stands for what the icon's corner badge means, as green
     /// for a plus and red for a minus. `None` without such a badge. To use it,
     /// put it in [`Paint::badge`].
     pub fn tone(&self) -> Option<&str> {
-        self.scenes[0].tone.as_deref()
+        self.scenes.first()?.tone.as_deref()
+    }
+
+    /// Whether the icon has an on state, as a microphone that listens or is
+    /// muted has, which [`Player::select`] turns on.
+    pub fn toggles(&self) -> bool {
+        self.toggle.is_some()
+    }
+
+    /// How many milliseconds an icon that says something is done, such as a
+    /// copy, is meant to stay on for. `None` for any other.
+    pub fn back(&self) -> Option<f64> {
+        let back = self.toggle.as_ref()?.back();
+        (back > 0.0).then_some(back)
     }
 
     /// The icon in `variant` at stroke width `width`, drawn from whichever of
     /// its geometries is nearest: the first of two as near, as on the web.
-    /// A variant the icon has no scene for falls back to its first scene's.
+    /// A variant the icon has no scene for falls back to its first scene's. An
+    /// icon with two states looks as its off state does.
     pub fn look(&self, variant: Variant, width: f64) -> Look<'_> {
         let width = if width > 0.0 && width.is_finite() {
             (width * 1000.0).round() / 1000.0
         } else {
             REGULAR_WIDTH
         };
-        let variant = if self.scenes.iter().any(|scene| scene.variant == variant) {
-            variant
-        } else {
-            self.scenes[0].variant
-        };
-        let mut best: Option<&Scene> = None;
-        for scene in self.scenes.iter().filter(|scene| scene.variant == variant) {
-            if best.is_none_or(|b| (scene.geometry - width).abs() < (b.geometry - width).abs()) {
-                best = Some(scene);
-            }
+        if let Some(toggle) = &self.toggle {
+            return toggle.look(false, variant, width);
         }
         Look {
-            scene: best.unwrap_or(&self.scenes[0]),
+            scene: nearest(&self.scenes, variant, width),
             width,
+            toggle: None,
+            turn: 0.0,
         }
     }
+}
+
+/// The scene to draw in `variant` at stroke width `width`, of at least one.
+fn nearest(scenes: &[Scene], variant: Variant, width: f64) -> &Scene {
+    let variant = if scenes.iter().any(|scene| scene.variant == variant) {
+        variant
+    } else {
+        scenes[0].variant
+    };
+    let mut best: Option<&Scene> = None;
+    for scene in scenes.iter().filter(|scene| scene.variant == variant) {
+        if best.is_none_or(|b| (scene.geometry - width).abs() < (b.geometry - width).abs()) {
+            best = Some(scene);
+        }
+    }
+    best.unwrap_or(&scenes[0])
 }
 
 /// An [`Icon`] in one variant at one stroke width.
@@ -119,9 +171,26 @@ impl Icon {
 pub struct Look<'a> {
     scene: &'a Scene,
     width: f64,
+    /// The icon with two states this is one of, and the variant asked for.
+    toggle: Option<(&'a Toggle, Variant)>,
+    /// The angle it is turned by.
+    turn: f64,
 }
 
-impl Look<'_> {
+impl<'a> Look<'a> {
+    /// The on state, or the off state, of an icon that has them.
+    fn state(self, on: bool) -> Look<'a> {
+        match self.toggle {
+            Some((toggle, variant)) => toggle.look(on, variant, self.width),
+            None => self,
+        }
+    }
+
+    /// The change from the state `from` at a moment.
+    fn changing(self, moment: Moment, paint: &Paint) -> String {
+        markup::document(24, &film::draw(self, moment, paint))
+    }
+
     /// How long the motion takes, in milliseconds: one cycle, if it loops.
     pub fn span(&self) -> f64 {
         self.scene.span
@@ -157,7 +226,12 @@ impl Look<'_> {
     }
 
     fn draw(&self, layers: &Layers, paint: &Paint) -> String {
-        self.scene.markup.write(layers, paint, self.width)
+        let elements = self.scene.markup.write(layers, paint, self.width);
+        if self.turn == 0.0 {
+            return elements;
+        }
+        let turn = self.turn;
+        format!(r#"<g transform="rotate({turn} 12 12)">{elements}</g>"#)
     }
 }
 

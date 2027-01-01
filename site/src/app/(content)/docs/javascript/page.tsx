@@ -26,6 +26,25 @@ document.querySelector("#toolbar").append(
       </p>
       <h2>Styles</h2>
       <p>Import layered icons from <code>kubai-icons</code>, <Link href="/docs/guides/duotone/">two-tone icons</Link> from <code>kubai-icons/duotone</code>, and <Link href="/docs/guides/line/">line icons</Link> from <code>kubai-icons/line</code> (which also accept <code>strokeWidth</code> and the four line variants). Line icons in plain JavaScript projects can also be reshaped from round to sharp with the <Link href="/docs/guides/style-engine/">style engine</Link>.</p>
+      <h2 id="states">Icons with two states</h2>
+      <p>Some line icons turn into another one: a heart fills in, a microphone gets a slash, and Play becomes Pause.</p>
+      <p>Import them from <code>kubai-icons/line/toggles</code>. The icon changes when the button is pressed and reports it through <code>onActiveChange</code>:</p>
+      <Code lang="js" code={`import { createIcon } from "kubai-icons";
+import { MicToggle } from "kubai-icons/line/toggles";
+
+const button = document.querySelector("#mic");
+button.prepend(createIcon(MicToggle, {
+  active: true,
+  trigger: "parent",
+  onActiveChange: (on) => button.setAttribute("aria-pressed", String(on)),
+}));`} />
+      <p>To change the state from your own code, call <code>{"icon.kubai.state({ active: false })"}</code>. Do not call it in the click handler of the same button, or the two changes cancel out.</p>
+      <p>An icon that reports a finished action, such as <code>CopyToggle</code>, needs no state. It shows a check when the button is pressed and goes back after about 1.6 seconds:</p>
+      <Code lang="js" code={`import { createIcon } from "kubai-icons";
+import { CopyToggle } from "kubai-icons/line/toggles";
+
+document.querySelector("#copy").prepend(createIcon(CopyToggle, { trigger: "parent" }));`} />
+      <p>The <Link href="/icons/?style=line&category=states">icon browser</Link> has the code for every icon with two states. <Link href="/docs/guides/using-icons/#states">Using icons</Link> explains when to use them and how to name the button.</p>
       <h2>Replace placeholders</h2>
       <p>Add an element with <code>data-kubai</code> wherever you want an icon, then call <code>replaceIcons</code> to replace each element with its SVG. List every icon you use in the <code>icons</code> option. This example assumes a bundler:</p>
       <Code lang="html" code={`<i data-kubai="folder" data-size="32"></i>

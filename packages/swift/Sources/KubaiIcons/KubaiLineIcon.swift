@@ -7,6 +7,7 @@ import SwiftUI
 ///     KubaiLineIcon(.bell, trigger: unreadCount)            // plays once per change
 ///     KubaiLineIcon(.bell, strokeWidth: 1.5, variant: .lineDuo)
 ///     KubaiLineIcon(.bell, progress: 0.3)                   // a still, 30% into its motion
+///     KubaiLineIcon(.micToggle, isOn: listening)            // an icon with two states
 ///
 /// A motion plays once and returns to rest; looping ones (the Wi-Fi bars, a spinning globe)
 /// repeat while the pointer stays or `isActive` is true, and stop at the end of a cycle.
@@ -22,6 +23,8 @@ public struct KubaiLineIcon: View {
     }
 
     private let icon: LineIcon?
+    private let toggle: LineToggle?
+    private let isOn: Bool?
     private let mode: Mode
     private let size: CGFloat?
     private let strokeWidth: Double
@@ -64,9 +67,20 @@ public struct KubaiLineIcon: View {
                   color: color, background: background, badge: badge, label: label)
     }
 
-    private init(_ name: KubaiLineName, mode: Mode, size: CGFloat?, strokeWidth: Double, variant: KubaiLineVariant,
+    /// An icon with two states that turns from one into the other when `isOn` changes, and plays
+    /// the motion of the state it shows when the pointer arrives. Without `isOn` a tap turns it
+    /// over; an icon that reports something done (`.copyToggle`) then goes back by itself.
+    public init(_ name: KubaiLineToggleName, isOn: Bool? = nil, size: CGFloat? = 24, strokeWidth: Double = 2,
+                variant: KubaiLineVariant = .outline, color: Color = .primary, background: Color? = nil,
+                badge: KubaiBadgeColor = .primary, label: String? = nil) {
+        self.init(nil, toggle: LineToggles.toggle(name), isOn: isOn, mode: .hover, size: size, strokeWidth: strokeWidth, variant: variant,
+                  color: color, background: background, badge: badge, label: label)
+    }
+
+    private init(_ name: KubaiLineName?, toggle: LineToggle? = nil, isOn: Bool? = nil, mode: Mode, size: CGFloat?, strokeWidth: Double, variant: KubaiLineVariant,
                  color: Color, background: Color?, badge: KubaiBadgeColor, label: String?) {
-        icon = LineCatalog.icon(name.rawValue)
+        icon = name.flatMap { LineCatalog.icon($0.rawValue) }
+        self.toggle = toggle; self.isOn = isOn
         self.mode = mode; self.size = size
         // Any width above 0; anything else draws the regular one, as on the web.
         self.strokeWidth = strokeWidth.isFinite && strokeWidth > 0 ? round3(strokeWidth) : 2
@@ -92,6 +106,14 @@ public struct KubaiLineIcon: View {
     }
 
     public var body: some View {
+        if let toggle {
+            LineToggleView(toggle: toggle, isOn: isOn, size: size, strokeWidth: strokeWidth, variant: variant, color: color, background: background, badge: badgeColor, label: label)
+        } else {
+            single
+        }
+    }
+
+    @ViewBuilder private var single: some View {
         let scene = icon?.scene(stroke: strokeWidth, variant: variant)
         let motion = icon.flatMap { i in scene.map { LineMotion(i, scene: $0) } }
         let bg = background ?? (colorScheme == .dark ? .black : .white)

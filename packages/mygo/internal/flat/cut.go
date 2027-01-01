@@ -140,12 +140,8 @@ func (s *scene) clips(svg string, l layers, origin, width float64) (string, stri
 			}
 			// The cover is drawn under the cut's own transform: undo it, so
 			// the cover stays far larger than the icon however the cut moves.
-			var cover strings.Builder
-			for i, p := range []pt{{-99, -99}, {123, -99}, {123, 123}, {-99, 123}} {
-				cover.WriteString("ML"[min(i, 1):min(i, 1)+1] + inv.apply(p).str())
-			}
 			for _, d := range pieces {
-				fmt.Fprintf(&b, `<g clip-path="url(#kc%d)">`, clip([]string{fmt.Sprintf(`<path d="%sZ %s" clip-rule="evenodd" transform="%s"/>`, cover.String(), d, t)}))
+				fmt.Fprintf(&b, `<g clip-path="url(#kc%d)">`, clip([]string{fmt.Sprintf(`<path d="%sZ %s" clip-rule="evenodd" transform="%s"/>`, cover(inv), d, t)}))
 				count++
 			}
 		}
@@ -154,6 +150,15 @@ func (s *scene) clips(svg string, l layers, origin, width float64) (string, stri
 		return b.String()
 	})
 	return out, defs.String()
+}
+
+// cover outlines a square far larger than the icon, moved by m.
+func cover(m affine) string {
+	var b strings.Builder
+	for i, p := range []pt{{-99, -99}, {123, -99}, {123, 123}, {-99, 123}} {
+		b.WriteString("ML"[min(i, 1):min(i, 1)+1] + m.apply(p).str())
+	}
+	return b.String()
 }
 
 type fade struct {

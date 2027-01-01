@@ -26,6 +26,25 @@ document.querySelector("#toolbar").append(
       </p>
       <h2>风格与导入路径</h2>
       <p>从 <code>kubai-icons</code> 导入分层图标，从 <code>kubai-icons/duotone</code> 导入<Link href="/zh/docs/guides/duotone/">双色图标</Link>，从 <code>kubai-icons/line</code> 导入<Link href="/zh/docs/guides/line/">线性图标</Link>（额外支持 <code>strokeWidth</code> 与四种线性变体）。原生 JavaScript 项目中的线性图标同样可通过<Link href="/zh/docs/guides/style-engine/">风格引擎</Link>在圆润与锐利之间重绘。</p>
+      <h2 id="states">具有两种状态的图标</h2>
+      <p>部分线性图标可以变为另一个图标，例如心形由线性变为面性、麦克风添加斜线、播放变为暂停。</p>
+      <p>从 <code>kubai-icons/line/toggles</code> 导入这类图标。图标在按钮被点击后自行切换，并通过 <code>onActiveChange</code> 通知页面：</p>
+      <Code lang="js" code={`import { createIcon } from "kubai-icons";
+import { MicToggle } from "kubai-icons/line/toggles";
+
+const button = document.querySelector("#mic");
+button.prepend(createIcon(MicToggle, {
+  active: true,
+  trigger: "parent",
+  onActiveChange: (on) => button.setAttribute("aria-pressed", String(on)),
+}));`} />
+      <p>如需由程序更改状态，可调用 <code>{"icon.kubai.state({ active: false })"}</code>。不要在同一按钮的点击事件中调用，否则两次更改会相互抵消。</p>
+      <p>完成反馈类图标（例如 <code>CopyToggle</code>）无需保存状态。图标在按钮被点击后显示对勾，约 1.6 秒后自动恢复：</p>
+      <Code lang="js" code={`import { createIcon } from "kubai-icons";
+import { CopyToggle } from "kubai-icons/line/toggles";
+
+document.querySelector("#copy").prepend(createIcon(CopyToggle, { trigger: "parent" }));`} />
+      <p>在<Link href="/zh/icons/?style=line&category=states">图标库</Link>中可以复制每个此类图标的代码。适用场景和按钮的命名方式见<Link href="/zh/docs/guides/using-icons/#states">图标使用指南</Link>。</p>
       <h2>替换占位元素</h2>
       <p>在需要显示图标的位置添加带有 <code>data-kubai</code> 的元素，然后调用 <code>replaceIcons</code>，将每个元素替换为对应的 SVG。所有用到的图标都要列在 <code>icons</code> 选项中。本例假定项目使用打包工具：</p>
       <Code lang="html" code={`<i data-kubai="folder" data-size="32"></i>

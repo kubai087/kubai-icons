@@ -141,7 +141,7 @@ enum LineRenderer {
     }
 
     /// The length of a path, for dashes on a reshaped one.
-    private static func pathLength(_ p: Path) -> CGFloat {
+    static func pathLength(_ p: Path) -> CGFloat {
         var len: CGFloat = 0, cur = CGPoint.zero, start = CGPoint.zero
         p.forEach { e in
             switch e {

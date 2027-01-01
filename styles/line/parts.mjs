@@ -4,6 +4,7 @@
 // shape is drawn the same way wherever it appears. Coordinates follow GUIDE.md §1: the 24 grid,
 // outlines placed by their outer edge, centre lines on whole numbers at the regular stroke 2.
 export { geo, shell, line, solid } from './kit.mjs';
+import { solid } from './kit.mjs';
 import { bent, arc, drawn } from './smooth.mjs';
 
 export const n = (v) => +(+v).toFixed(3);
@@ -24,6 +25,14 @@ export function sprout(on, key, o, wait = 1) {
   const keys = [...swell(0.01, 1, wait), 0.01], end = keys.length - 1;
   return { t: 'keys', on, o, ghost: true, ms: keys.length * STEP, [key]: keys, a: keys.map((_, i) => (i > 0 && i < end ? 1 : 0)) };
 }
+
+// The open middle of a part that is a ring in real life and stays one in the fill (GUIDE.md §4.1.1):
+// a lens, a finger loop, the hole in a key's bow. `on` is the ring's layer, which the hole moves
+// with, so the icon's motion names both. r is the radius of the opening.
+export const opening = (g, cx, cy, r, on, role) => solid(g.circ(cx, cy, n(r)), { n: `${on}-open`, role, on, only: 'fill' });
+// The opening of a ring of outer radius R: its rim is `rim` strokes wide, a little heavier than the
+// outline's so the icon holds its weight beside filled ones.
+export const rimmed = (g, cx, cy, R, on, role, rim = 1.5) => opening(g, cx, cy, R - rim * g.s, on, role);
 
 // A circular fillet of radius R at corner Q of the path A → Q → B (centre line): the points where
 // it leaves the edge from A and joins the edge to B, and the SVG arc between them. The arc is

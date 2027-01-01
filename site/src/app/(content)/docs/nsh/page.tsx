@@ -55,6 +55,21 @@ fn Icons() -> impl IntoElement {
   <LineIcon icon={TrashIcon} hover={hovered()} />
   <Text>Delete</Text>
 </View>`} />
+      <h2 id="states">Icons with two states</h2>
+      <p>Some line icons turn into another one: a heart fills in, a microphone gets a slash, and Play becomes Pause.</p>
+      <p>Their names end in <code>Toggle</code>. Your app keeps the state, and the icon shows it through <code>active</code>:</p>
+      <Code lang="tsx" code={`import { LineIcon, MicToggle } from "kubai-icons-nsh/line";
+
+const listening = signal(true);
+
+<View onPress={() => listening.set(!listening())}>
+  <LineIcon icon={MicToggle} active={listening()} label="Microphone" />
+</View>`} />
+      <Code lang="rust" code={`use kubai_icons_nsh::{line, line_icon};
+
+line_icon().icon(line::mic_toggle()).active(listening).label("Microphone")`} />
+      <p>An icon that reports a finished action, such as <code>CopyToggle</code>, shows a check while it is on. Turn it off again after about 1.6 seconds.</p>
+      <p>The <Link href="/icons/?style=line&category=states">icon browser</Link> has the code for every icon with two states. <Link href="/docs/guides/using-icons/#states">Using icons</Link> explains when to use them and how to name the button.</p>
       <h2>Props</h2>
       <table>
         <thead><tr><th>Property</th><th>Description</th></tr></thead>
@@ -69,7 +84,7 @@ fn Icons() -> impl IntoElement {
           <tr><td><code>fillColor</code></td><td>Line: the filled areas of the solid-tint variant.</td></tr>
           <tr><td><code>badgeColor</code></td><td>The color of a corner badge, such as a plus or a check.</td></tr>
           <tr><td><code>semanticBadge</code></td><td>Colors each badge by its meaning instead: green for add, red for remove.</td></tr>
-          <tr><td><code>active</code></td><td>Layered: turns an icon with an on state, such as a bookmark, on or off.</td></tr>
+          <tr><td><code>active</code></td><td>Turns an icon with an on state on or off, such as the line icon <code>MicToggle</code> or a layered bookmark.</td></tr>
         </tbody>
       </table>
       <p>In Rust, the props are written in snake case, such as <code>stroke_width</code>, and the variants are <code>LineVariant</code> and <code>LayeredVariant</code>.</p>

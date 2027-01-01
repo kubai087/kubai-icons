@@ -37,6 +37,31 @@ import { Folder, BellOff } from "kubai-icons-vue";
 </button>`} />
       <div className="my-5 space-y-5">
           <p>不想标记按钮时，可以设置 <code>trigger=&quot;auto&quot;</code>：图标会从外层最近的按钮、链接、tab、菜单项、开关或列表选项触发。哪些图标会保持静止，见<Link href="/zh/docs/guides/button-hover/#auto">由按钮触发动效</Link>。</p>
+          <h2 id="states">具有两种状态的图标</h2>
+          <p>部分线性图标可以变为另一个图标，例如心形由线性变为面性、麦克风添加斜线、播放变为暂停。</p>
+          <p>从 <code>kubai-icons-vue/line/toggles</code> 导入这类图标。状态由应用保存，图标通过 <code>active</code> 显示该状态：</p>
+        </div>
+      <Code lang="vue" code={`<script setup>
+import { ref } from "vue";
+import { MicToggle } from "kubai-icons-vue/line/toggles";
+
+const on = ref(true);
+</script>
+
+<template>
+  <button type="button" aria-label="麦克风" :aria-pressed="on" @click="on = !on">
+    <MicToggle :active="on" trigger="parent" />
+  </button>
+</template>`} />
+      <div className="my-5 space-y-5">
+          <p>每次点击只应更改一次状态，可以在按钮的点击事件中更改，也可以通过 <code>v-model:active</code> 更改。如果两处都更改，图标将没有变化。</p>
+          <p>完成反馈类图标（例如 <code>CopyToggle</code>）无需保存状态。图标在按钮被点击后显示对勾，约 1.6 秒后自动恢复：</p>
+        </div>
+      <Code lang="vue" code={`<button type="button" aria-label="复制链接" @click="copyLink">
+  <CopyToggle trigger="parent" />
+</button>`} />
+      <div className="my-5 space-y-5">
+          <p>在<Link href="/zh/icons/?style=line&category=states">图标库</Link>中可以复制每个此类图标的代码。适用场景和按钮的命名方式见<Link href="/zh/docs/guides/using-icons/#states">图标使用指南</Link>。</p>
           <h2>按名称使用图标</h2>
           <p>如果图标名称要到运行时才能确定，例如来自 API 的值，请使用 <code>DynamicIcon</code>。每个图标仍然是独立的 chunk，打包结果不会包含整套图标。</p>
         </div>

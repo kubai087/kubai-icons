@@ -2,9 +2,10 @@
 // line. Samples written in the docs are coloured while the pages are built (see highlight.ts);
 // this covers only what these samples contain, with the same token classes, in a few lines of code.
 
-const KEYWORDS = "import|from|const|let|export|default|return|new";
+const KEYWORDS = "import|from|const|let|export|default|return|new|function|class|struct|extends|final|private|var|some|guard|else|try|await|use|mut|func|required|super";
 const TOKENS = new RegExp(
   [
+    /(\/\/ .*)/,
     /("[^"]*"|'[^']*')/,
     // A tag's opening, with its name, and its closing bracket.
     /(<\/?)([A-Za-z][\w-]*)/,
@@ -19,7 +20,7 @@ const TOKENS = new RegExp(
   "g",
 );
 /** The kind of each group above, in order. */
-const KINDS = ["string", "punct", "tag", "punct", "attr", "keyword", "function", "constant"];
+const KINDS = ["comment", "string", "punct", "tag", "punct", "attr", "keyword", "function", "constant"];
 
 const escape = (s: string) => s.replace(/[&<>]/g, (c) => (c === "&" ? "&amp;" : c === "<" ? "&lt;" : "&gt;"));
 

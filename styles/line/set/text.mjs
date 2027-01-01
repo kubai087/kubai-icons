@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // text: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: pen eraser highlighter table languages align-left align-center align-right align-justify bold italic underline strikethrough heading type text-size list-ordered list-checks indent outdent quote text-cursor clipboard-paste
-import { n, P, S, D, resize, sprout, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, clipCut, shell, line, solid } from '../parts.mjs';
+import { n, P, S, D, resize, sprout, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, clipCut, rimmed, shell, line, solid } from '../parts.mjs';
 import { slash } from '../kit.mjs';
 import { off, offFill } from '../variants.mjs';
 import { tidied } from '../tidy.mjs';
@@ -699,11 +699,12 @@ Object.assign(more, {
       return [
         line(g.span(2, R3[0], 22, R3[0]) + g.span(2, R3[1], 9, R3[1]) + g.span(2, R3[2], 9, R3[2]), { n: 'rows', role: S }),
         shell(g.ring(c, c, R), { n: 'lens', role: P }),
+        rimmed(g, c, c, R, 'lens', P, 1.2),
         line(g.seg(c + k, c + k, 22 - h, 22 - h), { n: 'handle', role: P })
       ];
     },
     light: ['rows'],
-    fx: { t: 'orbit', on: ['lens', 'handle'], R: 0.8 }
+    fx: { t: 'orbit', on: ['lens', 'lens-open', 'handle'], R: 0.8 }
   },
   'text-quote': {
     label: '块引用', key: 'square',

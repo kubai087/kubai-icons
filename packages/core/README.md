@@ -27,6 +27,8 @@ From a CDN, with no build step:
 | `kubai-icons/element` | The `<kubai-icon>` custom element |
 | `kubai-icons/icons.json` | Names, categories and tags |
 | `kubai-icons/duotone`, `kubai-icons/line` | The two-tone and line styles, with the same paths below them (`/icons/<name>`, `/dynamic`, `/icons.json`) |
+| `kubai-icons/line/toggles` | Line icons with two states |
+| `kubai-icons/rtl.css` | Mirrors directional icons in right-to-left pages |
 
 Options: `size`, `color` (defaults to currentColor), `variant` (`'color'` or `'soft'`), `badgeColor` (any colour or `'semantic'`; badges are black and white by default), `title`, `trigger` (`'hover'`, `'parent'`, `'auto'` or `'none'`; `'auto'` plays from the closest button, link, tab, menu item, switch, listbox option or `[data-kubai-trigger]` and leaves state glyphs and icons inside `[data-kubai-still]` still, see `triggerHost`). Line icons also take `strokeWidth` (any width above 0, default 2) and `variant` (`'outline'`, `'line-duo'`, `'fill'` or `'solid-tint'`); on the web component, `icon-style="line"` and `stroke-width`.
 
@@ -37,5 +39,31 @@ npx kubai-icons-style@latest 50
 ```
 
 Run in a project that imports line icons (React, Vue, Svelte, Solid, React Native or plain JavaScript), this reshapes the icons in use anywhere from `round` (0, the default) through `neutral` and `crisp` to `sharp` (100). Pass `--corners`, `--curves`, `--spacing` (0 to 100) and `--ends round|flat` to tune each axis individually. The CLI writes the reshaped icons to `src/kubai-line` and updates your imports while keeping component names, props and hover motion unchanged. Re-run `npx kubai-icons-style@latest` after importing new line icons, or pass `round` to revert. Preview styles in the [icon browser](https://icons.kubai.design/icons/?style=line) and read the [style engine guide](https://icons.kubai.design/docs/guides/style-engine/).
+
+### Two states
+
+`kubai-icons/line/toggles` has the line icons that turn into another: a heart that fills, a microphone that gets its slash, play that becomes pause.
+
+The icon turns by itself on a click and reports it through `onActiveChange`, so do not turn it again in the button's own click handler. To change it from elsewhere, call `icon.kubai.state({ active: false })`.
+
+```js
+import { createIcon } from 'kubai-icons';
+import { CopyToggle, MicToggle } from 'kubai-icons/line/toggles';
+
+const mic = document.querySelector('#mic');
+mic.append(createIcon(MicToggle, {
+  active: true,
+  trigger: 'parent',
+  onActiveChange: (on) => mic.setAttribute('aria-pressed', String(on))
+}));
+
+document.querySelector('#copy').append(createIcon(CopyToggle, { trigger: 'parent' }));
+```
+
+Icons that report a finished action, such as `CopyToggle`, show a check when they are clicked and go back after a moment. Those for navigation, such as `HomeTabToggle`, stay chosen when they are clicked again.
+
+### Right-to-left pages
+
+Import `kubai-icons/rtl.css` to mirror the icons that point along the line of reading, such as back, reply and send, wherever the text runs right to left. The class `kubai-keep` leaves an icon as it is, and `kubai-mirror` mirrors any other one. See [using icons](https://icons.kubai.design/docs/guides/using-icons/).
 
 [Documentation](https://icons.kubai.design/docs/javascript/) · MIT License

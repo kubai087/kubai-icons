@@ -96,7 +96,7 @@ function codeFiles(dir) {
 const SOURCE = `(["'])((?:kubai-icons(?:-(?:${FRAMEWORKS.join('|')}))?)/line(?:/icons/([a-z0-9-]+))?|(?:[^"'\\n]*/)?${FILE}(?:/index)?(?:\\.[jt]s)?)\\3`;
 const STATEMENT = new RegExp(`^([ \\t]*)(import|export)[ \\t]+(type[ \\t]+)?(\\{[^}]*\\}|[\\w$]+)[ \\t\\r\\n]*from[ \\t]*${SOURCE.replace(/\\3/g, '\\5')}([ \\t]*;)?`, 'gm');
 // what the command cannot follow
-const OTHER = new RegExp(`(?:import[ \\t]*\\*[ \\t]*as[ \\t]+[\\w$]+[ \\t]+from[ \\t]*|import\\([ \\t]*|require\\([ \\t]*)["'](kubai-icons(?:-(?:${FRAMEWORKS.join('|')}))?/line(?:/[^"']*)?)["']|from[ \\t]*["'](kubai-icons(?:-(?:${FRAMEWORKS.join('|')}))?/line/dynamic)["']`, 'g');
+const OTHER = new RegExp(`(?:import[ \\t]*\\*[ \\t]*as[ \\t]+[\\w$]+[ \\t]+from[ \\t]*|import\\([ \\t]*|require\\([ \\t]*)["'](kubai-icons(?:-(?:${FRAMEWORKS.join('|')}))?/line(?:/[^"']*)?)["']|from[ \\t]*["'](kubai-icons(?:-(?:${FRAMEWORKS.join('|')}))?/line/(?:dynamic|toggles))["']`, 'g');
 
 /** Every line icon import of a file: where it is, its names, and which package it is from (null: our own file). */
 function importsOf(text) {

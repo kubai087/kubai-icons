@@ -1,4 +1,5 @@
 import { pageMeta } from "@/lib/seo";
+import Link from "next/link";
 import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 import { FLUTTER_PACKAGE, REPO } from "@/lib/site";
 
@@ -42,6 +43,24 @@ const KubaiIcon(KubaiIcons.folder, interactive: false)       // not at all`} />
         <li><code>progress</code>：让图标停在动效中的某个位置，0 为静止状态，1 为动效完全进入。</li>
       </ul>
       <p>系统开启“减弱动态效果”后，分层和双色图标会直接切换到每个姿态，线性图标保持静止。</p>
+      <h2 id="states">具有两种状态的图标</h2>
+      <p>部分线性图标可以变为另一个图标，例如心形由线性变为面性、麦克风添加斜线、播放变为暂停。</p>
+      <p>这类图标的名称位于 <code>KubaiLineToggles</code> 中。状态由应用保存，图标通过 <code>selected</code> 显示该状态：</p>
+      <Code lang="dart" code={`IconButton(
+  isSelected: on,
+  tooltip: '麦克风',
+  onPressed: () => setState(() => on = !on),
+  icon: KubaiLineIcon(KubaiLineToggles.mic, selected: on),
+)`} />
+      <p>完成反馈类图标（例如 <code>KubaiLineToggles.copy</code>）无需保存状态。图标在按钮被点击后显示对勾，约 1.6 秒后自动恢复：</p>
+      <Code lang="dart" code={`KubaiMotionArea(
+  child: IconButton(
+    tooltip: '复制链接',
+    onPressed: copyLink,
+    icon: const KubaiLineIcon(KubaiLineToggles.copy),
+  ),
+)`} />
+      <p>在<Link href="/zh/icons/?style=line&category=states">图标库</Link>中可以复制每个此类图标的代码。适用场景和按钮的命名方式见<Link href="/zh/docs/guides/using-icons/#states">图标使用指南</Link>。</p>
       <h2>选项</h2>
       <table>
         <thead><tr><th>参数</th><th>说明</th></tr></thead>
@@ -52,7 +71,7 @@ const KubaiIcon(KubaiIcons.folder, interactive: false)       // not at all`} />
           <tr><td><code>semanticBadge</code></td><td>改为按含义给角标着色：添加为绿色，移除为红色。</td></tr>
           <tr><td><code>semanticLabel</code></td><td>无障碍标签。不设置时，图标视为装饰性内容，辅助技术不会读出。</td></tr>
           <tr><td><code>variant</code></td><td>分层图标：<code>KubaiIconVariant.color</code>（默认）或 <code>.soft</code>。线性图标：<code>KubaiLineVariant.outline</code>（默认）、<code>.lineDuo</code>、<code>.fill</code> 或 <code>.solidTint</code>。</td></tr>
-          <tr><td><code>selected</code></td><td>分层图标：点按切换的图标（例如书签）是否为开启状态。点按改变状态时会调用 <code>onSelectedChanged</code>。</td></tr>
+          <tr><td><code>selected</code></td><td>具有两种状态的图标是否为开启状态，包括分层风格的书签和 <code>KubaiLineToggles</code> 中的线性图标。点按改变状态时会调用 <code>onSelectedChanged</code>。</td></tr>
           <tr><td><code>lightColor</code></td><td>双色图标：浅色调。不设置时与网页版一样，由 <code>color</code> 混合得出。</td></tr>
           <tr><td><code>strokeWidth</code></td><td>线性图标：线条粗细，默认为 2。任何大于 0 的值都与网页版的绘制结果相同。</td></tr>
         </tbody>

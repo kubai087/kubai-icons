@@ -96,6 +96,9 @@ pub struct LineIconProps {
     /// is hovered; left out, the motion follows the mouse over the icon.
     /// `false` keeps the icon still.
     pub hover: Prop<Option<bool>>,
+    /// Turns on an icon that has an on state, such as `mic_toggle`.
+    #[prop(default)]
+    pub active: Prop<bool>,
     /// What screen readers say for an icon that stands alone; left out, the
     /// icon is decorative and hidden from them.
     pub label: Prop<Option<SharedString>>,
@@ -104,6 +107,8 @@ pub struct LineIconProps {
 struct LinePlayer {
     props: LineIconProps,
     player: RefCell<line::Player>,
+    /// The icon with two states that the player is for.
+    shown: RefCell<Option<LineSource>>,
 }
 
 impl LinePlayer {
@@ -141,8 +146,20 @@ impl Player for LinePlayer {
         };
         let look =
             untracked(|| icon.look(props.variant.get().into(), props.stroke_width.get().into()));
+        let active = props.active.get();
         let mut player = self.player.borrow_mut();
+        let mut shown = self.shown.borrow_mut();
+        if icon.toggles() && shown.as_ref() != Some(&source) {
+            // Another icon is shown in its state from the start.
+            *player = line::Player::default();
+            player.select(look, active, now);
+            player.reset();
+            *shown = Some(source.clone());
+        } else if !icon.toggles() {
+            *shown = None;
+        }
         player.hover(look, hovered, now);
+        player.select(look, active, now);
         if still {
             // It is at rest before its motion and after it.
             player.reset();
@@ -178,6 +195,7 @@ pub fn LineIcon(props: LineIconProps) -> impl IntoElement {
     let player = LinePlayer {
         props,
         player: RefCell::default(),
+        shown: RefCell::default(),
     };
     motion::show(shown, player).opacity(move || opacity(color.get()))
 }

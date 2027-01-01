@@ -87,6 +87,43 @@ impl Pose {
         }
     }
 
+    /// The pose `left` of the way from rest to this one. What it clips to is
+    /// left out.
+    pub(crate) fn faded(&self, left: f64) -> Pose {
+        let near = |to: f64| 1.0 + (to - 1.0) * left;
+        Pose {
+            x: self.x * left,
+            y: self.y * left,
+            rotate: self.rotate * left,
+            scale: near(self.scale),
+            scale_x: near(self.scale_x),
+            scale_y: near(self.scale_y),
+            bend_x: near(self.bend_x),
+            bend_y: near(self.bend_y),
+            alpha: self.alpha.map(near),
+            drawn: self.drawn.map(near),
+            clip_x: None,
+            clip_y: None,
+            origin: self.origin,
+        }
+    }
+
+    /// Where it puts the layer, as an SVG matrix.
+    pub(crate) fn matrix(&self) -> [f64; 6] {
+        let [x, y] = self.origin;
+        let (sin, cos) = self.rotate.to_radians().sin_cos();
+        let (sx, sy) = (self.scale * self.scale_x, self.scale * self.scale_y);
+        let [a, b, c, d] = [cos * sx, sin * sx, -sin * sy, cos * sy];
+        [
+            a,
+            b,
+            c,
+            d,
+            x + self.x - a * x - c * y,
+            y + self.y - b * x - d * y,
+        ]
+    }
+
     pub(crate) fn moves(&self) -> bool {
         self.x != 0.0
             || self.y != 0.0

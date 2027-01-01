@@ -45,6 +45,24 @@ class LinePose {
   /// This pose about [o].
   LinePose about(Offset? o) => LinePose(x: x, y: y, r: r, s: s, sx: sx, sy: sy, gx: gx, gy: gy, a: a, w: w, clip: clip, clipY: clipY, o: o);
 
+  /// This pose, [left] of the way from rest.
+  LinePose faded(double left) {
+    double? near(double? v, double rest) => v == null ? null : rest + (v - rest) * left;
+    return LinePose(
+      x: near(x, 0),
+      y: near(y, 0),
+      r: near(r, 0),
+      s: near(s, 1),
+      sx: near(sx, 1),
+      sy: near(sy, 1),
+      gx: near(gx, 1),
+      gy: near(gy, 1),
+      a: near(a, 1),
+      w: near(w, 1),
+      o: o,
+    );
+  }
+
   /// Two effects on one part.
   LinePose and(LinePose b) {
     double? both(double? p, double? q, double Function(double, double) f) => p == null
@@ -276,8 +294,11 @@ final Map<String, _Effect> _effects = {
 /// The motion of a line icon, set up for one scene.
 class LineMotion {
   /// The motion of [icon] as [scene] draws it.
-  LineMotion(LineIcon icon, LineScene scene) : _fill = scene.fill {
-    for (final given in icon.fx) {
+  LineMotion(LineIcon icon, LineScene scene) : this.of(icon.fx, scene);
+
+  /// The motion [fx] of what [scene] draws.
+  LineMotion.of(List<Map<String, Object?>> fx, LineScene scene) : _fill = scene.fill {
+    for (final given in fx) {
       // `fill` holds settings that differ in the fill variant.
       final spec = _Spec({...given, if (scene.fill) ...?given['fill'] as Map<String, Object?>?});
       final kind = spec.json['t']! as String, on = spec.json['on'];

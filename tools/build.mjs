@@ -20,11 +20,14 @@ import path from 'node:path';
 import { build, transform } from 'esbuild';
 import { loadIcons, categories, root, releases, styleReleases, sinceMap, latestNames, compareVersions } from './registry.mjs';
 import { validate } from './validate.mjs';
+import { mirrored, rtlCss } from './directional.mjs';
+import { loadChinese, loadScenes, scenesByIcon } from './keywords.mjs';
 import { renderInner, renderSVG, VIEWBOX } from '../packages/core/src/render.js';
 import { palette } from '../packages/core/src/color.js';
 import { duoMarkup } from '../packages/core/src/duotone.js';
 import { lineStill } from '../packages/core/src/line.js';
 import { ENGINE_VERSION } from '../styles/line/styles.mjs';
+import { hoverOf, STATES } from '../styles/line/states.mjs';
 import { writeSwift } from './swift.mjs';
 import { swiftRuntime } from './swift-runtime.mjs';
 import { writeFlutter } from './flutter.mjs';
@@ -118,10 +121,20 @@ const lineIcons = lineDefs.map((d) => {
 });
 const lineMeta = lineIcons.map((x) => x.meta);
 const lineModule = (x, kit) => `import{line as i}from'${kit}';export default/*@__PURE__*/i(${JSON.stringify(x.def.name)},${JSON.stringify(x.def)});\n`;
+// Icons with two states (styles/line/states.mjs): each toggle is made of the line icons it turns between.
+const toggles = Object.entries(STATES).map(([name, state]) => ({ name, ...state, component: `${pascal(name)}Toggle` }));
+for (const { name, off, on } of toggles) for (const n of [off, on]) if (!lineIcons.some((x) => x.def.name === n)) throw new Error(`styles/line/states.mjs: ${name} names ${n}, which is not in icons-line/`);
+for (const t of toggles) t.hover = hoverOf(t.name, [t.off, t.on].map((n) => lineIcons.find((x) => x.def.name === n).def.fx));
 console.log(`${lineIcons.length} line icons (${lineIcons.filter((x) => x.meta.only).length} only in this style)`);
 
 const version = JSON.parse(fs.readFileSync(path.join(root, 'packages/core/package.json'), 'utf8')).version;
 console.log(`${icons.length} icons (${icons.filter((i) => !i.base).length} bases) rendered in ${Date.now() - t0}ms`);
+
+// The stylesheet that mirrors directional icons in right-to-left pages; each web package ships it.
+const rtl = rtlCss(mirrored(icons));
+
+/** What a toggle shows in each state, for its type declaration. */
+const toggleDoc = ({ off, on, move }) => (off !== on ? `${off}, ${on} while active` : move?.turn ? `${off}, turned on its side while active` : `${off}: outlined, filled while active`);
 
 // ---------- kubai-icons ----------
 const core = path.join(root, 'packages/core');
@@ -133,7 +146,7 @@ if (targets.has('core') || targets.has('site')) {
   const min = async (code) => (await transform(code, { minify: true, format: 'esm', target: 'es2020', legalComments: 'none' })).code;
   const read = (f) => fs.readFileSync(f, 'utf8');
   // The runtime and authoring kit, one file each, so every icon shares the same few files.
-  for (const n of ['kit', 'compose', 'icon', 'color', 'motion', 'duotone', 'line', 'line-motion', 'runtime', 'element']) write(path.join(dist, `${n}.js`), await min(read(path.join(src, `${n}.js`))));
+  for (const n of ['kit', 'compose', 'icon', 'color', 'motion', 'duotone', 'line', 'line-motion', 'line-path', 'line-morph', 'line-state', 'runtime', 'element']) write(path.join(dist, `${n}.js`), await min(read(path.join(src, `${n}.js`))));
   write(path.join(dist, 'api.js'), await min(read(path.join(src, 'index.js'))));
   // Icon and badge definitions, with their kit imports pointed at dist/kit.js.
   const relink = (code, up) => code.replace(/(['"])(?:\.\.\/)+packages\/core\/src\/([a-z]+)\.js\1/g, (_, q, n) => `${q}${'../'.repeat(up)}${n}.js${q}`);
@@ -168,10 +181,15 @@ if (targets.has('core') || targets.has('site')) {
   write(path.join(dist, 'line', 'index.js'), `export*from'../api.js';\n${lineIcons.map((x) => `export{default as ${pascal(x.def.name)}}from'./icons/${x.def.name}.js';`).join('\n')}\n`);
   write(path.join(dist, 'line', 'dynamic.js'), `// Loads a line icon by name; each icon stays its own chunk.\nconst l={\n${lineIcons.map((x) => `${JSON.stringify(x.def.name)}:()=>import('./icons/${x.def.name}.js'),`).join('\n')}\n};\nexport const names=Object.keys(l);\nexport function loadIcon(n){return Object.hasOwn(l,n)?l[n]().then((m)=>m.default):Promise.reject(new Error('Unknown icon: '+n));}\n`);
   write(path.join(dist, 'line', 'icons.json'), JSON.stringify(lineMeta));
+  // Toggles: kubai-icons/line/toggles, apart from the icons so the engine only loads where one is used.
+  for (const { name, kind, off, on, hollow, move, hover } of toggles) write(path.join(dist, 'line', 'toggles', `${name}.js`), `import a from'../icons/${off}.js';${on === off ? 'const b=a;' : `import b from'../icons/${on}.js';`}import{toggle as t}from'../../line-state.js';export default/*@__PURE__*/t(${JSON.stringify(name)},{kind:${JSON.stringify(kind)},off:a,on:b${hollow ? ',hollow:1' : ''}${move ? `,move:${JSON.stringify(move)}` : ''}${hover ? `,hover:${JSON.stringify(hover)}` : ''}});\n`);
+  write(path.join(dist, 'line', 'toggles', 'index.js'), `export*from'../../api.js';\n${toggles.map((t) => `export{default as ${t.component}}from'./${t.name}.js';`).join('\n')}\n`);
+  write(path.join(dist, 'line', 'toggles', 'index.d.ts'), `import type { KubaiIconData } from '../../types.js';\nexport * from '../../api.js';\n${toggles.map((t) => `/** ${toggleDoc(t)} */\nexport declare const ${t.component}: KubaiIconData;`).join('\n')}\n`);
   const lineShared = { name: 'shared-line', setup: (b) => b.onResolve({ filter: /^(\.\.\/)+line\.js$/ }, () => ({ path: '../../element.js', external: true })) };
   await build({ ...cdn, outdir: path.join(dist, 'cdn/line/icons'), entryPoints: lineIcons.map((x) => path.join(dist, 'line', 'icons', `${x.def.name}.js`)), plugins: [lineShared] });
   write(path.join(dist, 'icons.json'), JSON.stringify(meta));
   write(path.join(dist, 'categories.json'), JSON.stringify(publicCategories));
+  write(path.join(dist, 'rtl.css'), rtl);
   const iconType = `import type { KubaiIconData } from './types.js';\n`;
   write(path.join(dist, 'types.d.ts'), fs.readFileSync(path.join(core, 'types/types.d.ts'), 'utf8'));
   write(path.join(dist, 'index.d.ts'), `${iconType}export * from './types.js';\n${fs.readFileSync(path.join(core, 'types/api.d.ts'), 'utf8')}\n${icons.map((ic) => `/** ${ic.name} (${ic.category}) */\nexport declare const ${pascal(ic.name)}: KubaiIconData;`).join('\n')}\n`);
@@ -254,6 +272,11 @@ for (const fw of ['react', 'vue', 'solid']) {
   write(path.join(dist, 'line', 'index.js'), `export { createKubaiIcon, KubaiIcon } from '../create.js';\n${lineIcons.map((x) => { const P = pascal(x.def.name); return `export { default as ${P}, default as ${P}Icon } from './icons/${x.def.name}.js';`; }).join('\n')}\n`);
   write(path.join(dist, 'line', 'index.d.ts'), `export * from '../create.js';\nimport type { KubaiIconComponent } from '../create.js';\n${lineIcons.map((x) => { const P = pascal(x.def.name); return `/** ${x.def.name} (line) */\nexport declare const ${P}: KubaiIconComponent;\nexport declare const ${P}Icon: KubaiIconComponent;`; }).join('\n')}\n`);
   writeDynamic('line');
+  // Toggles: kubai-icons-<fw>/line/toggles.
+  for (const t of toggles) write(path.join(dist, 'line', 'toggles', `${t.name}.js`), `${fw === 'react' ? "'use client';\n" : ''}import data from 'kubai-icons/line/toggles/${t.name}';\nimport { createKubaiIcon } from '../../create.js';\nexport default /* @__PURE__ */ createKubaiIcon('${t.component}', data);\n`);
+  write(path.join(dist, 'line', 'toggles', 'index.js'), `${toggles.map((t) => `export { default as ${t.component} } from './${t.name}.js';`).join('\n')}\n`);
+  write(path.join(dist, 'line', 'toggles', 'index.d.ts'), `import type { KubaiIconComponent } from '../../create.js';\n${toggles.map((t) => `/** ${toggleDoc(t)} */\nexport declare const ${t.component}: KubaiIconComponent;`).join('\n')}\n`);
+  write(path.join(dist, 'rtl.css'), rtl);
   console.log(`kubai-icons-${fw} → packages/${fw}/dist (and duotone/, line/)`);
 }
 
@@ -293,6 +316,11 @@ if (targets.has('svelte')) {
     write(path.join(dir, 'dynamic.d.ts'), `import type { Component } from 'svelte';\nimport type { IconName } from '${core}/dynamic';\nimport type { KubaiIconProps } from '${up}/types.js';\nexport declare const DynamicIcon: Component<KubaiIconProps & { name: IconName | (string & {}) }, {}, ''>;\n`);
     write(path.join(dir, 'dynamic.js'), "export { default as DynamicIcon } from './dynamic.svelte';\n");
   }
+  const toggleDir = path.join(dist, 'line', 'toggles');
+  for (const t of toggles) write(path.join(toggleDir, `${t.name}.svelte`), `<script>\n  import KubaiIcon from '../../create.svelte';\n  import icon from 'kubai-icons/line/toggles/${t.name}';\n  let { active = $bindable(), ...props } = $props();\n</script>\n<KubaiIcon {...props} bind:active {icon} />\n`);
+  write(path.join(toggleDir, 'index.js'), `${toggles.map((t) => `export { default as ${t.component} } from './${t.name}.svelte';`).join('\n')}\n`);
+  write(path.join(toggleDir, 'index.d.ts'), `import type { KubaiIconComponent } from '../../types.js';\n${toggles.map((t) => `/** ${toggleDoc(t)} */\nexport declare const ${t.component}: KubaiIconComponent;`).join('\n')}\n`);
+  write(path.join(dist, 'rtl.css'), rtl);
   console.log('kubai-icons-svelte → packages/svelte/dist (and duotone/, line/)');
 }
 
@@ -317,6 +345,11 @@ if (targets.has('react-native')) {
     write(path.join(dir, 'index.js'), `export { ${shared} } from '../create.js';\n${names.map((name) => `export { default as ${pascal(name)}, default as ${pascal(name)}Icon } from './icons/${name}.js';`).join('\n')}\n`);
     write(path.join(dir, 'index.d.ts'), `export * from '../create.js';\nimport type { ${type} } from '../create.js';\n${names.map((name) => `/** ${name} */\nexport declare const ${pascal(name)}: ${type};\nexport declare const ${pascal(name)}Icon: ${type};`).join('\n')}\n`);
   }
+  // Toggles: kubai-icons-react-native/line/toggles.
+  const toggleDir = path.join(dist, 'line', 'toggles');
+  for (const t of toggles) write(path.join(toggleDir, `${t.name}.js`), `'use client';\nimport data from 'kubai-icons/line/toggles/${t.name}';\nimport { createKubaiIcon } from '../../create.js';\nexport default /* @__PURE__ */ createKubaiIcon('${t.component}', data);\n`);
+  write(path.join(toggleDir, 'index.js'), `${toggles.map((t) => `export { default as ${t.component} } from './${t.name}.js';`).join('\n')}\n`);
+  write(path.join(toggleDir, 'index.d.ts'), `import type { KubaiLineIconComponent } from '../../create.js';\n${toggles.map((t) => `/** ${toggleDoc(t)} */\nexport declare const ${t.component}: KubaiLineIconComponent;`).join('\n')}\n`);
   console.log('kubai-icons-react-native → packages/react-native/dist (layered/, duotone/, line/)');
 }
 
@@ -367,7 +400,7 @@ if (targets.has('static')) {
 // definitions in JavaScriptCore (tools/swift-runtime.mjs).
 if (targets.has('swift')) {
   const runtime = await swiftRuntime({ root, icons, badges });
-  const n = writeSwift({ root, layered: icons, meta, renderInner, runtime, duo, line: lineIcons, version });
+  const n = writeSwift({ root, layered: icons, meta, renderInner, runtime, duo, line: lineIcons, toggles, version });
   console.log(`KubaiIcons (Swift) → packages/swift (${n.layered} layered, ${n.duotone} two-tone, ${n.line} line icons)`);
 }
 
@@ -375,7 +408,7 @@ if (targets.has('swift')) {
 // The Flutter package draws every style on its canvas; the layered icons' motion is sampled at
 // keyframes here, since their definitions are JavaScript (tools/flutter.mjs).
 if (targets.has('flutter')) {
-  const n = await writeFlutter({ root, layered: icons, meta, duo, line: lineIcons, categories: publicCategories, version });
+  const n = await writeFlutter({ root, layered: icons, meta, duo, line: lineIcons, toggles, categories: publicCategories, version });
   console.log(`kubai_icons (Flutter) → packages/flutter (${n.layered} layered, ${n.duotone} two-tone, ${n.line} line icons)`);
 }
 
@@ -479,10 +512,11 @@ if (targets.has('site')) {
     return metas.map((m) => (names.has(m.name) ? { ...m, ...(since.has(m.name) ? { since: since.get(m.name) } : {}), new: true } : m));
   };
   // An icon's Chinese name comes from its search keywords. A two-tone or line icon without a
-  // layered twin has none, so it carries the name from its own file.
+  // layered twin carries the name from its own file.
   const allKeywords = JSON.parse(fs.readFileSync(path.join(root, 'icons', 'keywords.json'), 'utf8'));
-  const withZh = (metas, defs) => metas.map((m, i) => (allKeywords[m.base ?? m.name] || !HAN.test(defs[i].zh ?? '') ? m : { ...m, zh: defs[i].zh }));
-  write(path.join(out, 'index.json'), JSON.stringify({ version, count: icons.length, bases: icons.filter((i) => !i.base).length, categories, hashes, first: firstScreens.map((ic) => ic.name), firstLine, showcase: showcaseNames, icons: siteMeta, duotone: withNew(withZh(duoMeta, duoDefs), 'duotone'), line: withNew(withZh(lineMeta, lineDefs), 'line') }));
+  const layeredBases = new Set(icons.filter((i) => !i.base).map((i) => i.name));
+  const withZh = (metas, defs) => metas.map((m, i) => (layeredBases.has(m.base ?? m.name) || !HAN.test(defs[i].zh ?? '') ? m : { ...m, zh: defs[i].zh }));
+  write(path.join(out, 'index.json'), JSON.stringify({ version, count: icons.length, bases: icons.filter((i) => !i.base).length, categories, hashes, first: firstScreens.map((ic) => ic.name), firstLine, showcase: showcaseNames, icons: siteMeta, duotone: withNew(withZh(duoMeta, duoDefs), 'duotone'), line: withNew(withZh(lineMeta, lineDefs), 'line'), toggles: toggles.map(({ name, kind, off, on, hollow, move }) => ({ name, kind, off, on, ...(hollow ? { hollow } : {}), ...(move?.turn ? { turn: move.turn } : {}) })) }));
   // The markup behind /api/icon/<name>.svg, in one file per first two letters, so a
   // request reads only a small part of the set.
   const shards = new Map();
@@ -493,7 +527,12 @@ if (targets.has('site')) {
   }
   for (const [prefix, shard] of shards) write(path.join(out, 'templates', `${prefix}.json`), JSON.stringify(shard));
   // Search keywords load separately, so the grid does not wait for them.
-  write(path.join(out, 'keywords.json'), JSON.stringify(Object.fromEntries(icons.filter((i) => !i.base && allKeywords[i.name]).map((i) => [i.name, allKeywords[i.name]]))));
+  // Each icon carries the phrases of its scenes (icons/scenes.json), apart for the scenes it leads.
+  const shown = new Set([...icons, ...duoMeta, ...lineMeta].filter((i) => !i.base).map((i) => i.name));
+  const scenes = scenesByIcon(loadScenes());
+  write(path.join(out, 'keywords.json'), JSON.stringify(Object.fromEntries(Object.entries(allKeywords).filter(([name]) => shown.has(name)).map(([name, words]) => [name, { ...words, ...scenes.get(name) }]))));
+  // The same groups of words in Chinese, for the English and Chinese pages.
+  write(path.join(out, 'keywords', 'zh.json'), JSON.stringify(Object.fromEntries(Object.entries(loadChinese()).filter(([name]) => shown.has(name)))));
   // Each translated language's words for the icons, loaded only on that language's pages.
   const i18n = path.join(root, 'site/src/i18n');
   for (const { name: language } of fs.readdirSync(i18n, { withFileTypes: true }).filter((e) => e.isDirectory())) write(path.join(out, 'keywords', `${language}.json`), fs.readFileSync(path.join(i18n, language, 'icons.json'), 'utf8'));
@@ -625,6 +664,7 @@ KubaiDuotoneIcon(.calendarCheck, size: 32, badge: .semantic)
 KubaiLineIcon(.bell)                               // plays once when the pointer arrives
 KubaiLineIcon(.wifi, isActive: searching)          // a looping motion repeats while true
 KubaiLineIcon(.bell, strokeWidth: 1.5, variant: .lineDuo, color: .indigo)
+KubaiLineIcon(.micToggle, isOn: listening)         // an icon with two states
 \`\`\`
 
 Layered icons are \`KubaiIcon\` with \`KubaiIconName\` (badged and slashed ones included); two-tone icons are \`KubaiDuotoneIcon\` with \`KubaiDuotoneName\`; line icons are \`KubaiLineIcon\` with \`KubaiLineName\`. Names are the web names in camel case (\`alarm-clock\` is \`.alarmClock\`). Layered parameters: \`size\` (points, default 24), \`color\` (the accent every color derives from, default #5393FF), \`variant\` (\`.color\` or \`.soft\`), \`isOn\` (the on state of icons a tap toggles), \`badge\`, \`label\`. Two-tone parameters: \`size\` (points, default 24), \`color\`, \`light\`, \`badge\` (\`.primary\`, \`.semantic\` or \`.custom(Color)\`), \`label\` (for VoiceOver). Line parameters: \`size\`, \`strokeWidth\` (above 0, default 2), \`variant\` (\`.outline\`, \`.lineDuo\`, \`.fill\`, \`.solidTint\`), \`color\` (default \`.primary\`), \`background\` (what the light tone and fill mix toward), \`badge\`, \`label\`. A layered or two-tone icon holds its hover pose; a line motion plays once and returns to rest. Layered motion runs the web definition in JavaScriptCore, so on watchOS layered icons are drawn at rest.
@@ -645,6 +685,7 @@ KubaiIcon(KubaiIcons.bookmark, selected: saved, onSelectedChanged: save)
 KubaiDuotoneIcon(KubaiDuotoneIcons.bell, trigger: unread)   // plays once per change
 KubaiLineIcon(KubaiLineIcons.wifi, active: connecting)      // plays while true
 const KubaiLineIcon(KubaiLineIcons.bell, strokeWidth: 1.5, variant: KubaiLineVariant.lineDuo)
+KubaiLineIcon(KubaiLineToggles.mic, selected: listening)    // an icon with two states
 
 KubaiMotionArea(child: button)                              // plays the icons inside with the whole button
 \`\`\`
@@ -704,6 +745,21 @@ import { Lock, Camera } from "kubai-icons-react/line";
 
 Also \`kubai-icons-vue/line\`, \`kubai-icons-svelte/line\`, \`kubai-icons-solid/line\`, \`kubai-icons/line\`, \`KubaiLineIcon(.lock)\` in the Swift package, \`KubaiLineIcon(KubaiLineIcons.lock)\` in the Flutter package, \`line::lock()\` in the Rust package, \`<kubai-icon name="lock" icon-style="line" stroke-width="2">\` and \`kubai-icons-static/svg-line/<name>.svg\`. Lines are currentColor; the light tone and the fill mix it toward \`--kl-bg\` (white), or set \`--kl-light\` and \`--kl-fill\`. Line names: ${lineIcons.map((x) => x.def.name).join(', ')}.
 
+### Line icons with two states
+
+\`line/toggles\` has the line icons that turn into another: a heart that fills, a microphone that gets its slash, play that becomes pause. Pass the state as \`active\`; the change is animated, and hovering only stirs the icon.
+
+\`\`\`tsx
+import { MicToggle, CopyToggle } from "kubai-icons-react/line/toggles";
+
+<button type="button" aria-pressed={on} onClick={() => setOn(!on)}>
+  <MicToggle active={on} trigger="parent" /> Microphone
+</button>
+<button type="button" onClick={copy}><CopyToggle trigger="parent" /> Copy</button>   {/* shows a check, then goes back by itself */}
+\`\`\`
+
+The same entry is in \`kubai-icons-vue\`, \`kubai-icons-svelte\`, \`kubai-icons-solid\`, \`kubai-icons-react-native\` and \`kubai-icons\`. When each kind is right: ${SITE}/docs/guides/using-icons/#states
+
 ## Updating
 
 New icons come out in new releases. Icons marked "since" a version need at least that version installed: \`npm install kubai-icons-react@latest\` (or the package you use).
@@ -738,6 +794,7 @@ New icons come out in new releases. Icons marked "since" a version need at least
 ## Guides and comparisons
 
 - [Next.js](${SITE}/docs/guides/nextjs/), [Nuxt](${SITE}/docs/guides/nuxt/), [Tailwind CSS](${SITE}/docs/guides/tailwind/), [shadcn/ui](${SITE}/docs/guides/shadcn-ui/), [no build step](${SITE}/docs/guides/no-build/): framework guides
+- [Using icons](${SITE}/docs/guides/using-icons/): which size, style and color to use where, labels, and icons with two states
 - [Play from a button](${SITE}/docs/guides/button-hover/), [colors and dark mode](${SITE}/docs/guides/colors-dark-mode/), [design tools](${SITE}/docs/guides/figma/): usage guides
 - [Lucide](${SITE}/docs/compare/lucide/), [Heroicons](${SITE}/docs/compare/heroicons/), [Phosphor](${SITE}/docs/compare/phosphor/), [Tabler Icons](${SITE}/docs/compare/tabler/), [Hugeicons](${SITE}/docs/compare/hugeicons/), [Material Symbols](${SITE}/docs/compare/material-symbols/), [Font Awesome](${SITE}/docs/compare/font-awesome/): comparisons, with name tables for switching
 - [Icon sets](${SITE}/icons/sets/): icons picked for one kind of product, such as dashboards, online stores, chat apps, media players and smart home apps

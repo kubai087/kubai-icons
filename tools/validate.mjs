@@ -6,6 +6,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { loadIcons, categories, root, releases, styleReleases } from './registry.mjs';
+import { checkDirectional } from './directional.mjs';
+import { checkKeywords } from './keywords.mjs';
+import { ALL as lineIcons } from '../styles/line/icons.mjs';
+import { checkStates } from '../styles/line/states.mjs';
 import { renderInner } from '../packages/core/src/render.js';
 
 const NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -14,8 +18,6 @@ export function validate(icons, badges) {
   const out = [];
   const cats = new Set(categories.map((c) => c.id));
   const seen = new Map();
-  const keywords = JSON.parse(fs.readFileSync(path.join(root, 'icons', 'keywords.json'), 'utf8'));
-  let missing = 0;
   for (const ic of icons) {
     const where = ic.base ? `${ic.name} (from ${ic.file})` : ic.file;
     const bad = (msg) => out.push(`${where}: ${msg}`);
@@ -27,10 +29,6 @@ export function validate(icons, badges) {
     if (!cats.has(ic.category)) bad(`unknown category "${ic.category}"`);
     if (!Array.isArray(ic.tags) || !ic.tags.length || ic.tags.some((t) => typeof t !== 'string' || !t.trim())) bad('tags must be a non-empty list of strings');
     if (!ic.base) {
-      const kw = keywords[ic.name];
-      // Icons being drawn have no keywords yet; a pull request must have them.
-      if (!kw) { if (process.env.CI) bad('needs an entry in icons/keywords.json'); else missing++; }
-      else for (const facet of ['shape', 'object', 'meaning', 'action', 'zh']) if (!Array.isArray(kw[facet]) || !kw[facet].length) bad(`icons/keywords.json needs a non-empty "${facet}" list`);
       if (typeof ic.svg !== 'function' || typeof ic.target !== 'function' || typeof ic.draw !== 'function') bad('needs svg(u), target(hover, state) and draw(p, E)');
       for (const v of ic.variants || []) if (!badges.has(v)) bad(`unknown badge "${v}"`);
       if (new Set(ic.variants || []).size !== (ic.variants || []).length) bad('variants repeat a badge');
@@ -61,7 +59,14 @@ export function validate(icons, badges) {
   checkVersions('icons/versions.json', releases, icons.filter((ic) => !ic.base).map((ic) => ic.name));
   checkVersions('icons/versions-duotone.json', styleReleases.duotone, namesIn('icons-duotone'));
   checkVersions('icons/versions-line.json', styleReleases.line, namesIn('icons-line'));
-  if (missing) console.warn(`${missing} icons have no keywords yet; CI will require them.`);
+  // An icon still being drawn may lack its search words, its place among the icons with two states
+  // (styles/line/states.mjs) or those with a direction (icons/directional.json); a pull request
+  // must have all three.
+  const released = new Set(Object.values(styleReleases.line).flat()), fresh = Object.keys(lineIcons).filter((n) => !released.has(n));
+  const words = [...checkKeywords(icons), ...checkStates(lineIcons, { fresh }), ...checkDirectional(icons)], broken = (w) => /^(icons\/|states\.mjs)/.test(w);
+  const unfinished = words.filter((w) => !broken(w));
+  out.push(...(process.env.CI ? words : words.filter(broken)));
+  if (!process.env.CI && unfinished.length) console.warn(`${unfinished.join('\n')}\nCI will require these.`);
   return out;
 }
 

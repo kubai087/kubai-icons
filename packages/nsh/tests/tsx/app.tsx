@@ -1,5 +1,5 @@
 import { mount, signal, Text, View } from "nsh";
-import { LineIcon, TrashIcon, XIcon } from "../../tsx/line.ts";
+import { LineIcon, MicToggle, TrashIcon, XIcon } from "../../tsx/line.ts";
 import { DuotoneIcon, Heart } from "../../tsx/duotone.ts";
 import { BookmarkIcon, FolderPlus, LayeredIcon } from "../../tsx/layered.ts";
 
@@ -7,6 +7,7 @@ function App() {
   const hovered = signal(false);
   const saved = signal(false);
   const closed = signal(false);
+  const listening = signal(true);
   return (
     <View>
       <View onMouseEnter={() => hovered.set(true)} onMouseLeave={() => hovered.set(false)}>
@@ -18,6 +19,8 @@ function App() {
       <LayeredIcon icon={FolderPlus} variant="soft" semanticBadge label="Layered" />
       <Text onPress={() => saved.set(!saved())}>Save</Text>
       <LayeredIcon icon={BookmarkIcon} active={saved()} label="Saved" />
+      <Text onPress={() => listening.set(!listening())}>Mute</Text>
+      <LineIcon icon={MicToggle} active={listening()} label="Microphone" />
     </View>
   );
 }

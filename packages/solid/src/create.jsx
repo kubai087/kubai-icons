@@ -1,5 +1,5 @@
-import { createEffect, createMemo, createUniqueId, on, onCleanup, splitProps } from 'solid-js';
-import { animate, bindTrigger, badgeStyle, lineIconMarkup, triggerHost, VARIANTS } from 'kubai-icons/runtime';
+import { createEffect, createMemo, createUniqueId, on, onCleanup, splitProps, untrack } from 'solid-js';
+import { animate, bindTrigger, badgeStyle, lineIconMarkup, setTitle, triggerHost, VARIANTS } from 'kubai-icons/runtime';
 
 const VIEWBOX = '0 -3 31 31';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -21,12 +21,17 @@ export function KubaiIcon(props) {
   const id = 'k' + createUniqueId();
   const size = () => props.size ?? 24;
   const labelled = () => Boolean(props.title || props['aria-label'] || props['aria-labelledby']);
+  // The state the icon was last in. The markup starts from it; later changes are played on the page.
+  const first = untrack(() => props.active ?? props.defaultActive);
+  let last = first;
   const html = createMemo(() => {
     const icon = props.icon;
     const markup = icon.style === 'line'
-      ? lineIconMarkup(icon, { strokeWidth: props.strokeWidth, variant: props.variant })
+      ? lineIconMarkup(icon, { strokeWidth: props.strokeWidth, variant: props.variant, active: first })
       : icon.markup;
-    return (props.title ? `<title>${esc(props.title)}</title>` : '') + markup.replace(/__K__/g, id);
+    // A new title is written into the drawing on the page (setTitle below), so a change under way plays on.
+    const title = untrack(() => props.title);
+    return (title ? `<title>${esc(title)}</title>` : '') + markup.replace(/__K__/g, id);
   });
   const classes = () => {
     const { name, style } = props.icon;
@@ -51,13 +56,13 @@ export function KubaiIcon(props) {
     () => [props.icon, html(), props.variant, props.trigger ?? 'hover'],
     ([icon, , variant, trigger]) => {
       if (!svg) return;
-      const active = props.active ?? props.defaultActive;
+      const active = props.active ?? last;
       const ctl = controller = animate(svg, icon, { state: active ? { active: true } : {}, variant });
       if (props.hover !== undefined) ctl.hover(props.hover, true);
       const host = triggerHost(svg, icon, trigger);
       const unbind = host
         ? bindTrigger(host, ctl, icon, (next) => {
-          if (props.active === undefined) ctl.state({ active: next });
+          if (props.active === undefined) { last = next; ctl.state({ active: next }); }
           props.onActiveChange?.(next);
         })
         : undefined;
@@ -68,6 +73,7 @@ export function KubaiIcon(props) {
       };
     }
   );
+  watch(() => props.title, (title) => { if (svg) setTitle(svg, title); });
   watch(() => props.hover, (hover) => {
     if (hover !== undefined) controller?.hover(hover);
   });

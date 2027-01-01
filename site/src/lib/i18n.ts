@@ -25,8 +25,10 @@ export const hasIconPages = (locale: Locale) => locale === "en" || locale === "z
 const ICON_PAGE = /^\/icons\/(?!submit\/|sets\/)([^/?#]+)\/$/;
 // Icon sets are written in English and Simplified Chinese only.
 const SETS_PAGE = /^\/icons\/sets\//;
+// Guides that are not translated into the other languages yet.
+const EN_ZH_GUIDES = new Set(["/docs/guides/using-icons/"]);
 /** True for an English address that exists only in English and Simplified Chinese. */
-export const isEnZhOnly = (path: string) => ICON_PAGE.test(path) || SETS_PAGE.test(path);
+export const isEnZhOnly = (path: string) => ICON_PAGE.test(path) || SETS_PAGE.test(path) || EN_ZH_GUIDES.has(path);
 
 /** The language of a path. */
 export function localeOf(path: string | null | undefined): Locale {
@@ -44,6 +46,9 @@ export function localize(path: string, locale: Locale) {
   if (icon) return `/${locale}/icons/?icon=${icon[1]}`;
   // Elsewhere the nearest page that every language has.
   if (SETS_PAGE.test(bare)) return `/${locale}/icons/`;
+  if (EN_ZH_GUIDES.has(bare)) return `/${locale}/docs/`;
+  // A link to one section of such a guide opens it in English.
+  if (EN_ZH_GUIDES.has(bare.split("#")[0])) return bare;
   return `/${locale}${bare}`;
 }
 

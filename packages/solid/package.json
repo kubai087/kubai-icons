@@ -4,7 +4,7 @@
   "description": "Kubai Icons as Solid components: tree-shakable, SSR-friendly, animated on hover.",
   "license": "MIT",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": ["*.css"],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -27,12 +27,15 @@
     },
     "./line": { "types": "./dist/line/index.d.ts", "default": "./dist/line/index.js" },
     "./line/icons/*": { "types": "./dist/icon-module.d.ts", "default": "./dist/line/icons/*.js" },
+    "./line/toggles": { "types": "./dist/line/toggles/index.d.ts", "default": "./dist/line/toggles/index.js" },
+    "./line/toggles/*": { "types": "./dist/icon-module.d.ts", "default": "./dist/line/toggles/*.js" },
     "./line/dynamic": {
       "types": "./dist/line/dynamic.d.ts",
       "solid": "./dist/line/dynamic.jsx",
       "browser": "./dist/line/dynamic.dom.js",
       "default": "./dist/line/dynamic.ssr.js"
     },
+    "./rtl.css": "./dist/rtl.css",
     "./package.json": "./package.json"
   },
   "imports": {

@@ -42,3 +42,31 @@ Props include `size`, `color`, `variant`, `badgeColor`, `trigger` (`hover`,
 `title`, plus SVG attributes. Line icons take `strokeWidth` and the variants
 `outline`, `line-duo`, `fill`, or `solid-tint`, and can be reshaped anywhere from
 `round` to `sharp` via `npx kubai-icons-style@latest` ([style engine guide](https://icons.kubai.design/docs/guides/style-engine/)).
+
+## Two states
+
+`kubai-icons-solid/line/toggles` has the line icons that turn into another: a heart that fills, a microphone that gets its slash, play that becomes pause.
+
+The button keeps the state and the icon shows it. Change the state once per click: in the button's click handler or through `onActiveChange`, not in both, or the two changes cancel out.
+
+```tsx
+import { MicToggle } from 'kubai-icons-solid/line/toggles';
+
+<button aria-label="Microphone" aria-pressed={on()} onClick={() => setOn(!on())}>
+  <MicToggle active={on()} trigger="parent" />
+</button>
+```
+
+Icons that report a finished action, such as `CopyToggle`, need no state. They show a check when the button is clicked and go back after a moment.
+
+```tsx
+<button aria-label="Copy link" onClick={copyLink}>
+  <CopyToggle trigger="parent" />
+</button>
+```
+
+Those for navigation, such as `HomeTabToggle`, stay chosen when they are clicked again.
+
+## Right-to-left pages
+
+Import `kubai-icons-solid/rtl.css` to mirror the icons that point along the line of reading, such as back, reply and send, wherever the text runs right to left. The class `kubai-keep` leaves an icon as it is, and `kubai-mirror` mirrors any other one. See [using icons](https://icons.kubai.design/docs/guides/using-icons/).

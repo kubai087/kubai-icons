@@ -11,9 +11,11 @@
   let svg = $state();
   let controller = $state.raw();
   let selected = $derived(active ?? defaultActive);
+  // The markup starts from the state the icon has at first; later changes are played on the page.
+  const first = untrack(() => active ?? defaultActive);
   let labelled = $derived(title || attrs['aria-label'] || attrs['aria-labelledby']);
   let markup = $derived((icon.style === 'line'
-    ? lineIconMarkup(icon, { strokeWidth, variant })
+    ? lineIconMarkup(icon, { strokeWidth, variant, active: first })
     : icon.markup).replace(/__K__/g, id));
   let ink = $derived({
     ...(!icon.style && VARIANTS[variant]),

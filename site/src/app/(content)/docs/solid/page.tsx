@@ -38,6 +38,26 @@ export default function Page() {
       <Code lang="tsx" code={`import { DynamicIcon } from "kubai-icons-solid/dynamic";
 
 <DynamicIcon name="folder" size={28} />`} />
+      <h2 id="states">Icons with two states</h2>
+      <p>Some line icons turn into another one: a heart fills in, a microphone gets a slash, and Play becomes Pause.</p>
+      <p>Import them from <code>kubai-icons-solid/line/toggles</code>. Your app keeps the state, and the icon shows it through <code>active</code>:</p>
+      <Code lang="tsx" code={`import { createSignal } from "solid-js";
+import { MicToggle } from "kubai-icons-solid/line/toggles";
+
+export function MicButton() {
+  const [on, setOn] = createSignal(true);
+  return (
+    <button type="button" aria-label="Microphone" aria-pressed={on()} onClick={() => setOn(!on())}>
+      <MicToggle active={on()} trigger="parent" />
+    </button>
+  );
+}`} />
+      <p>Change the state once per click, in the button&apos;s click handler or through <code>onActiveChange</code>. If both change it, the icon stays as it was.</p>
+      <p>An icon that reports a finished action, such as <code>CopyToggle</code>, needs no state. It shows a check when the button is pressed and goes back after about 1.6 seconds:</p>
+      <Code lang="tsx" code={`<button type="button" aria-label="Copy link" onClick={copyLink}>
+  <CopyToggle trigger="parent" />
+</button>`} />
+      <p>The <Link href="/icons/?style=line&category=states">icon browser</Link> has the code for every icon with two states. <Link href="/docs/guides/using-icons/#states">Using icons</Link> explains when to use them and how to name the button.</p>
     </Prose>
   );
 }

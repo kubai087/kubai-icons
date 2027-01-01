@@ -10,7 +10,7 @@ let package = Package(
         .library(name: "KubaiIcons", targets: ["KubaiIcons"]),
     ],
     targets: [
-        .target(name: "KubaiIcons", resources: [.copy("Resources/layered.json.deflate"), .copy("Resources/layered-motion.js.deflate"), .copy("Resources/duotone.json.deflate"), .copy("Resources/line.json.deflate")]),
+        .target(name: "KubaiIcons", resources: [.copy("Resources/layered.json.deflate"), .copy("Resources/layered-motion.js.deflate"), .copy("Resources/duotone.json.deflate"), .copy("Resources/line.json.deflate"), .copy("Resources/toggles")]),
         .testTarget(name: "KubaiIconsTests", dependencies: ["KubaiIcons"]),
     ]
 )

@@ -22,6 +22,8 @@ const now = () => (typeof performance !== 'undefined' ? performance.now() : Date
  * Returns { hover(on), state(next), hovered, active, svg, destroy() }.
  */
 export function animate(svg, icon, { state = {}, variant } = {}) {
+  // An icon with two states brings its own engine (line-state.js), so only pages that use one load it.
+  if (icon.animate) return icon.animate(svg, { state, variant });
   // Two-tone icons carry their motion as poses, played by their own runtime.
   if (icon.style === 'duotone') return animateDuotone(svg, icon);
   // Line icons play their spring motion; the variant decides how the draw effect shows.
@@ -106,15 +108,19 @@ const STATE_GLYPH = /^(check|circle|dot|chevrons?-[a-z-]+|loader(-[a-z-]+)?)$/;
  * 'hover': the icon itself. 'parent': the closest [data-kubai-trigger], else the parent element.
  * 'auto': the closest interactive element (button, link, tab, menu item, switch, listbox option
  * or [data-kubai-trigger]); null when there is none, inside [data-kubai-still], and for state
- * glyphs (check, circle, dot, chevron-*, chevrons-*, loader*). 'none': null.
+ * glyphs (check, circle, dot, chevron-*, chevrons-*, loader*) that no click turns. 'none': null.
  */
 export function triggerHost(el, icon, trigger = 'hover') {
   if (trigger === 'none') return null;
   if (trigger === 'parent') return el.closest('[data-kubai-trigger]') || el.parentElement || el;
   if (trigger !== 'auto') return el;
-  if (STATE_GLYPH.test(icon.name) || el.closest('[data-kubai-still]')) return null;
+  if ((!icon.tap && STATE_GLYPH.test(icon.name)) || el.closest('[data-kubai-still]')) return null;
   return el.closest(CARRIERS);
 }
+
+// When an icon that reports something done goes back, by its <svg>: a new stroke width or variant
+// draws the icon again and binds it anew, and it still goes back on time.
+const dueAt = new WeakMap();
 
 const disabled = (el) => { try { return el.matches(':disabled, [aria-disabled="true"]'); } catch { return false; } };
 
@@ -141,11 +147,18 @@ export function bindTrigger(target, ctl, icon, onToggle) {
     focused = true; count++; ctl.hover(true);
   };
   const blur = () => { if (!focused) return; focused = false; count = Math.max(0, count - 1); if (!count) ctl.hover(false); };
+  const turn = (active) => { if (onToggle) onToggle(active); else ctl.state({ active }); };
+  const goBack = (wait) => { due = setTimeout(() => { dueAt.delete(ctl.svg); if (ctl.active) turn(false); }, wait); };
   const click = (e) => {
     if (target !== ctl.svg && disabled(target)) return;
     if (icon.tap) {
-      const active = !ctl.active;
-      if (onToggle) onToggle(active); else ctl.state({ active });
+      // The entry of the current page stays chosen when it is clicked again.
+      if (!icon.back) { if (icon.kind !== 'select' || !ctl.active) turn(!ctl.active); return; }
+      // An icon that reports something done goes back by itself; a click meanwhile reports it again.
+      clearTimeout(due);
+      dueAt.set(ctl.svg, now() + icon.back);
+      turn(true);
+      goBack(icon.back);
       return;
     }
     // Touch has no hover: a tap plays the motion forward and back.
@@ -153,8 +166,8 @@ export function bindTrigger(target, ctl, icon, onToggle) {
   };
   const handlers = { pointerenter: enter, pointerleave: leave, click, focusin: focus, focusout: blur };
   const listen = (types, add) => { for (const type of types) target[add ? 'addEventListener' : 'removeEventListener'](type, run); };
-  let watch;
-  const off = () => { watch?.disconnect(); listen(Object.keys(handlers), false); };
+  let watch, due;
+  const off = () => { watch?.disconnect(); clearTimeout(due); listen(Object.keys(handlers), false); };
   // An icon taken off the page stops listening to the parent it was bound to.
   const run = (e) => { if (ctl.svg && !ctl.svg.isConnected) off(); else handlers[e.type](e); };
   // Chromium makes an <svg> with focus listeners focusable: a click draws a focus ring around it
@@ -171,7 +184,19 @@ export function bindTrigger(target, ctl, icon, onToggle) {
     watch = new MutationObserver(listenFocus);
     watch.observe(target, { attributeFilter: ['tabindex'] });
   }
+  if (icon.back && dueAt.has(ctl.svg)) goBack(Math.max(0, dueAt.get(ctl.svg) - now()));
   return off;
+}
+/** Names an icon on the page, or takes its name away, without drawing it again: its motion goes on. */
+export function setTitle(svg, title) {
+  let el = svg.firstElementChild;
+  if (el?.localName !== 'title') {
+    if (!title) return;
+    el = svg.ownerDocument.createElementNS('http://www.w3.org/2000/svg', 'title');
+    svg.prepend(el);
+  }
+  if (!title) el.remove();
+  else if (el.textContent !== String(title)) el.textContent = title;
 }
 export { badgeStyle, uid } from './icon.js';
 export { lineIconMarkup, lineStill, LINE_VARIANTS, LINE_STROKE } from './line.js';

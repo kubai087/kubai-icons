@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"MODULE/internal/flat"
+	"MODULE/line"
 )
 
 var nums = regexp.MustCompile(`-?\d*\.?\d+(?:e-?\d+)?`)
@@ -276,5 +277,115 @@ func TestLineWidthsMatchWeb(t *testing.T) {
 				}
 			}
 		}
+	}
+}
+
+var allVariants = []flat.Variant{flat.Outline, flat.LineDuo, flat.Fill, flat.SolidTint}
+
+// The films of the icons with two states read as on the web.
+func TestTogglesMatchWeb(t *testing.T) {
+	dir := os.Getenv("KUBAI_MOTION_REFERENCE")
+	if dir == "" {
+		t.Skip("set KUBAI_MOTION_REFERENCE to the folder tools/line-film-reference.mjs writes to")
+	}
+	b, e := os.ReadFile(filepath.Join(dir, "line-toggle-reference.json"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	var ref map[string][][]float64
+	if e = json.Unmarshal(b, &ref); e != nil {
+		t.Fatal(e)
+	}
+	if len(ref) != len(toggles) {
+		t.Fatal("reference and catalog sizes differ")
+	}
+	for _, get := range toggles {
+		ic := get()
+		for _, r := range ref[strings.TrimSuffix(ic.Name(), "-toggle")] {
+			got := flat.FilmNumbers(ic, int(r[0]), int(r[1]), int(r[2]), r[3])
+			if len(got) != len(r)-4 {
+				t.Fatalf("%s %v: %d numbers, want %d", ic.Name(), r[:4], len(got), len(r)-4)
+			}
+			for i, v := range got {
+				if math.Abs(v-r[i+4]) > .001 {
+					t.Fatalf("%s %v: number %d is %g, on the web %g", ic.Name(), r[:4], i, v, r[i+4])
+				}
+			}
+		}
+	}
+}
+
+var black = flat.Paint{Ink: "#000000", Light: "#949494", Fill: "#CCCCCC", Badge: "#000000"}
+
+// A change taken back ends where it began, and one left alone in the other state, drawn as if nothing had moved.
+func TestTogglesRest(t *testing.T) {
+	still := func(ic *flat.Icon, v flat.Variant, active bool) string {
+		var p flat.Player
+		p.Show(ic, v, 0, active, false, true, at(0))
+		svg, more := p.Frame(at(0), black)
+		if more {
+			t.Fatal(ic.Name(), "moves at rest")
+		}
+		return string(svg)
+	}
+	for _, get := range toggles {
+		ic := get()
+		if !ic.Tap() {
+			t.Fatal(ic.Name(), "has no states")
+		}
+		for _, v := range allVariants {
+			for _, from := range []bool{false, true} {
+				var p flat.Player
+				p.Show(ic, v, 0, from, false, false, at(0))
+				p.Show(ic, v, 0, !from, false, false, at(10))
+				svg, more := p.Frame(at(130), black)
+				if !more || strings.Contains(string(svg), "@") || strings.Contains(string(svg), "NaN") {
+					t.Fatalf("%s %v from %v: %v %s", ic.Name(), v, from, more, svg)
+				}
+				if clipsMasks && strings.Contains(string(svg), "<mask") {
+					t.Fatal(ic.Name(), "draws a mask")
+				}
+				if svg, more = p.Frame(at(6000), black); more || string(svg) != still(ic, v, !from) {
+					t.Fatalf("%s %v from %v does not rest in the other state", ic.Name(), v, from)
+				}
+				p.Show(ic, v, 0, from, false, false, at(7000))
+				p.Show(ic, v, 0, !from, false, false, at(7090))
+				if svg, more = p.Frame(at(7600), black); more || string(svg) != still(ic, v, !from) {
+					t.Fatalf("%s %v from %v does not go back", ic.Name(), v, from)
+				}
+			}
+		}
+	}
+}
+
+// A hover motion the change cuts short goes on under it; the pointer sets off no other until it comes anew.
+func TestToggleHover(t *testing.T) {
+	ic := line.BellToggle()
+	var p flat.Player
+	frame := func(ms float64) (string, bool) {
+		svg, more := p.Frame(at(ms), black)
+		return string(svg), more
+	}
+	p.Show(ic, flat.Outline, 0, true, false, false, at(0))
+	p.Show(ic, flat.Outline, 0, true, true, false, at(10))
+	if _, more := frame(160); !more {
+		t.Fatal("no hover motion")
+	}
+	p.Show(ic, flat.Outline, 0, false, true, false, at(160))
+	cut, _ := frame(200)
+	var q flat.Player
+	q.Show(ic, flat.Outline, 0, true, false, false, at(0))
+	q.Show(ic, flat.Outline, 0, false, false, false, at(160))
+	if plain, _ := q.Frame(at(200), black); string(plain) == cut {
+		t.Fatal("the hover motion stopped at once")
+	}
+	p.Show(ic, flat.Outline, 0, false, true, false, at(4000))
+	if _, more := frame(4050); more {
+		t.Fatal("the change set off a hover motion")
+	}
+	p.Show(ic, flat.Outline, 0, false, false, false, at(4100))
+	p.Show(ic, flat.Outline, 0, false, true, false, at(4200))
+	if _, more := frame(4250); !more {
+		t.Fatal("the pointer is no longer answered")
 	}
 }

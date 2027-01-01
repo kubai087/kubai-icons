@@ -52,14 +52,28 @@ export default defineIcon({
 
 ## Keywords
 
-Every icon needs an entry in `icons/keywords.json`, which the website searches and lists:
+Every icon needs an entry in `icons/keywords.json`, one in Chinese in `icons/keywords.zh.json`, and
+a place in at least one scene of `icons/scenes.json`; the website searches all three.
+[`keywords.md`](keywords.md) says how to find the words, from what the picture shows to the moments
+people need it in. The first `zh` word is the icon's
+name on the Chinese pages, so make it the same as the icon's `zh` field.
 
-- `shape`: the silhouette and main forms (`circle`, `rectangle`, `tab`).
-- `object`: other names for what is drawn.
-- `meaning`: what it stands for in an interface.
-- `action`: what a user does with it, or the feature it labels.
-- `zh`: Simplified Chinese search words. The first one is the icon's name on the Chinese
-  pages, so make it the same as the icon's `zh` field.
+```bash
+node tools/keywords.mjs            # checks every entry
+node tools/keywords.mjs inbox      # one icon: what it lacks, and its nearest neighbours
+```
+
+## Direction
+
+An icon that points along the line of reading, such as back, reply, a list or a sidebar, is
+mirrored in right-to-left pages by `kubai-icons/rtl.css`. `icons/directional.json` lists these
+icons under `mirror`, and under `keep` the ones whose names say a direction but which stay as they
+are, each group with its reason. `npm run validate` asks about a new icon whose name has a word
+such as `left`, `back` or `list` until it is in one of the two.
+
+```bash
+node tools/directional.mjs         # checks the lists and prints the icons that are mirrored
+```
 
 ## Translations
 
@@ -147,6 +161,8 @@ node tools/line-import.mjs --only name
 ```
 
 This writes `icons-line/<name>.json`: the icon's layers at strokes 1.5, 2 and 2.5 for each variant, and its hover motion, as plain data, which `tools/build.mjs` renders into the packages; the runtime draws any other stroke from the nearest of the three. Use the layered icon's name when the object is the same, so the styles switch by import path; the icon then takes its category and search words from the layered one. `node tools/line-import.mjs --check`, also run by the tests, fails when `icons-line/` is out of step with the skill, and `tests/line.test.js` checks that the packages draw every icon exactly as the skill does.
+
+Some icons have two states that one control turns between: a heart that fills, a microphone that gets its slash. `styles/line/states.mjs` lists them by kind, and the icons that were considered and turned down, with the reason. Section 5.2 of `styles/line/GUIDE.md` says which icons deserve it. Every new line icon goes into one of the two lists; `node styles/line/states.mjs --only name` asks the questions, and `npm run validate` fails in CI while an icon is undecided. The build makes `kubai-icons/line/toggles` from the list, and `packages/core/src/line-state.js` plays the change. Parts with the same name in both icons turn into each other by themselves; `move` in the list sets any other change. Only an object that opens towards the viewer, such as a door or a folder, is drawn in depth; every other icon moves in the plane. Choose what the object would do, and look at the frames between the states in every variant, at 64 px or more.
 
 ## Release versions
 

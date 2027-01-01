@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // interface: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: check x plus minus filter sort star-half sparkles pin link-2 unlink paperclip circle-alert circle-help circle-minus triangle-alert ban checkbox toggle menu more-horizontal more-vertical maximize minimize zoom-in zoom-out loader command option cursor pointer mouse-pointer-click hand-grab
-import { n, P, S, D, thumbPalm, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, flatHead, shell, line, solid } from '../parts.mjs';
+import { n, P, S, D, thumbPalm, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, flatHead, rimmed, shell, line, solid } from '../parts.mjs';
 import { slash, badge, enclose, counterOf, gapOf, circ } from '../kit.mjs';
 import { off, offFill, notched } from '../variants.mjs';
 import SHAPES, { ngon } from './shapes.mjs';
@@ -870,11 +870,12 @@ const SET = {
       const [x, y, R] = AI_SPARK;
       return [
         ...lens(g).map((l) => ({ ...l, role: P })),
+        rimmed(g, LENS.c, LENS.c, LENS.R, 'lens', P),
         shell(sparkle(g, x, y, R, { k: 0.42, tip: 0.6, waist: 0.4 }), { n: 'spark', role: S, part: 'badge', cutD: circ(23, 1, AI_CUT + gapOf(g.s)), at: [x, y] })
       ];
     },
     // The lens looks round and the sparkle twinkles.
-    fx: [{ t: 'orbit', on: ['lens', 'handle'], R: 0.8 }, { t: 'keys', on: ['spark'], o: [AI_SPARK[0], AI_SPARK[1]], s: [0.7, 1.02] }]
+    fx: [{ t: 'orbit', on: ['lens', 'lens-open', 'handle'], R: 0.8 }, { t: 'keys', on: ['spark'], o: [AI_SPARK[0], AI_SPARK[1]], s: [0.7, 1.02] }]
   },
   'settings-hexagon': {
     label: '设置（六边形）', key: 'square',

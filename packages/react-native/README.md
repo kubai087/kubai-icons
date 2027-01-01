@@ -62,6 +62,37 @@ Icons and areas only watch touches, so the buttons and lists around them get the
 
 With the system's setting to reduce motion on, line icons stay still, and layered and two-tone icons change pose without moving.
 
+## Two states
+
+`kubai-icons-react-native/line/toggles` has the line icons that turn into another: a heart that fills, a microphone that gets its slash, play that becomes pause. As with the other icons, import them one at a time. The button keeps the state, and `active` shows it:
+
+```tsx
+import MicToggle from 'kubai-icons-react-native/line/toggles/mic';
+
+<Pressable
+  accessibilityRole="togglebutton"
+  accessibilityLabel="Microphone"
+  accessibilityState={{ checked: on }}
+  onPress={() => setOn(!on)}
+>
+  <MicToggle active={on} />
+</Pressable>
+```
+
+Icons that report a finished action, such as `CopyToggle`, need no state. They show a check when they are tapped and go back after a moment:
+
+```tsx
+import CopyToggle from 'kubai-icons-react-native/line/toggles/copy';
+
+<KubaiMotionArea>
+  <Pressable accessibilityRole="button" accessibilityLabel="Copy link" onPress={copyLink}>
+    <CopyToggle />
+  </Pressable>
+</KubaiMotionArea>
+```
+
+Those for navigation, such as `HomeTabToggle`, stay chosen when they are tapped again.
+
 ## Props
 
 | Prop | |

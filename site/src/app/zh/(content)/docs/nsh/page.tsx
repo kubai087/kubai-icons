@@ -55,6 +55,21 @@ fn Icons() -> impl IntoElement {
   <LineIcon icon={TrashIcon} hover={hovered()} />
   <Text>Delete</Text>
 </View>`} />
+      <h2 id="states">具有两种状态的图标</h2>
+      <p>部分线性图标可以变为另一个图标，例如心形由线性变为面性、麦克风添加斜线、播放变为暂停。</p>
+      <p>这类图标的名称以 <code>Toggle</code> 结尾。状态由应用保存，图标通过 <code>active</code> 显示该状态：</p>
+      <Code lang="tsx" code={`import { LineIcon, MicToggle } from "kubai-icons-nsh/line";
+
+const listening = signal(true);
+
+<View onPress={() => listening.set(!listening())}>
+  <LineIcon icon={MicToggle} active={listening()} label="麦克风" />
+</View>`} />
+      <Code lang="rust" code={`use kubai_icons_nsh::{line, line_icon};
+
+line_icon().icon(line::mic_toggle()).active(listening).label("麦克风")`} />
+      <p>完成反馈类图标（例如 <code>CopyToggle</code>）在开启时显示对勾，应在约 1.6 秒后将状态恢复为关闭。</p>
+      <p>在<Link href="/zh/icons/?style=line&category=states">图标库</Link>中可以复制每个此类图标的代码。适用场景和按钮的命名方式见<Link href="/zh/docs/guides/using-icons/#states">图标使用指南</Link>。</p>
       <h2>属性</h2>
       <table>
         <thead><tr><th>名称</th><th>说明</th></tr></thead>
@@ -69,7 +84,7 @@ fn Icons() -> impl IntoElement {
           <tr><td><code>fillColor</code></td><td>线性图标：solid-tint 变体中填充区域的颜色。</td></tr>
           <tr><td><code>badgeColor</code></td><td>角标（例如加号或对勾）的颜色。</td></tr>
           <tr><td><code>semanticBadge</code></td><td>改为按含义给角标上色：添加为绿色，移除为红色。</td></tr>
-          <tr><td><code>active</code></td><td>分层图标：切换有开启状态的图标（例如书签）。</td></tr>
+          <tr><td><code>active</code></td><td>切换具有开启状态的图标，例如线性图标 <code>MicToggle</code> 和分层风格的书签。</td></tr>
         </tbody>
       </table>
       <p>在 Rust 中，属性名改为下划线写法，例如 <code>stroke_width</code>；变体类型为 <code>LineVariant</code> 和 <code>LayeredVariant</code>。</p>

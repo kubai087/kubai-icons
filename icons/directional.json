@@ -1,0 +1,36 @@
+{
+  "mirror": [
+    { "why": "Points back or forward along the page: the previous or next step, page or level.",
+      "icons": ["arrow-left", "arrow-right", "arrow-big-left", "arrow-big-right", "arrow-left-to-line", "arrow-right-to-line", "arrow-left-from-line", "arrow-right-from-line", "chevron-left", "chevron-right", "chevrons-left", "chevrons-right", "chevron-first", "chevron-last", "circle-arrow-left", "circle-arrow-right", "circle-chevron-left", "circle-chevron-right", "square-arrow-left", "square-arrow-right", "square-chevron-left", "square-chevron-right", "corner-down-left", "corner-down-right", "corner-left-down", "corner-left-up", "corner-right-down", "corner-right-up", "corner-up-left", "corner-up-right"] },
+    { "why": "Goes out of or into a place, on the side where the line of text ends or begins.",
+      "icons": ["arrow-up-left", "arrow-up-right", "arrow-down-left", "arrow-down-right", "circle-arrow-up-right", "square-arrow-up-right", "external-link", "external-link-circle", "log-in", "log-out", "export", "screen-share", "screen-share-off", "message-square-share"] },
+    { "why": "Undoes, answers or passes on: back is where reading starts, forward where it goes.",
+      "icons": ["undo", "undo-2", "redo", "redo-2", "reply", "reply-ai", "reply-all", "forward", "phone-forwarded", "message-circle-reply", "message-square-reply", "version-rollback", "data-forwarding", "send", "send-ai", "send-horizontal", "circle-send"] },
+    { "why": "Removes the character before the cursor, which is on the other side.",
+      "icons": ["backspace", "delete"] },
+    { "why": "Lines of text or a list, which begin on the other side.",
+      "icons": ["list", "list-ai", "list-minus", "list-plus", "list-x", "list-tree", "list-view", "layout-list", "indent", "outdent", "wrap-text", "table-of-contents", "text-quote"] },
+    { "why": "A layout whose sidebar or steps begin on the other side.",
+      "icons": ["sidebar", "sidebar-ai", "layout-sidebar", "layout-panel-left", "panel-left-close", "panel-left-open", "panel-right", "panel-right-close", "panel-right-open", "panels-left-bottom", "panels-right-bottom", "panels-top-left", "workflow", "workflow-ai", "workflow-steps"] },
+    { "why": "Sound leaves the speaker in the direction of reading.",
+      "icons": ["speaker", "speaker-off", "volume", "volume-1", "volume-2", "volume-ai", "volume-minus", "volume-plus", "volume-x"] },
+    { "why": "A trend runs along the line of reading.",
+      "icons": ["trending-up", "trending-up-ai", "trending-up-down", "trending-down"] }
+  ],
+  "keep": [
+    { "why": "Media controls follow the direction of the tape, which is the same everywhere.",
+      "icons": ["fast-forward", "rewind", "circle-fast-forward", "circle-rewind", "skip-back", "skip-forward", "step-back", "step-forward", "list-video"] },
+    { "why": "Contains a check mark or digits, which are never mirrored.",
+      "icons": ["list-check", "list-checks", "list-checks-ai", "list-todo", "list-ordered"] },
+    { "why": "Names a side or direction that the person picks, so it must show that side.",
+      "icons": ["align-left", "align-left-ai", "align-right", "pilcrow-left", "pilcrow-right", "toggle-left"] },
+    { "why": "Looks the same mirrored, or shows both directions.",
+      "icons": ["align-center", "align-center-horizontal", "align-center-vertical", "align-horizontal-distribute-center", "align-horizontal-justify-center", "align-vertical-distribute-center", "align-vertical-justify-center", "arrow-left-right", "chevrons-left-right", "chevrons-right-left"] },
+    { "why": "Moves up or down, or has no direction.",
+      "icons": ["import", "share", "share-2", "send-to-back", "backpack", "battery-backup", "cloud-backup", "database-backup"] },
+    { "why": "An object, whose side says nothing about direction.",
+      "icons": ["smart-speaker", "clipboard-list", "flag-triangle-right", "triangle-right"] },
+    { "why": "A chart keeps the direction of the chart beside it.",
+      "icons": ["chart-step"] }
+  ]
+}

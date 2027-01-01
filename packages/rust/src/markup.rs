@@ -116,11 +116,30 @@ impl Markup {
 
     /// What goes inside the `<svg>` element.
     pub(crate) fn write(&self, layers: &Layers, paint: &Paint, width: f64) -> String {
+        self.write_only(layers, paint, width, None)
+    }
+
+    /// What goes inside the `<svg>` element, with no other layers than `only`
+    /// showing if it is given.
+    pub(crate) fn write_only(
+        &self,
+        layers: &Layers,
+        paint: &Paint,
+        width: f64,
+        only: Option<&[String]>,
+    ) -> String {
         let mut body = String::new();
         let mut uncovered = None;
+        let mut in_mask = false;
         for piece in &self.pieces {
             match piece {
-                Piece::Text(text) => body.push_str(text),
+                Piece::Text(text) => {
+                    body.push_str(text);
+                    match (text.rfind("<mask"), text.rfind("</mask")) {
+                        (None, None) => {}
+                        (open, close) => in_mask = open > close,
+                    }
+                }
                 Piece::Id => body.push_str(&paint.ids),
                 Piece::Tone(tone) => body.push_str(match tone {
                     Tone::Ink => &paint.ink,
@@ -130,7 +149,10 @@ impl Markup {
                 }),
                 Piece::Width(a, b) => body.push_str(&number(a * width + b)),
                 Piece::Layer(layer) => {
-                    if let Some(pose) = layers.get(layer) {
+                    let hidden = only.is_some_and(|only| layer != "all" && !only.contains(layer));
+                    if hidden && !in_mask {
+                        body.push_str(r#" opacity="0""#);
+                    } else if let Some(pose) = layers.get(layer) {
                         write_pose(&mut body, pose, &paint.ids);
                         if pose.clip_x.is_some() || pose.clip_y.is_some() {
                             uncovered = Some((pose.clip_x, pose.clip_y));

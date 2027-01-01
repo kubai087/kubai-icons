@@ -651,7 +651,8 @@ export const TONE = { light: 0.42, fill: 0.2 };
 export function tintOf(icon, L) {
   const shells = L.filter((l) => l.k === 'shell');
   if (icon.tint) return new Set(shells.filter((l) => icon.tint.includes(l.n)));
-  return new Set(shells.filter((l) => !l.ghost && (l.role ?? 'primary') !== 'detail'));
+  // (a shape only the fill variant draws on another part is a hole in it)
+  return new Set(shells.filter((l) => !l.ghost && !(l.only === 'fill' && l.on) && (l.role ?? 'primary') !== 'detail'));
 }
 /**
  * The parts drawn in the light tone in line-duo: icon.light names them; or else the inner parts

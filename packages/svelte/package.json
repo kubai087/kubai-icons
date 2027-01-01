@@ -4,7 +4,7 @@
   "description": "Kubai Icons as animated SVG components for Svelte 5.",
   "license": "MIT",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": ["*.css"],
   "svelte": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -16,7 +16,10 @@
     "./duotone/dynamic": { "types": "./dist/duotone/dynamic.d.ts", "svelte": "./dist/duotone/dynamic.js", "default": "./dist/duotone/dynamic.js" },
     "./line": { "types": "./dist/line/index.d.ts", "svelte": "./dist/line/index.js", "default": "./dist/line/index.js" },
     "./line/icons/*": { "types": "./dist/icon-module.d.ts", "svelte": "./dist/line/icons/*.svelte", "default": "./dist/line/icons/*.svelte" },
+    "./line/toggles": { "types": "./dist/line/toggles/index.d.ts", "svelte": "./dist/line/toggles/index.js", "default": "./dist/line/toggles/index.js" },
+    "./line/toggles/*": { "types": "./dist/icon-module.d.ts", "svelte": "./dist/line/toggles/*.svelte", "default": "./dist/line/toggles/*.svelte" },
     "./line/dynamic": { "types": "./dist/line/dynamic.d.ts", "svelte": "./dist/line/dynamic.js", "default": "./dist/line/dynamic.js" },
+    "./rtl.css": "./dist/rtl.css",
     "./package.json": "./package.json"
   },
   "files": ["dist", "LICENSE", "THIRD-PARTY-NOTICES.txt", "README.md"],

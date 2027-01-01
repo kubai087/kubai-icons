@@ -16,10 +16,10 @@ export declare function lineStill(line: NonNullable<KubaiIconData["line"]>, opti
 export declare const LINE_VARIANTS: KubaiLineVariant[];
 /** The stroke widths the line style is drawn for (0.25 to 3 in steps of 0.25) and the regular one; any width above 0 is drawn. */
 export declare const LINE_STROKE: { min: number; max: number; step: number; regular: number };
-/** The element whose hover and focus play the motion for a trigger, or null for none. 'auto': the closest button, link, tab, menu item, switch, listbox option or [data-kubai-trigger]; null outside one, inside [data-kubai-still], and for state glyphs (check, circle, dot, chevron-*, chevrons-*, loader*). */
-export declare function triggerHost(el: Element, icon: Pick<KubaiIconData, 'name'>, trigger?: KubaiTrigger): Element | null;
-export declare function bindTrigger(target: Element, controller: KubaiController, icon: Pick<KubaiIconData, 'tap'>, onToggle?: (active: boolean) => void): () => void;
-/** Creates an animated <svg> element. */
-export declare function createIcon(icon: KubaiIconData, options?: KubaiSvgOptions & { trigger?: KubaiTrigger; active?: boolean }): SVGSVGElement & { kubai?: KubaiController };
+/** The element whose hover and focus play the motion for a trigger, or null for none. 'auto': the closest button, link, tab, menu item, switch, listbox option or [data-kubai-trigger]; null outside one, inside [data-kubai-still], and for state glyphs (check, circle, dot, chevron-*, chevrons-*, loader*) that no click turns. */
+export declare function triggerHost(el: Element, icon: Pick<KubaiIconData, 'name' | 'tap'>, trigger?: KubaiTrigger): Element | null;
+export declare function bindTrigger(target: Element, controller: KubaiController, icon: Pick<KubaiIconData, 'tap' | 'kind' | 'back'>, onToggle?: (active: boolean) => void): () => void;
+/** Creates an animated <svg> element. onActiveChange reports each change of an icon with an on state that a click started, and the one back of an icon that reports something done. */
+export declare function createIcon(icon: KubaiIconData, options?: KubaiSvgOptions & { trigger?: KubaiTrigger; onActiveChange?: (active: boolean) => void }): SVGSVGElement & { kubai?: KubaiController };
 /** Replaces elements with data-kubai="<name>" by their icons. */
 export declare function replaceIcons(options: { icons: Record<string, KubaiIconData>; root?: ParentNode; attr?: string }): void;

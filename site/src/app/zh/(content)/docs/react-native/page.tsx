@@ -46,11 +46,37 @@ import Lock from "kubai-icons-react-native/line/icons/lock";
 <Folder interactive={false} />     // not at all`} />
       <ul>
         <li><code>KubaiMotionArea</code>：点按它的任意位置，里面的图标都会播放动效。它只监听事件，不影响里面的按钮；滚动不算点按。</li>
-        <li><code>active</code>：分层和双色图标在值为 true 时播放进入动效，变为 false 时返回，适合开关和选中的标签页。有两种状态的分层图标（例如 <code>bookmark</code>）则会切换到另一种状态。线性图标在值每次变为 true 时播放一次，循环动效会一直重复到值变为 false。</li>
+        <li><code>active</code>：分层和双色图标在值为 true 时播放进入动效，变为 false 时返回，适合开关和选中的标签页。具有两种状态的图标（例如 <code>bookmark</code>）则会切换到另一种状态。其他线性图标在值每次变为 true 时播放一次，循环动效会一直重复到值变为 false。</li>
         <li><code>trigger</code>：值每变化一次，动效播放一次，例如未读消息数变化时。</li>
       </ul>
       <p>设置了 <code>active</code> 或 <code>trigger</code> 的图标，点按时不再播放动效。</p>
       <p>系统开启“减弱动态效果”后，分层和双色图标会直接切换到每个姿态，线性图标保持静止。</p>
+      <h2 id="states">具有两种状态的图标</h2>
+      <p>部分线性图标可以变为另一个图标，例如心形由线性变为面性、麦克风添加斜线、播放变为暂停。</p>
+      <p>从 <code>kubai-icons-react-native/line/toggles</code> 导入这类图标。状态由应用保存，图标通过 <code>active</code> 显示该状态：</p>
+      <Code lang="tsx" code={`import { useState } from "react";
+import { Pressable } from "react-native";
+import MicToggle from "kubai-icons-react-native/line/toggles/mic";
+
+export function MicButton() {
+  const [on, setOn] = useState(true);
+  return (
+    <Pressable accessibilityRole="togglebutton" accessibilityLabel="麦克风" accessibilityState={{ checked: on }} onPress={() => setOn(!on)}>
+      <MicToggle active={on} />
+    </Pressable>
+  );
+}`} />
+      <p>完成反馈类图标（例如 <code>CopyToggle</code>）无需保存状态。图标在按钮被点击后显示对勾，约 1.6 秒后自动恢复：</p>
+      <Code lang="tsx" code={`import { Pressable } from "react-native";
+import { KubaiMotionArea } from "kubai-icons-react-native";
+import CopyToggle from "kubai-icons-react-native/line/toggles/copy";
+
+<KubaiMotionArea>
+  <Pressable accessibilityRole="button" accessibilityLabel="复制链接" onPress={copyLink}>
+    <CopyToggle />
+  </Pressable>
+</KubaiMotionArea>`} />
+      <p>在<Link href="/zh/icons/?style=line&category=states">图标库</Link>中可以复制每个此类图标的代码。适用场景和按钮的命名方式见<Link href="/zh/docs/guides/using-icons/#states">图标使用指南</Link>。</p>
       <h2>选项</h2>
       <table>
         <thead><tr><th>参数</th><th>说明</th></tr></thead>

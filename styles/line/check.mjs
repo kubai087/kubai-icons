@@ -81,6 +81,7 @@ import { hasStyle } from './styles.mjs';
 import { spaced } from './spacing.mjs';
 import { handCorners } from './bends.mjs';
 import { tintLeaks } from './tint.mjs';
+import { checkStates } from './states.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -443,6 +444,8 @@ framePages.forEach((list, i) => {
   screenshot(drawn, path.join(out, file), { width: 800, height: 24 + list.length * 55 * 1.4 });
 });
 
+// Icons that look like one of two states and are in neither list of states.mjs (GUIDE.md §5.2).
+if (!style) for (const p of checkStates(ALL)) if (!onlyArg || names.some((n) => p.startsWith(`${n}:`) || p.includes(`"${n}"`))) find.push(`- **state**: ${p}`);
 fs.writeFileSync(path.join(out, 'findings.md'), `# Findings${style ? ` (${style})` : ''}\n\n${find.length ? find.join('\n') : '无'}\n\n${styled ? `## 本风格下的检查口径\n\n风格按自身规则造成的变化不作为问题报告，圆角版的检查不变：\n\n${ALLOWED.map((a, i) => `${i + 1}. ${a}`).join('\n')}\n\n` : ''}## 权重（预设 / 实测，%）\n\n| 图标 | 主体 | 辅助 | 细节 |\n| --- | --- | --- | --- |\n${weightsTable.join('\n')}\n`);
 console.log(find.length ? find.join('\n') : 'Findings: 无');
 // remember what passed, so the next --changed run skips it (the set as designed only)

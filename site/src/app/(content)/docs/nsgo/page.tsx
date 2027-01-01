@@ -73,12 +73,21 @@ line.Folder().View(line.Options{Size: 24, Variant: line.SolidTint, StrokeWidth: 
           <tr><td><code>Fill</code></td><td>Line: the same as <code>Variant: line.Fill</code>.</td></tr>
           <tr><td><code>Hovered</code></td><td>A function the motion follows: while it returns true, the icon plays as if the pointer were over it.</td></tr>
           <tr><td><code>Still</code></td><td>Keeps the icon at rest whatever the pointer does. <code>Hovered</code> still moves it.</td></tr>
+          <tr><td><code>Active</code></td><td>A function that gives the on state of an icon that a click toggles, such as a saved bookmark. <code>Icon.Tap()</code> reports whether an icon toggles.</td></tr>
           <tr><td><code>Label</code></td><td>The accessibility label.</td></tr>
           <tr><td><code>TestID</code></td><td>Names the icon&apos;s view for <code>nsgotest</code>.</td></tr>
         </tbody>
       </table>
       <p>A two-tone icon holds its hover pose until the pointer leaves. A line motion plays once and returns to rest; looping ones, such as the Wi-Fi bars, repeat while the pointer stays and stop at the end of a cycle. When reduced motion is turned on, icons don&apos;t animate.</p>
       <p>Line icons come in the same four variants as on the web, at any stroke width. <code>Icon.SVG(options, false)</code> returns an icon at rest as a <code>*core.SVG</code>.</p>
+      <h2 id="states">Icons with two states</h2>
+      <p>Some line icons turn into another one: a heart fills in, a microphone gets a slash, and Play becomes Pause.</p>
+      <p>Their names end in <code>Toggle</code>. Your app keeps the state, and the icon shows it through <code>Active</code>:</p>
+      <Code lang="go" code={`import "github.com/kubai087/kubai-icons/packages/nsgo/line"
+
+line.MicToggle().View(line.Options{Active: func() bool { return listening }, Label: "Microphone"})`} />
+      <p>An icon that reports a finished action, such as <code>line.CopyToggle()</code>, shows a check while it is on. Turn it off again after the time that <code>Icon.Back()</code> returns.</p>
+      <p>The <Link href="/icons/?style=line&category=states">icon browser</Link> has the code for every icon with two states. <Link href="/docs/guides/using-icons/#states">Using icons</Link> explains when to use them and how to name the button.</p>
       <h2>Binary size</h2>
       <p>Icons you don&apos;t use are left out of the executable. A base icon and its badged and slashed icons share one block of compressed data, which is decoded the first time one of them is shown. The <code>all</code> package lists every layered icon by name, for galleries and pickers; importing it keeps every layered icon in the executable. Two-tone and line icons are left out in the same way.</p>
       <h2>Gallery</h2>

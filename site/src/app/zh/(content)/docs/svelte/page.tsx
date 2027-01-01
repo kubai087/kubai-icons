@@ -57,6 +57,23 @@ export default function Page() {
   Delete
 </button>`} />
       <p>不想标记按钮时，可以设置 <code>trigger=&quot;auto&quot;</code>：图标会从外层最近的按钮、链接、tab、菜单项、开关或列表选项触发。哪些图标会保持静止，见<Link href="/zh/docs/guides/button-hover/#auto">由按钮触发动效</Link>。</p>
+      <h2 id="states">具有两种状态的图标</h2>
+      <p>部分线性图标可以变为另一个图标，例如心形由线性变为面性、麦克风添加斜线、播放变为暂停。</p>
+      <p>从 <code>kubai-icons-svelte/line/toggles</code> 导入这类图标。状态由应用保存，图标通过 <code>active</code> 显示该状态：</p>
+      <Code lang="svelte" code={`<script>
+  import { MicToggle } from "kubai-icons-svelte/line/toggles";
+  let on = $state(true);
+</script>
+
+<button type="button" aria-label="麦克风" aria-pressed={on} onclick={() => (on = !on)}>
+  <MicToggle active={on} trigger="parent" />
+</button>`} />
+      <p>每次点击只应更改一次状态，可以在按钮的点击事件中更改，也可以通过 <code>bind:active</code> 更改。如果两处都更改，图标将没有变化。</p>
+      <p>完成反馈类图标（例如 <code>CopyToggle</code>）无需保存状态。图标在按钮被点击后显示对勾，约 1.6 秒后自动恢复：</p>
+      <Code lang="svelte" code={`<button type="button" aria-label="复制链接" onclick={copyLink}>
+  <CopyToggle trigger="parent" />
+</button>`} />
+      <p>在<Link href="/zh/icons/?style=line&category=states">图标库</Link>中可以复制每个此类图标的代码。适用场景和按钮的命名方式见<Link href="/zh/docs/guides/using-icons/#states">图标使用指南</Link>。</p>
       <h2>按名称使用图标</h2>
       <p>在任意风格路径后添加 <code>/dynamic</code> 即可使用 <code>DynamicIcon</code>。它在服务端渲染一个空的占位元素，到浏览器中才加载图标。</p>
       <Code lang="svelte" code={`<script>

@@ -337,15 +337,21 @@ export function attach(svg, fx) {
     return clipRect.parentNode.getAttribute('id');
   };
 
-  function paint(t, done) {
+  /** The pose of every part at t ms, by name. home: the turn each effect is at when it ends. */
+  function posed(t, done, home) {
     const pose = {};
     for (const p of parts) {
       p.gs.forEach((grp, i) => {
         let q = done ? {} : p.E.pose(p.spec, t, i, p.gs.length) || {};
+        if (home?.get(p) && q.r != null) q = { ...q, r: q.r - home.get(p) };
         if (q.w != null && fill) q = { a: q.w, s: 0.7 + 0.3 * q.w };
         for (const n of grp) pose[n] = mergePose(pose[n] || {}, { ...q, o: p.o });
       });
     }
+    return pose;
+  }
+  function paint(t, done) {
+    const pose = posed(t, done);
     // Each reshaped path takes the bend of its nearest bent part, so a part bent inside a moving
     // 'all' keeps its own shape; it is written once a frame, after every part has had its say.
     const bend = new Map();
@@ -413,6 +419,20 @@ export function attach(svg, fx) {
     at(t) { if (t >= span && !loops) paint(0, true); else paint(t, false); },
     /** Stop any motion and paint the rest pose; a looping motion has no end to jump to. */
     rest: stop,
+    /**
+     * Paints the rest pose in the middle of a motion and gives how it would have gone on: (ms from
+     * now) => the pose of each part by name; null when nothing moves. A turn well under way counts
+     * from where it ends, which looks like rest, so what is left of it is the shorter way there.
+     */
+    leave() {
+      const at = performance.now() - t0, moving = running && at > 0 && (loops || at < span), home = new Map();
+      for (const p of parts) if (moving && p.spec.t === 'rotate') {
+        const deg = p.spec.deg ?? 360;
+        if (Math.abs(p.E.pose(p.spec, at).r) > Math.abs(deg) / 4) home.set(p, deg);
+      }
+      stop();
+      return moving ? (t) => posed(at + t, !loops && at + t >= span, home) : null;
+    },
     get length() { return span; },
     get loops() { return loops; }
   };

@@ -8,7 +8,7 @@
 //   weights  the share of ink each role is meant to take; check.mjs measures it
 // fx is the motion it plays on hover (motion.mjs); swap is the icon it turns into on click.
 import { geo, shell, line, solid, slash, badge, enclose, counterOf } from './kit.mjs';
-import { n, P, S, D, cup, arch, heart, pin, cloud, cloudAt, hill, flagCloth, star, gear, speaker, gapAngle, CLOUD } from './parts.mjs';
+import { n, P, S, D, cup, arch, heart, pin, cloud, cloudAt, hill, flagCloth, star, gear, speaker, gapAngle, rimmed, CLOUD } from './parts.mjs';
 import { CATALOG } from './catalog.mjs';
 import { aiIcons } from './ai.mjs';
 import { SETS } from './set/index.mjs';
@@ -89,7 +89,7 @@ const CORE = {
     draw(g) {
       // lens centre on (11, 11), so marks drawn in it (zoom-in, zoom-out) sit on whole pixels
       const R = 9.5, c = 11, k = (R - g.h) / Math.SQRT2;
-      return [shell(g.ring(c, c, R), { n: 'lens', role: P }), line(g.seg(c + k, c + k, 22 - g.h, 22 - g.h), { n: 'handle', role: S })];
+      return [shell(g.ring(c, c, R), { n: 'lens', role: P }), rimmed(g, c, c, R, 'lens', P), line(g.seg(c + k, c + k, 22 - g.h, 22 - g.h), { n: 'handle', role: S })];
     },
     fx: { t: 'orbit', on: 'all', R: 0.9 }
   },
@@ -145,9 +145,9 @@ const CORE = {
       const { h } = g, x0 = 4 + h, x1 = 20 - h, y0 = 1 + h, yb = 23 - h, c = 3.75 - h, w = 4.1, dep = 3.9 + h * 0.4;
       return [shell(g.polygon([[x0, y0], [x1, y0], [x1, yb], [12 + w, yb], [12, yb - dep], [12 - w, yb], [x0, yb]], [c, c, 1.5, 0.7, 0, 0.7, 1.5]), { n: 'bookmark', role: P })];
     },
-    // 收藏到书签: the ribbon draws back up, then grows down past its length and settles
-    fx: { t: 'keys', on: 'all', o: [12, 1], sy: [0.62], ms: 200 },
-    enter: { t: 'from', on: 'all', o: [12, 1], sy: 0.45, hz: 2, z: 0.5 },
+    // 收藏到书签: the ribbon draws up, then hangs down past its length and settles; its top edge stays as it is
+    fx: { t: 'keys', on: 'all', o: [12, 2], gy: [0.8], ms: 200 },
+    enter: { t: 'from', on: 'all', o: [12, 2], gy: 0.72, hz: 2, z: 0.5 },
     swap: { icon: 'bookmark', variant: 'fill', act: true }
   },
   folder: {

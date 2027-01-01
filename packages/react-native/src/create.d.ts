@@ -12,11 +12,11 @@ export interface KubaiIconProps extends Omit<SvgProps, 'ref' | 'color' | 'width'
   badgeColor?: ColorValue | 'semantic';
   /** Two-tone and line icons: the light tone. Default: `color` mixed with white. */
   lightColor?: ColorValue;
-  /** Plays the motion from your own state: in while it is true, and back when it turns false. A layered icon with two states, such as bookmark, changes to its other state instead. */
+  /** Plays the motion from your own state: in while it is true, and back when it turns false. An icon with two states (`line/toggles`, and layered ones such as bookmark) changes to its other state instead. */
   active?: boolean;
-  /** Plays the motion once each time this value changes, such as a count of unread messages. */
+  /** Plays the motion once each time this value changes, such as a count of unread messages. An icon with two states turns over, as on a tap. */
   trigger?: string | number | boolean | null;
-  /** Whether a tap on the icon, or on the KubaiMotionArea round it, plays the motion. `active` and `trigger` take its place. Default true. */
+  /** Whether a tap on the icon, or on the KubaiMotionArea round it, plays the motion, or turns an icon with two states over. `active` and `trigger` take its place. Default true. */
   interactive?: boolean;
   /** What a screen reader says. Without it the icon is decoration, and is passed over. */
   accessibilityLabel?: string;

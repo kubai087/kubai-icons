@@ -1,14 +1,9 @@
 "use client";
-import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ElementType, type ReactNode } from "react";
-import { BookmarkFillIcon, BookmarkIcon, ChevronDownIcon, CopyIcon, GithubIcon, PlayFillIcon } from "@/components/kit/ui-icons";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ElementType, type ReactNode } from "react";
+import { BookmarkFillIcon, BookmarkIcon, GithubIcon, PlayFillIcon } from "@/components/kit/ui-icons";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { CodeBlock } from "@/components/code-block";
-import { CopyButton, copyText } from "@/components/copy-button";
-import { ColorPopover } from "@/components/kit/color-picker";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { HoverIcon, IconImage, prefetchIcon } from "@/components/kit/icon-image";
 import { LineIcon } from "@/components/kit/line-icon";
 import { lineStill } from "kubai-icons";
@@ -22,23 +17,21 @@ import { Segmented } from "@/components/kit/segmented";
 import { Glide } from "@/components/kit/glide";
 import { scrollRow, useScrollRow } from "@/components/kit/scroll-row";
 import { useSmoothHeight } from "@/components/kit/use-smooth-height";
-import { inset, quietLink, tagLink, tile } from "@/components/kit/styles";
+import { inset, quietLink, tile } from "@/components/kit/styles";
 import { toggleSaved, useSaved } from "@/lib/collection";
-import { FACETS, loadKeywords, peekKeywords, dartCase, goName, pascal, rustCase, swiftCase, type IconMeta, type Category, type Keywords } from "@/lib/icons";
-import { download, resolvedSvg, svgToPng } from "@/lib/export";
+import { peekKeywords, dartCase, goName, pascal, rustCase, swiftCase, type IconMeta, type Category } from "@/lib/icons";
+import { resolvedSvg } from "@/lib/export";
 import { highlightSnippet } from "@/lib/highlight-snippet";
 import { track } from "@/lib/analytics";
-import { toast } from "sonner";
-import { burst } from "@/lib/ceremony";
-import { sound } from "@/lib/sound";
-import { PACKAGES, REPO, asset } from "@/lib/site";
+import { PACKAGES, REPO } from "@/lib/site";
 import { iconLabel } from "@/lib/seo";
-import { languageOf } from "@/lib/i18n";
-import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
+import { goColor, swiftColor } from "@/lib/native-color";
+import { LANG_KEY } from "@/lib/toggle-code";
+import { useLocale, useTr } from "@/lib/use-locale";
 import { NewMark } from "@/components/kit/new-mark";
 import { cn } from "@/lib/utils";
-import { PREVIEW_SIZE, swatchesFor, type Badge as BadgeMode } from "./prefs";
-import { useDark } from "@/lib/use-dark";
+import { PREVIEW_SIZE, type Badge as BadgeMode } from "./prefs";
+import { CategoryLink, ColorField, CopyField, ExportButton, KeywordsButton, useKeywords } from "./detail-parts";
 import { useIcon, useLocalName } from "./icon-tile";
 
 type Props = {
@@ -69,11 +62,9 @@ type Props = {
   controls?: ReactNode;
 };
 
-const LANG_KEY = "kubai-icons:code";
 /** The package each code tab installs, for the update command shown on new icons. */
 const UPDATE_PACKAGE = { react: "kubai-icons-react", vue: "kubai-icons-vue", svelte: "kubai-icons-svelte", solid: "kubai-icons-solid", html: "kubai-icons", js: "kubai-icons", "react-native": PACKAGES.reactNative };
 
-/** The Swift package's color argument for a hex color, left out when it is the style's default. */
 /**
  * An icon's code in a Go package, MyGo or NSGo, from the package of its style. MyGo's view
  * takes the window's context, NSGo's returns a node.
@@ -82,22 +73,8 @@ function goSnippet(pkg: "mygo" | "nsgo", style: "kubai" | "duotone" | "line", na
   return `import "github.com/kubai087/kubai-icons/packages/${pkg}/${style}"\n\n${style}.${goName(name)}().View(${pkg === "mygo" ? "c, " : ""}${style}.Options{${["Size: 32", ...fields].join(", ")}})`;
 }
 
-/** A Go package's color field for a hex color, left out when it is the style's default. */
-function goColor(pkg: "mygo" | "nsgo", color: string, defaultHex: string) {
-  const hex = color.replace("#", "").toUpperCase();
-  if (!/^[0-9A-F]{6}$/.test(hex) || hex === defaultHex) return [];
-  return [`Color: ${pkg === "mygo" ? `ui.Hex("#${hex}")` : `core.RGB(0x${hex})`}`];
-}
-
 /** Both Go packages' code for one icon. */
 const goSnippets = (code: (pkg: "mygo" | "nsgo") => string) => ({ mygo: code("mygo"), nsgo: code("nsgo") });
-
-function swiftColor(color: string, defaultHex?: string) {
-  const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(color);
-  if (!m || (defaultHex && color.replace("#", "").toUpperCase() === defaultHex)) return "";
-  const [r, g, b] = m.slice(1).map((h) => Number((parseInt(h, 16) / 255).toFixed(3)));
-  return `, color: Color(red: ${r}, green: ${g}, blue: ${b})`;
-}
 
 /**
  * An icon's code in the Flutter package. The color is left out when it is the default hex color:
@@ -155,11 +132,6 @@ const PLAY_MS = 1100;
 /** Lets the panel finish appearing before a touch preview starts. */
 const AUTOPLAY_DELAY = 320;
 
-/** The side of a downloaded PNG, in pixels. */
-const PNG_SIZE = 512;
-
-/** A small label above a group of controls. */
-
 /** One icon's preview, code and downloads, in the dialog or on the icon's own page. */
 export function IconDetail({ meta, related, categories, color, variant, badge, onBadge, onColor, onOpen, onCategory, onKeyword, title: Title, description: Description, heading, placeholder, pageLink, controls }: Props) {
   const bc = badge === "semantic" ? "semantic" : undefined;
@@ -168,18 +140,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
   const saved = useSaved(meta.name);
   const tr = useTr();
   const locale = useLocale();
-  const loc = useLocalize();
-  const [keywords, setKeywords] = useState<Keywords | null>(null);
-  const [noKeywords, setNoKeywords] = useState(false);
-  const [showKeywords, setShowKeywords] = useState(false);
-  const owner = meta.base ?? meta.name;
-  useEffect(() => {
-    let live = true;
-    setNoKeywords(false);
-    // The panel works without them.
-    loadKeywords(locale).then((all) => { if (live) setKeywords(all[owner] ?? null); }).catch(() => { if (live) setNoKeywords(true); });
-    return () => { live = false; };
-  }, [owner, locale]);
+  const { keywords, noKeywords } = useKeywords(meta.base ?? meta.name);
   const [pinned, setPinned] = useState(false);
   const playing = useRef(0);
   const play = useCallback(() => {
@@ -207,11 +168,8 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
     setLang(next);
     try { localStorage.setItem(LANG_KEY, next); } catch { /* storage may be blocked */ }
   };
-  const hex = color.toUpperCase(), dark = useDark();
+  const hex = color.toUpperCase();
   const P = pascal(meta.name);
-  const cat = categories.find((c) => c.id === meta.category);
-  const catName = cat ? tr(cat.en, cat.zh ?? cat.en) : undefined;
-  const facets = locale === "en" ? FACETS : [{ key: "local" as const, label: languageOf(locale).name, zh: languageOf(locale).name }, ...FACETS];
   const duo = meta.style === "duotone", line = meta.style === "line";
   const { variant: lineVariant, s: stroke, shape } = useLineSettings();
   // In a shape the packages don't ship, the code stays the same and a command brings the shape to the
@@ -288,24 +246,6 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
 
   // A line file is drawn at 24 px, the grid its strokes sit on.
   const svgText = () => (!icon ? "" : shaped && still ? still : line && icon.line ? lineStill(icon.line, { s: stroke, variant: lineVariant, color: hex, size: 32, ...(mainBc && icon.tone ? { badge: icon.tone } : {}) }) : resolvedSvg(icon, { color, variant, badgeColor: mainBc, size: 96 }));
-  const saveFile = (format: "svg" | "png", file: Blob) => {
-    download(`${meta.name}.${format}`, file);
-    sound("download");
-    toast.success(tr("Downloaded", "已下载"));
-    track("icon_download", { icon: meta.name, format });
-  };
-  const actions = {
-    // A copy also plays the icon's motion and blooms sparks from the button.
-    copySvg: async (e: React.MouseEvent<HTMLElement>) => {
-      const button = e.currentTarget;
-      if (!(await copyText(svgText()))) return;
-      play();
-      burst(button, color);
-      track("icon_copy", { icon: meta.name, format: "svg" });
-    },
-    svg: () => saveFile("svg", new Blob([svgText()], { type: "image/svg+xml" })),
-    png: async () => saveFile("png", await svgToPng(svgText(), PNG_SIZE)),
-  };
   const variants = related.filter((r) => r.base);
   const root = related.find((r) => !r.base);
   const local = useLocalName(meta);
@@ -359,48 +299,12 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
           <Title data-tip={readable} className={cn("min-w-0 text-title font-semibold", heading ? "text-balance [overflow-wrap:anywhere]" : "truncate lg:pe-10")}>{naming && !heading ? <NameWait name={readable} className="h-5 w-20" /> : readable}</Title>
           <div className="mt-1 flex flex-wrap items-center gap-x-4">
             <Description className={cn("flex h-6 items-center gap-4 text-caption whitespace-nowrap text-muted-foreground pointer-coarse:h-8", !onCategory && !meta.by && "sr-only")}>
-              {onCategory && <a href={asset(loc(`/icons/category/${meta.category}/`))} data-in-page onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); onCategory(meta.category); } }} className={cn("tap relative", quietLink)}>{catName}</a>}
+              {onCategory && <CategoryLink id={meta.category} categories={categories} onCategory={onCategory} />}
               {meta.by && <a href={`https://github.com/${meta.by}`} target="_blank" rel="noreferrer" className={cn("tap relative inline-flex items-center gap-1", quietLink)}><GithubIcon className="size-3.5" />{meta.by}</a>}
             </Description>
             {/* Every layered icon has keywords, so their button keeps its place while they load. */}
             {!keywords && !meta.style && !noKeywords && <span aria-hidden className="skeleton-in flex h-6 items-center pointer-coarse:h-8"><span className="h-2.5 w-14 rounded-sm bg-skeleton" /></span>}
-            {keywords && (
-              <Popover open={showKeywords} onOpenChange={setShowKeywords}>
-                <PopoverTrigger className={cn("tap relative flex h-6 items-center gap-0.5 text-caption aria-expanded:text-foreground pointer-coarse:h-8", quietLink)}>
-                  {tr("Keywords", "关键词")}
-                  <ChevronDownIcon aria-hidden className="size-3.5" />
-                </PopoverTrigger>
-                <PopoverContent align="start" className="w-80 max-w-[calc(100vw-2rem)] p-0">
-                  <dl className="grid max-h-[min(20rem,var(--available-height))] grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-2 overflow-y-auto p-4">
-                    {facets.map(({ key, label, zh }) => (
-                      <Fragment key={key}>
-                        <dt className="flex h-6 items-center text-caption text-muted-foreground pointer-coarse:h-8">{tr(label, zh)}</dt>
-                        <dd className="flex flex-wrap gap-1">
-                          {keywords[key].map((word) => (
-                            <Tooltip key={word}>
-                              <TooltipTrigger
-                                delay={200}
-                                render={
-                                  <a
-                                    href={asset(loc(`/icons/?q=${encodeURIComponent(word)}`))}
-                                    data-in-page
-                                    onClick={(e) => { if (onKeyword && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); setShowKeywords(false); onKeyword(word); } }}
-                                    className={tagLink}
-                                  />
-                                }
-                              >
-                                {word}
-                              </TooltipTrigger>
-                              <TooltipContent>{tr("Search for “{word}”", "搜索“{word}”", { word })}</TooltipContent>
-                            </Tooltip>
-                          ))}
-                        </dd>
-                      </Fragment>
-                    ))}
-                  </dl>
-                </PopoverContent>
-              </Popover>
-            )}
+            {keywords && <KeywordsButton keywords={keywords} onKeyword={onKeyword} />}
           </div>
         </header>
 
@@ -412,14 +316,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
               <span data-tip={meta.name} className="min-w-0 flex-1 truncate ps-2.5 pe-2">{meta.name}</span>
             </CopyField>
             <div className="flex gap-2 max-md:grow">
-              <CopyField className="max-md:grow" text={hex} label={tr("Copy color {hex}", "复制色值 {hex}", { hex })} onCopy={() => track("icon_copy", { icon: meta.name, format: "color" })}>
-                <ColorPopover value={hex} onChange={onColor} hexLabel={tr("Hex color", "十六进制颜色")} presets={{ options: swatchesFor(meta.style ?? "layered", dark), label: tr("Accent color", "主色") }}>
-                  <PopoverTrigger aria-label={`${tr("Custom color", "自定义颜色")} ${hex}`} data-tip={tr("Custom color", "自定义颜色")} className="tap focus-inset relative flex h-full flex-1 items-center gap-1.5 rounded-s-(--radius-in-1) ps-2.5 pe-2 transition-colors hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground">
-                    <span aria-hidden className="size-3.5 rounded-pill" style={{ background: color }} />
-                    {hex}
-                  </PopoverTrigger>
-                </ColorPopover>
-              </CopyField>
+              <ColorField name={meta.name} style={meta.style} color={color} onColor={onColor} />
               {pageLink}
               <IconLink label={tr("View source on GitHub", "在 GitHub 上查看源码")} link={<a href={source} target="_blank" rel="noreferrer" />}>
                 <GithubIcon className="size-4" />
@@ -427,24 +324,7 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
             </div>
           </div>
           <div className="flex gap-2">
-            {/* One button in two parts: the wide part copies, the end part opens the downloads. The
-                frame draws the button, and each part only tints its own area. */}
-            <div className="flex h-11 min-w-0 flex-1 rounded-lg border border-(--button-solid-border) bg-[image:var(--button-solid)] bg-clip-border [background-origin:border-box] text-primary-foreground shadow-(--button-solid-shadow)">
-              <button type="button" onClick={actions.copySvg} data-kubai-trigger className={cn(splitPart, "min-w-0 flex-1 gap-2 rounded-s-(--radius-in-1) px-5 text-control font-semibold whitespace-nowrap")}>
-                <CopyIcon className="size-[18px]" />
-                {tr("Copy SVG", "复制 SVG")}
-              </button>
-              <span aria-hidden className="my-3 w-px shrink-0 bg-primary-foreground/20" />
-              <DropdownMenu>
-                <DropdownMenuTrigger aria-label={tr("Download", "下载")} data-tip={tr("Download", "下载")} className={cn(splitPart, "w-11 shrink-0 rounded-e-(--radius-in-1)")}>
-                  <ChevronDownIcon className="size-4" />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" sideOffset={6} className="w-auto min-w-36">
-                  <DropdownMenuItem className="px-2.5 py-2" onClick={actions.svg}>{tr("Download {format}", "下载 {format}", { format: "SVG" })}</DropdownMenuItem>
-                  <DropdownMenuItem className="px-2.5 py-2" onClick={actions.png}>{tr("Download {format}", "下载 {format}", { format: "PNG" })}</DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </div>
+            <ExportButton name={meta.name} track={meta.name} color={color} svgText={svgText} onCopied={play} />
             {/* Collections hold layered icons. */}
             {!duo && !line && (
               <Button size="icon-xl" variant="outline" onClick={() => toggleSaved({ name: meta.name, color, variant, badge: mainBc })} aria-pressed={saved} aria-label={tr("Save to collection", "加入收藏夹")} data-tip={saved ? tr("Remove from collection", "移出收藏夹") : tr("Save to collection", "加入收藏夹")}>
@@ -533,20 +413,6 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
           </section>
         )}
       </div>
-    </div>
-  );
-}
-
-/** One part of the copy button: transparent, tinted under the pointer, while pressed and while its menu is open. */
-const splitPart = "tap focus-inset relative flex items-center justify-center transition-colors select-none hover:bg-primary-foreground/10 active:bg-primary-foreground/5 aria-expanded:bg-primary-foreground/10";
-
-/** A value in a frame, with a button that copies it. */
-function CopyField({ text, label, className, onCopy, children }: { text: string; label: string; className?: string; onCopy: () => void; children: ReactNode }) {
-  return (
-    <div className={cn("flex h-8 min-w-0 items-center rounded-control border border-input-edge bg-input-fill font-mono text-caption text-muted-foreground", className)}>
-      {children}
-      <span aria-hidden className="h-full border-s" />
-      <CopyButton text={text} label={label} className="focus-inset h-full w-7.5 shrink-0 rounded-s-none rounded-e-(--radius-in-1) border-0" onCopy={onCopy} />
     </div>
   );
 }

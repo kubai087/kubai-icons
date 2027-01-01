@@ -94,10 +94,44 @@ KubaiLineIcon(.globe, progress: 0.3)                       // a still, 30% into 
           <tr><td><code>variant</code></td><td><code>.outline</code></td><td><code>.outline</code>, <code>.lineDuo</code>, <code>.fill</code> or <code>.solidTint</code>: the <Link href="/docs/guides/line/">line variants</Link> <code>outline</code>, <code>line-duo</code>, <code>fill</code> and <code>solid-tint</code>.</td></tr>
           <tr><td><code>color</code></td><td><code>.primary</code></td><td>The line color. The default follows the text color.</td></tr>
           <tr><td><code>background</code></td><td><code>nil</code></td><td>The color that the light tone and fill of <code>.lineDuo</code> and <code>.solidTint</code> mix toward. Without one, white, or black in dark mode.</td></tr>
+          <tr><td><code>isOn</code></td><td><code>nil</code></td><td>The on state of an icon that a tap toggles, such as <code>.micToggle</code>. Without it, a tap toggles the icon.</td></tr>
           <tr><td><code>badge</code></td><td><code>.primary</code></td><td>The badge color: <code>.primary</code>, <code>.semantic</code> or <code>.custom(Color)</code>. With <code>.semantic</code>, a plus or check is green, a minus or cross is red.</td></tr>
           <tr><td><code>label</code></td><td><code>nil</code></td><td>The accessibility label. Without one, the icon is decorative and hidden from VoiceOver.</td></tr>
         </tbody>
       </table>
+      <h2 id="states">Icons with two states</h2>
+      <p>Some line icons turn into another one: a heart fills in, a microphone gets a slash, and Play becomes Pause.</p>
+      <p>Their names end in <code>Toggle</code>. Your app keeps the state, and the icon shows it through <code>isOn</code>:</p>
+      <Code lang="swift" code={`import KubaiIcons
+import SwiftUI
+
+struct MicButton: View {
+    @State private var isOn = true
+
+    var body: some View {
+        Button {
+            isOn.toggle()
+        } label: {
+            KubaiLineIcon(.micToggle, isOn: isOn)
+        }
+        .accessibilityLabel("Microphone")
+        .accessibilityAddTraits(isOn ? .isSelected : [])
+    }
+}`} />
+      <p>An icon that reports a finished action, such as <code>.copyToggle</code>, shows a check while it is on. Turn it off again after about 1.6 seconds.</p>
+      <Code lang="swift" code={`Button {
+    copyLink()
+    isDone = true
+} label: {
+    KubaiLineIcon(.copyToggle, isOn: isDone)
+}
+.accessibilityLabel("Copy link")
+.task(id: isDone) {
+    guard isDone else { return }
+    try? await Task.sleep(for: .seconds(1.6))
+    isDone = false
+}`} />
+      <p>The <Link href="/icons/?style=line&category=states">icon browser</Link> has the code for every icon with two states. <Link href="/docs/guides/using-icons/#states">Using icons</Link> explains when to use them and how to name the button.</p>
       <h2>Motion</h2>
       <p>A layered or two-tone icon holds its hover pose until the pointer leaves. A line motion plays once and returns to rest; looping ones, such as the Wi-Fi bars, repeat while the pointer stays and stop at the end of a cycle.</p>
       <p>By default, an icon plays its motion while the pointer is over it, on a Mac or an iPad with a pointer. iPhone has no pointer, so start the motion from your own state:</p>

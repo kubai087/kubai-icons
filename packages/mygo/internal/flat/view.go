@@ -9,6 +9,9 @@ import (
 
 type color = ui.Color
 
+// clipsMasks says that the toolkit draws no masks: they become clip paths.
+const clipsMasks = false
+
 var defaultBlue = ui.Hex("#5A76F2")
 
 func rgb(c color) (int, int, int) { return int(c.R), int(c.G), int(c.B) }
@@ -34,12 +37,14 @@ type Options struct {
 	// Fill is the same as Variant: Fill, kept for older code.
 	Fill           bool
 	Hovered, Still bool
-	Label          string
+	// Active is the state of an icon with two states (Icon.Tap), such as MicToggle: it turns over when this changes. Other icons ignore it.
+	Active bool
+	Label  string
 }
 
 func (ic *Icon) SVG(o Options, hovered bool) *ui.SVG {
 	var p Player
-	p.Set(ic, o.variant(), o.StrokeWidth, hovered, true, time.Time{})
+	p.Show(ic, o.variant(), o.StrokeWidth, o.Active, hovered, true, time.Time{})
 	svg, _ := p.Frame(time.Time{}, ic.paint(o))
 	return ui.MustParseSVG(svg)
 }
@@ -53,7 +58,7 @@ func (ic *Icon) View(c *ui.Context, o Options) ui.Element {
 		box = box.Label(o.Label)
 	}
 	p := ui.Local(box, "flat.motion", func() Player { return Player{} })
-	p.Set(ic, o.variant(), o.StrokeWidth, o.Hovered || (!o.Still && box.Hovered()), c.Preferences().ReduceMotion, c.Now())
+	p.Show(ic, o.variant(), o.StrokeWidth, o.Active, o.Hovered || (!o.Still && box.Hovered()), c.Preferences().ReduceMotion, c.Now())
 	paint := ic.paint(o)
 	return box.Draw(func(pt *ui.Painter, r ui.Rect) {
 		svg, more := p.Frame(pt.Now(), paint)

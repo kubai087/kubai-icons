@@ -19,7 +19,7 @@ it.each(Object.entries(styles))('every badge has a name, %s', (_, icons) => {
 });
 
 it('every icon has a Chinese name, also in the styles with icons of their own', () => {
-  const keywords = withLocalWords(read('keywords.json'));
+  const keywords = withLocalWords(read('keywords.json'), undefined, read('keywords/zh.json'));
   // The Greek letter has the same name in Chinese.
   expect(all.filter((i) => !localName(i, keywords, 'zh') && i.name !== 'lambda').map((i) => i.name)).toEqual([]);
   const line = index.line.find((i) => i.name === 'arrow-big-down-dash')!;
@@ -27,7 +27,7 @@ it('every icon has a Chinese name, also in the styles with icons of their own', 
 });
 
 describe.each(LANGUAGES.map((l) => l.code))('%s', (locale: Locale) => {
-  const keywords = withLocalWords(read('keywords.json'), locale === 'en' || locale === 'zh' ? undefined : read(`keywords/${locale}.json`));
+  const keywords = withLocalWords(read('keywords.json'), ...(locale === 'en' || locale === 'zh' ? [undefined, read('keywords/zh.json')] : [read(`keywords/${locale}.json`)]));
 
   it('prepares and names every icon', async () => {
     await loadMessages(locale);

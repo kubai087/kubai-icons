@@ -68,10 +68,14 @@ export const KubaiIcon = forwardRef(function KubaiIcon(
   },
   ref
 ) {
-  const line = icon.style === 'line', layered = icon.style !== 'duotone' && !line;
+  const line = icon.style === 'line', layered = icon.style !== 'duotone' && !line, turns = Boolean(icon.render);
+  // Of an icon with two states: the one it is in. A new drawing starts from it.
+  const state = useRef(Boolean(active));
+  // When one that reports something done goes back, also if it is drawn anew meanwhile.
+  const dueAt = useRef(0);
   // Ids are looked up within one <Svg>, except on the web, where they share the page.
   const own = useId(), id = Platform.OS === 'web' ? `k${own.replace(/[^\w-]/g, '')}` : 'k';
-  const markup = line ? lineIconMarkup(icon, { strokeWidth, variant }) : icon.markup;
+  const markup = useMemo(() => (line ? lineIconMarkup(icon, { strokeWidth, variant, active: state.current }) : icon.markup), [line, icon, strokeWidth, variant]);
   const tree = useMemo(() => parse(markup.replace(/__K__/g, id)), [markup, id]);
 
   // A see-through colour is drawn solid and the icon faded as a whole, so its parts do not show
@@ -88,25 +92,35 @@ export const KubaiIcon = forwardRef(function KubaiIcon(
   waiting.current = false;
   // What plays the motion, made on the first use: most icons on a screen never move.
   const player = useMemo(() => {
-    let ctl = null, back = 0, held = false;
+    let ctl = null, back = 0, held = false, due = 0;
+    const start = () => animate(tree, icon, { variant, state: turns && state.current ? { active: true } : {} });
     const go = (on) => {
       if (!ctl) {
         if (!on) return;
-        ctl = animate(tree, icon, { variant });
+        ctl = start();
       }
       // Letting go still counts, or a repeating motion would never end.
       if (on && reduced && line) return;
       ctl.hover(on, reduced);
     };
-    // A layered icon with two states, such as a bookmark, goes from one to the other.
+    // An icon with two states goes from one to the other.
     const turn = (on) => {
-      if (!ctl && !on) return;
-      ctl ??= animate(tree, icon, { variant });
+      if (!ctl && on === (turns && state.current)) return;
+      ctl ??= start();
+      state.current = on;
       ctl.state({ active: on }, reduced);
     };
+    const goBack = (wait) => { due = setTimeout(() => { dueAt.current = 0; turn(false); }, wait); };
     const stop = () => { clearTimeout(back); back = 0; };
     return {
       turn,
+      /** A tap on an icon with two states: one that reports something done goes back by itself, and the entry of the current page stays chosen. */
+      press() {
+        clearTimeout(due);
+        turn(Boolean(icon.back) || icon.kind === 'select' || !state.current);
+        if (icon.back) { dueAt.current = Date.now() + icon.back; goBack(icon.back); }
+      },
+      resume() { if (icon.back && dueAt.current) goBack(Math.max(0, dueAt.current - Date.now())); },
       hold(on) { held = on; if (!back) go(on); },
       once() {
         stop();
@@ -115,7 +129,7 @@ export const KubaiIcon = forwardRef(function KubaiIcon(
         // A line icon's motion comes home by itself; a repeating one ends after the cycle it is in.
         back = setTimeout(() => { back = 0; go(held); }, line ? 0 : duration(icon));
       },
-      destroy() { stop(); tree.onChange = null; ctl?.destroy(); ctl = null; }
+      destroy() { stop(); clearTimeout(due); tree.onChange = null; ctl?.destroy(); ctl = null; }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tree, icon]);
@@ -123,6 +137,7 @@ export const KubaiIcon = forwardRef(function KubaiIcon(
     followReducedMotion();
     // One new render for all that a frame writes.
     tree.onChange = () => { if (!waiting.current) { waiting.current = true; redraw(); } };
+    player.resume();
     return () => player.destroy();
   }, [tree, player]);
 
@@ -132,18 +147,20 @@ export const KubaiIcon = forwardRef(function KubaiIcon(
     if (last.current === trigger) return;
     const first = last.current == null;
     last.current = trigger;
-    if (!first && trigger != null && active === undefined) player.once();
-  }, [trigger, active, player]);
+    if (!first && trigger != null && active === undefined) player[turns ? 'press' : 'once']();
+  }, [trigger, active, player, turns]);
 
-  const automatic = interactive && active === undefined && trigger == null;
+  // An icon whose state the app keeps still answers a mouse over it.
+  const automatic = interactive && trigger == null && (active === undefined || turns), free = active === undefined;
   const area = useContext(Area);
+  const tapping = useMemo(() => ({ tap: free ? (turns ? player.press : player.once) : () => {}, hover: player.hold }), [free, turns, player]);
   useEffect(() => {
     if (!area || !automatic) return undefined;
-    const listener = { tap: player.once, hover: player.hold };
+    const listener = tapping;
     area.add(listener);
     return () => { area.delete(listener); };
-  }, [area, automatic, player]);
-  const touch = useMemo(() => (automatic && !area ? watch(player.once, player.hold) : null), [automatic, area, player]);
+  }, [area, automatic, tapping]);
+  const touch = useMemo(() => (automatic && !area ? watch(tapping.tap, tapping.hover) : null), [automatic, area, tapping]);
 
   const spoken = accessibilityLabel
     ? { accessible: true, accessibilityRole: 'image', accessibilityLabel }

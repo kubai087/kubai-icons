@@ -173,6 +173,7 @@ describe.each(versions.flatMap((v) => [{ ...v, mode: 'compiled' }, { ...v, mode:
     setTitle('Open files');
     await vi.waitFor(() => {
       expect(folder.querySelector('title')?.textContent).toBe('Open files');
+      expect(folder.querySelector('[data-n="front"]')).toBe(front);
       expect(folder.querySelector('[data-n="front"]').getAttribute('d')).not.toBe(start);
     });
     setHover(false);

@@ -35,9 +35,9 @@ const styleOf = (o) => Object.entries(o).map(([k, v]) => `${k}:${v}`).join(';');
  * currentColor), variant ('color' | 'soft'; defaults to what the page sets, else 'color'), badgeColor (ink for the corner badge: any CSS
  * colour, or 'semantic'), title (accessible name), className, id. Line icons also take
  * strokeWidth (any width above 0, default 2) and read variant as 'outline' | 'line-duo' | 'fill' |
- * 'solid-tint'.
+ * 'solid-tint'. An icon with two states shows the one `active` names.
  */
-export function toSvg(ic, { size = 24, color, variant, badgeColor, strokeWidth, title, className, id = uid(), attrs = {} } = {}) {
+export function toSvg(ic, { size = 24, color, variant, badgeColor, strokeWidth, active, title, className, id = uid(), attrs = {} } = {}) {
   // Two-tone and line icons have their own colours, so the layered variants don't apply; badge
   // ink applies to the badges of every style.
   const line = ic.style === 'line', duo = ic.style === 'duotone' || line;
@@ -50,6 +50,6 @@ export function toSvg(ic, { size = 24, color, variant, badgeColor, strokeWidth, 
     ...attrs
   };
   const head = Object.entries(a).map(([k, v]) => ` ${k}="${esc(v)}"`).join('');
-  const markup = line ? lineIconMarkup(ic, { strokeWidth, variant }) : ic.markup;
+  const markup = line ? lineIconMarkup(ic, { strokeWidth, variant, active }) : ic.markup;
   return `<svg${head}>${title ? `<title>${esc(title)}</title>` : ''}${markup.replace(PLACEHOLDER, id)}</svg>`;
 }

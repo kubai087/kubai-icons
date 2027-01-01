@@ -8,12 +8,15 @@ import { animate, lineIconMarkup, LINE_VARIANTS } from 'kubai-icons/runtime';
 import * as layeredIcons from 'kubai-icons';
 import * as duoIcons from 'kubai-icons/duotone';
 import * as lineIcons from 'kubai-icons/line';
+import * as toggleIcons from 'kubai-icons/line/toggles';
 import { KubaiIcon, KubaiMotionArea } from 'kubai-icons-react-native';
 import DuoBell from 'kubai-icons-react-native/duotone/icons/bell';
 import LayeredBell from 'kubai-icons-react-native/layered/icons/bell';
 import LineBell from 'kubai-icons-react-native/line/icons/bell';
+import { CopyToggle, HomeTabToggle, MicToggle } from 'kubai-icons-react-native/line/toggles';
 import { duoDuration } from '../packages/core/src/duotone.js';
 import { duration } from '../packages/react-native/src/create.js';
+import { Node } from '../packages/react-native/src/node.js';
 import { parse } from '../packages/react-native/src/tree.js';
 import { DURATION } from '../packages/core/src/motion.js';
 import { drawShaped, shapeAt, shapeIcon } from '../packages/style/src/engine.js';
@@ -56,7 +59,7 @@ describe('the tree that stands in for the page', () => {
     page.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg">${markup}</svg>`;
     const svg = page.firstChild, tree = parse(markup);
     // jsdom has no getBBox, and the motion code measures the path data itself without one.
-    Object.defineProperty(Object.getPrototypeOf(tree), 'getBBox', { value: undefined, configurable: true, writable: true });
+    Object.defineProperty(Node.prototype, 'getBBox', { value: undefined, configurable: true, writable: true });
     vi.spyOn(Math, 'random').mockReturnValue(0.5);
     const a = animate(svg, icon, options), b = animate(tree, icon, options);
     const same = () => JSON.stringify(flat(tree)) === JSON.stringify(flat(svg));
@@ -71,8 +74,8 @@ describe('the tree that stands in for the page', () => {
     // A line icon's effect may show in some variants only.
     return moved || icon.style === 'line' ? null : `${icon.name} did not move`;
   };
-  const kept = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(parse('')), 'getBBox');
-  afterEach(() => Object.defineProperty(Object.getPrototypeOf(parse('')), 'getBBox', kept));
+  const kept = Object.getOwnPropertyDescriptor(Node.prototype, 'getBBox');
+  afterEach(() => Object.defineProperty(Node.prototype, 'getBBox', kept));
 
   it('moves every layered icon as the web does', () => {
     expect(all(layeredIcons).map((ic) => compare(ic)).filter(Boolean)).toEqual([]);
@@ -82,6 +85,34 @@ describe('the tree that stands in for the page', () => {
   }, 60000);
   it('moves every line icon as the web does, each in one of the variants', () => {
     expect(all(lineIcons).map((ic, i) => compare(ic, { variant: LINE_VARIANTS[i % 4], strokeWidth: 2 })).filter(Boolean)).toEqual([]);
+  }, 60000);
+  it('turns every icon with two states over as the web does, also when a click comes early', () => {
+    const plain = (n) => JSON.stringify(flat(n)).replace(/kubai-ink-\d+/g, 'ink').replaceAll(',"style":""', '').replaceAll('"style":"",', '').replaceAll('"style":""', '');
+    const wrong = [];
+    // (a page adds up two drawings that fade into each other, which react-native-svg cannot)
+    for (const ic of all(toggleIcons)) {
+      for (const variant of LINE_VARIANTS) for (const from of [false, true]) {
+        const options = { variant, strokeWidth: 2 }, markup = lineIconMarkup(ic, { ...options, active: from });
+        const page = document.createElement('div');
+        page.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg">${markup}</svg>`;
+        const svg = page.firstChild, tree = parse(markup), same = () => page.innerHTML.includes('mix-blend-mode') || plain(tree) === plain(svg);
+        Object.defineProperty(Node.prototype, 'getBBox', { value: undefined, configurable: true, writable: true });
+        vi.spyOn(Math, 'random').mockReturnValue(0.5);
+        const pair = [animate(svg, ic, { ...options, state: { active: from } }), animate(tree, ic, { ...options, state: { active: from } })];
+        const check = (when, times) => { for (const ms of times) { step(ms); if (!same()) { wrong.push(`${ic.name} ${options.variant} ${when} ${ms}`); return; } } };
+        for (const c of pair) c.hover(true);
+        check('hover', [150]);
+        for (const c of pair) c.state({ active: !from });
+        check('click', [16, 120, 130]);
+        for (const c of pair) c.state({ active: from });
+        check('back', [40, 90]);
+        for (const c of pair) c.state({ active: !from });
+        check('again', [60, 300, 2000]);
+        for (const c of pair) c.destroy();
+        frames.clear();
+      }
+    }
+    expect(wrong).toEqual([]);
   }, 60000);
   it('moves line icons in another shape as the web does', () => {
     // Only the drawing that is compared: `shaped` works out every variant at several strokes. And one
@@ -357,6 +388,70 @@ describe('kubai-icons-react-native', () => {
     expect(html()).toBe(off);
   });
 
+  // What an icon with two states shows: the drawing of a state, at rest.
+  const still = (icon, active, props) => renderToStaticMarkup(h(KubaiIcon, { icon, active, ...props })).replace(/ style="[^"]*"/g, '');
+  const settled = async () => { for (let i = 0; i < 4; i++) await run(400); return html().replace(/ style="[^"]*"/g, ''); };
+  const plainly = (markup) => markup.replace(/ transform="matrix\(1 0 0 1 0 0\)"| data-testid="icon"/g, '');
+
+  it('shows the state the app keeps, and changes only with it', async () => {
+    const icon = toggleIcons.MicToggle, at = (active) => h(KubaiMotionArea, { testID: 'area' }, h(MicToggle, { active }));
+    await show(at(true));
+    const area = '<div data-testid="area">', on = `${area}${still(icon, true)}</div>`, off = `${area}${still(icon, false)}</div>`;
+    expect(html()).toBe(on);
+    await touch(seen.area);
+    expect(plainly(await settled())).toBe(on);
+    await show(at(false));
+    await run(100);
+    expect(html()).not.toBe(off);
+    expect(plainly(await settled())).toBe(off);
+  });
+
+  it('turns an icon with two states over on a tap, and keeps its state in a new drawing', async () => {
+    const icon = toggleIcons.MicToggle;
+    await show(h(MicToggle, { testID: 'icon' }));
+    await touch(seen.icon);
+    expect(plainly(await settled())).toBe(still(icon, true));
+    await show(h(MicToggle, { testID: 'icon', variant: 'fill', strokeWidth: 1.5 }));
+    expect(plainly(html())).toBe(still(icon, true, { variant: 'fill', strokeWidth: 1.5 }));
+    await touch(seen.icon);
+    expect(plainly(await settled())).toBe(still(icon, false, { variant: 'fill', strokeWidth: 1.5 }));
+  });
+
+  it('goes back by itself after something is done, and keeps the entry of the current page', async () => {
+    const copy = toggleIcons.CopyToggle;
+    await show(h(CopyToggle, { trigger: 0 }));
+    await show(h(CopyToggle, { trigger: 1 }));
+    await run(700); await run(700);
+    expect(plainly(html())).toBe(still(copy, true));
+    await run(300);
+    expect(plainly(await settled())).toBe(still(copy, false));
+    // drawn anew meanwhile
+    await show(h(CopyToggle, { trigger: 2 }));
+    await show(h(CopyToggle, { trigger: 2, strokeWidth: 1.5 }));
+    await run(700); await run(700);
+    expect(plainly(html())).toBe(still(copy, true, { strokeWidth: 1.5 }));
+    await run(300);
+    expect(plainly(await settled())).toBe(still(copy, false, { strokeWidth: 1.5 }));
+    await show(h(HomeTabToggle, { testID: 'icon' }));
+    for (let i = 0; i < 2; i++) { await touch(seen.icon); expect(plainly(await settled())).toBe(still(toggleIcons.HomeTabToggle, true)); }
+  });
+
+  it('changes an icon with two states at once when motion is reduced', async () => {
+    await show(h(MicToggle, { active: false }));
+    for (const f of motion.listeners) f(true);
+    await show(h(MicToggle, { active: true }));
+    expect(plainly(html())).toBe(still(toggleIcons.MicToggle, true));
+    for (const f of motion.listeners) f(false);
+  });
+
+  it('draws every icon with two states in both, in colours it has worked out', () => {
+    const wrong = all(toggleIcons).flatMap((icon) => LINE_VARIANTS.flatMap((variant) => [false, true].filter((active) => {
+      const out = renderToStaticMarkup(h(KubaiIcon, { icon, color: '#5A76F2', variant, active })), one = lineIconMarkup(icon, { variant, active });
+      return /currentColor|color-mix|var\(|__K__|undefined|NaN/.test(out) || (out.match(/<path/g)?.length ?? 0) >= one.match(/<path/g).length;
+    }).map((active) => `${icon.name} ${variant} ${active}`)));
+    expect(wrong).toEqual([]);
+  });
+
   it('has a module, an export and a type for every icon', () => {
     for (const [style, lib] of [['layered', layeredIcons], ['duotone', duoIcons], ['line', lineIcons]]) {
       const dir = `packages/react-native/dist/${style}`, js = fs.readFileSync(`${dir}/index.js`, 'utf8'), types = fs.readFileSync(`${dir}/index.d.ts`, 'utf8');
@@ -364,5 +459,7 @@ describe('kubai-icons-react-native', () => {
       expect(fs.readdirSync(`${dir}/icons`)).toHaveLength(names.length);
       expect(names.filter((n) => !js.includes(`default as ${n},`) || !types.includes(`const ${n}:`))).toEqual([]);
     }
+    const dir = 'packages/react-native/dist/line/toggles', js = fs.readFileSync(`${dir}/index.js`, 'utf8'), types = fs.readFileSync(`${dir}/index.d.ts`, 'utf8');
+    expect(Object.entries(toggleIcons).filter(([n, v]) => v?.markup && !(js.includes(`default as ${n} }`) && types.includes(`const ${n}:`))).map(([n]) => n)).toEqual([]);
   });
 });

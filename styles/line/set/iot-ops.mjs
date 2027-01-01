@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // iot-ops: the day-to-day work in an IoT platform's back office: upkeep of devices, alarms and work
 // orders, collecting data, and who may do what. Built on iot-console's device, arrow and slider.
-import { n, P, S, D, shell, line, solid, arch, gear, gapAngle } from '../parts.mjs';
+import { n, P, S, D, shell, line, solid, arch, gear, gapAngle, rimmed } from '../parts.mjs';
 import { over, tip, host, leds } from './iot-console.mjs';
 import { shieldPath } from './security.mjs';
 import { board } from './files.mjs';
@@ -78,12 +78,13 @@ export default {
         shell(g.box(2, 2, 20, 12, 3.5), { n: 'case', role: P }),
         ...leds(g, 7),
         shell(g.ring(c, c, r), { n: 'lens', role: S, cutD: g.circ(c, c, r + g.g) + g.area(c, c - r - g.g, 12, 14, 0), part: 'glass' }),
+        { ...rimmed(g, c, c, r, 'lens', S, 1.2), part: 'glass' },
         line(g.seg(e, e, 22 - g.h, 22 - g.h), { n: 'grip', role: S, part: 'glass' })
       ];
     },
     light: ['lens', 'grip'],
     // 查看: the glass moves over the device and back
-    fx: { t: 'keys', on: ['lens', 'grip'], x: [-2, 0.4, 0], ms: 640 }
+    fx: { t: 'keys', on: ['lens', 'lens-open', 'grip'], x: [-2, 0.4, 0], ms: 640 }
   },
   'maintenance-plan': {
     label: '维保计划', key: 'square',

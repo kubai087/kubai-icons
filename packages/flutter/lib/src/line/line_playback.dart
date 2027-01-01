@@ -43,6 +43,13 @@ class LinePlayback extends MotionDriver {
     }
   }
 
+  /// Plays the motion once from [now] on, whether or not it is active.
+  void playOnce(double now) {
+    if (motion.length == 0) return;
+    _start = now;
+    if (!_on) _left = now;
+  }
+
   @override
   bool moving(double now) => time(now) != null;
 }

@@ -1,4 +1,5 @@
 import { pageMeta } from "@/lib/seo";
+import Link from "next/link";
 import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 import { FLUTTER_PACKAGE, REPO } from "@/lib/site";
 
@@ -42,6 +43,24 @@ const KubaiIcon(KubaiIcons.folder, interactive: false)       // not at all`} />
         <li><code>progress</code> holds the icon still at a point in its motion, from 0 at rest to 1 fully in.</li>
       </ul>
       <p>When reduced motion is turned on, layered and two-tone icons jump to each pose, and line icons stay still.</p>
+      <h2 id="states">Icons with two states</h2>
+      <p>Some line icons turn into another one: a heart fills in, a microphone gets a slash, and Play becomes Pause.</p>
+      <p>Their names are in <code>KubaiLineToggles</code>. Your app keeps the state, and the icon shows it through <code>selected</code>:</p>
+      <Code lang="dart" code={`IconButton(
+  isSelected: on,
+  tooltip: 'Microphone',
+  onPressed: () => setState(() => on = !on),
+  icon: KubaiLineIcon(KubaiLineToggles.mic, selected: on),
+)`} />
+      <p>An icon that reports a finished action, such as <code>KubaiLineToggles.copy</code>, needs no state. It shows a check when the button is pressed and goes back after about 1.6 seconds:</p>
+      <Code lang="dart" code={`KubaiMotionArea(
+  child: IconButton(
+    tooltip: 'Copy link',
+    onPressed: copyLink,
+    icon: const KubaiLineIcon(KubaiLineToggles.copy),
+  ),
+)`} />
+      <p>The <Link href="/icons/?style=line&category=states">icon browser</Link> has the code for every icon with two states. <Link href="/docs/guides/using-icons/#states">Using icons</Link> explains when to use them and how to name the button.</p>
       <h2>Options</h2>
       <table>
         <thead><tr><th>Parameter</th><th>Description</th></tr></thead>
@@ -52,7 +71,7 @@ const KubaiIcon(KubaiIcons.folder, interactive: false)       // not at all`} />
           <tr><td><code>semanticBadge</code></td><td>Colors each badge by its meaning instead: green for add, red for remove.</td></tr>
           <tr><td><code>semanticLabel</code></td><td>The accessibility label. Without one, the icon is decorative and hidden from assistive technology.</td></tr>
           <tr><td><code>variant</code></td><td>Layered: <code>KubaiIconVariant.color</code> (default) or <code>.soft</code>. Line: <code>KubaiLineVariant.outline</code> (default), <code>.lineDuo</code>, <code>.fill</code> or <code>.solidTint</code>.</td></tr>
-          <tr><td><code>selected</code></td><td>Layered: whether an icon that a tap toggles, such as a bookmark, is on. <code>onSelectedChanged</code> is called when a tap changes it.</td></tr>
+          <tr><td><code>selected</code></td><td>Whether an icon with two states is on: a layered bookmark, or a line icon of <code>KubaiLineToggles</code>. <code>onSelectedChanged</code> is called when a tap changes it.</td></tr>
           <tr><td><code>lightColor</code></td><td>Two-tone: the light tone. Without one, it is mixed from <code>color</code>, as on the web.</td></tr>
           <tr><td><code>strokeWidth</code></td><td>Line: the stroke width, 2 by default. Any width above 0 is drawn as on the web.</td></tr>
         </tbody>

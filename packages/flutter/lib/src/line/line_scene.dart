@@ -206,6 +206,12 @@ class LineScene {
   /// Whether this is the fill variant, where parts fade in instead of being drawn.
   final bool fill;
 
+  /// What only the motion shows.
+  late final LineScene ghosts = LineScene._([
+    for (final i in items)
+      if (i.op.ghost) i,
+  ], fill);
+
   /// The middle of the part named [key], for effects that turn it about itself.
   Offset centre(String key) {
     for (final item in items) {

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { allCategories, baseIcons } from "@/lib/catalog";
 import { absolute } from "@/lib/seo";
-import { hasIconPages, LANGUAGES, localize } from "@/lib/i18n";
+import { hasIconPages, isEnZhOnly, LANGUAGES, localize } from "@/lib/i18n";
 import { setPath, setsPath, SET_STYLES } from "@/learn/set-paths";
 import { setsOf } from "@/learn/style-sets";
 import { COMPARISONS, GUIDES } from "@/learn/pages";
@@ -15,7 +15,7 @@ const PAGES = ["/", "/icons/", "/icons/submit/", "/docs/", "/docs/react/", "/doc
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return LANGUAGES.map((l) => l.code).flatMap((locale) => [
-    ...PAGES.map((p) => ({ url: absolute(localize(p, locale)) })),
+    ...PAGES.filter((p) => hasIconPages(locale) || !isEnZhOnly(p)).map((p) => ({ url: absolute(localize(p, locale)) })),
     ...(hasIconPages(locale) ? EN_ZH_PAGES : []).map((p) => ({ url: absolute(localize(p, locale)) })),
     ...allCategories().map((c) => ({ url: absolute(localize(`/icons/category/${c.id}/`, locale)) })),
     ...(hasIconPages(locale) ? baseIcons() : []).map((i) => ({ url: absolute(localize(`/icons/${i.name}/`, locale)), images: [absolute(`/icons/${i.name}/preview.svg`)] })),

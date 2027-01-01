@@ -207,6 +207,29 @@ fn the_app_plays_the_motion_and_changes_the_icon() {
 }
 
 #[component]
+fn Muted() -> impl IntoElement {
+    let listening = signal(true);
+    view()
+        .child(text("Turn").on_press(move || listening.set(!listening.get())))
+        .child(line_icon().icon(line::mic_toggle()).active(listening))
+}
+
+#[test]
+fn a_line_icon_changes_between_its_states() {
+    let (mut app, drawings) = start::<Muted>();
+    app.hover("Turn").unwrap();
+    app.run_for(SECOND * 5).unwrap();
+    assert_eq!(taken(&drawings).len(), 0, "on from the start");
+    for turn in ["off", "on"] {
+        app.press("Turn").unwrap();
+        app.run_for(SECOND * 5).unwrap();
+        assert!(taken(&drawings).len() > 5, "turned {turn}");
+        app.run_for(SECOND).unwrap();
+        assert_eq!(taken(&drawings).len(), 0, "at rest, {turn}");
+    }
+}
+
+#[component]
 fn Decorative() -> impl IntoElement {
     view()
         .child(line_icon().icon(line::heart()))
@@ -250,7 +273,7 @@ fn an_app_in_tsx() {
         ui_sets: sets(),
         ..EngineConfig::new(bundle)
     });
-    for name in ["Line", "Two-tone", "Layered", "Saved"] {
+    for name in ["Line", "Two-tone", "Layered", "Saved", "Microphone"] {
         assert!(app.screen().matches(name).unwrap(), "{name}");
     }
     app.hover("Row").unwrap();
@@ -262,6 +285,11 @@ fn an_app_in_tsx() {
     app.press("Save").unwrap();
     app.run_for(SECOND).unwrap();
     assert!(taken(&drawings).len() > 5, "turned on");
+    app.run_for(SECOND * 5).unwrap();
+    taken(&drawings);
+    app.press("Mute").unwrap();
+    app.run_for(SECOND).unwrap();
+    assert!(taken(&drawings).len() > 5, "turned off");
     app.press("Close").unwrap();
     app.run_for(SECOND).unwrap();
     assert!(!taken(&drawings).is_empty(), "another icon");

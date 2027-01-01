@@ -71,11 +71,20 @@ line.Folder().View(c, line.Options{Size: 24, Variant: line.SolidTint, StrokeWidt
           <tr><td><code>Fill</code></td><td>线性：等同于 <code>Variant: line.Fill</code>。</td></tr>
           <tr><td><code>Hovered</code></td><td>按悬停状态播放动效，让按钮等父元素来控制。</td></tr>
           <tr><td><code>Still</code></td><td>无论指针如何，图标都保持静止。<code>Hovered</code> 仍然可以让它动。</td></tr>
+          <tr><td><code>Active</code></td><td>点击切换类图标的选中状态，例如已收藏的书签。<code>Icon.Tap()</code> 返回图标是否可以点击切换。</td></tr>
           <tr><td><code>Label</code></td><td>无障碍标签。</td></tr>
         </tbody>
       </table>
       <p>双色图标保持悬停姿态，直到指针离开。线性动效播放一次后回到静止状态；循环动效（例如 Wi-Fi 信号格）在指针停留时重复，并在一个周期结束时停下。开启「减少动态效果」后，图标不播放动画。</p>
       <p>线性图标提供与网页版相同的四种变体，描边宽度不限。<code>Icon.SVG(options, false)</code> 返回静止状态的 <code>*ui.SVG</code>。</p>
+      <h2 id="states">具有两种状态的图标</h2>
+      <p>部分线性图标可以变为另一个图标，例如心形由线性变为面性、麦克风添加斜线、播放变为暂停。</p>
+      <p>这类图标的名称以 <code>Toggle</code> 结尾。状态由应用保存，图标通过 <code>Active</code> 显示该状态：</p>
+      <Code lang="go" code={`import "github.com/kubai087/kubai-icons/packages/mygo/line"
+
+line.MicToggle().View(c, line.Options{Active: listening, Label: "麦克风"})`} />
+      <p>完成反馈类图标（例如 <code>line.CopyToggle()</code>）在开启时显示对勾，应在 <code>Icon.Back()</code> 返回的时长之后将状态恢复为关闭。</p>
+      <p>在<Link href="/zh/icons/?style=line&category=states">图标库</Link>中可以复制每个此类图标的代码。适用场景和按钮的命名方式见<Link href="/zh/docs/guides/using-icons/#states">图标使用指南</Link>。</p>
       <h2>文件大小</h2>
       <p>没有用到的图标不会进入可执行文件。一个基础图标和它带角标、斜杠的版本共用一块压缩数据，第一次显示其中任意一个时才解码。<code>all</code> 包按名称列出全部分层图标，适合图库和选择器；导入它会把所有分层图标都打包进可执行文件。双色和线性图标同样只打包用到的。</p>
       <p>每块数据的中位数是 1.2 KB，最大不到 16 KB。导入 <code>all</code> 后，一个测试程序增大了 3.3 MB。</p>

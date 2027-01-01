@@ -17,6 +17,13 @@ export interface KubaiIconData {
   readonly ms?: number;
   /** True when a click toggles the `active` state, as on the bookmark. */
   readonly tap: boolean;
+  /** Icons with two states (kubai-icons/line/toggles): what kind of change it is. */
+  readonly kind?: 'mark' | 'select' | 'switch' | 'open' | 'add' | 'done' | 'mode';
+  /** Icons that report a finished action: how long they stay on after a click, in ms. */
+  readonly back?: number;
+  /** Icons with two states: the markup showing the state `active` names, and the motion between the two. */
+  readonly render?: (options?: { strokeWidth?: number | string; variant?: string; active?: boolean }) => string;
+  readonly animate?: (svg: Element, options?: { state?: Record<string, unknown>; variant?: string }) => KubaiController;
   /** For badged icons: the badge's semantic colour. */
   readonly tone?: string;
 }
@@ -41,6 +48,8 @@ export interface KubaiSvgOptions {
   /** Accessible name. Without it the icon is aria-hidden. */
   title?: string;
   className?: string;
+  /** Icons with two states: which one shows. */
+  active?: boolean;
   /** Id suffix for the icon's gradients and masks; unique per page. */
   id?: string;
   attrs?: Record<string, string | number>;

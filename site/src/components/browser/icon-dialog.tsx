@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Drawer, DrawerBody, DrawerContent, DrawerDescription, DrawerTitle } from "@/components/ui/drawer";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -26,15 +26,13 @@ type Props = {
   page?: string;
 };
 
-export function IconDialog({ meta: current, related: currentRelated, page: currentPage, onClose, ...rest }: Props) {
-  // The last icon stays in the panel while it animates out, so the panel keeps its size.
-  const kept = useRef({ meta: current, related: currentRelated, page: currentPage });
-  if (current) kept.current = { meta: current, related: currentRelated, page: currentPage };
-  const { meta, related, page } = kept.current;
+type Parts = { title: typeof DialogTitle; description: typeof DialogDescription };
+
+/** The dialog with an icon's details, a drawer on phones. `children` is drawn with the parts that name it, and stays while the dialog closes. */
+export function PanelDialog({ open, onClose, children }: { open: boolean; onClose: () => void; children: (parts: Parts) => ReactNode }) {
   // Focus starts on the panel rather than its first control, so opening from the address
   // shows no focus ring. The arrow keys scroll the panel from here.
   const content = useRef<HTMLDivElement>(null);
-  const open = Boolean(current);
   // Don't drop a keyboard focus ring back onto an icon tile that was opened with a click or tap.
   const byPointer = useRef(false);
   useEffect(() => {
@@ -52,7 +50,7 @@ export function IconDialog({ meta: current, related: currentRelated, page: curre
         {/* The close button floats over the content as it scrolls. At the top its curve follows the preview's corner. */}
         <DrawerContent initialFocus={content} finalFocus={restoreFocus} closeClassName="bg-surface/80 backdrop-blur-sm">
           <DrawerBody ref={content} tabIndex={-1} className={"rounded-t-[inherit] bg-surface pb-[env(safe-area-inset-bottom)] [--scrollbar-ends:12px]"}>
-            {meta && <IconDetail meta={meta} related={related} title={DrawerTitle} description={DrawerDescription} pageLink={page && <IconPageLink name={page} style={meta.style} />} {...rest} />}
+            {children({ title: DrawerTitle, description: DrawerDescription })}
           </DrawerBody>
         </DrawerContent>
       </Drawer>
@@ -66,9 +64,21 @@ export function IconDialog({ meta: current, related: currentRelated, page: curre
       <DialogContent initialFocus={content} finalFocus={restoreFocus} closeClassName="top-4 end-4 lg:top-[calc(var(--gutter)+0.625rem)] lg:end-[calc(var(--gutter)+0.5rem)]" className="max-h-[calc(100dvh-2rem)] gap-0 p-0 sm:max-w-[min(40rem,calc(100%-2rem))] lg:max-w-4xl">
         {/* Only the content scrolls, so the close button stays in reach. */}
         <ScrollArea ref={content} tabIndex={-1} className="max-h-[calc(100dvh-2rem)] rounded-[inherit]" viewClassName="rounded-[inherit] bg-surface outline-none [--scrollbar-ends:12px]">
-          {meta && <IconDetail meta={meta} related={related} title={DialogTitle} description={DialogDescription} pageLink={page && <IconPageLink name={page} style={meta.style} />} {...rest} />}
+          {children({ title: DialogTitle, description: DialogDescription })}
         </ScrollArea>
       </DialogContent>
     </Dialog>
+  );
+}
+
+export function IconDialog({ meta: current, related: currentRelated, page: currentPage, onClose, ...rest }: Props) {
+  // The last icon stays in the panel while it animates out, so the panel keeps its size.
+  const kept = useRef({ meta: current, related: currentRelated, page: currentPage });
+  if (current) kept.current = { meta: current, related: currentRelated, page: currentPage };
+  const { meta, related, page } = kept.current;
+  return (
+    <PanelDialog open={Boolean(current)} onClose={onClose}>
+      {({ title, description }) => meta && <IconDetail meta={meta} related={related} title={title} description={description} pageLink={page && <IconPageLink name={page} style={meta.style} />} {...rest} />}
+    </PanelDialog>
   );
 }

@@ -19,22 +19,25 @@ const fadeRow = (to: string, before: boolean, after: boolean) =>
 
 /** How far a plain column scrolls before the fade at an edge reaches its full depth. */
 const GROW = 40;
+/** The height of the fade at the edge of a column without arrows. */
+const BARE = 24;
 
 /**
  * The same for the top and bottom of a column. A narrow clear strip at the edge and a long ramp
  * that eases in, passing behind the arrow, so a line of text near the edge dims as a whole
  * instead of being cut in half. A plain arrow has no disc to cover the text, so its ramp is
  * longer, and deepens as the column leaves that edge (`--fade-before` and `--fade-after`, 0 to 1):
- * the first and last lines dim gradually instead of vanishing.
+ * the first and last lines dim gradually instead of vanishing. Without an arrow (`bare`) there is
+ * nothing to clear the text for: a short ramp, about a line high, runs right to the edge.
  */
-const fadeColumn = (before: boolean, after: boolean, plain: boolean) => {
+const fadeColumn = (before: boolean, after: boolean, plain: boolean, bare: boolean) => {
   const ramp = (at: (depth: string) => string, grown: string, clear: number, full: number) => {
     const stop = (depth: number) => at(plain ? `${depth}px * var(${grown}, 1)` : `${depth}px`);
     return [`transparent ${stop(clear)}`, `rgb(0 0 0 / 0.3) ${stop((clear + full) / 2)}`, `#000 ${stop(full)}`];
   };
   return `linear-gradient(to bottom, ${[
-    ...(before ? ramp((d) => `calc(${d})`, "--fade-before", plain ? 4 : 8, plain ? 48 : 40) : ["#000"]),
-    ...(after ? ramp((d) => `calc(100% - ${d})`, "--fade-after", plain ? 10 : 12, plain ? 64 : 56).reverse() : ["#000"]),
+    ...(before ? ramp((d) => `calc(${d})`, "--fade-before", bare ? 0 : plain ? 4 : 8, bare ? BARE : plain ? 48 : 40) : ["#000"]),
+    ...(after ? ramp((d) => `calc(100% - ${d})`, "--fade-after", bare ? 0 : plain ? 10 : 12, bare ? BARE : plain ? 64 : 56).reverse() : ["#000"]),
   ].join(", ")})`;
 };
 
@@ -128,7 +131,7 @@ export function useScrollRow<T extends HTMLElement>(arrowClassName?: string): Sc
 }
 
 /** The same for a box taller than its place, with an arrow up at its top and one down at its bottom. <ScrollArea> puts it together. */
-export function useScrollColumn<T extends HTMLElement>(plain = false): Scroller<T> {
+export function useScrollColumn<T extends HTMLElement>(plain = false, bare = false): Scroller<T> {
   const { ref, edges: { before, after, up, down }, scroll } = useScrollEdges<T>(true, plain);
   const arrow = (towardsEnd: boolean, shown: boolean) => (
     <div className={cn("pointer-events-none absolute inset-x-0 z-10 flex items-center justify-center transition-opacity duration-150 motion-reduce:transition-none", towardsEnd ? "bottom-0" : "top-0", plain && !towardsEnd ? "h-6" : "h-9", !shown && "opacity-0 *:pointer-events-none")}>
@@ -139,7 +142,7 @@ export function useScrollColumn<T extends HTMLElement>(plain = false): Scroller<
   );
   return {
     ref,
-    style: before || after ? { maskImage: fadeColumn(before, after, plain), scrollPaddingBlock: plain ? "48px 64px" : "40px 56px" } : undefined,
+    style: before || after ? { maskImage: fadeColumn(before, after, plain, bare), scrollPaddingBlock: bare ? BARE : plain ? "48px 64px" : "40px 56px" } : undefined,
     arrows: <>{arrow(false, up)}{arrow(true, down)}</>,
   };
 }

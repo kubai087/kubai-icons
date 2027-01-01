@@ -1,8 +1,8 @@
 'use client';
 // React binding. Markup renders on the server and on the client identically; motion is
 // attached after mount, so the first paint never waits for script.
-import { createElement, forwardRef, useEffect, useId, useMemo, useRef } from 'react';
-import { animate, bindTrigger, badgeStyle, lineIconMarkup, triggerHost, VARIANTS } from 'kubai-icons/runtime';
+import { createElement, forwardRef, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { animate, bindTrigger, badgeStyle, lineIconMarkup, setTitle, triggerHost, VARIANTS } from 'kubai-icons/runtime';
 
 const VIEWBOX = '0 -3 31 31';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -17,8 +17,13 @@ export const KubaiIcon = forwardRef(function KubaiIcon(
   // which would discard the running motion on any re-render.
   // Line icons draw their markup from the stroke width and variant.
   const line = icon.style === 'line';
-  const markup = line ? lineIconMarkup(icon, { strokeWidth, variant }) : icon.markup;
-  const inner = useMemo(() => ({ __html: (title ? `<title>${esc(title)}</title>` : '') + markup.replace(/__K__/g, id) }), [markup, id, title]);
+  // The state the icon was last in. The markup starts from it; later changes are played on the page.
+  const lastRef = useRef(active ?? defaultActive);
+  const [first] = useState(lastRef.current);
+  const markup = line ? lineIconMarkup(icon, { strokeWidth, variant, active: first }) : icon.markup;
+  // A new title is written into the drawing on the page (setTitle below), so a change under way plays on.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const inner = useMemo(() => ({ __html: (title ? `<title>${esc(title)}</title>` : '') + markup.replace(/__K__/g, id) }), [markup, id]);
   const svgRef = useRef(null);
   const ctlRef = useRef(null);
   const toggleRef = useRef(onActiveChange);
@@ -30,7 +35,7 @@ export const KubaiIcon = forwardRef(function KubaiIcon(
   useEffect(() => {
     const svg = svgRef.current;
     if (!svg) return undefined;
-    const start = controlled ? active : defaultActive;
+    const start = controlled ? active : lastRef.current;
     const ctl = animate(svg, icon, { state: start ? { active: true } : {}, variant });
     ctlRef.current = ctl;
     if (hover !== undefined) ctl.hover(hover, true);
@@ -38,7 +43,7 @@ export const KubaiIcon = forwardRef(function KubaiIcon(
     const host = triggerHost(svg, icon, trigger);
     if (host) {
       unbind = bindTrigger(host, ctl, icon, (next) => {
-        if (!controlled) ctl.state({ active: next });
+        if (!controlled) { lastRef.current = next; ctl.state({ active: next }); }
         toggleRef.current?.(next);
       });
     }
@@ -46,6 +51,7 @@ export const KubaiIcon = forwardRef(function KubaiIcon(
     // Re-attach only when the markup or the trigger changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inner, trigger]);
+  useEffect(() => { if (svgRef.current) setTitle(svgRef.current, title); }, [title]);
   useEffect(() => { if (hover !== undefined) ctlRef.current?.hover(hover); }, [hover]);
   useEffect(() => { if (controlled) ctlRef.current?.state({ active }); }, [active, controlled]);
 

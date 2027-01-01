@@ -63,9 +63,25 @@ fn Icons() -> impl IntoElement {
 | `lightColor` | `light_color` | line, two-tone | The light parts of `line-duo`, or the body of a two-tone icon. |
 | `fillColor` | `fill_color` | line | The filled areas of `solid-tint`. |
 | `variant` | `variant` | layered | `"color"` or `"soft"`; `LayeredVariant` in Rust. |
-| `active` | `active` | layered | Turns on an icon that has an on state, such as a bookmark. |
+| `active` | `active` | line, layered | Turns on an icon that has an on state, such as `MicToggle` or a layered bookmark. |
 
 Every prop can change at any time, and in Rust takes a value, a signal or a closure.
+
+## Two states
+
+Some line icons turn into another: a heart that fills, a microphone that gets its slash, play that becomes pause. Their names end in `Toggle`, in Rust in `_toggle`, and `active` shows the state your app keeps:
+
+```tsx
+import { LineIcon, MicToggle } from "kubai-icons-nsh/line";
+
+const listening = signal(true);
+
+<View onPress={() => listening.set(!listening())}>
+  <LineIcon icon={MicToggle} active={listening()} label="Microphone" />
+</View>;
+```
+
+An icon that reports a finished action, such as `CopyToggle`, shows a check while `active` is true. Set it back to false after a moment.
 
 ## Motion
 

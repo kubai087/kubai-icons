@@ -136,15 +136,15 @@ jobs:
           fi
           out "gallery=$gallery" "duotone=$duotone" "skill=$skill"
           # the Swift package: its source, the two-tone icons and motion it draws, its tools
-          out "swift=$(has '^(packages/swift/|icons/|badges/|icons-duotone/|icons-line/|packages/core/src/|tools/swift|tools/build\.mjs$|tools/registry\.mjs$)')"
+          out "swift=$(has '^(packages/swift/|icons/|badges/|icons-duotone/|icons-line/|packages/core/src/|styles/line/states\.mjs$|packages/react-native/src/(node|path)\.js$|tools/swift|tools/line-film|tools/build\.mjs$|tools/registry\.mjs$)')"
           # the Go packages: their generator and runtime, their source, and the icons they are generated from
-          out "go=$(has '^(packages/go/|packages/mygo/|packages/nsgo/|icons/|icons-line/|icons-duotone/|badges/|packages/core/src/|tools/(swift-reference|registry|chrome)\.mjs$)')"
+          out "go=$(has '^(packages/go/|packages/mygo/|packages/nsgo/|icons/|icons-line/|icons-duotone/|badges/|packages/core/src/|styles/line/states\.mjs$|packages/react-native/src/(node|path)\.js$|tools/(line-film.*|swift-reference|registry|chrome)\.mjs$)')"
           # the Flutter package: its source and generator, and the icons and motion it draws
-          out "flutter=$(has '^(packages/flutter/|icons/|badges/|icons-duotone/|icons-line/|packages/core/src/|tools/(flutter.*|swift-reference|build|registry|chrome)\.mjs$)')"
+          out "flutter=$(has '^(packages/flutter/|icons/|badges/|icons-duotone/|icons-line/|packages/core/src/|styles/line/states\.mjs$|packages/react-native/src/(node|path)\.js$|tools/(line-film.*|flutter.*|swift-reference|build|registry|chrome)\.mjs$)')"
           # the Rust package: its source, the generators it shares with the Go and Flutter packages, and the icons and motion it draws
-          out "rust=$(has '^(packages/rust/|packages/go/(flat|masks)\.mjs$|icons/|badges/|icons-line/|icons-duotone/|packages/core/src/|tools/(flutter-.*|swift-reference|registry|chrome)\.mjs$)')"
+          out "rust=$(has '^(packages/rust/|packages/go/(flat|masks)\.mjs$|icons/|badges/|icons-line/|icons-duotone/|packages/core/src/|styles/line/states\.mjs$|packages/react-native/src/(node|path)\.js$|tools/(line-film.*|flutter-.*|swift-reference|registry|chrome)\.mjs$)')"
           # the NSH package: its source, and all that the Rust package it draws is made of
-          out "nsh=$(has '^(packages/nsh/|packages/rust/|packages/go/(flat|masks)\.mjs$|icons/|badges/|icons-line/|icons-duotone/|packages/core/src/|tools/(flutter-layered|nsh-release|registry|chrome)\.mjs$)')"
+          out "nsh=$(has '^(packages/nsh/|packages/rust/|packages/go/(flat|masks)\.mjs$|icons/|badges/|icons-line/|icons-duotone/|packages/core/src/|styles/line/states\.mjs$|packages/react-native/src/(node|path)\.js$|tools/(line-film.*|flutter-layered|nsh-release|registry|chrome)\.mjs$)')"
 
   skill:
     name: Skill self-check
@@ -242,7 +242,9 @@ jobs:
         run: node tools/build.mjs --only swift
       # Uses Chrome for the boxes of line parts that turn about their own centre.
       - name: Record the web runtime's motion
-        run: node tools/swift-reference.mjs
+        run: |
+          node tools/swift-reference.mjs
+          node tools/line-film-reference.mjs packages/swift/.build
       - name: Test
         working-directory: packages/swift
         env:
@@ -283,7 +285,9 @@ jobs:
       - name: Generate the Go package from the icons
         run: node packages/go/generate.mjs --target ${{ matrix.module }}
       - name: Record Line and Duotone motion
-        run: node tools/swift-reference.mjs "$RUNNER_TEMP/go-motion" --skip-layered
+        run: |
+          node tools/swift-reference.mjs "$RUNNER_TEMP/go-motion" --skip-layered
+          node tools/line-film-reference.mjs "$RUNNER_TEMP/go-motion"
       - name: gofmt
         run: test -z "$(gofmt -l packages/go packages/mygo packages/nsgo)" || (gofmt -l packages/go packages/mygo packages/nsgo && exit 1)
       - name: Test the MyGo package
@@ -339,7 +343,9 @@ jobs:
       - name: Generate the package's icons
         run: node tools/build.mjs --only flutter
       - name: Record the web runtime's motion
-        run: node tools/flutter-reference.mjs "$RUNNER_TEMP/motion"
+        run: |
+          node tools/flutter-reference.mjs "$RUNNER_TEMP/motion"
+          node tools/line-film-reference.mjs "$RUNNER_TEMP/motion"
       - name: Test
         working-directory: packages/flutter
         env:
@@ -397,6 +403,7 @@ jobs:
       - name: Record the web runtime's motion
         run: |
           node tools/flutter-reference.mjs "$RUNNER_TEMP/rust-motion"
+          node tools/line-film-reference.mjs "$RUNNER_TEMP/rust-motion"
           echo "KUBAI_MOTION_REFERENCE=$RUNNER_TEMP/rust-motion" >> "$GITHUB_ENV"
       - name: rustfmt and clippy
         working-directory: packages/rust

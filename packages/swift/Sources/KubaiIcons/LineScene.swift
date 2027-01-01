@@ -13,7 +13,7 @@ public enum KubaiLineVariant: String, CaseIterable, Sendable {
 }
 
 /// The paint of a drawing operation.
-enum LineInk: Equatable {
+enum LineInk: Equatable, Sendable {
     case dark, light, area, black, white
     /// A badge: the badge colour when one is set, else the ink it would have had.
     indirect case badge(LineInk)

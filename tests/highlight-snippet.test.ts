@@ -19,6 +19,11 @@ describe('highlightSnippet', () => {
     expect(highlightSnippet('<Folder size={32}')).toBe('<span class="tk-punct">&lt;</span><span class="tk-tag">Folder</span> <span class="tk-attr">size</span>={<span class="tk-constant">32</span>}');
   });
 
+  it('colours a comment as a whole, and leaves an address alone', () => {
+    expect(highlightSnippet('// For "each" frame')).toBe('<span class="tk-comment">// For "each" frame</span>');
+    expect(highlightSnippet('"https://kubai.design"')).toBe('<span class="tk-string">"https://kubai.design"</span>');
+  });
+
   it('colours a Rust function named as a keyword as a function', () => expect(highlightSnippet('Hsla::from(')).toBe('Hsla::<span class="tk-function">from</span>('));
 
   it('escapes markup inside strings', () => expect(highlightSnippet('"<img>"')).toBe('<span class="tk-string">"&lt;img&gt;"</span>'));

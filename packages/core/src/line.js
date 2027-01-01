@@ -188,9 +188,10 @@ export function shapedMarkup({ p, t }, { s = LINE_STROKE.regular, variant = 'out
 
 /**
  * The markup of a line icon for the given options (stroke width and variant). An icon with no
- * layers kept (w: {}, one shaped and copied on the site) is drawn as it is.
+ * layers kept (w: {}, one shaped and copied on the site) is drawn as it is. An icon with two states
+ * (line-state.js) draws itself, showing the one `active` names.
  */
-export const lineIconMarkup = (ic, { strokeWidth, variant } = {}) => ic.line.t ? shapedMarkup(ic.line, { s: strokeWidth ?? LINE_STROKE.regular, variant }) :
+export const lineIconMarkup = (ic, { strokeWidth, variant, active } = {}) => ic.render ? ic.render({ strokeWidth, variant, active }) : ic.line.t ? shapedMarkup(ic.line, { s: strokeWidth ?? LINE_STROKE.regular, variant }) :
   !Object.keys(ic.line.w).length || strokeWidth == null && (variant == null || lineVariant(variant) === 'outline') ? ic.markup : lineMarkup(ic.line, { s: strokeWidth ?? LINE_STROKE.regular, variant });
 
 /** Attaches the hover motion to a rendered line <svg>; the same controller as animate(). */

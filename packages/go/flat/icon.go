@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"math"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -69,6 +70,7 @@ type Icon struct {
 	once   sync.Once
 	name   string
 	scenes []scene
+	toggle *toggle
 }
 
 func (d *Icon) Name() string { return d.name }
@@ -81,23 +83,27 @@ func Load(d *Icon, name, blob string) *Icon {
 			panic(err)
 		}
 		for i := range d.scenes {
-			s := &d.scenes[i]
-			if s.V != "" {
-				s.motion = lineMotion(s, s.V == "fill")
-				continue
-			}
-			s.span = s.Ms
-			if s.span == 0 {
-				s.span = 480
-				for _, p := range s.Moves {
-					for k := range rest {
-						s.span = max(s.span, 480+110*float64(len(array(p[k]))-1))
-					}
-				}
-			}
+			d.scenes[i].ready()
 		}
 	})
 	return d
+}
+
+// ready sets up the motion of a scene read from a blob.
+func (s *scene) ready() {
+	if s.V != "" {
+		s.motion = lineMotion(s, s.V == "fill")
+		return
+	}
+	s.span = s.Ms
+	if s.span == 0 {
+		s.span = 480
+		for _, p := range s.Moves {
+			for k := range rest {
+				s.span = max(s.span, 480+110*float64(len(array(p[k]))-1))
+			}
+		}
+	}
 }
 
 // Player is owned by a single view. Shared icon definitions never retain frames.
@@ -108,6 +114,8 @@ type Player struct {
 	stopAt      float64
 	on, running bool
 	from        layers
+	// turn plays an icon with two states instead.
+	turn *turning
 }
 
 // scene is a line icon's scene in variant v whose geometry is nearest stroke width w, the first of two as near, as on the web; or the two-tone icon's one scene.
@@ -131,7 +139,9 @@ func (d *Icon) scene(v Variant, w float64) *scene {
 // Set chooses the scene for variant v at stroke width w (see StrokeWidth) and turns the hover on or off at now; still jumps to the new pose.
 func (p *Player) Set(d *Icon, v Variant, w float64, on, still bool, now time.Time) {
 	w = StrokeWidth(w)
-	s := d.scene(v, w)
+	p.choose(d.scene(v, w), w, on, still, now)
+}
+func (p *Player) choose(s *scene, w float64, on, still bool, now time.Time) {
 	if p.s != s {
 		*p = Player{s: s}
 	}
@@ -199,6 +209,9 @@ func (s *scene) atRest() layers {
 	return l
 }
 func (p *Player) Frame(now time.Time, c Paint) ([]byte, bool) {
+	if p.turn != nil {
+		return p.turn.frame(now, c)
+	}
 	l, more := p.pose(now)
 	return []byte(p.s.render(l, c, p.width)), more
 }
@@ -216,25 +229,49 @@ func widths(svg string, s float64) string {
 }
 func num(x float64) string { return strconv.FormatFloat(math.Round(x*1000)/1000, 'f', -1, 64) }
 func (s *scene) render(l layers, c Paint, width float64) string {
-	size, origin := 24, 12.
+	size := 24
 	if s.at == nil {
-		size, origin = 16, 8
+		size = 16
+	}
+	defs, body := s.content(l, c, width, false)
+	return document(size, defs, body)
+}
+
+// document is an SVG size units square.
+func document(size int, defs, body string) string {
+	if defs != "" {
+		defs = "<defs>" + defs + "</defs>"
+	}
+	return fmt.Sprintf(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" fill="none">%s%s</svg>`, size, size, size, size, defs, body)
+}
+
+// content writes a pose of the scene: the clip paths it uses, and what is drawn. With ghosts, it draws only the layers that hover alone shows.
+func (s *scene) content(l layers, c Paint, width float64, ghosts bool) (defs, body string) {
+	origin := 12.
+	if s.at == nil {
+		origin = 8
 	}
 	var b strings.Builder
-	fmt.Fprintf(&b, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" fill="none">`, size, size, size, size)
+	inMask := false
 	svg := strings.NewReplacer("@ink", c.Ink, "@light", c.Light, "@fill", c.Fill, "@badge", c.Badge).Replace(s.SVG)
 	if s.V != "" {
 		svg = widths(svg, width)
 	}
-	var clip string
 	for {
 		before, after, ok := strings.Cut(svg, "@{")
 		b.WriteString(before)
+		if i, j := strings.LastIndex(before, "<mask"), strings.LastIndex(before, "</mask"); i != j {
+			inMask = i > j
+		}
 		if !ok {
 			break
 		}
 		var k string
 		k, svg, _ = strings.Cut(after, "}")
+		if ghosts && !inMask && k != "all" && !slices.Contains(s.Ghost, k) {
+			b.WriteString(` display="none"`)
+			continue
+		}
 		v := l[k]
 		if v == nil {
 			continue
@@ -255,28 +292,19 @@ func (s *scene) render(l layers, c Paint, width float64) string {
 		_, cy := v["clipY"]
 		if cx || cy {
 			b.WriteString(` clip-path="url(#scan)"`)
-			clip = fmt.Sprintf(`<defs><clipPath id="scan"><rect x="-6" y="-6" width="%s" height="%s"/></clipPath></defs>`, num(6+v.g("clip", 30)), num(6+v.g("clipY", 30)))
+			defs = fmt.Sprintf(`<clipPath id="scan"><rect x="-6" y="-6" width="%s" height="%s"/></clipPath>`, num(6+v.g("clip", 30)), num(6+v.g("clipY", 30)))
 		}
 	}
-	b.WriteString("</svg>")
 	result := b.String()
 	if strings.Contains(result, "@d{") {
 		result = dashes(result, l)
 	}
 	if len(s.Cuts) > 0 {
-		var defs string
-		result, defs = s.clips(result, l, origin, width)
-		if defs != "" {
-			clip += "<defs>" + defs + "</defs>"
-		}
+		var cuts string
+		result, cuts = s.clips(result, l, origin, width)
+		defs += cuts
 	}
-	if clip != "" {
-		result = strings.Replace(result, ">", ">"+clip, 1)
-	}
-	if strings.Contains(result, "@[") {
-		result = bend(result, l)
-	}
-	return result
+	return bend(defs, l), bend(result, l)
 }
 
 var zeroColor color

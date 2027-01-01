@@ -2,8 +2,8 @@ import Foundation
 
 /// The package's icon data: JSON compressed with raw DEFLATE by tools/swift.mjs.
 enum PackedResource {
-    static func decode<T: Decodable>(_ name: String, as type: T.Type) -> T? {
-        guard let url = Bundle.module.url(forResource: name, withExtension: "json.deflate"),
+    static func decode<T: Decodable>(_ name: String, in folder: String? = nil, as type: T.Type) -> T? {
+        guard let url = Bundle.module.url(forResource: name, withExtension: "json.deflate", subdirectory: folder),
               let packed = try? Data(contentsOf: url),
               let data = try? (packed as NSData).decompressed(using: .zlib) as Data else {
             assertionFailure("KubaiIcons: \(name).json.deflate is missing or unreadable")

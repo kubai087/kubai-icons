@@ -16,17 +16,19 @@ export { lineStill, LINE_VARIANTS, LINE_STROKE } from './line.js';
  * trigger: 'hover' (the icon itself), 'parent' (the closest [data-kubai-trigger], else the
  * parent element), 'auto' (the closest interactive element; see triggerHost) or 'none'.
  * With 'parent' and 'auto', attach the icon in the same task it is created in.
+ * An icon with an on state turns by itself on a click; onActiveChange(active) then reports it.
  */
 export function createIcon(ic, options = {}) {
-  const { trigger = 'hover', active, ...rest } = options;
+  const { trigger = 'hover', active, onActiveChange, ...rest } = options;
   const tpl = document.createElement('template');
-  tpl.innerHTML = toSvg(ic, rest);
+  tpl.innerHTML = toSvg(ic, { ...rest, active });
   const svg = tpl.content.firstElementChild;
   if (trigger === 'none') return svg;
   const ctl = animate(svg, ic, { state: active ? { active: true } : {}, variant: rest.variant });
   svg.kubai = ctl;
-  let off = trigger === 'parent' || trigger === 'auto' ? null : bindTrigger(svg, ctl, ic);
-  if (!off) queueMicrotask(() => { const host = triggerHost(svg, ic, trigger); if (host) off = bindTrigger(host, ctl, ic); });
+  const turned = onActiveChange && ((next) => { ctl.state({ active: next }); onActiveChange(next); });
+  let off = trigger === 'parent' || trigger === 'auto' ? null : bindTrigger(svg, ctl, ic, turned);
+  if (!off) queueMicrotask(() => { const host = triggerHost(svg, ic, trigger); if (host) off = bindTrigger(host, ctl, ic, turned); });
   const destroy = ctl.destroy;
   ctl.destroy = () => { off?.(); destroy(); };
   return svg;

@@ -49,6 +49,8 @@ const { lineMarkup, LINE_VARIANTS } = await load('packages/core/src/line.js');
 const { duoMarkup } = await load('packages/core/src/duotone.js');
 const { renderInner, parse, serialize } = await load('packages/core/src/render.js');
 const { withBadge, withSlash, BADGE_TONE } = await load('packages/core/src/compose.js');
+const { allFilms } = await load('tools/line-film.mjs');
+const toggles = only ? [] : allFilms();
 const pkg = JSON.parse(fs.readFileSync(path.join(upstream, 'packages/core/package.json'), 'utf8'));
 const categories = JSON.parse(fs.readFileSync(path.join(upstream, 'icons/categories.json'), 'utf8'));
 
@@ -366,7 +368,7 @@ function generate(target) {
 
   if (!only) {
     const flat = flatFiles(TARGETS[target], {
-      upstream, lineMarkup, LINE_VARIANTS, duoMarkup, parse, serialize, goName, goBlob,
+      upstream, toggles, lineMarkup, LINE_VARIANTS, duoMarkup, parse, serialize, goName, goBlob,
       header: header.split('\n')[0] + '\n', shared: path.join(here, 'flat')
     });
     for (const [file, src] of flat) want.set(file, src);

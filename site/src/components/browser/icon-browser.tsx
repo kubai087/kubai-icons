@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { startTransition, useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { preload, preloadModule } from "react-dom";
@@ -18,7 +19,7 @@ import { BottomNav } from "@/components/kit/bottom-nav";
 import { useCollection } from "@/lib/collection";
 import { SetsEntry } from "@/learn/sets-entry";
 import { setPath, type BrowserSet } from "@/learn/set-paths";
-import { latestIn, loadIcon, loadIndex, loadKeywords, loadKeywordsLater, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, type Category, type IconIndex, type IconMeta, type IconStyle, type Searchable } from "@/lib/icons";
+import { latestIn, loadIcon, loadIndex, loadKeywords, loadKeywordsLater, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, togglesFor, type Category, type IconIndex, type IconMeta, type IconStyle, type LineToggle, type Searchable } from "@/lib/icons";
 import { track } from "@/lib/analytics";
 import { onBrowseRequest } from "@/lib/browse-request";
 import { markFeatureSeen, markIconSeen, markNewSetSeen, useFeatureSeen, useNewSetSeen } from "@/lib/seen-new";
@@ -37,6 +38,9 @@ import { LineShapeControls } from "./line-shape-controls";
 import { StyleIndex } from "./style-index";
 import { MIXED, MIXED_TONES, STYLE_OPTIONS, colorFor, mixedColor, mixedColors, pickColor, swatchesFor, usePrefs } from "./prefs";
 import { useDark, useLineInk } from "@/lib/use-dark";
+
+/** Loaded when it is opened, with the icons it shows. */
+const StateList = dynamic(() => import("./state-list").then((m) => m.StateList), { ssr: false });
 
 /** The prefix that marks an icon set among the sidebar entries; category ids never contain a colon. */
 const SET = "set:";
@@ -66,10 +70,17 @@ const writeUrl = (s: { q: string; cat: string; icon: string; style: IconStyle; s
 const noKeywords = () => null;
 /** The category entry that lists the icons marked new. */
 const NEW_CAT = "new";
+/** The line style's entry that lists the icons with two states. */
+const STATES_CAT = "states";
 
-/** The icons a sidebar entry shows: the new ones, an icon set's in the set's order, or a category's. */
-function iconsFor(all: Searchable[], query: string, cat: string, sets: BrowserSet[]) {
+/** The icons a sidebar entry shows: the new ones, those with two states, an icon set's in the set's order, or a category's. */
+function iconsFor(all: Searchable[], query: string, cat: string, sets: BrowserSet[], toggles: LineToggle[]) {
   if (cat === NEW_CAT) return latestIn(all, query);
+  if (cat === STATES_CAT) {
+    // Each toggle goes by the icon it shows while on.
+    const byName = new Map(all.map((i) => [i.name, i]));
+    return togglesFor(toggles, all, query).flatMap((t) => byName.get(t.on) ?? []);
+  }
   if (cat.startsWith(SET)) {
     const names = sets.find((x) => SET + x.id === cat)?.icons ?? [];
     const byName = new Map(all.map((i) => [i.name, i]));
@@ -162,7 +173,8 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
       setSketchOpen(true);
     }
     // Links to a layered icon set name the layered style too, so a saved style doesn't hide the set.
-    if (u.style === "layered" || u.style === "duotone" || u.style === "line") setPrefs({ style: u.style });
+    if (u.cat === STATES_CAT) setPrefs({ style: "line" });
+    else if (u.style === "layered" || u.style === "duotone" || u.style === "line") setPrefs({ style: u.style });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // Until the icons are here nothing has to wait for them, so the page takes the visitor's style before it is painted.
@@ -235,7 +247,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
     const shown = box ? [...box.querySelectorAll<HTMLElement>("[data-index]")].filter((el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < h; }).map((el) => Number(el.dataset.index)) : [];
     const from = shown.length ? Math.min(...shown) : 0, to = shown.length ? Math.max(...shown) + 1 : 48;
     const next = prepare(listOf(index, target), keywords ?? {}, locale);
-    const texts = iconsFor(next, query, cat, sets?.[target] ?? []);
+    const texts = iconsFor(next, query, cat, sets?.[target] ?? [], index.toggles);
     const drawn = strokes.length ? findSketched(target, strokes, texts, next, Boolean(query.trim())).then((items) => { hits = items; return items; }, () => texts) : Promise.resolve(texts);
     const cols = box ? Math.max(4, Math.floor((box.clientWidth + 10) / (tile + 10))) : 8;
     const look = colorFor(prefs, target, dark);
@@ -278,12 +290,14 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   useEffect(() => { if (openSet) setSetsOpen(true); }, [openSet]);
   // An address asking for New in a style without new icons, or for a set the style doesn't have,
   // shows all of them instead.
-  useEffect(() => { if (index && ((cat === NEW_CAT && !hasNew) || (cat.startsWith(SET) && !openSet))) setCat(""); }, [index, cat, hasNew, openSet]);
+  useEffect(() => { if (index && ((cat === NEW_CAT && !hasNew) || (cat === STATES_CAT && prefs.style !== "line") || (cat.startsWith(SET) && !openSet))) setCat(""); }, [index, cat, hasNew, openSet, prefs.style]);
   const newSeen = useNewSetSeen(newSet);
   // Opening the New category, or an icon in it, retires its mark.
   useEffect(() => { if (newSet && cat === NEW_CAT) markNewSetSeen(newSet); }, [cat, newSet]);
   useEffect(() => { if (open?.new) markIconSeen(open.name); }, [open]);
-  const textResults = useMemo(() => iconsFor(list, query, cat, styleSets), [list, query, cat, styleSets]);
+  useEffect(() => { if (cat === STATES_CAT) markFeatureSeen("states"); }, [cat]);
+  const stateToggles = useMemo(() => (cat === STATES_CAT ? togglesFor(index?.toggles ?? [], list, query) : []), [list, query, cat, index]);
+  const textResults = useMemo(() => iconsFor(list, query, cat, styleSets, index?.toggles ?? []), [list, query, cat, styleSets, index]);
   // A new drawing is sent off before the page renders for it, so the results are often there right after.
   const early = useRef<{ strokes: Stroke[]; scope: Searchable[]; items: Promise<Searchable[]> } | null>(null);
   const draw = (next: Stroke[]) => {
@@ -308,6 +322,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   const shown = sketchActive && found?.style === styleKey ? found.items : textResults;
   // Closing the pad keeps the drawing, so the controls beneath it can be used on the results.
   const sketchSeen = useFeatureSeen("sketch");
+  const statesSeen = useFeatureSeen("states");
   const toggleSketch = () => { markFeatureSeen("sketch"); setSketchOpen((v) => !v); };
   useEffect(() => {
     if (!sketchOpen || open) return;
@@ -391,6 +406,12 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
             {index && !newSeen && <NewDot />}
           </button>
         )}
+        {styleKey === "line" && (
+          <button type="button" aria-current={cat === STATES_CAT} onClick={() => pickCat(STATES_CAT)} className={cn(navItem({ active: cat === STATES_CAT }), big)}>
+            <span className="truncate">{tr("Two states", "状态切换")}</span>
+            {!statesSeen && <NewDot />}
+          </button>
+        )}
         <SetsEntry style={styleKey} sets={styleSets} current={openSet?.id ?? ""} open={setsOpen} onToggle={() => setSetsOpen((v) => !v)} onPick={(e, id) => filterTo(e, SET + id)} rowClassName={big} />
         {/* The phone's sheet is titled Categories itself where there are no icon sets above them. */}
         {(!sheet || styleSets.length > 0) && <p className="px-2.5 pt-2 pb-1 text-control font-semibold text-foreground">{tr("Categories", "分类")}</p>}
@@ -403,7 +424,8 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
     );
   };
   const saved = useCollection().length;
-  const catName = openSet ? openSet.name : cat === NEW_CAT ? tr("New", "新增") : cat ? (() => { const c = cats.find((x) => x.id === cat); return c ? tr(c.en, c.zh ?? c.en) : ""; })() : tr("All", "全部");
+  const shapes = styleKey === "line" && cat !== STATES_CAT;
+  const catName = openSet ? openSet.name : cat === NEW_CAT ? tr("New", "新增") : cat === STATES_CAT ? tr("Two states", "状态切换") : cat ? (() => { const c = cats.find((x) => x.id === cat); return c ? tr(c.en, c.zh ?? c.en) : ""; })() : tr("All", "全部");
   const related = useMemo(() => {
     if (!open) return [];
     const root = open.base ?? open.name;
@@ -411,10 +433,11 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   }, [open, list]);
 
   // Only layered icons have pages of their own; the other styles share the page of the same name.
-  const openPage = useMemo(() => {
-    const name = open?.base ?? open?.name;
-    return name && index?.icons.some((i) => !i.base && i.name === name) ? name : undefined;
-  }, [open, index]);
+  const pageOf = useCallback((icon: IconMeta) => {
+    const name = icon.base ?? icon.name;
+    return index?.icons.some((i) => !i.base && i.name === name) ? name : undefined;
+  }, [index]);
+  const openPage = useMemo(() => (open ? pageOf(open) : undefined), [open, pageOf]);
 
   // The grid may trail the slider, which keeps the thumb under the pointer.
   const trailingSize = useDeferredValue(prefs.size);
@@ -453,7 +476,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
               value={q}
               onChange={(e) => { setQ(e.target.value); }}
               onFocus={() => { loadKeywords(locale).catch(() => { /* names and tags still search */ }); }}
-              placeholder={phone ? tr("Search icons", "搜索图标") : tr("Search by name, shape or meaning", "按名称、形状或含义搜索")}
+              placeholder={phone ? tr("Search icons", "搜索图标，支持中文") : tr("Search by name, shape or meaning", "支持中文，可按名称、形状或含义搜索")}
               className="h-11 rounded-card pe-20 ps-10 text-body max-sm:pe-12"
               aria-label={tr("Search icons", "搜索图标")}
             />
@@ -541,8 +564,9 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
             </div>
           </div>
             {/* The row opens and closes by its height, so the grid below slides instead of jumping. Only its height
-                is clipped: the slider's bead stands at the very edge, and its shadow reaches past the sides. */}
-            <div aria-hidden={styleKey !== "line"} inert={styleKey !== "line"} className={cn("grid", switched && "transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none", styleKey === "line" ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+                is clipped: the slider's bead stands at the very edge, and its shadow reaches past the sides.
+                Icons with two states come in the round shape only. */}
+            <div aria-hidden={!shapes} inert={!shapes} className={cn("grid", switched && "transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none", shapes ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
               <div className="min-h-0 overflow-y-clip">
                 <LineShapeControls className="mt-3 border-t pt-3" />
               </div>
@@ -592,6 +616,14 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
                 </div>
               )}
             </div>
+          ) : cat === STATES_CAT ? (
+            <StateList toggles={stateToggles} icons={list} shown={shown} tile={tile} size={gridSize} color={color}
+              categories={index.categories}
+              pageOf={pageOf}
+              onColor={(next) => setPrefs(pickColor(next, styleKey, dark))}
+              onCategory={pickCat}
+              onKeyword={(word) => { setQ(word); setCat(""); }}
+            />
           ) : (
             <div ref={gridBox}>
               <IconGrid icons={shown} tile={tile} size={gridSize} color={color} variant={prefs.variant} selecting={selecting && !duo} activeName={open?.name} onOpen={openIcon} />

@@ -162,11 +162,31 @@ function measureDraws(tree, slotted, split) {
   tree.children = tree.children.flatMap((c) => visit(c, []));
 }
 
+// Whether two cuts may touch at stroke width s, by more than can be seen. They are told apart only where they move as one.
+function meet(a, b, s) {
+  if (a.c.filter((k) => !k.startsWith('k:')).join() !== b.c.filter((k) => !k.startsWith('k:')).join()) return true;
+  const [p, q] = [a, b].map((i) => ({
+    h: i.hw ? i.hw[0] * s + i.hw[1] : (i.h ?? 0),
+    fill: Boolean(i.f),
+    lines: [...(i.f ?? []).flatMap((d) => subpaths(d).map((sp) => flatten(sp, false).pts)), ...(i.s ?? []).map((v) => v.flatMap((x, k) => (k % 2 ? [] : [[x, v[k + 1]]])))]
+  }));
+  const gap = ([x, y], [a, b]) => {
+    const [dx, dy] = [b[0] - a[0], b[1] - a[1]], t = Math.min(1, Math.max(0, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+    return Math.hypot(x - a[0] - dx * t, y - a[1] - dy * t);
+  };
+  const near = (m, n) => m.lines.some((pts) => pts.some((pt) => n.lines.some((l) => l.slice(1).some((to, k) => gap(pt, [l[k], to]) <= p.h + q.h - 0.15))));
+  const inside = (m, n) => n.fill && n.lines.some((l) => {
+    const [x, y] = m.lines[0][0];
+    return l.filter(([ax, ay], k) => { const [bx, by] = l[(k + 1) % l.length]; return ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax; }).length % 2;
+  });
+  return near(p, q) || near(q, p) || Boolean(inside(p, q)) || Boolean(inside(q, p));
+}
+
 // NSGo ignores SVG masks. Each mask here is a white cover with black shapes
 // cut out of it; the masked content is drawn inside nested clip paths, one
 // for each cut shape, which the runtime builds every frame from the cut's
 // layers (their moves, their fade and how much of a drawn stroke is shown).
-function clipCuts(tree, slotted, fades, cuts) {
+function clipCuts(tree, slotted, fades, cuts, width) {
   const masks = new Map();
   function collect(el) {
     if (typeof el === 'string') return;
@@ -207,7 +227,7 @@ function clipCuts(tree, slotted, fades, cuts) {
       if (ink === '#fff') {
         item.w = true;
         if (!list.some((i) => !i.w)) throw Error('A mask draws a part back in before cutting any');
-      } else if (list.some((i) => i.w)) throw Error('A mask cuts after drawing a part back in');
+      }
       if (fill === ink) {
         const sps = subpaths(d);
         const signs = new Set(sps.map((sp) => Math.sign(area(sp))));
@@ -231,7 +251,10 @@ function clipCuts(tree, slotted, fades, cuts) {
         if (pl && pl.startsWith('@d:')) item.l = +pl.split(';')[1];
         if (bend) item.b = bend;
       }
-      list.push(item);
+      // Parts are drawn back in last: a cut after one goes before it, which looks the same unless they meet.
+      const first = item.w ? -1 : list.findIndex((i) => i.w);
+      if (first >= 0 && list.slice(first).some((i) => i.w && meet(i, item, width))) throw Error('A mask cuts into a part it drew back in');
+      list.splice(first < 0 ? list.length : first, 0, item);
     }
     parts.forEach((p) => walk(p, []));
     return list;
@@ -359,7 +382,7 @@ export function flatScenes(def, style, { split, clipMasks, lineMarkup, LINE_VARI
         if ('a' in p || ['variable', 'turn', 'leaf', 'scan'].includes(p.t) || (p.t === 'draw' && variant === 'fill'))
           for (const k of [p.on || 'all'].flat(2)) fading.add(k);
     } else for (const [k, p] of Object.entries(def.moves || {})) if ('a' in p) fading.add(k);
-    if (clipMasks) clipCuts(tree, slotted, (k) => fading.has(k), cuts);
+    if (clipMasks) clipCuts(tree, slotted, (k) => fading.has(k), cuts, g);
     const svg = tree.children
       .map(serialize)
       .join('')
@@ -386,9 +409,16 @@ export function flatScenes(def, style, { split, clipMasks, lineMarkup, LINE_VARI
   return variants;
 }
 
+// An icon with two states, as film.go reads it: its changes as tools/line-film.mjs records them, and
+// the scenes of a state that moves in its own way on hover.
+export function toggleData({ name, kind, off, on, hover, ...film }, defOf, opts) {
+  const rest = [off, on].map((n, i) => (hover?.[i] ? flatScenes({ ...defOf(n), fx: hover[i], tone: undefined }, 'line', opts) : null));
+  return { ...film, ...(hover ? { rest } : {}) };
+}
+
 export function flatFiles(
   { dir, module, clipMasks },
-  { upstream, lineMarkup, LINE_VARIANTS, duoMarkup, parse, serialize, goName, goBlob, header, shared }
+  { upstream, toggles, lineMarkup, LINE_VARIANTS, duoMarkup, parse, serialize, goName, goBlob, header, shared }
 ) {
   const files = new Map();
 
@@ -404,6 +434,7 @@ export function flatFiles(
   for (const f of fs.readdirSync(shared).filter((f) => f.endsWith('.go'))) {
     files.set(path.join(dir, 'internal/flat', f), header + '\n' + fs.readFileSync(path.join(shared, f), 'utf8'));
   }
+  const lines = new Map();
   for (const style of ['line', 'duotone']) {
     const root = path.join(upstream, 'icons-' + style);
     const chunks = [],
@@ -417,6 +448,7 @@ export function flatFiles(
       const name = goName(def.name);
       if (names.has(name)) throw Error('Duplicate Go name ' + name);
       names.set(name, def.name);
+      if (style === 'line') lines.set(def.name, def);
       const variants = flatScenes(def, style, { split: true, clipMasks, lineMarkup, LINE_VARIANTS, duoMarkup, parse, serialize });
       const blob = zlib.deflateRawSync(Buffer.from(JSON.stringify(variants)), { level: 9 });
       chunks.push(`// ${name} returns the ${def.name} icon.
@@ -443,10 +475,28 @@ var icon${name} Icon
       'Icons = []func() *flat.Icon{\n' +
       [...names.keys()].map((n) => '\t' + style + '.' + n + ',').join('\n') +
       '\n}\n';
-    files.set(
-      path.join(dir, style, 'catalog_gen_test.go'),
-      head + 'var catalog = []func() *Icon{\n' + [...names.keys()].map((n) => '\t' + n + ',').join('\n') + '\n}\n'
-    );
+    let catalog = head + 'var catalog = []func() *Icon{\n' + [...names.keys()].map((n) => '\t' + n + ',').join('\n') + '\n}\n';
+    if (style === 'line') {
+      const opts = { split: true, clipMasks, lineMarkup, LINE_VARIANTS, duoMarkup, parse, serialize }, list = [];
+      const body = toggles.map((t) => {
+        const name = goName(t.name + '-toggle');
+        if (names.has(name)) throw Error('Duplicate Go name ' + name);
+        list.push(name);
+        const blob = zlib.deflateRawSync(Buffer.from(JSON.stringify(toggleData(t, (n) => lines.get(n), opts))), { level: 9 });
+        return `// ${name} changes between the ${t.off} icon and ${t.on === t.off ? 'the same icon filled or turned' : `the ${t.on} icon`}; see Options.Active.
+func ${name}() *Icon {
+	return flat.LoadToggle(&icon${name}, "${t.name}-toggle", ${goName(t.off)}, ${goName(t.on)}, ${goBlob(blob)})
+}
+
+var icon${name} Icon
+`;
+      });
+      files.set(path.join(dir, style, 'toggles_gen.go'), head + 'import "' + module + '/internal/flat"\n\n' + body.join('\n'));
+      const all = (pkg) => '\nvar toggles = []func() *' + (pkg ? 'flat.' : '') + 'Icon{\n' + list.map((n) => '\t' + pkg + n + ',').join('\n') + '\n}\n';
+      catalog += all('');
+      registry += all('line.');
+    }
+    files.set(path.join(dir, style, 'catalog_gen_test.go'), catalog);
   }
   files.set(path.join(dir, 'internal/flat/catalog_gen_test.go'), registry);
   return files;

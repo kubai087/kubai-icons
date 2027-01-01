@@ -9,6 +9,9 @@ import (
 
 type color = core.Color
 
+// clipsMasks says that the toolkit draws no masks: they become clip paths.
+const clipsMasks = true
+
 var defaultBlue = core.RGB(0x5A76F2)
 
 func rgb(c color) (int, int, int) {
@@ -36,11 +39,15 @@ type Options struct {
 	// StrokeWidth is a line icon's stroke width: any width above 0, 2 by default.
 	StrokeWidth float64
 	// Fill is the same as Variant: Fill, kept for older code.
-	Fill          bool
-	Hovered       func() bool
+	Fill    bool
+	Hovered func() bool
+	// Active, when set, is the state of an icon with two states (Icon.Tap), such as MicToggle: it turns over when this changes. Other icons ignore it.
+	Active        func() bool
 	Still         bool
 	Label, TestID string
 }
+
+func (o Options) active() bool { return o.Active != nil && o.Active() }
 
 // resolved is o with its colors as the literal ones they are in cx's theme.
 func (o Options) resolved(cx *core.Scope) Options {
@@ -50,10 +57,10 @@ func (o Options) resolved(cx *core.Scope) Options {
 	return o
 }
 
-// SVG returns the icon at rest or in its hover pose. The colors of o must be literal: pass a theme color through core.Scope.ResolveColor first.
+// SVG returns the icon at rest or in its hover pose, in the state o.Active reads once. The colors of o must be literal: pass a theme color through core.Scope.ResolveColor first.
 func (ic *Icon) SVG(o Options, hovered bool) *core.SVG {
 	var p Player
-	p.Set(ic, o.variant(), o.StrokeWidth, hovered, true, time.Time{})
+	p.Show(ic, o.variant(), o.StrokeWidth, o.active(), hovered, true, time.Time{})
 	svg, _ := p.Frame(time.Time{}, ic.paint(o))
 	return core.MustParseSVG(svg)
 }
@@ -81,7 +88,7 @@ func (ic *Icon) View(o Options) core.Node {
 			on := (!o.Still && mouse.Get()) || (o.Hovered != nil && o.Hovered())
 			paint = ic.paint(o.resolved(cx))
 			now := cx.Now()
-			p.Set(ic, o.variant(), o.StrokeWidth, on, cx.Env().ReduceMotion(), now)
+			p.Show(ic, o.variant(), o.StrokeWidth, o.active(), on, cx.Env().ReduceMotion(), now)
 			if stop != nil {
 				stop()
 			}

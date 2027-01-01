@@ -16,6 +16,8 @@
     "./duotone/icons/*": { "types": "./dist/icon-module.d.ts", "default": "./dist/duotone/icons/*.js" },
     "./line": { "types": "./dist/line/index.d.ts", "default": "./dist/line/index.js" },
     "./line/icons/*": { "types": "./dist/line-icon-module.d.ts", "default": "./dist/line/icons/*.js" },
+    "./line/toggles": { "types": "./dist/line/toggles/index.d.ts", "default": "./dist/line/toggles/index.js" },
+    "./line/toggles/*": { "types": "./dist/line-icon-module.d.ts", "default": "./dist/line/toggles/*.js" },
     "./package.json": "./package.json"
   },
   "files": ["dist", "LICENSE", "README.md", "THIRD-PARTY-NOTICES.txt"],

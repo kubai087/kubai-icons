@@ -80,12 +80,24 @@ fn every_id_takes_the_prefix() {
     let (mut masked, mut scanned) = (0, 0);
     for (name, icon) in ALL {
         for scene in &icon().scenes {
-            let look = Look { scene, width: 2.0 };
+            let look = Look {
+                scene,
+                width: 2.0,
+                toggle: None,
+                turn: 0.0,
+            };
             masked += check(name, look.svg(&plain), look.svg(&prefixed));
             let moving = look.svg_at(150.0, &prefixed);
             scanned += usize::from(moving.contains("url(#__scan)"));
             check(name, look.svg_at(150.0, &plain), moving);
         }
+    }
+    for (name, icon) in TOGGLES {
+        let look = icon().look(Variant::Fill, 2.0);
+        let mut player = Player::default();
+        player.select(look, true, 0.0);
+        let svg = |paint| player.frame(look, 150.0, paint).0;
+        masked += check(name, svg(&plain), svg(&prefixed));
     }
     for (name, icon) in crate::duotone::ALL {
         masked += check(name, icon().svg(&plain), icon().svg(&prefixed));
@@ -255,4 +267,119 @@ fn a_badge_can_take_the_colour_of_what_it_means() {
     paint.badge = icon.tone().expect("a plus has a tone").into();
     let svg = icon.look(Variant::Outline, 2.0).svg(&paint);
     assert!(svg.contains(&paint.badge) && svg.contains("#5A76F2"));
+}
+
+const LOOKS: [Variant; 4] = [
+    Variant::Outline,
+    Variant::LineDuo,
+    Variant::Fill,
+    Variant::SolidTint,
+];
+
+#[test]
+fn the_films_of_the_two_states_read_as_on_the_web() {
+    let Some(recordings) = read::<BTreeMap<String, Vec<Vec<f64>>>>("line-toggle-reference.json")
+    else {
+        return;
+    };
+    assert_eq!(recordings.len(), TOGGLES.len());
+    let mut failures = Vec::new();
+    for (name, icon) in TOGGLES {
+        let toggle = icon().toggle.as_ref().expect("two states");
+        for row in &recordings[name.trim_end_matches("-toggle")] {
+            let [variant, geometry, from, ms] = [row[0], row[1], row[2], row[3]];
+            let place = [variant, geometry, from].map(|v| v as usize);
+            let ours = toggle.numbers(place, ms);
+            let same = ours
+                .iter()
+                .zip(&row[4..])
+                .all(|(a, b)| (a - b).abs() < 1e-3);
+            if ours.len() != row.len() - 4 || !same {
+                failures.push(format!("{name} {place:?} t={ms}"));
+            }
+        }
+    }
+    report(&failures);
+}
+
+/// A player of an icon that has been on, or off, for long.
+fn resting(look: Look<'_>, on: bool) -> Player {
+    let mut player = Player::default();
+    player.select(look, on, 0.0);
+    player.reset();
+    player
+}
+
+#[test]
+fn a_change_ends_in_the_other_state_and_goes_back_the_way_it_came() {
+    for (name, icon) in TOGGLES {
+        for (variant, from) in LOOKS.into_iter().flat_map(|v| [(v, false), (v, true)]) {
+            let look = icon().look(variant, 2.0);
+            let paint = paint([0; 3]);
+            let still = |on| resting(look, on).frame(look, 0.0, &paint);
+            assert!(!still(from).1, "{name} moves at rest");
+            let mut player = resting(look, from);
+            player.select(look, !from, 0.0);
+            assert!(player.frame(look, 120.0, &paint).1, "{name} moves");
+            assert_eq!(player.frame(look, 9000.0, &paint), still(!from), "{name}");
+            player.select(look, from, 10_000.0);
+            player.select(look, !from, 10_090.0);
+            assert_eq!(
+                player.frame(look, 10_600.0, &paint),
+                still(!from),
+                "{name} goes back"
+            );
+        }
+    }
+}
+
+#[test]
+fn a_change_does_not_cut_a_hover_motion_off() {
+    let look = bell_toggle().look(Variant::Outline, 2.0);
+    let paint = paint([0; 3]);
+    let change = |hovered| {
+        let mut player = resting(look, true);
+        player.hover(look, hovered, 0.0);
+        player.select(look, false, 150.0);
+        player
+    };
+    let (mut player, other) = (change(true), change(false));
+    let at = |player: &Player, now| player.frame(look, now, &paint);
+    assert_ne!(at(&player, 190.0), at(&other, 190.0), "it goes on");
+    assert_eq!(at(&player, 400.0), at(&other, 400.0), "it dies away");
+    // The pointer was there before, so it sets off no other.
+    player.hover(look, true, 4000.0);
+    assert!(!at(&player, 4050.0).1);
+    player.hover(look, false, 4100.0);
+    player.hover(look, true, 4200.0);
+    assert!(at(&player, 4250.0).1);
+}
+
+#[test]
+fn only_an_icon_with_two_states_turns_on() {
+    let look = trash().look(Variant::Outline, 2.0);
+    let mut player = Player::default();
+    player.select(look, true, 0.0);
+    assert!(!trash().toggles() && !player.frame(look, 50.0, &ink()).1);
+    assert!(mic_toggle().toggles() && mic_toggle().back().is_none());
+    assert_eq!(copy_toggle().back(), Some(1600.0));
+}
+
+#[test]
+fn colours_that_are_not_numbers_mix_too() {
+    let paint = Paint {
+        light: "silver".into(),
+        ..Paint::solid("currentColor")
+    };
+    for (name, icon) in TOGGLES {
+        let look = icon().look(Variant::LineDuo, 2.0);
+        let mut player = Player::default();
+        player.select(look, true, 0.0);
+        let (svg, _) = player.frame(look, 120.0, &paint);
+        assert!(
+            svg.contains("currentColor") || svg.contains("silver"),
+            "{name}"
+        );
+        assert!(!svg.contains('@') && !svg.contains("NaN"), "{name}");
+    }
 }

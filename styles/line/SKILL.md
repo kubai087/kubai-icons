@@ -3,7 +3,7 @@ name: kubai-line
 description: 生成风格统一的线性功能图标：24 网格，参考 SF Symbols 的圆润线条，线宽随旁边文字的字重变化（0.5–3，常规 2），常规线宽下直线边缘落在整像素上，按光学中心摆放。一份绘制得到线性、线性双色、面性、面性填充四种变体，悬停时播放表现图标含义的动效，也可导出静态 SVG。用户要求线性、线条、描边、outline、line、SF Symbols 风格的图标，可调线宽的图标，或向这套线性图标添加新图标时使用。
 license: Kubai Icons License (source-available). Complete terms in LICENSE.
 metadata:
-  version: "4.9.0"
+  version: "4.10.0"
   display_name: "Kubai 线性图标"
   display_name_en: "Kubai Line Icons"
   description_zh: "按统一风格绘制线性功能图标：24 网格、圆润线条、线宽随字重变化，一份绘制得到四种变体，悬停时播放表现图标含义的动效，可导出静态 SVG。"
@@ -25,6 +25,7 @@ metadata:
 - `variants.mjs`：规则生成的变体用的辅助函数：斜线关闭（`off`、`offFill`）和角标缺口（`notched`），分类文件和 `icons.mjs` 共用。
 - `tidy.mjs`：整理切口。被遮挡、被斜线或角标切开后，`tidy()` 去掉留下的短钩和碎段；整个分类用 `tidied()`。
 - `icons.mjs`、`set/`：范例。最早的 55 个在 `icons.mjs`，其余按分类放在 `set/<分类>.mjs`。每个图标写明各部分的角色和墨量（`plan`、`weights`）、悬停动效 `fx`，需要时写切换目标 `swap`。
+- `states.mjs`：具有两种状态的图标（标记、开关、开合、互换），以及不提供状态切换的图标和理由（`GUIDE.md` 第 5.2 节）。
 - `ai.mjs`：给已有图标加四角星，生成智能功能一族（`<物体>-ai`）。
 - `catalog.mjs`、`CATALOG.md`：全部图标的清单，对照 Kubai Icons、Lucide、Hugeicons 和 SF Symbols 的语义。
 - `motion.mjs`：动效运行代码，无依赖，可直接用于页面。
@@ -42,20 +43,22 @@ metadata:
    - 静态：独立的 `.svg` 文件，选定线宽和变体。用户提到"切图""SVG 文件""放进 Figma""在 App 中使用"等，即为静态。
    - 带悬停动效：SVG 加 `motion.mjs`，在网页中运行。
 3. 确定工作位置：
-   - 新建一套：将 `kit.mjs`、`smooth.mjs`、`styles.mjs`、`spacing.mjs`、`parts.mjs`、`variants.mjs`、`icons.mjs`、`ai.mjs`、`set/`、`catalog.mjs`、`motion.mjs`、`check.mjs`、`sheet.mjs`、`frames.*`、`pixel.mjs`、`optical.mjs`、`sliver.mjs`、`stub.mjs`、`bite.mjs`、`poke.mjs`、`arrow.mjs`、`passed.mjs`、`bends.mjs`、`tint.mjs`、`tidy.mjs`、`ends.mjs`、`preview.mjs`、`export.mjs`、`chrome.mjs`、`build.mjs`、`page.*` 复制到目标位置，在副本中工作，保留各文件开头的版权声明。`GUIDE.md`、`SKILL.md` 和 `CHANGELOG.md` 只保留在 skill 中，不复制（见 `LICENSE` 第 4 条）。用户打算把这套图标作为图标库对外发布或出售（图标包、npm 包、Figma 社区文件、素材站等）时，先提醒对方 `LICENSE` 第 3 条：可以作为自己产品、品牌或组织（包括设计系统）的图标发布，不能作为通用图标库发布。
+   - 新建一套：将 `kit.mjs`、`smooth.mjs`、`styles.mjs`、`spacing.mjs`、`parts.mjs`、`variants.mjs`、`icons.mjs`、`states.mjs`、`ai.mjs`、`set/`、`catalog.mjs`、`motion.mjs`、`check.mjs`、`sheet.mjs`、`frames.*`、`pixel.mjs`、`optical.mjs`、`sliver.mjs`、`stub.mjs`、`bite.mjs`、`poke.mjs`、`arrow.mjs`、`passed.mjs`、`bends.mjs`、`tint.mjs`、`tidy.mjs`、`ends.mjs`、`preview.mjs`、`export.mjs`、`chrome.mjs`、`build.mjs`、`page.*` 复制到目标位置，在副本中工作，保留各文件开头的版权声明。`GUIDE.md`、`SKILL.md` 和 `CHANGELOG.md` 只保留在 skill 中，不复制（见 `LICENSE` 第 4 条）。用户打算把这套图标作为图标库对外发布或出售（图标包、npm 包、Figma 社区文件、素材站等）时，先提醒对方 `LICENSE` 第 3 条：可以作为自己产品、品牌或组织（包括设计系统）的图标发布，不能作为通用图标库发布。
    - 向已有的一套添加：在对应分类的 `set/<分类>.mjs` 中追加，新分类要在 `set/index.mjs` 登记。
-4. 按 `GUIDE.md` 绘制：先写各部分的角色和墨量（第 3 节），选定关键形状（第 1 节），先阅读结构最接近的范例，能复用 `parts.mjs` 的部件就复用。动效表现物体在现实中的动作，有开关状态的写 `swap` 和 `enter`（第 5 节）；物体会转动、翻开或被扫描的，先按第 5.1 节判断是否用立体动作，参考地球、打开的书、笔记本电脑、扫码几个范例。同一物体的关闭、新建、完成等用规则生成的变体，不另画物体（第 4.4 节）。画的时候注意这几条，它们是最常见的返工原因：
+4. 绘制前，从以下四个方面列出关联词：形状（图标的外观）、语义（同义词、近义词和对应的操作）、场景（用户查找该图标的情境和目的）、行业用语（行业内或其他图标库的名称）。据此确定物体和名称，并确认清单中没有含义相同的图标。向 Kubai Icons 仓库添加图标时，将关联词写入 `icons/keywords.json`，将对应的中文词写入 `icons/keywords.zh.json`，将场景写入 `icons/scenes.json`；图标定稿后，对照图形填写画面描述 `looks`，仅客观说明可见内容，例如“圆圈里有一个张开双臂的小人”；规则见仓库的 `docs/keywords.md`，可运行 `node tools/keywords.mjs 名称 词…` 查找含义相近的现有图标。
+5. 按 `GUIDE.md` 绘制：先写各部分的角色和墨量（第 3 节），选定关键形状（第 1 节），先阅读结构最接近的范例，能复用 `parts.mjs` 的部件就复用。动效表现物体在现实中的动作（第 5 节）；按第 5.2 节判断图标是否具有两种状态，并记录到 `states.mjs`，不适用的注明理由；物体会转动、翻开或被扫描的，先按第 5.1 节判断是否用立体动作，参考地球、打开的书、笔记本电脑、扫码几个范例。同一物体的关闭、新建、完成等用规则生成的变体，不另画物体（第 4.4 节）。画的时候注意这几条，它们是最常见的返工原因：
    - 只画通用的界面功能图标；具体的衣物、食物、家具、动物、场所不画。部件越少越好，复杂度不超过同类范例（第 3 节、第 7 节）。
    - 主体保持本来的大小和比例，不为辅助部件压扁或缩小；24 px 下、面性和 2.5 粗字重下都要认得出（第 3 节）。
    - 能用线框就不用实心（第 2.3 节）。手、手套等画成一个整体。
    - 一条线接到另一条笔画上时，端点落在那条笔画的中线上，每个字重都不穿出，动效中也不穿出；切开后不留碎段和短钩，用 `tidy()` 整理（第 3.1 节）。
    - 弯箭头沿圆弧方向，转动方向与箭头一致（第 3.2 节）。字母按笔画顺序一笔一笔写出（第 5 节）。
-5. 运行自检（第 6 节），清空 Findings，再按清单检查总览图、参考线叠图，以及 `preview.mjs` 输出的四种变体。自检量不出“好不好认”和“好不好看”：在总览图上把新图标和同类范例放在一起，按线性 1.5、2.5 和面性各看一遍。没有可用的浏览器时，按“环境”一节处理。
-6. 导出（第 8 节），并告知用户所用的线宽、变体和颜色。用户指定了目录、文件名或说明文档的，按用户的要求写；说明里写明自检结果。先导出一版，再按自检结果修改并更新，保证任何时候中断都有可用的交付。
+6. 运行自检（第 6 节），清空 Findings，再按清单检查总览图、参考线叠图，以及 `preview.mjs` 输出的四种变体。自检量不出“好不好认”和“好不好看”：在总览图上把新图标和同类范例放在一起，按线性 1.5、2.5 和面性各看一遍。没有可用的浏览器时，按“环境”一节处理。
+7. 导出（第 8 节），并告知用户所用的线宽、变体和颜色。用户指定了目录、文件名或说明文档的，按用户的要求写；说明里写明自检结果。先导出一版，再按自检结果修改并更新，保证任何时候中断都有可用的交付。
 
 ```bash
 node check.mjs --changed                       # 只查上次通过后改过的图标
 node check.mjs --only 新图标A,新图标B --out check-out/本次
+node states.mjs --only 新图标A,新图标B         # 查看状态归类，未归类的图标会列出判断依据
 node preview.mjs --only 新图标A,新图标B --out check-out/本次/preview.png
 node export.mjs --only 新图标A,新图标B --stroke 2 --variant outline --out 目标目录
 node export.mjs --variant line-duo --color #5A76F2 --out 目标目录

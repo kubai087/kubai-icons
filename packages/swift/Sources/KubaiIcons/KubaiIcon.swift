@@ -192,7 +192,7 @@ public struct KubaiIcon: View {
 
 /// A tap that toggles an icon's state, attached only where it is used, so an icon inside a
 /// Button leaves the button's taps alone.
-private struct TapToggle: ViewModifier {
+struct TapToggle: ViewModifier {
     let enabled: Bool
     let action: () -> Void
     func body(content: Content) -> some View {

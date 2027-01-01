@@ -1,7 +1,7 @@
 // Icon data for the site: the search index loads once; markup and motion load in chunks,
 // the first time an icon of that chunk scrolls into view.
 import type { KubaiIconData } from "kubai-icons";
-import { hasIconPages, msg, pick, type Locale } from "./i18n";
+import { hasIconPages, languageOf, msg, pick, type Locale } from "./i18n";
 import { asset } from "./site";
 
 export type IconMeta = {
@@ -25,7 +25,12 @@ export type IconMeta = {
 };
 export type IconStyle = "layered" | "duotone" | "line";
 export type Category = { id: string; en: string; zh?: string };
-export type IconIndex = { version: string; count: number; bases: number; categories: Category[]; hashes: Record<string, string>; first: string[]; firstLine: string[]; showcase?: string[]; icons: IconMeta[]; duotone: IconMeta[]; line: IconMeta[] };
+export type IconIndex = { version: string; count: number; bases: number; categories: Category[]; hashes: Record<string, string>; first: string[]; firstLine: string[]; showcase?: string[]; icons: IconMeta[]; duotone: IconMeta[]; line: IconMeta[]; toggles: LineToggle[] };
+/**
+ * A line icon with two states: the icon it shows while off and while on, and the kind of change.
+ * hollow: the off state is drawn in lines in the fill variant. turn: the on state is turned by that many degrees.
+ */
+export type LineToggle = { name: string; kind: "mark" | "select" | "switch" | "open" | "add" | "done" | "mode"; off: string; on: string; hollow?: boolean; turn?: number };
 
 let indexPromise: Promise<IconIndex> | null = null;
 export function loadIndex(): Promise<IconIndex> {
@@ -36,6 +41,7 @@ export function loadIndex(): Promise<IconIndex> {
     ...index,
     duotone: (index.duotone ?? []).map((m) => ({ ...m, style: "duotone" as const })),
     line: (index.line ?? []).map((m) => ({ ...m, style: "line" as const })),
+    toggles: index.toggles ?? [],
   })).catch((e) => {
     indexPromise = null;
     throw e;
@@ -90,14 +96,28 @@ export function loadShowcaseIcons(): Promise<void> {
 }
 
 // ---------- Search ----------
-/** An icon's search words. `local` holds them in the page's language; on English pages, the Chinese ones. */
-export type Keywords = { shape: string[]; object: string[]; meaning: string[]; action: string[]; local: string[] };
+const HAN = /\p{Script=Han}/u;
+/** The groups of search words, which Chinese has as well (icons/keywords.zh.json). */
+export type Words = { looks?: string[]; shape: string[]; object: string[]; meaning: string[]; action: string[] };
+/** An icon's search words. `local` holds its names in the page's language; on English pages, the Chinese ones. */
+export type Keywords = Words & {
+  local: string[];
+  /** The same groups in Chinese, on the English and Chinese pages. */
+  zh?: Words;
+  /** What people set out to do when they need the icon ("save for later"), from icons/scenes.json. */
+  scene?: string[];
+  /** The scenes this icon is the first choice for. */
+  lead?: string[];
+};
 export type KeywordIndex = Record<string, Keywords>;
-export type RawKeywords = Record<string, Omit<Keywords, "local"> & { zh: string[] }>;
+export type RawKeywords = Record<string, Omit<Keywords, "local" | "zh"> & { zh: string[] }>;
 
-/** The published keywords, with the words of the page's language if it has its own. */
-export const withLocalWords = (raw: RawKeywords, words?: Record<string, string[]>): KeywordIndex =>
-  Object.fromEntries(Object.entries(raw).map(([name, { zh, ...rest }]) => [name, { ...rest, local: words ? (words[name] ?? []) : zh }]));
+/** The published keywords, with the words of the page's language if it has its own, or with every group in Chinese. */
+export const withLocalWords = (raw: RawKeywords, words?: Record<string, string[]>, chinese?: Record<string, Words>): KeywordIndex =>
+  Object.fromEntries(Object.entries(raw).map(([name, { zh, scene, lead, ...rest }]) => {
+    const spoken = (list?: string[]) => (words ? list?.filter((p) => !HAN.test(p)) : list);
+    return [name, { ...rest, ...(scene && { scene: spoken(scene) }), ...(lead && { lead: spoken(lead) }), local: words ? (words[name] ?? []) : zh, ...(chinese?.[name] && { zh: chinese[name] }) }];
+  }));
 
 const keywordsPromises = new Map<Locale, Promise<KeywordIndex>>();
 const keywordsLoaded = new Map<Locale, KeywordIndex>();
@@ -115,9 +135,10 @@ export function loadKeywords(locale: Locale = "en"): Promise<KeywordIndex> {
       if (!r.ok) throw new Error(`${path}: ${r.status}`);
       return r.json();
     });
-    promise = Promise.all([json("/data/keywords.json"), hasIconPages(locale) ? undefined : json(`/data/keywords/${locale}.json`)])
+    const own = hasIconPages(locale);
+    promise = Promise.all([json("/data/keywords.json"), json(`/data/keywords/${own ? "zh" : locale}.json`)])
       .then(([raw, words]) => {
-        const all = withLocalWords(raw, words);
+        const all = own ? withLocalWords(raw, undefined, words) : withLocalWords(raw, words);
         keywordsLoaded.set(locale, all);
         keywordListeners.forEach((listener) => listener());
         return all;
@@ -141,22 +162,33 @@ export function loadKeywordsLater(locale: Locale = "en") {
   else setTimeout(start, 1500);
 }
 
-/** The keyword groups shown to readers. Chinese terms are searchable but not listed. */
+/** The keyword groups shown to readers. */
 export const FACETS = [
+  { key: "looks", label: "Looks like", zh: "画面" },
   { key: "object", label: "Object", zh: "物体" },
   { key: "shape", label: "Shape", zh: "形状" },
   { key: "meaning", label: "Meaning", zh: "含义" },
   { key: "action", label: "Used for", zh: "用途" },
 ] as const;
 
+/** An icon's keywords as its panel lists them: in the page's language where there are any, and on English pages the Chinese ones last. */
+export function keywordGroups(kw: Keywords, locale: Locale): { label: string; zh: string; words: string[] }[] {
+  const own = locale === "zh" ? kw.zh : undefined;
+  const groups = FACETS.map(({ key, label, zh }) => ({ label, zh, words: own?.[key] ?? kw[key] ?? [] }));
+  const names = { label: languageOf(locale === "en" ? "zh" : locale).name, zh: "名称", words: kw.local };
+  const chinese = locale === "en" && kw.zh ? FACETS.flatMap(({ key }) => kw.zh?.[key] ?? []) : [];
+  const all = locale === "en" ? [...groups, { ...names, words: [...new Set([...names.words, ...chinese])] }] : [names, ...groups];
+  return all.filter((g) => g.words.length);
+}
+
 type Phrase = { text: string; words: string[] };
 type Field = { phrases: Phrase[]; weight: number };
-export type Searchable = IconMeta & { nameWords: string[]; fields: Field[] };
+export type Searchable = IconMeta & { nameWords: string[]; fields: Field[]; scene: Phrase[]; lead: Phrase[]; looks: string[] };
 
-const HAN = /\p{Script=Han}/u;
 const phrase = (raw: string): Phrase => {
   const text = raw.toLowerCase();
-  return { text, words: text.split(/[\s-]+/).filter(Boolean) };
+  // Chinese is matched without the spaces around Latin letters and digits: 字母 A, 字母a.
+  return { text: HAN.test(text) ? text.replace(/\s+/g, "") : text, words: text.split(/[\s-]+/).filter(Boolean) };
 };
 const field = (values: string[] | undefined, weight: number): Field => ({ phrases: (values ?? []).map(phrase), weight });
 
@@ -290,8 +322,8 @@ export function localBadgeName({ badge = "off" }: IconMeta, locale: Locale) {
 
 /** An icon's name in the page's language: the first local word of its base icon, then what its badge shows. */
 export function localName(meta: IconMeta, keywords: KeywordIndex, locale: Locale) {
+  if (locale === "zh" && meta.zh) return meta.zh;
   const name = keywords[meta.base ?? meta.name]?.local[0];
-  if (!name && locale === "zh") return meta.zh;
   return name && meta.base ? `${name} · ${localBadgeName(meta, locale)}` : name;
 }
 
@@ -299,10 +331,15 @@ export function localName(meta: IconMeta, keywords: KeywordIndex, locale: Locale
 export const prepare = (icons: IconMeta[], keywords: KeywordIndex = {}, locale: Locale = "en"): Searchable[] =>
   icons.map((ic) => {
     const kw = keywords[ic.base ?? ic.name];
+    const both = (key: keyof Words) => kw && [...(kw[key] ?? []), ...(kw.zh?.[key] ?? [])];
     return {
       ...ic,
       nameWords: ic.name.split("-"),
-      fields: [field(kw?.object, 30), field(kw?.local.slice(0, 1) ?? (ic.zh && hasIconPages(locale) ? [ic.zh] : undefined), 34), field(kw?.local, 30), field(ic.base ? (hasIconPages(locale) ? BADGE_ZH[ic.badge ?? "off"] : [localBadgeName(ic, locale)]) : undefined, 24), field(ic.tags, 20), field(kw?.meaning, 18), field(kw?.action, 14), field(kw?.shape, 12)],
+      scene: (kw?.scene ?? []).map(phrase),
+      lead: (kw?.lead ?? []).map(phrase),
+      // What the picture shows, in full phrases: "person in a circle", 圆圈里有一个人.
+      looks: [...(kw?.looks ?? []), ...(kw?.zh?.looks ?? [])],
+      fields: [field(both("object"), 30), field(kw?.local.slice(0, 1) ?? (ic.zh && hasIconPages(locale) ? [ic.zh] : undefined), 34), field(kw?.local, 30), field(ic.base ? (hasIconPages(locale) ? BADGE_ZH[ic.badge ?? "off"] : [localBadgeName(ic, locale)]) : undefined, 24), field(ic.tags, 20), field(both("meaning"), 18), field(both("action"), 14), field(both("shape"), 12), field(both("looks"), 10)],
     };
   });
 
@@ -343,8 +380,35 @@ const prefixFromFor = (terms: string[]) => (terms.length > 1 ? 3 : 2);
 const hasPhrase = (ic: Searchable, q: string) => ic.fields.some((f) => f.phrases.some((p) => p.text === q));
 const termsOf = (query: string) => query.trim().toLowerCase().split(/\s+/).filter(Boolean);
 
-/** Every query word must match; the name counts most, then what the icon is, then its uses and shape. */
-export function search(list: Searchable[], query: string): Searchable[] {
+/** Words that say nothing about the scene. */
+const FILLER = new Set(["a", "an", "the", "to", "for", "of", "my", "your", "me", "i", "it", "is", "how", "do", "with", "and", "or", "icon"]);
+const telling = (words: string[]) => {
+  const kept = words.filter((w) => !FILLER.has(w));
+  return kept.length ? kept : words;
+};
+/**
+ * How well a scene answers the whole query: 1 when they are the same, 0.5 when one holds most of the
+ * other ("hide my password", 怎么隐藏密码), else 0. A single word out of a longer scene is not enough,
+ * so "card" does not find everything that goes with "redeem a gift card".
+ */
+function sceneFit(p: Phrase, q: string) {
+  if (p.text === q) return 1;
+  if (HAN.test(q)) {
+    const [short, long] = p.text.length < q.length ? [p.text, q] : [q, p.text];
+    return short.length > 1 && long.includes(short) && short.length * 2 >= long.length ? 0.5 : 0;
+  }
+  const asked = telling(termsOf(q)), said = telling(p.words);
+  return asked.length * 2 > said.length && asked.every((t) => forms(t).some((f) => said.includes(f))) ? (asked.length === said.length ? 1 : 0.5) : 0;
+}
+/** A scene counts beside the words of an icon; the icon a scene names first counts most. */
+const sceneScore = (ic: Searchable, q: string) =>
+  Math.max(0, ...(ic.lead ?? []).map((p) => 60 * sceneFit(p, q)), ...(ic.scene ?? []).map((p) => 40 * sceneFit(p, q)));
+
+/**
+ * Every query word must match, or a scene or the picture (`pictured`, from describedBy) must answer
+ * the whole query; the name counts most, then what the icon is, then its uses and shape.
+ */
+export function search(list: Searchable[], query: string, pictured?: Map<string, number>): Searchable[] {
   const q = query.trim().toLowerCase();
   if (!q) return list;
   const terms = termsOf(q);
@@ -358,7 +422,9 @@ export function search(list: Searchable[], query: string): Searchable[] {
       if (!s) { ok = false; break; }
       total += s;
     }
-    if (ok) scored.push([ic, total + (ic.base ? 0 : 5)]);
+    const scene = sceneScore(ic, q);
+    const picture = ic.base ? 0 : 20 * (pictured?.get(ic.name) ?? 0);
+    if (ok || scene || picture) scored.push([ic, (ok ? total : 0) + scene + picture + (ic.base ? 0 : 5)]);
   }
   return scored.sort((a, b) => b[1] - a[1] || a[0].name.localeCompare(b[0].name)).map(([ic]) => ic);
 }
@@ -431,10 +497,50 @@ function segment(query: string, all: Searchable[]) {
 
 /** Search for the grid. Chinese is written without spaces, so a query that finds nothing is split into keywords. */
 export function searchObjects(all: Searchable[], query: string, category = ""): Searchable[] {
-  const found = findObjects(all, query, category);
+  const found = findObjects(all, query, category, describedBy(all, query));
   if (found.length || !HAN.test(query)) return found;
   const parts = segment(query.trim().toLowerCase(), all);
   return parts ? findObjects(all, parts.join(" "), category) : found;
+}
+
+/** Words of a description that say nothing about the picture. */
+const PLAIN_ZH = /图标|图形|图案|形状|样子|里面|里边|中间|当中|之中|其中|一个|一条|一只|一根|一支|一张|一把|一颗|带有|带着|[的有在和与个里内中着是像了把被形框圈状号向朝]/g;
+const PLAIN_EN = new Set([...FILLER, "in", "inside", "on", "at", "has", "that", "there", "looks", "like", "shape", "shaped", "one"]);
+/** What a description is made of: the telling characters in Chinese, the telling words elsewhere. */
+const partsOf = (text: string) => new Set(HAN.test(text)
+  ? text.toLowerCase().replace(/小人|人物|人像/g, "人").replace(/矩|长方/g, "方").replace(/双|2/g, "两").replace(/对勾|打勾|对号|打钩|对钩/g, "勾").replace(/圈|环/g, "圆").replace(PLAIN_ZH, "").replace(/[\s\p{P}]/gu, "")
+  : text.toLowerCase().split(/[\s-]+/).filter((w) => w && !PLAIN_EN.has(w)).map((w) => forms(w).at(-1)!));
+
+type Pictures = { icons: { icon: Searchable; looks: Set<string>[] }[]; weight: (part: string) => number };
+const pictures = new WeakMap<Searchable[], Pictures>();
+/** What every icon's picture is made of. A part few pictures have says more than one that many have. */
+function picturesOf(all: Searchable[]) {
+  let made = pictures.get(all);
+  if (!made) {
+    const icons = all.filter((i) => !i.base && i.looks?.length).map((icon) => ({ icon, looks: icon.looks.map(partsOf) }));
+    const seen = new Map<string, number>();
+    for (const { looks } of icons) for (const part of new Set(looks.flatMap((l) => [...l]))) seen.set(part, (seen.get(part) ?? 0) + 1);
+    made = { icons, weight: (part) => Math.log(1 + icons.length / (seen.get(part) ?? 0.5)) };
+    pictures.set(all, made);
+  }
+  return made;
+}
+
+/** The icons whose picture a longer query describes (圆形里面有一个小人, "two arrows in a circle"), and how well: up to 1.3. */
+function describedBy(all: Searchable[], query: string): Map<string, number> {
+  const asked = partsOf(query.trim());
+  if (asked.size < 2 || (HAN.test(query) ? query.trim().length < 4 : termsOf(query).length < 3)) return new Map();
+  const { icons, weight } = picturesOf(all);
+  const sum = (parts: Iterable<string>) => [...parts].reduce((n, p) => n + weight(p), 0);
+  const whole = sum(asked);
+  return new Map(icons
+    .map(({ icon, looks }) => [icon.name, Math.max(...looks.map((said) => {
+      const shared = sum([...asked].filter((p) => said.has(p))) / whole;
+      return shared < 0.75 ? 0 : shared + 0.3 * (asked.size / Math.max(asked.size, said.size));
+    }))] as const)
+    .filter(([, score]) => score > 0)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 24));
 }
 
 /** The icons marked new. A new badged icon stands for itself, unless its object is new too. */
@@ -449,7 +555,7 @@ export function latestIn(all: Searchable[], query: string): Searchable[] {
  * also names the base ("folder plus" finds folder), so a badge word alone ("lock") does not
  * list every object that takes a lock badge.
  */
-function findObjects(all: Searchable[], query: string, category: string): Searchable[] {
+function findObjects(all: Searchable[], query: string, category: string, pictured?: Map<string, number>): Searchable[] {
   const inCat = (i: Searchable) => !category || i.category === category;
   const q = query.trim().toLowerCase();
   if (!q) return all.filter((i) => !i.base && inCat(i));
@@ -457,7 +563,7 @@ function findObjects(all: Searchable[], query: string, category: string): Search
   const byName = new Map(all.map((i) => [i.name, i]));
   const seen = new Set<string>();
   const out: Searchable[] = [];
-  for (const hit of search(all.filter(inCat), q)) {
+  for (const hit of search(all.filter(inCat), q, pictured)) {
     let item = hit;
     if (hit.base) {
       const base = byName.get(hit.base);
@@ -467,4 +573,12 @@ function findObjects(all: Searchable[], query: string, category: string): Search
     if (!seen.has(item.name)) { seen.add(item.name); out.push(item); }
   }
   return out;
+}
+
+/** The toggles a search finds, by either of their two icons. Several can share the icon they show while on, such as a check. */
+export function togglesFor(toggles: LineToggle[], all: Searchable[], query: string) {
+  if (!query.trim()) return toggles;
+  const names = new Set(toggles.flatMap((t) => [t.off, t.on]));
+  const hits = new Set(searchObjects(all.filter((i) => names.has(i.name)).map((i) => (i.base ? { ...i, base: undefined } : i)), query).map((i) => i.name));
+  return toggles.filter((t) => hits.has(t.off) || hits.has(t.on));
 }

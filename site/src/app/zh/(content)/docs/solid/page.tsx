@@ -38,6 +38,26 @@ export default function Page() {
       <Code lang="tsx" code={`import { DynamicIcon } from "kubai-icons-solid/dynamic";
 
 <DynamicIcon name="folder" size={28} />`} />
+      <h2 id="states">具有两种状态的图标</h2>
+      <p>部分线性图标可以变为另一个图标，例如心形由线性变为面性、麦克风添加斜线、播放变为暂停。</p>
+      <p>从 <code>kubai-icons-solid/line/toggles</code> 导入这类图标。状态由应用保存，图标通过 <code>active</code> 显示该状态：</p>
+      <Code lang="tsx" code={`import { createSignal } from "solid-js";
+import { MicToggle } from "kubai-icons-solid/line/toggles";
+
+export function MicButton() {
+  const [on, setOn] = createSignal(true);
+  return (
+    <button type="button" aria-label="麦克风" aria-pressed={on()} onClick={() => setOn(!on())}>
+      <MicToggle active={on()} trigger="parent" />
+    </button>
+  );
+}`} />
+      <p>每次点击只应更改一次状态，可以在按钮的点击事件中更改，也可以通过 <code>onActiveChange</code> 更改。如果两处都更改，图标将没有变化。</p>
+      <p>完成反馈类图标（例如 <code>CopyToggle</code>）无需保存状态。图标在按钮被点击后显示对勾，约 1.6 秒后自动恢复：</p>
+      <Code lang="tsx" code={`<button type="button" aria-label="复制链接" onClick={copyLink}>
+  <CopyToggle trigger="parent" />
+</button>`} />
+      <p>在<Link href="/zh/icons/?style=line&category=states">图标库</Link>中可以复制每个此类图标的代码。适用场景和按钮的命名方式见<Link href="/zh/docs/guides/using-icons/#states">图标使用指南</Link>。</p>
     </Prose>
   );
 }

@@ -4,6 +4,7 @@ import '../packed.dart';
 import '../svg.dart';
 
 part 'icons.g.dart';
+part 'toggles.g.dart';
 
 /// A line icon, one of [KubaiLineIcons].
 @immutable
@@ -16,6 +17,24 @@ class KubaiLineIconData {
 
   @override
   String toString() => 'KubaiLineIconData($name)';
+}
+
+/// A line icon with two states, one of [KubaiLineToggles], which changes from one into the other.
+@immutable
+final class KubaiLineToggleData extends KubaiLineIconData {
+  const KubaiLineToggleData._(super.name, super._data, this.off, this.on) : super._();
+
+  /// The icon it shows while it is off.
+  final KubaiLineIconData off;
+
+  /// The icon it shows while it is on.
+  final KubaiLineIconData on;
+
+  /// The packed changes between the two.
+  String get film => _data;
+
+  @override
+  String toString() => 'KubaiLineToggleData($name)';
 }
 
 final Map<String, LineIcon> _icons = {};

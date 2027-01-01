@@ -46,11 +46,37 @@ import Lock from "kubai-icons-react-native/line/icons/lock";
 <Folder interactive={false} />     // not at all`} />
       <ul>
         <li><code>KubaiMotionArea</code> plays the icons inside it when any part of it is tapped. It only watches, so the button inside works as usual, and a scroll does not count as a tap.</li>
-        <li><code>active</code> runs a layered or two-tone motion in while it is true and back when it turns false, for toggles and selected tabs. A layered icon with two states, such as <code>bookmark</code>, changes to its other state instead. A line icon plays each time it turns true, and a looping one repeats until it turns false.</li>
+        <li><code>active</code> runs a layered or two-tone motion in while it is true and back when it turns false, for toggles and selected tabs. An icon with two states, such as <code>bookmark</code>, changes to its other state instead. Any other line icon plays each time it turns true, and a looping one repeats until it turns false.</li>
         <li><code>trigger</code> plays the motion once each time its value changes, for example a count of unread messages.</li>
       </ul>
       <p>An icon with <code>active</code> or <code>trigger</code> no longer plays when it is tapped.</p>
       <p>When reduced motion is turned on, layered and two-tone icons jump to each pose, and line icons stay still.</p>
+      <h2 id="states">Icons with two states</h2>
+      <p>Some line icons turn into another one: a heart fills in, a microphone gets a slash, and Play becomes Pause.</p>
+      <p>Import them from <code>kubai-icons-react-native/line/toggles</code>. Your app keeps the state, and the icon shows it through <code>active</code>:</p>
+      <Code lang="tsx" code={`import { useState } from "react";
+import { Pressable } from "react-native";
+import MicToggle from "kubai-icons-react-native/line/toggles/mic";
+
+export function MicButton() {
+  const [on, setOn] = useState(true);
+  return (
+    <Pressable accessibilityRole="togglebutton" accessibilityLabel="Microphone" accessibilityState={{ checked: on }} onPress={() => setOn(!on)}>
+      <MicToggle active={on} />
+    </Pressable>
+  );
+}`} />
+      <p>An icon that reports a finished action, such as <code>CopyToggle</code>, needs no state. It shows a check when the button is pressed and goes back after about 1.6 seconds:</p>
+      <Code lang="tsx" code={`import { Pressable } from "react-native";
+import { KubaiMotionArea } from "kubai-icons-react-native";
+import CopyToggle from "kubai-icons-react-native/line/toggles/copy";
+
+<KubaiMotionArea>
+  <Pressable accessibilityRole="button" accessibilityLabel="Copy link" onPress={copyLink}>
+    <CopyToggle />
+  </Pressable>
+</KubaiMotionArea>`} />
+      <p>The <Link href="/icons/?style=line&category=states">icon browser</Link> has the code for every icon with two states. <Link href="/docs/guides/using-icons/#states">Using icons</Link> explains when to use them and how to name the button.</p>
       <h2>Options</h2>
       <table>
         <thead><tr><th>Parameter</th><th>Description</th></tr></thead>

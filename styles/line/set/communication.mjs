@@ -21,8 +21,9 @@ export const MARKS = {
   x: (g, x, y) => { const k = M * 0.78 - g.h * 0.7; return [line(`${g.seg(x - k, y - k, x + k, y + k)}${g.seg(x + k, y - k, x - k, y + k)}`)]; },
   // a notification dot, a little larger than a text dot
   dot: (g, x, y) => [solid(g.circ(x, y, n(2.5 + (g.s - 2) * 0.4)))],
-  // a magnifier: the lens up and left of the centre, the handle to the bottom right
-  search: (g, x, y) => { const c = x - 0.75, e = 3.25 * Math.SQRT1_2; return [shell(g.ring(c, y - 0.75, 3.25)), line(g.seg(c + e - g.h * 0.3, y - 0.75 + e - g.h * 0.3, x + 2.5, y + 2.5))]; },
+  // a magnifier: the lens up and left of the centre, the handle to the bottom right; the lens
+  // stays a ring in the fill (GUIDE.md §4.1.1)
+  search: (g, x, y, ctx) => { const c = x - 0.75, e = 3.25 * Math.SQRT1_2; return [(ctx?.variant === 'fill' ? line : shell)(g.ring(c, y - 0.75, 3.25)), line(g.seg(c + e - g.h * 0.3, y - 0.75 + e - g.h * 0.3, x + 2.5, y + 2.5))]; },
   // an exclamation mark: a bar and a dot below it
   alert: (g, x, y) => [line(g.span(x, y - M, x, y)), solid(g.dot(x, y + 3, 0.85))],
   // a padlock: the body below the centre, the shackle above
@@ -35,7 +36,7 @@ const REACH = { plus: () => M, minus: () => M, check: () => M, x: () => M, alert
  * badge and carries the notch, so notched() (variants.mjs) trims the fill round it.
  */
 export function corner(icon, mark, { label, at, drop = [] } = {}) {
-  // a mark is named (MARKS) or given as { draw(g, x, y), reach(g), at }
+  // a mark is named (MARKS) or given as { draw(g, x, y, ctx), reach(g), at }
   const m = typeof mark === 'string' ? { draw: MARKS[mark], reach: REACH[mark] } : mark;
   return {
     ...icon, label: label ?? icon.label, kind: 'badge', weights: null,
@@ -44,7 +45,7 @@ export function corner(icon, mark, { label, at, drop = [] } = {}) {
       // stays on the canvas
       const e = icon.key === 'circle' ? 0.25 : 0, [, , x1, y1] = keyBox(icon.key), [x, y] = at ?? m.at ?? [Math.floor(x1 - e - M), Math.floor(y1 - e - M)];
       const own = icon.draw(g, ctx).filter((l) => !drop.includes(l.n));
-      const [first, ...rest] = m.draw(g, x, y);
+      const [first, ...rest] = m.draw(g, x, y, ctx);
       return [
         ...own,
         { ...first, n: 'badge', role: P, part: 'badge', cutD: circ(x, y, n(m.reach(g) + 0.4 + gapOf(g.s))), at: [x, y] },

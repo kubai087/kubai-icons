@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // tools: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: hammer wrench screwdriver toolbox scissors ruler paintbrush palette paint-bucket pen-tool crop magnet flashlight wand pipette nut-bolt drill ladder
-import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
+import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, rimmed, shell, line, solid } from '../parts.mjs';
 import { slash, counterOf } from '../kit.mjs';
 import { off, offFill } from '../variants.mjs';
 
@@ -153,13 +153,15 @@ const SET = {
       const blade = (cx, tx) => { const a = Math.atan2(ty - cy, tx - cx); return g.seg(cx + (R - h) * Math.cos(a), cy + (R - h) * Math.sin(a), tx, ty); };
       return [
         shell(g.ring(lx, cy, R), { n: 'ring1', role: S, part: 'a' }),
+        { ...rimmed(g, lx, cy, R, 'ring1', S, 1), part: 'a' },
         line(blade(lx, tr), { n: 'blade1', role: P, part: 'a' }),
         shell(g.ring(rx, cy, R), { n: 'ring2', role: S, part: 'b' }),
+        { ...rimmed(g, rx, cy, R, 'ring2', S, 1), part: 'b' },
         line(blade(rx, tl), { n: 'blade2', role: P, part: 'b', gap: true })
       ];
     },
     // 剪: the two halves close about the pivot, twice
-    fx: [{ t: 'keys', on: ['ring1', 'blade1'], o: [12, 9.3], r: [-9, 0, -9], ms: 520 }, { t: 'keys', on: ['ring2', 'blade2'], o: [12, 9.3], r: [9, 0, 9], ms: 520 }]
+    fx: [{ t: 'keys', on: ['ring1', 'ring1-open', 'blade1'], o: [12, 9.3], r: [-9, 0, -9], ms: 520 }, { t: 'keys', on: ['ring2', 'ring2-open', 'blade2'], o: [12, 9.3], r: [9, 0, 9], ms: 520 }]
   },
   ruler: {
     label: '直尺', key: 'landscape', fit: 'x',

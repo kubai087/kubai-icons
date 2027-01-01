@@ -225,9 +225,11 @@ struct LineMotion {
     let span: Double
     let fill: Bool
 
-    init(_ icon: LineIcon, scene: LineScene) {
+    init(_ icon: LineIcon, scene: LineScene) { self.init(icon.fx, scene: scene) }
+
+    init(_ fx: [[String: JSONValue]], scene: LineScene) {
         fill = scene.fill
-        parts = icon.fx.compactMap { given in
+        parts = fx.compactMap { given in
             var v = given
             // spec.fill: settings that differ in the fill variant
             if scene.fill, let f = given["fill"]?.object { v.merge(f) { _, b in b } }

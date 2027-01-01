@@ -36,4 +36,32 @@ Three styles share the same names where an icon exists in more than one:
 
 Line icons also take `strokeWidth` (any width above 0, default 2) and `variant` (`outline`, `line-duo`, `fill` or `solid-tint`). To reshape line icons anywhere from `round` to `sharp`, run `npx kubai-icons-style@latest sharp` in your project root; see the [style engine guide](https://icons.kubai.design/docs/guides/style-engine/).
 
+## Two states
+
+`kubai-icons-react/line/toggles` has the line icons that turn into another: a heart that fills, a microphone that gets its slash, play that becomes pause.
+
+The button keeps the state and the icon shows it. Change the state once per click: in the button's click handler or through `onActiveChange`, not in both, or the two changes cancel out.
+
+```tsx
+import { MicToggle } from 'kubai-icons-react/line/toggles';
+
+<button aria-label="Microphone" aria-pressed={on} onClick={() => setOn(!on)}>
+  <MicToggle active={on} trigger="parent" />
+</button>
+```
+
+Icons that report a finished action, such as `CopyToggle`, need no state. They show a check when the button is clicked and go back after a moment.
+
+```tsx
+<button aria-label="Copy link" onClick={copyLink}>
+  <CopyToggle trigger="parent" />
+</button>
+```
+
+Those for navigation, such as `HomeTabToggle`, stay chosen when they are clicked again.
+
+## Right-to-left pages
+
+Import `kubai-icons-react/rtl.css` to mirror the icons that point along the line of reading, such as back, reply and send, wherever the text runs right to left. The class `kubai-keep` leaves an icon as it is, and `kubai-mirror` mirrors any other one. See [using icons](https://icons.kubai.design/docs/guides/using-icons/).
+
 [Documentation](https://icons.kubai.design/docs/react/) · MIT License

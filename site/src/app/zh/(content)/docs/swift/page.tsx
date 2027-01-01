@@ -94,10 +94,44 @@ KubaiLineIcon(.globe, progress: 0.3)                       // a still, 30% into 
           <tr><td><code>variant</code></td><td><code>.outline</code></td><td><code>.outline</code>、<code>.lineDuo</code>、<code>.fill</code> 或 <code>.solidTint</code>，对应网页上的<Link href="/zh/docs/guides/line/">线性变体</Link> <code>outline</code>、<code>line-duo</code>、<code>fill</code> 和 <code>solid-tint</code>。</td></tr>
           <tr><td><code>color</code></td><td><code>.primary</code></td><td>线条颜色，默认跟随文字颜色。</td></tr>
           <tr><td><code>background</code></td><td><code>nil</code></td><td><code>.lineDuo</code> 和 <code>.solidTint</code> 的浅色调和填充色向哪种颜色混合。不设置时为白色，深色模式下为黑色。</td></tr>
+          <tr><td><code>isOn</code></td><td><code>nil</code></td><td>点按切换的图标（例如 <code>.micToggle</code>）的开启状态。不设置时，点按会切换图标状态。</td></tr>
           <tr><td><code>badge</code></td><td><code>.primary</code></td><td>角标颜色：<code>.primary</code>、<code>.semantic</code> 或 <code>.custom(Color)</code>。使用 <code>.semantic</code> 时，加号和对勾为绿色，减号和叉号为红色。</td></tr>
           <tr><td><code>label</code></td><td><code>nil</code></td><td>无障碍标签。不设置时，图标视为装饰性内容，VoiceOver 不会读出。</td></tr>
         </tbody>
       </table>
+      <h2 id="states">具有两种状态的图标</h2>
+      <p>部分线性图标可以变为另一个图标，例如心形由线性变为面性、麦克风添加斜线、播放变为暂停。</p>
+      <p>这类图标的名称以 <code>Toggle</code> 结尾。状态由应用保存，图标通过 <code>isOn</code> 显示该状态：</p>
+      <Code lang="swift" code={`import KubaiIcons
+import SwiftUI
+
+struct MicButton: View {
+    @State private var isOn = true
+
+    var body: some View {
+        Button {
+            isOn.toggle()
+        } label: {
+            KubaiLineIcon(.micToggle, isOn: isOn)
+        }
+        .accessibilityLabel("麦克风")
+        .accessibilityAddTraits(isOn ? .isSelected : [])
+    }
+}`} />
+      <p>完成反馈类图标（例如 <code>.copyToggle</code>）在开启时显示对勾，应在约 1.6 秒后将状态恢复为关闭。</p>
+      <Code lang="swift" code={`Button {
+    copyLink()
+    isDone = true
+} label: {
+    KubaiLineIcon(.copyToggle, isOn: isDone)
+}
+.accessibilityLabel("复制链接")
+.task(id: isDone) {
+    guard isDone else { return }
+    try? await Task.sleep(for: .seconds(1.6))
+    isDone = false
+}`} />
+      <p>在<Link href="/zh/icons/?style=line&category=states">图标库</Link>中可以复制每个此类图标的代码。适用场景和按钮的命名方式见<Link href="/zh/docs/guides/using-icons/#states">图标使用指南</Link>。</p>
       <h2>动效</h2>
       <p>分层和双色图标会保持悬停姿态，直到指针离开。线性图标的动效播放一次后回到静止状态；循环播放的动效（例如 Wi-Fi 信号条）在指针停留期间重复，并在一轮结束时停下。</p>
       <p>默认情况下，指针悬停在图标上时播放动效，适用于 Mac 和连接了指针设备的 iPad。iPhone 没有指针，需要用自己的状态来触发动效：</p>

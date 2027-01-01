@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // time: icons of this catalogue category (catalog.mjs), drawn by the rules in GUIDE.md.
 // To draw: calendar-days calendar-week alarm-clock wristwatch history hourglass stopwatch timer metronome
-import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, shell, line, solid } from '../parts.mjs';
+import { n, P, S, D, cup, arch, heart, pin, cloud, hill, flagCloth, star, gear, speaker, rimmed, shell, line, solid } from '../parts.mjs';
 import { strap } from './devices.mjs';
 import { tidied } from '../tidy.mjs';
 import { slash, badge } from '../kit.mjs';
@@ -326,10 +326,11 @@ const TIME = {
       return [
         ctx?.variant === 'fill' ? cut : openBook(g, box, c, R), clearOfDisc(g, band, c, R),
         shell(g.ring(c, c, R), { n: 'lens', role: S, occ: true, part: 'glass' }),
+        { ...rimmed(g, c, c, R, 'lens', S, 1.2), part: 'glass' },
         line(g.seg(c + e * k, c + e * k, 22 - h * k - h, 22 - h * k - h), { n: 'handle', role: S, occ: true, part: 'glass' })
       ];
     },
-    fx: { t: 'orbit', on: ['lens', 'handle'], R: 0.9 }
+    fx: { t: 'orbit', on: ['lens', 'lens-open', 'handle'], R: 0.9 }
   },
   'calendar-heart': {
     label: '纪念日', key: 'square',

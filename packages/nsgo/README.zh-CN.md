@@ -74,6 +74,16 @@ twoTone := duotone.Camera().View(duotone.Options{Size: 24})
 
 线性图标提供与网页版相同的四种变体，用 `Variant` 选择：`line.Outline`（默认）、`line.LineDuo`、`line.Fill` 和 `line.SolidTint`；`StrokeWidth` 设置描边宽度，大于 0 的任意值都可以，默认 2。`Color` 设置线性图标的描边颜色（默认黑色）或双色图标的主色（默认 #5A76F2）；浅色默认按网页版的方式由它调出，也可以用 `Light`（双色图标的主体、线性双色图标的浅色部分）和 `FillColor`（面性填充图标的填色区域）指定。`BadgeColor` 设置角标颜色，默认与 `Color` 相同；`SemanticBadge: true` 让线性图标的角标使用各自含义的颜色：加是绿色，删是红色。`Still: true` 关闭悬停动效，`SVG(options, false)` 返回静止状态的图标。双色图标保持悬停姿态，直到指针离开；线性动效播放一次，循环动效在指针停留时重复。
 
+### 具有两种状态的图标
+
+部分线性图标可以变为另一个图标，例如心形由线性变为面性、麦克风添加斜线、播放变为暂停。这类图标的函数名以 `Toggle` 结尾，`Icon.Tap()` 返回 true。状态由程序保存，通过 `Active` 传入：
+
+```go
+line.MicToggle().View(line.Options{Active: func() bool { return listening }})
+```
+
+`Active` 改变时，图标切换为另一种状态。完成反馈类图标（例如 `line.CopyToggle()`）在 `Active` 为 true 时显示对勾，程序应在 `Icon.Back()` 返回的时长之后将其恢复为 false。
+
 ## 图库
 
 ```sh

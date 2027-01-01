@@ -1,4 +1,5 @@
 import { pageMeta } from "@/lib/seo";
+import Link from "next/link";
 import { Banner, Prose, Title, Code } from "@/components/docs/prose";
 import { REPO, RUST_PACKAGE } from "@/lib/site";
 
@@ -42,6 +43,24 @@ let (svg, more) = player.frame(icon, now, &paint);`} />
         <li>Without a player, <code>svg_at</code> draws the icon at a time you give, in milliseconds after the hover starts.</li>
       </ul>
       <p>The crate does not read the system setting for reduced motion. When it is on, use <code>jump</code> instead of <code>hover</code> for layered and two-tone icons, and keep line icons still.</p>
+      <h2 id="states">Icons with two states</h2>
+      <p>Some line icons turn into another one: a heart fills in, a microphone gets a slash, and Play becomes Pause.</p>
+      <p>Their names end in <code>_toggle</code>. Your app keeps the state, and the icon shows it through <code>select</code>:</p>
+      <Code lang="rust" code={`use kubai_icons::line;
+
+let look = line::mic_toggle().look(line::Variant::Outline, 2.0);
+let paint = line::paint([0x53, 0x93, 0xFF]);
+let mut player = line::Player::default();
+
+// Show the state the icon starts in at once.
+player.select(look, listening, now);
+player.reset();
+
+// Call this whenever the state changes, then draw frames while more is true.
+player.select(look, listening, now);
+let (svg, more) = player.frame(look, now, &paint);`} />
+      <p>An icon that reports a finished action, such as <code>line::copy_toggle()</code>, shows a check while it is on. Turn it off again after the time that <code>Icon::back</code> returns.</p>
+      <p>The <Link href="/icons/?style=line&category=states">icon browser</Link> has the code for every icon with two states. <Link href="/docs/guides/using-icons/#states">Using icons</Link> explains when to use them and how to name the button.</p>
       <h2>Options</h2>
       <Code lang="rust" code={`use kubai_icons::layered::{self, Paint, Variant};
 
@@ -59,7 +78,7 @@ let svg = icon.svg(&paint);`} />
           <tr><td><code>badge</code></td><td>The color of a corner badge, such as a plus or a check. <code>tone</code> gives the color of its meaning for layered and line icons.</td></tr>
           <tr><td><code>Variant</code></td><td>Layered: <code>Color</code> (default) or <code>Soft</code>. Line: <code>Outline</code> (default), <code>LineDuo</code>, <code>Fill</code> or <code>SolidTint</code>.</td></tr>
           <tr><td><code>look</code></td><td>Line: the variant and the stroke width. Any width above 0 is drawn as on the web.</td></tr>
-          <tr><td><code>select</code></td><td>Layered: turns an icon with an on state, such as a bookmark, on or off.</td></tr>
+          <tr><td><code>select</code></td><td>Turns an icon with an on state on or off, such as a layered bookmark or the line icon <code>mic_toggle</code>.</td></tr>
           <tr><td><code>elements</code></td><td>The drawing without its <code>&lt;svg&gt;</code> element, to use inside an SVG of your own.</td></tr>
           <tr><td><code>ids</code></td><td>A prefix for the ids in the SVG. Icons that share a document or a web page each need their own.</td></tr>
         </tbody>

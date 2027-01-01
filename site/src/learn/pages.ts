@@ -1,12 +1,21 @@
 // Guides and comparisons. They live in the docs and take their title, description and nav label
 // from here; other languages translate them through CONTENT_PAGES and ui.json.
 import type { Locale } from "@/lib/i18n";
-import { localize } from "@/lib/i18n";
+import { hasIconPages, isEnZhOnly, localize } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 
 export type LearnPage = { href: string; label: string; zh: string; title: string; zhTitle: string; description: string; zhDescription: string };
 
 export const GUIDES: LearnPage[] = [
+  {
+    href: "/docs/guides/using-icons/",
+    label: "Using icons",
+    zh: "使用图标",
+    title: "Icon usage guidelines",
+    zhTitle: "图标使用指南",
+    description: "Guidelines for combining icons with labels, showing selected and on or off states, and choosing size, stroke width, motion and direction.",
+    zhDescription: "说明图标与文字的搭配原则、选中状态与开关状态的表示方法，以及尺寸、线宽、动效和从右到左页面的处理方式。",
+  },
   {
     href: "/docs/guides/nextjs/",
     label: "Next.js",
@@ -200,10 +209,11 @@ const byHref = (hrefs: string[]) => hrefs.map((h) => GUIDES.find((g) => g.href =
 
 /**
  * The docs nav with the guides and comparisons added. Framework guides follow the packages,
- * usage guides join the existing Guides group, and the comparisons follow it.
+ * usage guides join the existing Guides group, and the comparisons follow it. A guide written in
+ * English and Simplified Chinese only is left out elsewhere.
  */
-export function withLearnPages(docs: NavGroup[]): NavGroup[] {
-  const usage = GUIDES.filter((g) => !FRAMEWORKS.includes(g.href));
+export function withLearnPages(docs: NavGroup[], locale: Locale): NavGroup[] {
+  const usage = GUIDES.filter((g) => !FRAMEWORKS.includes(g.href) && (hasIconPages(locale) || !isEnZhOnly(g.href)));
   return docs.flatMap((g) => {
     if (g.group === "Packages") return [g, { group: "Frameworks", zh: "框架集成", items: byHref(FRAMEWORKS) }];
     if (g.group === "Guides") return [{ ...g, items: [...g.items, ...usage] }, { group: "Compare", zh: "对比与迁移", items: COMPARISONS }];

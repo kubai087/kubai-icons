@@ -413,7 +413,7 @@ fn ease_out(x: f64) -> f64 {
     1.0 - (1.0 - unit(x)).powi(3)
 }
 
-fn smooth(x: f64) -> f64 {
+pub(super) fn smooth(x: f64) -> f64 {
     let x = unit(x);
     if x < 0.5 {
         4.0 * x * x * x

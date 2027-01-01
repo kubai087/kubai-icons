@@ -61,6 +61,20 @@ let (svg, more) = player.frame(icon, 16.0, &paint); // draw it, and ask again if
 - A layered or two-tone icon goes to a pose and holds it while it is hovered. When the hover is over it goes back from wherever it is.
 - The layered bookmarks are also on or off: `layered::Player::select` turns one on. `layered::Icon::toggles` tells whether an icon has these states.
 
+Some line icons turn into another: a heart that fills, a microphone that gets its slash, play that becomes pause. Their functions end in `_toggle`, and `line::Player::select` turns them on and off:
+
+```rust
+use kubai_icons::line;
+
+let look = line::mic_toggle().look(line::Variant::Outline, 2.0);
+let paint = line::paint([0x53, 0x93, 0xFF]);
+let mut player = line::Player::default();
+player.select(look, true, 0.0); // on, 0 ms on your clock
+let (svg, more) = player.frame(look, 120.0, &paint);
+```
+
+To start with an icon that is on, call `select` and then `reset`. An icon that reports a finished action, such as `line::copy_toggle()`, is meant to go back by itself: `line::Icon::back` says after how many milliseconds. The `TOGGLES` of `line` lists them all.
+
 The crate does not read the system's setting for less motion. When it is on, keep a line icon still and use the `jump` of the other players.
 
 ## Renderers

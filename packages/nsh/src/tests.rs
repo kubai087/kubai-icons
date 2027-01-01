@@ -202,6 +202,32 @@ fn pictures() {
             }
         }
     }
+    let mut out = file("line-toggle.jsonl");
+    for (index, (name, icon)) in line::TOGGLES.iter().enumerate() {
+        for (step, variant) in [
+            line::Variant::Outline,
+            line::Variant::LineDuo,
+            line::Variant::Fill,
+            line::Variant::SolidTint,
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let look = icon().look(variant, 2.0);
+            let paint = line::paint([0x1D, 0x4E, 0xD8]);
+            let mut player = line::Player::default();
+            if (index + step) % 2 == 1 {
+                player.select(look, true, 0.0);
+                player.reset();
+            }
+            player.select(look, (index + step) % 2 == 0, 0.0);
+            for time in [90.0, 210.0] {
+                let (svg, _) = player.frame(look, time, &paint);
+                let title = format!("{name} {variant:?} {time}");
+                write(&mut out, &title, LINE, &svg, &svg);
+            }
+        }
+    }
     let mut out = file("line-current.jsonl");
     for (name, icon) in line::ALL {
         for variant in [line::Variant::LineDuo, line::Variant::SolidTint] {
