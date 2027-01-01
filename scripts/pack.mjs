@@ -10,6 +10,9 @@
 //   dist/kubai-duotone-v<version>-platform.zip  with the LICENSE), versioned by its own SKILL.md
 //   dist/kubai-line-v<version>.zip            the line style on its own (styles/line/ with the
 //   dist/kubai-line-v<version>-platform.zip     LICENSE), versioned by its own SKILL.md
+//   dist/kubai-icons-isometric-v<version>.zip the 2.5D style (styles/isometric/ with the LICENSE),
+//   dist/kubai-icons-isometric-v<version>-platform.zip  a skill of its own only: the main skill
+//                                             leaves it out
 //
 //   node scripts/pack.mjs [--ref HEAD] [--out dist]
 //
@@ -27,12 +30,15 @@ const ref = opt('--ref', 'HEAD');
 const out = path.resolve(opt('--out', path.join(root, 'dist')));
 
 // What the skill needs at run time; the README media, history and repository tooling stay out.
-const FILES = ['SKILL.md', 'PROMPT.md', 'LICENSE', 'README.md', 'index.html', 'src', 'scripts/check.mjs', 'scripts/chrome.mjs', 'scripts/measure.js', 'scripts/export.mjs', 'styles'];
+const FILES = ['SKILL.md', 'PROMPT.md', 'LICENSE', 'README.md', 'index.html', 'src', 'scripts/check.mjs', 'scripts/chrome.mjs', 'scripts/measure.js', 'scripts/export.mjs', 'styles/duotone', 'styles/line'];
 
 // The files of the two styles that are also skills of their own. Maintainer tools in those
 // folders are not listed, so they stay out.
 const DUOTONE_FILES = ['SKILL.md', 'GUIDE.md', 'CHANGELOG.md', 'kit.mjs', 'icons.mjs', 'motion.mjs', 'motions.mjs', 'check.mjs', 'export.mjs', 'chrome.mjs'];
 const LINE_FILES = ['SKILL.md', 'GUIDE.md', 'CHANGELOG.md', 'CATALOG.md', 'kit.mjs', 'smooth.mjs', 'styles.mjs', 'spacing.mjs', 'parts.mjs', 'variants.mjs', 'icons.mjs', 'states.mjs', 'ai.mjs', 'set', 'catalog.mjs', 'catalog-md.mjs', 'motion.mjs', 'check.mjs', 'optical.mjs', 'pixel.mjs', 'sliver.mjs', 'stub.mjs', 'bite.mjs', 'poke.mjs', 'arrow.mjs', 'passed.mjs', 'bends.mjs', 'tint.mjs', 'tidy.mjs', 'ends.mjs', 'sheet.mjs', 'frames.html', 'frames.mjs', 'preview.mjs', 'export.mjs', 'chrome.mjs', 'build.mjs', 'page.html', 'page.css', 'page.mjs'];
+
+// The files of the 2.5D style, which is a skill of its own and no part of the main one.
+const ISOMETRIC_FILES = ['SKILL.md', 'GUIDE.md', 'CHANGELOG.md', 'geometry.mjs', 'kit.mjs', 'parts.mjs', 'icons.mjs', 'set-nature.mjs', 'set-food.mjs', 'set-home.mjs', 'set-device.mjs', 'set-travel.mjs', 'set-tools.mjs', 'set-play.mjs', 'set-work.mjs', 'set-more.mjs', 'set-form.mjs', 'set-block.mjs', 'looks', 'hover.mjs', 'motion.mjs', 'motions.mjs', 'check.mjs', 'preview.mjs', 'export.mjs', 'chrome.mjs'];
 
 // What WorkBuddy shows on the listing and asks for in the frontmatter, besides the metadata fields.
 const WORKBUDDY = `examples_zh:
@@ -163,3 +169,5 @@ pack('kubai-icons', '', FILES, { extra: NOTICES, listed: true });
 pack('kubai-duotone', 'styles/duotone', DUOTONE_FILES, { extra: { LICENSE: 'LICENSE' } });
 // The line style as its own skill, the same way.
 pack('kubai-line', 'styles/line', LINE_FILES, { extra: { LICENSE: 'LICENSE', ...NOTICES } });
+// The 2.5D style, which is only a skill of its own.
+pack('kubai-icons-isometric', 'styles/isometric', ISOMETRIC_FILES, { extra: { LICENSE: 'LICENSE' } });
