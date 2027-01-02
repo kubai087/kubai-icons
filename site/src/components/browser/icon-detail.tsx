@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ElementType, type ReactNode } from "react";
-import { BookmarkFillIcon, BookmarkIcon, GithubIcon, PlayFillIcon } from "@/components/kit/ui-icons";
+import { BookmarkFillIcon, BookmarkIcon, GithubIcon } from "@/components/kit/ui-icons";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { CodeBlock } from "@/components/code-block";
@@ -23,6 +23,7 @@ import { peekKeywords, dartCase, goName, pascal, rustCase, swiftCase, type IconM
 import { resolvedSvg } from "@/lib/export";
 import { highlightSnippet } from "@/lib/highlight-snippet";
 import { track } from "@/lib/analytics";
+import { AUTOPLAY_DELAY, isTouch } from "@/lib/touch";
 import { PACKAGES, REPO } from "@/lib/site";
 import { iconLabel } from "@/lib/seo";
 import { goColor, swiftColor } from "@/lib/native-color";
@@ -129,8 +130,6 @@ function reactNativeSnippet(style: "layered" | "duotone" | "line", name: string,
 
 /** How long a touch preview holds the hover pose, including the move there. */
 const PLAY_MS = 1100;
-/** Lets the panel finish appearing before a touch preview starts. */
-const AUTOPLAY_DELAY = 320;
 
 /** One icon's preview, code and downloads, in the dialog or on the icon's own page. */
 export function IconDetail({ meta, related, categories, color, variant, badge, onBadge, onColor, onOpen, onCategory, onKeyword, title: Title, description: Description, heading, placeholder, pageLink, controls }: Props) {
@@ -142,16 +141,19 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
   const locale = useLocale();
   const { keywords, noKeywords } = useKeywords(meta.base ?? meta.name);
   const [pinned, setPinned] = useState(false);
+  /** How many times a touch preview has played. Each time starts from the icon at rest. */
+  const [take, setTake] = useState(0);
   const playing = useRef(0);
   const play = useCallback(() => {
     window.clearTimeout(playing.current);
+    setTake((n) => n + 1);
     setPinned(true);
     playing.current = window.setTimeout(() => setPinned(false), PLAY_MS);
   }, []);
   // Touch screens have no hover, so each icon plays once when it is shown.
   const loaded = Boolean(icon);
   useEffect(() => {
-    if (!loaded || !matchMedia("(hover: none)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!loaded || !isTouch() || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const start = window.setTimeout(play, AUTOPLAY_DELAY);
     return () => {
       window.clearTimeout(start);
@@ -266,14 +268,11 @@ export function IconDetail({ meta, related, categories, color, variant, badge, o
           <button
             type="button"
             data-kubai-trigger
-            onClick={() => { if (matchMedia("(hover: none)").matches) play(); else setPinned((v) => !v); }}
+            onClick={() => { if (isTouch()) play(); else setPinned((v) => !v); }}
             className="focus-area relative grid h-40 w-full min-w-0 place-items-center sm:h-52 sm:flex-1 lg:h-auto lg:min-h-64 max-sm:[&>:is(span,svg,img)]:scale-[0.6]"
             aria-label={tr("Play the hover motion", "播放悬停动效")}
           >
-            {line ? <LineIcon name={meta.name} size={PREVIEW_SIZE} color={color} hover={pinned} badgeColor={mainBc} /> : icon ? <HoverIcon icon={icon} size={PREVIEW_SIZE} color={color} variant={variant} badgeColor={mainBc} hover={pinned} /> : placeholder ?? (icon === null ? null : <IconWait size={PREVIEW_SIZE} />)}
-            <small aria-hidden className={cn("absolute inset-x-0 bottom-2 hidden items-center justify-center gap-0.5 text-caption text-muted-foreground transition-opacity sm:pointer-coarse:flex", pinned && "opacity-0")}>
-              <PlayFillIcon className="size-3" />{tr("Tap to play", "点击播放")}
-            </small>
+            {line ? <LineIcon name={meta.name} size={PREVIEW_SIZE} color={color} hover={pinned} take={take} badgeColor={mainBc} /> : icon ? <HoverIcon icon={icon} size={PREVIEW_SIZE} color={color} variant={variant} badgeColor={mainBc} hover={pinned} take={take} /> : placeholder ?? (icon === null ? null : <IconWait size={PREVIEW_SIZE} />)}
           </button>
           {/* Equal columns, every sample centred on one line and every label on another, which ends level with the code. */}
           <div className="mx-4 mb-gutter grid grid-cols-4 gap-2 max-sm:hidden sm:max-lg:my-0 sm:max-lg:me-gutter sm:max-lg:w-72">
