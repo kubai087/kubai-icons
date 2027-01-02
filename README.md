@@ -6,7 +6,8 @@
 
 <p align="center">
   <strong>An agent skill that draws animated icons in one consistent style.</strong><br />
-  It comes with more than 6,000 open-source icons for React, Vue, Svelte, Solid, SwiftUI, Flutter, Go, Rust and plain JavaScript.
+  It comes with more than 6,000 open-source icons for React, Vue, Svelte, Solid, SwiftUI, Flutter, Go, Rust and plain JavaScript,<br />
+  and 500 isometric icons in five styles that are free to use in products.
 </p>
 
 <p align="center">
@@ -34,7 +35,8 @@
 | Part | What you get |
 | --- | --- |
 | **Agent skill** | The rules, engine and self-check behind every icon in the library. With the skill installed, Claude Code, Codex or another coding agent can draw the icons a product needs in the same style. |
-| **Icon library** | More than 6,000 icons in three styles, covering over 1,600 objects, with badged and slashed "off" versions. Available for React, Vue, Svelte, Solid, SwiftUI, Flutter, Go (MyGo and NSGo), Rust, plain JavaScript, web components and static SVG. MIT licensed. |
+| **Icon library** | More than 6,000 icons in three styles, covering over 1,700 objects, with badged and slashed "off" versions. Available for React, Vue, Svelte, Solid, SwiftUI, Flutter, Go (MyGo and NSGo), Rust, plain JavaScript, web components and static SVG. MIT licensed. |
+| **Isometric icons** | 500 isometric SVG icons, each in five styles and any color, still or moving on hover. Copied from the website, or drawn and exported with a [skill of their own](#isometric-icons). Free to use in products, under a [license of their own](#license). |
 | **Website** | [icons.kubai.design](https://icons.kubai.design/), in 16 languages. Icons can be searched by name, shape or meaning, recolored and reshaped, copied as code or as a prompt for an agent, downloaded as SVG or PNG, and saved as a collection in a ZIP file. |
 
 ## Install the skill
@@ -131,6 +133,43 @@ The skill uses the line style for requests that mention "line", "outline" or "st
 </p>
 
 <p align="center"><sub>Drawn in a blind test by a new Claude session given only <code>SKILL.md</code> and <code>PROMPT.md</code>. Gaps found in each blind test are then closed in the rules.</sub></p>
+
+### Isometric icons
+
+<p align="center">
+  <img src="assets/readme/isometric.webp" alt="Eight isometric icons in five rows, one for each style: a server rack, a cloud with an arrow, a shield, a database, a laptop, a credit card, a camera and a conveyor belt" width="720">
+</p>
+
+Isometric icons are drawn by a separate skill, `kubai-icons-isometric`, in [`styles/isometric/`](styles/isometric). It draws an object once and renders it in five styles, shown from top to bottom:
+
+| Style | Looks | Suits |
+| --- | --- | --- |
+| Draft | Thin lines on light gray, with a touch of color | Docs and pages full of content |
+| Accent | Cool gray with one main color, and a shadow on the ground | Dashboards, hardware and industrial products |
+| Soft (default) | Studio light and soft shadows | Product pages and feature introductions |
+| Facet | Square corners and hard edges | Technical and data products |
+| Sticker | A dark outline around a single gradient | Places that need to stand out |
+
+Every style takes any color. The skill comes with 500 icons as examples, all with a light hover motion. They are made for 64 to 200 pixels; below 48 pixels, use the two-tone or line icons.
+
+To install it, send the following prompt to your agent:
+
+```text
+Install the Kubai Icons Isometric skill for me:
+copy the folder styles/isometric from https://github.com/kubai087/kubai-icons
+into your skills folder as kubai-icons-isometric
+(~/.claude/skills in Claude Code, ~/.agents/skills in Codex;
+if it's already there, replace it with the latest version),
+make sure SKILL.md exists in that folder, and tell me when it's ready.
+```
+
+To use the icons that are already drawn, pick one in the [icon browser](https://icons.kubai.design/icons/isometric/) and copy it as SVG, animated SVG or PNG, or link to its image address:
+
+```html
+<img src="https://icons.kubai.design/api/isometric/soft/cloud.svg?color=7C4DFF&size=256" width="256" height="256" alt="Cloud">
+```
+
+They are not part of the npm packages. The [guide](https://icons.kubai.design/docs/guides/isometric/) covers every option, and which format to use in apps and design tools.
 
 ## Use the icons
 
@@ -305,6 +344,24 @@ The self-check draws every icon at each stroke width from 1.5 to 2.5 and measure
 </details>
 
 <details>
+<summary><strong>Isometric style</strong></summary>
+
+<br />
+
+Everything for this style is in [`styles/isometric/`](styles/isometric): the rules, the geometry and material kit, the five styles, 500 examples with their hover motion, a self-check, an export script and a preview page. Names are in English. [`CHANGELOG.md`](styles/isometric/CHANGELOG.md) records each change and the problem behind it.
+
+It is only a skill of its own: installing the whole repository as `kubai-icons` does not add it.
+
+```bash
+node styles/isometric/check.mjs --only cloud --with lock       # sheets and findings.md in styles/isometric/check-out/
+node styles/isometric/export.mjs --style soft --only cloud,lock --size 128 --out icons/
+node styles/isometric/export.mjs --style all --only cloud --primary '#0FBF8C' --out icons/   # one folder for each style
+node styles/isometric/preview.mjs --style all --only cloud,lock --out preview/   # hover.html, to try the motion
+```
+
+</details>
+
+<details>
 <summary><strong>Run the self-check</strong></summary>
 
 <br />
@@ -384,6 +441,7 @@ Thanks to everyone who has contributed code and icons:
 | Part | License | Summary |
 | --- | --- | --- |
 | Icons (`icons/`, `badges/`) and the icon packages | [MIT](licenses/LICENSE-ICONS) | Use, change and redistribute them in any project, commercial or not. |
+| The isometric icons (drawn in `styles/isometric/`) | [Kubai Isometric Icons License](licenses/LICENSE-ISOMETRIC) | Free to use in any product, commercial or not, but not to be published as an icon set, pack or library. Not open source. |
 | The style engine (`kubai-icons-style`) | [Kubai Style Engine License](licenses/LICENSE-ENGINE) | Free to use in any product, but not in another icon library or icon tool. |
 | The skill | [Kubai Icons License](LICENSE) | Source-available. See below. |
 | Website (`site/`, `tools/`, `tests/`, `docs/`) | [All rights reserved](licenses/LICENSE-SITE) | You may read the source and run it to prepare a contribution, but not copy or host it. |
