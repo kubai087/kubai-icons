@@ -1,5 +1,13 @@
 # kubai-icons-react-native
 
+## 0.43.1
+
+### Patch Changes
+
+- Redraw the tab between the two pieces of the layered `puzzle` icon and its variants, so that its neck stays open. ([#469](https://github.com/kubai087/kubai-icons/pull/469))
+- Updated dependencies:
+  - kubai-icons@0.43.1
+
 ## 0.43.0
 
 ### Minor Changes
