@@ -1,14 +1,17 @@
 #!/usr/bin/env node
-// Renders the still images of the README on a clear background:
+// Renders images of the README on a clear background:
 //   assets/readme/duotone-{light,dark}.png  a choice of two-tone icons
 //   assets/readme/line-{light,dark}.png     line icons, one row for each variant
-//   assets/readme/isometric.webp            isometric icons, one row for each style
+//   assets/readme/isometric.webp            isometric icons playing their hover motion, one row for each style
 //   assets/readme/sponsor-<name>.png        the sponsor cards, and the card of an open place
 //
 //   node tools/readme-images.mjs [--only duotone,line,isometric,sponsors]
 //
-// Needs Chrome (CHROME overrides the path), and a connection for the Wix Madefor Text font.
+// Needs Chrome (CHROME overrides the path), and a connection for the Wix Madefor Text font. The isometric
+// icons also need ffmpeg and webpmux (from libwebp).
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -18,6 +21,7 @@ import { render as line } from '../styles/line/kit.mjs';
 import { ICONS } from '../styles/duotone/icons.mjs';
 import { render as duotone } from '../styles/duotone/kit.mjs';
 import { LOOKS } from '../styles/isometric/looks/index.mjs';
+import { cell, start } from '../styles/isometric/preview.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'assets/readme');
@@ -43,7 +47,7 @@ rocket puzzle plane cloud-moon umbrella backpack gamepad bot fingerprint flask t
 folder-plus calendar-check clipboard-check user-check bell-off eye-off search-sparkle image-sparkle chart-bar chart-pie trending-up layers cube git-merge terminal code`.split(/\s+/);
 const LINE = 'home search settings bell calendar camera folder mail lock chart-pie map-pin store gift lightbulb cloud-sun rocket'.split(' ');
 
-const ISOMETRIC = 'server-rack cloud-upload shield database laptop credit-card camera conveyor'.split(' ');
+const ISOMETRIC = 'cloud-upload shield database laptop credit-card camera server-rack conveyor'.split(' ');
 
 const COLS = 16, CELL = 48, ICON = 30;
 const grid = (icons) => `<div style="display:grid;grid-template-columns:repeat(${COLS},${CELL}px);grid-auto-rows:${CELL}px;place-items:center">${icons.join('')}</div>`;
@@ -65,14 +69,58 @@ function card(name, icon) {
 font:${icon ? '600 16px' : '500 14px'}/1 'Wix Madefor Text',sans-serif;color:${icon ? CARD.text : CARD.muted};background:${CARD.fill}${icon ? '' : `;border:1px dashed ${CARD.dash}`}">${mark}<span>${name}</span></div>`;
 }
 
-/** The isometric icons in every style, in the style's own colour. Their outlines are dark, so one image on the light fill of the sponsor cards serves both themes. */
+/** Joins frames into a looping WebP. After the first, a frame shows only the blocks that changed, so that what stands
+ *  still is not compressed again. The blocks around them keep their colours, unseen, or the edges would take on another. */
+async function join(files, ms, file, background) {
+  const BLOCK = 8, NEAR = 6, plain = [1, 3, 5].map((i) => parseInt(background.slice(i, i + 2), 16));
+  const frames = await Promise.all(files.map((f) => sharp(f).ensureAlpha().raw().toBuffer({ resolveWithObject: true })));
+  const { width, height } = frames[0].info, across = Math.ceil(width / BLOCK), shown = Buffer.from(frames[0].data);
+  const block = (i) => Math.floor(i / width / BLOCK) * across + Math.floor((i % width) / BLOCK);
+  const beside = (changed, b) => [-across - 1, -across, 1 - across, -1, 1, across - 1, across, across + 1].some((d) => changed[b + d]);
+  const parts = frames.map(({ data }, k) => {
+    const part = Buffer.from(data), changed = new Uint8Array(across * Math.ceil(height / BLOCK));
+    if (k) {
+      for (let i = 0, j = 0; j < data.length; i++, j += 4) if ([0, 1, 2].some((c) => Math.abs(data[j + c] - shown[j + c]) > NEAR)) changed[block(i)] = 1;
+      for (let i = 0, j = 0; j < data.length; i++, j += 4) {
+        const b = block(i); if (changed[b]) { data.copy(shown, j, j, j + 4); continue; }
+        part[j + 3] = 0; if (!beside(changed, b)) plain.forEach((v, c) => { part[j + c] = v; });
+      }
+    }
+    return sharp(part, { raw: { width, height, channels: 4 } }).webp({ quality: 72, effort: 5, exact: true, smartSubsample: true }).toFile(`${files[k]}.webp`);
+  });
+  await Promise.all(parts);
+  execFileSync('webpmux', [...files.flatMap((f) => ['-frame', `${f}.webp`, `+${ms}+0+0+0+b`]), '-loop', '0', '-o', file], { stdio: 'ignore' });
+}
+
+/** The isometric icons in every style, in the style's own colour. A wave runs over them from the top left: each plays its
+ *  hover motion, then goes back to rest, where the loop ends. Their outlines are dark, so one image on the light fill of
+ *  the sponsor cards serves both themes. */
 async function isometric() {
-  const cell = 96, pad = 16, rows = Object.entries(LOOKS).flatMap(([style, look]) => ISOMETRIC.map((n) => look.render(n, { id: `${style}-${n}`, size: 80 })));
-  const width = ISOMETRIC.length * cell + 2 * pad, height = Object.keys(LOOKS).length * cell + 2 * pad;
-  shot(`<div style="box-sizing:border-box;width:${width}px;height:${height}px;padding:${pad}px;border-radius:20px;background:${CARD.fill};display:grid;grid-template-columns:repeat(${ISOMETRIC.length},${cell}px);grid-auto-rows:${cell}px;place-items:center">${rows.join('')}</div>`, 'isometric.png', width, height);
-  const png = path.join(out, 'isometric.png');
-  await sharp(png).webp({ quality: 92 }).toFile(path.join(out, 'isometric.webp'));
-  fs.rmSync(png);
+  const size = 96, pad = 16, scale = 1.875, ms = 40, gap = 80, hold = 1000, rest = 600, styles = Object.keys(LOOKS), cols = ISOMETRIC.length;
+  const width = cols * size + 2 * pad, height = styles.length * size + 2 * pad, last = (cols + styles.length - 2) * gap;
+  const count = Math.ceil((last + hold + 2400 + rest) / ms), per = Math.floor(14000 / (height * scale));
+  const cells = styles.flatMap((style) => ISOMETRIC.map((n) => cell(style, n, { id: `${style}-${n}`, size: 80 })));
+  const css = `body{margin:0}svg{display:block}.f{box-sizing:border-box;width:${width}px;height:${height}px;padding:${pad}px;border-radius:20px;background:${CARD.fill};display:grid;grid-template-columns:repeat(${cols},${size}px);grid-auto-rows:${size}px;place-items:center}`;
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'kubai-readme-')), files = [];
+  try {
+    for (let from = 0; from < count; from += per) {
+      // Every frame is a copy of the icons as they stand at its time, with ids of its own.
+      const n = Math.min(per, count - from), sheet = path.join(work, `${from}.png`);
+      screenshot(`<!doctype html><meta charset="utf-8"><style>${css}</style><div class="f" id="live">${cells.join('')}</div><script>${start()}
+const live = document.getElementById('live'), frames = [];
+for (let k = 0; k < ${from + n}; k++) {
+  icons.forEach((icon, i) => { const t = k * ${ms} - (i % ${cols} + Math.floor(i / ${cols})) * ${gap}; icon.set(t >= 0 && t < ${hold}); if (k) icon.step(${ms}); });
+  if (k >= ${from}) frames.push('<div class="f">' + icons.map((icon) => '<div>' + icon.svg.outerHTML.replaceAll(icon.style + '-' + icon.name, icon.style + '-' + icon.name + '-' + k) + '</div>').join('') + '</div>');
+}
+live.remove(); document.body.insertAdjacentHTML('beforeend', frames.join(''));</script>`, sheet, { width, height: height * n, scale, budget: 5000, args: ['--default-background-color=00000000'] });
+      execFileSync('ffmpeg', ['-v', 'error', '-i', sheet, '-vf', `untile=1x${n}`, '-pix_fmt', 'rgba', path.join(work, `${from}-%04d.png`)]);
+      for (let i = 1; i <= n; i++) files.push(path.join(work, `${from}-${String(i).padStart(4, '0')}.png`));
+    }
+    await join(files, ms, path.join(out, 'isometric.webp'), CARD.fill);
+  } finally {
+    fs.rmSync(work, { recursive: true, force: true });
+  }
+  console.log('isometric.webp');
 }
 
 fs.mkdirSync(out, { recursive: true });
