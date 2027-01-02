@@ -15,7 +15,7 @@ include = ["/src/**/*.rs", "/tsx/*.ts", "/nsh.json", "/README.md", "/LICENSE", "
 
 # The version of NSH the tests last passed with. CI uses it, and nsh-release.yml looks for newer ones.
 [package.metadata.nsh]
-tested = "0.11.1"
+tested = "0.12.0"
 
 [dependencies]
 kubai-icons = { path = "../rust", version = "0.42.1" }

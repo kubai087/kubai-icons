@@ -1,6 +1,6 @@
 {
  "\"hover\"": "\"hover\"",
- "1,770 line, 934 two-tone and 1,096 layered (3,352 with badged and slashed versions)": "線 1,770 個、2 色 934 個、レイヤー 1,096 個（バッジ付き・斜線付きを含めて 3,352 個）",
+ "1,770 line, 934 two-tone and 1,121 layered (3,376 with badged and slashed versions)": "線 1,770 個、2 色 934 個、レイヤー 1,121 個（バッジ付き・斜線付きを含めて 3,376 個）",
  "1.5, which is what Hugeicons draws at by default. Kubai line icons default to 2; set `strokeWidth={1.5}` once on each icon, or wrap the icons you use in your own component.": "Hugeicons のデフォルトの太さである 1.5 です。Kubai の線アイコンのデフォルトは 2 なので、各アイコンに `strokeWidth={1.5}` を指定するか、よく使うアイコンを自作コンポーネントでラップしてください。",
  "24 grid at the default size, with optical sizes from 20 to 48": "標準サイズで 24 グリッド (オプティカルサイズは 20〜48)",
  "24 grid, rounded strokes, 1.5 wide by default and adjustable": "24 グリッド、丸みのあるストローク、デフォルトの太さ 1.5 (調整可能)",
@@ -1447,5 +1447,7 @@
  "What the icon shows": "アイコンの表示",
  "When": "使う場面",
  "Which packages have the two-state icons?": "2 つの状態を持つアイコンは、どのパッケージにありますか?",
- "Write the label first. Add an icon where it makes the label faster to find, and omit the label only where the icon is understood without it.": "まずラベルを書きます。アイコンがあるとラベルを見つけやすくなる箇所にはアイコンを追加し、ラベルを省略するのは、アイコンだけで意味が伝わる箇所に限ります。"
+ "Write the label first. Add an icon where it makes the label faster to find, and omit the label only where the icon is understood without it.": "まずラベルを書きます。アイコンがあるとラベルを見つけやすくなる箇所にはアイコンを追加し、ラベルを省略するのは、アイコンだけで意味が伝わる箇所に限ります。",
+ "Native Rust apps built with Freya": "Freya で作る Rust のネイティブアプリ",
+ "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>": "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>"
 }

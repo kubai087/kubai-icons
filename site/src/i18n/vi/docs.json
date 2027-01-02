@@ -1,6 +1,6 @@
 {
  "\"hover\"": "\"hover\"",
- "1,770 line, 934 two-tone and 1,096 layered (3,352 with badged and slashed versions)": "1.770 biểu tượng nét, 934 hai màu và 1.096 nhiều lớp (3.352 nếu tính cả bản có huy hiệu và gạch chéo)",
+ "1,770 line, 934 two-tone and 1,121 layered (3,376 with badged and slashed versions)": "1.770 biểu tượng nét, 934 hai màu và 1.121 nhiều lớp (3.376 nếu tính cả bản có huy hiệu và gạch chéo)",
  "1.5, which is what Hugeicons draws at by default. Kubai line icons default to 2; set `strokeWidth={1.5}` once on each icon, or wrap the icons you use in your own component.": "Mức 1,5 — đây là độ dày mặc định của Hugeicons. Biểu tượng nét của Kubai mặc định là 2; hãy đặt `strokeWidth={1.5}` trên từng biểu tượng, hoặc bọc các biểu tượng bạn dùng vào một component riêng.",
  "24 grid at the default size, with optical sizes from 20 to 48": "Lưới 24 ở kích thước mặc định, kèm kích thước quang học từ 20 đến 48",
  "24 grid, rounded strokes, 1.5 wide by default and adjustable": "Lưới 24, nét bo tròn, mặc định dày 1,5 và tùy chỉnh được",
@@ -1447,5 +1447,7 @@
  "What the icon shows": "Biểu tượng hiển thị gì",
  "When": "Khi nào",
  "Which packages have the two-state icons?": "Những gói nào có biểu tượng hai trạng thái?",
- "Write the label first. Add an icon where it makes the label faster to find, and omit the label only where the icon is understood without it.": "Hãy viết nhãn trước. Thêm biểu tượng ở nơi nó giúp tìm thấy nhãn nhanh hơn, và chỉ bỏ nhãn khi biểu tượng vẫn dễ hiểu mà không cần nhãn."
+ "Write the label first. Add an icon where it makes the label faster to find, and omit the label only where the icon is understood without it.": "Hãy viết nhãn trước. Thêm biểu tượng ở nơi nó giúp tìm thấy nhãn nhanh hơn, và chỉ bỏ nhãn khi biểu tượng vẫn dễ hiểu mà không cần nhãn.",
+ "Native Rust apps built with Freya": "Ứng dụng Rust gốc xây dựng bằng Freya",
+ "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>": "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>"
 }

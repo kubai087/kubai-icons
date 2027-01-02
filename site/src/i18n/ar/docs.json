@@ -1,6 +1,6 @@
 {
  "\"hover\"": "\"hover\"",
- "1,770 line, 934 two-tone and 1,096 layered (3,352 with badged and slashed versions)": "⁦1,770⁩ خطية، و934 ثنائية اللون، و⁦1,096⁩ متعددة الطبقات (⁦3,352⁩ شاملة النسخ ذات الشارة والمشطوبة)",
+ "1,770 line, 934 two-tone and 1,121 layered (3,376 with badged and slashed versions)": "⁦1,770⁩ خطية، و934 ثنائية اللون، و⁦1,121⁩ متعددة الطبقات (⁦3,376⁩ شاملة النسخ ذات الشارة والمشطوبة)",
  "1.5, which is what Hugeicons draws at by default. Kubai line icons default to 2; set `strokeWidth={1.5}` once on each icon, or wrap the icons you use in your own component.": "القيمة 1.5، وهي السماكة الافتراضية في Hugeicons. أما أيقونات Kubai الخطية فقيمتها الافتراضية 2؛ اضبط `strokeWidth={1.5}` على كل أيقونة، أو غلّف الأيقونات التي تستخدمها في مكوّن خاص بك.",
  "24 grid at the default size, with optical sizes from 20 to 48": "شبكة 24 عند الحجم الافتراضي، مع أحجام بصرية من 20 إلى 48",
  "24 grid, rounded strokes, 1.5 wide by default and adjustable": "شبكة 24، خطوط مستديرة، بسماكة افتراضية 1.5 وقابلة للتعديل",
@@ -1447,5 +1447,7 @@
  "What the icon shows": "ما تعرضه الأيقونة",
  "When": "متى",
  "Which packages have the two-state icons?": "ما الحزم التي تتضمن الأيقونات ذات الحالتين؟",
- "Write the label first. Add an icon where it makes the label faster to find, and omit the label only where the icon is understood without it.": "اكتب التسمية أولا. أضف أيقونة حيث تسرع العثور على التسمية، ولا تستغن عن التسمية إلا حيث تفهم الأيقونة من دونها."
+ "Write the label first. Add an icon where it makes the label faster to find, and omit the label only where the icon is understood without it.": "اكتب التسمية أولا. أضف أيقونة حيث تسرع العثور على التسمية، ولا تستغن عن التسمية إلا حيث تفهم الأيقونة من دونها.",
+ "Native Rust apps built with Freya": "تطبيقات Rust الأصلية المبنية باستخدام Freya",
+ "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>": "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>"
 }

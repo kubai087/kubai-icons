@@ -1,6 +1,6 @@
 {
  "\"hover\"": "\"hover\"",
- "1,770 line, 934 two-tone and 1,096 layered (3,352 with badged and slashed versions)": "1.770 als Linie, 934 zweifarbig und 1.096 geschichtet (3.352 inklusive Varianten mit Badge und Schrägstrich)",
+ "1,770 line, 934 two-tone and 1,121 layered (3,376 with badged and slashed versions)": "1.770 als Linie, 934 zweifarbig und 1.121 geschichtet (3.376 inklusive Varianten mit Badge und Schrägstrich)",
  "1.5, which is what Hugeicons draws at by default. Kubai line icons default to 2; set `strokeWidth={1.5}` once on each icon, or wrap the icons you use in your own component.": "1,5 – das ist der Standardwert bei Hugeicons. Kubai-Linien-Icons nutzen standardmäßig 2; setzen Sie entweder `strokeWidth={1.5}` an den jeweiligen Icons oder kapseln Sie Ihre verwendeten Icons in einer eigenen Wrapper-Komponente.",
  "24 grid at the default size, with optical sizes from 20 to 48": "24er-Raster in der Standardgröße, mit optischen Größen von 20 bis 48",
  "24 grid, rounded strokes, 1.5 wide by default and adjustable": "24er-Raster, abgerundete Striche, standardmäßig 1,5 breit und anpassbar",
@@ -1447,5 +1447,7 @@
  "What the icon shows": "Was das Icon zeigt",
  "When": "Wann",
  "Which packages have the two-state icons?": "Welche Pakete enthalten die Icons mit zwei Zuständen?",
- "Write the label first. Add an icon where it makes the label faster to find, and omit the label only where the icon is understood without it.": "Schreiben Sie zuerst die Beschriftung. Fügen Sie ein Icon hinzu, wo sich die Beschriftung dadurch schneller finden lässt, und lassen Sie die Beschriftung nur dort weg, wo das Icon auch ohne sie verstanden wird."
+ "Write the label first. Add an icon where it makes the label faster to find, and omit the label only where the icon is understood without it.": "Schreiben Sie zuerst die Beschriftung. Fügen Sie ein Icon hinzu, wo sich die Beschriftung dadurch schneller finden lässt, und lassen Sie die Beschriftung nur dort weg, wo das Icon auch ohne sie verstanden wird.",
+ "Native Rust apps built with Freya": "Native Rust-Apps mit Freya",
+ "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>": "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>"
 }
