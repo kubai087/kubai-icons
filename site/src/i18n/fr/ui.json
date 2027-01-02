@@ -477,5 +477,8 @@
   "Saturation": "Saturation",
   "Reset saturation": "Réinitialiser la saturation",
   "Use the Kubai Icons Isometric skill to export the icons this project needs.\nIf it is not installed, first copy the folder styles/isometric from {repo}\ninto your skills folder as kubai-icons-isometric.\nRun its export.mjs with these options, and name the icons with --only:\n{options}": "Utilise le Skill Kubai Icons Isometric pour exporter les icônes dont ce projet a besoin.\nS’il n’est pas installé, copie d’abord le dossier styles/isometric de {repo}\ndans ton dossier de skills sous le nom kubai-icons-isometric.\nLance export.mjs avec ces options et indique les noms des icônes avec --only :\n{options}",
-  "Advanced": "Avancés"
+  "Advanced": "Avancés",
+  "cloud": "nuage",
+  "orange": "orange",
+  "celebrate": "célébrer"
 }

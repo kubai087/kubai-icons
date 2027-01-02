@@ -20,6 +20,7 @@ import { setPath, type BrowserSet } from "@/learn/set-paths";
 import type { RowCounts } from "@/lib/catalog";
 import { latestIn, loadIcon, loadIndex, loadKeywords, loadKeywordsLater, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, togglesFor, type Category, type IconIndex, type IconMeta, type IconStyle, type LineToggle, type Searchable } from "@/lib/icons";
 import { track } from "@/lib/analytics";
+import type { NamedColor } from "@/lib/color-query";
 import { onBrowseRequest } from "@/lib/browse-request";
 import { markAllSeen, markFeatureSeen, markIconSeen, useFeatureSeen, useNewSetSeen } from "@/lib/seen-new";
 import { decodeSketchQuery, encodeSketchStrokes, loadSketch, searchSketch } from "@/lib/sketch";
@@ -31,9 +32,10 @@ import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
 import { useSettled } from "@/lib/use-settled";
 import { IconGrid, IconGridWait } from "./icon-grid";
 import { IconDialog } from "./icon-dialog";
-import { IconAside, IconControls, IconKinds, StuckColor } from "./icon-controls";
+import { ControlsBreak, IconAside, IconControls, IconKinds, nextLine, StuckColor } from "./icon-controls";
 import { findPage, IconSearch, listTop } from "./icon-search";
 import { SketchPad } from "./sketch-pad";
+import { useColorQuery } from "./use-color-query";
 import { LineStrokeField, LineVariantSelect } from "./line-look";
 import { SkillButton } from "./skill-button";
 import { StyleEngineHead, StyleEngineRow } from "./line-shape-controls";
@@ -47,20 +49,21 @@ const StateList = dynamic(() => import("./state-list").then((m) => m.StateList),
 /** The prefix that marks an icon set among the sidebar entries; category ids never contain a colon. */
 const SET = "set:";
 const readUrl = () => {
-  if (typeof window === "undefined") return { q: "", cat: "", icon: "", style: "", sketch: "" };
+  if (typeof window === "undefined") return { q: "", color: "", cat: "", icon: "", style: "", sketch: "" };
   const p = new URLSearchParams(window.location.search);
   const set = p.get("set");
-  return { q: p.get("q") ?? "", cat: set ? `${SET}${set}` : (p.get("category") ?? ""), icon: p.get("icon") ?? "", style: p.get("style") ?? "", sketch: p.get("sketch") ?? "" };
+  return { q: p.get("q") ?? "", color: p.get("color") ?? "", cat: set ? `${SET}${set}` : (p.get("category") ?? ""), icon: p.get("icon") ?? "", style: p.get("style") ?? "", sketch: p.get("sketch") ?? "" };
 };
 /** Whether the page was reloaded with this sketch in its address. Reloading starts over with an empty pad; opening a link shows its drawing. */
 const reloadedWith = (sketch: string) => {
   const [page] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
   return page?.type === "reload" && new URL(page.name).searchParams.get("sketch") === sketch;
 };
-const writeUrl = (s: { q: string; cat: string; icon: string; style: IconStyle; sketch: string }) => {
+const writeUrl = (s: { q: string; tag: NamedColor | null; cat: string; icon: string; style: IconStyle; sketch: string }) => {
   const p = new URLSearchParams();
   if (s.style !== "layered") p.set("style", s.style);
   if (s.q) p.set("q", s.q);
+  if (s.tag) p.set("color", s.tag.name);
   if (s.cat.startsWith(SET)) p.set("set", s.cat.slice(SET.length));
   else if (s.cat) p.set("category", s.cat);
   if (s.icon) p.set("icon", s.icon);
@@ -154,9 +157,11 @@ export function IconBrowser({ categories: cats, counts, firstChunk, fresh, sets,
   // screen is ready.
   const duo = styleKey !== "layered";
   const dark = useDark(), lineInk = useLineInk();
-  const color = colorFor(prefs, styleKey, dark), palette = swatchesFor(styleKey, dark);
+  const { query, asked, exact, tag, untag, overrule, open: openColorTag, field } = useColorQuery({ q, setQ, locale, list, ready: list.length > 0 && keywords !== null });
+  // A colour named in the search is worn while it stands there; the one the visitor chose stays remembered.
+  const worn = asked ? { color: asked, picked: true, exact } : prefs;
+  const color = colorFor(worn, styleKey, dark), palette = swatchesFor(styleKey, dark);
   const openMixed = mixedColor(open?.base ?? open?.name ?? "");
-  const query = useDeferredValue(q);
   const input = useRef<HTMLInputElement>(null);
   const column = useRef<HTMLDivElement>(null);
 
@@ -165,6 +170,7 @@ export function IconBrowser({ categories: cats, counts, firstChunk, fresh, sets,
   useLayoutEffect(() => {
     const u = readUrl();
     if (u.q) setQ(u.q);
+    if (u.color) openColorTag(u.color);
     if (u.cat) setCat(u.cat);
     if (u.cat.startsWith(SET)) setSetsOpen(true);
     // A sketch in the address opens the pad and starts matching once the index is ready.
@@ -191,7 +197,7 @@ export function IconBrowser({ categories: cats, counts, firstChunk, fresh, sets,
     }, () => setFailed(true));
   }, []);
   useEffect(load, [load]);
-  useEffect(() => { if (index) writeUrl({ q, cat, icon: open?.name ?? "", style: prefs.style, sketch: encodeSketchStrokes(strokes) }); }, [q, cat, open, index, prefs.style, strokes]);
+  useEffect(() => { if (index) writeUrl({ q, tag, cat, icon: open?.name ?? "", style: prefs.style, sketch: encodeSketchStrokes(strokes) }); }, [q, tag, cat, open, index, prefs.style, strokes]);
   // An icon found with the site's search on this page opens here.
   useEffect(() => onBrowseRequest(({ style, icon }) => {
     setPrefs({ style });
@@ -250,7 +256,7 @@ export function IconBrowser({ categories: cats, counts, firstChunk, fresh, sets,
     const texts = iconsFor(next, query, cat, sets?.[target] ?? [], index.toggles);
     const drawn = strokes.length ? findSketched(target, strokes, texts, next, Boolean(query.trim())).then((items) => { hits = items; return items; }, () => texts) : Promise.resolve(texts);
     const cols = box ? Math.max(4, Math.floor((box.clientWidth + 10) / (tile + 10))) : 8;
-    const look = colorFor(prefs, target, dark);
+    const look = colorFor(worn, target, dark);
     drawn.then((all) => {
       const metas = all.slice(from, to) as IconMeta[];
       const mixed = look === MIXED ? mixedColors(all.map((m) => m.name), cols) : null;
@@ -443,13 +449,14 @@ export function IconBrowser({ categories: cats, counts, firstChunk, fresh, sets,
   const gridSize = sizing ? trailingSize : prefs.size;
   const tile = 64 + gridSize * 1.5;
   const tones = [{ value: MIXED, name: tr("Mixed", "多色"), ...MIXED_TONES }, ...palette];
+  const paint = (next: string) => { overrule(); setPrefs(pickColor(next, styleKey, dark)); };
   // Under the search field, and in a panel once that row is scrolled past.
   const swatches = (className?: string) => (
     <Swatches
       className={className}
       value={color}
       options={tones}
-      onChange={(next) => setPrefs(pickColor(next, styleKey, dark))}
+      onChange={paint}
       label={tr("Accent color", "主色")}
       customLabel={tr("Custom color", "自定义颜色")}
       hexLabel={tr("Hex color", "十六进制颜色")}
@@ -464,6 +471,10 @@ export function IconBrowser({ categories: cats, counts, firstChunk, fresh, sets,
       onFocus={() => { loadKeywords(locale).catch(() => { /* names and tags still search */ }); }}
       hint={tr("Search by name, shape or meaning", "支持中文，可按名称、形状或含义搜索")}
       shortHint={tr("Search icons", "搜索图标，支持中文")}
+      {...field}
+      tag={tag}
+      onUntag={untag}
+      demo={{ off: q !== "" || tag !== null || sketchOpen || sketchActive, onDraw: toggleSketch }}
       className="sm:pe-21"
       aria-label={tr("Search icons", "搜索图标")}
     >
@@ -492,7 +503,7 @@ export function IconBrowser({ categories: cats, counts, firstChunk, fresh, sets,
         />
       </div>
     </IconSearch>
-    <IconKinds value="flat" query={q}>{swatches("w-full flex-nowrap justify-between sm:w-auto sm:flex-wrap sm:justify-start max-sm:[&>button]:aspect-square max-sm:[&>button]:h-auto max-sm:[&>button]:min-w-0 max-sm:[&>button]:shrink")}</IconKinds>
+    <IconKinds value="flat" query={q} color={tag?.name}>{swatches("w-full flex-nowrap justify-between sm:w-auto sm:flex-wrap sm:justify-start max-sm:[&>button]:aspect-square max-sm:[&>button]:h-auto max-sm:[&>button]:min-w-0 max-sm:[&>button]:shrink")}</IconKinds>
     {/* One box for the controls and the icons, so the controls stay in view as long as the icons do. */}
     <div>
     <IconControls
@@ -505,8 +516,8 @@ export function IconBrowser({ categories: cats, counts, firstChunk, fresh, sets,
           label={tr("Style", "风格")}
           options={STYLE_OPTIONS.map((o) => ({ value: o.value, label: tr(o.en, o.zh) }))}
         />
-        {inStyle((s) => s === "line", () => <LineVariantSelect />)}
-        {inStyle(shaped, () => <StyleEngineHead open={engine} onOpen={setEngine} className="max-sm:hidden" />)}
+        {inStyle((s) => s === "line", () => <><ControlsBreak /><div className={cn("flex min-w-0 max-sm:*:w-full", nextLine)}><LineVariantSelect /></div></>)}
+        {inStyle(shaped, () => <StyleEngineHead open={engine} onOpen={setEngine} className={cn("max-sm:hidden split:-me-2 split:ms-auto", nextLine)} />)}
         {inStyle((s) => s === "layered", () => <LayeredVariantSelect value={prefs.variant} onChange={(variant) => setPrefs({ variant })} />)}
       </>}
       look={<>
@@ -574,7 +585,7 @@ export function IconBrowser({ categories: cats, counts, firstChunk, fresh, sets,
             <StateList toggles={stateToggles} icons={list} shown={shown} tile={tile} size={gridSize} color={color}
               categories={index.categories}
               pageOf={pageOf}
-              onColor={(next) => setPrefs(pickColor(next, styleKey, dark))}
+              onColor={paint}
               onCategory={pickCat}
               onKeyword={(word) => { setQ(word); setCat(""); }}
             />
@@ -603,7 +614,7 @@ export function IconBrowser({ categories: cats, counts, firstChunk, fresh, sets,
         variant={prefs.variant}
         badge={prefs.badge}
         onBadge={(badge) => setPrefs({ badge })}
-        onColor={(next) => setPrefs(pickColor(next, styleKey, dark))}
+        onColor={paint}
         onClose={() => { setOpen(null); setOpenColor(null); }}
         onOpen={openIcon}
         onCategory={(id) => { pickCat(id); setOpen(null); setOpenColor(null); }}

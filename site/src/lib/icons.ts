@@ -409,6 +409,8 @@ const termScore = (ic: Searchable, term: string, prefixFrom = 2) =>
 /** A short word in a longer query ("in" in "sign in") must be a whole word. */
 const prefixFromFor = (terms: string[]) => (terms.length > 1 ? 3 : 2);
 const hasPhrase = (ic: Searchable, q: string) => ic.fields.some((f) => f.phrases.some((p) => p.text === q));
+/** Whether a query is, or begins, a phrase some icon is known by. */
+export const beginsPhrase = (list: Searchable[], query: string) => { const { text } = phrase(query.trim()); return list.some((ic) => ic.fields.some((f) => f.phrases.some((p) => p.text.startsWith(text)))); };
 const termsOf = (query: string) => fold(query.trim()).split(/\s+/).filter(Boolean);
 
 /** Words that say nothing about the scene. */
