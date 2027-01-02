@@ -1,6 +1,6 @@
 // Which new icons the visitor has already opened, and which sets of them the New category
 // showed, and which new features of the page they have tried, so the "New" marks go once they
-// have been seen. Kept in this browser only.
+// have been seen. Opening the New category retires them all. Kept in this browser only.
 import { useSyncExternalStore } from "react";
 
 const KEY = "kubai-seen-new";
@@ -39,6 +39,14 @@ function subscribe(listener: () => void) {
   return () => { listeners.delete(listener); window.removeEventListener("storage", onStorage); };
 }
 
+/** Retires every mark at once: those of these new icons, of the New category's set in each style, and of these features. */
+export function markAllSeen({ icons, sets, features }: { icons: string[]; sets: string[]; features: string[] }) {
+  const seen = read(), had = seen.features ?? [];
+  if (icons.every((name) => seen.icons.includes(name)) && sets.every((set) => sawSet(seen, set)) && features.every((name) => had.includes(name))) return;
+  const join = (old: string[], more: string[]) => [...new Set([...old, ...more])];
+  write({ category: sets.at(-1) ?? seen.category, sets: join(seen.sets ?? [seen.category], sets).filter(Boolean).slice(-KEEP_SETS), icons: join(seen.icons, icons), features: join(had, features) });
+}
+
 /** True once the visitor has opened this icon. */
 export const useIconSeen = (name: string) => useSyncExternalStore(subscribe, () => read().icons.includes(name), () => false);
 
@@ -52,11 +60,6 @@ export function markIconSeen(name: string) {
  * as their names joined. A later release brings a new set, and the mark back with it.
  */
 export const useNewSetSeen = (set: string) => useSyncExternalStore(subscribe, () => sawSet(read(), set), () => false);
-
-export function markNewSetSeen(set: string) {
-  const seen = read();
-  if (!sawSet(seen, set)) write({ ...seen, category: set, sets: [...(seen.sets ?? [seen.category]), set].filter(Boolean).slice(-KEEP_SETS) });
-}
 
 /** True once the visitor has used this feature, and until the browser's record is read, so its mark never flashes. */
 export const useFeatureSeen = (name: string) => useSyncExternalStore(subscribe, () => Boolean(read().features?.includes(name)), () => true);

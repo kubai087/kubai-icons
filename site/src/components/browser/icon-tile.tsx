@@ -1,6 +1,6 @@
 "use client";
 import { memo, useEffect, useState, useSyncExternalStore } from "react";
-import { BookmarkFillIcon, BookmarkIcon, CircleCheckFillIcon, CircleIcon } from "@/components/kit/ui-icons";
+import { BookmarkFillIcon, BookmarkIcon } from "@/components/kit/ui-icons";
 import { HoverIcon, prefetchIcon } from "@/components/kit/icon-image";
 import { LineIcon } from "@/components/kit/line-icon";
 import { IconWait } from "@/components/kit/skeleton";
@@ -43,9 +43,9 @@ export function useLocalName(meta: IconMeta | undefined) {
   return keywords && meta ? localName(meta, keywords, locale) : undefined;
 }
 
-type TileProps = { meta: IconMeta; size: number; raster?: number; color: string; variant: "color" | "soft"; selecting: boolean; opened?: boolean; onOpen: (m: IconMeta, color: string) => void };
+type TileProps = { meta: IconMeta; size: number; raster?: number; color: string; variant: "color" | "soft"; opened?: boolean; onOpen: (m: IconMeta, color: string) => void };
 
-export const IconTile = memo(function IconTile({ meta, size, raster, color, variant, selecting, opened, onOpen }: TileProps) {
+export const IconTile = memo(function IconTile({ meta, size, raster, color, variant, opened, onOpen }: TileProps) {
   const line = meta.style === "line";
   const icon = useIcon(line ? null : meta);
   const saved = useSaved(meta.name);
@@ -54,18 +54,16 @@ export const IconTile = memo(function IconTile({ meta, size, raster, color, vari
   const local = useLocalName(meta);
   const toggle = () => toggleSaved({ name: meta.name, color, variant });
   const name = local ?? meta.name;
-  const activeState = Boolean((selecting && saved) || opened);
   return (
     <div className="group/tile relative">
       <button
         type="button"
-        onClick={selecting ? toggle : () => onOpen(meta, color)}
-        aria-pressed={selecting ? saved : undefined}
+        onClick={() => onOpen(meta, color)}
         // The detail preview is drawn while the pointer rests here, so it is ready on click.
         onPointerEnter={() => { if (icon) prefetchIcon(icon, { color, variant }, PREVIEW_SIZE); }}
         data-kubai-trigger
         data-tip={name}
-        className={cn(tile({ active: activeState, named: true }), "aspect-square w-full")}
+        className={cn(tile({ active: opened, named: true }), "aspect-square w-full")}
       >
         {line ? (
           <LineIcon name={meta.name} size={size} color={color} />
@@ -75,14 +73,10 @@ export const IconTile = memo(function IconTile({ meta, size, raster, color, vari
           <IconWait size={size} />
         )}
         {meta.new && !seen && <NewMark className="pointer-events-none absolute top-1.5 start-1.5" />}
-        <TileName shown={activeState}>{name}</TileName>
+        <TileName shown={opened}>{name}</TileName>
       </button>
-      {meta.style ? null : selecting ? (
-        <span aria-hidden className="pointer-events-none absolute top-2 end-2">
-          {saved ? <CircleCheckFillIcon className="size-4 text-foreground" /> : <CircleIcon className="size-4 text-muted-foreground" />}
-        </span>
-      ) : (
-        // Keyboard users save from the select mode or the detail panel, so tiles stay one tab stop.
+      {!meta.style && (
+        // Keyboard users save from the detail panel, so tiles stay one tab stop.
         <button
           type="button"
           tabIndex={-1}

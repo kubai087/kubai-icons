@@ -6,8 +6,8 @@ import { useEffect, useState } from "react";
 import { Tooltip, TooltipContent } from "@/components/ui/tooltip";
 import { useTr } from "@/lib/use-locale";
 
-/** Text links that open a new tab: those in the docs' text, and those with a link recipe from kit/styles. */
-const NEW_TAB = 'a[target="_blank"]:is(.hinted, .prose-table a)';
+/** Text links that open a new tab: those in the docs' text, and those with a link recipe from kit/styles. Buttons and cards among the text have a data-slot. */
+const NEW_TAB = 'a[target="_blank"]:not([data-slot]):is(.hinted, .prose-table a)';
 const HINTED = `[data-tip], ${NEW_TAB}`;
 
 /** How long the pointer rests on something before its hint shows. With one already open, the next follows at once. */

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Code, Prose, Title } from "@/components/docs/prose";
+import { factsTable, needsTable } from "@/learn/compare";
 import { Faq } from "@/learn/faq";
 import { learnMeta, learnPage } from "@/learn/pages";
 import { pascal } from "@/lib/icons";
@@ -7,15 +8,26 @@ import { pascal } from "@/lib/icons";
 const HREF = "/docs/compare/lucide/";
 export const metadata = learnMeta(HREF, "en");
 
-const FACTS: [string, string, string][] = [
-  ["Style", "Three styles that share names: line, two-tone solid and layered color", "Outline icons drawn with a 2px stroke on a 24×24 grid"],
-  ["Hover animation", "Built into every icon: a lock's shackle lifts open, a folder opens", "None built in; icons are static SVG"],
-  ["Icons", "1,770 line, 934 two-tone and 1,096 layered (3,352 with badged and slashed versions)", "More than 1,600"],
-  ["Variants", "Line: outline, line-duo, fill and solid-tint, with any stroke width above 0. Layered: color and soft, plus badged versions", "One style, with adjustable stroke width"],
-  ["Color", "One accent color; light tones, fill tints and gradients are derived from it", "One color for the stroke"],
-  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, React Native, SwiftUI, Flutter, Rust and Go", "React, React Native, Vue, Svelte, Preact, Solid, Angular, Astro, plain JavaScript and static SVG"],
-  ["License", "MIT", "ISC"],
-];
+const FACTS = {
+  style: "Outline icons drawn with a 2px stroke on a 24×24 grid",
+  icons: "More than 2,000",
+  variants: "One style, with adjustable stroke width",
+  color: "One color for the stroke",
+  motion: "None built in; icons are static SVG",
+  packages: "React, React Native, Vue, Svelte, Preact, Solid, Angular, Astro, plain JavaScript and static SVG",
+  license: "ISC",
+};
+
+const NEEDS = {
+  fill: "Not drawn; the icons are outlines",
+  weight: "Any stroke width, set with a prop",
+  brands: "None since version 1; Lucide points to Simple Icons",
+  font: "Included in `lucide-static`",
+  frameworks: "Packages for all three",
+  code: "One small SVG each, with no animation runtime",
+  design: "A Figma plugin",
+  missing: "Requests and contributed icons are taken on GitHub",
+};
 
 // The lucide-react export, the Kubai icon, and the icon's page when the Kubai icon is a badged version.
 const NAMES: [string, string, string?][] = [
@@ -35,32 +47,13 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
-      <Title lead="Lucide is a large, community-run set of outline icons on a 24 grid. Kubai Icons comes in three styles that share names — line icons on the same 24 grid, solid two-tone icons and layered color icons — and gives every icon its own hover motion. Both are open source and work with React, Vue, Svelte, Solid and plain SVG.">
+      <Title lead="Lucide is a community-run set of outline icons on a 24 grid. Kubai Icons has line, two-tone and layered color icons with hover motion. This page lists what each offers, and how to move a project from Lucide to Kubai Icons.">
         {page.title}
       </Title>
       <h2>At a glance</h2>
-      <table>
-        <thead><tr><th /><th>Kubai Icons</th><th>Lucide</th></tr></thead>
-        <tbody>
-          {FACTS.map(([label, kubai, other]) => (
-            <tr key={label}><td className="font-semibold whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
-          ))}
-        </tbody>
-      </table>
-      <h2>When to choose Lucide</h2>
-      <ul>
-        <li>Your interface uses thin line icons, and icons should stay quiet next to text.</li>
-        <li>You need an object that only a very large set has, or many icons for niche technical topics.</li>
-        <li>You build for a framework that Kubai Icons has no package for, such as Angular or Preact. Kubai&apos;s web component works in both.</li>
-        <li>You want the smallest possible markup per icon: a Lucide icon is a few stroked paths with no runtime.</li>
-      </ul>
-      <h2>When to choose Kubai Icons</h2>
-      <ul>
-        <li>You want icons with color and depth that still match each other, from one accent color.</li>
-        <li>You want hover motion without writing it: each icon acts out what the object does, in about half a second.</li>
-        <li>You need related states in the same drawing, such as <code>folder-plus</code>, <code>user-check</code> or <code>bell-off</code>.</li>
-        <li>You want new icons in the same style. The <Link href="/skill/">Kubai Icons skill</Link> lets a coding agent draw them.</li>
-      </ul>
+      {factsTable("Lucide", FACTS)}
+      <h2>By need</h2>
+      {needsTable("Lucide", NEEDS)}
       <h2>Switching from Lucide</h2>
       <p>Install the package for your framework. Here it is React:</p>
       <Code lang="bash" code="npm install kubai-icons-react" />

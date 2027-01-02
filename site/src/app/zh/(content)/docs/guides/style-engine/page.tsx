@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Banner, Code, Prose, Title } from "@/components/docs/prose";
-import { ShapesIcon } from "@/components/kit/ui-icons";
+import { RocketTintIcon } from "@/components/kit/ui-icons";
 import { StyleCommandNote } from "@/components/style-command-note";
 import { learnMeta, learnPage } from "@/learn/pages";
 
@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <Prose>
       <Banner name="style-engine" />
-      <Title icon={<ShapesIcon strokeWidth={2.5} />} lead="风格引擎让同一套线性图标在圆润与锐利之间平滑过渡——在图标库中调好造型，运行一条命令即可应用到整个项目。">
+      <Title icon={<RocketTintIcon strokeWidth={2.5} />} lead="风格引擎让同一套线性图标在圆润与锐利之间平滑过渡——在图标库中调好造型，运行一条命令即可应用到整个项目。">
         {page.zhTitle}
       </Title>
       <h2>调节风格</h2>

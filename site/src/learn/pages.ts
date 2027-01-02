@@ -133,6 +133,15 @@ export const GUIDES: LearnPage[] = [
     description: "Reshape Kubai line icons anywhere from round to sharp, then apply the style across a React, Vue, Svelte, Solid, React Native or JavaScript project with one command.",
     zhDescription: "在圆润与锐利之间自由重塑 Kubai 线性图标的转角与线条，一条命令即可同步到 React、Vue、Svelte、Solid、React Native 或 JavaScript 项目。",
   },
+  {
+    href: "/docs/guides/isometric/",
+    label: "Isometric icons",
+    zh: "2.5D 图标",
+    title: "Isometric icons in five styles",
+    zhTitle: "2.5D 图标：五种风格",
+    description: "Isometric SVG icons for feature sections, empty states and slides, in five styles and any color. Copy a file, an animated SVG or an image address; there is nothing to install.",
+    zhDescription: "适用于功能介绍、空状态和演示文稿的立体 SVG 图标，共五种风格，可以任意换色。复制文件、带动效的 SVG 或图片地址即可使用，不需要安装。",
+  },
 ];
 
 export const COMPARISONS: LearnPage[] = [
@@ -198,6 +207,15 @@ export const COMPARISONS: LearnPage[] = [
     zhTitle: "Kubai Icons 与 Font Awesome 对比",
     description: "How Kubai Icons compares with Font Awesome: styles, free and Pro sets, animation, packages and license, with a name table for react-fontawesome.",
     zhDescription: "Kubai Icons 与 Font Awesome 在风格、免费版与 Pro 版、动效、软件包和许可证上的区别，并附从 react-fontawesome 迁移的名称对照表。",
+  },
+  {
+    href: "/docs/compare/bootstrap-icons/",
+    label: "Bootstrap Icons",
+    zh: "Bootstrap Icons",
+    title: "Kubai Icons vs Bootstrap Icons",
+    zhTitle: "Kubai Icons 与 Bootstrap Icons 对比",
+    description: "How Kubai Icons compares with Bootstrap Icons: grid, filled forms, animation, packages and license, with a name table for switching.",
+    zhDescription: "Kubai Icons 与 Bootstrap Icons 在网格、填充形式、动效、软件包和许可证上的区别，并附迁移用的名称对照表。",
   },
 ];
 

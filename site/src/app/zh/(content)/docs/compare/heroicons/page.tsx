@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Code, Prose, Title } from "@/components/docs/prose";
+import { factsTable, needsTable } from "@/learn/compare";
 import { Faq } from "@/learn/faq";
 import { learnMeta, learnPage } from "@/learn/pages";
 import { pascal } from "@/lib/icons";
@@ -7,16 +8,26 @@ import { pascal } from "@/lib/icons";
 const HREF = "/docs/compare/heroicons/";
 export const metadata = learnMeta(HREF, "zh");
 
-const FACTS: [string, string, string][] = [
-  ["风格", "三种风格共用名称：线性、双色面性和分层彩色", "1.5px 描边的线性图标，以及实心图标"],
-  ["悬停动效", "每个图标都内置动效：锁梁抬起打开，文件夹会打开", "不内置动效，图标是静态 SVG"],
-  ["图标数量", "线性 1,770 个，双色 934 个，分层 1,096 个（含角标与斜线变体共 3,352 个）", "300 个以上"],
-  ["变体", "线性：outline、line-duo、fill 和 solid-tint。双色：16 网格实心。分层：color 和 soft", "24px 线性、24px 实心、20px 实心和 16px 实心"],
-  ["颜色", "一个主色，浅色、填充色和渐变都由它派生", "一种颜色，通过 currentColor 设置"],
-  ["尺寸", "通过 size prop 设置", "通过 SVG 上的 CSS 类设置，例如 size-6"],
-  ["软件包", "React、Vue、Svelte、Solid、原生 JavaScript、Web Component、静态 SVG、React Native、SwiftUI、Flutter、Rust 和 Go", "React 和 Vue，也可以在官网复制 SVG 和 JSX"],
-  ["许可证", "MIT", "MIT"],
-];
+const FACTS = {
+  style: "1.5px 描边的线性图标，以及实心图标",
+  icons: "300 个以上",
+  variants: "24px 线性、24px 实心、20px 实心和 16px 实心",
+  color: "一种颜色，通过 currentColor 设置",
+  motion: "不内置动效，图标是静态 SVG",
+  size: "通过 SVG 上的 CSS 类设置，例如 size-6",
+  packages: "React 和 Vue，也可以在官网复制 SVG 和 JSX",
+  license: "MIT",
+};
+
+const NEEDS = {
+  fill: "每个图标都有实心形式",
+  small: "为 16 和 20 像素单独绘制",
+  brands: "没有",
+  font: "没有",
+  frameworks: "没有软件包，可以复制 SVG",
+  code: "每个图标是一小段 SVG，没有动效运行时",
+  missing: "不接收贡献者提交的新图标",
+};
 
 // The Heroicons export, the Kubai icon, and the icon's page when the Kubai icon is a badged version.
 const NAMES: [string, string, string?][] = [
@@ -36,32 +47,13 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
-      <Title lead="Heroicons 是 Tailwind CSS 团队制作的一套精简图标，包含线性和实心两种形式。Kubai Icons 提供名称共用的线性、双色面性和分层彩色三种风格，每个图标都有各自的悬停动效。两者都使用 MIT 许可证，都提供 React 和 Vue 软件包。">
+      <Title lead="Heroicons 是 Tailwind CSS 团队制作的一套精简图标，包含线性和实心两种形式。Kubai Icons 提供线性、双色和分层彩色图标，带有悬停动效。本页列出两者各自提供的内容，以及从 Heroicons 迁移到 Kubai Icons 的方法。">
         {page.zhTitle}
       </Title>
       <h2>概览</h2>
-      <table>
-        <thead><tr><th /><th>Kubai Icons</th><th>Heroicons</th></tr></thead>
-        <tbody>
-          {FACTS.map(([label, kubai, other]) => (
-            <tr key={label}><td className="font-semibold whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
-          ))}
-        </tbody>
-      </table>
-      <h2>适合选择 Heroicons 的情况</h2>
-      <ul>
-        <li>界面基于 Tailwind CSS，希望和 Tailwind UI 的风格一致。</li>
-        <li>需要在 16 和 20 像素下依然清晰的图标：Heroicons 有专门为这两种尺寸绘制的图标组。</li>
-        <li>每个图标都需要线性和实心两种形式，例如用于选中的标签页。</li>
-        <li>一套小而通用的图标已经够用。</li>
-      </ul>
-      <h2>适合选择 Kubai Icons 的情况</h2>
-      <ul>
-        <li>希望图标有颜色和层次，同时彼此统一，全部由一个主色派生。</li>
-        <li>希望不写代码就有悬停动效：每个图标都会演示物件本身的动作。</li>
-        <li>需要通用界面图标以外的物件，例如厨房用具、交通工具、体育用品或实验器材。</li>
-        <li>使用原生 JavaScript 或没有 Heroicons 软件包的框架：<code>&lt;kubai-icon&gt;</code> Web Component 在任何页面中都能使用。</li>
-      </ul>
+      {factsTable("Heroicons", FACTS, true)}
+      <h2>按需求对照</h2>
+      {needsTable("Heroicons", NEEDS, true)}
       <h2>从 Heroicons 迁移</h2>
       <p>安装对应框架的软件包，以 React 为例：</p>
       <Code lang="bash" code="npm install kubai-icons-react" />

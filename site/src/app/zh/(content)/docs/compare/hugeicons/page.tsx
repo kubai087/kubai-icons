@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Code, Prose, Title } from "@/components/docs/prose";
+import { factsTable, needsTable } from "@/learn/compare";
 import { Faq } from "@/learn/faq";
 import { learnMeta, learnPage } from "@/learn/pages";
 import { pascal } from "@/lib/icons";
@@ -7,16 +8,23 @@ import { pascal } from "@/lib/icons";
 const HREF = "/docs/compare/hugeicons/";
 export const metadata = learnMeta(HREF, "zh");
 
-const FACTS: [string, string, string][] = [
-  ["风格", "三种风格共用名称：线性、双色面性和分层彩色", "线性图标；免费版只有 Stroke Rounded 一种风格"],
-  ["网格与描边", "线性：24 网格，圆角描边，粗细可取大于 0 的任意值（默认 2）。双色：16 网格，实心", "24 网格，圆角描边，默认粗细 1.5，可调整"],
-  ["悬停动效", "每个图标都内置动效：锁梁抬起打开，书签丝带向下伸长", "不内置动效，图标是静态 SVG"],
-  ["图标数量", "线性 1,770 个，双色 934 个，分层 1,096 个（含角标与斜线变体共 3,352 个）", "免费版有数千个；付费的 Pro 版数量多得多"],
-  ["变体", "线性：outline、line-duo、fill 和 solid-tint，全部免费", "免费版只有 Stroke Rounded。Pro 版另有实心、双色、bulk 等风格"],
-  ["颜色", "一种颜色，浅色和填充色由它混合得到", "一种颜色；Pro 版的双色风格可设置主色和辅色"],
-  ["软件包", "React、Vue、Svelte、Solid、原生 JavaScript、Web Component、静态 SVG、React Native、SwiftUI、Flutter、Rust 和 Go", "React、React Native、Vue、Svelte 和 Angular，图标数据放在单独的软件包里"],
-  ["许可证", "MIT", "免费版为 MIT；Pro 版使用 Hugeicons 的付费许可"],
-];
+const FACTS = {
+  style: "线性图标；免费版只有 Stroke Rounded 一种风格",
+  grid: "24 网格，圆角描边，默认粗细 1.5，可调整",
+  icons: "免费版有数千个；付费的 Pro 版数量多得多",
+  variants: "免费版只有 Stroke Rounded。Pro 版另有实心、双色、bulk 等风格",
+  color: "一种颜色；Pro 版的双色风格可设置主色和辅色",
+  motion: "不内置动效，图标是静态 SVG",
+  packages: "React、React Native、Vue、Svelte 和 Angular，图标数据放在单独的软件包里",
+  license: "免费版为 MIT；Pro 版使用 Hugeicons 的付费许可",
+};
+
+const NEEDS = {
+  fill: "在 Pro 版中提供",
+  weight: "可取任意值，通过 prop 设置",
+  frameworks: "Angular 有软件包",
+  code: "每个图标是一小段 SVG，没有动效运行时",
+};
 
 // The Hugeicons free export and the Kubai line icon.
 const NAMES: [string, string][] = [
@@ -38,34 +46,15 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
-      <Title lead="Hugeicons 是一套规模较大的线性图标库，免费版只有一种圆角描边风格，付费的 Pro 版有更多风格。Kubai 的线性风格同样在 24 网格上用圆角描边绘制，免费软件包里就有四种变体，每个图标都有各自的悬停动效。">
+      <Title lead="Hugeicons 是一套规模较大的线性图标库，免费版是一种圆角描边风格，付费的 Pro 版有更多风格。Kubai 的线性风格同样在 24 网格上用圆角描边绘制，并带有悬停动效。本页列出两者各自提供的内容，以及从 Hugeicons 迁移到 Kubai Icons 的方法。">
         {page.zhTitle}
       </Title>
       <h2>概览</h2>
-      <table>
-        <thead><tr><th /><th>Kubai Icons</th><th>Hugeicons</th></tr></thead>
-        <tbody>
-          {FACTS.map(([label, kubai, other]) => (
-            <tr key={label}><td className="font-semibold whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
-          ))}
-        </tbody>
-      </table>
-      <h2>适合选择 Hugeicons 的情况</h2>
-      <ul>
-        <li>需要在大量不同物件上保持同一种线性风格。</li>
-        <li>希望同一物件有几种画法可选：很多名称带编号，例如 <code>Home01Icon</code>、<code>Home02Icon</code>、<code>Home03Icon</code> 等。</li>
-        <li>项目使用 Angular，Hugeicons 有对应的软件包，Kubai Icons 没有。Angular 也可以使用 Kubai 的 Web Component。</li>
-        <li>已购买 Pro 版，需要同一套图标的实心、双色等其他风格。</li>
-      </ul>
-      <h2>适合选择 Kubai Icons 的情况</h2>
-      <ul>
-        <li>希望不写代码就有悬停动效：每个图标都会表现自身的含义，能表现状态变化的会直接表现出来。</li>
-        <li>不付费也能用填充和双色效果：<code>fill</code>、<code>line-duo</code> 和 <code>solid-tint</code> 是每个免费线性图标都有的变体。</li>
-        <li>希望各风格使用同一套名称：某个区域从线性换成分层彩色或双色，只需修改 import。</li>
-        <li>以后需要同一风格的新图标。<Link href="/zh/skill/">kubai-line Skill</Link> 可以让编程 Agent 按同样的网格和描边绘制新图标。</li>
-      </ul>
+      {factsTable("Hugeicons", FACTS, true)}
+      <h2>按需求对照</h2>
+      {needsTable("Hugeicons", NEEDS, true)}
       <h2>Hugeicons 的风格与 Kubai 中的对应</h2>
-      <p>Hugeicons 免费版只有一种风格，Pro 版另有实心和双色的风格。Kubai 的每个线性图标都免费提供相应的变体，实心双色的效果则由双色风格提供：</p>
+      <p>Hugeicons 免费版只有一种风格，其他风格在 Pro 版中。下表列出每种风格在 Kubai 中最接近的对应。两者的图形不同，建议放到自己的界面里比较：</p>
       <table>
         <thead><tr><th>Hugeicons 风格</th><th>外观</th><th>Kubai 中最接近的</th></tr></thead>
         <tbody>

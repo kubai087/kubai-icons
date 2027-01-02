@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IconBrowser } from "@/components/browser/icon-browser";
 import { IconIndex } from "@/components/browser/icon-index";
+import { FlatFirstLook } from "@/components/first-look";
 import { Container } from "@/components/kit/layout";
 import { allCategories, firstChunk, freshStyles } from "@/lib/catalog";
 import { pageMeta } from "@/lib/seo";
@@ -16,6 +17,7 @@ export default function IconsPage() {
   return (
     <Container className="pt-page">
       <h1 className="sr-only">Search animated SVG icons</h1>
+      <FlatFirstLook />
       <IconBrowser categories={allCategories()} fresh={freshStyles()} firstChunk={firstChunk()} sets={browserSets("en")} footer={<IconIndex />} />
     </Container>
   );

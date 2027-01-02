@@ -223,6 +223,47 @@
   --surface-hover: var(--muted);
 }
 
+/* The grounds of the isometric icons: a light and a dark one, to preview a drawing made for the other
+   theme, and a lighter grey for the sticker style on a dark page, whose dark outline needs it. */
+:root {
+  --iso-day: oklch(0.96 0.002 265);
+  --iso-night: oklch(0.21 0.004 265);
+  --iso-lift: oklch(0.42 0.004 265);
+  --iso-lift-hover: oklch(0.48 0.004 265);
+}
+/* A live drawing has a layer of its own, so nothing around it is drawn again with it. */
+.iso-art svg { display: block; max-width: 100%; height: auto; overflow: visible; will-change: transform; }
+
+/* The grid of the isometric icons (components/isometric). --iso-set is the size from React; until it
+   runs, --iso-boot holds the one this browser remembers, and --iso-first and --iso-rest the pictures of the first screen. */
+.iso-grid {
+  --iso-size: var(--iso-boot, var(--iso-set));
+  display: grid;
+  gap: var(--grid-gap);
+  grid-template-columns: repeat(auto-fill, minmax(min(calc(var(--iso-size) * 1.15 + 1rem), (100% - var(--grid-gap)) / 2 - 1px), 1fr));
+}
+/* Tiles out of sight take no part in drawing a frame. */
+.iso-tile { width: 100%; aspect-ratio: 1; overflow: hidden; content-visibility: auto; }
+.dark .iso-grid[data-lift] .iso-tile, html.dark[data-iso="sticker"] .iso-tile { background-color: var(--iso-lift); }
+.dark .iso-grid[data-lift] .iso-tile:hover, html.dark[data-iso="sticker"] .iso-tile:hover { background-color: var(--iso-lift-hover); }
+.iso-grid .iso-art { display: grid; place-items: center; width: min(var(--iso-size), 100%); aspect-ratio: 1; }
+.iso-grid .iso-art > * { grid-area: 1 / 1; width: 100%; aspect-ratio: 1; }
+.iso-grid .iso-art > img:not([src]), .iso-grid .iso-art[data-live] > :is(img, .iso-sheet) { visibility: hidden; }
+.iso-first { background-image: var(--iso-first); background-repeat: no-repeat; }
+.iso-art[data-first="rest"] > .iso-first { background-image: var(--iso-rest); }
+.iso-sheet { background-repeat: no-repeat; }
+@media not (min-width: 40rem) { .iso-art[data-first="rest"] > .iso-first { display: none; } }
+.iso-wait {
+  scale: 0.72;
+  background: var(--skeleton);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M43.5 6.8a13 13 0 0 1 13 0l25.5 14.7a13 13 0 0 1 6.5 11.3v34.4a13 13 0 0 1-6.5 11.3l-25.5 14.7a13 13 0 0 1-13 0l-25.5-14.7a13 13 0 0 1-6.5-11.3v-34.4a13 13 0 0 1 6.5-11.3z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* The placeholder is painted over the pictures, as it is scaled, so it goes as soon as there is one and not when it has loaded. */
+.iso-art:has(> img[src], > .iso-sheet) > .iso-wait, .iso-art[data-drawn] > .iso-first { display: none; }
+html[data-iso-first]:not([data-iso="none"]) .iso-grid:not([data-iso="none"]) .iso-art[data-first="first"] > .iso-wait,
+html[data-iso-rest]:not([data-iso="none"]) .iso-grid:not([data-iso="none"]) .iso-art[data-first="rest"] > .iso-wait { display: none; }
+html[data-iso-first] .iso-grid.skeleton::after { content: none; }
+
 /* Boxes, text fields and floating layers. The light theme outlines them. The dark one sets them off with a
    lighter fill instead: fields and other controls have no line, boxes and floating layers a faint one. */
 :root {
@@ -433,7 +474,7 @@
   /* The space round the bend of a squircle stays even when the inner radius is 1.84 x the gap smaller:
      (√2 - 1) / (√2 (1 - 2^-¼)), where a circular arc needs the gap itself. */
   :root { --radius: 1rem; --nest: 1.84; }
-  .focus-area::after { corner-shape: squircle; }
+  .focus-area::after, .still-thumb::before { corner-shape: squircle; }
   [class*="rounded"]:not(.rounded-full):not(.rounded-pill):not(.rounded-none) {
     corner-shape: squircle;
   }
@@ -510,6 +551,26 @@
 @keyframes showcase-marquee {
   to { transform: translateX(-50%); }
 }
+
+/* The chosen item of a switch, until the thumb that moves is there. --still marks it, for first-look.ts to mark another. */
+.still-thumb:is([aria-pressed="true"], [aria-current="page"]) { --still: ""; }
+.still-thumb::before {
+  content: var(--still, none);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--control-thumb-border);
+  border-radius: inherit;
+  background: var(--control-thumb) border-box;
+  box-shadow: var(--control-thumb-shadow);
+}
+[data-glide] > .still-thumb::before, [data-glide] > * > .still-thumb::before { content: none; }
+/* Controls of one style, all in the page's HTML: those of the first style show, unless first-look.ts says otherwise. */
+[data-for]:not([data-for~="layered"]) { display: none; }
+/* What moves when a row of controls opens above it, which scroll anchoring would hold in place. */
+[data-controls], [data-controls] ~ * { overflow-anchor: none; }
+/* What first-look.ts writes over a field. */
+[data-number]::after { position: absolute; inset: 0; display: grid; place-items: center end; padding-inline: 0.25rem; pointer-events: none; }
 
 /* The header's rule appears once the page has moved under it. */
 @keyframes header-rule {

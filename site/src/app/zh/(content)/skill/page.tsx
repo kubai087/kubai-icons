@@ -23,9 +23,11 @@ export default function Page() {
           <p>Skill 是一个包含说明和脚本的文件夹，因此任何能读取文件、运行命令的编程 Agent 都可以使用，包括 <a href="https://claude.com/claude-code">Claude Code</a> 和 <a href="https://developers.openai.com/codex">Codex</a>。推荐使用 Claude，本 Skill 基于 Claude 开发和测试。Skill 的自检功能还需要 Node 18 或更高版本以及 Chrome。</p>
           <p>将以下内容粘贴到 Agent 的输入框中：</p>
         </div>
-      <Code code={installSkillPrompt("zh")} />
+      <Code lang="prompt" code={installSkillPrompt("zh")} />
       <div className="my-5 space-y-5">
           <p>以上方式会同时安装三种风格。如只需双色或线性风格，从 <a href={`${REPO}/releases/tag/v3.13.0`}>最新版本</a>下载 <code>kubai-duotone</code> 或 <code>kubai-line</code>，解压到同一个 skills 文件夹。</p>
+          <h2>2.5D 图标</h2>
+          <p>2.5D 图标由单独的 <Link href="/zh/skill/isometric/">Kubai Icons Isometric Skill</Link> 绘制：同一个物体输出五种风格，可以任意换色，并带有轻微的悬停动效。可在<Link href="/zh/icons/isometric/">图标库</Link>中查看。</p>
           <h2>使用</h2>
           <p>安装完成后，让 Agent 为你的项目绘制图标即可，例如：“使用 Kubai Icons Skill，为这个仓库中的功能绘制图标。”不支持 Skill 的 Agent 可以读取克隆文件夹中的 <code>SKILL.md</code> 并按其说明操作。</p>
           <h2>分享你的图标</h2>

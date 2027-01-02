@@ -8,6 +8,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { copyText } from "@/components/copy-button";
 import { IconImage } from "@/components/kit/icon-image";
+import { Empty } from "@/components/kit/empty";
 import { Segmented } from "@/components/kit/segmented";
 import { IconWait, TilesWait } from "@/components/kit/skeleton";
 import { Swatches } from "@/components/kit/swatches";
@@ -112,10 +113,7 @@ export function CollectionDock() {
       </div>
       <ScrollArea arrows={!phone} className="flex-1" viewClassName="overscroll-contain px-panel pb-4">
         {failed ? (
-          <div className="grid place-items-center gap-3 rounded-card border border-dashed py-20 text-center">
-            <p className="text-muted-foreground">{tr("The collection could not be loaded", "收藏夹加载失败")}</p>
-            <Button variant="outline" size="xl" onClick={load}>{tr("Try again", "重试")}</Button>
-          </div>
+          <Empty kind="failed" title={tr("The collection could not be loaded", "收藏夹加载失败")}><Button variant="outline" onClick={load}>{tr("Try again", "重试")}</Button></Empty>
         ) : known ? (
           <div className="grid grid-cols-5 gap-2">
             {shown.map((item) => {

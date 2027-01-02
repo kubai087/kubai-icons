@@ -26,23 +26,28 @@ const NAV = [
 
 const WIDE = { lg: "hidden lg:block" } as const;
 
+/** The pages with a search field of their own, by their English address. */
+const OWN_SEARCH = new Set(["/icons/", "/icons/isometric/"]);
+
+/** A path as its English address. */
+const plainPath = (path: string | null) => `${localize(path ?? "/", "en")}/`.replace(/\/+$/, "/");
 /** The nav entry for a path: the most specific one, so /icons/submit/ is not also Icons. */
-const currentHref = (path: string | null) => {
-  const here = `${localize(path ?? "/", "en")}/`.replace(/\/+$/, "/");
-  return NAV.filter((n) => here.startsWith(n.href)).sort((a, b) => b.href.length - a.href.length)[0]?.href;
-};
+const currentHref = (here: string) => NAV.filter((n) => here.startsWith(n.href)).sort((a, b) => b.href.length - a.href.length)[0]?.href;
 
 export function SiteHeader() {
-  const current = currentHref(usePathname());
+  const path = usePathname();
+  const here = plainPath(path), current = currentHref(here);
   const tr = useTr();
   const loc = useLocalize();
   const locale = useLocale();
   // Long labels: on phones the nav gives Skill to the menu.
   const longNav = LONG_NAV.has(locale);
+  const ownSearch = OWN_SEARCH.has(here);
   return (
     <>
     <DocumentLanguage />
-    <header data-site-header className="header-rule sticky top-0 z-40 border-b bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70">
+    {/* Where the page's own search sticks right below the header, the two read as one, with no rule between them. */}
+    <header data-site-header className={cn("sticky top-0 z-40 border-b bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70", ownSearch ? "border-transparent" : "header-rule")}>
       <Container className="flex h-[calc(var(--header)-1px)] items-center gap-2 min-[400px]:gap-3 sm:gap-4 xl:gap-6">
         <Link href={loc("/")} className="tap relative flex shrink-0 items-center gap-2 text-body leading-snug font-semibold whitespace-nowrap" aria-label="Kubai Icons">
           <Logo size={24} />
@@ -57,7 +62,7 @@ export function SiteHeader() {
                 key={n.href}
                 href={loc(n.href)}
                 aria-current={active ? "page" : undefined}
-                className={cn("focus-inset tap relative rounded-control px-1.5 py-1.5 whitespace-nowrap min-[400px]:px-2 sm:px-2.5 lg:px-2 xl:px-2.5", n.wide && WIDE[n.wide], longNav && n.href === "/skill/" && "hidden md:block", quietLink, active && "text-foreground")}
+                className={cn("focus-inset tap relative rounded-control px-1.5 py-1.5 whitespace-nowrap min-[400px]:px-2 sm:px-2.5 lg:px-2 xl:px-2.5", n.wide && WIDE[n.wide], longNav && n.href === "/skill/" && "hidden md:block", quietLink, active && "bg-muted text-foreground in-[[data-glide]]:bg-transparent")}
               >
                 {tr(n.label, n.zh)}
               </Link>
@@ -65,7 +70,7 @@ export function SiteHeader() {
           })}
         </nav>
         <div className="ms-auto flex items-center justify-end gap-2 lg:min-w-0 lg:flex-1">
-          <SearchLauncher />
+          <SearchLauncher quiet={ownSearch} />
           <GitHubStars className={cn("hidden", longNav ? "min-[375px]:inline-flex" : "min-[360px]:inline-flex")} />
           <HeaderMenu />
         </div>

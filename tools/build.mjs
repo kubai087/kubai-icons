@@ -32,6 +32,7 @@ import { writeSwift } from './swift.mjs';
 import { swiftRuntime } from './swift-runtime.mjs';
 import { writeFlutter } from './flutter.mjs';
 import { lineStrokes, packStrokes, shapeStrokes } from './sketch-strokes.mjs';
+import { writeIsometric } from './isometric.mjs';
 
 const args = process.argv.slice(2);
 const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
@@ -517,6 +518,9 @@ if (targets.has('site')) {
   const layeredBases = new Set(icons.filter((i) => !i.base).map((i) => i.name));
   const withZh = (metas, defs) => metas.map((m, i) => (layeredBases.has(m.base ?? m.name) || !HAN.test(defs[i].zh ?? '') ? m : { ...m, zh: defs[i].zh }));
   write(path.join(out, 'index.json'), JSON.stringify({ version, count: icons.length, bases: icons.filter((i) => !i.base).length, categories, hashes, first: firstScreens.map((ic) => ic.name), firstLine, showcase: showcaseNames, icons: siteMeta, duotone: withNew(withZh(duoMeta, duoDefs), 'duotone'), line: withNew(withZh(lineMeta, lineDefs), 'line'), toggles: toggles.map(({ name, kind, off, on, hollow, move }) => ({ name, kind, off, on, ...(hollow ? { hollow } : {}), ...(move?.turn ? { turn: move.turn } : {}) })) }));
+  // The isometric icons, a style apart from the library with a page of its own.
+  const iso = await writeIsometric({ root, library: new Map([...lineMeta, ...duoMeta, ...meta].map((m) => [m.name, m])) });
+  console.log(`isometric icons → site/public/data/isometric (${iso.icons} icons, ${iso.styles} styles, ${(iso.bytes / 1024).toFixed(0)} KB)`);
   // The markup behind /api/icon/<name>.svg, in one file per first two letters, so a
   // request reads only a small part of the set.
   const shards = new Map();
@@ -787,19 +791,21 @@ New icons come out in new releases. Icons marked "since" a version need at least
 - [Two-tone style](${SITE}/docs/guides/duotone/): the solid two-tone icons, their colors and motion
 - [Line style](${SITE}/docs/guides/line/): the line icons, their stroke width and four variants
 - [Style engine](${SITE}/docs/guides/style-engine/): redraw the line icons anywhere between round and sharp, and use that style in a project with \`npx kubai-icons-style\`
+- [Isometric icons](${SITE}/docs/guides/isometric/): isometric SVG icons in five styles and any color, by file, animated SVG or image address, free to use in products
 - [Iconify](${SITE}/docs/guides/iconify/): the line and two-tone icons as the Iconify sets kubai-line and kubai-duotone, in Iconify components, Tailwind CSS, UnoCSS, the Iconify API and the Iconify plugin for Figma
 - [Customize](${SITE}/docs/customize/): color, variants, badges and triggers
 - [Accessibility](${SITE}/docs/accessibility/)
 - [Performance](${SITE}/docs/performance/)
 - [Design](${SITE}/docs/design/): how an icon is drawn
 - [Agent skill](${SITE}/skill/): draw new icons in the same style with a coding agent
+- [Isometric agent skill](${SITE}/skill/isometric/): draw new isometric icons in the five styles with a coding agent
 
 ## Guides and comparisons
 
 - [Next.js](${SITE}/docs/guides/nextjs/), [Nuxt](${SITE}/docs/guides/nuxt/), [Tailwind CSS](${SITE}/docs/guides/tailwind/), [shadcn/ui](${SITE}/docs/guides/shadcn-ui/), [no build step](${SITE}/docs/guides/no-build/): framework guides
 - [Using icons](${SITE}/docs/guides/using-icons/): which size, style and color to use where, labels, and icons with two states
 - [Play from a button](${SITE}/docs/guides/button-hover/), [colors and dark mode](${SITE}/docs/guides/colors-dark-mode/), [design tools](${SITE}/docs/guides/figma/): usage guides
-- [Lucide](${SITE}/docs/compare/lucide/), [Heroicons](${SITE}/docs/compare/heroicons/), [Phosphor](${SITE}/docs/compare/phosphor/), [Tabler Icons](${SITE}/docs/compare/tabler/), [Hugeicons](${SITE}/docs/compare/hugeicons/), [Material Symbols](${SITE}/docs/compare/material-symbols/), [Font Awesome](${SITE}/docs/compare/font-awesome/): comparisons, with name tables for switching
+- [Lucide](${SITE}/docs/compare/lucide/), [Heroicons](${SITE}/docs/compare/heroicons/), [Phosphor](${SITE}/docs/compare/phosphor/), [Tabler Icons](${SITE}/docs/compare/tabler/), [Hugeicons](${SITE}/docs/compare/hugeicons/), [Material Symbols](${SITE}/docs/compare/material-symbols/), [Font Awesome](${SITE}/docs/compare/font-awesome/), [Bootstrap Icons](${SITE}/docs/compare/bootstrap-icons/): comparisons, with name tables for switching
 - [Icon sets](${SITE}/icons/sets/): icons picked for one kind of product, such as dashboards, online stores, chat apps, media players and smart home apps
 
 ## Icons

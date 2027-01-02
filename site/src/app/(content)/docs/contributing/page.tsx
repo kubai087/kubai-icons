@@ -22,7 +22,7 @@ export default function Page({ locale = "en" }: { locale?: Locale } = {}) {
           <p>Export the drawing as SVG. With the skill, run <code>node scripts/export.mjs</code>. A static SVG is enough: if the icon is accepted, the motion is added during review. To propose your own motion, add the icon&apos;s source file.</p>
           <p>A maintainer reviews each submission by eye against the design rules, using a preview posted on the issue. Logos, trademarks and anything traced from another icon set cannot be accepted. Accepted icons join the library under the MIT License, credited to you.</p>
           <p>To have a coding agent submit the icon, paste this prompt into it. The agent asks you to confirm the terms, then posts the issue with the GitHub CLI:</p>
-          <Code code={submitPrompt(locale)} />
+          <Code lang="prompt" code={submitPrompt(locale)} />
           <h2>Draw an icon</h2>
           <p>Icons are stored in <code>icons/</code>, one ES module per icon. Draw them with the <Link href="/skill/">Kubai Icons skill</Link> or by hand, following <a href={`${REPO}/blob/master/PROMPT.md`}>PROMPT.md</a> and <a href={`${REPO}/blob/master/docs/authoring.md`}>docs/authoring.md</a>. To check your work, replace <code>my-icon</code> below with your icon&apos;s name:</p>
         </div>

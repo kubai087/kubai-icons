@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IconBrowser } from "@/components/browser/icon-browser";
+import { FlatFirstLook } from "@/components/first-look";
 import { Container } from "@/components/kit/layout";
 import { allCategories, freshStyles } from "@/lib/catalog";
 import { localize, translated } from "@/lib/i18n";
@@ -22,6 +23,7 @@ export default async function IconsPage({ params }: Props) {
   return (
     <Container className="pt-page">
       <h1 className="sr-only">{translated(locale, "Search animated SVG icons")}</h1>
+      <FlatFirstLook />
       <IconBrowser categories={allCategories()} fresh={freshStyles()} />
     </Container>
   );

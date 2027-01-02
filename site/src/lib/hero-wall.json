@@ -1,0 +1,36 @@
+{
+  "colors": [
+    "#5393FF",
+    "#6366F1",
+    "#EC4899",
+    "#F97316",
+    "#22C55E",
+    "#06B6D4",
+    "#8B5CF6",
+    "#F43F5E",
+    "#14B8A6",
+    "#0284C7"
+  ],
+  "isometric": [
+    "folder",
+    "mail",
+    "calendar",
+    "lock",
+    "settings",
+    "trash",
+    "bell",
+    "camera",
+    "bookmark",
+    "alarm-clock",
+    "notebook",
+    "compass",
+    "inbox",
+    "cloud-upload",
+    "gift",
+    "package",
+    "heart",
+    "lightbulb",
+    "key",
+    "smartphone"
+  ]
+}

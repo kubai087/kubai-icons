@@ -2,20 +2,9 @@
 import { useLayoutEffect, useState, useSyncExternalStore } from "react";
 import type { IconStyle } from "@/lib/icons";
 import type { Swatch } from "@/components/kit/color-picker";
+import { DEFAULT_PREFS, LINE_COLOR, MIXED, PREFS_KEY as KEY, type Prefs } from "@/lib/saved-prefs";
 import { LINE_DARK_MIXED_FILL, LINE_DARK_SWATCHES, MIXED_FILL, SWATCHES, accentOfInk, darkLineInk } from "@/lib/palette";
 
-export type Badge = "mono" | "semantic";
-/**
- * `picked`: the colour was chosen by the visitor; until then each style shows its own default.
- * `exact`: it was typed or mixed for line icons on a dark page, so it is drawn as it is there, even where an
- * accent of the same value would be lightened.
- */
-export type Prefs = { color: string; picked: boolean; exact?: boolean; variant: "color" | "soft"; badge: Badge; size: number; style: IconStyle };
-/** The `color` preference that gives each icon in the grid its own colour. */
-export const MIXED = "mixed";
-export const DEFAULT_PREFS: Prefs = { color: MIXED, picked: false, variant: "color", badge: "mono", size: 32, style: "layered" };
-/** The line style's default colour: one slate ink, which suits strokes better than the mixed colours. */
-export const LINE_COLOR = "#64748B";
 /** The colour a style shows: the visitor's choice, else the style's default. Line icons have lighter accents on a dark page. */
 export const colorFor = (p: Pick<Prefs, "color" | "picked" | "exact">, style: IconStyle, dark: boolean) => {
   const color = p.picked || style !== "line" ? p.color : LINE_COLOR;
@@ -33,9 +22,9 @@ export const swatchesFor = (style: IconStyle, dark: boolean): Swatch[] => (style
 /** What the swatch for the mixed colours shows. */
 export const MIXED_TONES = { fill: MIXED_FILL, dark: LINE_DARK_MIXED_FILL };
 export { SWATCHES, mixedColor, mixedColors } from "@/lib/palette";
+export { DEFAULT_PREFS, LINE_COLOR, MIXED, type Badge, type Prefs } from "@/lib/saved-prefs";
 
 export const PREVIEW_SIZE = 160;
-const KEY = "kubai-icons:preferences";
 
 const styleIn = (saved: { style?: unknown } | null, otherwise: IconStyle): IconStyle => (saved?.style === "duotone" || saved?.style === "line" ? saved.style : otherwise);
 /** The style the visitor last chose, for code outside a component. */
@@ -75,18 +64,20 @@ export const STYLE_OPTIONS = [
 // The icon style, shared live by the home page wall and its headline. Always opens on layered;
 // manual picks still write to preferences so the icon browser opens in the chosen style.
 const styleListeners = new Set<() => void>();
-let styleNow: IconStyle = "layered";
+/** The styles of the wall: those of the library, and the isometric icons, which have a page of their own. */
+export type WallStyle = IconStyle | "isometric";
+let styleNow: WallStyle = "layered";
 const onStyle = (listener: () => void) => { styleListeners.add(listener); return () => { styleListeners.delete(listener); }; };
-const setIconStyle = (next: IconStyle, persist = true) => {
+const setWallStyle = (next: WallStyle, persist = true) => {
   styleNow = next;
-  if (persist) {
+  if (persist && next !== "isometric") {
     try { localStorage.setItem(KEY, JSON.stringify({ ...JSON.parse(localStorage.getItem(KEY) || "{}"), style: next })); } catch { /* the page still follows it */ }
   }
   styleListeners.forEach((l) => l());
 };
-/** The chosen icon style and a setter; always defaults to layered. */
-export function useIconStyle() {
-  const style = useSyncExternalStore(onStyle, () => styleNow, () => "layered" as IconStyle);
-  return [style, setIconStyle] as const;
+/** The chosen style of the wall and a setter; always defaults to layered. */
+export function useWallStyle() {
+  const style = useSyncExternalStore(onStyle, () => styleNow, () => "layered" as WallStyle);
+  return [style, setWallStyle] as const;
 }
 

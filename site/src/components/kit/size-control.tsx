@@ -56,9 +56,9 @@ function SizePanel({ value, onChange, min, max, step = 1, presets, label, common
  * number to type, and the common presets and a slider in a panel. The slider, the arrow keys and typed
  * values all snap to `step`; `decimals` allows typing a decimal point (stroke widths such as 2.25).
  * The icon keeps the field equally narrow in every language, with the name in its hint. Focus shows on
- * the edge of the whole field.
+ * the edge of the whole field. `name`: what first-look.ts knows it by.
  */
-export function SizeField({ icon: Icon, className, ...props }: SizeProps & { icon: React.ComponentType<{ className?: string }>; className?: string }) {
+export function SizeField({ icon: Icon, name, className, ...props }: SizeProps & { icon: React.ComponentType<{ className?: string }>; name?: string; className?: string }) {
   const id = useId();
   const { value, onChange, min, max, step, decimals, label, commonLabel, pixelsLabel } = props;
   return (
@@ -66,7 +66,9 @@ export function SizeField({ icon: Icon, className, ...props }: SizeProps & { ico
       <label htmlFor={id} className="flex h-full min-w-0 items-center text-control text-muted-foreground">
         <span data-tip={label} className="grid h-full place-items-center ps-2.5"><Icon className="size-4" /></span>
       </label>
-      <NumberInput id={id} value={value} onChange={onChange} min={min} max={max} step={step} decimals={decimals} label={pixelsLabel} className="ms-auto h-full w-10 rounded-none border-0 bg-transparent px-1 text-end text-control shadow-none outline-none focus-visible:outline-none pointer-coarse:h-full max-sm:w-12 dark:bg-transparent" />
+      <span data-number={name} className="relative ms-auto h-full shrink-0 text-control tabular-nums pointer-coarse:text-body">
+        <NumberInput id={id} value={value} onChange={onChange} min={min} max={max} step={step} decimals={decimals} label={pixelsLabel} className="h-full w-10 rounded-none border-0 bg-transparent px-1 text-end text-control shadow-none outline-none focus-visible:outline-none pointer-coarse:h-full max-sm:w-12 dark:bg-transparent" />
+      </span>
       <Popover>
         <PopoverTrigger aria-label={commonLabel} className="focus-inset grid h-full w-7 shrink-0 place-items-center rounded-e-(--radius-in-1) text-muted-foreground transition-colors hover:text-foreground aria-expanded:text-foreground pointer-coarse:w-9">
           <ChevronDownIcon aria-hidden className="size-4" />

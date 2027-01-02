@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Code, Prose, Title } from "@/components/docs/prose";
+import { factsTable, needsTable } from "@/learn/compare";
 import { Faq } from "@/learn/faq";
 import { learnMeta, learnPage } from "@/learn/pages";
 import { pascal } from "@/lib/icons";
@@ -7,16 +8,27 @@ import { pascal } from "@/lib/icons";
 const HREF = "/docs/compare/tabler/";
 export const metadata = learnMeta(HREF, "zh");
 
-const FACTS: [string, string, string][] = [
-  ["风格", "三种风格共用名称：线性、双色面性和分层彩色", "线性图标，部分图标另有填充版本"],
-  ["网格与描边", "线性：24 网格，圆角描边，粗细可取大于 0 的任意值（默认 2）。双色：16 网格，实心", "24 网格，圆角描边，默认粗细 2，可调整"],
-  ["悬停动效", "每个图标都内置动效：锁梁抬起打开，书签丝带向下伸长", "不内置动效，图标是静态 SVG"],
-  ["图标数量", "线性 1,770 个，双色 934 个，分层 1,096 个（含角标与斜线变体共 3,352 个）", "线性图标 5,000 个以上，其中约 1,000 个另有填充版本"],
-  ["变体", "线性：outline、line-duo、fill 和 solid-tint，每个图标都有", "线性，以及部分图标单独提供的填充版本"],
-  ["颜色", "一种颜色，浅色和填充色由它混合得到", "描边或填充使用一种颜色"],
-  ["软件包", "React、Vue、Svelte、Solid、原生 JavaScript、Web Component、静态 SVG、React Native、SwiftUI、Flutter、Rust 和 Go", "React、Vue、Svelte、Solid、Preact、Angular、React Native、图标字体和 SVG 文件"],
-  ["许可证", "MIT", "MIT"],
-];
+const FACTS = {
+  style: "线性图标，部分图标另有填充版本",
+  grid: "24 网格，圆角描边，默认粗细 2，可调整",
+  icons: "线性图标 5,700 个以上，其中 1,300 多个另有填充版本",
+  variants: "线性，以及部分图标单独提供的填充版本",
+  color: "描边或填充使用一种颜色",
+  motion: "不内置动效，图标是静态 SVG",
+  packages: "React、Vue、Svelte、Solid、Preact、Astro、Angular、React Native、图标字体和 SVG 文件",
+  license: "MIT",
+};
+
+const NEEDS = {
+  fill: "单独的图标，覆盖一部分",
+  weight: "可取任意值，通过 prop 设置",
+  brands: "几百个，名称以 `brand-` 开头",
+  font: "提供，在 `@tabler/icons-webfont` 中",
+  frameworks: "三者都有软件包",
+  code: "每个图标是一小段 SVG，没有动效运行时",
+  design: "SVG、PNG、PDF 和 EPS 文件",
+  missing: "可以在 GitHub 上提需求，也可以提交图标",
+};
 
 // The Tabler icon name (the React export is Icon + PascalCase) and the Kubai line icon.
 const NAMES: [string, string][] = [
@@ -39,32 +51,13 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
-      <Title lead="Tabler Icons 是一套规模很大的线性图标库，在 24 网格上用 2 像素圆角描边绘制。Kubai 的线性风格使用同样的网格和同样的默认粗细，提供四种变体，每个图标都有各自的悬停动效。两者都使用 MIT 许可证。">
+      <Title lead="Tabler Icons 是一套规模很大的线性图标库，在 24 网格上用 2 像素圆角描边绘制。Kubai 的线性风格使用同样的网格和默认粗细，并带有悬停动效。本页列出两者各自提供的内容，以及从 Tabler Icons 迁移到 Kubai Icons 的方法。">
         {page.zhTitle}
       </Title>
       <h2>概览</h2>
-      <table>
-        <thead><tr><th /><th>Kubai Icons</th><th>Tabler Icons</th></tr></thead>
-        <tbody>
-          {FACTS.map(([label, kubai, other]) => (
-            <tr key={label}><td className="font-semibold whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
-          ))}
-        </tbody>
-      </table>
-      <h2>适合选择 Tabler Icons 的情况</h2>
-      <ul>
-        <li>需要在大量不同物件上保持同一种线性风格，包括细分的技术和业务领域。</li>
-        <li>需要品牌图标：Tabler 有几百个 <code>brand-</code> 图标，Kubai Icons 没有品牌图标。</li>
-        <li>所用框架尚无 Kubai Icons 的原生软件包，例如 Angular 或 Preact（可使用 Web Component）。</li>
-        <li>希望使用图标字体，或者希望每个图标的代码尽量少：Tabler 图标只有几条描边路径，不需要运行时。</li>
-      </ul>
-      <h2>适合选择 Kubai Icons 的情况</h2>
-      <ul>
-        <li>希望不写代码就有悬停动效：每个图标都会表现自身的含义，能表现状态变化的会直接表现出来。</li>
-        <li>需要线性和填充以外的效果。每个线性图标都有 <code>line-duo</code>（内部部件为浅色）和 <code>solid-tint</code>（描边下方填浅色），用一个 prop 切换。</li>
-        <li>希望各风格使用同一套名称：某个区域从线性换成分层彩色或双色，只需修改 import。</li>
-        <li>以后需要同一风格的新图标。<Link href="/zh/skill/">kubai-line Skill</Link> 可以让编程 Agent 按同样的网格和描边绘制新图标。</li>
-      </ul>
+      {factsTable("Tabler Icons", FACTS, true)}
+      <h2>按需求对照</h2>
+      {needsTable("Tabler Icons", NEEDS, true)}
       <h2>从 Tabler Icons 迁移</h2>
       <p>安装对应框架的软件包，以 React 为例：</p>
       <Code lang="bash" code="npm install kubai-icons-react" />
@@ -111,7 +104,7 @@ import { Home, Bell, Heart } from "kubai-icons-react/line";
       <Faq
         heading="常见问题"
         items={[
-          { q: "可以在同一个项目里同时使用 Tabler Icons 和 Kubai Icons 吗？", a: "可以。两个软件包互不依赖，可以逐个页面替换。两者都是 24 网格、默认 2 像素描边的线性图标，放在一起比大多数组合协调，但图形仍有差别，建议同一个工具栏只用一套。" },
+          { q: "可以在同一个项目里同时使用 Tabler Icons 和 Kubai Icons 吗？", a: "可以。两个软件包互不依赖，可以逐个页面替换。两者都是 24 网格的圆角线性图标，但图形有差别，建议同一个工具栏只用一套。" },
           { q: "原来设置的粗细能直接沿用吗？", a: "可以。Tabler 的 `stroke` 和 Kubai 的 `strokeWidth` 都按 24 像素下的粗细计算，默认都是 2。Kubai 可取大于 0 的任意值。" },
           { q: "每个图标都有填充版本吗？", a: "有。每个线性图标都可以用 `variant=\"fill\"`（封闭图形填实，细节镂空）和 `variant=\"solid-tint\"`（描边下方填浅色）。" },
           { q: "可以在商业项目中使用 Kubai Icons 吗？", a: "可以。和 Tabler Icons 一样，Kubai Icons 使用 MIT 许可证，允许商业使用，只需保留许可证声明。" },

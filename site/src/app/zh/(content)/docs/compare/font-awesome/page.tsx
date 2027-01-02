@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Code, Prose, Title } from "@/components/docs/prose";
+import { factsTable, needsTable } from "@/learn/compare";
 import { Faq } from "@/learn/faq";
 import { learnMeta, learnPage } from "@/learn/pages";
 import { pascal } from "@/lib/icons";
@@ -7,15 +8,25 @@ import { pascal } from "@/lib/icons";
 const HREF = "/docs/compare/font-awesome/";
 export const metadata = learnMeta(HREF, "zh");
 
-const FACTS: [string, string, string][] = [
-  ["风格", "三种风格共用名称：线性、双色面性和分层彩色", "免费版：solid、regular 和品牌图标。Pro 版另有 light、thin、duotone 等风格"],
-  ["动效", "每个图标有各自的悬停动效，表现自身含义：铃铛会摇动，文件夹会打开", "可开启的通用动画，例如 spin、beat、bounce 和 shake，可用于任何图标并循环播放"],
-  ["图标数量", "线性 1,770 个，双色 934 个，分层 1,096 个（含角标与斜线变体共 3,352 个）", "免费版约 2,000 个，包括品牌图标；Pro 版数量多得多"],
-  ["尺寸", "size prop，单位为像素", "相对文字大小的尺寸，例如 lg 或 2x"],
-  ["颜色", "一个主色，所有色调都由它派生", "一种颜色；duotone 图标可设置主色和辅色"],
-  ["软件包", "React、Vue、Svelte、Solid、原生 JavaScript、Web Component、静态 SVG、React Native、SwiftUI、Flutter、Rust 和 Go", "Web 字体加 CSS、SVG 加 JavaScript，以及 React、Vue 和 Angular 组件"],
-  ["许可证", "MIT", "免费版：图标 CC BY 4.0，字体 SIL OFL 1.1，代码 MIT。Pro 版：付费许可"],
-];
+const FACTS = {
+  style: "免费版：solid、regular 和品牌图标。Pro 版另有 light、thin、duotone 等风格",
+  icons: "免费版约有 2,000 个 solid 图标和 600 个品牌图标；Pro 版数量多得多",
+  color: "一种颜色；duotone 图标可设置主色和辅色",
+  motion: "可开启的通用动画，例如 spin、beat、bounce 和 shake，可用于任何图标并循环播放",
+  size: "相对文字大小的尺寸，例如 lg 或 2x",
+  packages: "Web 字体加 CSS、SVG 加 JavaScript，以及 React、Vue 和 Angular 组件",
+  license: "免费版：图标 CC BY 4.0，字体 SIL OFL 1.1，代码 MIT。Pro 版：付费许可",
+};
+
+const NEEDS = {
+  fill: "solid 风格，免费版大部分图标使用这种风格",
+  weight: "固定；Pro 版另有 light 和 thin 风格",
+  brands: "免费版约 600 个",
+  font: "提供，通过 CSS 类使用",
+  frameworks: "Angular 有软件包",
+  code: "每个图标是一小段 SVG，或使用图标字体加样式表",
+  design: "桌面字体和 SVG 文件",
+};
 
 // The Font Awesome Free export, the Kubai icon, and the icon's page when the Kubai icon is a badged version.
 const NAMES: [string, string, string?][] = [
@@ -37,32 +48,13 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
-      <Title lead="Font Awesome 是一套历史较长的图标工具包，分为免费版和付费的 Pro 版，可以作为 Web 字体或 SVG 组件使用。Kubai Icons 有线性、双色和分层彩色三种风格，名称共用，每个图标都有各自的悬停动效，图标使用 MIT 许可证。">
+      <Title lead="Font Awesome 是一套历史较长的图标工具包，分为免费版和付费的 Pro 版，可以作为 Web 字体或 SVG 组件使用。Kubai Icons 提供线性、双色和分层彩色图标，带有悬停动效。本页列出两者各自提供的内容，以及从 Font Awesome 迁移到 Kubai Icons 的方法。">
         {page.zhTitle}
       </Title>
       <h2>概览</h2>
-      <table>
-        <thead><tr><th /><th>Kubai Icons</th><th>Font Awesome</th></tr></thead>
-        <tbody>
-          {FACTS.map(([label, kubai, other]) => (
-            <tr key={label}><td className="font-semibold whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
-          ))}
-        </tbody>
-      </table>
-      <h2>适合选择 Font Awesome 的情况</h2>
-      <ul>
-        <li>需要品牌图标：免费版有几百个，Kubai Icons 没有品牌图标。</li>
-        <li>网站或主题已经加载了 Font Awesome，图标以 <code>fa-solid fa-house</code> 这样的类名写在页面里。</li>
-        <li>已购买 Pro 版，需要每个图标的多种风格，或者需要图标叠放、遮罩等功能。</li>
-        <li>需要在任意图标上循环播放动画，例如旋转的加载图标。</li>
-      </ul>
-      <h2>适合选择 Kubai Icons 的情况</h2>
-      <ul>
-        <li>希望动效和图标含义对应：悬停时锁梁抬起打开、垃圾桶的盖子抬起，而不是所有图标都用同样的旋转或抖动。</li>
-        <li>不付费也能用线性、填充和双色效果：线性图标有四种变体，双色风格是实心的。</li>
-        <li>希望打包结果里只有用到的图标，不需要字体、样式表，也不需要注册图标库。</li>
-        <li>以后需要同一风格的新图标。<Link href="/zh/skill/">Kubai Icons Skill</Link> 可以让编程 Agent 绘制新图标。</li>
-      </ul>
+      {factsTable("Font Awesome", FACTS, true)}
+      <h2>按需求对照</h2>
+      {needsTable("Font Awesome", NEEDS, true)}
       <h2>从 Font Awesome 迁移</h2>
       <p>安装对应框架的软件包，以 React 为例：</p>
       <Code lang="bash" code="npm install kubai-icons-react" />

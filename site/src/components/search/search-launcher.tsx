@@ -6,6 +6,7 @@ import { flushSync } from "react-dom";
 import { SearchIcon } from "@/components/kit/ui-icons";
 import { Kbd } from "@/components/ui/kbd";
 import { useLocale, useTr } from "@/lib/use-locale";
+import { cn } from "@/lib/utils";
 import type { SearchWindowProps } from "./search-window";
 
 type WindowModule = typeof import("./search-window");
@@ -16,7 +17,8 @@ const loadCode = () => (code ??= import("./search-window").catch((e) => { code =
 const OWN_SEARCH = "[data-own-search]";
 const EDITABLE = "input, textarea, select, [contenteditable]";
 
-export function SearchLauncher() {
+/** `quiet`: an icon at every width, on pages with a search field of their own. */
+export function SearchLauncher({ quiet = false }: { quiet?: boolean }) {
   const tr = useTr();
   const locale = useLocale();
   const [Window, setWindow] = useState<ComponentType<SearchWindowProps> | null>(null);
@@ -79,12 +81,15 @@ export function SearchLauncher() {
         onPointerEnter={prepare}
         onFocus={prepare}
         onClick={show}
-        className="tap relative flex h-8 w-4.5 shrink-0 max-sm:me-1 items-center justify-center gap-2 rounded-control text-control text-muted-foreground transition-colors hover:text-foreground sm:w-8 sm:hover:bg-muted lg:w-64 lg:min-w-35 lg:shrink lg:justify-start lg:border lg:border-input-edge lg:bg-input-fill lg:ps-2.5 lg:pe-1.5 lg:shadow-(--control-field-shadow) lg:hover:bg-input-fill"
+        className={cn(
+          "tap relative flex h-8 w-4.5 shrink-0 max-sm:me-1 items-center justify-center gap-2 rounded-control text-control text-muted-foreground transition-colors hover:text-foreground sm:w-8 sm:hover:bg-muted",
+          !quiet && "lg:w-64 lg:min-w-35 lg:shrink lg:justify-start lg:border lg:border-input-edge lg:bg-input-fill lg:ps-2.5 lg:pe-1.5 lg:shadow-(--control-field-shadow) lg:hover:bg-input-fill",
+        )}
       >
-        <SearchIcon className="size-[18px] shrink-0 lg:size-4" />
-        <span className="hidden min-w-0 truncate lg:inline">{tr("Search icons", "搜索图标")}</span>
+        <SearchIcon className={cn("size-[18px] shrink-0", !quiet && "lg:size-4")} />
+        {!quiet && <span className="hidden min-w-0 truncate lg:inline">{label}</span>}
         {/* Room for the wider of the two, so the words keep theirs once the key is known. */}
-        <span className="ms-auto hidden w-11 shrink-0 justify-end lg:flex"><Kbd className="min-w-8">{mac === null ? "" : mac ? "⌘K" : "Ctrl K"}</Kbd></span>
+        {!quiet && <span className="ms-auto hidden w-11 shrink-0 justify-end lg:flex"><Kbd className="min-w-8">{mac === null ? "" : mac ? "⌘K" : "Ctrl K"}</Kbd></span>}
       </button>
       {Window && <Window open={open} onOpenChange={setOpen} input={input} mac={mac !== false} />}
     </>

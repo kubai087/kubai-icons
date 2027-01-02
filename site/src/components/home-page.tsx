@@ -18,10 +18,13 @@ import { HeroHeadline } from "@/components/hero-headline";
 import { FeatureCards } from "@/components/feature-cards";
 import { FeaturedShowcase } from "@/components/showcase-wall";
 import { SponsorCards, SponsorSlot } from "@/components/sponsor-slot";
+import { IsoStrip } from "@/components/isometric/iso-strip";
+import { isoHome } from "@/lib/isometric-list";
 import { duotoneCount, iconCount, lineCount, moduleBytes } from "@/lib/catalog";
 
 /** The home page, in either language. */
 export function HomePage({ locale }: { locale: Locale }) {
+  const { sample, files } = isoHome();
   return (
     <Container>
       <JsonLd
@@ -47,7 +50,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           <div className="min-w-0 space-y-7">
             <div className="space-y-4">
               <SkillBadge className="rise-in" />
-              <HeroHeadline className="rise-in font-heading text-display font-semibold [--i:1]" />
+              <HeroHeadline files={files} className="rise-in font-heading text-display font-semibold [--i:1]" />
               <HeroIntro className="rise-in max-w-xl text-body text-muted-foreground text-pretty [--i:2]" />
             </div>
             {/* Tighter on a phone, so the three buttons share one line where the labels allow. */}
@@ -68,7 +71,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               </div>
             </div>
           </div>
-          <HeroWall />
+          <HeroWall files={files} />
         </section>
 
         <FeaturedShowcase className="pb-8 lg:row-start-4 lg:pb-6" />
@@ -78,6 +81,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <SponsorCards className="reveal sm:hidden" />
       <StyleBand className="reveal mt-10 lg:mt-18" />
       <FeatureCards className="reveal mt-6" moduleBytes={{ layered: moduleBytes(MODULE_DEMO), duotone: moduleBytes(MODULE_DEMO, "duotone"), line: moduleBytes(MODULE_DEMO, "line") }} />
+      <IsoStrip sample={sample} className="reveal mt-6" />
       <SponsorCards className="reveal mt-12 max-sm:hidden" />
       <SkillPrompt className="reveal mt-12" />
     </Container>

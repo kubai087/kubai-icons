@@ -8,7 +8,7 @@ import type { KubaiIconData } from "kubai-icons";
 import { loadIcon, loadIndex, peekIcon, type IconMeta } from "@/lib/icons";
 import { type LineVariant } from "@/lib/line";
 import { useLineSettings } from "@/lib/line-settings";
-import { LineStrokeField, LineVariantSwitch } from "@/components/browser/line-look";
+import { LineStrokeField, LineVariantSelect } from "@/components/browser/line-look";
 import { TilesWait } from "@/components/kit/skeleton";
 import { tile } from "@/components/kit/styles";
 import { WallPause } from "@/components/kit/wall-pause";
@@ -107,12 +107,12 @@ function StyleWall({ iconStyle, count, color = "#5A76F2", look = {}, controls }:
 
 /** Every two-tone icon. `count`: how many there are, as for the line wall. */
 export const DuotoneWall = ({ count, color }: { count: number; color?: string }) => <StyleWall iconStyle="duotone" count={count} color={color} />;
-/** Every line icon, with switches for the variant and the stroke width; the choice is the icon browser's. */
+/** Every line icon, with a menu of variants and the stroke width; the choice is the icon browser's. */
 export function LineWall({ count, color = "#5A76F2" }: { count: number; color?: string }) {
   const settings = useLineSettings();
   const controls = (
     <div className="flex flex-wrap items-center gap-3 max-sm:flex-1 max-sm:flex-col max-sm:items-stretch">
-      <LineVariantSwitch />
+      <LineVariantSelect />
       <LineStrokeField />
     </div>
   );

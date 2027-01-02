@@ -67,6 +67,7 @@ export function SiteFooter() {
             <FeedbackLink className={link}>{tr("Feedback", "反馈")}</FeedbackLink>
             <Link href={loc("/showcase/")} className={link}>{tr("Showcase", "项目墙")}</Link>
             <Link href={loc("/links/")} className={link}>{tr("Partners", "合作伙伴")}</Link>
+            <Link href={loc("/sponsor/")} className={link}>{tr("Sponsors", "赞助")}</Link>
           </Column>
           <Column title={tr("Legal", "法律信息")}>
             <Link href={loc("/license/")} className={link}>{tr("License", "许可证")}</Link>
