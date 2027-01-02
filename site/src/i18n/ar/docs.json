@@ -1454,7 +1454,7 @@
  "The skill is a separate folder, <0>styles/isometric</0>, and works without the Kubai Icons skill. It needs Node 18 or later, and Chrome, Chromium or Edge for its self-check. Paste the following into your agent:": "المهارة مجلد مستقل هو <0>styles/isometric</0>، وتعمل من دون مهارة Kubai Icons. تتطلب Node 18 أو أحدث، ويتطلب فحصها الذاتي Chrome أو Chromium أو Edge. الصق ما يلي في وكيلك:",
  "The skill picks an everyday object for each feature, draws it once in isometric view, and renders that drawing in five styles. Every style can take your own color, and each icon has a light hover motion.": "تختار المهارة شيئًا مألوفًا لكل ميزة، وترسمه مرة واحدة بأسلوب 2.5D، ثم تُخرج هذا الرسم بخمسة أنماط. ويقبل كل نمط لونك الخاص، ولكل أيقونة حركة خفيفة عند التمرير.",
  "To try the motion yourself, build a preview page and open <0>hover.html</0> from the folder you chose:": "لتجربة الحركة بنفسك، أنشئ صفحة معاينة وافتح <0>hover.html</0> من المجلد الذي اخترته:",
- "1,770 line, 934 two-tone, 1,096 layered (3,352 with badged and slashed versions) and 500 isometric": "⁦1,770⁩ خطية، و934 ثنائية اللون، و⁦1,096⁩ متعددة الطبقات (⁦3,352⁩ شاملة النسخ ذات الشارة والمشطوبة)، و500 بأسلوب 2.5D",
+ "1,770 line, 934 two-tone, 1,121 layered (3,376 with badged and slashed versions) and 500 isometric": "⁦1,770⁩ خطية، و934 ثنائية اللون، و⁦1,121⁩ متعددة الطبقات (⁦3,376⁩ شاملة النسخ ذات الشارة والمشطوبة)، و500 بأسلوب 2.5D",
  "16 grid, with a fixed line weight": "شبكة 16، بسماكة خط ثابتة",
  "<0>Brand logos.</0> Keep the Bootstrap Icons logos for those, or use each brand's own SVG.": "<0>شعارات العلامات التجارية.</0> احتفظ بشعارات Bootstrap Icons لهذا الغرض، أو استخدم ملف SVG الرسمي لكل علامة تجارية.",
  "<0>Objects outside the line set.</0> Search the <1>line icons</1>; if the object is missing, use the layered or two-tone icon of the same name, or draw it with the <2>kubai-line skill</2>.": "<0>العناصر خارج المجموعة الخطية.</0> ابحث في <1>الأيقونات الخطية</1>؛ وإذا لم تجد العنصر المطلوب، فاستخدم الأيقونة متعددة الطبقات أو ثنائية اللون بالاسم نفسه، أو ارسمها باستخدام <2>مهارة kubai-line</2>.",
@@ -1588,5 +1588,7 @@
  "Saturation, inner lines": "التشبّع، الخطوط الداخلية",
  "<0>saturation</0>: how strong the colors are, in percent, from 0 to 150. Default: 100.": "<0>saturation</0>: تشبّع الألوان كنسبة مئوية من 0 إلى 150. الافتراضي: 100.",
  "<0>--saturation</0>: how strong the colors are, from 0 to 1.5. Default: 1.": "<0>--saturation</0>: تشبّع الألوان من 0 إلى 1.5. الافتراضي: 1.",
- "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "يوفّر <0>استخدام في مشروع</0> بجانب هذه الإعدادات شيفرة تتبعها: صورة لوضعها في صفحة ويب، وأمرًا نصيًا يجعل المهارة تصدّر الأيقونات."
+ "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "يوفّر <0>استخدام في مشروع</0> بجانب هذه الإعدادات شيفرة تتبعها: صورة لوضعها في صفحة ويب، وأمرًا نصيًا يجعل المهارة تصدّر الأيقونات.",
+ "Native Rust apps built with Freya": "تطبيقات Rust الأصلية المبنية باستخدام Freya",
+ "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>": "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>"
 }

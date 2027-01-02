@@ -1454,7 +1454,7 @@
  "The skill is a separate folder, <0>styles/isometric</0>, and works without the Kubai Icons skill. It needs Node 18 or later, and Chrome, Chromium or Edge for its self-check. Paste the following into your agent:": "Skill ini berupa folder terpisah, <0>styles/isometric</0>, dan berfungsi tanpa Kubai Icons Skill. Skill memerlukan Node 18 atau lebih baru, serta Chrome, Chromium, atau Edge untuk pemeriksaan mandiri. Tempel teks berikut ke agent Anda:",
  "The skill picks an everyday object for each feature, draws it once in isometric view, and renders that drawing in five styles. Every style can take your own color, and each icon has a light hover motion.": "Skill ini memilih satu objek sehari-hari untuk setiap fitur, menggambarnya sekali dalam 2.5D, lalu menghasilkan gambar itu dalam lima gaya. Setiap gaya dapat memakai warna Anda sendiri, dan setiap ikon memiliki gerakan hover yang ringan.",
  "To try the motion yourself, build a preview page and open <0>hover.html</0> from the folder you chose:": "Untuk mencoba gerakannya sendiri, buat halaman pratinjau lalu buka <0>hover.html</0> di folder yang Anda pilih:",
- "1,770 line, 934 two-tone, 1,096 layered (3,352 with badged and slashed versions) and 500 isometric": "1.770 garis, 934 dua warna, 1.096 berlapis (3.352 termasuk versi berlencana dan bergaris coret), dan 500 dalam 2.5D",
+ "1,770 line, 934 two-tone, 1,121 layered (3,376 with badged and slashed versions) and 500 isometric": "1.770 garis, 934 dua warna, 1.121 berlapis (3.376 termasuk versi berlencana dan bergaris coret), dan 500 dalam 2.5D",
  "16 grid, with a fixed line weight": "Grid 16, dengan ketebalan garis tetap",
  "<0>Brand logos.</0> Keep the Bootstrap Icons logos for those, or use each brand's own SVG.": "<0>Logo merek.</0> Tetap gunakan logo dari Bootstrap Icons untuk kebutuhan tersebut, atau gunakan SVG milik masing-masing merek.",
  "<0>Objects outside the line set.</0> Search the <1>line icons</1>; if the object is missing, use the layered or two-tone icon of the same name, or draw it with the <2>kubai-line skill</2>.": "<0>Objek di luar set garis.</0> Cari di <1>ikon garis</1>; jika objeknya belum tersedia, gunakan ikon berlapis atau dua warna bernama sama, atau gambar dengan <2>Skill kubai-line</2>.",
@@ -1588,5 +1588,7 @@
  "Saturation, inner lines": "Saturasi, garis dalam",
  "<0>saturation</0>: how strong the colors are, in percent, from 0 to 150. Default: 100.": "<0>saturation</0>: kekuatan warna, dalam persen, dari 0 hingga 150. Default: 100.",
  "<0>--saturation</0>: how strong the colors are, from 0 to 1.5. Default: 1.": "<0>--saturation</0>: kekuatan warna, dari 0 hingga 1,5. Default: 1.",
- "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "<0>Gunakan di proyek</0>, di samping pengaturan ini, memberikan kode yang mengikutinya: gambar untuk halaman web dan prompt agar Skill mengekspor ikon."
+ "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "<0>Gunakan di proyek</0>, di samping pengaturan ini, memberikan kode yang mengikutinya: gambar untuk halaman web dan prompt agar Skill mengekspor ikon.",
+ "Native Rust apps built with Freya": "Aplikasi Rust native yang dibuat dengan Freya",
+ "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>": "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>"
 }

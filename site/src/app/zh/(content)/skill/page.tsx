@@ -25,7 +25,7 @@ export default function Page() {
         </div>
       <Code lang="prompt" code={installSkillPrompt("zh")} />
       <div className="my-5 space-y-5">
-          <p>以上方式会同时安装三种风格。如只需双色或线性风格，从 <a href={`${REPO}/releases/tag/v3.13.0`}>最新版本</a>下载 <code>kubai-duotone</code> 或 <code>kubai-line</code>，解压到同一个 skills 文件夹。</p>
+          <p>以上方式会同时安装三种风格。如只需双色或线性风格，从 <a href={`${REPO}/releases/tag/v3.14.0`}>最新版本</a>下载 <code>kubai-duotone</code> 或 <code>kubai-line</code>，解压到同一个 skills 文件夹。</p>
           <h2>2.5D 图标</h2>
           <p>2.5D 图标由单独的 <Link href="/zh/skill/isometric/">Kubai Icons Isometric Skill</Link> 绘制：同一个物体输出五种风格，可以任意换色，并带有轻微的悬停动效。可在<Link href="/zh/icons/isometric/">图标库</Link>中查看。</p>
           <h2>使用</h2>

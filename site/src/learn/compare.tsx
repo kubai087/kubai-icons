@@ -9,7 +9,7 @@ type Ours = { label: [string, string]; text: [string, string] };
 const FACTS = {
   style: { label: ["Style", "风格"], text: ["Line, two-tone solid and layered color icons that share names, and a separate isometric set in five styles", "线性、双色面性和分层彩色图标，三者共用名称；另有一套 2.5D 图标，分五种风格"] },
   grid: { label: ["Grid & stroke", "网格与描边"], text: ["Line: 24 grid, rounded strokes, 2 wide by default. Two-tone: 16 grid, solid", "线性：24 网格，圆角描边，默认粗细 2。双色：16 网格，实心"] },
-  icons: { label: ["Icons", "图标数量"], text: ["1,770 line, 934 two-tone, 1,096 layered (3,352 with badged and slashed versions) and 500 isometric", "线性 1,770 个，双色 934 个，分层 1,096 个（含角标与斜线变体共 3,352 个），2.5D 500 个"] },
+  icons: { label: ["Icons", "图标数量"], text: ["1,770 line, 934 two-tone, 1,121 layered (3,376 with badged and slashed versions) and 500 isometric", "线性 1,770 个，双色 934 个，分层 1,121 个（含角标与斜线变体共 3,376 个），2.5D 500 个"] },
   variants: { label: ["Variants", "变体"], text: ["Line: outline, line-duo, fill and solid-tint. Layered: color and soft", "线性：outline、line-duo、fill 和 solid-tint。分层：color 和 soft"] },
   color: { label: ["Color", "颜色"], text: ["One accent color; light tones, fill tints and gradients are derived from it", "一个主色，浅色、填充色和渐变都由它派生"] },
   motion: { label: ["Animation", "动效"], text: ["A hover motion in every icon, which code can also start or turn off", "每个图标都有悬停动效，也可以由代码触发或关闭"] },

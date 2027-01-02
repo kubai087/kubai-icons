@@ -1454,7 +1454,7 @@
  "The skill is a separate folder, <0>styles/isometric</0>, and works without the Kubai Icons skill. It needs Node 18 or later, and Chrome, Chromium or Edge for its self-check. Paste the following into your agent:": "這個 Skill 是一個獨立的資料夾 <0>styles/isometric</0>，不需要先安裝 Kubai Icons Skill。執行需要 Node 18 或更新版本，自我檢查另外需要 Chrome、Chromium 或 Edge。將以下內容貼給你的 Agent：",
  "The skill picks an everyday object for each feature, draws it once in isometric view, and renders that drawing in five styles. Every style can take your own color, and each icon has a light hover motion.": "Skill 為每項功能選定一個日常物體，以 2.5D 視角繪製一次，再輸出五種風格。每種風格都可以換成你的顏色，每個圖示都帶有輕微的懸停動態。",
  "To try the motion yourself, build a preview page and open <0>hover.html</0> from the folder you chose:": "如需自行查看動態，請產生一個預覽頁，然後開啟所選資料夾中的 <0>hover.html</0>：",
- "1,770 line, 934 two-tone, 1,096 layered (3,352 with badged and slashed versions) and 500 isometric": "1,770 個線性、934 個雙色、1,096 個分層圖示（含角標與斜線版本共 3,352 個），以及 500 個 2.5D 圖示",
+ "1,770 line, 934 two-tone, 1,121 layered (3,376 with badged and slashed versions) and 500 isometric": "1,770 個線性、934 個雙色、1,121 個分層圖示（含角標與斜線版本共 3,376 個），以及 500 個 2.5D 圖示",
  "16 grid, with a fixed line weight": "16 網格，線條粗細固定",
  "<0>Brand logos.</0> Keep the Bootstrap Icons logos for those, or use each brand's own SVG.": "<0>品牌標誌。</0>品牌標誌請繼續使用 Bootstrap Icons 的圖示，或直接使用各品牌官方提供的 SVG。",
  "<0>Objects outside the line set.</0> Search the <1>line icons</1>; if the object is missing, use the layered or two-tone icon of the same name, or draw it with the <2>kubai-line skill</2>.": "<0>線性圖示集以外的物品。</0>請先搜尋<1>線性圖示</1>；若缺少該物品，可改用同名的分層或雙色圖示，或使用 <2>kubai-line Skill</2> 繪製。",
@@ -1588,5 +1588,7 @@
  "Saturation, inner lines": "純度、內部線條",
  "<0>saturation</0>: how strong the colors are, in percent, from 0 to 150. Default: 100.": "<0>saturation</0>：顏色的純度，以百分比表示，範圍為 0 到 150。預設：100。",
  "<0>--saturation</0>: how strong the colors are, from 0 to 1.5. Default: 1.": "<0>--saturation</0>：顏色的純度，範圍為 0 到 1.5。預設：1。",
- "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "設定旁的<0>套用風格</0>提供帶有目前設定的程式碼：一種是放進網頁的圖片，一種是讓 Skill 匯出圖示的提示詞。"
+ "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "設定旁的<0>套用風格</0>提供帶有目前設定的程式碼：一種是放進網頁的圖片，一種是讓 Skill 匯出圖示的提示詞。",
+ "Native Rust apps built with Freya": "基於 Freya 的 Rust 原生應用程式",
+ "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>": "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>"
 }

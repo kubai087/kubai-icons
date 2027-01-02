@@ -26,7 +26,7 @@ export default function Page({ locale = "en" }: { locale?: Locale } = {}) {
         </div>
       <Code lang="prompt" code={installSkillPrompt(locale)} />
       <div className="my-5 space-y-5">
-          <p>This installs all three styles. For the two-tone or the line style on its own, download <code>kubai-duotone</code> or <code>kubai-line</code> from the <a href={`${REPO}/releases/tag/v3.13.0`}>latest release</a> and unzip it into the same skills folder.</p>
+          <p>This installs all three styles. For the two-tone or the line style on its own, download <code>kubai-duotone</code> or <code>kubai-line</code> from the <a href={`${REPO}/releases/tag/v3.14.0`}>latest release</a> and unzip it into the same skills folder.</p>
           <h2>Isometric icons</h2>
           <p>The separate <Link href="/skill/isometric/">Kubai Icons Isometric skill</Link> draws <Link href="/icons/isometric/">isometric icons</Link>: one object in five styles, in any color, with a light hover motion.</p>
           <h2>Use</h2>

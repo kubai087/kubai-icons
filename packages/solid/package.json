@@ -1,6 +1,6 @@
 {
   "name": "kubai-icons-solid",
-  "version": "0.42.0",
+  "version": "0.43.0",
   "description": "Kubai Icons as Solid components: tree-shakable, SSR-friendly, animated on hover.",
   "license": "MIT",
   "type": "module",
@@ -43,7 +43,7 @@
   },
   "files": ["dist", "LICENSE", "THIRD-PARTY-NOTICES.txt", "README.md"],
   "peerDependencies": { "solid-js": "^1.9" },
-  "dependencies": { "kubai-icons": "0.42.0" },
+  "dependencies": { "kubai-icons": "0.43.0" },
   "keywords": ["icons", "solid", "solidjs", "svg", "animated-icons", "kubai"],
   "homepage": "https://icons.kubai.design/",
   "repository": { "type": "git", "url": "git+https://github.com/kubai087/kubai-icons.git", "directory": "packages/solid" },

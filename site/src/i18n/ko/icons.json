@@ -7212,5 +7212,29 @@
 ],
 "utensils-crossed": [
 "식당"
-]
+],
+ "file-doc": ["DOC 문서", "DOCX", "Word", "WPS"],
+ "file-xls": ["XLS 문서", "XLSX", "Excel", "스프레드시트"],
+ "file-ppt": ["PPT 문서", "PPTX", "PowerPoint", "프레젠테이션"],
+ "file-md": ["MD 문서", "Markdown", "README"],
+ "file-txt": ["TXT 문서", "TXT", "일반 텍스트"],
+ "file-ofd": ["OFD 문서", "OFD", "문서"],
+ "text-split-2": ["두 줄로 나누기", "줄 나누기", "문장 분할", "자막"],
+ "text-split-3": ["세 줄로 나누기", "줄 나누기", "문장 분할", "자막"],
+ "text-split-4": ["네 줄로 나누기", "줄 나누기", "문장 분할", "자막"],
+ "language-ja": ["일본어", "日本語", "あ", "언어"],
+ "language-zh-hans": ["중국어(간체)", "中文", "中", "언어"],
+ "language-zh-hant": ["중국어(번체)", "中文", "繁", "언어"],
+ "language-en": ["영어", "English", "En", "언어"],
+ "language-ko": ["한국어", "가", "언어"],
+ "language-es": ["스페인어", "Español", "Es", "언어"],
+ "language-fr": ["프랑스어", "Français", "Fr", "언어"],
+ "language-de": ["독일어", "Deutsch", "De", "언어"],
+ "language-it": ["이탈리아어", "Italiano", "It", "언어"],
+ "language-pt": ["포르투갈어", "Português", "Pt", "언어"],
+ "language-ru": ["러시아어", "Русский", "Я", "언어"],
+ "language-tr": ["튀르키예어", "Türkçe", "Tr", "언어"],
+ "language-vi": ["베트남어", "Tiếng Việt", "Vi", "언어"],
+ "language-th": ["태국어", "ไทย", "ก", "언어"],
+ "language-ar": ["아랍어", "العربية", "ع", "언어"]
 }

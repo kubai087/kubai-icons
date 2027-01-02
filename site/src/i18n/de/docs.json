@@ -1454,7 +1454,7 @@
  "The skill is a separate folder, <0>styles/isometric</0>, and works without the Kubai Icons skill. It needs Node 18 or later, and Chrome, Chromium or Edge for its self-check. Paste the following into your agent:": "Der Skill ist ein eigener Ordner, <0>styles/isometric</0>, und funktioniert ohne den Kubai-Icons-Skill. Er benötigt Node 18 oder neuer und für die Selbstprüfung Chrome, Chromium oder Edge. Fügen Sie Folgendes in Ihren Agenten ein:",
  "The skill picks an everyday object for each feature, draws it once in isometric view, and renders that drawing in five styles. Every style can take your own color, and each icon has a light hover motion.": "Der Skill wählt für jede Funktion einen Alltagsgegenstand, zeichnet ihn einmal in 2.5D und gibt diese Zeichnung in fünf Stilen aus. Jeder Stil kann Ihre eigene Farbe annehmen, und jedes Icon hat eine leichte Hover-Bewegung.",
  "To try the motion yourself, build a preview page and open <0>hover.html</0> from the folder you chose:": "Um die Bewegung selbst auszuprobieren, erstellen Sie eine Vorschauseite und öffnen Sie <0>hover.html</0> im gewählten Ordner:",
- "1,770 line, 934 two-tone, 1,096 layered (3,352 with badged and slashed versions) and 500 isometric": "1.770 als Linie, 934 zweifarbig, 1.096 geschichtet (3.352 inklusive Varianten mit Badge und Schrägstrich) und 500 in 2.5D",
+ "1,770 line, 934 two-tone, 1,121 layered (3,376 with badged and slashed versions) and 500 isometric": "1.770 als Linie, 934 zweifarbig, 1.121 geschichtet (3.376 inklusive Varianten mit Badge und Schrägstrich) und 500 in 2.5D",
  "16 grid, with a fixed line weight": "16er-Raster mit fester Linienstärke",
  "<0>Brand logos.</0> Keep the Bootstrap Icons logos for those, or use each brand's own SVG.": "<0>Markenlogos.</0> Behalten Sie dafür die Logos von Bootstrap Icons bei oder nutzen Sie das eigene SVG der jeweiligen Marke.",
  "<0>Objects outside the line set.</0> Search the <1>line icons</1>; if the object is missing, use the layered or two-tone icon of the same name, or draw it with the <2>kubai-line skill</2>.": "<0>Motive außerhalb des Linien-Sets.</0> Durchsuchen Sie die <1>Linien-Icons</1>; fehlt das gewünschte Objekt, verwenden Sie das gleichnamige geschichtete oder zweifarbige Icon oder zeichnen Sie es mit dem <2>kubai-line-Skill</2>.",
@@ -1588,5 +1588,7 @@
  "Saturation, inner lines": "Sättigung, Innere Linien",
  "<0>saturation</0>: how strong the colors are, in percent, from 0 to 150. Default: 100.": "<0>saturation</0>: wie kräftig die Farben sind, in Prozent, von 0 bis 150. Standard: 100.",
  "<0>--saturation</0>: how strong the colors are, from 0 to 1.5. Default: 1.": "<0>--saturation</0>: wie kräftig die Farben sind, von 0 bis 1,5. Standard: 1.",
- "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "<0>Im Projekt nutzen</0> neben diesen Einstellungen liefert passenden Code: ein Bild für eine Webseite und einen Prompt, mit dem der Skill die Icons exportiert."
+ "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "<0>Im Projekt nutzen</0> neben diesen Einstellungen liefert passenden Code: ein Bild für eine Webseite und einen Prompt, mit dem der Skill die Icons exportiert.",
+ "Native Rust apps built with Freya": "Native Rust-Apps mit Freya",
+ "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>": "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>"
 }

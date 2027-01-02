@@ -7,7 +7,7 @@
 
 English · [简体中文](README.zh-CN.md)
 
-The icons of [Kubai Icons](https://icons.kubai.design/) in all three styles, 3,352 layered, 1,770 line and 934 two-tone, for [MyGo](https://github.com/egoist/mygo) native UI, moving on hover as they do on the web: a folder opens, an envelope unseals, a calendar turns to the next day. MyGo draws them itself, with no web view.
+The icons of [Kubai Icons](https://icons.kubai.design/) in all three styles, 3,376 layered, 1,770 line and 934 two-tone, for [MyGo](https://github.com/egoist/mygo) native UI, moving on hover as they do on the web: a folder opens, an envelope unseals, a calendar turns to the next day. MyGo draws them itself, with no web view.
 
 ![Icons playing their hover motion, drawn by MyGo](assets/motion.gif)
 

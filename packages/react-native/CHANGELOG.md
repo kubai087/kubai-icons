@@ -1,5 +1,26 @@
 # kubai-icons-react-native
 
+## 0.43.0
+
+### Minor Changes
+
+- Add 6 layered file icons that name their format, to go with `file-pdf`: `file-doc`, `file-xls`, `file-ppt`, `file-md`, `file-txt` and `file-ofd`. The tag on `file-pdf` is now near-white, like theirs. ([#465](https://github.com/kubai087/kubai-icons/pull/465))
+- Add 15 layered language badges, each a speech bubble with a letter or character of the language's own script: `language-ar`, `language-de`, `language-en`, `language-es`, `language-fr`, `language-it`, `language-ja`, `language-ko`, `language-pt`, `language-ru`, `language-th`, `language-tr`, `language-vi`, `language-zh-hans` and `language-zh-hant`. ([#465](https://github.com/kubai087/kubai-icons/pull/465))
+- Add `text-split-2`, `text-split-3` and `text-split-4`, which show text split into two, three or four lines, for a button that steps through ways of splitting text. ([#465](https://github.com/kubai087/kubai-icons/pull/465))
+
+### Patch Changes
+
+- Updated dependencies:
+  - kubai-icons@0.43.0
+
+## 0.42.1
+
+### Patch Changes
+
+- Give 40 line icons and 39 two-tone icons fuller bodies. Stroke and gaps stay the same and the outer size hardly changes; handles, cases, cups and barrels that were drawn as thin rods or flat bars now fill their frame. Among them are `hammer`, `wrench`, `paintbrush`, `key`, `briefcase`, `video`, `printer`, `trophy` and `hourglass`. `flame` is redrawn wider, with a tall and a short tongue, in both styles. ([#455](https://github.com/kubai087/kubai-icons/pull/455))
+- Updated dependencies:
+  - kubai-icons@0.42.1
+
 ## 0.42.0
 
 ### Minor Changes

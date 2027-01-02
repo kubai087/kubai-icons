@@ -1454,7 +1454,7 @@
  "The skill is a separate folder, <0>styles/isometric</0>, and works without the Kubai Icons skill. It needs Node 18 or later, and Chrome, Chromium or Edge for its self-check. Paste the following into your agent:": "यह Skill एक अलग फ़ोल्डर है, <0>styles/isometric</0>, और Kubai Icons Skill के बिना भी काम करती है। इसके लिए Node 18 या नया संस्करण चाहिए, और self-check के लिए Chrome, Chromium या Edge। इसे अपने Agent में पेस्ट करें:",
  "The skill picks an everyday object for each feature, draws it once in isometric view, and renders that drawing in five styles. Every style can take your own color, and each icon has a light hover motion.": "Skill हर फ़ीचर के लिए रोज़मर्रा की एक चीज़ चुनती है, उसे एक बार 2.5D में बनाती है और उसी ड्रॉइंग को पाँच स्टाइल में तैयार करती है। हर स्टाइल में आप अपना रंग लगा सकते हैं, और हर आइकन में हल्का होवर मोशन होता है।",
  "To try the motion yourself, build a preview page and open <0>hover.html</0> from the folder you chose:": "मोशन खुद देखने के लिए एक प्रीव्यू पेज बनाएँ और चुने हुए फ़ोल्डर से <0>hover.html</0> खोलें:",
- "1,770 line, 934 two-tone, 1,096 layered (3,352 with badged and slashed versions) and 500 isometric": "1,770 लाइन, 934 दो रंग, 1,096 परतदार (बैज और तिरछी रेखा वाले रूपों सहित कुल 3,352) और 2.5D में 500",
+ "1,770 line, 934 two-tone, 1,121 layered (3,376 with badged and slashed versions) and 500 isometric": "1,770 लाइन, 934 दो रंग, 1,121 परतदार (बैज और तिरछी रेखा वाले रूपों सहित कुल 3,376) और 2.5D में 500",
  "16 grid, with a fixed line weight": "16 ग्रिड, लाइन की मोटाई तय",
  "<0>Brand logos.</0> Keep the Bootstrap Icons logos for those, or use each brand's own SVG.": "<0>ब्रांड लोगो।</0> उनके लिए Bootstrap Icons के लोगो रखे रहें, या हर ब्रांड की अपनी SVG उपयोग करें।",
  "<0>Objects outside the line set.</0> Search the <1>line icons</1>; if the object is missing, use the layered or two-tone icon of the same name, or draw it with the <2>kubai-line skill</2>.": "<0>लाइन सेट से बाहर की वस्तुएँ।</0> <1>लाइन आइकन</1> में खोजें; अगर वह वस्तु न मिले, तो उसी नाम का परतदार या दो रंग वाला आइकन उपयोग करें, या उसे <2>kubai-line Skill</2> से बनाएँ।",
@@ -1588,5 +1588,7 @@
  "Saturation, inner lines": "सैचुरेशन, अंदर की रेखाएँ",
  "<0>saturation</0>: how strong the colors are, in percent, from 0 to 150. Default: 100.": "<0>saturation</0>: रंगों का सैचुरेशन, प्रतिशत में, 0 से 150 तक। डिफ़ॉल्ट: 100.",
  "<0>--saturation</0>: how strong the colors are, from 0 to 1.5. Default: 1.": "<0>--saturation</0>: रंगों का सैचुरेशन, 0 से 1.5 तक। डिफ़ॉल्ट: 1.",
- "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "इन सेटिंग के पास <0>प्रोजेक्ट में लगाएँ</0> इन्हीं के अनुसार कोड देता है: वेब पेज में लगाने के लिए इमेज, और Skill से आइकन एक्सपोर्ट कराने का प्रॉम्प्ट।"
+ "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "इन सेटिंग के पास <0>प्रोजेक्ट में लगाएँ</0> इन्हीं के अनुसार कोड देता है: वेब पेज में लगाने के लिए इमेज, और Skill से आइकन एक्सपोर्ट कराने का प्रॉम्प्ट।",
+ "Native Rust apps built with Freya": "Freya से बने नेटिव Rust ऐप",
+ "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>": "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>"
 }

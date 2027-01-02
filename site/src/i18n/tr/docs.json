@@ -1454,7 +1454,7 @@
  "The skill is a separate folder, <0>styles/isometric</0>, and works without the Kubai Icons skill. It needs Node 18 or later, and Chrome, Chromium or Edge for its self-check. Paste the following into your agent:": "Skill ayrı bir klasördür, <0>styles/isometric</0>, ve Kubai Icons Skill olmadan da çalışır. Node 18 veya üstü, kendi kendini denetlemesi için de Chrome, Chromium veya Edge gerekir. Aşağıdakini Agent'ınıza yapıştırın:",
  "The skill picks an everyday object for each feature, draws it once in isometric view, and renders that drawing in five styles. Every style can take your own color, and each icon has a light hover motion.": "Skill, her özellik için gündelik bir nesne seçer, onu 2.5D olarak bir kez çizer ve bu çizimi beş stilde üretir. Her stil kendi renginizi alabilir ve her simgenin hafif bir üzerine gelme hareketi vardır.",
  "To try the motion yourself, build a preview page and open <0>hover.html</0> from the folder you chose:": "Hareketi kendiniz denemek için bir önizleme sayfası oluşturun ve seçtiğiniz klasördeki <0>hover.html</0> dosyasını açın:",
- "1,770 line, 934 two-tone, 1,096 layered (3,352 with badged and slashed versions) and 500 isometric": "1.770 çizgi, 934 çift renk, 1.096 katmanlı (rozetli ve çizgili sürümlerle 3.352) ve 2.5D olarak 500",
+ "1,770 line, 934 two-tone, 1,121 layered (3,376 with badged and slashed versions) and 500 isometric": "1.770 çizgi, 934 çift renk, 1.121 katmanlı (rozetli ve çizgili sürümlerle 3.376) ve 2.5D olarak 500",
  "16 grid, with a fixed line weight": "16’lık ızgara, sabit çizgi kalınlığı",
  "<0>Brand logos.</0> Keep the Bootstrap Icons logos for those, or use each brand's own SVG.": "<0>Marka logoları.</0> Bunlar için Bootstrap Icons logolarını koruyun ya da her markanın kendi SVG'sini kullanın.",
  "<0>Objects outside the line set.</0> Search the <1>line icons</1>; if the object is missing, use the layered or two-tone icon of the same name, or draw it with the <2>kubai-line skill</2>.": "<0>Çizgi setinin dışındaki nesneler.</0> <1>Çizgi simgelerde</1> arama yapın; nesne eksikse aynı adı taşıyan katmanlı veya çift renkli simgeyi kullanın ya da <2>kubai-line Skill</2> ile çizin.",
@@ -1588,5 +1588,7 @@
  "Saturation, inner lines": "Doygunluk, i̇ç çizgiler",
  "<0>saturation</0>: how strong the colors are, in percent, from 0 to 150. Default: 100.": "<0>saturation</0>: renklerin doygunluğu, yüzde olarak, 0 ile 150 arasında. Varsayılan: 100.",
  "<0>--saturation</0>: how strong the colors are, from 0 to 1.5. Default: 1.": "<0>--saturation</0>: renklerin doygunluğu, 0 ile 1,5 arasında. Varsayılan: 1.",
- "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "Bu ayarların yanındaki <0>Projede kullan</0>, ayarlara uyan kodu verir: web sayfasına konacak bir görsel ve Skill’e simgeleri dışa aktartan bir prompt."
+ "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "Bu ayarların yanındaki <0>Projede kullan</0>, ayarlara uyan kodu verir: web sayfasına konacak bir görsel ve Skill’e simgeleri dışa aktartan bir prompt.",
+ "Native Rust apps built with Freya": "Freya ile geliştirilen yerel Rust uygulamaları",
+ "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>": "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>"
 }

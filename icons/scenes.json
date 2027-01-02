@@ -171,5 +171,9 @@
   "gender": {"en": ["choose gender", "male or female"], "zh": ["选择性别", "男或女"], "icons": ["mars", "venus", "user"]},
   "currency": {"en": ["exchange money", "change currency", "foreign currency"], "zh": ["兑换货币", "换汇", "外币"], "icons": ["currency-dollar", "currency-euro", "currency-yuan", "coins", "currency-pound", "arrow-left-right"]},
   "calculate": {"en": ["calculate", "do the maths", "formula"], "zh": ["计算", "算一算", "公式"], "icons": ["calculator", "divide", "equal", "percent", "sigma", "square-root"]},
-  "science-lab": {"en": ["run an experiment", "lab test", "chemistry"], "zh": ["做实验", "化验", "化学"], "icons": ["flask", "test-tube", "microscope", "beaker", "atom", "dna", "flask-round"]}
+  "science-lab": {"en": ["run an experiment", "lab test", "chemistry"], "zh": ["做实验", "化验", "化学"], "icons": ["flask", "test-tube", "microscope", "beaker", "atom", "dna", "flask-round"]},
+  "choose-language": {"en": ["choose a language", "interface language"], "zh": ["选择语言", "界面语言"], "icons": ["languages", "language-en", "language-zh-hans", "language-zh-hant", "language-ja", "language-ko", "language-es", "language-fr", "language-de"]},
+  "subtitle-language": {"en": ["subtitle language", "audio language"], "zh": ["字幕语言", "配音语言"], "icons": ["subtitles", "language-it", "language-pt", "language-ru", "language-tr", "language-vi", "language-th", "language-ar"]},
+  "split-subtitles": {"en": ["split subtitles", "break text into lines"], "zh": ["字幕断行", "把文字拆成几行"], "icons": ["text-split", "text-split-2", "text-split-3", "text-split-4", "wrap-text"]},
+  "file-format": {"en": ["file format", "file type", "office files"], "zh": ["文件格式", "文件类型", "办公文件"], "icons": ["file-doc", "file-xls", "file-ppt", "file-pdf", "file-txt", "file-md", "file-ofd"]}
 }

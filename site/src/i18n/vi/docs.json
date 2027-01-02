@@ -1454,7 +1454,7 @@
  "The skill is a separate folder, <0>styles/isometric</0>, and works without the Kubai Icons skill. It needs Node 18 or later, and Chrome, Chromium or Edge for its self-check. Paste the following into your agent:": "Skill là một thư mục riêng, <0>styles/isometric</0>, và hoạt động mà không cần Skill Kubai Icons. Skill cần Node 18 trở lên, và cần Chrome, Chromium hoặc Edge để tự kiểm tra. Dán nội dung sau vào Agent của bạn:",
  "The skill picks an everyday object for each feature, draws it once in isometric view, and renders that drawing in five styles. Every style can take your own color, and each icon has a light hover motion.": "Skill chọn một vật thể quen thuộc cho mỗi tính năng, vẽ một lần ở dạng 2.5D rồi xuất bản vẽ đó theo năm phong cách. Phong cách nào cũng dùng được màu của bạn, và mỗi biểu tượng có chuyển động nhẹ khi rê chuột.",
  "To try the motion yourself, build a preview page and open <0>hover.html</0> from the folder you chose:": "Để tự xem chuyển động, hãy tạo trang xem trước rồi mở <0>hover.html</0> trong thư mục bạn chọn:",
- "1,770 line, 934 two-tone, 1,096 layered (3,352 with badged and slashed versions) and 500 isometric": "1.770 biểu tượng nét, 934 hai màu, 1.096 nhiều lớp (3.352 nếu tính cả bản có huy hiệu và gạch chéo) và 500 biểu tượng 2.5D",
+ "1,770 line, 934 two-tone, 1,121 layered (3,376 with badged and slashed versions) and 500 isometric": "1.770 biểu tượng nét, 934 hai màu, 1.121 nhiều lớp (3.376 nếu tính cả bản có huy hiệu và gạch chéo) và 500 biểu tượng 2.5D",
  "16 grid, with a fixed line weight": "Lưới 16, độ dày nét cố định",
  "<0>Brand logos.</0> Keep the Bootstrap Icons logos for those, or use each brand's own SVG.": "<0>Logo thương hiệu.</0> Hãy giữ lại các logo của Bootstrap Icons cho nhu cầu đó, hoặc dùng SVG riêng của từng thương hiệu.",
  "<0>Objects outside the line set.</0> Search the <1>line icons</1>; if the object is missing, use the layered or two-tone icon of the same name, or draw it with the <2>kubai-line skill</2>.": "<0>Đồ vật nằm ngoài bộ nét.</0> Hãy tìm trong bộ <1>biểu tượng nét</1>; nếu chưa có đồ vật cần tìm, hãy dùng biểu tượng nhiều lớp hoặc hai màu cùng tên, hoặc vẽ bằng <2>Skill kubai-line</2>.",
@@ -1588,5 +1588,7 @@
  "Saturation, inner lines": "Độ bão hòa, nét bên trong",
  "<0>saturation</0>: how strong the colors are, in percent, from 0 to 150. Default: 100.": "<0>saturation</0>: độ bão hòa của màu, tính theo phần trăm, từ 0 đến 150. Mặc định: 100.",
  "<0>--saturation</0>: how strong the colors are, from 0 to 1.5. Default: 1.": "<0>--saturation</0>: độ bão hòa của màu, từ 0 đến 1,5. Mặc định: 1.",
- "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "<0>Dùng trong dự án</0> bên cạnh các thiết lập này cung cấp mã theo đúng thiết lập: một hình ảnh để đặt vào trang web và một prompt để Skill xuất biểu tượng."
+ "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "<0>Dùng trong dự án</0> bên cạnh các thiết lập này cung cấp mã theo đúng thiết lập: một hình ảnh để đặt vào trang web và một prompt để Skill xuất biểu tượng.",
+ "Native Rust apps built with Freya": "Ứng dụng Rust gốc xây dựng bằng Freya",
+ "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>": "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>"
 }

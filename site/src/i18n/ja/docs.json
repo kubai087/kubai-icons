@@ -1454,7 +1454,7 @@
  "The skill is a separate folder, <0>styles/isometric</0>, and works without the Kubai Icons skill. It needs Node 18 or later, and Chrome, Chromium or Edge for its self-check. Paste the following into your agent:": "この Skill は <0>styles/isometric</0> という独立したフォルダーで、Kubai Icons Skill がなくても動作します。Node 18 以降が必要で、セルフチェックには Chrome、Chromium、Edge のいずれかも必要です。次の内容を Agent に貼り付けてください。",
  "The skill picks an everyday object for each feature, draws it once in isometric view, and renders that drawing in five styles. Every style can take your own color, and each icon has a light hover motion.": "Skill は機能ごとに身近な物を 1 つ選び、2.5D で一度だけ描いて、その絵を 5 つのスタイルで出力します。どのスタイルも好きな色に変えられ、各アイコンには控えめなホバーモーションが付きます。",
  "To try the motion yourself, build a preview page and open <0>hover.html</0> from the folder you chose:": "モーションを自分で確かめるには、プレビューページを作成し、指定したフォルダーの <0>hover.html</0> を開きます。",
- "1,770 line, 934 two-tone, 1,096 layered (3,352 with badged and slashed versions) and 500 isometric": "線 1,770 個、2 色 934 個、レイヤー 1,096 個 (バッジ付き・斜線付きを含めて 3,352 個)、2.5D 500 個",
+ "1,770 line, 934 two-tone, 1,121 layered (3,376 with badged and slashed versions) and 500 isometric": "線 1,770 個、2 色 934 個、レイヤー 1,121 個 (バッジ付き・斜線付きを含めて 3,376 個)、2.5D 500 個",
  "16 grid, with a fixed line weight": "16 グリッド、線の太さは固定",
  "<0>Brand logos.</0> Keep the Bootstrap Icons logos for those, or use each brand's own SVG.": "<0>ブランドロゴ。</0>ブランドロゴには引き続き Bootstrap Icons のロゴを使うか、各ブランドの公式 SVG を使ってください。",
  "<0>Objects outside the line set.</0> Search the <1>line icons</1>; if the object is missing, use the layered or two-tone icon of the same name, or draw it with the <2>kubai-line skill</2>.": "<0>線セットに未収録のモチーフ。</0><1>線アイコン</1>を検索し、見つからない場合は同名のレイヤーアイコンまたは 2 色アイコンを使うか、<2>kubai-line Skill</2> で描いてください。",
@@ -1588,5 +1588,7 @@
  "Saturation, inner lines": "彩度、内側の線",
  "<0>saturation</0>: how strong the colors are, in percent, from 0 to 150. Default: 100.": "<0>saturation</0>: 色の鮮やかさ。0〜150 のパーセント値で指定します。デフォルト：100。",
  "<0>--saturation</0>: how strong the colors are, from 0 to 1.5. Default: 1.": "<0>--saturation</0>: 色の鮮やかさ。0〜1.5 の値で指定します。デフォルト：1。",
- "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "設定の横にある<0>プロジェクトで使う</0>では、現在の設定を反映したコードを取得できます。Web ページに置く画像と、Skill にアイコンを書き出させるプロンプトの 2 種類です。"
+ "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "設定の横にある<0>プロジェクトで使う</0>では、現在の設定を反映したコードを取得できます。Web ページに置く画像と、Skill にアイコンを書き出させるプロンプトの 2 種類です。",
+ "Native Rust apps built with Freya": "Freya で作る Rust のネイティブアプリ",
+ "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>": "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>"
 }
