@@ -14,12 +14,13 @@ node tools/check.mjs --only my-icon --with folder,mail,download   # contact shee
 npm run validate                                                  # names, metadata, markup
 npm run build                                                     # all packages
 npm test
+npm run audit                                                     # scores every icon, in check-out/audit
 npm run site:dev                                                  # the website
 ```
 
 Rules for library pull requests:
 
-1. **Follow `PROMPT.md` and `docs/authoring.md`.** Every item of the checklist in section 10 of `PROMPT.md` must pass; the format, naming and badge rules are in the authoring guide.
+1. **Follow `PROMPT.md` and `docs/authoring.md`.** Every item of the checklist in section 10 of `PROMPT.md` must pass; the format, naming and badge rules are in the authoring guide. [docs/review.md](docs/review.md) explains how icons are reviewed.
 2. **One object per file, named for what is drawn.** Search the website first; an object the set already has won't be merged twice. Badged and slashed versions come from `variants` and `off`, not from new files.
 3. **Badges only where a product needs them.** A folder takes most badges; an arrow takes none.
 4. **Your own work.** No brand logos or trademarks, and nothing traced or copied from other icon sets.
@@ -133,7 +134,7 @@ Rules for skill pull requests:
 1. **Discuss first** for anything larger than a fix: a new rule, a changed rule, or an engine change.
 2. **Keep every rule a hard requirement.** Write what to do and where it applies, not history or reasoning. `PROMPT.md` and `SKILL.md` stay in Simplified Chinese; please don't submit translations of them.
 3. **Check the whole set.** A rule or engine change must not change existing icons unless that is the point. Run `node scripts/check.mjs` without `--only` and attach before and after screenshots of anything that moved.
-4. **Keep the docs in step.** If an option or a step changes, update `SKILL.md`, both READMEs and this file in the same pull request.
+4. **Keep the docs in step.** If an option or a step changes, update `SKILL.md`, [docs/skill.md](docs/skill.md), the README and this file in the same pull request.
 
 ### Adding an example to the gallery
 
@@ -173,7 +174,7 @@ CI runs both, builds every package and the website, and renders contact sheets. 
 ## Conventions
 
 - **Comments** explain the code to its reader. Keep discussion and history in the pull request.
-- **README media.** When an icon shown in the README animations changes, rerun `node scripts/media.mjs` and commit the new files in `assets/`.
+- **README media.** When an icon shown in the README animations changes, rerun `node scripts/media.mjs` and commit the new files in `assets/`. The still images, the sponsor cards and the animation of the isometric icons come from `node tools/readme-images.mjs`, which needs `ffmpeg` and `webpmux` for the animation.
 - **Commits.** One change per commit, with a short imperative subject, for example "Keep the compass needle level at rest".
 
 ## Releasing
