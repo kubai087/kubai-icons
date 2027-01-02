@@ -174,7 +174,7 @@
   "Loading…": "載入中…",
   "Lock": "鎖頭",
   "Lody becomes a sponsor": "Lody 成為贊助方",
-  "Logo and intro on the home page, in {count} languages": "在首頁展示你的 Logo 和介紹，涵蓋 {count} 種語言",
+  "Logo and intro on the home page, and in turn on docs and icon pages, in {count} languages": "在首頁展示你的 Logo 和介紹，並在文件頁和圖示詳情頁輪換展示，涵蓋 {count} 種語言",
   "Looks like": "畫面",
   "Lucide": "Lucide",
   "Marks": "標記",
@@ -480,5 +480,12 @@
   "orange": "橙色",
   "celebrate": "慶祝",
   "Isometric icons are here": "新增 2.5D 圖示",
-  "Five styles in any color, animated on hover. Made for feature sections and slides.": "五種風格，可以任意換色，懸停時有動態，適合功能介紹和簡報。"
+  "Five styles in any color, animated on hover. Made for feature sections and slides.": "五種風格，可以任意換色，懸停時有動態，適合功能介紹和簡報。",
+  "Billing period": "付費週期",
+  "Monthly": "月付",
+  "Yearly": "年付",
+  "Two months free": "減免 2 個月費用",
+  "{price} / year": "{price} / 年",
+  "{percent}% off": "{percent}% off",
+  "Sponsor": "贊助"
 }

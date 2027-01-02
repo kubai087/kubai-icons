@@ -17,10 +17,11 @@ export default function Page() {
       <h2>Home page sponsor</h2>
       <ul className="space-y-2">
         <li>Your logo, name and a short introduction on the home page, with a link to your site.</li>
+        <li>A place on the docs pages and the icon pages too, where the sponsors take turns, one on each page.</li>
         <li>The card appears in every language of the site, with the introduction translated.</li>
         <li>Your logo in the README of the GitHub repository.</li>
         <li>A post on X that introduces your product.</li>
-        <li>There are three places. Each is billed monthly and stays for as long as the subscription runs.</li>
+        <li>There are three places. Each is billed monthly or yearly and stays for as long as the subscription runs.</li>
       </ul>
       <SponsorPay kind="home" />
       <h2>Partner</h2>

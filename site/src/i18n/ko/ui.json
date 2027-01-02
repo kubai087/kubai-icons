@@ -174,7 +174,7 @@
   "Loading…": "불러오는 중…",
   "Lock": "자물쇠",
   "Lody becomes a sponsor": "Lody, 스폰서로 합류",
-  "Logo and intro on the home page, in {count} languages": "홈페이지에 로고와 소개 문구를 {count}개 언어로 게재",
+  "Logo and intro on the home page, and in turn on docs and icon pages, in {count} languages": "홈페이지에 로고와 소개 문구를 게재하고 문서와 아이콘 페이지에도 번갈아 표시, {count}개 언어 지원",
   "Looks like": "생김새",
   "Lucide": "Lucide",
   "Marks": "표시",
@@ -480,5 +480,12 @@
   "orange": "주황색",
   "celebrate": "축하",
   "Isometric icons are here": "2.5D 아이콘이 추가되었습니다",
-  "Five styles in any color, animated on hover. Made for feature sections and slides.": "다섯 가지 스타일을 원하는 색으로 쓸 수 있고, 마우스를 올리면 움직입니다. 기능 소개와 슬라이드에 잘 어울립니다."
+  "Five styles in any color, animated on hover. Made for feature sections and slides.": "다섯 가지 스타일을 원하는 색으로 쓸 수 있고, 마우스를 올리면 움직입니다. 기능 소개와 슬라이드에 잘 어울립니다.",
+  "Billing period": "결제 주기",
+  "Monthly": "월간",
+  "Yearly": "연간",
+  "Two months free": "2개월 무료",
+  "{price} / year": "연 {price}",
+  "{percent}% off": "{percent}% 할인",
+  "Sponsor": "스폰서"
 }

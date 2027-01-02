@@ -174,7 +174,7 @@
   "Loading…": "Загрузка…",
   "Lock": "Замок",
   "Lody becomes a sponsor": "Lody становится спонсором",
-  "Logo and intro on the home page, in {count} languages": "Логотип и описание на главной странице, на {count} языках",
+  "Logo and intro on the home page, and in turn on docs and icon pages, in {count} languages": "Логотип и описание на главной странице и по очереди на страницах документации и иконок, на {count} языках",
   "Looks like": "Как выглядит",
   "Lucide": "Lucide",
   "Marks": "Отметки",
@@ -480,5 +480,12 @@
   "orange": "оранжевое",
   "celebrate": "праздновать",
   "Isometric icons are here": "Появились 2.5D-иконки",
-  "Five styles in any color, animated on hover. Made for feature sections and slides.": "Пять стилей в любом цвете, с анимацией при наведении. Подходят для описания функций и презентаций."
+  "Five styles in any color, animated on hover. Made for feature sections and slides.": "Пять стилей в любом цвете, с анимацией при наведении. Подходят для описания функций и презентаций.",
+  "Billing period": "Период оплаты",
+  "Monthly": "Помесячно",
+  "Yearly": "За год",
+  "Two months free": "Два месяца бесплатно",
+  "{price} / year": "{price} в год",
+  "{percent}% off": "-{percent} %",
+  "Sponsor": "Спонсор"
 }

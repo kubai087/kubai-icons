@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { ExternalLinkIcon, PlusIcon, XBrandIcon } from "@/components/kit/ui-icons";
-import { cells, heading, quietLink } from "@/components/kit/styles";
+import { cardLink, cells, heading, quietLink } from "@/components/kit/styles";
 import { SponsorOffer } from "@/components/sponsor-offer";
 import { track } from "@/lib/analytics";
 import { asset, SPONSOR, SPONSOR_PLACES, SPONSOR_POST, SPONSORS, withSource, type Sponsor } from "@/lib/site";
@@ -11,8 +12,8 @@ import { cn } from "@/lib/utils";
 /** Languages where standard character/word wrapping reads cleaner than CSS `text-pretty` balancing. */
 const CJK_LOCALES = new Set(["zh", "zh-hant", "ja", "ko"]);
 
-/** Counts a click on a sponsor place: where it is on the home page, with a card's number from 1, and whose it is, or that it is open. */
-const trackOpen = (place: "hero" | `card_${number}`, sponsor: Sponsor | null) => track("sponsor_open", { place, sponsor: sponsor?.name ?? "open" });
+/** Counts a click on a sponsor place: where it is, with a home-page card's number from 1, and whose it is, or that it is open. */
+const trackOpen = (place: "hero" | `card_${number}` | "docs" | "icon_page", sponsor: Sponsor | null) => track("sponsor_open", { place, sponsor: sponsor?.name ?? "open" });
 
 /**
  * The first screen's paid place: who sponsors the project, with the sponsor's own line below in
@@ -128,5 +129,53 @@ export function SponsorCards({ className }: { className?: string }) {
         )}
       </div>
     </section>
+  );
+}
+
+/** Whose turn it is on the page being viewed. The places on one page share it, and the next page moves on to the next sponsor. */
+let turn: { path: string; index: number } | null = null;
+function turnOn(path: string) {
+  if (turn?.path !== path) turn = { path, index: turn ? (turn.index + 1) % SPONSORS.length : Math.floor(Math.random() * SPONSORS.length) };
+  return turn.index;
+}
+
+/**
+ * One of the home page's sponsors, taking turns from page to page; nothing while there are none.
+ * `card` is a narrow card for a side column, `row` a slim one as wide as what holds it.
+ */
+export function SponsorSpot({ place, look, className }: { place: "docs" | "icon_page"; look: "card" | "row"; className?: string }) {
+  const tr = useTr();
+  const path = usePathname();
+  const locale = useLocale();
+  // The pages are built ahead of time, so the turn is only known in the browser. Until then the card holds its space unseen.
+  const [index, setIndex] = useState<number | null>(SPONSORS.length > 1 ? null : 0);
+  useEffect(() => { if (SPONSORS.length > 1) setIndex(turnOn(path)); }, [path]);
+  const sponsor = SPONSORS[index ?? 0];
+  if (!sponsor) return null;
+  const row = look === "row";
+  const wrap = !CJK_LOCALES.has(locale) && "text-pretty";
+  const label = <span className={cn("text-caption text-muted-foreground", row && "shrink-0 self-start sm:self-center")}>{tr("Sponsor", "赞助")}</span>;
+  return (
+    <a
+      href={withSource(sponsor.site)}
+      target="_blank"
+      rel="sponsored noopener"
+      onClick={() => trackOpen(place, sponsor)}
+      className={cn(cardLink, "flex", row ? "items-center gap-3.5 px-card py-3" : "flex-col gap-2.5 p-3.5", index === null && "invisible", className)}
+    >
+      {!row && label}
+      <img src={asset(sponsor.icon)} alt="" width={36} height={36} className="size-9 shrink-0 rounded-lg" />
+      <span className={cn("min-w-0 space-y-0.5", row && "flex-1")}>
+        <span className="block text-control font-semibold text-foreground">
+          {sponsor.name}
+          {/* Left out on a phone, where it would take a line of its own. */}
+          {row && sponsor.tagline && <span className="max-sm:hidden">{`\u00a0- ${tr(sponsor.tagline.en, sponsor.tagline.zh)}`}</span>}
+        </span>
+        <span className={cn("block text-caption text-muted-foreground", wrap)}>
+          {row || !sponsor.tagline ? tr(sponsor.line.en, sponsor.line.zh) : tr(sponsor.tagline.en, sponsor.tagline.zh)}
+        </span>
+      </span>
+      {row && label}
+    </a>
   );
 }

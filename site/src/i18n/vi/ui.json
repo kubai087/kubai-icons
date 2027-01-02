@@ -174,7 +174,7 @@
   "Loading…": "Đang tải…",
   "Lock": "Khóa",
   "Lody becomes a sponsor": "Lody trở thành nhà tài trợ",
-  "Logo and intro on the home page, in {count} languages": "Logo và lời giới thiệu trên trang chủ, bằng {count} ngôn ngữ",
+  "Logo and intro on the home page, and in turn on docs and icon pages, in {count} languages": "Logo và lời giới thiệu trên trang chủ, và luân phiên trên các trang tài liệu và biểu tượng, bằng {count} ngôn ngữ",
   "Looks like": "Trông như",
   "Lucide": "Lucide",
   "Marks": "Đánh dấu",
@@ -480,5 +480,12 @@
   "orange": "màu cam",
   "celebrate": "lễ kỷ niệm",
   "Isometric icons are here": "Đã có biểu tượng 2.5D",
-  "Five styles in any color, animated on hover. Made for feature sections and slides.": "Năm phong cách, đổi được mọi màu, chuyển động khi di chuột. Phù hợp với phần giới thiệu tính năng và bản trình chiếu."
+  "Five styles in any color, animated on hover. Made for feature sections and slides.": "Năm phong cách, đổi được mọi màu, chuyển động khi di chuột. Phù hợp với phần giới thiệu tính năng và bản trình chiếu.",
+  "Billing period": "Kỳ thanh toán",
+  "Monthly": "Hằng tháng",
+  "Yearly": "Hằng năm",
+  "Two months free": "Miễn phí hai tháng",
+  "{price} / year": "{price} mỗi năm",
+  "{percent}% off": "-{percent}%",
+  "Sponsor": "Nhà tài trợ"
 }

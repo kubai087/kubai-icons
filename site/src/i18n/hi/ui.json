@@ -174,7 +174,7 @@
   "Loading…": "लोड हो रहा है…",
   "Lock": "ताला",
   "Lody becomes a sponsor": "Lody बना स्पॉन्सर",
-  "Logo and intro on the home page, in {count} languages": "होम पेज पर आपका लोगो और छोटा परिचय, {count} भाषाओं में",
+  "Logo and intro on the home page, and in turn on docs and icon pages, in {count} languages": "होम पेज पर, और बारी-बारी से डॉक्स व आइकन पेजों पर आपका लोगो और छोटा परिचय, {count} भाषाओं में",
   "Looks like": "कैसा दिखता है",
   "Lucide": "Lucide",
   "Marks": "चिह्न",
@@ -480,5 +480,12 @@
   "orange": "नारंगी",
   "celebrate": "उत्सव",
   "Isometric icons are here": "अब 2.5D आइकन भी",
-  "Five styles in any color, animated on hover. Made for feature sections and slides.": "पाँच स्टाइल, किसी भी रंग में, होवर करने पर एनिमेशन के साथ। फ़ीचर सेक्शन और स्लाइड के लिए उपयुक्त।"
+  "Five styles in any color, animated on hover. Made for feature sections and slides.": "पाँच स्टाइल, किसी भी रंग में, होवर करने पर एनिमेशन के साथ। फ़ीचर सेक्शन और स्लाइड के लिए उपयुक्त।",
+  "Billing period": "भुगतान अवधि",
+  "Monthly": "मासिक",
+  "Yearly": "सालाना",
+  "Two months free": "दो महीने मुफ़्त",
+  "{price} / year": "{price} प्रति वर्ष",
+  "{percent}% off": "{percent}% छूट",
+  "Sponsor": "प्रायोजक"
 }

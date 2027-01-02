@@ -3,7 +3,7 @@ import { useState } from "react";
 import { CopyIcon } from "@/components/kit/ui-icons";
 import { copyText } from "@/components/copy-button";
 import { Segmented } from "@/components/kit/segmented";
-import { sample } from "@/components/kit/styles";
+import { dialogPad, sample } from "@/components/kit/styles";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Drawer, DrawerBody, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger, drawerEnd } from "@/components/ui/drawer";
@@ -80,7 +80,7 @@ export function AgentGuide({ className }: { className?: string }) {
     <Dialog>
       <DialogTrigger render={button}>{name}</DialogTrigger>
       <DialogContent className="gap-0 p-0 sm:max-w-xl">
-        <ScrollArea className="max-h-[calc(100dvh-2rem)] rounded-[inherit]" viewClassName="grid gap-4 p-panel [--scrollbar-ends:12px]">
+        <ScrollArea className="max-h-[calc(100dvh-2rem)] rounded-[inherit]" viewClassName={cn("grid gap-4 [--scrollbar-ends:12px]", dialogPad)}>
           <DialogHeader>
             <DialogTitle>{name}</DialogTitle>
             <DialogDescription>{lead}</DialogDescription>

@@ -50,8 +50,10 @@ export const controlsBand = "relative z-30 max-lg:pt-2 max-lg:pb-5 max-sm:px-2.5
 export const controlsCard = `${card} p-3`;
 /** A card with a soft ground, which an `inset` panel lies in: an icon's details and the facts beside them. */
 export const ground = "overflow-hidden rounded-card border border-box-edge bg-surface";
-/** The panel, 0.5rem in from the ground's edge, with corners that follow it. */
-export const inset = "m-2 min-w-0 rounded-[calc(var(--radius-card)-0.5rem*var(--nest))] border border-box-edge bg-popover p-gutter";
+/** The panel, 0.5rem in from the ground's edge, with corners that follow it. In a phone's drawer its content starts as far in as that of the other drawers. */
+export const inset = "m-2 min-w-0 rounded-[calc(var(--radius-card)-0.5rem*var(--nest))] border border-box-edge bg-popover p-gutter in-data-[slot=drawer-content]:p-[calc(var(--panel)-0.5rem-1px)]";
+/** The padding of a dialog without that panel: its content starts as far in as the panel's, so the close button's cross ends level with it. */
+export const dialogPad = "p-[calc(var(--gutter)+0.5rem+1px)]";
 /** A card that is a link. */
 export const cardLink = `${card} transition-colors hover:bg-surface dark:hover:bg-popover`;
 /** One card split into equal cells by hairlines. Its cells are `cell`. */

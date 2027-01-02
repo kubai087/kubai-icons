@@ -174,7 +174,7 @@
   "Loading…": "جارٍ التحميل…",
   "Lock": "قفل",
   "Lody becomes a sponsor": "Lody تنضم إلى الرعاة",
-  "Logo and intro on the home page, in {count} languages": "شعارك ونبذة قصيرة عنك في الصفحة الرئيسية، بعدد {count} من اللغات",
+  "Logo and intro on the home page, and in turn on docs and icon pages, in {count} languages": "شعارك ونبذة قصيرة عنك في الصفحة الرئيسية، وبالتناوب في صفحات التوثيق والأيقونات، بعدد {count} من اللغات",
   "Looks like": "يبدو مثل",
   "Lucide": "Lucide",
   "Marks": "علامات",
@@ -480,5 +480,12 @@
   "orange": "برتقالية",
   "celebrate": "احتفال",
   "Isometric icons are here": "أيقونات 2.5D متوفرة الآن",
-  "Five styles in any color, animated on hover. Made for feature sections and slides.": "خمسة أنماط بأي لون تريده، تتحرك عند تمرير المؤشر. مناسبة لأقسام الميزات والعروض التقديمية."
+  "Five styles in any color, animated on hover. Made for feature sections and slides.": "خمسة أنماط بأي لون تريده، تتحرك عند تمرير المؤشر. مناسبة لأقسام الميزات والعروض التقديمية.",
+  "Billing period": "فترة الفوترة",
+  "Monthly": "شهري",
+  "Yearly": "سنوي",
+  "Two months free": "شهران مجانًا",
+  "{price} / year": "{price} سنويًا",
+  "{percent}% off": "خصم {percent}%",
+  "Sponsor": "راعٍ"
 }
