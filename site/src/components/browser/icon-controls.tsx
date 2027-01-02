@@ -12,19 +12,24 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { useFeatureSeen } from "@/lib/seen-new";
 import { useLocalize, useTr } from "@/lib/use-locale";
 
+/** A kind of icons as a small picture: a square, or the same square turned into a cube. The cube turns when its link is hovered. */
+const KindMark = ({ cube }: { cube?: boolean }) => (
+  <span aria-hidden className={cube ? "kind-cube" : "kind-square"}>{cube && <><i /><i /><i /><i /></>}</span>
+);
+
 /** The line under the search field, as wide as the field: which kind of icons the page shows, and at its end their colors (`children`).
- *  On phones each takes a full row. What is searched for goes along to the other kind. */
-export function IconKinds({ value, query = "", children }: { value: "flat" | "isometric"; query?: string; children: ReactNode }) {
-  const tr = useTr(), loc = useLocalize(), seen = useFeatureSeen("isometric"), asked = query.trim() ? `?${new URLSearchParams({ q: query.trim() })}` : "";
+ *  On phones each takes a full row. What is searched for, and the color named with it, goes along to the other kind. */
+export function IconKinds({ value, query = "", color, children }: { value: "flat" | "isometric"; query?: string; color?: string; children: ReactNode }) {
+  const tr = useTr(), loc = useLocalize(), seen = useFeatureSeen("isometric"), params = new URLSearchParams({ ...(query.trim() && { q: query.trim() }), ...(color && { color }) }), asked = params.size ? `?${params}` : "";
   return (
-    <div data-colors className="mx-auto flex max-w-xl items-center justify-between gap-x-4 gap-y-2 pb-2 max-sm:flex-col max-sm:items-stretch lg:pb-7">
+    <div data-colors className="mx-auto flex max-w-xl items-center justify-between gap-x-4 gap-y-2 pb-2 max-sm:flex-col max-sm:items-stretch sm:pb-5 lg:pb-7">
       <SegmentedLinks
         fill
         value={value}
         label={tr("Kind of icons", "图标类型")}
         options={[
-          { value: "flat", label: tr("Flat", "平面"), href: loc("/icons/") + asked },
-          { value: "isometric", label: <>{tr("Isometric", "2.5D")}{!seen && value === "flat" && <NewDot className="absolute top-1 end-1" />}</>, href: loc("/icons/isometric/") + asked },
+          { value: "flat", label: <><KindMark />{tr("Flat", "平面")}</>, href: loc("/icons/") + asked },
+          { value: "isometric", label: <><KindMark cube />{tr("Isometric", "2.5D")}{!seen && value === "flat" && <NewDot className="absolute top-1 end-1" />}</>, href: loc("/icons/isometric/") + asked },
         ]}
       />
       {children}
@@ -58,6 +63,10 @@ export function StuckColor({ tone, label, children }: { tone: Pick<Swatch, "valu
   );
 }
 
+/** Put into `show`, starts a second line where the controls don't fit on one: what is of class `nextLine` stands there, below the rest and `look`. */
+export const ControlsBreak = () => <span aria-hidden data-break className="order-2 hidden basis-full split:block" />;
+export const nextLine = "split:order-3";
+
 /** The controls of an icon page, from edge to edge: what is shown at the start (`show`), how large at the end (`look`),
  *  and below that line what opens (`children`). They stay in view on wide screens. Where both don't fit on one line, `look` starts the next, or on wide
  *  screens, where it keeps its place, what is left of `show` does. */
@@ -65,9 +74,9 @@ export function IconControls({ show, look, children }: { show: ReactNode; look: 
   return (
     <div data-controls className={controlsBand}>
       <div className="lg:pointer-events-auto">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 lg:flex-nowrap lg:items-start">
-          <div className="flex min-w-0 grow flex-wrap items-center gap-2 max-sm:w-full max-sm:flex-col max-sm:items-stretch lg:gap-x-3">{show}</div>
-          <div className="flex shrink-0 flex-wrap items-center gap-2 max-sm:w-full sm:gap-x-3">{look}</div>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 split:gap-x-3 split:has-[[data-break]]:gap-y-1 lg:flex-nowrap lg:items-start">
+          <div className="flex min-w-0 grow flex-wrap items-center gap-2 max-sm:w-full max-sm:flex-col max-sm:items-stretch split:contents lg:gap-x-3">{show}</div>
+          <div className="flex shrink-0 flex-wrap items-center gap-2 max-sm:w-full sm:gap-x-3 split:order-1 split:ms-auto">{look}</div>
         </div>
         {children}
       </div>

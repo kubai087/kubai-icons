@@ -1,7 +1,8 @@
 "use client";
-import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { SkillButton } from "@/components/browser/skill-button";
 import { IconAside, IconControls, IconKinds, StuckColor } from "@/components/browser/icon-controls";
+import { useColorQuery } from "@/components/browser/use-color-query";
 import { findPage, IconSearch, listTop } from "@/components/browser/icon-search";
 import { PanelDialog } from "@/components/browser/icon-dialog";
 import { OpenRow } from "@/components/browser/open-row";
@@ -41,26 +42,17 @@ export function IsoBrowser({ styles, worker, icons, categories }: { styles: IsoM
   useSettled();
   const first = styles[0];
 
-  const [q, setQ] = useState(""), [cat, setCat] = useState(""), [open, setOpen] = useState<IsoIcon | null>(null), [read, setRead] = useState(false);
+  const [q, setQ] = useState(""), [cat, setCat] = useState(""), [open, setOpen] = useState<IsoIcon | null>(null), [read, setRead] = useState(false), [named, setNamed] = useState("");
   useLayoutEffect(() => {
     const p = new URLSearchParams(window.location.search), name = p.get("icon"), id = p.get("category");
     setQ(p.get("q") ?? "");
     setCat(categories.some((c) => c.id === id) ? id! : "");
     setOpen(icons.find((i) => i.name === name) ?? null);
+    setNamed(p.get("color") ?? "");
     setRead(true);
     // The address is read once, as the page opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  useEffect(() => {
-    if (!read || !ready) return;
-    const p = new URLSearchParams();
-    if (prefs.style !== first.id) p.set("style", prefs.style);
-    if (q) p.set("q", q);
-    if (cat) p.set("category", cat);
-    if (open) p.set("icon", open.name);
-    window.history.replaceState(null, "", `${window.location.pathname}${p.size ? `?${p}` : ""}`);
-  }, [read, ready, q, cat, open, prefs.style, first.id]);
-
   // The style on show changes once its module is here; until then the last one stays.
   const [shown, setShown] = useState<{ style: IsoStyle; look: IsoLook } | null>(null), [failed, setFailed] = useState(false), [tries, setTries] = useState(0);
   // The grid is drawn by its worker. The page needs the module for what moves and for the panel: where there is a pointer
@@ -108,7 +100,18 @@ export function IsoBrowser({ styles, worker, icons, categories }: { styles: IsoM
   const place = useMemo(() => new Map(icons.map((i, n) => [i.name, n])), [icons]);
   const byName = useMemo(() => new Map(icons.map((i) => [i.name, i])), [icons]);
   const example = byName.get(EXAMPLE) ?? icons[0];
-  const query = useDeferredValue(q);
+  const { query, asked, tag, untag, overrule, open: openColorTag, field } = useColorQuery({ q, setQ, locale, list, ready: keywords !== null });
+  useLayoutEffect(() => { if (named) openColorTag(named); }, [named, openColorTag]);
+  useEffect(() => {
+    if (!read || !ready) return;
+    const p = new URLSearchParams();
+    if (prefs.style !== first.id) p.set("style", prefs.style);
+    if (q) p.set("q", q);
+    if (tag) p.set("color", tag.name);
+    if (cat) p.set("category", cat);
+    if (open) p.set("icon", open.name);
+    window.history.replaceState(null, "", `${window.location.pathname}${p.size ? `?${p}` : ""}`);
+  }, [read, ready, q, tag, cat, open, prefs.style, first.id]);
   const results = useMemo(() => searchObjects(list, query, cat).flatMap((i) => byName.get(i.name) ?? []), [list, query, cat, byName]);
   useEffect(() => {
     if (query.trim().length < 2) return;
@@ -127,14 +130,16 @@ export function IsoBrowser({ styles, worker, icons, categories }: { styles: IsoM
   const style = prefs.style, module = styles.find((s) => s.id === style)!, { color: own, lines: kinds } = module;
   const others = useMemo(() => (about ? [about, ...(roomy() ? styles.map((s) => s.id).filter((id) => id !== about) : [])].filter((id) => id !== style) : []), [about, styles, style]);
   const { palette } = useMemo(() => isoColors(own), [own]);
-  const primary = colorOf(module, prefs), picked = primary ?? OWN;
-  const { colors, saturation, lines, shadow } = prefs;
+  const { saturation, lines, shadow } = prefs;
+  // A colour named in the search is worn by every style, and none remembers it.
+  const colors = useMemo(() => (asked ? Object.fromEntries(styles.map((s) => [s.id, asked])) : prefs.colors), [asked, styles, prefs.colors]);
+  const primary = colorOf(module, { colors }), picked = primary ?? OWN;
   const looks = useMemo(() => Object.fromEntries(styles.map((s) => [s.id, { ...drawnWith(s, { colors, saturation, lines, shadow }), ...(s.id === "soft" && dark && { dark }) }])) as Record<IsoStyle, ReturnType<typeof drawnWith>>, [styles, colors, saturation, lines, shadow, dark]);
   const openIcon = useCallback((icon: IsoIcon) => { setOpen(icon); track("icon_open", { icon: `isometric/${icon.name}` }); }, []);
   const pickStyle = (next: IsoStyle) => { update({ style: next }); track("switch_style", { style: `isometric/${next}` }); };
   const pickCat = (id: string) => { setCat(id); if (id) track("filter_category", { category: id, in: "isometric" }); };
   // A colour, a saturation and the lines are of the style on show; the others keep theirs.
-  const setColor = (color: string) => update({ colors: { ...colors, [style]: color } });
+  const setColor = (color: string) => { overrule(); update({ colors: { ...prefs.colors, [style]: color } }); };
   const setSaturation = (v: number) => update({ saturation: { ...saturation, [style]: v } });
   const setLines = (own: IsoLines) => update({ lines: { ...lines, [style]: own } });
   const setShadow = (shadow: boolean) => update({ shadow });
@@ -175,8 +180,8 @@ export function IsoBrowser({ styles, worker, icons, categories }: { styles: IsoM
   );
   return (
     <div className={findPage}>
-    <IconSearch value={q} onChange={(e) => setQ(e.target.value)} onFocus={() => { loadKeywords(locale).catch(() => { /* names still search */ }); }} hint={tr("Search by name, shape or meaning", "支持中文，可按名称、形状或含义搜索")} shortHint={tr("Search icons", "搜索图标，支持中文")} aria-label={tr("Search icons", "搜索图标")} />
-    <IconKinds value="isometric" query={q}>{swatches("w-full flex-nowrap justify-between sm:w-auto sm:flex-wrap sm:justify-start max-sm:[&>button]:aspect-square max-sm:[&>button]:h-auto max-sm:[&>button]:min-w-0 max-sm:[&>button]:shrink")}</IconKinds>
+    <IconSearch {...field} tag={tag} onUntag={untag} value={q} onChange={(e) => setQ(e.target.value)} onFocus={() => { loadKeywords(locale).catch(() => { /* names still search */ }); }} hint={tr("Search by name, shape or meaning", "支持中文，可按名称、形状或含义搜索")} shortHint={tr("Search icons", "搜索图标，支持中文")} aria-label={tr("Search icons", "搜索图标")} />
+    <IconKinds value="isometric" query={q} color={tag?.name}>{swatches("w-full flex-nowrap justify-between sm:w-auto sm:flex-wrap sm:justify-start max-sm:[&>button]:aspect-square max-sm:[&>button]:h-auto max-sm:[&>button]:min-w-0 max-sm:[&>button]:shrink")}</IconKinds>
     {/* One box for the controls and the icons, so the controls stay in view as long as the icons do. */}
     <div>
     <IconControls
@@ -184,13 +189,13 @@ export function IsoBrowser({ styles, worker, icons, categories }: { styles: IsoM
         <div className="flex min-w-0 max-sm:w-full" {...switching}><Segmented fill name="style" value={prefs.style} onChange={pickStyle} label={tr("Style", "风格")} options={ISO_STYLES.map((o) => ({ value: o.value, label: tr(o.en, o.zh) }))} /></div>
       </>}
       look={<>
-        {/* One row on phones, where the settings have a shorter name. */}
+        {/* One row on phones. The settings have a shorter name there and on other narrow screens. */}
         <div className="flex gap-2 max-sm:w-full max-sm:*:grow sm:flex-wrap">
           <StuckColor tone={tones.find((o) => o.value === picked) ?? { value: picked }} label={tr("Accent color", "主色")}>{swatches()}</StuckColor>
           <SizeField name="size" icon={RulerIcon} label={tr("Icon size", "尺寸")} commonLabel={tr("Common icon sizes", "常用尺寸")} pixelsLabel={tr("Icon size in pixels", "尺寸（像素）")} value={prefs.size} onChange={(next) => update({ size: next })} {...SIZES} />
           <Button variant="ghost" aria-label={tr("Advanced settings", "高级设置")} aria-expanded={fine} onClick={() => setFine((v) => !v)} className="min-w-0 border-input-edge bg-input-fill ps-2.5 pe-2 font-normal shadow-(--control-field-shadow) max-sm:shrink pointer-coarse:h-10">
             <SlidersIcon className="size-4 max-sm:hidden" />
-            <span className="truncate sm:hidden">{tr("Advanced", "高级设置")}</span><span className="max-sm:hidden">{tr("Advanced settings", "高级设置")}</span>
+            <span className="truncate md:hidden">{tr("Advanced", "高级设置")}</span><span className="max-md:hidden">{tr("Advanced settings", "高级设置")}</span>
             <ChevronDownIcon aria-hidden className={cn("size-4 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none", fine && "rotate-180")} />
           </Button>
           <SkillButton kind="isometric" />

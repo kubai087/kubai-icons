@@ -46,8 +46,8 @@ export function SiteHeader() {
   return (
     <>
     <DocumentLanguage />
-    {/* Where the page's own search sticks right below the header, the two read as one, with no rule between them. */}
-    <header data-site-header className={cn("sticky top-0 z-40 border-b bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70", ownSearch ? "border-transparent" : "header-rule")}>
+    {/* Where the page's own search sticks right below the header, the two read as one: no rule between them, and nothing shows through. */}
+    <header data-site-header className={cn("sticky top-0 z-40 border-b", ownSearch ? "border-transparent bg-background" : "header-rule bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70")}>
       <Container className="flex h-[calc(var(--header)-1px)] items-center gap-2 min-[400px]:gap-3 sm:gap-4 xl:gap-6">
         <Link href={loc("/")} className="tap relative flex shrink-0 items-center gap-2 text-body leading-snug font-semibold whitespace-nowrap" aria-label="Kubai Icons">
           <Logo size={24} />

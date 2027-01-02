@@ -477,5 +477,8 @@
   "Saturation": "Saturasi",
   "Reset saturation": "Atur ulang saturasi",
   "Use the Kubai Icons Isometric skill to export the icons this project needs.\nIf it is not installed, first copy the folder styles/isometric from {repo}\ninto your skills folder as kubai-icons-isometric.\nRun its export.mjs with these options, and name the icons with --only:\n{options}": "Gunakan Kubai Icons Isometric Skill untuk mengekspor ikon yang dibutuhkan proyek ini.\nJika belum terpasang, salin dulu folder styles/isometric dari {repo}\nke folder skills Anda dengan nama kubai-icons-isometric.\nJalankan export.mjs dengan opsi berikut dan sebutkan nama ikon dengan --only:\n{options}",
-  "Advanced": "Lanjutan"
+  "Advanced": "Lanjutan",
+  "cloud": "awan",
+  "orange": "oranye",
+  "celebrate": "perayaan"
 }

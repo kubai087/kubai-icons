@@ -3,6 +3,14 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+/* Between phones and wide screens, where the line icons' controls don't fit on one line (browser/icon-controls.tsx). In the languages
+   with the shorter words they fit sooner. */
+@custom-variant split {
+  @media (width >= 40rem) and (width < 59rem) { @slot; }
+  @media (width >= 59rem) and (width < 64rem) {
+    &:not(:is(:lang(en), :lang(zh), :lang(ja), :lang(ko), :lang(hi), :lang(ar), :lang(tr))) { @slot; }
+  }
+}
 
 @theme inline {
   --color-background: var(--background);
@@ -515,6 +523,54 @@ html[data-iso-first] .iso-grid.skeleton::after { content: none; }
 }
 .swap-pop { animation: swap-pop 0.28s cubic-bezier(.34, 1.56, .64, 1) backwards; }
 
+/* What the search field's demonstration finds (browser/search-demo.tsx), and the drawing before it. */
+@keyframes swap-in {
+  from { scale: 0.6; opacity: 0; }
+}
+.swap-in { animation: swap-in 0.28s cubic-bezier(.34, 1.56, .64, 1) backwards; }
+@keyframes doodle-draw {
+  from { stroke-dashoffset: 1; }
+}
+@keyframes doodle-out {
+  to { opacity: 0; }
+}
+.doodle { animation: doodle-out 0.15s ease-out 1.45s forwards; }
+.doodle path { stroke-dasharray: 1; animation: doodle-draw 1s cubic-bezier(.45, .05, .35, 1) 0.25s backwards; }
+
+/* A colour in the search field (browser/color-tag.tsx). */
+.color-tag {
+  color: color-mix(in oklab, var(--c) 62%, var(--foreground));
+  background: color-mix(in oklab, var(--c) 13%, transparent);
+  animation: tag-in 0.12s ease-out;
+}
+.color-tag-remove { opacity: 0.65; }
+.color-tag-remove:is(:hover, :focus-visible) { opacity: 1; background: color-mix(in oklab, var(--c) 20%, transparent); }
+@keyframes tag-in {
+  from { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .color-tag { animation: none; }
+}
+
+/* The marks of the two kinds of icons (browser/icon-controls.tsx): a square, and the same square as a cube
+   seen from the isometric angle. */
+.kind-square, .kind-cube { flex: none; margin-inline-end: 6px; }
+.kind-square { width: 10px; height: 10px; border-radius: 2.5px; background: color-mix(in oklab, currentColor 62%, transparent); }
+/* On hover the cube turns by one side. The light stays where it is: each side takes the tone of the place it turns to,
+   so the cube looks the same before and after, and may turn back at any point. */
+@property --kind-tone { syntax: "<percentage>"; inherits: false; initial-value: 62%; }
+.kind-cube { --top: 32%; --left: 88%; --right: 62%; position: relative; width: 9px; height: 9px; margin-inline: 2px 8px; transform-style: preserve-3d; transform: rotateX(-35.264deg) rotateY(45deg); transition: transform 0.5s cubic-bezier(.3, .9, .3, 1); }
+/* The text is light on a dark page, so the top takes most of it there. */
+.dark .kind-cube { --top: 92%; --left: 36%; }
+.kind-cube i { position: absolute; inset: 0; backface-visibility: hidden; background: color-mix(in oklab, currentColor var(--kind-tone), var(--background)); transition: --kind-tone 0.5s cubic-bezier(.3, .9, .3, 1); }
+.kind-cube i:nth-child(1) { --kind-tone: var(--top); transform: rotateX(90deg) translateZ(4.5px); }
+.kind-cube i:nth-child(2) { --kind-tone: var(--right); transform: translateZ(4.5px); }
+.kind-cube i:nth-child(3) { --kind-tone: var(--left); transform: rotateY(-90deg) translateZ(4.5px); }
+.kind-cube i:nth-child(4) { --kind-tone: var(--right); transform: rotateY(180deg) translateZ(4.5px); }
+a:hover > .kind-cube { transform: rotateX(-35.264deg) rotateY(135deg); }
+a:hover > .kind-cube i:nth-child(3) { --kind-tone: var(--right); }
+a:hover > .kind-cube i:nth-child(4) { --kind-tone: var(--left); }
+
 /* The passage a search result led to (docs/found-passage.tsx), lit up for a moment. The spread reaches
    past the text without moving it. */
 @keyframes found {
@@ -609,6 +665,7 @@ html[data-iso-first] .iso-grid.skeleton::after { content: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .page-in, .swap-pop, .rise-in, .reveal { animation: none; }
+  .kind-cube, .kind-cube i { transition: none; }
   .nav-progress:not(.nav-progress-done) { animation: none; scale: 1 1; opacity: 0.6; }
 }
 
