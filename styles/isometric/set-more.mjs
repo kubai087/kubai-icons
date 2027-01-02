@@ -29,8 +29,9 @@ function groove(s, angle = 0) { const f = top(-9, 0, 26); for (const r of [18.6,
 
 const parcelDoor = swing([-18, 14, 0], (s) => { const f = left(-42, 14, 9); s.form(shift(f, .6), rrect(24, 32, 17, 21, 1), .6, 'white'); s.decal(shift(f, .6), bar(37, 40, 1.4, 5, .5), s.M.C); }, 'z');
 const planDoor = swing([-23, 31, 0], (s) => s.form(left(-39, 31.8, 11), rrect(16, 0, 10, 7.4, .4), .8, 'main', { hatch: [] }), 'z');
-// Loads on a belt: each goes on to its end, fades, and comes back at the start. at: where the middle of each one rests; half: how far the belt reaches.
-const carried = (at, half, ms) => ({ loop: ms, draw: (_, t) => Object.fromEntries(Object.entries(at).map(([n, x]) => { const c = (x + half + 2 * half * t / ms) % (2 * half) - half; return [n, { ...along(c - x), opacity: n2(clamp((half - Math.abs(c)) / 9)) }]; })) });
+// Loads on a belt: each goes on, fades before it reaches the end, and comes back at the start. at: where the middle of each one is drawn; half: half the way round.
+// A load that comes back is behind the others, though it may be drawn after them, so the loads have to stand far enough apart never to overlap on screen.
+const carried = (at, half, ms) => ({ loop: ms, draw: (_, t) => Object.fromEntries(Object.entries(at).map(([n, x]) => { const c = (x + half + 2 * half * t / ms) % (2 * half) - half; return [n, { ...along(c - x), opacity: n2(clamp((half - 9 - Math.abs(c)) / 9)) }]; })) });
 export const MORE = {
   // ---- computing
   'data-center': { label: '数据中心', hover: again(blink('lamp0', 'lamp1', 'lamp2'), 500), draw(s) {
@@ -110,7 +111,7 @@ export const MORE = {
   'gas-cylinder': { label: '气瓶', hover: { play: 760, draw: (_, t) => ({ valve: onFloor(t >= 760 ? 0 : 90 * smooth(t / 760), 0, -85.4) }) }, draw(s) {
     const t = round(s, 31), B = [[16, 0], [18, 3, 3], [18, 44, 16], [6, 58, 4], [5, 60]]; sit(s, t, [[0, 0, 18], () => [rod(s, [0, 0, 9], 18, 4, 'black'), lathe(s, [0, 0, 13], B, 'main')]]); girdle(s, top(0, 0, 13), B, 34, 39, '#fff'); wrap(s, [0, 0, 32], 18, flame(10), '#fff', { low: true }); rod(s, [0, 0, 72], 4.4, 6, 'white'); rod(s, [0, 0, 79], 2, 4, 'black'); rod(s, [0, 0, 82], 9, 3.4, 'black'); s.part('valve', () => s.decal(top(0, 0, 85.4), [0, 90, 180, 270].map((a) => annular(7, 3.4, a + 14, a + 76)), '#fff')); s.form(left(0, 9, 75), circle(0, 0, 2.6), 6, 'white');
   } },
-  conveyor: { label: '传送带', hover: carried({ far: -12, near: 28 }, 38, 4400), draw(s) {
+  conveyor: { label: '传送带', hover: carried({ far: -24, near: 18 }, 42, 4800), draw(s) {
     const t = slab(s, 112, 50); sit(s, t, ...[-30, 30].map((x) => [[x, 0, [8, 30]], () => brick(s, [x, 0, 9], [7, 28, 16], 1, 'main'), undefined, LOW])); front(s, [-48, 17, 23], rrect(0, 0, 96, 15, 7.5), 32, 'black'); s.decal(left(-48, 17, 23), row(5, 20, (u) => circle(8 + u, 7.5, 5.4)), s.M.lite.L); s.decal(left(-48, 17, 23), row(5, 20, (u) => circle(8 + u, 7.5, 1.6)), INK);
     const parcel = (x, w, h, m) => box(s, [x, 0, 38], [w, 20, h], m, { t: (f) => s.decal(f, rrect(w / 2 - 2.4, 0, 4.8, 20, 0), m === 'main' ? '#fff' : s.M.C), l: (f) => s.decal(f, rrect(w / 2 - 2.4, h - 6, 4.8, 6, 0), m === 'main' ? '#fff' : s.M.C) });
     s.part('far', () => parcel(-24, 24, 20, 'main')); s.part('near', () => parcel(18, 20, 14, 'white'));

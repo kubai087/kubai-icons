@@ -20,7 +20,8 @@ import { Scene, materials, PRESETS } from './kit.mjs';
 import { LOOKS } from './looks/index.mjs';
 import { lab } from './geometry.mjs';
 import { ICONS } from './icons.mjs';
-import { misplaced } from './order.mjs';
+import { MOTIONS } from './motions.mjs';
+import { misplaced, crossed } from './order.mjs';
 import { asked, cell, start } from './preview.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), { list, names, styles, primary, out } = asked(process.argv.slice(2)), shown = [...new Set([...names, ...list('--with')])];
@@ -42,6 +43,7 @@ let paned = 0;
 const room = ({ mat, room: r }) => `${mat} at ${r.map(([a, b], k) => `${'xyz'[k]} ${a.toFixed(0)}–${b.toFixed(0)}`).join(', ')}`;
 for (const n of names) {
   for (const { axis, front, back } of misplaced(ICONS[n]).slice(0, 2)) report(n, 'order', `${room(front)} is in front along ${axis}, but drawn before ${room(back)}, which covers it.`);
+  for (const { axis, front, back, at } of crossed(ICONS[n], MOTIONS[n]).slice(0, 2)) report(n, 'order', `While it moves, ${Math.round(at * 100)}% of the way, ${room(front)} is in front along ${axis}, but drawn before ${room(back)}, which covers it.`);
   if (soft) { const s = new Scene(n, materials(primary)); ICONS[n].draw(s); s.svg(); if (s.panes > LIMIT.panes) report(n, 'acrylic', `${s.panes} acrylic bodies; ${LIMIT.panes} at most.`, 'soft'); if (s.panes) paned++; }
   for (const style of styles) {
     const svg = LOOKS[style].render(n, { id: n, primary, moving: true }), ids = [...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]), blurs = (svg.match(/ filter="/g) || []).length, say = (rule, text) => report(n, rule, text, style);

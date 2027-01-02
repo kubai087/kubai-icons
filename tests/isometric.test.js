@@ -5,6 +5,8 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ICONS } from '../styles/isometric/icons.mjs';
 import { saturate, toLch } from '../styles/isometric/looks/color.mjs';
+import { MOTIONS } from '../styles/isometric/motions.mjs';
+import { crossed, misplaced } from '../styles/isometric/order.mjs';
 import { LOOKS, embed, render } from '../styles/isometric/looks/index.mjs';
 
 const read = (file) => JSON.parse(fs.readFileSync(path.resolve('site/src', file), 'utf8'));
@@ -20,6 +22,10 @@ describe('isometric icons', () => {
     const names = read(`i18n/${language}/isometric.json`);
     expect(Object.keys(names).sort()).toEqual(Object.keys(words).sort());
     expect(Object.values(names).every((name) => name.trim())).toBe(true);
+  });
+  it('draw what is in front last, at rest and all through their motion', () => {
+    expect(Object.keys(ICONS).filter((name) => misplaced(ICONS[name]).length)).toEqual([]);
+    expect(Object.keys(ICONS).filter((name) => crossed(ICONS[name], MOTIONS[name]).length)).toEqual([]);
   });
   it.each(Object.keys(LOOKS))('are all drawn in the %s style', (style) => {
     const broken = Object.keys(ICONS).filter((name) => {

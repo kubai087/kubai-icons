@@ -27,6 +27,7 @@
   - 设备：`alarm-clock`、`stopwatch`、`desktop`、`walkie-talkie`、`charger`、`wireless-charger`、`earbuds`、`printer-3d`、`microscope`、`treadmill`、`fire-extinguisher`、`barcode-scanner`、`ct-scanner`、`action-cam`、`mini-pc`、`inverter`、`parcel-locker`、`memory-stick`、`circuit-board`、`bot`。
   - 交通和建筑：`bus`、`tram`、`tractor`、`camper-van`、`excavator`、`crane`、`bus-stop`、`bridge`、`factory`、`school`、`store`、`city`。
   - 工具和其他：`paint-bucket`、`triangle-ruler`、`tape-measure`、`nail`、`hard-hat`、`scroll`、`presentation`、`key`、`tag`、`test-tube`、`dice`、`block-game`、`tower-game`、`graduation-cap`、`map-pin`、`mail-check`、`mail-plus`、`browser`、`treemap`、`transform`、`chart-pie`。
+- **动起来以后前后顺序不对。** 传送带的箱子回到起点时盖住了前面的箱子，出现的位置也悬在皮带外；浴缸的气泡升起时后面的盖住前面的。改正 `conveyor`、`bath`，自检的 `order` 增加对动作全过程的检查。见第 2 节「前后顺序」。
 - **按键和圆牌顶面的符号转了 45°，平放的笔方向不对。** `desk` 改为顺着 x 轴，笔照实际方向画。涉及 `keycap`、`serverless`、`app-grid`、`ai-chip`、`smart-hub`、`nfc`、`backup`、`fingerprint`、`contract`、`notepad`。见第 2 节。
 - **贴纸里的软管和电线被省掉，部件看着悬空。** 灭火器、充电器、充电桩、桥的拉索等改为留下。见第 12 节「贴纸」。
 - **抽出的部件与开口之间有细缝。** 裁切的几段绕向不同，重叠处互相抵消；统一绕向。
