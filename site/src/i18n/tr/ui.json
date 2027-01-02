@@ -477,5 +477,6 @@
   "Shadow": "Gölge",
   "Saturation": "Doygunluk",
   "Reset saturation": "Doygunluğu sıfırla",
-  "Use the Kubai Icons Isometric skill to export the icons this project needs.\nIf it is not installed, first copy the folder styles/isometric from {repo}\ninto your skills folder as kubai-icons-isometric.\nRun its export.mjs with these options, and name the icons with --only:\n{options}": "Bu projenin ihtiyaç duyduğu simgeleri dışa aktarmak için Kubai Icons Isometric Skill'ini kullan.\nKurulu değilse önce {repo} deposundaki styles/isometric klasörünü\nskills klasörüne kubai-icons-isometric adıyla kopyala.\nexport.mjs dosyasını şu seçeneklerle çalıştır ve simge adlarını --only ile belirt:\n{options}"
+  "Use the Kubai Icons Isometric skill to export the icons this project needs.\nIf it is not installed, first copy the folder styles/isometric from {repo}\ninto your skills folder as kubai-icons-isometric.\nRun its export.mjs with these options, and name the icons with --only:\n{options}": "Bu projenin ihtiyaç duyduğu simgeleri dışa aktarmak için Kubai Icons Isometric Skill'ini kullan.\nKurulu değilse önce {repo} deposundaki styles/isometric klasörünü\nskills klasörüne kubai-icons-isometric adıyla kopyala.\nexport.mjs dosyasını şu seçeneklerle çalıştır ve simge adlarını --only ile belirt:\n{options}",
+  "Advanced": "Gelişmiş"
 }

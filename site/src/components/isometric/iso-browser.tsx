@@ -184,12 +184,13 @@ export function IsoBrowser({ styles, worker, icons, categories }: { styles: IsoM
         <div className="flex min-w-0 max-sm:w-full" {...switching}><Segmented fill name="style" value={prefs.style} onChange={pickStyle} label={tr("Style", "风格")} options={ISO_STYLES.map((o) => ({ value: o.value, label: tr(o.en, o.zh) }))} /></div>
       </>}
       look={<>
-        <div className="flex flex-wrap gap-2 max-sm:w-full max-sm:*:grow">
+        {/* One row on phones, where the settings have a shorter name. */}
+        <div className="flex gap-2 max-sm:w-full max-sm:*:grow sm:flex-wrap">
           <StuckColor tone={tones.find((o) => o.value === picked) ?? { value: picked }} label={tr("Accent color", "主色")}>{swatches()}</StuckColor>
-          <SizeField name="size" icon={RulerIcon} className="max-sm:min-w-26 max-sm:flex-1" label={tr("Icon size", "尺寸")} commonLabel={tr("Common icon sizes", "常用尺寸")} pixelsLabel={tr("Icon size in pixels", "尺寸（像素）")} value={prefs.size} onChange={(next) => update({ size: next })} {...SIZES} />
-          <Button variant="ghost" aria-expanded={fine} onClick={() => setFine((v) => !v)} className="border-input-edge bg-input-fill ps-2.5 pe-2 font-normal shadow-(--control-field-shadow) pointer-coarse:h-10">
-            <SlidersIcon className="size-4" />
-            {tr("Advanced settings", "高级设置")}
+          <SizeField name="size" icon={RulerIcon} label={tr("Icon size", "尺寸")} commonLabel={tr("Common icon sizes", "常用尺寸")} pixelsLabel={tr("Icon size in pixels", "尺寸（像素）")} value={prefs.size} onChange={(next) => update({ size: next })} {...SIZES} />
+          <Button variant="ghost" aria-label={tr("Advanced settings", "高级设置")} aria-expanded={fine} onClick={() => setFine((v) => !v)} className="min-w-0 border-input-edge bg-input-fill ps-2.5 pe-2 font-normal shadow-(--control-field-shadow) max-sm:shrink pointer-coarse:h-10">
+            <SlidersIcon className="size-4 max-sm:hidden" />
+            <span className="truncate sm:hidden">{tr("Advanced", "高级设置")}</span><span className="max-sm:hidden">{tr("Advanced settings", "高级设置")}</span>
             <ChevronDownIcon aria-hidden className={cn("size-4 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none", fine && "rotate-180")} />
           </Button>
           <SkillButton kind="isometric" />

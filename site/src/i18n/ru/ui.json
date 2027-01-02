@@ -477,5 +477,6 @@
   "Shadow": "Тень",
   "Saturation": "Насыщенность",
   "Reset saturation": "Сбросить насыщенность",
-  "Use the Kubai Icons Isometric skill to export the icons this project needs.\nIf it is not installed, first copy the folder styles/isometric from {repo}\ninto your skills folder as kubai-icons-isometric.\nRun its export.mjs with these options, and name the icons with --only:\n{options}": "Используй Kubai Icons Isometric Skill, чтобы экспортировать иконки, нужные этому проекту.\nЕсли он не установлен, сначала скопируй папку styles/isometric из {repo}\nв свою папку skills под именем kubai-icons-isometric.\nЗапусти export.mjs с этими параметрами и укажи имена иконок через --only:\n{options}"
+  "Use the Kubai Icons Isometric skill to export the icons this project needs.\nIf it is not installed, first copy the folder styles/isometric from {repo}\ninto your skills folder as kubai-icons-isometric.\nRun its export.mjs with these options, and name the icons with --only:\n{options}": "Используй Kubai Icons Isometric Skill, чтобы экспортировать иконки, нужные этому проекту.\nЕсли он не установлен, сначала скопируй папку styles/isometric из {repo}\nв свою папку skills под именем kubai-icons-isometric.\nЗапусти export.mjs с этими параметрами и укажи имена иконок через --only:\n{options}",
+  "Advanced": "Настройки"
 }

@@ -1,5 +1,4 @@
 "use client";
-import { useState } from "react";
 import { CodeBlock } from "@/components/code-block";
 import { DocLink } from "@/components/doc-link";
 import { SkillIcon } from "@/components/kit/ui-icons";
@@ -18,9 +17,8 @@ const SKILLS = {
 export function SkillButton({ kind }: { kind: keyof typeof SKILLS }) {
   const tr = useTr(), locale = useLocale(), skill = SKILLS[kind];
   const title = kind === "flat" ? tr("Kubai Icons skill", "Kubai Icons Skill") : tr("Kubai Icons Isometric skill", "Kubai Icons Isometric Skill");
-  const [open, setOpen] = useState(false);
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover>
       <PopoverTrigger render={<Button variant="ghost" className="border-input-edge bg-input-fill px-2.5 font-normal shadow-(--control-field-shadow) pointer-coarse:h-10" />}>
         <SkillIcon className="size-4" />
         Skill

@@ -477,5 +477,6 @@
   "Shadow": "그림자",
   "Saturation": "채도",
   "Reset saturation": "채도 초기화",
-  "Use the Kubai Icons Isometric skill to export the icons this project needs.\nIf it is not installed, first copy the folder styles/isometric from {repo}\ninto your skills folder as kubai-icons-isometric.\nRun its export.mjs with these options, and name the icons with --only:\n{options}": "Kubai Icons Isometric Skill을 사용해 이 프로젝트에 필요한 아이콘을 내보내 주세요.\n설치되어 있지 않다면 먼저 {repo} 저장소의 styles/isometric 폴더를\nskills 폴더에 kubai-icons-isometric이라는 이름으로 복사해 주세요.\nexport.mjs를 다음 옵션으로 실행하고, 아이콘 이름은 --only로 지정해 주세요:\n{options}"
+  "Use the Kubai Icons Isometric skill to export the icons this project needs.\nIf it is not installed, first copy the folder styles/isometric from {repo}\ninto your skills folder as kubai-icons-isometric.\nRun its export.mjs with these options, and name the icons with --only:\n{options}": "Kubai Icons Isometric Skill을 사용해 이 프로젝트에 필요한 아이콘을 내보내 주세요.\n설치되어 있지 않다면 먼저 {repo} 저장소의 styles/isometric 폴더를\nskills 폴더에 kubai-icons-isometric이라는 이름으로 복사해 주세요.\nexport.mjs를 다음 옵션으로 실행하고, 아이콘 이름은 --only로 지정해 주세요:\n{options}",
+  "Advanced": "고급 설정"
 }
