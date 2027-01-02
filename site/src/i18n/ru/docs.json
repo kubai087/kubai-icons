@@ -1447,5 +1447,7 @@
  "What the icon shows": "Что показывает иконка",
  "When": "Когда",
  "Which packages have the two-state icons?": "В каких пакетах есть иконки с двумя состояниями?",
- "Write the label first. Add an icon where it makes the label faster to find, and omit the label only where the icon is understood without it.": "Сначала напишите подпись. Добавляйте иконку там, где с ней подпись находится быстрее, и убирайте подпись только там, где иконка понятна и без неё."
+ "Write the label first. Add an icon where it makes the label faster to find, and omit the label only where the icon is understood without it.": "Сначала напишите подпись. Добавляйте иконку там, где с ней подпись находится быстрее, и убирайте подпись только там, где иконка понятна и без неё.",
+ "Native Rust apps built with Freya": "Нативные приложения на Rust с Freya",
+ "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>": "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>"
 }

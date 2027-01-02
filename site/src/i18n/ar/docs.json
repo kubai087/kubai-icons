@@ -1447,5 +1447,7 @@
  "What the icon shows": "ما تعرضه الأيقونة",
  "When": "متى",
  "Which packages have the two-state icons?": "ما الحزم التي تتضمن الأيقونات ذات الحالتين؟",
- "Write the label first. Add an icon where it makes the label faster to find, and omit the label only where the icon is understood without it.": "اكتب التسمية أولا. أضف أيقونة حيث تسرع العثور على التسمية، ولا تستغن عن التسمية إلا حيث تفهم الأيقونة من دونها."
+ "Write the label first. Add an icon where it makes the label faster to find, and omit the label only where the icon is understood without it.": "اكتب التسمية أولا. أضف أيقونة حيث تسرع العثور على التسمية، ولا تستغن عن التسمية إلا حيث تفهم الأيقونة من دونها.",
+ "Native Rust apps built with Freya": "تطبيقات Rust الأصلية المبنية باستخدام Freya",
+ "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>": "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>"
 }

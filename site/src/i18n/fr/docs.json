@@ -1447,5 +1447,7 @@
  "What the icon shows": "Ce qu’affiche l’icône",
  "When": "Quand",
  "Which packages have the two-state icons?": "Quels paquets contiennent les icônes à deux états ?",
- "Write the label first. Add an icon where it makes the label faster to find, and omit the label only where the icon is understood without it.": "Rédigez d’abord le libellé. Ajoutez une icône là où elle permet de trouver le libellé plus vite, et n’omettez le libellé que là où l’icône se comprend sans lui."
+ "Write the label first. Add an icon where it makes the label faster to find, and omit the label only where the icon is understood without it.": "Rédigez d’abord le libellé. Ajoutez une icône là où elle permet de trouver le libellé plus vite, et n’omettez le libellé que là où l’icône se comprend sans lui.",
+ "Native Rust apps built with Freya": "Applications Rust natives créées avec Freya",
+ "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>": "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>"
 }

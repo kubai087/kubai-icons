@@ -1447,5 +1447,7 @@
  "What the icon shows": "आइकन क्या दिखाता है",
  "When": "कब",
  "Which packages have the two-state icons?": "दो स्थितियों वाले आइकन किन पैकेज में हैं?",
- "Write the label first. Add an icon where it makes the label faster to find, and omit the label only where the icon is understood without it.": "पहले लेबल लिखें। आइकन वहाँ जोड़ें जहाँ उससे लेबल जल्दी मिले, और लेबल केवल वहीं हटाएँ जहाँ आइकन उसके बिना भी समझ में आता हो।"
+ "Write the label first. Add an icon where it makes the label faster to find, and omit the label only where the icon is understood without it.": "पहले लेबल लिखें। आइकन वहाँ जोड़ें जहाँ उससे लेबल जल्दी मिले, और लेबल केवल वहीं हटाएँ जहाँ आइकन उसके बिना भी समझ में आता हो।",
+ "Native Rust apps built with Freya": "Freya से बने नेटिव Rust ऐप",
+ "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>": "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>"
 }

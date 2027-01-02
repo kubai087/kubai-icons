@@ -1447,5 +1447,7 @@
  "What the icon shows": "Biểu tượng hiển thị gì",
  "When": "Khi nào",
  "Which packages have the two-state icons?": "Những gói nào có biểu tượng hai trạng thái?",
- "Write the label first. Add an icon where it makes the label faster to find, and omit the label only where the icon is understood without it.": "Hãy viết nhãn trước. Thêm biểu tượng ở nơi nó giúp tìm thấy nhãn nhanh hơn, và chỉ bỏ nhãn khi biểu tượng vẫn dễ hiểu mà không cần nhãn."
+ "Write the label first. Add an icon where it makes the label faster to find, and omit the label only where the icon is understood without it.": "Hãy viết nhãn trước. Thêm biểu tượng ở nơi nó giúp tìm thấy nhãn nhanh hơn, và chỉ bỏ nhãn khi biểu tượng vẫn dễ hiểu mà không cần nhãn.",
+ "Native Rust apps built with Freya": "Ứng dụng Rust gốc xây dựng bằng Freya",
+ "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>": "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>"
 }

@@ -1447,5 +1447,7 @@
  "What the icon shows": "Yang ditampilkan ikon",
  "When": "Kapan",
  "Which packages have the two-state icons?": "Paket mana yang memiliki ikon dengan dua status?",
- "Write the label first. Add an icon where it makes the label faster to find, and omit the label only where the icon is understood without it.": "Tulis labelnya terlebih dahulu. Tambahkan ikon jika membuat label lebih cepat ditemukan, dan hilangkan label hanya jika ikon dapat dipahami tanpanya."
+ "Write the label first. Add an icon where it makes the label faster to find, and omit the label only where the icon is understood without it.": "Tulis labelnya terlebih dahulu. Tambahkan ikon jika membuat label lebih cepat ditemukan, dan hilangkan label hanya jika ikon dapat dipahami tanpanya.",
+ "Native Rust apps built with Freya": "Aplikasi Rust native yang dibuat dengan Freya",
+ "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>": "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>"
 }

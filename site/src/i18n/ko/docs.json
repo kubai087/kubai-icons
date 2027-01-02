@@ -1447,5 +1447,7 @@
  "What the icon shows": "아이콘이 표시하는 내용",
  "When": "사용하는 경우",
  "Which packages have the two-state icons?": "두 가지 상태 아이콘은 어떤 패키지에 있나요?",
- "Write the label first. Add an icon where it makes the label faster to find, and omit the label only where the icon is understood without it.": "레이블을 먼저 작성하세요. 레이블을 더 빨리 찾는 데 도움이 되는 곳에 아이콘을 추가하고, 레이블 없이도 아이콘을 이해할 수 있는 곳에서만 레이블을 생략하세요."
+ "Write the label first. Add an icon where it makes the label faster to find, and omit the label only where the icon is understood without it.": "레이블을 먼저 작성하세요. 레이블을 더 빨리 찾는 데 도움이 되는 곳에 아이콘을 추가하고, 레이블 없이도 아이콘을 이해할 수 있는 곳에서만 레이블을 생략하세요.",
+ "Native Rust apps built with Freya": "Freya로 만드는 Rust 네이티브 앱",
+ "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>": "<0>kubai-icons-freya</0><1></1><2>congchuahiep</2>"
 }
