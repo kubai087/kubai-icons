@@ -6,18 +6,17 @@
 //   assets/palettes.webp  the same icons moving through every palette
 //   assets/social.png     the social preview card, 1280×640
 //
-// The three animations also come as assets/<name>-dark.webp, on dark tiles for dark pages.
-//
-//   node scripts/media.mjs [--only hover,hover-dark,skill,skill-dark,palettes,palettes-dark,social]
+//   node scripts/media.mjs [--only hover,skill,palettes,social]
 //
 // Every frame is posed headlessly the way the gallery animates it, then the frames are
 // joined into looping WebP. Needs Chrome (CHROME overrides the path), ffmpeg and
-// img2webp (from libwebp). Temporary files stay in the system temp folder and are removed.
+// sharp (npm install). Temporary files stay in the system temp folder and are removed.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -42,11 +41,11 @@ const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 const js = [read('src/engine.js'), read('src/icons.js'), read('src/app.js')].join('\n');
 const html = read('index.html');
 
-const DUR = 460, FPS = 25, DT = 1000 / FPS, SCALE = 2;
+const DUR = 460, FPS = 25, DT = 1000 / FPS, SCALE = 1.5;
 const CELL = 112, ICON = 64, GAP = 12, PAD = 16;
 const MAX_SHEET = 14000;
-// The tiles on light and on dark pages. Once compressed they match the panels of tools/readme-images.mjs.
-const TILES = { '': '#F2F3F5', '-dark': '#1E242C' };
+// The tiles let the page through, so that one image suits light and dark pages. The panels of tools/readme-images.mjs have the same fill.
+const TILE = 'rgba(130,145,165,.13)';
 
 // A hover that starts at `on` and reverses at `off`, as [direction, raw progress] at time t.
 const hover = (t, on, off) => (t < off ? [1, Math.min(1, Math.max(0, (t - on) / DUR))] : [0, Math.min(1, (t - off) / DUR)]);
@@ -96,7 +95,7 @@ const scenes = {
   }
 };
 
-function render(name, scene, tile, work) {
+async function render(name, scene, work) {
   const frames = scene.frames();
   const rows = Math.ceil(scene.names.length / scene.cols);
   const w = PAD * 2 + scene.cols * CELL + (scene.cols - 1) * GAP;
@@ -104,7 +103,7 @@ function render(name, scene, tile, work) {
   const per = Math.max(1, Math.floor(MAX_SHEET / (h * SCALE)));
   const css = `main{display:none}body{background:transparent}
     .f{display:grid;grid-template-columns:repeat(${scene.cols},${CELL}px);gap:${GAP}px;padding:${PAD}px;height:${h}px;box-sizing:border-box;align-content:start}
-    .c{width:${CELL}px;height:${CELL}px;border-radius:22px;background:${tile};display:grid;place-items:center}
+    .c{width:${CELL}px;height:${CELL}px;border-radius:22px;background:${TILE};display:grid;place-items:center}
     .c svg{width:${ICON}px;height:auto;overflow:visible;display:block}`;
   const files = [];
   for (let start = 0, chunk = 0; start < frames.length; start += per, chunk++) {
@@ -148,7 +147,7 @@ function render(name, scene, tile, work) {
     for (let i = 1; i <= part.length; i++) files.push(path.join(work, `${name}-${chunk}-${String(i).padStart(4, '0')}.png`));
   }
   const out = path.join(root, 'assets', `${name}.webp`);
-  execFileSync('img2webp', ['-loop', '0', '-lossy', '-q', '85', '-d', String(Math.round(DT)), ...files, '-o', out], { stdio: 'ignore' });
+  await sharp(files, { join: { animated: true }, limitInputPixels: false }).webp({ quality: 75, alphaQuality: 30, minSize: true, loop: 0, delay: files.map(() => Math.round(DT)) }).toFile(out);
   console.log(`${path.relative(root, out)}: ${frames.length} frames, ${(fs.statSync(out).size / 1024).toFixed(0)} KB`);
 }
 
@@ -203,7 +202,7 @@ function card(name, text, work) {
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'kubai-icons-media-'));
 try {
   fs.mkdirSync(path.join(root, 'assets'), { recursive: true });
-  for (const [name, scene] of Object.entries(scenes)) for (const [theme, tile] of Object.entries(TILES)) if (!pick || pick.includes(name + theme)) render(name + theme, scene, tile, work);
+  for (const [name, scene] of Object.entries(scenes)) if (!pick || pick.includes(name)) await render(name, scene, work);
   if (!pick || pick.includes('social')) for (const [name, text] of Object.entries(CARDS)) card(name, text, work);
 } finally {
   fs.rmSync(work, { recursive: true, force: true });

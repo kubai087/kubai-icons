@@ -119,7 +119,7 @@ node styles/duotone/check.mjs --only folder  # two-tone style, files in styles/d
 node styles/line/check.mjs --only lock       # line style, files in styles/line/check-out/
 ```
 
-`scripts/media.mjs` also needs `ffmpeg` and `img2webp`. Both output folders are ignored by git.
+`scripts/media.mjs` also needs `ffmpeg` and the packages from `npm install`. Both output folders are ignored by git.
 
 ### Improving the skill
 
@@ -175,7 +175,7 @@ CI runs both, builds every package and the website, and renders contact sheets. 
 ## Conventions
 
 - **Comments** explain the code to its reader. Keep discussion and history in the pull request.
-- **README media.** When an icon shown in the README animations changes, rerun `node scripts/media.mjs` and commit the new files in `assets/`. The still images, the sponsor cards and the animation of the isometric icons come from `node tools/readme-images.mjs`, which needs `ffmpeg` and `webpmux` for the animation.
+- **README media.** When an icon shown in the README animations changes, rerun `node scripts/media.mjs` and commit the new files in `assets/`. The still images, the sponsor cards and the animation of the isometric icons come from `node tools/readme-images.mjs`, which needs `ffmpeg` for the animation. Each image is a single file that has to read on light and dark pages: GitHub picks the source of a `<picture>` by the system's color scheme, not by the theme chosen on GitHub.
 - **Commits.** One change per commit, with a short imperative subject, for example "Keep the compass needle level at rest".
 
 ## Releasing
