@@ -1,5 +1,6 @@
 import { defineIcon, f, OL, WHITES, DEEPS, rr, at, clamp01, bump } from '../packages/core/src/kit.js';
 import { typedPage } from './_files-text.js';
+import { TAG_FILL } from './_file-tags.js';
 
 // The tag that sticks out past the page's right edge.
 const TAG = { x: 10.7, y: 11.6, w: 16.3, h: 8.6 };
@@ -22,7 +23,7 @@ export default defineIcon({
   by: 'hissincn',
   // A page with two lines of text and a PDF tag sticking out past its edge; on hover the second line writes out and the tag lifts with a pop.
   svg: (u) => typedPage(u, `<path d="M9.6 4.8H16" class="ln" ${WHITES}/><path data-n="l2" class="ln" ${WHITES}/>
-    <g data-n="tag"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${TAG_PATH}" fill="${u.upS}"/></g></g><path d="${TAG_PATH}" ${OL}/>
+    <g data-n="tag"><g filter="${u.sh}"><g filter="${u.hi}"><path d="${TAG_PATH}" ${TAG_FILL}/></g></g><path d="${TAG_PATH}" ${OL}/>
       <path d="${LETTERS}" ${GLYPH} ${DEEPS}/></g>`),
   target: (h) => ({ o: h ? 1 : 0 }),
   draw(p, E) {

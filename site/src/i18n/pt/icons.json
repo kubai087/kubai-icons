@@ -7601,5 +7601,29 @@
 ],
 "utensils-crossed": [
 "Restaurante"
-]
+],
+ "file-doc": ["Documento DOC", "DOCX", "Word", "WPS"],
+ "file-xls": ["Documento XLS", "XLSX", "Excel", "planilha"],
+ "file-ppt": ["Documento PPT", "PPTX", "PowerPoint", "apresentação"],
+ "file-md": ["Documento MD", "Markdown", "README"],
+ "file-txt": ["Documento TXT", "TXT", "texto sem formatação"],
+ "file-ofd": ["Documento OFD", "OFD", "documento"],
+ "text-split-2": ["Dividir em duas linhas", "quebrar linhas", "frases", "legendas"],
+ "text-split-3": ["Dividir em três linhas", "quebrar linhas", "frases", "legendas"],
+ "text-split-4": ["Dividir em quatro linhas", "quebrar linhas", "frases", "legendas"],
+ "language-ja": ["Japonês", "日本語", "あ", "idioma"],
+ "language-zh-hans": ["Chinês simplificado", "中文", "中", "idioma"],
+ "language-zh-hant": ["Chinês tradicional", "中文", "繁", "idioma"],
+ "language-en": ["Inglês", "English", "En", "idioma"],
+ "language-ko": ["Coreano", "한국어", "가", "idioma"],
+ "language-es": ["Espanhol", "Español", "Es", "idioma"],
+ "language-fr": ["Francês", "Français", "Fr", "idioma"],
+ "language-de": ["Alemão", "Deutsch", "De", "idioma"],
+ "language-it": ["Italiano", "It", "idioma"],
+ "language-pt": ["Português", "Pt", "idioma"],
+ "language-ru": ["Russo", "Русский", "Я", "idioma"],
+ "language-tr": ["Turco", "Türkçe", "Tr", "idioma"],
+ "language-vi": ["Vietnamita", "Tiếng Việt", "Vi", "idioma"],
+ "language-th": ["Tailandês", "ไทย", "ก", "idioma"],
+ "language-ar": ["Árabe", "العربية", "ع", "idioma"]
 }

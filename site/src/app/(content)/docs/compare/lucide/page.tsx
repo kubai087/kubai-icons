@@ -10,7 +10,7 @@ export const metadata = learnMeta(HREF, "en");
 const FACTS: [string, string, string][] = [
   ["Style", "Three styles that share names: line, two-tone solid and layered color", "Outline icons drawn with a 2px stroke on a 24×24 grid"],
   ["Hover animation", "Built into every icon: a lock's shackle lifts open, a folder opens", "None built in; icons are static SVG"],
-  ["Icons", "1,770 line, 934 two-tone and 1,096 layered (3,352 with badged and slashed versions)", "More than 1,600"],
+  ["Icons", "1,770 line, 934 two-tone and 1,121 layered (3,376 with badged and slashed versions)", "More than 1,600"],
   ["Variants", "Line: outline, line-duo, fill and solid-tint, with any stroke width above 0. Layered: color and soft, plus badged versions", "One style, with adjustable stroke width"],
   ["Color", "One accent color; light tones, fill tints and gradients are derived from it", "One color for the stroke"],
   ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, React Native, SwiftUI, Flutter, Rust and Go", "React, React Native, Vue, Svelte, Preact, Solid, Angular, Astro, plain JavaScript and static SVG"],

@@ -7214,5 +7214,29 @@
  ],
  "utensils-crossed": [
   "レストラン"
- ]
+ ],
+ "file-doc": ["DOCファイル", "DOCX", "Word", "WPS"],
+ "file-xls": ["XLSファイル", "XLSX", "Excel", "スプレッドシート"],
+ "file-ppt": ["PPTファイル", "PPTX", "PowerPoint", "プレゼンテーション"],
+ "file-md": ["MDファイル", "Markdown", "README"],
+ "file-txt": ["TXTファイル", "TXT", "プレーンテキスト"],
+ "file-ofd": ["OFDファイル", "OFD", "文書"],
+ "text-split-2": ["2行に分割", "改行", "文分割", "字幕"],
+ "text-split-3": ["3行に分割", "改行", "文分割", "字幕"],
+ "text-split-4": ["4行に分割", "改行", "文分割", "字幕"],
+ "language-ja": ["日本語", "あ", "言語"],
+ "language-zh-hans": ["簡体中国語", "中文", "中", "言語"],
+ "language-zh-hant": ["繁体中国語", "中文", "繁", "言語"],
+ "language-en": ["英語", "English", "En", "言語"],
+ "language-ko": ["韓国語", "한국어", "가", "言語"],
+ "language-es": ["スペイン語", "Español", "Es", "言語"],
+ "language-fr": ["フランス語", "Français", "Fr", "言語"],
+ "language-de": ["ドイツ語", "Deutsch", "De", "言語"],
+ "language-it": ["イタリア語", "Italiano", "It", "言語"],
+ "language-pt": ["ポルトガル語", "Português", "Pt", "言語"],
+ "language-ru": ["ロシア語", "Русский", "Я", "言語"],
+ "language-tr": ["トルコ語", "Türkçe", "Tr", "言語"],
+ "language-vi": ["ベトナム語", "Tiếng Việt", "Vi", "言語"],
+ "language-th": ["タイ語", "ไทย", "ก", "言語"],
+ "language-ar": ["アラビア語", "العربية", "ع", "言語"]
 }
