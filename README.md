@@ -137,7 +137,7 @@ The skill uses the line style for requests that mention "line", "outline" or "st
 ### Isometric icons
 
 <p align="center">
-  <img src="assets/readme/isometric.webp" alt="Eight isometric icons in five rows, one for each style: a server rack, a cloud with an arrow, a shield, a database, a laptop, a credit card, a camera and a conveyor belt" width="720">
+  <img src="assets/readme/isometric.webp" alt="Eight isometric icons playing their hover motion in five rows, one for each style: a cloud with an arrow, a shield, a database, a laptop, a credit card, a camera, a server rack and a conveyor belt" width="720">
 </p>
 
 Isometric icons are drawn by a separate skill, `kubai-icons-isometric`, in [`styles/isometric/`](styles/isometric). It draws an object once and renders it in five styles, shown from top to bottom:
@@ -382,7 +382,7 @@ node scripts/check.mjs --only 剪刀,地图 --with 文件夹,邮件,下载
 
 Besides the screenshots it writes `findings.md`: each icon measured against the rules that can be measured, such as motion that stops dead or jumps, size and centring, line widths, thin gaps, outlines that peek out or meet in a spike, and edges with no outline. Each finding points at a likely problem to confirm on the screenshots.
 
-`CHROME` overrides the browser path. The animations in this README come from `node scripts/media.mjs`, which also needs `ffmpeg` and `img2webp`, and the still images from `node tools/readme-images.mjs`.
+`CHROME` overrides the browser path. The animations in this README come from `node scripts/media.mjs`, which also needs `ffmpeg` and `img2webp`. The still images and the animation of the isometric icons come from `node tools/readme-images.mjs`, which needs `ffmpeg` and `webpmux` for the latter.
 
 </details>
 
