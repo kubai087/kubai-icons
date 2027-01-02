@@ -2064,6 +2064,7 @@
   "a sponsor place opened, with its position and the sponsor's name;",
   "an icon opened, copied (with the format) or downloaded;",
   "an icon requested, with the search term, or an icon submitted;",
+  "an isometric icon copied, downloaded, or requested as an image from its address, with its style and nothing about who requested the image;",
   "animations that never stop and are painted in the same layer as the icons.",
   "choose SVG or PNG, then click <0>Download ZIP</0>;",
   "click <0>Copy link</0> to open the same collection on another device or share it with a teammate.",

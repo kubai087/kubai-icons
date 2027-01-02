@@ -1034,6 +1034,7 @@
  "a sponsor place opened, with its position and the sponsor's name;": "открытие спонсорского места, с его расположением и именем спонсора;",
  "an icon opened, copied (with the format) or downloaded;": "открытая, скопированная (с указанием формата) или скачанная иконка;",
  "an icon requested, with the search term, or an icon submitted;": "запрошенная иконка с поисковым запросом или отправленная иконка;",
+ "an isometric icon copied, downloaded, or requested as an image from its address, with its style and nothing about who requested the image;": "изометрическая иконка, скопированная, скачанная или запрошенная как изображение по её адресу, с указанием стиля и без каких-либо сведений о том, кто запросил изображение;",
  "animations that never stop and are painted in the same layer as the icons.": "анимации, которые никогда не останавливаются и отрисовываются в одном слое с иконками.",
  "choose SVG or PNG, then click <0>Download ZIP</0>;": "выбрать формат SVG или PNG и нажать <0>Скачать ZIP</0>;",
  "click <0>Copy link</0> to open the same collection on another device or share it with a teammate.": "нажать <0>Копировать ссылку</0>, чтобы открыть ту же коллекцию на другом устройстве или поделиться ею с коллегой.",

@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { isoAddress, isoExportOptions } from '../site/src/lib/isometric';
 import { LOOKS, render } from '../styles/isometric/looks/index.mjs';
 import { onRequestGet } from '../functions/api/isometric/[style]/[name].js';
@@ -53,6 +53,33 @@ describe('/api/isometric/<style>/<name>.svg', () => {
     ['soft/folder.svg?color=red', 400], ['soft/folder.svg?color=%22%3E%3Cscript%3E', 400], ['soft/folder.svg?size=4096', 400], ['soft/folder.svg?dark=yes', 400],
     ['soft/folder.png', 404], ['soft/nope.svg', 404], ['soft/constructor.svg', 404], ['constructor/folder.svg', 404], ['loud/folder.svg', 404],
   ])('rejects %s', async (path, status) => { expect((await get(path)).status).toBe(status); });
+});
+
+describe('the statistics of /api/isometric', () => {
+  const env = { UMAMI_SRC: 'https://stats.test/script.js', UMAMI_WEBSITE_ID: 'site-id' };
+  const ask = async (file, { headers, ...rest } = { env }) => {
+    const sent = vi.fn(async () => { throw new Error('offline'); }), waiting = [];
+    vi.stubGlobal('fetch', sent);
+    const res = await onRequestGet({ params: { style: 'soft', name: file }, request: new Request(`https://example.test/api/isometric/soft/${file}?size=64`, { headers }), waitUntil: (p) => waiting.push(p), ...rest });
+    await Promise.all(waiting);
+    return { res, sent };
+  };
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('counts a picture by its icon and style, with nothing about the caller, and draws it when the count fails', async () => {
+    const { res, sent } = await ask('folder.svg', { env, headers: { 'User-Agent': 'their browser', Referer: 'https://their.site/page', 'CF-Connecting-IP': '203.0.113.7' } });
+    expect(res.status).toBe(200);
+    expect(sent).toHaveBeenCalledTimes(1);
+    const [address, { body, headers }] = sent.mock.calls[0];
+    expect(String(address)).toBe('https://stats.test/api/send');
+    expect(JSON.parse(body)).toMatchObject({ type: 'event', payload: { website: 'site-id', hostname: 'example.test', url: '/api/isometric/soft/folder.svg', name: 'image_request', data: { icon: 'isometric/folder', style: 'soft' } } });
+    expect(body + JSON.stringify(headers)).not.toMatch(/their|203\.0\.113\.7/);
+  });
+
+  it.each([
+    ['without the settings', 'folder.svg', {}], ['for an unknown icon', 'nope.svg', { env }],
+    ['for Do Not Track', 'folder.svg', { env, headers: { DNT: '1' } }], ['for Global Privacy Control', 'folder.svg', { env, headers: { 'Sec-GPC': '1' } }],
+  ])('counts nothing %s', async (_, file, options) => { expect((await ask(file, options)).sent).not.toHaveBeenCalled(); });
 });
 
 describe('the code that follows the settings of the isometric page', () => {

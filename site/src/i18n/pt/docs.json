@@ -1034,6 +1034,7 @@
  "a sponsor place opened, with its position and the sponsor's name;": "um espaço de patrocínio aberto, com a posição e o nome do patrocinador;",
  "an icon opened, copied (with the format) or downloaded;": "um ícone aberto, copiado (com o formato) ou baixado;",
  "an icon requested, with the search term, or an icon submitted;": "um ícone solicitado, com o termo de pesquisa, ou um ícone enviado;",
+ "an isometric icon copied, downloaded, or requested as an image from its address, with its style and nothing about who requested the image;": "um ícone isométrico copiado, baixado ou solicitado como imagem pelo seu endereço, com seu estilo e sem nenhuma informação sobre quem solicitou a imagem;",
  "animations that never stop and are painted in the same layer as the icons.": "animações que nunca param e são pintadas na mesma camada de composição dos ícones.",
  "choose SVG or PNG, then click <0>Download ZIP</0>;": "escolher SVG ou PNG e clicar em <0>Baixar ZIP</0>;",
  "click <0>Copy link</0> to open the same collection on another device or share it with a teammate.": "clicar em <0>Copiar link</0> para abrir a mesma coleção em outro dispositivo ou compartilhá-la com alguém da equipe.",

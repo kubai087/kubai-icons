@@ -1034,6 +1034,7 @@
  "a sponsor place opened, with its position and the sponsor's name;": "開啟贊助位，包括其位置和贊助商名稱；",
  "an icon opened, copied (with the format) or downloaded;": "開啟、複製（含格式）或下載圖示；",
  "an icon requested, with the search term, or an icon submitted;": "申請圖示（含搜尋字詞），或提交圖示；",
+ "an isometric icon copied, downloaded, or requested as an image from its address, with its style and nothing about who requested the image;": "複製、下載 2.5D 圖示，或透過其網址請求圖片，包括其風格，但不含圖片請求者的任何資訊；",
  "animations that never stop and are painted in the same layer as the icons.": "持續執行的動畫，且與圖示繪製在同一個合成層中。",
  "choose SVG or PNG, then click <0>Download ZIP</0>;": "選擇 SVG 或 PNG，接著點擊<0>下載 ZIP</0>；",
  "click <0>Copy link</0> to open the same collection on another device or share it with a teammate.": "點擊<0>複製連結</0>，在另一台裝置開啟同一組收藏，或分享給團隊成員。",

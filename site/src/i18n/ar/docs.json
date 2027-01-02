@@ -1034,6 +1034,7 @@
  "a sponsor place opened, with its position and the sponsor's name;": "فتح مساحة راعٍ، مع موضعها واسم الراعي؛",
  "an icon opened, copied (with the format) or downloaded;": "أيقونة فُتحت أو نُسخت (مع الصيغة) أو نُزّلت؛",
  "an icon requested, with the search term, or an icon submitted;": "أيقونة طُلبت، مع عبارة البحث، أو أيقونة أُرسلت؛",
+ "an isometric icon copied, downloaded, or requested as an image from its address, with its style and nothing about who requested the image;": "أيقونة متساوية القياس نُسخت أو نُزّلت أو طُلبت كصورة من عنوانها، مع نمطها ومن دون أي معلومات عمّن طلب الصورة؛",
  "animations that never stop and are painted in the same layer as the icons.": "حركات لا تتوقف أبدًا وتُرسم في الطبقة نفسها مع الأيقونات.",
  "choose SVG or PNG, then click <0>Download ZIP</0>;": "اختيار SVG أو PNG، ثم النقر على <0>تنزيل ZIP</0>؛",
  "click <0>Copy link</0> to open the same collection on another device or share it with a teammate.": "النقر على <0>نسخ الرابط</0> لفتح المجموعة نفسها على جهاز آخر أو مشاركتها مع زميل في الفريق.",

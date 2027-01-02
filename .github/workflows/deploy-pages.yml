@@ -86,6 +86,13 @@ jobs:
           NEXT_PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.UMAMI_WEBSITE_ID }}
           NEXT_PUBLIC_UMAMI_SRC: ${{ vars.UMAMI_SRC }}
           NEXT_PUBLIC_PLAUSIBLE_DOMAIN: ${{ vars.PLAUSIBLE_DOMAIN }}
+      # functions/ reads its settings from wrangler.toml, not from the environment of the build.
+      - name: Turn on analytics for the image API
+        if: vars.UMAMI_WEBSITE_ID != '' && vars.UMAMI_SRC != ''
+        run: printf '\n[vars]\nUMAMI_WEBSITE_ID = "%s"\nUMAMI_SRC = "%s"\n' "$UMAMI_WEBSITE_ID" "$UMAMI_SRC" >> wrangler.toml
+        env:
+          UMAMI_WEBSITE_ID: ${{ vars.UMAMI_WEBSITE_ID }}
+          UMAMI_SRC: ${{ vars.UMAMI_SRC }}
       - name: Keep the sitemap that is live now
         run: curl -fsS https://icons.kubai.design/sitemap.xml -o previous-sitemap.xml || true
       - name: Publish
