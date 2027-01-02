@@ -91,5 +91,6 @@ It is only a skill of its own: installing the whole repository as `kubai-icons` 
 node styles/isometric/check.mjs --only cloud --with lock       # sheets and findings.md in styles/isometric/check-out/
 node styles/isometric/export.mjs --style soft --only cloud,lock --size 128 --out icons/
 node styles/isometric/export.mjs --style all --only cloud --primary '#0FBF8C' --out icons/   # one folder for each style
+node styles/isometric/export.mjs --hover --only cloud,lock --out icons/   # SVG files that play the hover motion without a script
 node styles/isometric/preview.mjs --style all --only cloud,lock --out preview/   # hover.html, to try the motion
 ```
