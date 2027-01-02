@@ -16,6 +16,8 @@ concurrency:
 jobs:
   library:
     name: Icons, packages and site
+    needs: changes
+    if: needs.changes.outputs.library == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -66,6 +68,10 @@ jobs:
           path: check-out/
           if-no-files-found: ignore
 
+  # What a change needs. The library job runs for everything but a change that only touches the
+  # repository's own docs: the Markdown files listed below, docs/ and the README images. SKILL.md,
+  # PROMPT.md and the READMEs of the packages are released, so they are not among them.
+  #
   # Which of the skill's self-checks a change needs: the gallery (src/, scripts/, index.html),
   # the two-tone style (styles/duotone/) or the line style. A pull request is compared with the
   # base its merge commit was built on (the merge commit's first parent), a push to master with
@@ -82,6 +88,7 @@ jobs:
     name: What changed
     runs-on: ubuntu-latest
     outputs:
+      library: ${{ steps.diff.outputs.library }}
       gallery: ${{ steps.diff.outputs.gallery }}
       duotone: ${{ steps.diff.outputs.duotone }}
       skill: ${{ steps.diff.outputs.skill }}
@@ -105,7 +112,7 @@ jobs:
         run: |
           out() { printf '%s\n' "$@" | tee -a "$GITHUB_OUTPUT"; }
           everything() {
-            out gallery=true duotone=true skill=true swift=true go=true flutter=true rust=true nsh=true line=all line_names= \
+            out library=true gallery=true duotone=true skill=true swift=true go=true flutter=true rust=true nsh=true line=all line_names= \
               "line_shards=[$(seq 0 $((SHARDS - 1)) | paste -sd, -)]"
             exit 0
           }
@@ -120,6 +127,10 @@ jobs:
           files=$(git diff --name-only "$base")
           has() { if printf '%s\n' "$files" | grep -qE "$1"; then echo true; else echo false; fi; }
           [ "$(has '^(\.github/workflows/ci\.yml|package\.json|package-lock\.json)$')" = true ] && everything
+          # without renames, so that a file moved into docs/ also counts where it was
+          beyond_docs=$(git diff --no-renames --name-only "$base" | grep -vE '^((README|CONTRIBUTING|CODE_OF_CONDUCT|SECURITY|LICENSING)\.md|docs/[^/]+\.md|assets/readme/.*)$' || true)
+          library=false
+          [ -n "$beyond_docs" ] && library=true
           gallery=$(has '^(src/|scripts/|index\.html$)')
           duotone=$(has '^styles/duotone/')
           skill=false
@@ -134,7 +145,7 @@ jobs:
           else
             out line=none line_names= 'line_shards=[]'
           fi
-          out "gallery=$gallery" "duotone=$duotone" "skill=$skill"
+          out "library=$library" "gallery=$gallery" "duotone=$duotone" "skill=$skill"
           # the Swift package: its source, the two-tone icons and motion it draws, its tools
           out "swift=$(has '^(packages/swift/|icons/|badges/|icons-duotone/|icons-line/|packages/core/src/|styles/line/states\.mjs$|packages/react-native/src/(node|path)\.js$|tools/swift|tools/line-film|tools/build\.mjs$|tools/registry\.mjs$)')"
           # the Go packages: their generator and runtime, their source, and the icons they are generated from
@@ -489,8 +500,8 @@ jobs:
     steps:
       - name: Require the library, skill, line, Swift, Go, Flutter, Rust and NSH jobs to pass
         run: |
-          test "${{ needs.library.result }}" = success
           test "${{ needs.changes.result }}" = success
+          if [ "${{ needs.changes.outputs.library }}" != false ]; then test "${{ needs.library.result }}" = success; fi
           if [ "${{ needs.changes.outputs.skill }}" = true ]; then test "${{ needs.skill.result }}" = success; fi
           if [ "${{ needs.changes.outputs.line }}" != none ]; then test "${{ needs.line.result }}" = success; fi
           if [ "${{ needs.changes.outputs.swift }}" = true ]; then test "${{ needs.swift.result }}" = success; fi
