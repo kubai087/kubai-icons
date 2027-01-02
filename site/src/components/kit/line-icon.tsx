@@ -29,9 +29,10 @@ const shapedIcon = (icon: KubaiIconData, markup: string): KubaiIconData => ({ ..
 /**
  * A line-style icon (kubai-icons/line), drawn live at the stroke width, variant and shape chosen in
  * the browser unless given (a given stroke or variant keeps the shape). It plays its motion when the pointer enters the nearest
- * [data-kubai-trigger] (the tile), like the other styles, or while `hover` is set.
+ * [data-kubai-trigger] (the tile), like the other styles, or while `hover` is set. With `take`, touch
+ * is left to the caller: a new one puts the icon back to rest, from where it plays again.
  */
-export function LineIcon({ name, size, color, variant, s, hover, badgeColor }: { name: string; size: number; color: string; variant?: LineVariant; s?: number; hover?: boolean; badgeColor?: string }) {
+export function LineIcon({ name, size, color, variant, s, hover, take, badgeColor }: { name: string; size: number; color: string; variant?: LineVariant; s?: number; hover?: boolean; take?: number; badgeColor?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const ctl = useRef<((on: boolean) => void) | null>(null);
   // Shaped icons follow the settings one drawn set at a time; as shipped they follow at once.
@@ -46,6 +47,7 @@ export function LineIcon({ name, size, color, variant, s, hover, badgeColor }: {
   }, [shipped, round, markup]);
   // While a new drawing is on its way, the icon keeps the one it has.
   const icon = ready ?? (last.current?.name === name ? last.current : undefined);
+  const touchless = take !== undefined;
   // Drawn before the browser paints, so a tile never shows a frame without its icon.
   useLayoutEffect(() => {
     const el = ref.current;
@@ -60,7 +62,8 @@ export function LineIcon({ name, size, color, variant, s, hover, badgeColor }: {
     const play = (on: boolean) => { if (on) c ??= animate(svg, icon, { variant: v }); c?.hover(on); };
     ctl.current = play;
     const trigger = (el.closest("[data-kubai-trigger]") as HTMLElement | null) ?? el;
-    const enter = () => play(true), leave = () => play(false);
+    const ours = (e: PointerEvent) => !touchless || e.pointerType === "mouse";
+    const enter = (e: PointerEvent) => { if (ours(e)) play(true); }, leave = (e: PointerEvent) => { if (ours(e)) play(false); };
     trigger.addEventListener("pointerenter", enter);
     trigger.addEventListener("pointerleave", leave);
     return () => {
@@ -69,10 +72,10 @@ export function LineIcon({ name, size, color, variant, s, hover, badgeColor }: {
       c?.destroy();
       ctl.current = null;
     };
-  }, [icon, v, sw, size, color, badgeColor]);
+  }, [icon, v, sw, size, color, badgeColor, take, touchless]);
   useEffect(() => {
     if (hover !== undefined) ctl.current?.(hover);
-  }, [hover, icon, v, sw, size, color, badgeColor]);
+  }, [hover, icon, v, sw, size, color, badgeColor, take]);
   return (
     <span className="grid place-items-center" style={{ width: size, height: size }}>
       {!icon && <IconWait size={size} />}
