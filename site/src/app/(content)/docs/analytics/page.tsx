@@ -16,6 +16,7 @@ export default function Page() {
           <p>The website uses its self-hosted analytics service, trace.0http.com, to count page views and the product events below, to identify missing icons and commonly used formats:</p>
           <ul>
             <li>an icon opened, copied (with the format) or downloaded;</li>
+            <li>an isometric icon copied, downloaded, or requested as an image from its address, with its style and nothing about who requested the image;</li>
             <li>a collection downloaded, with its size and format;</li>
             <li>a search term, and whether it returned results;</li>
             <li>a category filter or style switch, or an install or style command copied;</li>

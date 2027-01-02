@@ -1034,6 +1034,7 @@
  "a sponsor place opened, with its position and the sponsor's name;": "açılan sponsor alanı, konumu ve sponsorun adıyla birlikte;",
  "an icon opened, copied (with the format) or downloaded;": "açılan, kopyalanan (biçimiyle) veya indirilen bir simge;",
  "an icon requested, with the search term, or an icon submitted;": "arama sözcüğüyle birlikte istenen bir simge veya gönderilen bir simge;",
+ "an isometric icon copied, downloaded, or requested as an image from its address, with its style and nothing about who requested the image;": "kopyalanan, indirilen veya adresinden görsel olarak istenen bir izometrik simge, stiliyle birlikte ve görseli kimin istediğine dair hiçbir bilgi olmadan;",
  "animations that never stop and are painted in the same layer as the icons.": "hiç durmayan ve simgelerle aynı katmanda boyanan animasyonlar.",
  "choose SVG or PNG, then click <0>Download ZIP</0>;": "SVG veya PNG seçip <0>ZIP indir</0> düğmesine tıklayabilir;",
  "click <0>Copy link</0> to open the same collection on another device or share it with a teammate.": "aynı koleksiyonu başka bir cihazda açmak veya bir ekip arkadaşınızla paylaşmak için <0>Bağlantıyı kopyala</0> düğmesine tıklayabilirsiniz.",

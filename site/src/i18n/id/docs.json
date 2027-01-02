@@ -1034,6 +1034,7 @@
  "a sponsor place opened, with its position and the sponsor's name;": "tempat sponsor yang dibuka, beserta posisinya dan nama sponsor;",
  "an icon opened, copied (with the format) or downloaded;": "ikon yang dibuka, disalin (beserta formatnya), atau diunduh;",
  "an icon requested, with the search term, or an icon submitted;": "ikon yang diminta, beserta kata pencarian, atau ikon yang dikirim;",
+ "an isometric icon copied, downloaded, or requested as an image from its address, with its style and nothing about who requested the image;": "ikon isometrik yang disalin, diunduh, atau diminta sebagai gambar dari alamatnya, beserta gayanya dan tanpa informasi apa pun tentang siapa yang meminta gambar itu;",
  "animations that never stop and are painted in the same layer as the icons.": "animasi yang tidak pernah berhenti dan digambar pada lapisan yang sama dengan ikon.",
  "choose SVG or PNG, then click <0>Download ZIP</0>;": "memilih SVG atau PNG, lalu mengeklik <0>Unduh ZIP</0>;",
  "click <0>Copy link</0> to open the same collection on another device or share it with a teammate.": "mengeklik <0>Salin tautan</0> untuk membuka koleksi yang sama di perangkat lain atau membagikannya kepada rekan tim.",

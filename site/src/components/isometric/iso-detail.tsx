@@ -162,7 +162,7 @@ export function IsoDetail({ icon, categories, look, drawn, style, onStyle, prima
             <SizeField icon={RulerIcon} className="max-md:grow" label={tr("Icon size", "尺寸")} commonLabel={tr("Common icon sizes", "常用尺寸")} pixelsLabel={tr("Icon size in pixels", "尺寸（像素）")} value={size} onChange={setSize} {...FILE} />
           </div>
           <div className="flex gap-2">
-            <ExportButton name={`${icon.name}-${drawn}`} track={`isometric/${icon.name}`} color={color} svgText={svgText} onCopied={play} copies={copies} png={{ size, scales: [1, 2, 3] }} />
+            <ExportButton name={`${icon.name}-${drawn}`} track={`isometric/${icon.name}`} look={drawn} color={color} svgText={svgText} onCopied={play} copies={copies} png={{ size, scales: [1, 2, 3] }} />
           </div>
         </div>
         <Tabs defaultValue="HTML" className="min-w-0 grow gap-0">
@@ -172,7 +172,7 @@ export function IsoDetail({ icon, categories, look, drawn, style, onStyle, prima
             {Object.entries(snippets).map(([k, code]) => <CodeBlock key={k} joined code={code} className="invisible [grid-area:1/1]" />)}
             {Object.entries(snippets).map(([k, code]) => (
               <TabsContent key={k} value={k} className="[grid-area:1/1] inert:hidden">
-                <CodeBlock joined code={code} html={highlightSnippet(code)} className="h-full overflow-hidden" onCopy={() => track("icon_copy", { icon: `isometric/${icon.name}`, format: k.toLowerCase() })} />
+                <CodeBlock joined code={code} html={highlightSnippet(code)} className="h-full overflow-hidden" onCopy={() => track("icon_copy", { icon: `isometric/${icon.name}`, style: drawn, format: k.toLowerCase() })} />
               </TabsContent>
             ))}
           </div>

@@ -108,11 +108,13 @@ export function ColorField({ name, style, color, onColor }: { name: string; styl
 
 /**
  * Copies the drawing as SVG, and downloads it. `name` is the file's, `track` the icon's in the statistics.
+ * `look`: the style it is drawn in, for the statistics, where the icon's name does not tell.
  * `png`: the size a PNG is made for, in pixels, and the screen densities to offer it at.
  */
-export function ExportButton({ name, track: icon, color, svgText, onCopied, copies = [], png: sizes = { size: PNG_SIZE, scales: [1] } }: {
+export function ExportButton({ name, track: icon, look, color, svgText, onCopied, copies = [], png: sizes = { size: PNG_SIZE, scales: [1] } }: {
   name: string;
   track: string;
+  look?: string;
   color: string;
   svgText: () => string;
   onCopied?: () => void;
@@ -120,12 +122,12 @@ export function ExportButton({ name, track: icon, color, svgText, onCopied, copi
   copies?: { label: string; format: string; text: () => string }[];
   png?: { size: number; scales: number[] };
 }) {
-  const tr = useTr();
+  const tr = useTr(), about = { icon, ...(look && { style: look }) };
   const save = (format: "svg" | "png", file: Blob, scale = 1) => {
     download(`${name}${scale > 1 ? `@${scale}x` : ""}.${format}`, file);
     sound("download");
     toast.success(tr("Downloaded", "已下载"));
-    track("icon_download", { icon, format });
+    track("icon_download", { ...about, format });
   };
   // A copy also plays the icon's motion and blooms sparks from the button.
   const copy = async (e: React.MouseEvent<HTMLElement>) => {
@@ -133,7 +135,7 @@ export function ExportButton({ name, track: icon, color, svgText, onCopied, copi
     if (!(await copyText(svgText()))) return;
     onCopied?.();
     burst(button, color);
-    track("icon_copy", { icon, format: "svg" });
+    track("icon_copy", { ...about, format: "svg" });
   };
   const svg = () => save("svg", new Blob([svgText()], { type: "image/svg+xml" }));
   const png = async (scale: number) => save("png", await svgToPng(svgText(), sizes.size * scale), scale);
@@ -150,7 +152,7 @@ export function ExportButton({ name, track: icon, color, svgText, onCopied, copi
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" sideOffset={6} className="w-auto min-w-36">
           {copies.map(({ label, format, text }) => (
-            <DropdownMenuItem key={format} className="px-2.5 py-2" onClick={async () => { if (await copyText(text())) { onCopied?.(); track("icon_copy", { icon, format }); } }}>{label}</DropdownMenuItem>
+            <DropdownMenuItem key={format} className="px-2.5 py-2" onClick={async () => { if (await copyText(text())) { onCopied?.(); track("icon_copy", { ...about, format }); } }}>{label}</DropdownMenuItem>
           ))}
           {copies.length > 0 && <DropdownMenuSeparator />}
           <DropdownMenuItem className="px-2.5 py-2" onClick={svg}>{tr("Download {format}", "下载 {format}", { format: "SVG" })}</DropdownMenuItem>
