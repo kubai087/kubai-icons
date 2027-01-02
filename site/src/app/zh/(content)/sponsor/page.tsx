@@ -17,10 +17,11 @@ export default function Page() {
       <h2>首页赞助</h2>
       <ul className="space-y-2">
         <li>在首页展示你的 Logo、名称和一句介绍，并链接到你的网站。</li>
+        <li>在文档页和图标详情页轮换展示，每页展示一家赞助商。</li>
         <li>网站的所有语言版本都会展示，介绍文字会翻译成对应语言。</li>
         <li>在 GitHub 仓库的 README 中展示你的 Logo。</li>
         <li>在 X 上发布一条介绍你的产品的宣传帖子。</li>
-        <li>共三个位置，按月付费，订阅期间持续展示。</li>
+        <li>共三个位置，可按月或按年付费，订阅期间持续展示。</li>
       </ul>
       <SponsorPay kind="home" />
       <h2>合作伙伴</h2>

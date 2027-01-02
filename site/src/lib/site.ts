@@ -50,6 +50,10 @@ export const SPONSOR_PLACES = 3;
 export const SPONSOR_CARD_PRICE = 89;
 /** Where a sponsor card is paid for. */
 export const SPONSOR_CHECKOUT = "https://buy.stripe.com/28E7sMcNDavJ4R9aE1cV208";
+/** What a sponsor card costs when a year is paid at once, in US dollars: ten months. */
+export const SPONSOR_CARD_YEAR_PRICE = 890;
+/** Where a year of a sponsor card is paid for. */
+export const SPONSOR_YEAR_CHECKOUT = "https://buy.stripe.com/9B69AU5lbgU797p8vTcV20a";
 /** What a card on the partners page costs, once, in US dollars. */
 export const PARTNER_PRICE = 100;
 /** Where a card on the partners page is paid for. */

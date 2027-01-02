@@ -174,7 +174,7 @@
   "Loading…": "Yükleniyor…",
   "Lock": "Kilit",
   "Lody becomes a sponsor": "Lody sponsor oldu",
-  "Logo and intro on the home page, in {count} languages": "Logonuz ve kısa tanıtımınız {count} dilde ana sayfada",
+  "Logo and intro on the home page, and in turn on docs and icon pages, in {count} languages": "Logonuz ve kısa tanıtımınız {count} dilde ana sayfada, ayrıca dönüşümlü olarak belge ve simge sayfalarında",
   "Looks like": "Görünüm",
   "Lucide": "Lucide",
   "Marks": "İşaretler",
@@ -480,5 +480,12 @@
   "orange": "turuncu",
   "celebrate": "kutla",
   "Isometric icons are here": "2.5D simgeler geldi",
-  "Five styles in any color, animated on hover. Made for feature sections and slides.": "Her renkte kullanılabilen, üzerine gelince hareketlenen beş stil. Özellik bölümleri ve sunumlar için ideal."
+  "Five styles in any color, animated on hover. Made for feature sections and slides.": "Her renkte kullanılabilen, üzerine gelince hareketlenen beş stil. Özellik bölümleri ve sunumlar için ideal.",
+  "Billing period": "Faturalandırma dönemi",
+  "Monthly": "Aylık",
+  "Yearly": "Yıllık",
+  "Two months free": "İki ay ücretsiz",
+  "{price} / year": "Yıllık {price}",
+  "{percent}% off": "%{percent} indirim",
+  "Sponsor": "Sponsor"
 }

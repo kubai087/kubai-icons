@@ -9,7 +9,8 @@ import LineStar from "kubai-icons-react/line/icons/star";
 import LineUsers from "kubai-icons-react/line/icons/users";
 import { COUNTS } from "@/components/hero-stats";
 import { CreditCardIcon, XBrandIcon } from "@/components/kit/ui-icons";
-import { card } from "@/components/kit/styles";
+import { Segmented } from "@/components/kit/segmented";
+import { card, dialogPad } from "@/components/kit/styles";
 import { buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Drawer, DrawerBody, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger, drawerEnd } from "@/components/ui/drawer";
@@ -17,7 +18,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { track } from "@/lib/analytics";
 import { LANGUAGES } from "@/lib/i18n";
 import { roughly } from "@/lib/roughly";
-import { AUTHOR_MESSAGE, PARTNER_CHECKOUT, PARTNER_PRICE, SPONSOR_CARD_PRICE, SPONSOR_CHECKOUT, STARS_FALLBACK, TRAFFIC } from "@/lib/site";
+import { AUTHOR_MESSAGE, PARTNER_CHECKOUT, PARTNER_PRICE, SPONSOR_CARD_PRICE, SPONSOR_CARD_YEAR_PRICE, SPONSOR_CHECKOUT, SPONSOR_YEAR_CHECKOUT, STARS_FALLBACK, TRAFFIC } from "@/lib/site";
 import { useTr } from "@/lib/use-locale";
 import { usePhone } from "@/lib/use-phone";
 import { cn } from "@/lib/utils";
@@ -104,16 +105,78 @@ export function Stats({ className }: { className?: string }) {
   );
 }
 
-type OfferProps = {
-  /** Where the offer was opened from, for the counts of clicks. */
-  place: string;
-  title: ReactNode;
-  lead: string;
+type Plan = {
   /** In US dollars. */
   price: number;
   /** How the price is charged, with {price} where the price goes. */
   terms: string;
   checkout: string;
+};
+type Billing = "month" | "year";
+
+/** What paying by the year saves, after its name in the switch. It lies as far from the option's end as from its top and bottom. */
+const offMark = "ms-0.5 -me-2 inline-flex h-[18px] shrink-0 items-center rounded-[calc(var(--radius)*0.45)] bg-brand px-1.25 text-caption leading-none font-semibold text-white tabular-nums dark:text-background pointer-coarse:-me-1.5 pointer-coarse:h-[22px] pointer-coarse:px-1.5";
+
+/** The plan to show, and a switch between paying by the month and by the year where a place offers both. */
+function useBilling(monthly: Plan, yearly?: Plan) {
+  const tr = useTr();
+  const [billing, setBilling] = useState<Billing>("month");
+  const picker = yearly && (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+      <Segmented<Billing>
+        value={billing}
+        onChange={setBilling}
+        label={tr("Billing period", "付费周期")}
+        options={[{ value: "month", label: tr("Monthly", "月付") }, { value: "year", label: <>{tr("Yearly", "年付")}<span className={offMark}>{tr("{percent}% off", "{percent}% off", { percent: Math.round((1 - yearly.price / (monthly.price * 12)) * 100) })}</span></> }]}
+      />
+      {/* Holds its space by the month too, so the panel keeps its height between the two. */}
+      <span className={cn("text-caption text-muted-foreground", billing !== "year" && "invisible")}>{tr("Two months free", "减免 2 个月费用")}</span>
+    </div>
+  );
+  return { plan: yearly && billing === "year" ? yearly : monthly, billing: yearly && billing, picker };
+}
+
+/** A plan's price, with how it is charged around it in the order of each language. */
+function Price({ plan }: { plan: Plan }) {
+  const [before, after] = plan.terms.split("{price}");
+  return (
+    <p className="text-control text-muted-foreground">
+      {before}
+      <span className="text-title leading-none font-semibold text-foreground tabular-nums">${plan.price}</span>
+      {after}
+    </p>
+  );
+}
+
+/** Asks about a place on X. */
+function AskLink({ place }: { place: string }) {
+  const tr = useTr();
+  return (
+    <a data-slot="button" href={AUTHOR_MESSAGE} target="_blank" rel="noreferrer" onClick={() => track("sponsor_contact", { place })} className={buttonVariants({ size: "lg", variant: "outline" })}>
+      <XBrandIcon data-icon="inline-start" />
+      {tr("Ask on X", "在 X 上咨询")}
+    </a>
+  );
+}
+
+/** Opens the payment page of a plan. */
+function PayLink({ plan, place, billing, size, children }: { plan: Plan; place: string; billing?: Billing; size: "lg" | "xl"; children: ReactNode }) {
+  return (
+    <a data-slot="button" href={plan.checkout} target="_blank" rel="noreferrer" data-kubai-trigger onClick={() => track("sponsor_checkout", billing ? { place, billing } : { place })} className={buttonVariants({ size })}>
+      <CreditCardIcon data-icon="inline-start" />
+      {children}
+    </a>
+  );
+}
+
+type OfferProps = {
+  /** Where the offer was opened from, for the counts of clicks. */
+  place: string;
+  title: ReactNode;
+  lead: string;
+  plan: Plan;
+  /** What a year costs when it is paid at once, where a place offers that. */
+  yearly?: Plan;
   pay: string;
   trigger: ReactElement;
   children: ReactNode;
@@ -123,31 +186,22 @@ type OfferProps = {
 };
 
 /** Opens a paid place's price and the site's numbers, with links to get in touch and to pay: a dialog, or a drawer on phones. */
-function Offer({ place, title, lead, price, terms, checkout, pay, trigger, children, open, onOpenChange }: OfferProps) {
+function Offer({ place, title, lead, plan: monthly, yearly, pay, trigger, children, open, onOpenChange }: OfferProps) {
   const tr = useTr();
   const phone = usePhone();
   const change = (next: boolean) => {
     if (next) track("sponsor_open", { place, sponsor: "open" });
     onOpenChange?.(next);
   };
-  const [before, after] = terms.split("{price}");
+  const { plan, billing, picker } = useBilling(monthly, yearly);
   const footer = (
     <>
+      {picker}
       <div className="flex items-center justify-between gap-3">
-        <p className="text-control text-muted-foreground">
-          {before}
-          <span className="text-title leading-none font-semibold text-foreground tabular-nums">${price}</span>
-          {after}
-        </p>
-        <a href={AUTHOR_MESSAGE} target="_blank" rel="noreferrer" onClick={() => track("sponsor_contact", { place })} className={buttonVariants({ size: "lg", variant: "outline" })}>
-          <XBrandIcon data-icon="inline-start" />
-          {tr("Ask on X", "在 X 上咨询")}
-        </a>
+        <Price plan={plan} />
+        <AskLink place={place} />
       </div>
-      <a href={checkout} target="_blank" rel="noreferrer" data-kubai-trigger onClick={() => track("sponsor_checkout", { place })} className={buttonVariants({ size: "xl" })}>
-        <CreditCardIcon data-icon="inline-start" />
-        {pay}
-      </a>
+      <PayLink plan={plan} place={place} billing={billing} size="xl">{pay}</PayLink>
     </>
   );
 
@@ -180,7 +234,7 @@ function Offer({ place, title, lead, price, terms, checkout, pay, trigger, child
       <DialogContent className="gap-0 p-0 sm:max-w-md">
         <ScrollArea className="max-h-[calc(100dvh-2rem)] rounded-[inherit]" viewClassName="rounded-[inherit] [--scrollbar-ends:12px]">
           <Stage />
-          <div className="flex flex-col gap-5 p-panel">
+          <div className={cn("flex flex-col gap-5", dialogPad)}>
             <div className="flex flex-col gap-0.5">
               <DialogTitle>{title}</DialogTitle>
               <DialogDescription className="text-pretty">{lead}</DialogDescription>
@@ -194,10 +248,17 @@ function Offer({ place, title, lead, price, terms, checkout, pay, trigger, child
   );
 }
 
-/** An offer's title, with a red heart after it that looks as tall as a capital letter: slightly taller, since it narrows to a point. */
+/** An offer's title, with a red heart after it. The heart is sized by the text, a little taller than a capital letter, and centred on it. */
 const Title = ({ children }: { children: string }) => (
-  <>{children}<Heart aria-hidden size={26} color="#EF4444" className="ms-1.25 inline-block size-6.5 align-[-0.21em]" /></>
+  <>{children}<Heart aria-hidden size={20} color="#EF4444" className="ms-1 inline-block size-[1.25em] align-[-0.23em]" /></>
 );
+
+type Tr = ReturnType<typeof useTr>;
+const sponsorPlans = (tr: Tr): { plan: Plan; yearly: Plan } => ({
+  plan: { price: SPONSOR_CARD_PRICE, terms: tr("{price} / month", "{price} / 月"), checkout: SPONSOR_CHECKOUT },
+  yearly: { price: SPONSOR_CARD_YEAR_PRICE, terms: tr("{price} / year", "{price} / 年"), checkout: SPONSOR_YEAR_CHECKOUT },
+});
+const partnerPlan = (tr: Tr): Plan => ({ price: PARTNER_PRICE, terms: `{price} ${tr("one-time", "一次性付款")}`, checkout: PARTNER_CHECKOUT });
 
 /** What an open sponsor card on the home page costs. */
 export function SponsorOffer(props: Pick<OfferProps, "place" | "trigger" | "children" | "open" | "onOpenChange">) {
@@ -206,10 +267,8 @@ export function SponsorOffer(props: Pick<OfferProps, "place" | "trigger" | "chil
     <Offer
       {...props}
       title={<Title>{tr("Sponsor {name}", "赞助 {name}", { name: "Kubai Icons" })}</Title>}
-      lead={tr("Logo and intro on the home page, in {count} languages", "在首页展示你的 Logo 和介绍，覆盖 {count} 种语言", { count: LANGUAGES.length })}
-      price={SPONSOR_CARD_PRICE}
-      terms={tr("{price} / month", "{price} / 月")}
-      checkout={SPONSOR_CHECKOUT}
+      lead={tr("Logo and intro on the home page, and in turn on docs and icon pages, in {count} languages", "在首页展示你的 Logo 和介绍，并在文档页和图标详情页轮换展示，覆盖 {count} 种语言", { count: LANGUAGES.length })}
+      {...sponsorPlans(tr)}
       pay={tr("Sponsor now", "立即赞助")}
     />
   );
@@ -224,9 +283,7 @@ export function PartnerOffer(props: Pick<OfferProps, "trigger" | "children">) {
       place="partner"
       title={<Title>{tr("Become a partner", "成为合作伙伴")}</Title>}
       lead={tr("Site preview and link on the partners page, for good", "在合作伙伴页长期展示你的网站预览图和链接")}
-      price={PARTNER_PRICE}
-      terms={`{price} ${tr("one-time", "一次性付款")}`}
-      checkout={PARTNER_CHECKOUT}
+      plan={partnerPlan(tr)}
       pay={tr("Join now", "立即加入")}
     />
   );
@@ -235,23 +292,17 @@ export function PartnerOffer(props: Pick<OfferProps, "trigger" | "children">) {
 /** What a paid place costs, with the links to pay for it and to ask about it. `kind`: a card on the home page, or one on the partners page. */
 export function SponsorPay({ kind }: { kind: "home" | "partner" }) {
   const tr = useTr(), home = kind === "home", place = `page_${kind}`;
-  const [before, after] = (home ? tr("{price} / month", "{price} / 月") : `{price} ${tr("one-time", "一次性付款")}`).split("{price}");
+  const { plan: monthly, yearly } = home ? sponsorPlans(tr) : { plan: partnerPlan(tr), yearly: undefined };
+  const { plan, billing, picker } = useBilling(monthly, yearly);
   return (
-    <div className={cn("flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-card py-3.5", card)}>
-      <p className="text-control text-muted-foreground">
-        {before}
-        <span className="text-title leading-none font-semibold text-foreground tabular-nums">${home ? SPONSOR_CARD_PRICE : PARTNER_PRICE}</span>
-        {after}
-      </p>
-      <div className="flex gap-2 max-sm:w-full max-sm:*:flex-1">
-        <a data-slot="button" href={AUTHOR_MESSAGE} target="_blank" rel="noreferrer" onClick={() => track("sponsor_contact", { place })} className={buttonVariants({ size: "lg", variant: "outline" })}>
-          <XBrandIcon data-icon="inline-start" />
-          {tr("Ask on X", "在 X 上咨询")}
-        </a>
-        <a data-slot="button" href={home ? SPONSOR_CHECKOUT : PARTNER_CHECKOUT} target="_blank" rel="noreferrer" data-kubai-trigger onClick={() => track("sponsor_checkout", { place })} className={buttonVariants({ size: "lg" })}>
-          <CreditCardIcon data-icon="inline-start" />
-          {home ? tr("Sponsor now", "立即赞助") : tr("Join now", "立即加入")}
-        </a>
+    <div className={cn("space-y-3.5 px-card py-3.5", card)}>
+      {picker}
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <Price plan={plan} />
+        <div className="flex gap-2 max-sm:w-full max-sm:*:flex-1">
+          <AskLink place={place} />
+          <PayLink plan={plan} place={place} billing={billing} size="lg">{home ? tr("Sponsor now", "立即赞助") : tr("Join now", "立即加入")}</PayLink>
+        </div>
       </div>
     </div>
   );

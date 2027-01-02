@@ -17,6 +17,7 @@ import { localBadgeName, pascal } from "@/lib/icons";
 import { collectionsWith } from "@/learn/collections";
 import { Faq, type Qa } from "@/learn/faq";
 import { Facts, PageSection, Tags } from "@/learn/ui";
+import { SponsorSpot } from "@/components/sponsor-slot";
 import motionEn from "@/learn/motion/en.json";
 import motionZh from "@/learn/motion/zh.json";
 
@@ -106,34 +107,37 @@ export function IconPageBody({ name, locale }: { name: string; locale: Locale })
           { name: label, path: localize(`/icons/${name}/`, locale) },
         ]}
       />
-      {/* One ground holds the icon, its details and the facts about it. The two panels are as tall as each other, a panel's inset apart. */}
-      <div className={cn("grid grid-cols-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_21rem]", ground)}>
-        <IconPageView meta={meta} styles={stylesOf(name)} categories={categories} heading={pick(locale, "{label} icon", "{label}图标", { label })} />
-        <section aria-labelledby="about-icon" className={cn(inset, "flex flex-col gap-gutter max-xl:mt-0 xl:ms-0")}>
-          <h2 id="about-icon" className={heading}>{pick(locale, "About this icon", "关于此图标")}</h2>
-          <Facts
-            rows={[
-              ...(motion ? [{ label: pick(locale, "Hover motion", "悬停动效"), value: motion }] : []),
-              ...(category ? [{ label: pick(locale, "Category", "分类"), value: <IntentLink href={localize(`/icons/category/${category.id}/`, locale)} className={textLink}>{categoryName}</IntentLink> }] : []),
-              ...(badgeNames.length ? [{
-                label: pick(locale, "Badged versions ({count})", "带角标的版本（{count} 个）", { count: badgeNames.length }),
-                value: <Tags items={badgeNames} />,
-              }] : []),
-              ...(sets.length ? [{
-                label: pick(locale, "In icon sets", "所属合集"),
-                value: (
-                  <ul className="grid justify-items-start gap-1.5">
-                    {sets.map((c) => (
-                      <li key={c.id}><IntentLink href={localize(`/icons/sets/${c.id}/`, locale)} className={textLink}>{pick(locale, c.title, c.zhTitle)}</IntentLink></li>
-                    ))}
-                  </ul>
-                ),
-              }] : []),
-              ...(terms.length ? [{ label: pick(locale, "Search words", "相关词"), value: <Tags items={terms} /> }] : []),
-            ]}
-          />
-          <p className="mt-auto text-caption text-muted-foreground"><a href={reportIconUrl(name)} target="_blank" rel="noreferrer" className={cn("inline-flex items-center gap-1.5", quietLink)}><GithubIcon className="size-3.5 shrink-0" />{pick(locale, "Report a problem with this icon", "报告此图标的问题")}</a></p>
-        </section>
+      <div className="space-y-4">
+        {/* One ground holds the icon, its details and the facts about it. The two panels are as tall as each other, a panel's inset apart. */}
+        <div className={cn("grid grid-cols-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_21rem]", ground)}>
+          <IconPageView meta={meta} styles={stylesOf(name)} categories={categories} heading={pick(locale, "{label} icon", "{label}图标", { label })} />
+          <section aria-labelledby="about-icon" className={cn(inset, "flex flex-col gap-gutter max-xl:mt-0 xl:ms-0")}>
+            <h2 id="about-icon" className={heading}>{pick(locale, "About this icon", "关于此图标")}</h2>
+            <Facts
+              rows={[
+                ...(motion ? [{ label: pick(locale, "Hover motion", "悬停动效"), value: motion }] : []),
+                ...(category ? [{ label: pick(locale, "Category", "分类"), value: <IntentLink href={localize(`/icons/category/${category.id}/`, locale)} className={textLink}>{categoryName}</IntentLink> }] : []),
+                ...(badgeNames.length ? [{
+                  label: pick(locale, "Badged versions ({count})", "带角标的版本（{count} 个）", { count: badgeNames.length }),
+                  value: <Tags items={badgeNames} />,
+                }] : []),
+                ...(sets.length ? [{
+                  label: pick(locale, "In icon sets", "所属合集"),
+                  value: (
+                    <ul className="grid justify-items-start gap-1.5">
+                      {sets.map((c) => (
+                        <li key={c.id}><IntentLink href={localize(`/icons/sets/${c.id}/`, locale)} className={textLink}>{pick(locale, c.title, c.zhTitle)}</IntentLink></li>
+                      ))}
+                    </ul>
+                  ),
+                }] : []),
+                ...(terms.length ? [{ label: pick(locale, "Search words", "相关词"), value: <Tags items={terms} /> }] : []),
+              ]}
+            />
+            <p className="mt-auto text-caption text-muted-foreground"><a href={reportIconUrl(name)} target="_blank" rel="noreferrer" className={cn("inline-flex items-center gap-1.5", quietLink)}><GithubIcon className="size-3.5 shrink-0" />{pick(locale, "Report a problem with this icon", "报告此图标的问题")}</a></p>
+          </section>
+        </div>
+        <SponsorSpot place="icon_page" look="row" />
       </div>
       {related.length > 0 && (
         <PageSection title={pick(locale, "Related icons", "相关图标")}>

@@ -174,7 +174,7 @@
   "Loading…": "Memuat…",
   "Lock": "Gembok",
   "Lody becomes a sponsor": "Lody menjadi sponsor",
-  "Logo and intro on the home page, in {count} languages": "Logo dan perkenalan Anda di beranda, dalam {count} bahasa",
+  "Logo and intro on the home page, and in turn on docs and icon pages, in {count} languages": "Logo dan perkenalan Anda di beranda, serta bergiliran di halaman dokumentasi dan ikon, dalam {count} bahasa",
   "Looks like": "Tampak seperti",
   "Lucide": "Lucide",
   "Marks": "Tanda",
@@ -480,5 +480,12 @@
   "orange": "oranye",
   "celebrate": "perayaan",
   "Isometric icons are here": "Kini ada ikon 2.5D",
-  "Five styles in any color, animated on hover. Made for feature sections and slides.": "Lima gaya dalam warna apa pun, bergerak saat kursor diarahkan. Cocok untuk bagian fitur dan presentasi."
+  "Five styles in any color, animated on hover. Made for feature sections and slides.": "Lima gaya dalam warna apa pun, bergerak saat kursor diarahkan. Cocok untuk bagian fitur dan presentasi.",
+  "Billing period": "Periode penagihan",
+  "Monthly": "Bulanan",
+  "Yearly": "Tahunan",
+  "Two months free": "Gratis dua bulan",
+  "{price} / year": "{price} per tahun",
+  "{percent}% off": "Hemat {percent}%",
+  "Sponsor": "Sponsor"
 }

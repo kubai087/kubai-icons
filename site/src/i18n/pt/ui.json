@@ -174,7 +174,7 @@
   "Loading…": "Carregando…",
   "Lock": "Cadeado",
   "Lody becomes a sponsor": "Lody se torna patrocinador",
-  "Logo and intro on the home page, in {count} languages": "Seu logo e apresentação na página inicial, em {count} idiomas",
+  "Logo and intro on the home page, and in turn on docs and icon pages, in {count} languages": "Seu logo e apresentação na página inicial e, em rodízio, nas páginas de docs e de ícones, em {count} idiomas",
   "Looks like": "Aparência",
   "Lucide": "Lucide",
   "Marks": "Marcações",
@@ -480,5 +480,12 @@
   "orange": "laranja",
   "celebrate": "comemorar",
   "Isometric icons are here": "Os ícones 2.5D chegaram",
-  "Five styles in any color, animated on hover. Made for feature sections and slides.": "Cinco estilos em qualquer cor, animados ao passar o cursor. Ideais para seções de recursos e slides."
+  "Five styles in any color, animated on hover. Made for feature sections and slides.": "Cinco estilos em qualquer cor, animados ao passar o cursor. Ideais para seções de recursos e slides.",
+  "Billing period": "Período de cobrança",
+  "Monthly": "Mensal",
+  "Yearly": "Anual",
+  "Two months free": "Dois meses grátis",
+  "{price} / year": "{price} por ano",
+  "{percent}% off": "-{percent}%",
+  "Sponsor": "Patrocinador"
 }

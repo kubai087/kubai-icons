@@ -174,7 +174,7 @@
   "Loading…": "読み込み中…",
   "Lock": "錠前",
   "Lody becomes a sponsor": "Lody がスポンサーに",
-  "Logo and intro on the home page, in {count} languages": "トップページにロゴと紹介文を掲載、{count} 言語に対応",
+  "Logo and intro on the home page, and in turn on docs and icon pages, in {count} languages": "トップページにロゴと紹介文を掲載し、ドキュメントとアイコンのページにも交代で表示、{count} 言語に対応",
   "Looks like": "見た目",
   "Lucide": "Lucide",
   "Marks": "マーク",
@@ -480,5 +480,12 @@
   "orange": "オレンジ色",
   "celebrate": "お祝い",
   "Isometric icons are here": "2.5D アイコンが登場",
-  "Five styles in any color, animated on hover. Made for feature sections and slides.": "5 つのスタイルを好きな色で使え、ホバーすると動きます。機能紹介やスライドにぴったりです。"
+  "Five styles in any color, animated on hover. Made for feature sections and slides.": "5 つのスタイルを好きな色で使え、ホバーすると動きます。機能紹介やスライドにぴったりです。",
+  "Billing period": "お支払い期間",
+  "Monthly": "月払い",
+  "Yearly": "年払い",
+  "Two months free": "2 か月分無料",
+  "{price} / year": "{price} / 年",
+  "{percent}% off": "{percent}% OFF",
+  "Sponsor": "スポンサー"
 }
