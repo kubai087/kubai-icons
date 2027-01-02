@@ -453,12 +453,10 @@
   "Browse isometric icons": "Xem biểu tượng 2.5D",
   "Copy animated SVG": "Sao chép SVG động",
   "Copy image address": "Sao chép địa chỉ ảnh",
-  "Five styles for feature sections and slides, in any color, with hover motion.": "Năm phong cách cho phần giới thiệu tính năng và bản trình chiếu, đổi được mọi màu, có chuyển động khi di chuột.",
   "Flat": "Phẳng",
   "Install the Kubai Icons Isometric skill for me:\ncopy the folder styles/isometric from {repo}\ninto your skills folder as kubai-icons-isometric\n(~/.claude/skills in Claude Code, ~/.agents/skills in Codex;\nif it's already there, replace it with the latest version),\nmake sure SKILL.md exists in that folder, and tell me when it's ready.": "Cài Skill Kubai Icons Isometric cho tôi:\nsao chép thư mục styles/isometric từ {repo}\nvào thư mục skills của bạn với tên kubai-icons-isometric\n(~/.claude/skills trong Claude Code, ~/.agents/skills trong Codex;\nnếu đã có sẵn thì thay bằng phiên bản mới nhất),\nđảm bảo trong thư mục đó có SKILL.md, rồi cho tôi biết khi đã sẵn sàng.",
   "Kind of icons": "Loại biểu tượng",
   "More formats": "Định dạng khác",
-  "New: isometric icons": "Nay có thêm 2.5D",
   "Search isometric icons for “{query}”": "Tìm “{query}” trong biểu tượng 2.5D",
   "Inner lines": "Nét bên trong",
   "Outline": "Đường viền",
@@ -480,5 +478,7 @@
   "Advanced": "Nâng cao",
   "cloud": "đám mây",
   "orange": "màu cam",
-  "celebrate": "lễ kỷ niệm"
+  "celebrate": "lễ kỷ niệm",
+  "Isometric icons are here": "Đã có biểu tượng 2.5D",
+  "Five styles in any color, animated on hover. Made for feature sections and slides.": "Năm phong cách, đổi được mọi màu, chuyển động khi di chuột. Phù hợp với phần giới thiệu tính năng và bản trình chiếu."
 }

@@ -453,12 +453,10 @@
   "Browse isometric icons": "2.5D アイコンを見る",
   "Copy animated SVG": "動く SVG をコピー",
   "Copy image address": "画像アドレスをコピー",
-  "Five styles for feature sections and slides, in any color, with hover motion.": "機能紹介やスライドに使える 5 つのスタイル。好きな色に変えられ、ホバーで動きます。",
   "Flat": "フラット",
   "Install the Kubai Icons Isometric skill for me:\ncopy the folder styles/isometric from {repo}\ninto your skills folder as kubai-icons-isometric\n(~/.claude/skills in Claude Code, ~/.agents/skills in Codex;\nif it's already there, replace it with the latest version),\nmake sure SKILL.md exists in that folder, and tell me when it's ready.": "Kubai Icons Isometric Skill をインストールしてください:\n{repo} の styles/isometric フォルダーを\nskills フォルダーに kubai-icons-isometric という名前でコピーし\n(Claude Code なら ~/.claude/skills、Codex なら ~/.agents/skills。\nすでにある場合は最新版に置き換えてください)、\nそのフォルダー内に SKILL.md があることを確認したら、準備ができたことを教えてください。",
   "Kind of icons": "アイコンの種類",
   "More formats": "その他の形式",
-  "New: isometric icons": "2.5D アイコンを追加",
   "Search isometric icons for “{query}”": "2.5D アイコンで「{query}」を検索",
   "Inner lines": "内側の線",
   "Outline": "輪郭",
@@ -480,5 +478,7 @@
   "Advanced": "詳細設定",
   "cloud": "雲",
   "orange": "オレンジ色",
-  "celebrate": "お祝い"
+  "celebrate": "お祝い",
+  "Isometric icons are here": "2.5D アイコンが登場",
+  "Five styles in any color, animated on hover. Made for feature sections and slides.": "5 つのスタイルを好きな色で使え、ホバーすると動きます。機能紹介やスライドにぴったりです。"
 }

@@ -1,8 +1,9 @@
 "use client";
 // The site's interface icons, all from our own line set. Icons on controls that do something
 // (copy, download, save, switch theme …) move when the control around them is hovered; the rest
-// (chevrons, checks, close buttons, status marks) are still, and carry no motion runtime. Size them
-// with a size-* class like any other svg; they draw in the surrounding text colour.
+// (chevrons, checks, close buttons, status marks, the controls above the icons) are still, and carry
+// no motion runtime. Size them with a size-* class like any other svg; they draw in the surrounding
+// text colour.
 import { forwardRef, useId, useMemo, type SVGProps } from "react";
 import type { KubaiIconData } from "kubai-icons";
 import { lineIconMarkup } from "kubai-icons/runtime";
@@ -38,6 +39,8 @@ import pencil from "kubai-icons/line/icons/pencil";
 import play from "kubai-icons/line/icons/play";
 import redo from "kubai-icons/line/icons/redo";
 import rocket from "kubai-icons/line/icons/rocket";
+import ruler from "kubai-icons/line/icons/ruler";
+import strokeWidth from "kubai-icons/line/icons/stroke-width";
 import search from "kubai-icons/line/icons/search";
 import trash from "kubai-icons/line/icons/trash";
 import triangleAlert from "kubai-icons/line/icons/triangle-alert";
@@ -60,11 +63,7 @@ import Settings from "kubai-icons-react/line/icons/settings";
 import Pause from "kubai-icons-react/line/icons/pause";
 import Play from "kubai-icons-react/line/icons/play";
 import Plus from "kubai-icons-react/line/icons/plus";
-import Cube from "kubai-icons-react/line/icons/cube";
-import Rocket from "kubai-icons-react/line/icons/rocket";
-import Ruler from "kubai-icons-react/line/icons/ruler";
 import Sliders from "kubai-icons-react/line/icons/sliders";
-import StrokeWidth from "kubai-icons-react/line/icons/stroke-width";
 import PaletteAi from "kubai-icons-react/line/icons/palette-ai";
 import SunLine from "kubai-icons-react/line/icons/sun";
 import Upload from "kubai-icons-react/line/icons/upload";
@@ -145,10 +144,11 @@ export const MinimizeIcon = still(minimize, "MinimizeIcon");
 export const PencilIcon = still(pencil, "PencilIcon");
 export const PlayFillIcon = still(play, "PlayFillIcon", "fill");
 export const RedoIcon = still(redo, "RedoIcon");
+export const RocketIcon = still(rocket, "RocketIcon");
 export const RocketTintIcon = still(rocket, "RocketTintIcon", "solid-tint");
-export const RulerIcon = moving(Ruler, "RulerIcon");
+export const RulerIcon = still(ruler, "RulerIcon");
 export const SearchIcon = still(search, "SearchIcon");
-export const StrokeWidthIcon = moving(StrokeWidth, "StrokeWidthIcon");
+export const StrokeWidthIcon = still(strokeWidth, "StrokeWidthIcon");
 export const TrashIcon = still(trash, "TrashIcon");
 export const TriangleAlertIcon = still(triangleAlert, "TriangleAlertIcon");
 export const UndoIcon = still(undo, "UndoIcon");
@@ -171,8 +171,6 @@ export const PauseIcon = moving(Pause, "PauseIcon");
 export const PlayIcon = moving(Play, "PlayIcon");
 export const PlusIcon = moving(Plus, "PlusIcon");
 export const MoonIcon = moving(MoonLine, "MoonIcon");
-export const RocketIcon = moving(Rocket, "RocketIcon");
-export const SkillIcon = moving(Cube, "SkillIcon", "solid-tint");
 export const SlidersIcon = moving(Sliders, "SlidersIcon");
 export const PaletteAiIcon = moving(PaletteAi, "PaletteAiIcon");
 export const SunIcon = moving(SunLine, "SunIcon");

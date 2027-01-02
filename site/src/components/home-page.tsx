@@ -81,7 +81,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <SponsorCards className="reveal sm:hidden" />
       <StyleBand className="reveal mt-10 lg:mt-18" />
       <FeatureCards className="reveal mt-6" moduleBytes={{ layered: moduleBytes(MODULE_DEMO), duotone: moduleBytes(MODULE_DEMO, "duotone"), line: moduleBytes(MODULE_DEMO, "line") }} />
-      <IsoStrip sample={sample} className="reveal mt-6" />
+      <IsoStrip sample={sample} files={files} className="reveal mt-6" />
       <SponsorCards className="reveal mt-12 max-sm:hidden" />
       <SkillPrompt className="reveal mt-12" />
     </Container>

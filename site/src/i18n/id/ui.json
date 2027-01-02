@@ -453,12 +453,10 @@
   "Browse isometric icons": "Telusuri ikon 2.5D",
   "Copy animated SVG": "Salin SVG animasi",
   "Copy image address": "Salin alamat gambar",
-  "Five styles for feature sections and slides, in any color, with hover motion.": "Lima gaya untuk bagian fitur dan presentasi, dalam warna apa pun, dengan gerakan hover.",
   "Flat": "Datar",
   "Install the Kubai Icons Isometric skill for me:\ncopy the folder styles/isometric from {repo}\ninto your skills folder as kubai-icons-isometric\n(~/.claude/skills in Claude Code, ~/.agents/skills in Codex;\nif it's already there, replace it with the latest version),\nmake sure SKILL.md exists in that folder, and tell me when it's ready.": "Pasang Kubai Icons Isometric Skill untuk saya:\nsalin folder styles/isometric dari {repo}\nke folder skills Anda dengan nama kubai-icons-isometric\n(~/.claude/skills di Claude Code, ~/.agents/skills di Codex;\njika sudah ada, ganti dengan versi terbaru),\npastikan SKILL.md ada di folder tersebut, lalu beri tahu saya saat sudah siap.",
   "Kind of icons": "Jenis ikon",
   "More formats": "Format lainnya",
-  "New: isometric icons": "Kini juga dalam 2.5D",
   "Search isometric icons for “{query}”": "Cari “{query}” di ikon 2.5D",
   "Inner lines": "Garis dalam",
   "Outline": "Garis tepi",
@@ -480,5 +478,7 @@
   "Advanced": "Lanjutan",
   "cloud": "awan",
   "orange": "oranye",
-  "celebrate": "perayaan"
+  "celebrate": "perayaan",
+  "Isometric icons are here": "Kini ada ikon 2.5D",
+  "Five styles in any color, animated on hover. Made for feature sections and slides.": "Lima gaya dalam warna apa pun, bergerak saat kursor diarahkan. Cocok untuk bagian fitur dan presentasi."
 }

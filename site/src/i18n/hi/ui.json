@@ -453,12 +453,10 @@
   "Browse isometric icons": "2.5D आइकन देखें",
   "Copy animated SVG": "एनिमेटेड SVG कॉपी करें",
   "Copy image address": "इमेज का पता कॉपी करें",
-  "Five styles for feature sections and slides, in any color, with hover motion.": "फ़ीचर सेक्शन और स्लाइड के लिए पाँच स्टाइल, किसी भी रंग में, होवर मोशन के साथ।",
   "Flat": "फ़्लैट",
   "Install the Kubai Icons Isometric skill for me:\ncopy the folder styles/isometric from {repo}\ninto your skills folder as kubai-icons-isometric\n(~/.claude/skills in Claude Code, ~/.agents/skills in Codex;\nif it's already there, replace it with the latest version),\nmake sure SKILL.md exists in that folder, and tell me when it's ready.": "मेरे लिए Kubai Icons Isometric Skill इंस्टॉल करें:\n{repo} से styles/isometric फ़ोल्डर को\nअपने skills फ़ोल्डर में kubai-icons-isometric नाम से कॉपी करें\n(Claude Code में ~/.claude/skills, Codex में ~/.agents/skills;\nअगर वह वहाँ पहले से मौजूद है, तो उसकी जगह नवीनतम संस्करण रखें),\nसुनिश्चित करें कि उस फ़ोल्डर में SKILL.md मौजूद है, और तैयार होने पर मुझे बताएँ।",
   "Kind of icons": "आइकन का प्रकार",
   "More formats": "अन्य फ़ॉर्मैट",
-  "New: isometric icons": "अब 2.5D में भी",
   "Search isometric icons for “{query}”": "2.5D आइकन में “{query}” खोजें",
   "Inner lines": "अंदर की रेखाएँ",
   "Outline": "आउटलाइन",
@@ -480,5 +478,7 @@
   "Advanced": "उन्नत",
   "cloud": "बादल",
   "orange": "नारंगी",
-  "celebrate": "उत्सव"
+  "celebrate": "उत्सव",
+  "Isometric icons are here": "अब 2.5D आइकन भी",
+  "Five styles in any color, animated on hover. Made for feature sections and slides.": "पाँच स्टाइल, किसी भी रंग में, होवर करने पर एनिमेशन के साथ। फ़ीचर सेक्शन और स्लाइड के लिए उपयुक्त।"
 }
