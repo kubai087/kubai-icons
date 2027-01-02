@@ -4,9 +4,10 @@ import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { ArrowSvg, arrowPlace } from "@/components/ui/arrow"
 import { cn } from "@/lib/utils"
+import { useCloseOnScroll } from "@/lib/use-close-on-scroll"
 
 function Popover({ ...props }: PopoverPrimitive.Root.Props) {
-  return <PopoverPrimitive.Root data-slot="popover" {...props} />
+  return <PopoverPrimitive.Root data-slot="popover" {...props} {...useCloseOnScroll(props)} />
 }
 
 function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props) {

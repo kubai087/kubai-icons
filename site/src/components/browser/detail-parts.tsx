@@ -5,7 +5,7 @@ import { ChevronDownIcon, CopyIcon } from "@/components/kit/ui-icons";
 import { ColorPopover } from "@/components/kit/color-picker";
 import { quietLink, tagLink } from "@/components/kit/styles";
 import { CopyButton, copyText } from "@/components/copy-button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { track } from "@/lib/analytics";
@@ -106,11 +106,23 @@ export function ColorField({ name, style, color, onColor }: { name: string; styl
   );
 }
 
-/** Copies the drawing as SVG, and downloads it. `name` is the file's, `track` the icon's in the statistics. */
-export function ExportButton({ name, track: icon, color, svgText, onCopied }: { name: string; track: string; color: string; svgText: () => string; onCopied?: () => void }) {
+/**
+ * Copies the drawing as SVG, and downloads it. `name` is the file's, `track` the icon's in the statistics.
+ * `png`: the size a PNG is made for, in pixels, and the screen densities to offer it at.
+ */
+export function ExportButton({ name, track: icon, color, svgText, onCopied, copies = [], png: sizes = { size: PNG_SIZE, scales: [1] } }: {
+  name: string;
+  track: string;
+  color: string;
+  svgText: () => string;
+  onCopied?: () => void;
+  /** What else the menu copies. */
+  copies?: { label: string; format: string; text: () => string }[];
+  png?: { size: number; scales: number[] };
+}) {
   const tr = useTr();
-  const save = (format: "svg" | "png", file: Blob) => {
-    download(`${name}.${format}`, file);
+  const save = (format: "svg" | "png", file: Blob, scale = 1) => {
+    download(`${name}${scale > 1 ? `@${scale}x` : ""}.${format}`, file);
     sound("download");
     toast.success(tr("Downloaded", "已下载"));
     track("icon_download", { icon, format });
@@ -124,7 +136,7 @@ export function ExportButton({ name, track: icon, color, svgText, onCopied }: { 
     track("icon_copy", { icon, format: "svg" });
   };
   const svg = () => save("svg", new Blob([svgText()], { type: "image/svg+xml" }));
-  const png = async () => save("png", await svgToPng(svgText(), PNG_SIZE));
+  const png = async (scale: number) => save("png", await svgToPng(svgText(), sizes.size * scale), scale);
   return (
     <div className="flex h-11 min-w-0 flex-1 rounded-lg border border-(--button-solid-border) bg-[image:var(--button-solid)] bg-clip-border [background-origin:border-box] text-primary-foreground shadow-(--button-solid-shadow)">
       <button type="button" onClick={copy} data-kubai-trigger className={cn(splitPart, "min-w-0 flex-1 gap-2 rounded-s-(--radius-in-1) px-5 text-control font-semibold whitespace-nowrap")}>
@@ -133,12 +145,18 @@ export function ExportButton({ name, track: icon, color, svgText, onCopied }: { 
       </button>
       <span aria-hidden className="my-3 w-px shrink-0 bg-primary-foreground/20" />
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label={tr("Download", "下载")} data-tip={tr("Download", "下载")} className={cn(splitPart, "w-11 shrink-0 rounded-e-(--radius-in-1)")}>
+        <DropdownMenuTrigger aria-label={copies.length ? tr("More formats", "更多格式") : tr("Download", "下载")} data-tip={copies.length ? tr("More formats", "更多格式") : tr("Download", "下载")} className={cn(splitPart, "w-11 shrink-0 rounded-e-(--radius-in-1)")}>
           <ChevronDownIcon className="size-4" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" sideOffset={6} className="w-auto min-w-36">
+          {copies.map(({ label, format, text }) => (
+            <DropdownMenuItem key={format} className="px-2.5 py-2" onClick={async () => { if (await copyText(text())) { onCopied?.(); track("icon_copy", { icon, format }); } }}>{label}</DropdownMenuItem>
+          ))}
+          {copies.length > 0 && <DropdownMenuSeparator />}
           <DropdownMenuItem className="px-2.5 py-2" onClick={svg}>{tr("Download {format}", "下载 {format}", { format: "SVG" })}</DropdownMenuItem>
-          <DropdownMenuItem className="px-2.5 py-2" onClick={png}>{tr("Download {format}", "下载 {format}", { format: "PNG" })}</DropdownMenuItem>
+          {sizes.scales.map((scale) => (
+            <DropdownMenuItem key={scale} className="px-2.5 py-2" onClick={() => png(scale)}>{tr("Download {format}", "下载 {format}", { format: sizes.scales.length > 1 ? `PNG ${scale}x` : "PNG" })}</DropdownMenuItem>
+          ))}
         </DropdownMenuContent>
       </DropdownMenu>
     </div>

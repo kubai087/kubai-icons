@@ -22,7 +22,7 @@ export const languageOf = (locale: Locale) => BY_CODE.get(locale)!;
 /** Only English and Simplified Chinese have a page per icon. Elsewhere an icon opens in the browser. */
 export const hasIconPages = (locale: Locale) => locale === "en" || locale === "zh";
 
-const ICON_PAGE = /^\/icons\/(?!submit\/|sets\/)([^/?#]+)\/$/;
+const ICON_PAGE = /^\/icons\/(?!submit\/|sets\/|isometric\/)([^/?#]+)\/$/;
 // Icon sets are written in English and Simplified Chinese only.
 const SETS_PAGE = /^\/icons\/sets\//;
 /** True for an English address that exists only in English and Simplified Chinese. */

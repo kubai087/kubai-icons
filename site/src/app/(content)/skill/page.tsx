@@ -24,9 +24,11 @@ export default function Page({ locale = "en" }: { locale?: Locale } = {}) {
           <p>The skill is a folder of instructions and scripts, so any coding agent that can read files and run commands can use it, including <a href="https://claude.com/claude-code">Claude Code</a> and <a href="https://developers.openai.com/codex">Codex</a>. We recommend Claude, which the skill was developed and tested with. Its self-check also needs Node 18 or later and Chrome.</p>
           <p>Paste the following into your agent:</p>
         </div>
-      <Code code={installSkillPrompt(locale)} />
+      <Code lang="prompt" code={installSkillPrompt(locale)} />
       <div className="my-5 space-y-5">
           <p>This installs all three styles. For the two-tone or the line style on its own, download <code>kubai-duotone</code> or <code>kubai-line</code> from the <a href={`${REPO}/releases/tag/v3.14.0`}>latest release</a> and unzip it into the same skills folder.</p>
+          <h2>Isometric icons</h2>
+          <p>The separate <Link href="/skill/isometric/">Kubai Icons Isometric skill</Link> draws <Link href="/icons/isometric/">isometric icons</Link>: one object in five styles, in any color, with a light hover motion.</p>
           <h2>Use</h2>
           <p>Once the skill is installed, ask your agent to draw icons for your project, for example: &quot;Use the Kubai Icons skill to draw icons for the features in this repository.&quot; An agent without skill support can read <code>SKILL.md</code> from the cloned folder and follow it.</p>
           <h2>Share your icons</h2>

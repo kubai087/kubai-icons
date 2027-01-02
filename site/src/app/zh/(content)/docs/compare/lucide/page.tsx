@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Code, Prose, Title } from "@/components/docs/prose";
+import { factsTable, needsTable } from "@/learn/compare";
 import { Faq } from "@/learn/faq";
 import { learnMeta, learnPage } from "@/learn/pages";
 import { pascal } from "@/lib/icons";
@@ -7,15 +8,26 @@ import { pascal } from "@/lib/icons";
 const HREF = "/docs/compare/lucide/";
 export const metadata = learnMeta(HREF, "zh");
 
-const FACTS: [string, string, string][] = [
-  ["风格", "三种风格共用名称：线性、双色面性和分层彩色", "线性图标，在 24×24 网格上用 2px 描边绘制"],
-  ["悬停动效", "每个图标都内置动效：锁梁抬起打开，文件夹会打开", "不内置动效，图标是静态 SVG"],
-  ["图标数量", "线性 1,770 个，双色 934 个，分层 1,121 个（含角标与斜线变体共 3,376 个）", "1,600 个以上"],
-  ["变体", "线性：outline、line-duo、fill 和 solid-tint，粗细可取大于 0 的任意值。分层：color 和 soft，另有带角标版本", "一种样式，描边粗细可调"],
-  ["颜色", "一个主色，浅色、填充色和渐变都由它派生", "描边使用一种颜色"],
-  ["软件包", "React、Vue、Svelte、Solid、原生 JavaScript、Web Component、静态 SVG、React Native、SwiftUI、Flutter、Rust 和 Go", "React、React Native、Vue、Svelte、Preact、Solid、Angular、Astro、原生 JavaScript 和静态 SVG"],
-  ["许可证", "MIT", "ISC"],
-];
+const FACTS = {
+  style: "线性图标，在 24×24 网格上用 2px 描边绘制",
+  icons: "2,000 个以上",
+  variants: "一种样式，描边粗细可调",
+  color: "描边使用一种颜色",
+  motion: "不内置动效，图标是静态 SVG",
+  packages: "React、React Native、Vue、Svelte、Preact、Solid、Angular、Astro、原生 JavaScript 和静态 SVG",
+  license: "ISC",
+};
+
+const NEEDS = {
+  fill: "不提供，图标都是线性的",
+  weight: "可取任意值，通过 prop 设置",
+  brands: "第 1 版起不再提供，Lucide 推荐使用 Simple Icons",
+  font: "`lucide-static` 中提供",
+  frameworks: "三者都有软件包",
+  code: "每个图标是一小段 SVG，没有动效运行时",
+  design: "Figma 插件",
+  missing: "可以在 GitHub 上提需求，也可以提交图标",
+};
 
 // The lucide-react export, the Kubai icon, and the icon's page when the Kubai icon is a badged version.
 const NAMES: [string, string, string?][] = [
@@ -35,32 +47,13 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
-      <Title lead="Lucide 是一套由社区维护的大型 24 网格线性图标库。Kubai Icons 提供名称共用的三种风格——同样基于 24 网格的线性图标、双色面性图标和分层彩色图标——每个图标都有各自的悬停动效。两者都开源，都可以在 React、Vue、Svelte、Solid 和纯 SVG 中使用。">
+      <Title lead="Lucide 是一套由社区维护的 24 网格线性图标库。Kubai Icons 提供线性、双色和分层彩色图标，带有悬停动效。本页列出两者各自提供的内容，以及从 Lucide 迁移到 Kubai Icons 的方法。">
         {page.zhTitle}
       </Title>
       <h2>概览</h2>
-      <table>
-        <thead><tr><th /><th>Kubai Icons</th><th>Lucide</th></tr></thead>
-        <tbody>
-          {FACTS.map(([label, kubai, other]) => (
-            <tr key={label}><td className="font-semibold whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
-          ))}
-        </tbody>
-      </table>
-      <h2>适合选择 Lucide 的情况</h2>
-      <ul>
-        <li>界面使用细线图标，图标在文字旁边需要保持低调。</li>
-        <li>需要的物件只有非常大的图标库才有，或者需要大量细分技术领域的图标。</li>
-        <li>所用框架没有 Kubai Icons 的软件包，例如 Angular 或 Preact。这两个框架可以使用 Kubai 的 Web Component。</li>
-        <li>希望每个图标的代码尽量少：Lucide 图标只有几条描边路径，不需要运行时。</li>
-      </ul>
-      <h2>适合选择 Kubai Icons 的情况</h2>
-      <ul>
-        <li>希望图标有颜色和层次，同时彼此统一，全部由一个主色派生。</li>
-        <li>希望不写代码就有悬停动效：每个图标都会演示物件本身的动作，时长约半秒。</li>
-        <li>需要同一图形的相关状态，例如 <code>folder-plus</code>、<code>user-check</code> 或 <code>bell-off</code>。</li>
-        <li>以后需要同一风格的新图标。<Link href="/zh/skill/">Kubai Icons Skill</Link> 可以让编程 Agent 绘制新图标。</li>
-      </ul>
+      {factsTable("Lucide", FACTS, true)}
+      <h2>按需求对照</h2>
+      {needsTable("Lucide", NEEDS, true)}
       <h2>从 Lucide 迁移</h2>
       <p>安装对应框架的软件包，以 React 为例：</p>
       <Code lang="bash" code="npm install kubai-icons-react" />

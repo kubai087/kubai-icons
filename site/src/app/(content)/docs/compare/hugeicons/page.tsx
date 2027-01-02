@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Code, Prose, Title } from "@/components/docs/prose";
+import { factsTable, needsTable } from "@/learn/compare";
 import { Faq } from "@/learn/faq";
 import { learnMeta, learnPage } from "@/learn/pages";
 import { pascal } from "@/lib/icons";
@@ -7,16 +8,23 @@ import { pascal } from "@/lib/icons";
 const HREF = "/docs/compare/hugeicons/";
 export const metadata = learnMeta(HREF, "en");
 
-const FACTS: [string, string, string][] = [
-  ["Style", "Three styles that share names: line, two-tone solid and layered color", "Line icons; the free set is drawn in one style, Stroke Rounded"],
-  ["Grid & stroke", "Line: 24 grid, rounded strokes, any width above 0 (default 2). Two-tone: 16 grid, solid", "24 grid, rounded strokes, 1.5 wide by default and adjustable"],
-  ["Hover animation", "Built into every icon: a lock's shackle lifts open, a bookmark ribbon grows down", "None built in; icons are static SVG"],
-  ["Icons", "1,770 line, 934 two-tone and 1,121 layered (3,376 with badged and slashed versions)", "Several thousand in the free set; the paid Pro set has many more"],
-  ["Variants", "Line: outline, line-duo, fill and solid-tint, all free", "Free: Stroke Rounded only. Pro adds more styles, such as solid, duotone and bulk"],
-  ["Color", "One color; the light tone and fill tint are mixed from it", "One color; the two-color Pro styles take a primary and a secondary color"],
-  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, React Native, SwiftUI, Flutter, Rust and Go", "React, React Native, Vue, Svelte and Angular, with the icon data in a separate package"],
-  ["License", "MIT", "Free set MIT; Pro under Hugeicons' paid license"],
-];
+const FACTS = {
+  style: "Line icons; the free set is drawn in one style, Stroke Rounded",
+  grid: "24 grid, rounded strokes, 1.5 wide by default and adjustable",
+  icons: "Several thousand in the free set; the paid Pro set has many more",
+  variants: "Free: Stroke Rounded only. Pro adds more styles, such as solid, duotone and bulk",
+  color: "One color; the two-color Pro styles take a primary and a secondary color",
+  motion: "None built in; icons are static SVG",
+  packages: "React, React Native, Vue, Svelte and Angular, with the icon data in a separate package",
+  license: "Free set MIT; Pro under Hugeicons' paid license",
+};
+
+const NEEDS = {
+  fill: "In the Pro set",
+  weight: "Any stroke width, set with a prop",
+  frameworks: "A package for Angular",
+  code: "One small SVG each, with no animation runtime",
+};
 
 // The Hugeicons free export and the Kubai line icon.
 const NAMES: [string, string][] = [
@@ -38,34 +46,15 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
-      <Title lead="Hugeicons is a large line icon library with a free set in one rounded stroke style and a paid Pro set with more styles. The Kubai line style is drawn on the same 24 grid with rounded strokes, has four variants in the free package, and gives every icon its own hover motion.">
+      <Title lead="Hugeicons is a large line icon library with a free set in one rounded stroke style and a paid Pro set with more styles. The Kubai line style is also drawn on a 24 grid with rounded strokes, and has hover motion. This page lists what each offers, and how to move a project from Hugeicons to Kubai Icons.">
         {page.title}
       </Title>
       <h2>At a glance</h2>
-      <table>
-        <thead><tr><th /><th>Kubai Icons</th><th>Hugeicons</th></tr></thead>
-        <tbody>
-          {FACTS.map(([label, kubai, other]) => (
-            <tr key={label}><td className="font-semibold whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
-          ))}
-        </tbody>
-      </table>
-      <h2>When to choose Hugeicons</h2>
-      <ul>
-        <li>You need a very wide range of objects in one line style.</li>
-        <li>You want several drawings of the same object to choose from: many names come in numbered versions, such as <code>Home01Icon</code> to <code>Home03Icon</code> and beyond.</li>
-        <li>You build for Angular, where Hugeicons has a package and Kubai Icons does not. Kubai&apos;s web component works in Angular too.</li>
-        <li>You have a Pro license and want solid, duotone or other styles from the same family.</li>
-      </ul>
-      <h2>When to choose Kubai Icons</h2>
-      <ul>
-        <li>You want hover motion without writing it: each icon acts out what it means, and the motion changes its state where it can.</li>
-        <li>You want filled and two-tone looks without a paid plan: <code>fill</code>, <code>line-duo</code> and <code>solid-tint</code> are variants of every free line icon.</li>
-        <li>You want one set of names across styles: an area can move from line to layered color or two-tone by changing the import.</li>
-        <li>You want new icons in the same style. The <Link href="/skill/">kubai-line skill</Link> lets a coding agent draw them on the same grid and stroke.</li>
-      </ul>
+      {factsTable("Hugeicons", FACTS)}
+      <h2>By need</h2>
+      {needsTable("Hugeicons", NEEDS)}
       <h2>Hugeicons styles & their Kubai equivalents</h2>
-      <p>The free Hugeicons set is one style; the Pro set adds filled and two-color styles. Every Kubai line icon has the matching variants for free, and the two-tone style covers the solid two-color look:</p>
+      <p>The free Hugeicons set is one style; the Pro set adds the others. The table lists the closest match in Kubai for each one. The drawings differ, so compare them in your own layout:</p>
       <table>
         <thead><tr><th>Hugeicons style</th><th>Looks like</th><th>Closest in Kubai</th></tr></thead>
         <tbody>

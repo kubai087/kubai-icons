@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Code, Prose, Title } from "@/components/docs/prose";
+import { factsTable, needsTable } from "@/learn/compare";
 import { Faq } from "@/learn/faq";
 import { learnMeta, learnPage } from "@/learn/pages";
 import { pascal } from "@/lib/icons";
@@ -7,15 +8,25 @@ import { pascal } from "@/lib/icons";
 const HREF = "/docs/compare/font-awesome/";
 export const metadata = learnMeta(HREF, "en");
 
-const FACTS: [string, string, string][] = [
-  ["Style", "Three styles that share names: line, two-tone solid and layered color", "Free: solid, regular and brand icons. Pro adds light, thin, duotone and other styles"],
-  ["Animation", "A hover motion for each icon that acts out its meaning: a bell rings, a folder opens", "General animations you switch on, such as spin, beat, bounce and shake, that loop on any icon"],
-  ["Icons", "1,770 line, 934 two-tone and 1,121 layered (3,376 with badged and slashed versions)", "About 2,000 in the free set, including brand logos; Pro has many more"],
-  ["Sizing", "A size prop in pixels", "Sizes relative to the text, such as lg or 2x"],
-  ["Color", "One accent color; every shade is derived from it", "One color; duotone icons take a primary and a secondary color"],
-  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, React Native, SwiftUI, Flutter, Rust and Go", "Web fonts with CSS, SVG with JavaScript, and components for React, Vue and Angular"],
-  ["License", "MIT", "Free: icons CC BY 4.0, fonts SIL OFL 1.1, code MIT. Pro: a paid license"],
-];
+const FACTS = {
+  style: "Free: solid, regular and brand icons. Pro adds light, thin, duotone and other styles",
+  icons: "About 2,000 solid icons and 600 brand logos in the free set; Pro has many more",
+  color: "One color; duotone icons take a primary and a secondary color",
+  motion: "General animations you switch on, such as spin, beat, bounce and shake, that loop on any icon",
+  size: "Sizes relative to the text, such as lg or 2x",
+  packages: "Web fonts with CSS, SVG with JavaScript, and components for React, Vue and Angular",
+  license: "Free: icons CC BY 4.0, fonts SIL OFL 1.1, code MIT. Pro: a paid license",
+};
+
+const NEEDS = {
+  fill: "The solid style, which most of the free set uses",
+  weight: "Fixed; Pro adds light and thin styles",
+  brands: "About 600 in the free set",
+  font: "Included, with CSS classes",
+  frameworks: "A package for Angular",
+  code: "One small SVG each, or an icon font with its stylesheet",
+  design: "Desktop fonts and SVG files",
+};
 
 // The Font Awesome Free export, the Kubai icon, and the icon's page when the Kubai icon is a badged version.
 const NAMES: [string, string, string?][] = [
@@ -37,32 +48,13 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
-      <Title lead="Font Awesome is a long-running icon toolkit with a free set and a paid Pro set, used as a web font or as SVG components. Kubai Icons comes in three styles that share names, line, two-tone and layered color, and every icon has its own hover motion. The Kubai icons are MIT licensed.">
+      <Title lead="Font Awesome is a long-running icon toolkit with a free set and a paid Pro set, used as a web font or as SVG components. Kubai Icons has line, two-tone and layered color icons with hover motion. This page lists what each offers, and how to move a project from Font Awesome to Kubai Icons.">
         {page.title}
       </Title>
       <h2>At a glance</h2>
-      <table>
-        <thead><tr><th /><th>Kubai Icons</th><th>Font Awesome</th></tr></thead>
-        <tbody>
-          {FACTS.map(([label, kubai, other]) => (
-            <tr key={label}><td className="font-semibold whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
-          ))}
-        </tbody>
-      </table>
-      <h2>When to choose Font Awesome</h2>
-      <ul>
-        <li>You need brand logos: the free set has several hundred, and Kubai Icons has none.</li>
-        <li>Your site or theme already loads Font Awesome, and icons are written as classes such as <code>fa-solid fa-house</code>.</li>
-        <li>You have a Pro license and want many styles of each icon, or features such as stacking and masking icons.</li>
-        <li>You want a looping animation on any icon, such as a spinning loader.</li>
-      </ul>
-      <h2>When to choose Kubai Icons</h2>
-      <ul>
-        <li>You want motion that fits each icon: a lock&apos;s shackle lifts open and a trash can&apos;s lid lifts, on hover, instead of the same spin or shake on every icon.</li>
-        <li>You want outline, filled and two-color looks without a paid plan: line icons have four variants, and the two-tone style is solid.</li>
-        <li>You want only the icons you use in your bundle, with no font, no stylesheet and no icon library to register.</li>
-        <li>You want new icons in the same style. The <Link href="/skill/">Kubai Icons skill</Link> lets a coding agent draw them.</li>
-      </ul>
+      {factsTable("Font Awesome", FACTS)}
+      <h2>By need</h2>
+      {needsTable("Font Awesome", NEEDS)}
       <h2>Switching from Font Awesome</h2>
       <p>Install the package for your framework. Here it is React:</p>
       <Code lang="bash" code="npm install kubai-icons-react" />

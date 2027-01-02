@@ -5,11 +5,11 @@ import { usePathname } from "next/navigation";
 import { navItem } from "@/components/kit/styles";
 import { ClipTip } from "@/components/kit/clip-tip";
 import { Glide } from "@/components/kit/glide";
-import { CubeIcon, ShapesIcon } from "@/components/kit/ui-icons";
+import { CubeIcon, RocketTintIcon } from "@/components/kit/ui-icons";
 import { BottomNav, useReadingProgress } from "@/components/kit/bottom-nav";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
-import { useLocale, useLocalize, useTr } from "@/lib/use-locale";
+import { useLocalize, useTr } from "@/lib/use-locale";
 import { withLearnPages } from "@/learn/pages";
 import { DOCS, docLabel } from "@/lib/docs-list";
 
@@ -19,7 +19,7 @@ export function useDocs() {
 }
 
 /** Pages marked in the nav, by their English address, with the icon that follows their own title. */
-const MARKS: Record<string, typeof CubeIcon> = { "/docs/guides/style-engine/": ShapesIcon, "/skill/": CubeIcon };
+const MARKS: Record<string, typeof CubeIcon> = { "/docs/guides/style-engine/": RocketTintIcon, "/skill/": CubeIcon, "/skill/isometric/": CubeIcon };
 
 /** A page in the nav: a long title ends in an ellipsis and shows in full in a tooltip. The sheet's rows are taller. */
 function NavLink({ href, active, label, sheet, mark: Mark }: { href: string; active: boolean; label: string; sheet: boolean; mark?: typeof CubeIcon }) {

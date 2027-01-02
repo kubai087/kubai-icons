@@ -52,6 +52,7 @@ export function SetsEntry({ style, sets, current, open, onToggle, onPick, rowCla
       {/* The list slides open and closed. While closed it stays in the page but out of reach,
           and no row in it is marked current, so the sidebar's highlight does not land on it. */}
       <div
+        data-sets
         inert={!open}
         aria-hidden={!open}
         className={cn("grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none", open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}
@@ -63,7 +64,7 @@ export function SetsEntry({ style, sets, current, open, onToggle, onPick, rowCla
             <div key={s.id} className="group/set grid grid-cols-[minmax(0,1fr)] items-center *:[grid-area:1/1]">
               <ClipTip
                 label={s.name}
-                row={<a href={asset(loc(setPath(style, s.id)))} aria-current={open && current === s.id} onClick={(e) => onPick(e, s.id)} className={cn(navItem({ active: current === s.id }), "ps-6 pe-5.5 pointer-coarse:pe-10", rowClassName)} />}
+                row={<a data-row={`set:${s.id}`} href={asset(loc(setPath(style, s.id)))} aria-current={open && current === s.id} onClick={(e) => onPick(e, s.id)} className={cn(navItem({ active: current === s.id }), "ps-6 pe-5.5 pointer-coarse:pe-10", rowClassName)} />}
               />
               <PageButton
                 href={asset(loc(setPath(style, s.id)))}

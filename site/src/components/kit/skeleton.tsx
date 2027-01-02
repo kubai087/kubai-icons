@@ -5,14 +5,14 @@ import { tile } from "@/components/kit/styles";
 import { cn } from "@/lib/utils";
 
 /** Where an icon will be: as large as its drawing, in a box of the icon's own size. */
-export const IconWait = ({ size, className }: { size: number; className?: string }) => (
+export const IconWait = ({ size, className }: { size: number | string; className?: string }) => (
   <span aria-hidden className={cn("grid shrink-0 place-items-center", className)} style={{ width: size, height: size }}>
     <span className="size-[72%] rounded-[28%] bg-skeleton" />
   </span>
 );
 
 /** Icon tiles without their icons, for a grid that sets their width. */
-export const TilesWait = ({ count, size }: { count: number; size: number }) =>
+export const TilesWait = ({ count, size }: { count: number; size: number | string }) =>
   Array.from({ length: count }, (_, i) => (
     <div key={i} className={cn(tile({ interactive: false }), "aspect-square")}><IconWait size={size} /></div>
   ));

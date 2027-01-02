@@ -1,7 +1,8 @@
 "use client";
 import { useRef } from "react";
-import { STORY, useHeroBeat } from "@/components/hero-wall";
-import { useIconStyle } from "@/components/browser/prefs";
+import { STORY, STORY_AT, useHeroBeat } from "@/components/hero-wall";
+import { IsoArt } from "@/components/iso-art";
+import { keyOf, useLook, type IsoFiles } from "@/lib/hero-looks";
 import { cn } from "@/lib/utils";
 import type { Locale } from "@/lib/i18n";
 import { useLocale } from "@/lib/use-locale";
@@ -49,21 +50,25 @@ function OutlinedPhrase({ text }: { text: string }) {
   );
 }
 
-/** The headline, with the icons of the wall's story playing inside it. */
-export function HeroHeadline({ className }: { className?: string }) {
+/** The headline, with the icons of the wall's story playing inside it. `files`: the modules of the isometric styles. */
+export function HeroHeadline({ files, className }: { files: IsoFiles; className?: string }) {
   const ref = useRef<HTMLHeadingElement>(null);
   // It plays with the wall, so the wall's pause switch stops it too.
   const beat = useHeroBeat(useWallLoop(ref));
-  const [style] = useIconStyle();
+  const look = useLook(files, STORY_AT), { style } = look, key = keyOf(look);
   const locale = useLocale();
   const [before, after] = SLOGANS[locale];
   const slot = (
       /* The icons of the wall's story take turns here, each playing as its beat comes. */
       <span aria-hidden className="grid size-[1em] shrink-0 *:[grid-area:1/1]">
-        {STORY.map(({ Icon, Duo, Line, color }, i) => {
+        {STORY.map(({ Icon, Duo, Line, color, at }, i) => {
+          const shown = (beat ?? 0) === i ? "swap-pop" : "invisible";
+          // An isometric icon leaves more room around its drawing, so it reaches past its place to look as large as the others.
+          if (style === "isometric") return <IsoArt key={`${key}${i}`} look={key} place={`title-${at}`} hover={beat === i} className={cn("-m-[.14em] [&>svg]:size-full", shown)} />;
           // The headline's icon follows the wall's style.
-          const Shown = style === "duotone" ? Duo : style === "line" ? Line : Icon;
-          return <Shown key={`${style}${i}`} size={48} color={style === "line" ? lineTone(color) : color} trigger="none" hover={beat === i} className={cn("size-full", (beat ?? 0) === i ? "swap-pop" : "invisible")} />;
+          if (style === "line") return <Line key={`${key}${i}`} size={48} color={lineTone(color)} variant={look.variant} trigger="none" hover={beat === i} className={cn("size-full", shown)} />;
+          const Shown = style === "duotone" ? Duo : Icon;
+          return <Shown key={`${key}${i}`} size={48} color={color} trigger="none" hover={beat === i} className={cn("size-full", shown)} />;
         })}
       </span>
   );

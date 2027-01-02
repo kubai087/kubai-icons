@@ -51,11 +51,12 @@ const APPLY_EVERY = 90;
 export type Swatch = { value: string; name: string; fill?: string; dark?: string };
 
 /** One round colour button. Its edge is where the selection ring sits. */
-export function SwatchButton({ swatch, on, onPick, className }: { swatch: Swatch; on: boolean; onPick: (value: string) => void; className?: string }) {
+export function SwatchButton({ swatch, on, onPick, spot, className }: { swatch: Swatch; on: boolean; spot?: number; onPick: (value: string) => void; className?: string }) {
   return (
     <button
       type="button"
       role="radio"
+      data-spot={spot}
       aria-checked={on}
       aria-label={swatch.name}
       data-tip={swatch.name}
@@ -152,6 +153,7 @@ export function ColorPicker({ value, active, onChange, label, hexLabel }: {
       <PopoverTrigger
         aria-label={label}
         data-tip={label}
+        data-spot="own"
         className={cn("focus-inset grid size-8 shrink-0 place-items-center rounded-pill text-muted-foreground ring-inset transition-shadow hover:ring-2 hover:ring-foreground/20 pointer-coarse:size-9", active && "ring-2 ring-foreground/60 hover:ring-foreground/60")}
       >
         <span className={cn("grid size-6 place-items-center rounded-pill pointer-coarse:size-7", !active && "border border-input-edge bg-input-fill")} style={active ? { background: value } : undefined}>

@@ -11,7 +11,8 @@ export const RUST_PACKAGE = "kubai-icons";
 export const NSH_PACKAGE = "kubai-icons-nsh";
 /** The icons the home page's Modules demo can import. */
 export const MODULE_DEMO = ["folder", "bell", "lock", "mail"];
-export const AUTHOR = { name: "Kubai087", x: "https://x.com/kubai087" } as const;
+/** `bio`: shown as the author wrote it, in every language. */
+export const AUTHOR = { name: "Kubai087", x: "https://x.com/kubai087", bio: "Designs app icons and builds tools for design engineering" } as const;
 /** Opens a direct message to the author on X, which takes the account's numeric id. X asks visitors to log in first. */
 export const AUTHOR_MESSAGE = "https://x.com/messages/compose?recipient_id=703796597335822336";
 /** The author's name as shown to people: Chinese pages use the Chinese one. */
@@ -46,13 +47,13 @@ export const SPONSOR: Sponsor | null = {
 /** How many sponsor cards the home page shows below the first screen. */
 export const SPONSOR_PLACES = 3;
 /** What a sponsor card costs a month, in US dollars. */
-export const SPONSOR_CARD_PRICE = 59;
+export const SPONSOR_CARD_PRICE = 89;
 /** Where a sponsor card is paid for. */
-export const SPONSOR_CHECKOUT = "https://buy.stripe.com/eVqaEY6pf8nBgzR27vcV207";
+export const SPONSOR_CHECKOUT = "https://buy.stripe.com/28E7sMcNDavJ4R9aE1cV208";
 /** What a card on the partners page costs, once, in US dollars. */
-export const PARTNER_PRICE = 60;
+export const PARTNER_PRICE = 100;
 /** Where a card on the partners page is paid for. */
-export const PARTNER_CHECKOUT = "https://buy.stripe.com/dRm7sMdRH47l6Zh6nLcV204";
+export const PARTNER_CHECKOUT = "https://buy.stripe.com/5kQ4gA5lb9rFcjB5jHcV209";
 /**
  * The whole site's page views and visitors in the past 7 days, from its analytics, and a round
  * estimate of its page views a month.
@@ -84,11 +85,25 @@ export async function fetchStars(init?: RequestInit): Promise<number | null> {
     return null;
   }
 }
+export type AuthorCounts = { followers: number; posts: number };
+/** Used when the author's counts on X cannot be read at build time. */
+export const AUTHOR_COUNTS_FALLBACK: AuthorCounts = { followers: 14300, posts: 4190 };
+/** The author's counts on X, or null when they cannot be read. The build asks the source itself; pages ask /api/author, which keeps its answer for an hour. */
+export async function fetchAuthorCounts(from: string, init?: RequestInit): Promise<AuthorCounts | null> {
+  try {
+    const res = await fetch(from, init);
+    if (!res.ok) return null;
+    const data = await res.json(), { followers, posts = data.user?.tweets } = data.user ?? data;
+    return typeof followers === "number" && typeof posts === "number" ? { followers, posts } : null;
+  } catch {
+    return null;
+  }
+}
 export type Downloads = { total: number; week: number };
 /** The day the packages were first published; the total counts from here. */
 const FIRST_PUBLISHED = "2026-11-08";
-/** Used when npm cannot be reached at build time: the counts of the packages in PACKAGES through 2026-12-27. */
-export const DOWNLOADS_FALLBACK: Downloads = { total: 254220, week: 79154 };
+/** Used when npm cannot be reached at build time: the counts of the packages in PACKAGES through 2027-01-02. */
+export const DOWNLOADS_FALLBACK: Downloads = { total: 347587, week: 110741 };
 
 /**
  * The npm packages' combined downloads, all time and in the last 7 days, or null when npm cannot
@@ -139,9 +154,10 @@ export const PACKAGES = {
   reactNative: "kubai-icons-react-native",
   core: "kubai-icons",
   static: "kubai-icons-static",
+  style: "kubai-icons-style",
 } as const;
 /** Packages just published, which count as 0 until npm has counts for them. Take one out once it does. */
-const NEW_PACKAGES: string[] = [PACKAGES.reactNative];
+const NEW_PACKAGES: string[] = [];
 /** The general feedback form, with the page it was opened from filled in. */
 export const feedbackUrl = (page: string) => `${REPO}/issues/new?template=feedback.yml&page=${encodeURIComponent(page)}`;
 /** The bug form for one icon, with its name filled in. */
@@ -176,6 +192,7 @@ Download an SVG:
 - Layered: {site}/api/icon/<name>.svg?color=<six-digit hex without #>, adding &variant=soft for a softer look
 - Two-tone: https://api.iconify.design/kubai-duotone/<name>.svg?height=96&color=%23<six-digit hex without #>
 - Line: https://api.iconify.design/kubai-line/<name>.svg?height=96&color=%23<six-digit hex without #>
+- Isometric, for covers and feature pages: {site}/api/isometric/<style>/<name>.svg?size=512&color=<six-digit hex without #>, style being draft, accent, soft, facet or sticker; names in {site}/data/isometric.json
 Match the file's main color where you can. If the tool can't use SVG, convert to a PNG with a transparent background.`,
     `用 Kubai Icons 给我的 PPT 或文档配图标。可以是正在做的新内容，也可以是美化现有文件。哪里加图标合适由你判断，不必每页都有，整份文件的风格和大小保持统一。
 
@@ -184,6 +201,7 @@ Match the file's main color where you can. If the tool can't use SVG, convert to
 - 分层：{site}/api/icon/<图标名>.svg?color=<不带 # 的六位色值>，想要柔和一些就加 &variant=soft
 - 双色：https://api.iconify.design/kubai-duotone/<图标名>.svg?height=96&color=%23<不带 # 的六位色值>
 - 线性：https://api.iconify.design/kubai-line/<图标名>.svg?height=96&color=%23<不带 # 的六位色值>
+- 2.5D，适合封面和功能介绍页：{site}/api/isometric/<风格>/<图标名>.svg?size=512&color=<不带 # 的六位色值>，风格可选 draft、accent、soft、facet、sticker；图标名见 {site}/data/isometric.json
 颜色尽量取文件的主色。工具不支持 SVG 时，转成透明背景的 PNG。`,
     { site: SITE_URL, repo: REPO },
   );
@@ -207,6 +225,52 @@ export const submitPrompt = (locale: Locale = "en") =>
 3. 运行 gh issue create --repo kubai087/kubai-icons --title "[Icon submission] <图标名>"，正文使用这些标题："### Name"（短横线连接的小写英文）、"### What it does on hover"、"### Files"（用代码块放入 SVG，如有 .js 源文件也一并放入）。
 4. 告诉我 Issue 链接。`,
     { site: SITE_URL, repo: REPO },
+  );
+/** The folder of the skill that draws the isometric icons. */
+export const ISO_SKILL = `${REPO}/tree/master/styles/isometric`;
+/** Asks an agent to install that skill, which is one folder of the repository. */
+export const installIsoSkillPrompt = (locale: Locale = "en") =>
+  pick(
+    locale,
+    `Install the Kubai Icons Isometric skill for me:
+copy the folder styles/isometric from {repo}
+into your skills folder as kubai-icons-isometric
+(~/.claude/skills in Claude Code, ~/.agents/skills in Codex;
+if it's already there, replace it with the latest version),
+make sure SKILL.md exists in that folder, and tell me when it's ready.`,
+    `请帮我安装 Kubai Icons Isometric Skill：
+将 {repo} 中的 styles/isometric 文件夹复制到你的 skills 文件夹中，目录名为 kubai-icons-isometric
+（Claude Code 使用 ~/.claude/skills，Codex 使用 ~/.agents/skills；
+如果已经存在，则替换为最新版本），
+确认该文件夹中有 SKILL.md，准备好后告诉我。`,
+    { repo: REPO },
+  );
+/** An example of what to ask that skill for. */
+export const askIsoSkillPrompt = (locale: Locale = "en") =>
+  pick(
+    locale,
+    `Use the Kubai Icons Isometric skill to draw icons for the features on our home page.
+Style: soft. Main color: #0FBF8C. Size: 128 pixels.
+Export them as SVG that moves on hover.`,
+    `使用 Kubai Icons Isometric Skill，为我们首页的功能绘制图标。
+风格：柔光。主色：#0FBF8C。尺寸：128 像素。
+导出为悬停时有动效的 SVG。`,
+  );
+/** A prompt that has the isometric skill export icons with a look. */
+export const exportIsoSkillPrompt = (options: string, locale: Locale = "en") =>
+  pick(
+    locale,
+    `Use the Kubai Icons Isometric skill to export the icons this project needs.
+If it is not installed, first copy the folder styles/isometric from {repo}
+into your skills folder as kubai-icons-isometric.
+Run its export.mjs with these options, and name the icons with --only:
+{options}`,
+    `使用 Kubai Icons Isometric Skill，导出这个项目需要的图标。
+如尚未安装，请先将 {repo} 中的 styles/isometric 文件夹
+复制到你的 skills 文件夹中，目录名为 kubai-icons-isometric。
+运行其中的 export.mjs 时使用以下参数，并用 --only 指定图标名：
+{options}`,
+    { options, repo: REPO },
   );
 /** A prompt that has a coding agent clone or update the skill in its skills folder. */
 export const installSkillPrompt = (locale: Locale = "en") =>

@@ -7,15 +7,13 @@ import { cn } from "@/lib/utils";
 /**
  * The phone layout's way between pages or categories: a pill at the bottom of the screen
  * that names where the reader is and opens the full list from below. `progress` (0 to 1)
- * draws a ring of how far the reader is through the page. `trailing` sits beside the pill's
- * button, such as the icon library's Select. `raised` lifts it above the collection bar.
+ * draws a ring of how far the reader is through the page. `raised` lifts it above the collection bar.
  * The caller hides it where the wide layout shows the list itself (`className`).
  */
-export function BottomNav({ label, title, progress, trailing, raised = false, className, children }: {
+export function BottomNav({ label, title, progress, raised = false, className, children }: {
   label: ReactNode;
   title: string;
   progress?: number;
-  trailing?: ReactNode;
   raised?: boolean;
   className?: string;
   children: ReactNode;
@@ -53,7 +51,6 @@ export function BottomNav({ label, title, progress, trailing, raised = false, cl
             </DrawerBody>
           </DrawerContent>
         </Drawer>
-        {trailing}
       </div>
     </div>
   );

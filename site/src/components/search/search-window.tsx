@@ -4,13 +4,15 @@
 //
 // Keys: up and down move through the results, and once moving, left and right cross a row of icons;
 // Enter opens, ⌘/Ctrl+Enter opens in a new tab; Escape clears the field, then closes.
-import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject } from "react";
+import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type RefObject } from "react";
 import { usePathname } from "next/navigation";
 import { showPassage } from "@/components/docs/found-passage";
 import { usePrefs } from "@/components/browser/prefs";
+import { Empty } from "@/components/kit/empty";
 import { IntentLink } from "@/components/kit/intent-link";
-import { chip, textLink } from "@/components/kit/styles";
+import { chip } from "@/components/kit/styles";
 import { ArrowDownIcon, ArrowLeftIcon, ArrowUpIcon, CircleXFillIcon, CommandIcon, EnterKeyIcon, FileTextIcon, SearchIcon } from "@/components/kit/ui-icons";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
@@ -125,6 +127,8 @@ function SearchPanel({ phone, mac, input, clear, left, onClose }: { phone: boole
   const foundDocs = useDocResults(data?.docs, query);
   const onBrowser = localize(path, "en").replace(/\/?$/, "/") === "/icons/";
 
+  const iso = { label: tr("Search isometric icons for “{query}”", "在 2.5D 图标中搜索“{query}”", { query }), href: loc(`/icons/isometric/?${new URLSearchParams({ q: query })}`) };
+
   const groups = useMemo((): Group[] => {
     if (!data) return [];
     const styled = (s: string | undefined) => (s && s !== "layered" ? s : undefined);
@@ -148,11 +152,13 @@ function SearchPanel({ phone, mac, input, clear, left, onClose }: { phone: boole
       // A query that begins a page's name is after that page, unless an icon goes by exactly that name.
       const asked = fold(query);
       const named = query.length > 2 && matches.length > 0 && fold(matches[0].title.map((p) => p.text).join("")).startsWith(asked) && foundIcons[0]?.name !== asked;
-      return named ? [...docGroup, ...iconGroup] : [...iconGroup, ...docGroup];
+      // The isometric icons have a page of their own, which takes up the query. Where nothing else is found, the empty state leads there.
+      const found = named ? [...docGroup, ...iconGroup] : [...iconGroup, ...docGroup];
+      return scope === "docs" || !found.length ? found : [...found, { id: "isometric", label: tr("Isometric", "2.5D"), rows: [{ type: "more", key: "isometric", ...iso }] }];
     }
 
     const fresh = data.icons.filter((i) => i.new && !i.base);
-    const newIcons: Group[] = [{ id: "new", label: fresh.length ? tr("New icons", "新增图标") : icons, icons: fresh.slice(0, scope ? MOST : cols * 2).map(iconItem), rows: [{ type: "more", key: "more", label: tr("Browse icons", "浏览图标"), href: loc("/icons/") }] }];
+    const newIcons: Group[] = [{ id: "new", label: fresh.length ? tr("New icons", "新增图标") : icons, icons: fresh.slice(0, scope ? MOST : cols * 2).map(iconItem), rows: [{ type: "more", key: "more", label: tr("Browse icons", "浏览图标"), href: loc("/icons/") }, { type: "more", key: "isometric", label: tr("Browse isometric icons", "浏览 2.5D 图标"), href: loc("/icons/isometric/") }] }];
     if (scope === "icons") return newIcons;
     if (scope === "docs") {
       const byGroup = new Map<string, DocItem[]>();
@@ -285,7 +291,7 @@ function SearchPanel({ phone, mac, input, clear, left, onClose }: { phone: boole
             autoCapitalize="off"
             spellCheck={false}
             enterKeyHint="go"
-            className="h-full min-w-0 flex-1 bg-transparent text-body outline-none placeholder:text-muted-foreground"
+            className="h-full min-w-0 flex-1 bg-transparent text-body outline-none placeholder:text-placeholder"
           />
           {q && (
             <button type="button" aria-label={tr("Clear", "清除")} {...clearing} className={cn("group/clear tap relative -ms-3 grid h-full w-10 shrink-0 place-items-center text-muted-foreground", !phone && "-me-3")}>
@@ -317,15 +323,16 @@ function SearchPanel({ phone, mac, input, clear, left, onClose }: { phone: boole
       >
         {waiting && <Waiting cols={cols} />}
         {failed && !data && (
-          <Message title={tr("The search could not be loaded.", "搜索未能加载。")}>
-            <button type="button" onClick={retry} className={cn("tap relative", textLink)}>{tr("Try again", "重试")}</button>
-          </Message>
+          <Empty kind="failed" title={tr("The search could not be loaded.", "搜索加载失败")}>
+            <Button variant="outline" onClick={retry}>{tr("Try again", "重试")}</Button>
+          </Empty>
         )}
         {empty && (
-          <Message title={tr("No results for “{query}”", "未找到与“{query}”相关的结果", { query })}>
-            {scope && <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => setScope(null)} className={cn("tap relative", textLink)}>{tr("Search icons and docs", "搜索图标和文档")}</button>}
-            {scope !== "docs" && <a href={requestUrl(query)} target="_blank" rel="noreferrer" onClick={() => track("request_icon", { q: query })} className={cn("tap relative", textLink)}>{tr("Request this icon", "申请此图标")}</a>}
-          </Message>
+          <Empty title={tr("No results for “{query}”", "未找到与“{query}”相关的结果", { query })}>
+            {scope && <Button variant="outline" onMouseDown={(e) => e.preventDefault()} onClick={() => setScope(null)}>{tr("Search icons and docs", "搜索图标和文档")}</Button>}
+            {scope !== "docs" && <IntentLink data-slot="button" href={iso.href} className={buttonVariants({ variant: "outline" })}>{iso.label}</IntentLink>}
+            {scope !== "docs" && <a data-slot="button" href={requestUrl(query)} target="_blank" rel="noreferrer" onClick={() => track("request_icon", { q: query })} className={buttonVariants({ variant: "outline" })}>{tr("Request this icon", "申请此图标")}</a>}
+          </Empty>
         )}
         {groups.map((g) => (
           <div key={g.id} role="group" aria-labelledby={`${id}-${g.id}`} className="not-first:mt-3">
@@ -412,14 +419,6 @@ const MoreRow = ({ label, picked }: { label: string; picked: boolean }) => (
     </span>
     <Enter shown={picked} />
   </>
-);
-
-/** What fills the list when there are no results to. */
-const Message = ({ title, children }: { title: string; children: ReactNode }) => (
-  <div className="grid justify-items-center gap-2 px-6 pt-16 text-center text-control text-muted-foreground">
-    <p className="max-w-full [overflow-wrap:anywhere]">{title}</p>
-    <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-foreground">{children}</div>
-  </div>
 );
 
 /** The shape of the first results, while the text to search is loading. */

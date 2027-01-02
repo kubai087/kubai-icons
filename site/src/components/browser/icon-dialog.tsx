@@ -59,9 +59,10 @@ export function PanelDialog({ open, onClose, children }: { open: boolean; onClos
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      {/* Beside the preview, the details have the close button: it shares their title's middle and the right edge of the controls
-          below it. In a narrower window they lie below the preview, and it takes the dialog's corner. */}
-      <DialogContent initialFocus={content} finalFocus={restoreFocus} closeClassName="top-4 end-4 lg:top-[calc(var(--gutter)+0.625rem)] lg:end-[calc(var(--gutter)+0.5rem)]" className="max-h-[calc(100dvh-2rem)] gap-0 p-0 sm:max-w-[min(40rem,calc(100%-2rem))] lg:max-w-4xl">
+      {/* Beside the preview, the details have the close button: it is as far from the top of their card as from its side,
+          and its cross, not its hover ground, ends on the right edge of the controls below it. In a narrower window they
+          lie below the preview, and it takes the dialog's corner. */}
+      <DialogContent initialFocus={content} finalFocus={restoreFocus} closeClassName="top-4 end-4 lg:top-gutter lg:end-gutter" className="max-h-[calc(100dvh-2rem)] gap-0 p-0 sm:max-w-[min(40rem,calc(100%-2rem))] lg:max-w-4xl">
         {/* Only the content scrolls, so the close button stays in reach. */}
         <ScrollArea ref={content} tabIndex={-1} className="max-h-[calc(100dvh-2rem)] rounded-[inherit]" viewClassName="rounded-[inherit] bg-surface outline-none [--scrollbar-ends:12px]">
           {children({ title: DialogTitle, description: DialogDescription })}

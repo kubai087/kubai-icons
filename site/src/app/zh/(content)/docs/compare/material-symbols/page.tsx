@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Code, Prose, Title } from "@/components/docs/prose";
+import { factsTable, needsTable } from "@/learn/compare";
 import { Faq } from "@/learn/faq";
 import { learnMeta, learnPage } from "@/learn/pages";
 import { pascal } from "@/lib/icons";
@@ -7,15 +8,25 @@ import { pascal } from "@/lib/icons";
 const HREF = "/docs/compare/material-symbols/";
 export const metadata = learnMeta(HREF, "zh");
 
-const FACTS: [string, string, string][] = [
-  ["风格", "三种风格共用名称：线性、双色面性和分层彩色", "三种风格：Outlined、Rounded 和 Sharp"],
-  ["网格", "线性：24 网格，圆角描边。双色：16 网格，实心", "默认尺寸下为 24 网格，光学尺寸可在 20 到 48 之间调整"],
-  ["调整方式", "线性：粗细可取大于 0 的任意值，有四种变体，都通过 props 设置", "可变字体的轴：填充、字重（100 到 700）、等级和光学尺寸"],
-  ["悬停动效", "每个图标都内置动效：锁梁抬起打开，书签丝带向下伸长", "不内置动效；轴数值之间的变化可以用 CSS 过渡实现"],
-  ["图标数量", "线性 1,770 个，双色 934 个，分层 1,121 个（含角标与斜线变体共 3,376 个）", "3,000 个以上，每个都有三种风格"],
-  ["提供方式", "React、Vue、Svelte、Solid、原生 JavaScript、Web Component、静态 SVG、React Native、SwiftUI、Flutter、Rust 和 Go", "Google Fonts 提供的可变图标字体和 SVG 文件；各框架的封装由社区软件包提供"],
-  ["许可证", "MIT", "Apache 2.0"],
-];
+const FACTS = {
+  style: "三种风格：Outlined、Rounded 和 Sharp",
+  grid: "默认尺寸下为 24 网格，光学尺寸可在 20 到 48 之间调整",
+  icons: "3,000 个以上，每个都有三种风格",
+  variants: "可变字体的轴：填充、字重（100 到 700）、等级和光学尺寸",
+  motion: "不内置动效；轴数值之间的变化可以用 CSS 过渡实现",
+  packages: "Google Fonts 提供的可变图标字体和 SVG 文件；各框架的封装由社区软件包提供",
+  license: "Apache 2.0",
+};
+
+const NEEDS = {
+  fill: "`FILL` 轴，每个图标都有",
+  weight: "字重轴，100 到 700",
+  small: "光学尺寸轴，从 20 开始",
+  font: "主要的使用方式：在 span 中写上名称",
+  frameworks: "通过图标字体或 SVG 文件使用",
+  code: "字体只加载一次，可以裁剪为只含用到的图标",
+  missing: "可以在 GitHub 上提需求，但不接收画好的图标",
+};
 
 // The Material Symbols name and the Kubai line icon.
 const NAMES: [string, string][] = [
@@ -38,32 +49,13 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
-      <Title lead="Material Symbols 是 Google 为 Material Design 提供的图标，以可变字体发布，可以调整填充、字重、等级和光学尺寸。Kubai 的线性风格是一套圆角线性图标，尺寸和样式通过 props 设置，每个图标都有各自的悬停动效。">
+      <Title lead="Material Symbols 是 Google 为 Material Design 提供的图标，以可变字体发布，可以调整填充、字重、等级和光学尺寸。Kubai 的线性风格是一套圆角线性图标，以组件形式使用，通过 props 设置，并带有悬停动效。本页列出两者各自提供的内容，以及从 Material Symbols 迁移到 Kubai Icons 的方法。">
         {page.zhTitle}
       </Title>
       <h2>概览</h2>
-      <table>
-        <thead><tr><th /><th>Kubai Icons</th><th>Material Symbols</th></tr></thead>
-        <tbody>
-          {FACTS.map(([label, kubai, other]) => (
-            <tr key={label}><td className="font-semibold whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
-          ))}
-        </tbody>
-      </table>
-      <h2>适合选择 Material Symbols 的情况</h2>
-      <ul>
-        <li>产品遵循 Material Design，或者和 Android、Google 应用放在一起，图标需要与之一致。</li>
-        <li>需要按文字调整字重和等级，或者用光学尺寸让小尺寸图标保持清晰。</li>
-        <li>希望使用图标字体：在 span 中写上 <code>home</code> 这样的名称即可显示，不需要 JavaScript。</li>
-        <li>需要大量系统和设备相关的符号，并且每个都有 outlined、rounded 和 sharp 三种形式。</li>
-      </ul>
-      <h2>适合选择 Kubai Icons 的情况</h2>
-      <ul>
-        <li>希望不写代码就有悬停动效：每个图标都会表现自身的含义，能表现状态变化的会直接表现出来。</li>
-        <li>希望打包结果里只有用到的图标：每个 Kubai 图标都是单独的模块，未导入的图标不会打包。</li>
-        <li>需要双色效果：<code>line-duo</code> 让内部部件显示为浅色，<code>solid-tint</code> 在描边下方填浅色。</li>
-        <li>希望各风格使用同一套名称：某个区域从线性换成分层彩色或双色，只需修改 import。</li>
-      </ul>
+      {factsTable("Material Symbols", FACTS, true)}
+      <h2>按需求对照</h2>
+      {needsTable("Material Symbols", NEEDS, true)}
       <h2>从 Material Symbols 迁移</h2>
       <p>Material Symbols 大多以字体方式使用，所以迁移时要把每个 span 换成组件。安装对应框架的软件包，以 React 为例：</p>
       <Code lang="bash" code="npm install kubai-icons-react" />
@@ -114,7 +106,7 @@ import { Bell, Heart } from "kubai-icons-react/line";
         items={[
           { q: "可以在同一个项目里同时使用 Material Symbols 和 Kubai Icons 吗？", a: "可以。两者互不依赖，可以逐个页面替换，最后一个 span 换掉后再移除字体。两者图形不同，建议同一个工具栏只用一套。" },
           { q: "怎样和 Material 的字重对齐？", a: "把字重 400 的 Material 图标和同尺寸的 Kubai 线性图标放在一起，从 `strokeWidth={2}` 开始比较。字重更细时往 1.5 调，更粗时往 2.5 调。" },
-          { q: "Kubai 图标会像字体那样晚一步显示吗？", a: "不会。组件随页面一起输出 SVG，在服务端渲染时也一样，不会出现字体加载前先显示图标名称文字的情况。" },
+          { q: "两者在页面上分别怎样加载？", a: "Material Symbols 以字体加载，字体到达之前可能会显示图标名称的文字，可以用 CSS 隐藏。Kubai 的组件随页面一起输出 SVG，在服务端渲染时也一样，悬停动效在页面脚本加载后生效。" },
           { q: "可以在商业项目中使用 Kubai Icons 吗？", a: "可以。Kubai Icons 使用 MIT 许可证，Material Symbols 使用 Apache 2.0 许可证，两者都允许商业使用，只需保留许可证声明。" },
         ]}
       />

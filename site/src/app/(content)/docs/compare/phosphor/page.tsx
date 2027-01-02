@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Code, Prose, Title } from "@/components/docs/prose";
+import { factsTable, needsTable } from "@/learn/compare";
 import { Faq } from "@/learn/faq";
 import { learnMeta, learnPage } from "@/learn/pages";
 import { pascal } from "@/lib/icons";
@@ -7,15 +8,25 @@ import { pascal } from "@/lib/icons";
 const HREF = "/docs/compare/phosphor/";
 export const metadata = learnMeta(HREF, "en");
 
-const FACTS: [string, string, string][] = [
-  ["Style", "Three styles that share names: line, two-tone solid and layered color", "Flat icons in six weights"],
-  ["Hover animation", "Built into every icon: a lock's shackle lifts open, a folder opens", "None built in; icons are static SVG"],
-  ["Icons", "1,770 line, 934 two-tone and 1,121 layered (3,376 with badged and slashed versions)", "More than 1,500, each in every weight"],
-  ["Variants", "Line: adjustable stroke width, plus outline, line-duo, fill and solid-tint. Layered: color and soft", "Thin, light, regular, bold, fill and duotone"],
-  ["Color", "One accent color; light tones, fill tints and gradients are derived from it", "One color; duotone adds a lighter fill of the same color"],
-  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, React Native, SwiftUI, Flutter, Rust and Go", "React, Vue, an icon font for the web, SVG files, and libraries for Flutter, SwiftUI and other platforms"],
-  ["License", "MIT", "MIT"],
-];
+const FACTS = {
+  style: "Flat icons in six weights",
+  icons: "More than 1,500, each in every weight",
+  variants: "Thin, light, regular, bold, fill and duotone",
+  color: "One color; duotone adds a lighter fill of the same color",
+  motion: "None built in; icons are static SVG",
+  packages: "React, Vue, an icon font for the web, SVG files, and libraries for Flutter, SwiftUI and other platforms",
+  license: "MIT",
+};
+
+const NEEDS = {
+  fill: "The fill weight, for every icon",
+  weight: "Four drawn weights, from thin to bold",
+  brands: "Included, such as `GithubLogoIcon`",
+  font: "Included, in `@phosphor-icons/web`",
+  frameworks: "Through the icon font or SVG files",
+  code: "One small SVG each, with no animation runtime",
+  design: "Plugins for Figma, Sketch and Penpot",
+};
 
 // The Phosphor React export, the Kubai icon, and the icon's page when the Kubai icon is a badged version.
 const NAMES: [string, string, string?][] = [
@@ -35,32 +46,13 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
-      <Title lead="Phosphor is a large, flexible icon family where every icon comes in six weights. Kubai Icons comes in three styles that share names — line icons with adjustable stroke width and four variants, solid two-tone icons and layered color icons — and gives every icon its own hover motion. Both are MIT licensed and have React and Vue packages.">
+      <Title lead="Phosphor is an icon family in which every icon comes in six weights. Kubai Icons has line, two-tone and layered color icons with hover motion. This page lists what each offers, and how to move a project from Phosphor to Kubai Icons.">
         {page.title}
       </Title>
       <h2>At a glance</h2>
-      <table>
-        <thead><tr><th /><th>Kubai Icons</th><th>Phosphor</th></tr></thead>
-        <tbody>
-          {FACTS.map(([label, kubai, other]) => (
-            <tr key={label}><td className="font-semibold whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
-          ))}
-        </tbody>
-      </table>
-      <h2>When to choose Phosphor</h2>
-      <ul>
-        <li>You want to match icon weight to your typography, from thin to bold, or switch to fill for active states.</li>
-        <li>You need one flat style across a very wide range of objects.</li>
-        <li>You build for a platform that Kubai Icons has no package for.</li>
-        <li>You prefer an icon font for plain HTML.</li>
-      </ul>
-      <h2>When to choose Kubai Icons</h2>
-      <ul>
-        <li>You want icons with color and depth that still match each other, from one accent color.</li>
-        <li>You want hover motion without writing it: each icon acts out what the object does.</li>
-        <li>You need related states in the same drawing, such as <code>folder-plus</code>, <code>user-check</code> or <code>bell-off</code>.</li>
-        <li>You want new icons in the same style. The <Link href="/skill/">Kubai Icons skill</Link> lets a coding agent draw them.</li>
-      </ul>
+      {factsTable("Phosphor", FACTS)}
+      <h2>By need</h2>
+      {needsTable("Phosphor", NEEDS)}
       <h2>Switching from Phosphor</h2>
       <p>Install the package for your framework. Here it is React:</p>
       <Code lang="bash" code="npm install kubai-icons-react" />

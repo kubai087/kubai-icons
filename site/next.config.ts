@@ -1,16 +1,19 @@
 import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
-import { DOWNLOADS_FALLBACK, fetchDownloads, fetchStars } from "./src/lib/site";
+import { AUTHOR, AUTHOR_COUNTS_FALLBACK, DOWNLOADS_FALLBACK, fetchAuthorCounts, fetchDownloads, fetchStars } from "./src/lib/site";
 
 // Static export. BASE_PATH is set only when the site is served from a sub-path.
 const basePath = process.env.BASE_PATH ?? "";
 
 export default async function config(phase: string): Promise<NextConfig> {
-  const [stars, downloads] = await Promise.all([
+  const [stars, downloads, author] = await Promise.all([
     fetchStars({ signal: AbortSignal.timeout(5000) }),
     fetchDownloads({ signal: AbortSignal.timeout(5000) }),
+    fetchAuthorCounts(`https://api.fxtwitter.com/${AUTHOR.name}`, { signal: AbortSignal.timeout(5000) }),
   ]);
   if (!downloads) console.warn("npm downloads could not be read; using the saved counts.");
+  if (!author) console.warn("The counts on X could not be read; using the saved ones.");
+  const { followers, posts } = author ?? AUTHOR_COUNTS_FALLBACK;
   const { total, week } = downloads ?? DOWNLOADS_FALLBACK;
   return {
     // The dev server runs without the export mode. With it, a path outside a route's
@@ -25,6 +28,7 @@ export default async function config(phase: string): Promise<NextConfig> {
       NEXT_PUBLIC_GITHUB_STARS: String(stars ?? ""),
       // When the count above was read, so the page can tell whether a visitor's saved count is older.
       NEXT_PUBLIC_GITHUB_STARS_AT: stars === null ? "" : String(Date.now()),
+      NEXT_PUBLIC_X_COUNTS: `${followers},${posts}`,
       NEXT_PUBLIC_NPM_DOWNLOADS: `${total},${week}`,
     },
     turbopack: {

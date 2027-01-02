@@ -34,7 +34,7 @@ export function DocsFooter() {
   const next = pages[index + 1];
   return (
     <div className="mt-12 max-w-3xl space-y-3">
-      {path === "/skill" ? null : <SkillPrompt />}
+      {path.startsWith("/skill") ? null : <SkillPrompt />}
       <aside className={strip}>
         <p className={heading}>{tr("Have a question or a suggestion?", "使用中有问题或建议？")}</p>
         <div className="flex flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap">

@@ -7,7 +7,8 @@ import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "rea
 import Link from "next/link";
 import { KubaiIcon } from "kubai-icons-react";
 import type { KubaiIconData } from "kubai-icons";
-import { LineVariantSwitch } from "@/components/browser/line-look";
+import { LineVariantSelect } from "@/components/browser/line-look";
+import { LayeredVariantSelect } from "@/components/kit/variant-select";
 import { STYLE_OPTIONS } from "@/components/browser/prefs";
 import { Segmented } from "@/components/kit/segmented";
 import { TilesWait } from "@/components/kit/skeleton";
@@ -113,8 +114,8 @@ export function SharedWall({ names }: { names: string[] }) {
         <div className="mb-3 flex flex-wrap items-center gap-3" onPointerEnter={() => STYLE_OPTIONS.forEach((o) => void loadStyle(o.value, names).catch(() => {}))}>
           <Segmented fill value={style} onChange={setStyle} label={tr("Style", "风格")} options={STYLE_OPTIONS.map((o) => ({ value: o.value, label: tr(o.en, o.zh) }))} />
           <div className="flex items-center max-sm:min-h-10 max-sm:w-full">
-            {style === "layered" && <Segmented fill value={tone} onChange={setTone} label={tr("Variant", "变体")} options={[{ value: "color", label: tr("Color", "彩色") }, { value: "soft", label: tr("Soft", "柔和") }]} />}
-            {style === "line" && <LineVariantSwitch />}
+            {style === "layered" && <LayeredVariantSelect value={tone} onChange={setTone} />}
+            {style === "line" && <LineVariantSelect />}
           </div>
         </div>
         {STYLE_OPTIONS.map(({ value }) => {

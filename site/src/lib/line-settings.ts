@@ -1,10 +1,10 @@
 "use client";
 import { useSyncExternalStore } from "react";
 import { LINE_SITE_STROKE, ROUND, isRound, type LineShape, type LineVariant } from "./line";
+import { LINE_KEY as KEY } from "./saved-prefs";
 
 // The variant, stroke and shape the line icons show, shared by the grid and the detail panel and
 // remembered in this browser.
-const KEY = "kubai-icons:line";
 export type LineSettings = { variant: LineVariant; s: number; shape: LineShape };
 let settings: LineSettings | null = null;
 const listeners = new Set<() => void>();

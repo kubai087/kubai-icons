@@ -1,5 +1,5 @@
 "use client";
-import { memo, startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { memo, startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import type { IconMeta } from "@/lib/icons";
 import { languageOf } from "@/lib/i18n";
@@ -24,27 +24,29 @@ const snap = (px: number) => {
   return Math.round(px * ratio) / ratio;
 };
 
+const tileOf = (size: string) => `calc(64px + ${size} * 1.5)`;
 /** Enough tiles to fill a tall screen; the rest are cut off. */
 const WAIT_TILES = 96;
 
 /**
  * The grid while the list of icons loads: a screen of tiles in the columns IconGrid will use,
- * which CSS works out here, so they are in the page's HTML and in place before the script runs.
+ * which CSS works out here, so they are in the page's HTML and in place before the script runs,
+ * at the size first-look.ts finds.
  */
-export function IconGridWait({ tile, size, count = WAIT_TILES }: { tile: number; size: number; count?: number }) {
+export function IconGridWait({ size, count = WAIT_TILES }: { size: number; count?: number }) {
   return (
-    <div aria-hidden className="skeleton h-dvh">
+    <div aria-hidden className="skeleton h-dvh" style={{ "--wait": `calc(var(--first-size, ${size}) * 1px)` } as CSSProperties}>
       {/* At least four columns. The spare pixel keeps rounding from dropping the fourth. */}
-      <div className="grid" style={{ gap: GAP, gridTemplateColumns: `repeat(auto-fill, minmax(min(${tile}px, (100% - ${GAP * 3 + 1}px) / 4), 1fr))` }}>
-        <TilesWait count={Math.min(count, WAIT_TILES)} size={size} />
+      <div className="grid" style={{ gap: GAP, gridTemplateColumns: `repeat(auto-fill, minmax(min(${tileOf("var(--wait)")}, (100% - ${GAP * 3 + 1}px) / 4), 1fr))` }}>
+        <TilesWait count={Math.min(count, WAIT_TILES)} size="var(--wait)" />
       </div>
     </div>
   );
 }
 
 /** A windowed grid: only the rows near the viewport are in the DOM. */
-export const IconGrid = memo(function IconGrid({ icons, tile, size, color, variant, selecting, activeName, onOpen }: {
-  icons: IconMeta[]; tile: number; size: number; color: string; variant: "color" | "soft"; selecting: boolean; activeName?: string;
+export const IconGrid = memo(function IconGrid({ icons, tile, size, color, variant, activeName, onOpen }: {
+  icons: IconMeta[]; tile: number; size: number; color: string; variant: "color" | "soft"; activeName?: string;
   onOpen: (m: IconMeta, color: string) => void;
 }) {
   const rtl = languageOf(useLocale()).dir === "rtl";
@@ -122,7 +124,7 @@ export const IconGrid = memo(function IconGrid({ icons, tile, size, color, varia
                 transform: `translate(${snap((rtl ? cols - 1 - i : i) * step)}px, ${snap(row.index * step)}px)`,
               }}
             >
-              <IconTile meta={m} size={size} raster={raster} color={!mixed ? color : m.style === "line" ? lineInk(mixed[row.index * cols + i]) : mixed[row.index * cols + i]} variant={variant} selecting={selecting} opened={activeName === m.name} onOpen={onOpen} />
+              <IconTile meta={m} size={size} raster={raster} color={!mixed ? color : m.style === "line" ? lineInk(mixed[row.index * cols + i]) : mixed[row.index * cols + i]} variant={variant} opened={activeName === m.name} onOpen={onOpen} />
             </div>
           )),
         )}

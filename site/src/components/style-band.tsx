@@ -24,7 +24,7 @@ import { Segmented } from "@/components/kit/segmented";
 import { card, tile } from "@/components/kit/styles";
 import type { IconStyle } from "@/lib/icons";
 import { cn } from "@/lib/utils";
-import { LineVariantSwitch } from "@/components/browser/line-look";
+import { LineVariantSelect } from "@/components/browser/line-look";
 import { STYLE_OPTIONS } from "@/components/browser/prefs";
 import { useOnScreen, useWallLoop } from "@/lib/wall-motion";
 import { useLocalize, useTr } from "@/lib/use-locale";
@@ -120,7 +120,7 @@ export function StyleBand({ className }: { className?: string }) {
         </div>
         <div className="flex flex-wrap items-center gap-2 max-sm:flex-col max-sm:items-stretch">
           {styleSwitch}
-          {style === "line" && <LineVariantSwitch />}
+          {style === "line" && <LineVariantSelect />}
         </div>
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3">
           <Button size="lg" nativeButton={false} className="w-full max-sm:h-11 max-sm:gap-2 max-sm:px-5 max-sm:[&_svg:not([class*='size-'])]:size-[18px] sm:w-auto" render={<Link href={loc(style === "layered" ? "/icons/" : `/icons/?style=${style}`)} />}>

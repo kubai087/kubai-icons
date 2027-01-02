@@ -14,6 +14,8 @@ import * as page13 from "@/app/(content)/docs/svelte/page";
 import * as page14 from "@/app/(content)/docs/swift/page";
 import * as page11 from "@/app/(content)/license/page";
 import * as page12 from "@/app/(content)/skill/page";
+import * as page24 from "@/app/(content)/sponsor/page";
+import * as page23 from "@/app/(content)/skill/isometric/page";
 import * as page15 from "@/app/(content)/docs/solid/page";
 import * as page16 from "@/app/(content)/docs/mygo/page";
 import * as page17 from "@/app/(content)/docs/nsgo/page";
@@ -35,6 +37,7 @@ import * as guide9 from "@/app/(content)/docs/guides/line/page";
 import * as guide10 from "@/app/(content)/docs/guides/iconify/page";
 import * as guide11 from "@/app/(content)/docs/guides/style-engine/page";
 import * as guide12 from "@/app/(content)/docs/guides/styles/page";
+import * as guide14 from "@/app/(content)/docs/guides/isometric/page";
 import * as guide13 from "@/app/(content)/docs/guides/using-icons/page";
 import * as compare0 from "@/app/(content)/docs/compare/lucide/page";
 import * as compare1 from "@/app/(content)/docs/compare/heroicons/page";
@@ -43,6 +46,7 @@ import * as compare3 from "@/app/(content)/docs/compare/tabler/page";
 import * as compare4 from "@/app/(content)/docs/compare/hugeicons/page";
 import * as compare5 from "@/app/(content)/docs/compare/material-symbols/page";
 import * as compare6 from "@/app/(content)/docs/compare/font-awesome/page";
+import * as compare8 from "@/app/(content)/docs/compare/bootstrap-icons/page";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import type { Locale } from "./i18n";
@@ -70,7 +74,9 @@ export const CONTENT_PAGES: Record<string, { default: (props?: { locale?: Locale
   "docs/nsh": page21,
   "docs/community": page20,
   "license": page11,
+  "sponsor": page24,
   "skill": page12,
+  "skill/isometric": page23,
   "docs/guides/using-icons": guide13,
   "docs/guides/nextjs": guide0,
   "docs/guides/button-hover": guide1,
@@ -85,6 +91,7 @@ export const CONTENT_PAGES: Record<string, { default: (props?: { locale?: Locale
   "docs/guides/line": guide9,
   "docs/guides/iconify": guide10,
   "docs/guides/style-engine": guide11,
+  "docs/guides/isometric": guide14,
   "docs/compare/lucide": compare0,
   "docs/compare/heroicons": compare1,
   "docs/compare/phosphor": compare2,
@@ -92,4 +99,5 @@ export const CONTENT_PAGES: Record<string, { default: (props?: { locale?: Locale
   "docs/compare/hugeicons": compare4,
   "docs/compare/material-symbols": compare5,
   "docs/compare/font-awesome": compare6,
+  "docs/compare/bootstrap-icons": compare8,
 };

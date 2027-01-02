@@ -24,6 +24,9 @@ export const navItem = cva("focus-inset flex w-full items-center gap-2 rounded-c
   defaultVariants: { active: false },
 });
 
+/** How many icons a row of the sidebar lists, at its end. */
+export const rowCount = "ms-auto text-caption text-muted-foreground tabular-nums";
+
 /** A small filter button, plain text like the site's nav; the chosen one sits on a soft fill. */
 export const chip = cva("focus-inset inline-flex h-7 shrink-0 items-center rounded-control px-2.5 text-caption transition-colors pointer-coarse:h-9", {
   variants: {
@@ -40,7 +43,10 @@ export const heading = "font-heading text-body leading-snug font-semibold";
 
 /** A box that holds content, outlined in the light theme and filled in the dark one. */
 export const card = "rounded-card border border-box-edge bg-box";
-/** The card that holds the icons' controls together, under the search box or at the top of a set. */
+/** The controls of the icon pages, over the sidebar and the grid. On wide screens it sticks, and its ground fades out below it, so tiles that
+ *  scroll past never show around the controls. On phones, where they take several rows, they stand in a card. */
+export const controlsBand = "relative z-30 max-lg:pt-2 max-lg:pb-5 max-sm:px-2.5 max-sm:pt-4.5 max-sm:pb-7.5 max-sm:before:absolute max-sm:before:inset-x-0 max-sm:before:top-2 max-sm:before:bottom-5 max-sm:before:-z-10 max-sm:before:rounded-[calc(var(--radius)+0.625rem*var(--nest))] max-sm:before:[corner-shape:inherit] max-sm:before:border max-sm:before:border-box-edge max-sm:before:bg-box lg:pointer-events-none lg:sticky lg:top-[calc(var(--header)+var(--find))] lg:pb-5 lg:before:absolute lg:before:inset-0 lg:before:-z-10 lg:before:bg-background/85 lg:before:backdrop-blur-xl lg:before:[mask-image:linear-gradient(to_bottom,black_calc(100%-1.25rem),transparent)]";
+/** The card that holds the icons' controls together at the top of a set. */
 export const controlsCard = `${card} p-3`;
 /** A card with a soft ground, which an `inset` panel lies in: an icon's details and the facts beside them. */
 export const ground = "overflow-hidden rounded-card border border-box-edge bg-surface";

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Code, Prose, Title } from "@/components/docs/prose";
+import { factsTable, needsTable } from "@/learn/compare";
 import { Faq } from "@/learn/faq";
 import { learnMeta, learnPage } from "@/learn/pages";
 import { pascal } from "@/lib/icons";
@@ -7,16 +8,27 @@ import { pascal } from "@/lib/icons";
 const HREF = "/docs/compare/tabler/";
 export const metadata = learnMeta(HREF, "en");
 
-const FACTS: [string, string, string][] = [
-  ["Style", "Three styles that share names: line, two-tone solid and layered color", "Line icons, with filled versions of some"],
-  ["Grid & stroke", "Line: 24 grid, rounded strokes, any width above 0 (default 2). Two-tone: 16 grid, solid", "24 grid, rounded strokes, 2 wide by default and adjustable"],
-  ["Hover animation", "Built into every icon: a lock's shackle lifts open, a bookmark ribbon grows down", "None built in; icons are static SVG"],
-  ["Icons", "1,770 line, 934 two-tone and 1,121 layered (3,376 with badged and slashed versions)", "More than 5,000 outline icons, about 1,000 of them also filled"],
-  ["Variants", "Line: outline, line-duo, fill and solid-tint, for every icon", "Outline, and a separate filled icon where one exists"],
-  ["Color", "One color; the light tone and fill tint are mixed from it", "One color for the stroke or the fill"],
-  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, React Native, SwiftUI, Flutter, Rust and Go", "React, Vue, Svelte, Solid, Preact, Angular, React Native, a webfont and SVG files"],
-  ["License", "MIT", "MIT"],
-];
+const FACTS = {
+  style: "Line icons, with filled versions of some",
+  grid: "24 grid, rounded strokes, 2 wide by default and adjustable",
+  icons: "More than 5,700 outline icons, over 1,300 of them also filled",
+  variants: "Outline, and a separate filled icon where one exists",
+  color: "One color for the stroke or the fill",
+  motion: "None built in; icons are static SVG",
+  packages: "React, Vue, Svelte, Solid, Preact, Astro, Angular, React Native, a webfont and SVG files",
+  license: "MIT",
+};
+
+const NEEDS = {
+  fill: "Separate icons, for part of the set",
+  weight: "Any stroke width, set with a prop",
+  brands: "Several hundred, with names that start with `brand-`",
+  font: "Included, in `@tabler/icons-webfont`",
+  frameworks: "Packages for all three",
+  code: "One small SVG each, with no animation runtime",
+  design: "SVG, PNG, PDF and EPS files",
+  missing: "Requests and contributed icons are taken on GitHub",
+};
 
 // The Tabler icon name (the React export is Icon + PascalCase) and the Kubai line icon.
 const NAMES: [string, string][] = [
@@ -39,32 +51,13 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
-      <Title lead="Tabler Icons is a very large set of line icons on a 24 grid with a 2-pixel rounded stroke. The Kubai line style is drawn on the same grid with the same default stroke, comes in four variants, and gives every icon its own hover motion. Both are MIT licensed.">
+      <Title lead="Tabler Icons is a very large set of line icons on a 24 grid with a 2-pixel rounded stroke. The Kubai line style uses the same grid and default stroke, and adds hover motion. This page lists what each offers, and how to move a project from Tabler Icons to Kubai Icons.">
         {page.title}
       </Title>
       <h2>At a glance</h2>
-      <table>
-        <thead><tr><th /><th>Kubai Icons</th><th>Tabler Icons</th></tr></thead>
-        <tbody>
-          {FACTS.map(([label, kubai, other]) => (
-            <tr key={label}><td className="font-semibold whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
-          ))}
-        </tbody>
-      </table>
-      <h2>When to choose Tabler Icons</h2>
-      <ul>
-        <li>You need a very wide range of objects in one line style, including niche technical and business topics.</li>
-        <li>You need brand logos: Tabler has several hundred <code>brand-</code> icons, and Kubai Icons has none.</li>
-        <li>You build for a framework that Kubai Icons has no native package for, such as Angular or Preact.</li>
-        <li>You want an icon font, or the smallest possible markup: a Tabler icon is a few stroked paths with no runtime.</li>
-      </ul>
-      <h2>When to choose Kubai Icons</h2>
-      <ul>
-        <li>You want hover motion without writing it: each icon acts out what it means, and the motion changes its state where it can.</li>
-        <li>You want more than outline and filled. Every line icon also has <code>line-duo</code>, with inner parts in a light tone, and <code>solid-tint</code>, with lines over a light fill, set with one prop.</li>
-        <li>You want one set of names across styles: an area can move from line to layered color or two-tone by changing the import.</li>
-        <li>You want new icons in the same style. The <Link href="/skill/">kubai-line skill</Link> lets a coding agent draw them on the same grid and stroke.</li>
-      </ul>
+      {factsTable("Tabler Icons", FACTS)}
+      <h2>By need</h2>
+      {needsTable("Tabler Icons", NEEDS)}
       <h2>Switching from Tabler Icons</h2>
       <p>Install the package for your framework. Here it is React:</p>
       <Code lang="bash" code="npm install kubai-icons-react" />
@@ -111,7 +104,7 @@ import { Home, Bell, Heart } from "kubai-icons-react/line";
       <Faq
         heading="Questions"
         items={[
-          { q: "Can I use Tabler Icons and Kubai Icons in the same project?", a: "Yes. The packages are independent, so you can switch one screen at a time. Both are line icons on a 24 grid with a 2-pixel stroke by default, so they sit together better than most pairs, but the drawings still differ, so keep one library per toolbar." },
+          { q: "Can I use Tabler Icons and Kubai Icons in the same project?", a: "Yes. The packages are independent, so you can switch one screen at a time. Both are rounded line icons on a 24 grid, but the drawings differ, so keep one library per toolbar." },
           { q: "Will my stroke width carry over?", a: "Yes. Tabler's `stroke` and Kubai's `strokeWidth` both measure the stroke at 24 pixels, and both default to 2. Kubai accepts any width above 0." },
           { q: "Is there a filled version of every icon?", a: "Yes. Every line icon has `variant=\"fill\"`, with closed shapes filled and details cut out, and `variant=\"solid-tint\"`, with lines over a light fill." },
           { q: "Can I use Kubai Icons in commercial projects?", a: "Yes. Like Tabler Icons, Kubai Icons is MIT licensed, which allows commercial use as long as the license notice is kept." },

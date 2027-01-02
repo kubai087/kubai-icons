@@ -1,6 +1,6 @@
 # Licensing
 
-This repository holds four things under four licences.
+This repository holds five things under five licences.
 
 ## The icons: MIT
 
@@ -17,13 +17,17 @@ Use, change and redistribute these freely, in commercial work or not. Keep the c
 
 [`licenses/LICENSE-ENGINE`](licenses/LICENSE-ENGINE) (source-available) covers `packages/style/`, published as `kubai-icons-style`, including its built files and the drawing code and drawings of `styles/line/` built into them, also where the website runs them. It is the one package that is not under MIT. You may run it for any product, commercial or not. You may not publish the restyled icons as an icon library, or use the engine in another icon library or icon tool. The icons themselves stay under MIT.
 
+## The isometric icons: Kubai Isometric Icons License
+
+[`licenses/LICENSE-ISOMETRIC`](licenses/LICENSE-ISOMETRIC) covers the 2.5D icons drawn in `styles/isometric/`, in all their styles, also where the website shows and exports them. You may use them in any product, commercial or not, without credit. You may not publish them as an icon set, pack or library. The code that draws them belongs to the skill, below.
+
 ## The website: all rights reserved
 
-[`licenses/LICENSE-SITE`](licenses/LICENSE-SITE) covers `site/`, `tools/`, `tests/` and `docs/`, along with the text, design and layout of [icons.kubai.design](https://icons.kubai.design/). You may read the source and run it locally to prepare a contribution here. Copying, hosting or redistributing it needs written permission. The icons shown on the site stay under MIT. The preview images in `site/public/friends/` are share cards or screenshots of friends' sites. They belong to those sites and are not covered by these licenses.
+[`licenses/LICENSE-SITE`](licenses/LICENSE-SITE) covers `site/`, `tools/`, `tests/` and `docs/`, along with the text, design and layout of [icons.kubai.design](https://icons.kubai.design/). You may read the source and run it locally to prepare a contribution here. Copying, hosting or redistributing it needs written permission. The icons shown on the site keep their own licences: MIT, or the Kubai Isometric Icons License for the isometric ones. The preview images in `site/public/friends/` are share cards or screenshots of friends' sites. They belong to those sites and are not covered by these licenses.
 
 ## The skill: Kubai Icons License
 
-[`LICENSE`](LICENSE) (source-available) covers the skill: `SKILL.md`, `PROMPT.md`, `src/`, `index.html`, `scripts/`, `history/`, the two-tone style in `styles/duotone/` and the line style in `styles/line/` (also released on their own as the `kubai-duotone` and `kubai-line` skills, under the same licence), and the README media in `assets/`. You may install and run the skill for any work, and the icons you draw with it are yours. You may not publish or sell them as a general-purpose icon set, pack or library; an icon set for your own product, brand or design system is fine. See the licence for the rest.
+[`LICENSE`](LICENSE) (source-available) covers the skill: `SKILL.md`, `PROMPT.md`, `src/`, `index.html`, `scripts/`, `history/`, the two-tone style in `styles/duotone/`, the line style in `styles/line/` and the isometric style in `styles/isometric/` (the first two are also released on their own as the `kubai-duotone` and `kubai-line` skills, under the same licence), and the README media in `assets/`. You may install and run the skill for any work, and the icons you draw with it are yours. You may not publish or sell them as a general-purpose icon set, pack or library; an icon set for your own product, brand or design system is fine. See the licence for the rest.
 
 ## Third-party notices
 

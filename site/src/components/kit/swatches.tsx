@@ -17,7 +17,7 @@ export function Swatches({ value, options, onChange, label, customLabel, hexLabe
   const custom = !options.some((o) => o.value.toLowerCase() === cur);
   return (
     <div className={cn("relative isolate flex flex-wrap items-center", className)} role="radiogroup" aria-label={label}>
-      {options.map((o) => <SwatchButton key={o.value} swatch={o} on={o.value.toLowerCase() === cur} onPick={onChange} className="size-8 pointer-coarse:size-9" />)}
+      {options.map((o, i) => <SwatchButton key={o.value} spot={i} swatch={o} on={o.value.toLowerCase() === cur} onPick={onChange} className="size-8 pointer-coarse:size-9" />)}
       <Glide still selector="[aria-checked=true]" className="rounded-pill ring-2 ring-foreground/60 ring-inset in-[[role=radiogroup]:has([aria-checked=true]:focus-visible)]:ring-foreground" />
       <ColorPicker value={value.startsWith("#") ? value : "#5393FF"} active={custom} onChange={onChange} label={customLabel} hexLabel={hexLabel} />
     </div>

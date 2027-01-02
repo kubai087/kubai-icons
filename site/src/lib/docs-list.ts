@@ -28,6 +28,8 @@ export const DOCS = [
     { href: "/docs/design/", label: "Design language", zh: "设计语言" },
     { href: "/docs/contributing/", label: "Contributing", zh: "贡献指南" },
     { href: "/skill/", label: "Kubai Icons skill", zh: "Kubai Icons Skill" },
+    { href: "/skill/isometric/", label: "Kubai Icons Isometric", zh: "Kubai Icons Isometric" },
+    { href: "/sponsor/", label: "Sponsors", zh: "赞助" },
   ] },
   { group: "Legal", zh: "法律信息", items: [
     { href: "/docs/analytics/", label: "Privacy", zh: "隐私" },

@@ -21,7 +21,7 @@ export default function Page() {
           <p>请将图标导出为 SVG。使用 Skill 时，运行 <code>node scripts/export.mjs</code>。仅提交静态 SVG 即可，图标通过审核后由维护者补充动效。如需提供自己的动效，请附上图标的源文件。</p>
           <p>维护者依据设计规则，通过 Issue 中的预览图逐一人工审核。徽标、商标以及任何描摹自其他图标集的内容都不予接受。通过审核的图标将依据 MIT 许可证收入图标库，并为提交者署名。</p>
           <p>如需由编程 Agent 提交图标，请将以下提示词粘贴到 Agent 的输入框中。Agent 会先请你确认条款，再通过 GitHub CLI 发布 Issue：</p>
-          <Code code={submitPrompt("zh")} />
+          <Code lang="prompt" code={submitPrompt("zh")} />
           <h2>绘制图标</h2>
           <p>图标存放在 <code>icons/</code> 目录中，每个图标一个 ES 模块。可以使用 <Link href="/zh/skill/">Kubai Icons Skill</Link> 绘制，也可以手工绘制，并遵循 <a href={`${REPO}/blob/master/PROMPT.md`}>PROMPT.md</a> 和 <a href={`${REPO}/blob/master/docs/authoring.md`}>docs/authoring.md</a>。要检查绘制结果，请将下方的 <code>my-icon</code> 替换为你的图标名称：</p>
         </div>

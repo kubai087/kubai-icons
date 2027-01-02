@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Code, Prose, Title } from "@/components/docs/prose";
+import { factsTable, needsTable } from "@/learn/compare";
 import { Faq } from "@/learn/faq";
 import { learnMeta, learnPage } from "@/learn/pages";
 import { pascal } from "@/lib/icons";
@@ -7,16 +8,26 @@ import { pascal } from "@/lib/icons";
 const HREF = "/docs/compare/heroicons/";
 export const metadata = learnMeta(HREF, "en");
 
-const FACTS: [string, string, string][] = [
-  ["Style", "Three styles that share names: line, two-tone solid and layered color", "Outline icons with a 1.5px stroke, and solid icons"],
-  ["Hover animation", "Built into every icon: a lock's shackle lifts open, a folder opens", "None built in; icons are static SVG"],
-  ["Icons", "1,770 line, 934 two-tone and 1,121 layered (3,376 with badged and slashed versions)", "More than 300"],
-  ["Variants", "Line: outline, line-duo, fill and solid-tint. Two-tone: 16-grid solid. Layered: color and soft", "24px outline, 24px solid, 20px solid and 16px solid"],
-  ["Color", "One accent color; light tones, fill tints and gradients are derived from it", "One color, through currentColor"],
-  ["Sizing", "A size prop", "CSS classes on the SVG, such as size-6"],
-  ["Packages", "React, Vue, Svelte, Solid, plain JavaScript, a web component, static SVG, React Native, SwiftUI, Flutter, Rust and Go", "React and Vue, plus SVG and JSX to copy from the website"],
-  ["License", "MIT", "MIT"],
-];
+const FACTS = {
+  style: "Outline icons with a 1.5px stroke, and solid icons",
+  icons: "More than 300",
+  variants: "24px outline, 24px solid, 20px solid and 16px solid",
+  color: "One color, through currentColor",
+  motion: "None built in; icons are static SVG",
+  size: "CSS classes on the SVG, such as size-6",
+  packages: "React and Vue, plus SVG and JSX to copy from the website",
+  license: "MIT",
+};
+
+const NEEDS = {
+  fill: "A solid form of every icon",
+  small: "Separate drawings for 16 and 20 pixels",
+  brands: "Not included",
+  font: "Not included",
+  frameworks: "No packages; the SVG can be copied",
+  code: "One small SVG each, with no animation runtime",
+  missing: "New icons are not accepted from contributors",
+};
 
 // The Heroicons export, the Kubai icon, and the icon's page when the Kubai icon is a badged version.
 const NAMES: [string, string, string?][] = [
@@ -36,32 +47,13 @@ export default function Page() {
   const page = learnPage(HREF);
   return (
     <Prose>
-      <Title lead="Heroicons is a compact set of outline and solid icons from the makers of Tailwind CSS. Kubai Icons comes in three styles that share names — line, two-tone solid and layered color — and gives every icon its own hover motion. Both are MIT licensed and have React and Vue packages.">
+      <Title lead="Heroicons is a compact set of outline and solid icons from the makers of Tailwind CSS. Kubai Icons has line, two-tone and layered color icons with hover motion. This page lists what each offers, and how to move a project from Heroicons to Kubai Icons.">
         {page.title}
       </Title>
       <h2>At a glance</h2>
-      <table>
-        <thead><tr><th /><th>Kubai Icons</th><th>Heroicons</th></tr></thead>
-        <tbody>
-          {FACTS.map(([label, kubai, other]) => (
-            <tr key={label}><td className="font-semibold whitespace-nowrap text-foreground">{label}</td><td>{kubai}</td><td>{other}</td></tr>
-          ))}
-        </tbody>
-      </table>
-      <h2>When to choose Heroicons</h2>
-      <ul>
-        <li>Your interface is built with Tailwind CSS and should look like Tailwind UI.</li>
-        <li>You need sharp icons at 16 and 20 pixels: Heroicons has sets drawn for those sizes.</li>
-        <li>You want both outline and solid forms of each icon, for example for an active tab.</li>
-        <li>A small, general-purpose set covers what you need.</li>
-      </ul>
-      <h2>When to choose Kubai Icons</h2>
-      <ul>
-        <li>You want icons with color and depth that still match each other, from one accent color.</li>
-        <li>You want hover motion without writing it: each icon acts out what the object does.</li>
-        <li>You need objects outside a general UI set, such as kitchen tools, vehicles, sports or lab equipment.</li>
-        <li>You use plain JavaScript or a framework without a Heroicons package: the <code>&lt;kubai-icon&gt;</code> web component works anywhere.</li>
-      </ul>
+      {factsTable("Heroicons", FACTS)}
+      <h2>By need</h2>
+      {needsTable("Heroicons", NEEDS)}
       <h2>Switching from Heroicons</h2>
       <p>Install the package for your framework. Here it is React:</p>
       <Code lang="bash" code="npm install kubai-icons-react" />

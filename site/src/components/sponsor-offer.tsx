@@ -16,6 +16,7 @@ import { Drawer, DrawerBody, DrawerContent, DrawerDescription, DrawerTitle, Draw
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { track } from "@/lib/analytics";
 import { LANGUAGES } from "@/lib/i18n";
+import { roughly } from "@/lib/roughly";
 import { AUTHOR_MESSAGE, PARTNER_CHECKOUT, PARTNER_PRICE, SPONSOR_CARD_PRICE, SPONSOR_CHECKOUT, STARS_FALLBACK, TRAFFIC } from "@/lib/site";
 import { useTr } from "@/lib/use-locale";
 import { usePhone } from "@/lib/use-phone";
@@ -25,13 +26,6 @@ import { usePageShown, useReducedMotion } from "@/lib/wall-motion";
 type Icon = typeof Star;
 
 const STARS = Number(process.env.NEXT_PUBLIC_GITHUB_STARS) || STARS_FALLBACK;
-
-/** A count rounded down to its first two digits, such as 65,000+. */
-function atLeast(count: number) {
-  const step = 10 ** Math.max(0, Math.floor(Math.log10(count)) - 1);
-  return Math.floor(count / step) * step;
-}
-const written = (count: number) => `${count.toLocaleString("en")}+`;
 
 /** How long an icon holds its hover pose, in milliseconds. */
 const HOLD = 1100;
@@ -87,7 +81,7 @@ function Stage() {
 }
 
 /** The site's numbers, each beside an icon of its own, in two columns that reach both edges. On phones the label runs under the icon too, to stay on one line. */
-function Stats() {
+export function Stats({ className }: { className?: string }) {
   const tr = useTr();
   const stats: [label: string, count: number, Icon: Icon][] = [
     [tr("Weekly site views", "近七日全站浏览"), TRAFFIC.views, LineEye],
@@ -98,12 +92,12 @@ function Stats() {
     [tr("Total downloads", "npm 累计下载"), COUNTS.total, LinePackage],
   ];
   return (
-    <dl className={cn("grid grid-cols-[auto_auto] justify-between gap-x-3 gap-y-3.5 p-card max-sm:gap-y-4 max-sm:border-0 max-sm:bg-transparent max-sm:p-0", card)}>
+    <dl className={cn("grid grid-cols-[auto_auto] justify-between gap-x-3 gap-y-3.5 p-card max-sm:gap-y-4 max-sm:border-0 max-sm:bg-transparent max-sm:p-0", card, className)}>
       {stats.map(([label, count, Icon], i) => (
         <div key={label} data-kubai-trigger className="grid grid-cols-[auto_minmax(0,1fr)] content-start gap-x-2.5">
           <PlayOnce Icon={Icon} variant="solid-tint" size={22} delay={300 + i * 120} className="mt-0.5 text-muted-foreground" />
           <dt className="order-last col-start-2 text-caption text-muted-foreground max-sm:col-span-2 max-sm:col-start-1 max-sm:mt-0.5">{label}</dt>
-          <dd className="text-body leading-snug font-semibold tabular-nums">{written(atLeast(count))}</dd>
+          <dd className="text-body leading-snug font-semibold tabular-nums">{roughly(count)}</dd>
         </div>
       ))}
     </dl>
@@ -235,5 +229,30 @@ export function PartnerOffer(props: Pick<OfferProps, "trigger" | "children">) {
       checkout={PARTNER_CHECKOUT}
       pay={tr("Join now", "立即加入")}
     />
+  );
+}
+
+/** What a paid place costs, with the links to pay for it and to ask about it. `kind`: a card on the home page, or one on the partners page. */
+export function SponsorPay({ kind }: { kind: "home" | "partner" }) {
+  const tr = useTr(), home = kind === "home", place = `page_${kind}`;
+  const [before, after] = (home ? tr("{price} / month", "{price} / 月") : `{price} ${tr("one-time", "一次性付款")}`).split("{price}");
+  return (
+    <div className={cn("flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-card py-3.5", card)}>
+      <p className="text-control text-muted-foreground">
+        {before}
+        <span className="text-title leading-none font-semibold text-foreground tabular-nums">${home ? SPONSOR_CARD_PRICE : PARTNER_PRICE}</span>
+        {after}
+      </p>
+      <div className="flex gap-2 max-sm:w-full max-sm:*:flex-1">
+        <a data-slot="button" href={AUTHOR_MESSAGE} target="_blank" rel="noreferrer" onClick={() => track("sponsor_contact", { place })} className={buttonVariants({ size: "lg", variant: "outline" })}>
+          <XBrandIcon data-icon="inline-start" />
+          {tr("Ask on X", "在 X 上咨询")}
+        </a>
+        <a data-slot="button" href={home ? SPONSOR_CHECKOUT : PARTNER_CHECKOUT} target="_blank" rel="noreferrer" data-kubai-trigger onClick={() => track("sponsor_checkout", { place })} className={buttonVariants({ size: "lg" })}>
+          <CreditCardIcon data-icon="inline-start" />
+          {home ? tr("Sponsor now", "立即赞助") : tr("Join now", "立即加入")}
+        </a>
+      </div>
+    </div>
   );
 }
