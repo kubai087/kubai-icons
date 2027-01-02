@@ -224,13 +224,15 @@ export function IconImage({ icon, size, raster = size, pose = "rest", ...look }:
  * A bitmap until its trigger (the closest [data-kubai-trigger], or the parent) is hovered
  * or focused from the keyboard; then the live icon, which stays for later hovers.
  * `hover` plays the motion too, and holds the hover pose for as long as it is set.
+ * A new `take` puts the icon back to rest, from where it plays again.
  * `raster` is the size the bitmap is drawn at, when that differs from the size on screen.
  */
-export const HoverIcon = memo(function HoverIcon({ icon, size, raster, hover, ...look }: IconLook & { icon: KubaiIconData; size: number; raster?: number; hover?: boolean }) {
+export const HoverIcon = memo(function HoverIcon({ icon, size, raster, hover, take = 0, ...look }: IconLook & { icon: KubaiIconData; size: number; raster?: number; hover?: boolean; take?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [live, setLive] = useState(false);
   const [hot, setHot] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  /** The take whose live icon is on the page, at rest until then. */
+  const [mounted, setMounted] = useState<number | null>(null);
   const want = useRef(false);
   const liveRef = useRef(false);
   liveRef.current = live;
@@ -274,14 +276,14 @@ export const HoverIcon = memo(function HoverIcon({ icon, size, raster, hover, ..
   useEffect(() => { if (hover) setLive(true); }, [hover]);
   useEffect(() => {
     if (!live) return;
-    setMounted(true);
+    setMounted(take);
     if (want.current) setHot(true);
-  }, [live]);
+  }, [live, take]);
 
   return (
     <span ref={ref} className="relative block shrink-0" style={{ width: size, height: size }}>
       {live ? (
-        <KubaiIcon icon={icon} size={size} {...look} trigger="none" hover={hot || (mounted && Boolean(hover))} className="block" />
+        <KubaiIcon key={take} icon={icon} size={size} {...look} trigger="none" hover={mounted === take && (hot || Boolean(hover))} className="block" />
       ) : (
         <IconImage icon={icon} size={size} raster={raster} {...look} />
       )}

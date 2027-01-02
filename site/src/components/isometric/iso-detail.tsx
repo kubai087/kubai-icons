@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type ElementType } from "react";
+import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type ElementType } from "react";
 import { CategoryLink, CopyField, ExportButton } from "@/components/browser/detail-parts";
 import { CodeBlock } from "@/components/code-block";
 import { ColorPopover, type Swatch } from "@/components/kit/color-picker";
@@ -8,7 +8,7 @@ import { Segmented } from "@/components/kit/segmented";
 import { SizeField } from "@/components/kit/size-control";
 import { IconWait } from "@/components/kit/skeleton";
 import { inset, textLink } from "@/components/kit/styles";
-import { MoonIcon, PlayFillIcon, RulerIcon, SunIcon } from "@/components/kit/ui-icons";
+import { MoonIcon, RulerIcon, SunIcon } from "@/components/kit/ui-icons";
 import { PopoverTrigger } from "@/components/ui/popover";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { track } from "@/lib/analytics";
@@ -16,6 +16,7 @@ import { highlightSnippet } from "@/lib/highlight-snippet";
 import type { Category } from "@/lib/icons";
 import { isoAddress, ISO_STYLES, type IsoIcon, type IsoLine, type IsoLook, type IsoMotion, type IsoOptions, type IsoStyle } from "@/lib/isometric";
 import { SHADED, type IsoLines } from "@/lib/isometric-prefs";
+import { AUTOPLAY_DELAY, isTouch } from "@/lib/touch";
 import { useLocalize, useTr } from "@/lib/use-locale";
 import { cn } from "@/lib/utils";
 import { IsoFineControls } from "./iso-lines";
@@ -68,16 +69,27 @@ export function IsoDetail({ icon, categories, look, drawn, style, onStyle, prima
   const box = useRef<HTMLSpanElement>(null), motion = useRef<IsoMotion>(null), timer = useRef(0);
   const options = { size, ...drawnWith, dark: drawn === "soft" && night };
   const key = JSON.stringify(options);
+  /** Draws the icon at rest, in place of the one before it. */
+  const draw = useCallback(() => {
+    motion.current?.hover(false);
+    if (look && box.current) motion.current = look.show(box.current, icon.name, { ...JSON.parse(key), id: "iso-detail" });
+  }, [look, icon.name, key]);
   const play = () => {
     window.clearTimeout(timer.current);
+    if (isTouch()) draw();
     motion.current?.hover(true);
     timer.current = window.setTimeout(() => motion.current?.hover(false), PLAY);
   };
+  useEffect(draw, [draw]);
+  // Touch screens have no hover, so the icon plays once when it is shown.
+  const ready = Boolean(look);
+  const autoplay = useEffectEvent(play);
   useEffect(() => {
-    if (!look || !box.current) return;
-    motion.current = look.show(box.current, icon.name, { ...JSON.parse(key), id: "iso-detail" });
-  }, [look, icon.name, key]);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+    if (!ready || !isTouch()) return;
+    const start = window.setTimeout(() => autoplay(), AUTOPLAY_DELAY);
+    return () => window.clearTimeout(start);
+  }, [ready]);
+  useEffect(() => () => { window.clearTimeout(timer.current); motion.current?.hover(false); }, []);
   const samples = useMemo(() => SAMPLES.map((s) => ({ s, art: look?.render(icon.name, { ...JSON.parse(key), size: s, id: `iso-sample-${s}` }) ?? "" })), [look, icon.name, key]);
   // The ids inside a file tell the icon, its style and its colour, so several files can share a page.
   const id = [icon.name, drawn, ...(options.primary ? [options.primary.slice(1).toLowerCase()] : [])].join("-");
@@ -108,9 +120,6 @@ export function IsoDetail({ icon, categories, look, drawn, style, onStyle, prima
             <span ref={box} aria-hidden className="peer iso-art" style={{ width: shown }} />
             <span className="hidden peer-empty:grid"><IconWait size={shown} /></span>
           </span>
-          <small aria-hidden className={cn("absolute inset-x-0 bottom-3 hidden items-center justify-center gap-0.5 text-caption pointer-coarse:flex", other ? (night ? "text-white/60" : "text-black/60") : "text-muted-foreground")}>
-            <PlayFillIcon className="size-3" />{tr("Tap to play", "点击播放")}
-          </small>
         </button>
         <div className="absolute start-3 top-3 flex items-center gap-1">
           <button type="button" aria-pressed={night} onClick={() => setNight((v) => !v)} className={corner} aria-label={tr("Dark background", "深色背景")} data-tip={night ? tr("Light background", "浅色背景") : tr("Dark background", "深色背景")}>

@@ -46,7 +46,7 @@ export class Solid extends Base {
   sweepOf() { return `url(#${this.still?.id ?? this.id}-s)`; }
   lay(pts, tone, { mat, bit } = {}) { this.ground.push({ pts, box: boxOf(pts), tone, mat, bit }); }
   /** Keeps a detail back until the whole icon is known. Returns its place in the artwork. */
-  detail(art, pts, { w = 0, kind = 'mark', sign = false }) { if (!art) return ''; const b = boxOf(pts), x = b[2] - b[0] + w, y = b[3] - b[1] + w; this.bits.push({ art, x, y, area: w ? w * Math.max(x, y) : x * y, fine: w || Math.min(x, y), kind, sign, free: !this.where && kind === 'line' ? pts : null, on: this.where?.bit, host: this.where, name: this.names?.at(-1) }); return `\u0005${this.bits.length - 1}\u0006`; }
+  detail(art, pts, { w = 0, kind = 'mark', sign = false }) { if (!art) return ''; const b = boxOf(pts), x = b[2] - b[0] + w, y = b[3] - b[1] + w; this.bits.push({ art, x, y, area: w ? w * Math.max(x, y) : x * y, fine: w || Math.min(x, y), at: [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2], kind, sign, free: !this.where && kind === 'line' ? pts : null, on: this.where?.bit, host: this.where, name: this.names?.at(-1) }); return `\u0005${this.bits.length - 1}\u0006`; }
   /** What most of some points lie on. */
   under(points) {
     // A part that turns keeps the colours it has where it stands still, whatever it passes over.
@@ -322,6 +322,8 @@ const text = (s, icon, size) => s.svg({ size }).replace('<svg class="pz"', `<svg
 const scene = (icon, id, tune, fades) => { const { stand } = tune; let s = new Solid(id, { stand: stand ?? false, tune, fades }); icon.draw(s); if (stand === undefined && s.floor && !whole(s)) { s = new Solid(id, { stand: true, tune, fades }); icon.draw(s); } return s; };
 /** An icon as SVG text. moving: keep the names that motion needs. */
 export function render(icon, { id = 'icon', size, moving = false, tune = {}, fades } = {}) { const out = text(scene(icon, id, tune, fades), icon, size); return moving ? out : out.replace(/ data-(?:n|at)="[^"]*"/g, ''); }
+/** The details of an icon: the number of each, its kind, where it is on the canvas, and whether it stays. */
+export function details(icon, { tune = {} } = {}) { const s = scene(icon, 'icon', tune); s.svg(); const { k, x, y } = s.fitted; return s.bits.map((b, i) => ({ i, kind: b.kind, at: [b.at[0] * k + x, b.at[1] * k + y], kept: s.kept.has(i) })); }
 /** For a part that turns in depth: a function that gives the whole icon with that part drawn at an angle. */
 export function turner(icon, part, draw, { id, tune = {}, fades }) { const still = scene(icon, id, tune, fades); still.svg(); return (angle) => { const s = new Solid(`${id}-${part}`, { stand: still.stands, tune, still, fades, turned: { [part]: () => draw(s, angle) } }); icon.draw(s); return text(s, icon); }; }
 const AXES = { x: [1, 2], y: [2, 0], z: [0, 1] };
