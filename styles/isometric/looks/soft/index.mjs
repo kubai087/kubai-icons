@@ -3,11 +3,16 @@
 import { ICONS, REDRAW } from '../../icons.mjs';
 import { MOTIONS } from '../../motions.mjs';
 import { Scene, materials, render as draw } from '../../kit.mjs';
+import { slim } from '../slim.mjs';
 
 export const label = '柔光';
 export const color = '#2F6BFF';
+/** The lines whose weight can be set. */
+export const lines = ['inner', 'edge'];
 export const motion = (name) => MOTIONS[name];
-/** An icon as SVG text. moving: keep the names that motion needs. dark: for dark pages. */
-export const render = (name, { id = name, size = 128, primary = 'blue', dark = false, moving = false } = {}) => draw(ICONS[name], { id, size, primary, dark, moving });
+/** Whether there is an icon of this name. */
+export const has = (name) => Object.hasOwn(ICONS, name);
+/** An icon as SVG text. moving: keep the names that motion needs. dark: for dark pages. inner, edge: how heavy the fine lines and the bright edges are, 1 as drawn. */
+export const render = (name, { id = name, size = 128, primary = 'blue', dark = false, inner, edge, moving = false } = {}) => slim(draw(ICONS[name], { id, size, primary, dark, inner, edge, moving }));
 /** The parts that turn in depth, as functions that give their artwork at an angle. */
-export const turns = (name, { id, size, primary = 'blue', dark }) => { const parts = Object.entries(REDRAW[name] ?? {}), M = parts.length ? materials(primary, dark) : null; return Object.fromEntries(parts.map(([part, f]) => [part, (angle) => { const s = new Scene(`${id}-${part}`, M, size), art = s.group(() => f(s, angle)); return `<defs>${s.defs.join('')}</defs>${art}`; }])); };
+export const turns = (name, { id, size, primary = 'blue', dark, inner, edge }) => { const parts = Object.entries(REDRAW[name] ?? {}), M = parts.length ? materials(primary, dark) : null; return Object.fromEntries(parts.map(([part, f]) => [part, (angle) => { const s = new Scene(`${id}-${part}`, M, size, inner, edge), art = s.group(() => f(s, angle)); return slim(`<defs>${s.defs.join('')}</defs>${art}`); }])); };

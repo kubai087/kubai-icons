@@ -21,6 +21,16 @@ function copy(el, color) {
   }
   return g;
 }
+/** The same for an icon that is still text, as embed.mjs asks for it: which parts light up, their light, and the motion with it. */
+export function lights(motion, at, accent) {
+  const names = new Set(fading(motion, at)), color = ACCENTS[accent]?.lit ?? '#B4BCC2';
+  const paint = (art) => { const fills = [undefined]; return art.replace(/<defs>[\s\S]*?<\/defs>/g, '').replace(/<(\/?)(\w+)([^>]*?)(\/?)>/g, (_, end, tag, attrs, alone) => {
+    if (end) { fills.pop(); return `</${tag}>`; }
+    const fill = attrs.match(/ fill="([^"]*)"/)?.[1] ?? fills.at(-1); if (!alone) fills.push(fill);
+    return `<${tag}${attrs.replace(/ stroke="(?!none)[^"]*"/, ` stroke="${fill === 'none' ? color : 'none'}"`).replace(/ fill="(?!none)[^"]*"/, ` fill="${color}"`).replace(/ (?:fill-opacity|data-n|id)="[^"]*"/g, '')}${alone}>`;
+  }); };
+  return { names, draw: (parts) => Object.fromEntries(Object.entries(parts).map(([n, v]) => names.has(n) ? [n + LIT, { opacity: +(1 - v.opacity).toFixed(2) }] : [n, v])), copy: (n, art) => `<g data-n="${n}${LIT}" style="mix-blend-mode:${DARK.test(art) ? 'normal' : 'multiply'}">${paint(art)}</g>` };
+}
 /** Mounts a motion as mount() does, with a light for the parts that fade. */
 export function animate(svg, motion, { redraw, accent } = {}) {
   const at = {}, all = [...svg.querySelectorAll('[data-n]')]; for (const el of all) if (el.dataset.at) at[el.dataset.n] = el.dataset.at.split(' ').map(Number);

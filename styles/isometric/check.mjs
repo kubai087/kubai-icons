@@ -5,7 +5,7 @@
 //
 //   node check.mjs [--style soft] [--only name,name] [--with name,name] [--primary #hex] [--no-sheets] [--out dir]
 //
-// --style is soft, sticker, facet, draft or accent, several of them, or all. --with adds icons to
+// --style is draft, accent, soft, facet or sticker, several of them, or all. --with adds icons to
 // compare with; they show on the sheets and are not measured. --no-sheets writes findings.md alone,
 // which is quicker for a large set; split one over several runs. Writes to check-out/: findings.md,
 // sheet.png, variants.png (other colours, a dark page for soft, 64 and 48 px), frames.png (the motion,
@@ -20,6 +20,7 @@ import { Scene, materials, PRESETS } from './kit.mjs';
 import { LOOKS } from './looks/index.mjs';
 import { lab } from './geometry.mjs';
 import { ICONS } from './icons.mjs';
+import { misplaced } from './order.mjs';
 import { asked, cell, start } from './preview.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), { list, names, styles, primary, out } = asked(process.argv.slice(2)), shown = [...new Set([...names, ...list('--with')])];
@@ -28,7 +29,7 @@ fs.mkdirSync(out, { recursive: true });
 const findings = [], many = styles.length > 1, report = (icon, rule, text, style) => findings.push({ icon, rule, text, style });
 
 // ---- limits, in units of the 128 canvas and milliseconds
-const LIMIT = { blurs: 12, bytes: { soft: 72000, sticker: 72000, facet: 72000, draft: 110000, accent: 110000 }, panes: 1, paneShare: 1 / 3, travel: 5, play: 800, flow: 1400, main: .1, white: .08, black: .01, blackMost: .3, grey: .05, back: .002 };
+const LIMIT = { blurs: 12, bytes: { soft: 90000, sticker: 72000, facet: 72000, draft: 110000, accent: 110000 }, panes: 1, paneShare: 1 / 3, travel: 5, play: 800, flow: 1400, main: .1, white: .08, black: .01, blackMost: .3, grey: .05, back: .002 };
 
 // ---- the colour
 const soft = styles.includes('soft'), [L, a, b] = lab(primary ?? PRESETS.blue), chroma = Math.hypot(a, b);
@@ -38,7 +39,9 @@ if (soft && chroma < .12) report('-', 'primary', `Chroma ${chroma.toFixed(2)}; u
 // ---- what the markup tells
 const still = new Set();
 let paned = 0;
+const room = ({ mat, room: r }) => `${mat} at ${r.map(([a, b], k) => `${'xyz'[k]} ${a.toFixed(0)}–${b.toFixed(0)}`).join(', ')}`;
 for (const n of names) {
+  for (const { axis, front, back } of misplaced(ICONS[n]).slice(0, 2)) report(n, 'order', `${room(front)} is in front along ${axis}, but drawn before ${room(back)}, which covers it.`);
   if (soft) { const s = new Scene(n, materials(primary)); ICONS[n].draw(s); s.svg(); if (s.panes > LIMIT.panes) report(n, 'acrylic', `${s.panes} acrylic bodies; ${LIMIT.panes} at most.`, 'soft'); if (s.panes) paned++; }
   for (const style of styles) {
     const svg = LOOKS[style].render(n, { id: n, primary, moving: true }), ids = [...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]), blurs = (svg.match(/ filter="/g) || []).length, say = (rule, text) => report(n, rule, text, style);

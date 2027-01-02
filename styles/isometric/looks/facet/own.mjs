@@ -44,9 +44,8 @@ export const ICONS = {
   } },
   'cloud-upload': { label: '云上传', draw(s) {
     const t = s.deck(-6, 0, 74, 46), z = 3.4, c = cloud([[13, 13, 13], [31, 24, 19], [50, 12.5, 12.5]]), foot = (y, d) => s.shadow(top(0, y - d, z), rrect(12, 0, 38, d, 0), [14, 0], { on: t });
-    foot(15, 4); foot(25, 4); foot(38, 7);
-    s.solid(left(0, 15, z), c, 4, 'sheet'); s.solid(left(0, 25, z), c, 4, 'dark');
-    const g = left(0, 38, z), { face } = s.solid(g, c, 7, 'blue'), h = 3, P = (u, v) => [31 + h / 2 + u, 21 + h / 2 + v], arrow = poly([P(-3.2, -12), P(-3.2, 1.5), P(-10, 1.5), P(0, 13), P(10, 1.5), P(3.2, 1.5), P(3.2, -12)]);
+    foot(36, 20);
+    const g = left(0, 36, z), { face } = s.solid(g, c, 20, 'blue'), h = 3, P = (u, v) => [28.4 + h / 2 + u, 18.4 + h / 2 + v], arrow = poly([P(-3.2, -12), P(-3.2, 1.5), P(-10, 1.5), P(0, 13), P(10, 1.5), P(3.2, 1.5), P(3.2, -12)]);
     s.part('arrow-pool', () => s.shadow(g, arrow, [3, -3], { on: face, color: C.deep, op: .55 }));
     s.part('arrow', () => s.solid(shift(g, h), arrow, h, 'sheet'));
   } },

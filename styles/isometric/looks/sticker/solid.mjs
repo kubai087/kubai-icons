@@ -4,7 +4,7 @@
 import { Scene as Base } from '../../kit.mjs';
 import { project, at, shift, bez, tan, flip, circle, arc, cloud, f, pt, lab } from '../../geometry.mjs';
 
-const SWEEP = [[0, .05], [.28, .2], [.52, .48], [.75, .8], [.93, 1]], SIZE = 128, FIT = 100, TURN = Math.PI / 4;
+const SWEEP = [[0, .06], [.28, .24], [.52, .52], [.75, .83], [.93, 1]], SIZE = 128, FIT = 88, TURN = Math.PI / 4;
 // How much an icon may carry. lines: white lines. marks, bodies: groups of details drawn on it, and of small bodies; many: the most one group may hold; fine: the
 // least a detail may measure across, and bulk: the size under which a body is a detail, both as they show on the canvas.
 const LIMIT = { lines: 4, marks: 2, bodies: 2, many: 9, fine: 3.2, bulk: 15, long: 15, deep: 7, sign: 3.3, signSize: 42, panel: 15, fade: 16 };
@@ -230,15 +230,17 @@ export class Solid extends Base {
   cast() { return this; }
   part(name, fn) { if (this.spins?.[name]) { const draw = fn, was = this.spin; fn = () => { this.spin = this.spins[name]; const out = draw(); this.spin = was; return out; }; } if (this.turned?.[name]) fn = this.turned[name]; let out; (this.names ??= []).push(name); const art = this.group(() => { out = fn(); }); this.names.pop(); this.body.push(`<g data-n="${name}">${art}</g>`); return out; }
   dry(fn) { const { panes } = this, n = this.defs.length, g = this.ground.length, m = this.marks.length, q = this.bits.length; let out; this.group(() => { out = fn(); }); this.defs.length = n; this.ground.length = g; this.marks.length = m; this.bits.length = q; this.panes = panes; return out; }
-  /** A part that comes out of another body. The outline takes its shape at rest, once where it stands and once where it moves, and not the length that is hidden. */
+  /** A part that comes out of another body. The outline takes its shape at rest, once where it stands and once where it moves, and not the length that is hidden.
+   *  The line round it at rest lies under it, since the clip would cut that line where the part goes in. */
   slide(name, dir, far, draw) {
     const { body, count } = this, found = [...(this.found ?? [])], RIM = /\u0001.*?\u0002/gs, from = this.bits.length; let rims = [], fixed = '';
     this.dry(() => { const art = this.group(() => draw(0)), whole = (t) => t.replace(/\u0005(\d+)\u0006/g, (_, i) => whole(this.bits[i].art)); rims = whole(art).match(RIM) ?? []; fixed = (art.match(RIM) ?? []).join(''); });
     this.count = count; this.found = found; this.body = []; const seen = super.slide(name, dir, far, draw); let art = this.body.join(''), n = 0;
     const swap = (t) => t.replace(/\u0001.*?\u0002|\u0005(\d+)\u0006/gs, (m, i) => { if (i === undefined) return rims[n++] ?? m; if (i >= from) this.bits[i].art = swap(this.bits[i].art); return m; });
-    art = fixed + swap(art); this.body = body; this.body.push(art); return seen;
+    art = fixed + this.seam([...new Set(seen)].join('')) + swap(art); this.body = body; this.body.push(art); return seen;
   }
-  block(x, y, z, w, d, h, r, mat, o) { if (!this.stands && z === 9 && d === 11 && r === 4 && h < 9) return []; return super.block(x, y, z, w, d, h, r, mat, o); }
+  /** Without the plate there is no foot under a sign, nor the peg (parts.mjs) that holds the sign on it. */
+  block(x, y, z, w, d, h, r, mat, o) { if (!this.stands && ((z === 9 && d === 11 && r === 4 && h < 9) || (w === 6 && d === 4 && h === 8 && r === 1))) return []; return super.block(x, y, z, w, d, h, r, mat, o); }
 
   // ---- the plate under an icon
   base(draw, pl, contour) {
@@ -270,9 +272,10 @@ export class Solid extends Base {
     const fit = (p) => { const b = boxOf(p); return [b, Math.min(3, FIT / Math.max(b[2] - b[0], b[3] - b[1]))]; }, rough = this.body.join('').replace(/\u0005(\d+)\u0006/g, (_, i) => (this.bits[i].kind === 'body' ? this.bits[i].art : ''));
     if (this.still) this.fitted = this.still.fitted;
     const all = dimmed(this.finish(this.body.join(''), this.fitted?.k ?? fit(extent(outline(rough)))[1]), this.fades), rims = outline(all), pts = [...extent(rims), ...this.bits.flatMap((b, i) => (b.free && this.kept.has(i) ? b.free : []))], [b, size1] = fit(pts), { k, x, y } = this.fitted ??= { k: size1, x: SIZE / 2 - (b[0] + b[2]) / 2 * size1, y: SIZE / 2 - (b[1] + b[3]) / 2 * size1 };
-    const kept = new Set(this.marks.map((m, i) => [m.long, i]).sort((p, q) => q[0] - p[0]).slice(0, this.tune.lines ?? LIMIT.lines).map((m) => m[1]));
+    // A part that turns keeps the lines and the sweep the icon has at rest.
+    const kept = this.lined = this.still?.marks.length === this.marks.length ? this.still.lined : new Set(this.marks.map((m, i) => [m.long, i]).sort((p, q) => q[0] - p[0]).slice(0, this.tune.lines ?? LIMIT.lines).map((m) => m[1])), reach = this.reach = this.still?.reach ?? pts;
     const art = all.replace(/\u0001.*?\u0002/g, '').replace(/\u0003(\d+)\u0004/g, (_, i) => (kept.has(Number(i)) ? this.marks[i].art : '')).replace(/(?:<path class="pz-l"[^>]*>)+/g, (run) => `<g class="pz-w">${run}</g>`);
-    return `<svg class="pz" xmlns="http://www.w3.org/2000/svg"${size ? ` width="${size}" height="${size}"` : ''} viewBox="0 0 ${SIZE} ${SIZE}" style="--k:${+k.toFixed(3)}"><defs>${STOPS(this.id, pts)}${this.defs.join('')}</defs><g transform="translate(${f(x)} ${f(y)}) scale(${+k.toFixed(3)})"><g class="pz-o">${rims}</g>${art}${this.tune.numbers ? (this.found ?? []).map(([n, a, c]) => `<text x="${a}" y="${c}" style="font:700 ${9 / k}px sans-serif;fill:#e0002a;stroke:#fff;stroke-width:${2 / k}px;paint-order:stroke;text-anchor:middle">${n}</text>`).join('') : ''}</g></svg>`;
+    return `<svg class="pz" xmlns="http://www.w3.org/2000/svg"${size ? ` width="${size}" height="${size}"` : ''} viewBox="0 0 ${SIZE} ${SIZE}" style="--k:${+k.toFixed(3)}"><defs>${STOPS(this.id, reach)}${this.defs.join('')}</defs><g transform="translate(${f(x)} ${f(y)}) scale(${+k.toFixed(3)})"><g class="pz-o">${rims}</g>${art}${this.tune.numbers ? (this.found ?? []).map(([n, a, c]) => `<text x="${a}" y="${c}" style="font:700 ${9 / k}px sans-serif;fill:#e0002a;stroke:#fff;stroke-width:${2 / k}px;paint-order:stroke;text-anchor:middle">${n}</text>`).join('') : ''}</g></svg>`;
   }
 }
 // A cloud with deeper dents between its bumps, in the place of another one.
@@ -314,7 +317,7 @@ function whole(s) {
 /** The material, as rules. --pz-ink: the dark end. --pz-line: how far the outline grows outwards. --pz-edge, --pz-soft: the white lines. */
 /** The weight of the lines on an icon shown at a size, against 128: heavier when small, finer when large. The outline changes less than the fine lines. */
 export const weights = (size) => { const r = 128 / Math.max(24, Math.min(512, size)); return { '--pz-out': +(r ** .25).toFixed(3), '--pz-thin': +(r ** .6).toFixed(3) }; };
-export const CSS = `.pz{--pz-ink:#303134;--pz-line:5;--pz-edge:1.3;--pz-soft:.5;--k:1;--pz-out:1;--pz-thin:1;overflow:visible}.pz path{stroke-linejoin:round}.pz .i{fill:var(--pz-ink)}.pz .n{fill:#fff}.pz .h{opacity:.35}.pz .b{fill:var(--f);stroke:var(--f);stroke-width:.4}.pz .r{stroke:var(--pz-ink);stroke-width:calc(1.8px*var(--pz-thin)/var(--k));paint-order:stroke}.pz .q{opacity:.85}.pz .g{opacity:.45}.pz .l{fill:none}.pz .l.i{stroke:var(--pz-ink)}.pz .l.n{stroke:#fff}.pz-s{fill:var(--pz-ink);stroke:var(--pz-ink);stroke-width:calc(2.4px*var(--pz-thin)/var(--k))}.pz-w{opacity:var(--pz-soft)}.pz-l{fill:none;stroke:#fff;stroke-width:calc(var(--pz-edge)*var(--pz-thin)*1px/var(--k));stroke-linecap:round}.pz-o *{fill:var(--pz-ink);stroke:var(--pz-ink);stroke-linejoin:round;stroke-width:calc(var(--pz-line)*var(--pz-out)*2px/var(--k))}.pz-o .o{fill:none;stroke-width:calc(var(--w)*1px + var(--pz-line)*var(--pz-out)*2px/var(--k))}`;
+export const CSS = `.pz{--pz-ink:#484A51;--pz-line:2.25;--pz-edge:1.3;--pz-soft:.5;--k:1;--pz-out:1;--pz-thin:1;overflow:visible}.pz path{stroke-linejoin:round}.pz .i{fill:var(--pz-ink)}.pz .n{fill:#fff}.pz .h{opacity:.35}.pz .b{fill:var(--f);stroke:var(--f);stroke-width:.4}.pz .r{stroke:var(--pz-ink);stroke-width:calc(1.8px*var(--pz-thin)/var(--k));paint-order:stroke}.pz .q{opacity:.85}.pz .g{opacity:.45}.pz .l{fill:none}.pz .l.i{stroke:var(--pz-ink)}.pz .l.n{stroke:#fff}.pz-s{fill:var(--pz-ink);stroke:var(--pz-ink);stroke-width:calc(2.4px*var(--pz-thin)/var(--k))}.pz-w{opacity:var(--pz-soft)}.pz-l{fill:none;stroke:#fff;stroke-width:calc(var(--pz-edge)*var(--pz-thin)*1px/var(--k));stroke-linecap:round}.pz-o *{fill:var(--pz-ink);stroke:var(--pz-ink);stroke-linejoin:round;stroke-width:calc(var(--pz-line)*var(--pz-out)*2px/var(--k))}.pz-o .o{fill:none;stroke-width:calc(var(--w)*1px + var(--pz-line)*var(--pz-out)*2px/var(--k))}`;
 const text = (s, icon, size) => s.svg({ size }).replace('<svg class="pz"', `<svg class="pz" role="img" aria-label="${icon.label}"`);
 const scene = (icon, id, tune, fades) => { const { stand } = tune; let s = new Solid(id, { stand: stand ?? false, tune, fades }); icon.draw(s); if (stand === undefined && s.floor && !whole(s)) { s = new Solid(id, { stand: true, tune, fades }); icon.draw(s); } return s; };
 /** An icon as SVG text. moving: keep the names that motion needs. */

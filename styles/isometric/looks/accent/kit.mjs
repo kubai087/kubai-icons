@@ -16,6 +16,8 @@ export const M = {
   black: { ...base.black, edge: ['#5F7280', '#2A3B48'], T: '#435562', L: '#223240', R: '#131F29', top: ['#4A5D6A', '#283946'], left: ['#2D3E4B', '#1C2B38'], right: ['#1A2733', '#111C25'], foot: [INK, 0] },
   plain: { ...base.plain, pool: '#DCE2E8' }
 };
+// A sign on a part in the main colour: red, and, where the main colour is red as well, white and written on in red.
+M.sign = M.white;
 /** What the four materials of the isometric set become. */
 export const SCHEMES = {
   navy: { main: 'navy', lite: 'lite', white: 'white', black: 'blue' },
@@ -26,7 +28,7 @@ export const SCHEMES = {
 };
 const INKS = { white: '#FFFFFF', navy: NAVY, blue: BLUE, lite: '#AEB8F4', red: RED, black: INK };
 // How light a material is, for what is marked on it.
-const TONE = { white: 'pale', navy: 'dark', black: 'dark', blue: 'blue', glass: 'blue', acrylic: 'blue', red: 'red', lite: 'lite' };
+const TONE = { white: 'pale', navy: 'dark', black: 'dark', blue: 'blue', glass: 'blue', acrylic: 'blue', red: 'red', sign: 'sign', lite: 'lite' };
 
 // The colours an icon asks for are names in the form of a colour, so that they can be told apart in what it draws.
 const KINDS = ['main', 'lite', 'white', 'black'], PROPS = ['T', 'L', 'R', 'line', 'top.0', 'top.1', 'left.0', 'left.1', 'right.0', 'right.1', 'edge.0', 'edge.1', 'spread.0'];
@@ -55,7 +57,7 @@ export class Look extends Scene {
     if (recipe) { this.M = TOKENS; this.map = SCHEMES[recipe.scheme ?? 'blue']; }
   }
   /** What is under a point of the icon: the last body that covers it. */
-  under(p) { for (let i = this.covers.length - 1; i >= 0; i--) if (this.covers[i].ps.some((ps) => covers(ps, p))) return this.covers[i]; return null; }
+  under(p, but = () => false) { for (let i = this.covers.length - 1; i >= 0; i--) if (!but(this.covers[i]) && this.covers[i].ps.some((ps) => covers(ps, p))) return this.covers[i]; return null; }
   cover(ds, mat, from) { this.covers.push({ mat, from, tone: TONE[mat], ps: ds.map(corners).filter((ps) => ps.length > 2) }); }
   marks(name) { this.at[name] ??= [this.bodies, this.flats, this.covers.length, [...this.below.flat(), ...this.body]]; }
   /** Draws a part anew, as it was numbered in the icon. */
@@ -73,6 +75,7 @@ export class Look extends Scene {
     if (this.skin) { this.bodies++; const all = draw('acrylic', o); this.cover(all, 'glass', 'acrylic'); this.note('b', this.bodies - 1, mat, 'acrylic', all); return all; }
     let [to, i] = this.material(mat); this.bodies++;
     if (to === 'glass' && holes) to = 'blue';
+    if (to === 'red' && this.onRed && !o.turn && this.under(middle(corners(this.dry(() => draw('red', o))[0])))?.tone === 'blue') to = 'sign';
     if (this.recipe.hatch?.includes(`b${i}`)) o = { ...o, hatch: o.turn ? true : o.both ? ['left', 'right'] : 'right' };
     if (this.recipe.smooth?.includes(`b${i}`)) o = { ...o, hatch: undefined };
     let all;
@@ -100,23 +103,24 @@ export class Look extends Scene {
     const m = /^#C0DE([0-4])([0-9A-F])$/.exec(c), tone = on?.tone;
     if (!m) {
       if (/^#(14161D|3A4152)$/i.test(c)) return floor ? INK : tone === 'dark' && on.from !== 'black' ? ASH : INK;
-      if (/^#fff$/i.test(c)) return tone === 'pale' && on.from !== 'white' ? NAVY : floor ? '#FFFFFF' : '#FFFFFF';
+      if (/^#fff$/i.test(c)) return tone === 'sign' ? RED : tone === 'pale' && on.from !== 'white' ? NAVY : floor ? '#FFFFFF' : '#FFFFFF';
       return c;
     }
     const kind = KINDS[m[1]], p = parseInt(m[2], 16);
-    if (!kind) return { pale: BLUE, lite: BLUE, dark: PALE, blue: '#FFFFFF', red: '#FFFFFF' }[tone] ?? BLUE;
+    if (!kind) return { pale: BLUE, lite: BLUE, dark: PALE, blue: '#FFFFFF', red: '#FFFFFF', sign: RED }[tone] ?? BLUE;
     if (kind === 'main') { const own = on && on.from === 'main' ? on.mat : this.map.main === 'glass' ? 'blue' : this.map.main; return tone === 'pale' && own === 'white' ? real('blue', p) : real(own, p); }
     if (kind === 'lite') return tone === 'blue' ? real('lite', 0) : real('lite', p);
     if (kind === 'black') return real('black', p);
     return tone === 'pale' && on.from !== 'white' ? real('blue', p) : real('white', p);
   }
   flat_(text, ps, kind = 'f') {
-    const i = this.flats++, on = this.under(middle(ps)), r = this.recipe, over = r.set?.[`f${i}`] ?? (r.red?.includes(`f${i}`) ? RED : undefined), to = over && (INKS[over] ?? over), from = ANY.exec(text)?.[0] ?? '';
+    // Marks in the main colour that meet are one sign, such as the head and the bow of an arrow: neither is taken for what the other lies on.
+    const from = ANY.exec(text)?.[0] ?? '', main = from === name(4, 0), i = this.flats++, on = this.under(middle(ps), (c) => main && c.mark && c.from === 'C'), r = this.recipe, over = r.set?.[`f${i}`] ?? (r.red?.includes(`f${i}`) ? RED : undefined), to = over === RED && this.onRed && on?.tone === 'blue' ? '#FFFFFF' : over && (INKS[over] ?? over);
     if (!this.quiet) this.log.push({ id: `f${i}`, from: from === name(4, 0) ? 'C' : from.startsWith('#C0DE') ? KINDS[from[5]] : from, to: on?.mat, name: this.names.at(-1), area: size(ps), mid: middle(ps), box: extent(ps) });
     const out = text.replace(new RegExp(ANY, 'g'), (c) => to ?? this.colour(c, on));
     // A filled shape is in turn what later marks lie on, such as the writing on a label.
     const fill = ps.length > 2 && !/opacity|url\(/.test(text) && text.split('<path').length === 2 && text.match(/[ "]d="([^"]*)"|$/)[1]?.split('M').length === 2 && / fill="(#[0-9A-F]{6}|#fff)"/i.exec(out)?.[1];
-    if (fill) { const now = shade(fill); this.covers.push({ mat: now, from: from === '#fff' ? 'white' : from === name(4, 0) ? 'C' : 'mark', tone: TONE[now], ps: [ps] }); }
+    if (fill) { const now = shade(fill); this.covers.push({ mark: true, mat: now, from: from === '#fff' ? 'white' : from === name(4, 0) ? 'C' : 'mark', tone: TONE[now], ps: [ps] }); }
     return out;
   }
   decal(pl, c, fill) { if (!this.recipe) return super.decal(pl, c, fill); const cs = Array.isArray(c[0]) ? c : [c], d = this.path(pl, cs); return super.raw(this.flat_(`<path d="${d}" fill="${fill}" fill-rule="evenodd"/>`, corners(d))); }
@@ -145,13 +149,15 @@ export class Look extends Scene {
   svg(o) { return this.plain(super.svg(o)); }
 }
 const CAP = 48;
-/** How heavy edges, rims and hatching are at a size in px, against 128: heavier when small, finer on screen too when large. */
+/** How heavy rims and hatching are at a size in px, against 128: heavier when small, finer on screen too when large. */
 export const weight = (size) => (128 / Math.max(CAP, Math.min(512, size))) ** 1.15;
-/** Draws an icon for a size in px, which sets the weight of its fine lines. Returns the Look; its `art` is the SVG text. */
-export function look(icon, { id = 'icon', size = 128 } = {}) {
+/** The same for the bright edges, which a small icon shows in the same proportion: any heavier, they would read as outlines. */
+export const glint = (size) => Math.min(1, weight(size));
+/** Draws an icon for a size in px, which sets the weight of its fine lines. inner, edge: how heavy those and the bright edges are, 1 as drawn. onRed: for a main colour that is red. Returns the Look; its `art` is the SVG text. */
+export function look(icon, { id = 'icon', size = 128, onRed = false, inner = 1, edge = 1 } = {}) {
   // Icons are scaled to fill the canvas, so a first pass finds the scale and the second evens out the lines.
   const first = new Look(id, 1, icon.recipe); icon.draw(first); first.svg();
-  const s = new Look(id, weight(size) * 1.1 / first.scale, icon.recipe); icon.draw(s);
+  const s = new Look(id, weight(size) * 1.1 / first.scale, icon.recipe); s.line = s.w * inner; s.shine = glint(size) * 1.1 / first.scale; s.edge = edge; s.onRed = onRed; icon.draw(s);
   s.art = s.svg({ size }); return s;
 }
 /** An icon as SVG text. moving: keep the names of the parts, which motion needs. */

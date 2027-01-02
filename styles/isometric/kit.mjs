@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // Materials and drawing for the isometric style (2.5D). The rules are in GUIDE.md; this file
 // implements them. Reuse it as it is: new icons only call these helpers.
-import { plane, rrect, circle, arc, inset, project, shift, move, bez, tan, flip, cut, mix, lab, hex, f, pt, add, at } from './geometry.mjs';
+import { plane, rrect, circle, arc, inset, project, shift, move, bez, tan, flip, clockwise, cut, mix, lab, hex, f, pt, add, at } from './geometry.mjs';
 
 export const PRESETS = { blue: '#2F6BFF', orange: '#FF7A1A', violet: '#7C4DFF', green: '#0FBF8C', red: '#FF4060' };
 
@@ -53,7 +53,7 @@ const ramp = (cs) => cs.slice(1).flatMap((c, i) => [0, .25, .5, .75].map((t) => 
 
 /** Draws one icon. Bodies go back to front: what is drawn later covers what was drawn before. */
 export class Scene {
-  constructor(id, M, size) { this.id = id; this.weight = weight(size); this.M = M; this.defs = []; this.body = []; this.n = 0; this.box = [1e9, 1e9, -1e9, -1e9]; this.panes = 0; }
+  constructor(id, M, size, inner = 1, edge = 1) { this.id = id; this.weight = weight(size) * inner; this.edge = edge; this.M = M; this.defs = []; this.body = []; this.n = 0; this.box = [1e9, 1e9, -1e9, -1e9]; this.panes = 0; }
   uid() { return `${this.id}-${++this.n}`; }
   def(tag, attrs, inner) { const id = this.uid(); this.defs.push(`<${tag} id="${id}" ${attrs}>${inner}</${tag}>`); return id; }
   grad(a, b, stops) { return `url(#${this.def('linearGradient', `gradientUnits="userSpaceOnUse" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"`, stops.map(([o, c, op]) => `<stop offset="${+o.toFixed(3)}" stop-color="${c}"${op === undefined ? '' : ` stop-opacity="${op}"`}/>`).join(''))})`; }
@@ -157,8 +157,8 @@ export class Scene {
    *  rule. Returns the silhouette, a list of paths; the first is the near face. */
   form(pl, contour, depth, mat, { holes = [], hatch = [], open = false } = {}) {
     const M = this.M[mat], box = contour.flatMap((s) => s.p), span = (i) => Math.max(...box.map((p) => p[i])) - Math.min(...box.map((p) => p[i]));
-    // The chamfer: the near face is drawn in, and the walls start as far behind it.
-    const e = Math.min(EDGE, depth * .3, Math.min(span(0), span(1)) * .07), near = inset(contour, e), behind = shift(pl, -e);
+    // The chamfer, which shows as the bright line of an edge: the near face is drawn in, and the walls start as far behind it.
+    const e = Math.min(EDGE, depth * .3, Math.min(span(0), span(1)) * .07) * this.edge, near = inset(contour, e), behind = shift(pl, -e);
     const cut = holes.map((h) => this.path(pl, [h])), cap = this.path(pl, [near]) + cut.join(''), rim = this.path(behind, [contour]), faces = [].concat(hatch), walls = this.sides(behind, contour, depth - e, M, faces.includes('right')), n = this.bounds(behind, contour);
     this.bound(behind, contour); this.bound(pl, near);
     holes.forEach((h, i) => {
@@ -182,7 +182,7 @@ export class Scene {
    *  thin its edges, keeps that end out of sight. */
   slide(name, [x, y], far, draw) {
     const seen = this.dry(() => draw(0)), box = [...this.box], steps = Array.from({ length: Math.ceil(far) + 1 }, (_, i) => [[x * i - y * .5, y * i + x * .5], [x * i + y * .5, y * i - x * .5]]).flat();
-    const shapes = seen.map((d) => this.def('path', `d="${d}"`, '')), clip = this.def('clipPath', '', steps.flatMap(([a, b]) => shapes.map((id) => `<use href="#${id}" transform="translate(${f(a)} ${f(b)})"/>`)).join(''));
+    const shapes = seen.map((d) => this.def('path', `d="${clockwise(d)}"`, '')), clip = this.def('clipPath', '', steps.flatMap(([a, b]) => shapes.map((id) => `<use href="#${id}" transform="translate(${f(a)} ${f(b)})"/>`)).join(''));
     this.raw(`<g clip-path="url(#${clip})">${this.group(() => this.part(name, () => draw(far)))}</g>`);
     this.box = box;
     return seen;
@@ -321,16 +321,16 @@ export class Scene {
   }
   // A low or a narrow icon covers less of the canvas than a full one, so it may reach further out.
   svg({ size = 128 } = {}) {
-    const b = this.box, w = b[2] - b[0], h = b[3] - b[1], fit = Math.min(111, 101 + 30 * (1 - Math.min(w, h) / Math.max(w, h))), k = Math.min(1.25, fit / Math.max(w, h)), x = 64 - (b[0] + b[2]) / 2 * k, y = 64 - (b[1] + b[3]) / 2 * k;
+    const b = this.box, w = b[2] - b[0], h = b[3] - b[1], fit = Math.min(102, 93 + 28 * (1 - Math.min(w, h) / Math.max(w, h))), k = Math.min(1.15, fit / Math.max(w, h)), x = 64 - (b[0] + b[2]) / 2 * k, y = 64 - (b[1] + b[3]) / 2 * k;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 128 128" fill="none"><defs>${this.defs.join('')}</defs><g transform="translate(${f(x)} ${f(y)}) scale(${+k.toFixed(3)})">${this.body.join('')}</g></svg>`;
   }
 }
 
 /** An icon as SVG text. primary: a hex colour or the name of a preset. dark: for a dark page, where the
- *  black parts turn slate. size: the width it is shown at, which also sets the weight of its fine lines. id: keeps the ids of several icons on one page apart. moving: keep the names
+ *  black parts turn slate. size: the width it is shown at, which also sets the weight of its fine lines. inner, edge: how heavy those lines and the bright edges are, 1 as drawn. id: keeps the ids of several icons on one page apart. moving: keep the names
  *  that motion needs. */
-export function render(icon, { id = 'icon', size, primary, dark, moving = false } = {}) {
-  const s = new Scene(id, materials(primary, dark), size);
+export function render(icon, { id = 'icon', size, primary, dark, inner, edge, moving = false } = {}) {
+  const s = new Scene(id, materials(primary, dark), size, inner, edge);
   icon.draw(s);
   return moving ? s.svg({ size }) : s.svg({ size }).replace(/ data-(?:n|at)="[^"]*"/g, '');
 }

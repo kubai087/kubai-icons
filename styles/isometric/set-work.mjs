@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // The states of a cloud, a file, a folder and other things of software, and more charts.
 import { shift, poly, rrect, circle, curve, profile, move, soften } from './geometry.mjs';
-import { top, left, right, INK, keyhole, LOW, board, ribbon, spin, raise, bust, page, plus, round, slab, sit, wires, rod, brick, ball, front, emblem, flat, wire, sign, cloudy, foldered, shielded, dated, portrait, tick, times, arrow, star, cog, annular, hoop, padlock, signal, swing, spinning } from './parts.mjs';
+import { top, left, right, INK, keyhole, LOW, board, ribbon, raise, bust, page, plus, round, slab, sit, wires, rod, brick, ball, front, emblem, sign, cloudy, foldered, shielded, dated, portrait, tick, times, arrow, star, cog, annular, hoop, padlock, signal, swing, spinning } from './parts.mjs';
 import { n2, bump, by, up, along, drift, float, hop, turnTo, tap, stamp, again, turning } from './hover.mjs';
 
 // ---- marks around (0, 0): a list of outlines each
@@ -14,13 +14,14 @@ const scaled = (c, k) => c.map((g) => ({ ...g, p: g.p.map(([u, v]) => [u * k, v 
 
 // Puts a mark on a face: `raised` raises each outline by itself, `chip` prints it on a raised disc.
 const raised = (marks, mat, on, h) => (s, face, f, c) => marks.forEach((m) => emblem(s, face, f, c, m, mat, on, h));
-const chip = (marks, r = 13, mat = 'white', on = 'main', ink) => (s, face, f, [u, v]) => { emblem(s, face, f, [u, v], circle(0, 0, r), mat, on); s.decal(shift(f, 2.6), marks.map((m) => move(m, u + 1.3, v + 1.3)), ink ?? (mat === 'white' ? s.M.C : '#fff')); };
+// Outlines that overlap are given in lists of their own, so that they add up.
+const chip = (marks, r = 13, mat = 'white', on = 'main', ink) => (s, face, f, [u, v]) => { emblem(s, face, f, [u, v], circle(0, 0, r), mat, on); for (const list of Array.isArray(marks[0][0]) ? marks : [marks]) s.decal(shift(f, 2.6), list.map((m) => move(m, u + 1.3, v + 1.3)), ink ?? (mat === 'white' ? s.M.C : '#fff')); };
 
 // The cloud floats, and its mark goes with it while it makes a move of its own: x and y on screen, dim: how far it goes out.
 const afloat = (x, y) => ({ hold: [0], play: 560, draw: ([h], t) => { const k = bump(t, 0, 560); return { cloud: up(2 * h), 'cloud-pool': drift(h * .7), mark: by(x * k, y * k - 2 * h) }; } });
-const onCloud = (label, mark, hover = afloat(-2.1, 1.2), redraw) => ({ label, hover, redraw, draw(s) { const { f, face } = cloudy(s, redraw ? null : undefined), put = () => mark(s, face, f, [32, 22]); if (redraw) put(); else s.part('mark', put); } });
+const onCloud = (label, mark, hover = afloat(-2.1, 1.2), redraw) => ({ label, hover, redraw, draw(s) { const { f, face } = cloudy(s, redraw ? null : undefined), put = () => mark(s, face, f, [29.5, 19.5]); if (redraw) put(); else s.part('mark', put); } });
 // A sign on a disc on the cloud that turns within the disc.
-const turnedMark = (marks) => (s, angle = 0) => s.decal(left(2, 33.6, 10), marks.map((m) => move(spinning(m, -angle), 33.3, 23.3)), s.M.C);
+const turnedMark = (marks) => (s, angle = 0) => marks.forEach((m) => s.decal(left(2, 33.6, 10), move(spinning(m, -angle), 30.8, 20.8), s.M.C));
 const gyre = (marks) => (s, face, f, c) => { emblem(s, face, f, c, circle(0, 0, 14), 'white', 'main'); s.part('sign', () => turnedMark(marks)(s)); };
 const onFile = (label, mark, hover = stamp('mark'), head = true) => ({ label, hover, draw(s) { page(s, s.stand(-6, 5.5, 64, 31, 15.5, { h: 5 }), (f, face) => { if (head) { s.decal(f, rrect(9, 55.4, 17, 3.6, 1.8), INK); s.decal(f, rrect(9, 48.6, 11, 3.6, 1.8), s.M.lite.T); }; s.part('mark', () => mark(s, face, f, [26, 25])); }); } });
 const onFolder = (label, mark) => ({ label, hover: stamp('mark'), draw(s) { const { f, face } = foldered(s); s.decal(f, rrect(7, 29.4, 13, 3.4, 1.7), INK); s.part('mark', () => mark(s, face, f, [31, 18])); } });
@@ -30,10 +31,10 @@ const onDay = (label, mark) => ({ label, hover: stamp('mark'), draw(s) { const {
 // The envelope of `mail-*`, with a disc at its corner.
 const onMail = (label, mark) => ({ label, hover: stamp('mark'), draw(s) {
   const t = s.stand(-6, 5.5, 86, 31, 15.5, { h: 5 }), f = left(0, 25, 9), b = board(s, t, [0, 25, 74, 50, 8], 9, 'main', { draw: (p, face) => s.raw(`<g clip-path="${s.clip(face)}">${s.group(() => s.decal(p, [ribbon([[-3, -2.4], [29, 26]], 1.1), ribbon([[77, -2.4], [45, 26]], 1.1)], s.M.lite.T))}</g>`) });
-  raise(s, b, f, poly([[3, 47.5, 2.5], [37, 17, 6], [71, 47.5, 2.5]]), 'white', 'main', 2.6); s.part('mark', () => { s.form(shift(f, 7), circle(65, 9, 13), 4.4, 'black'); s.decal(shift(f, 7), move(mark, 65, 9), '#fff'); });
+  raise(s, b, f, poly([[3, 47.5, 2.5], [37, 17, 6], [71, 47.5, 2.5]]), 'white', 'main', 2.6); s.part('mark', () => { s.form(shift(f, 7), circle(65, 16, 13), 4.4, 'black'); s.decal(shift(f, 7), move(mark, 65, 16), '#fff'); });
 } });
-const bellBody = (s) => { s.turn(top(0, 0, 31), profile([24, 0], [[24, 3]], [[23.6, 4.4]], [[20.4, 9], [19, 14], [19, 24]], [[19, 38], [11.5, 46], [0, 46]]), 'main', { hatch: true }); rod(s, [0, 0, 75], 4.4, 6, 'white'); };
-const clapper = (s, t) => s.rest(t, [top(0, 0, 9), circle(0, 0, 10), LOW, 'plain', () => s.turn(top(0, 0, 9), profile([0, 0], [[5.5, 0], [10, 4.5], [10, 10]], [[10, 15.5], [5.5, 20], [0, 20]]), 'black')]);
+const bellBody = (s) => { s.turn(top(0, 0, 14), profile([24, 0], [[24, 3]], [[23.6, 4.4]], [[20.4, 9], [19, 14], [19, 24]], [[19, 38], [11.5, 46], [0, 46]]), 'main', { hatch: true }); rod(s, [0, 0, 58], 4.4, 7, 'white'); };
+const bellFoot = (s, t) => s.rest(t, [top(0, 0, 9), circle(0, 0, 21), LOW, 'plain', () => s.disc(0, 0, 9, 21, 5, 'black')]);
 // The body of a padlock under a bow. Returns the plane of its face and the face; the middle is at (26, 20).
 const padlocked = (s, bow) => { const t = s.stand(-6, 2, 64, 36, 18), f = left(0, 30, 12); let face; sit(s, t, [[26, 19, [40, 20]], () => { const all = s.form(f, rrect(0, 0, 52, 40, 10), 22, 'main', { hatch: 'right' }); face = all[0]; bow(); return all; }]); return { f, face }; };
 const BOW = curve([0, 0], [[0, 9]], [[0, 18.4], [7.6, 26], [17, 26]], [[26.4, 26], [34, 18.4], [34, 9]], [[34, 0]], [[25, 0]], [[25, 9]], [[25, 13.5], [21.5, 17], [17, 17]], [[12.5, 17], [9, 13.5], [9, 9]], [[9, 0]], [[0, 0]]);
@@ -43,11 +44,11 @@ const node = (s, [x, y], h, m, name) => [[x, y, 9], () => { const all = s.disc(x
 const mailboxFlag = swing([4.5, 17, 42], (s) => { s.form(left(0, 17, 32), rrect(3, 10, 3, 25, 1.5), 2, 'black'); s.form(left(0, 17, 32), rrect(3, 25, 15, 10, 2), 2, 'white'); });
 export const WORK = {
   'cloud-download': onCloud('下载', raised([arrow(13, 180)]), afloat(0, 3.4)),
-  'cloud-check': onCloud('云端正常', raised([tick(14)])),
+  'cloud-check': onCloud('云端正常', raised([move(tick(12), -1, 0)])),
   'cloud-lock': onCloud('云端加密', raised(padlock(1.5).map((c) => move(c, 0, -1)).reverse())),
   'cloud-sync': onCloud('云同步', gyre(around(7.6, 3)), turning('sign', 1400, 180), { sign: turnedMark(around(7.6, 3)) }),
   'cloud-alert': onCloud('云端告警', raised(ALERT)),
-  'cloud-backup': onCloud('云备份', chip([hoop(7.6, 3, -60, 200), poly([[-12, -1, .8], [-2.6, -1, .8], [-7.4, -7.4, .8]]), ribbon([[0, 4.6], [0, -.4], [3.4, -2.4]], 2.4)], 14)),
+  'cloud-backup': onCloud('云备份', chip([[hoop(7.6, 3, -60, 200)], [poly([[-12.4, -1, .8], [-2.4, -1, .8], [-7.4, -8, .8]])], [ribbon([[0, 4.2], [0, -.4], [3.2, -2.2]], 2.2)]], 14)),
   'cloud-cog': onCloud('云端设置', gyre([cog(10.4), circle(0, 0, 3.6)]), turning('sign', 1300, 45), { sign: turnedMark([cog(10.4), circle(0, 0, 3.6)]) }),
   'cloud-x': onCloud('云端断开', raised([times(11, 5.6)])),
   'file-check': onFile('文件通过', raised([tick(15)])),
@@ -85,7 +86,7 @@ export const WORK = {
   mailbox: { label: '信箱', redraw: { flag: mailboxFlag }, hover: turnTo('flag', -14), draw(s) {
     const t = slab(s, 78, 58, 24); sit(s, t, [[0, 0, 7], () => rod(s, [0, 0, 9], 5, 24, 'black'), undefined, LOW, 'plain']); s.form(right(28, 0, 32), curve([-15, 0], [[-15, 15]], [[-15, 24], [-8, 30], [0, 30]], [[8, 30], [15, 24], [15, 15]], [[15, 0]], [[-15, 0]]), 56, 'main', { hatch: [] }); const g = right(28, 0, 32); s.recess(g, curve([-11.6, 3], [[-11.6, 15]], [[-11.6, 22], [-6, 26.6], [0, 26.6]], [[6, 26.6], [11.6, 22], [11.6, 15]], [[11.6, 3]], [[-11.6, 3]]), 4, 'main', INK, { shade: 'plain' }); s.form(shift(g, 2), rrect(-8, 4.4, 16, 11, 2), 3, 'white'); s.decal(shift(g, 2), ribbon([[-6, 13.6], [0, 9], [6, 13.6]], 1.6), s.M.C); s.part('flag', () => mailboxFlag(s)); s.decal(left(0, 15, 32), rrect(-22, 7, 17, 3.4, 1.7), s.M.lite.T);
   } },
-  'bell-ring': { label: '响铃提醒', hover: again({ play: 800, draw: (_, t) => { const a = t >= 800 ? 0 : Math.sin(t / 800 * Math.PI * 4) * (1 - t / 800); return { bell: { transform: `rotate(${n2(4 * a)} 0 -80)` }, wave: { opacity: n2(1 - .6 * bump(t, 40, 420)) } }; } }, 500), draw(s) { const t = s.plinth(0, 0, 30); clapper(s, t); s.part('bell', () => bellBody(s)); s.part('wave', () => signal(s, left(0, 0, 54), [40, 49], [s.M.C, s.M.lite.L], { half: 17 }));  } },
+  'bell-ring': { label: '响铃提醒', hover: again({ play: 800, draw: (_, t) => { const a = t >= 800 ? 0 : Math.sin(t / 800 * Math.PI * 4) * (1 - t / 800); return { bell: { transform: `rotate(${n2(3 * a)} 0 -12)` }, wave: { opacity: n2(1 - .6 * bump(t, 40, 420)) } }; } }, 500), draw(s) { const t = s.plinth(0, 0, 31); bellFoot(s, t); s.part('bell', () => bellBody(s)); s.part('wave', () => signal(s, left(0, 0, 45), [40, 49], [s.M.C, s.M.lite.L], { half: 13 }));  } },
   'lock-open': { label: '已解锁', hover: { hold: [0], draw: ([h]) => ({ bow: { transform: `translate(0 ${n2(-3 * h)})` } }) }, draw(s) { const { f, face } = padlocked(s, () => s.part('bow', () => s.form(left(9, 24, 60), curve([0, 1], [[0, 9]], [[0, 18.4], [7.6, 26], [17, 26]], [[26.4, 26], [34, 18.4], [34, 9]], [[34, -8]], [[25, -8]], [[25, 9]], [[25, 13.5], [21.5, 17], [17, 17]], [[12.5, 17], [9, 13.5], [9, 9]], [[9, 1]], [[0, 1]]), 10, 'black'))); emblem(s, face, f, [26, 20], circle(0, 0, 12.5), 'white', 'main', 3); s.recess(shift(f, 3), keyhole(27.5, 24, 5, 2.5, 11.4), 1.8, 'white', INK, { shade: 'plain' }); } },
   'combination-lock': { label: '密码锁', hover: { play: 640, draw: (_, t) => Object.fromEntries([0, 1, 2].map((i) => [`wheel${i}`, by(0, 2.2 * bump(t, i * 110, 360))])) }, draw(s) { const { f } = padlocked(s, () => s.form(left(9, 24, 52), BOW, 10, 'black')); s.recess(f, rrect(6, 9, 40, 22, 5), 2, 'main', INK, { shade: 'plain' }); [0, 1, 2].forEach((i) => s.part(`wheel${i}`, () => { s.form(shift(f, .6), rrect(8.6 + i * 12, 11, 10.6, 18, 3), 2, i === 1 ? 'lite' : 'white'); s.decal(shift(f, .6), rrect(12.6 + i * 12, 16, 2.6, 8, 1.3), i === 1 ? '#fff' : s.M.C); })); } },
   'git-merge': { label: '合并分支', hover: float('node0', 'node1', 'node2'), draw(s) { const t = slab(s, 64, 80, 23); wires(s, s.M.C, 4.4, [[-15, -25], [-15, 25]], [[-15, -14], [-12, -2], [-4, 6], [15, 8]]); sit(s, t, node(s, [-15, -25], 13, 'black', 'node0'), node(s, [16, 8], 13, 'main', 'node1'), node(s, [-15, 25], 13, 'white', 'node2')); } },

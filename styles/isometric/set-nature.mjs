@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // The thermometer.
-import { arc, shift, rrect, circle, soften } from './geometry.mjs';
+import { shift, rrect, circle, arc, soften } from './geometry.mjs';
 import { left, INK, LOW, round, sit, brick, front } from './parts.mjs';
 import { up } from './hover.mjs';
 

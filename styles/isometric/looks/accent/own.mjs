@@ -100,7 +100,7 @@ export const ICONS = {
   } },
 
   'cloud-upload': { label: '上传', draw(s) {
-    const t = s.stand(0, 0, 66, 40, 15, { h: 6 }), f = left(2, 31, 10), c = cloud([[14, 14, 14], [32, 25, 20], [51, 13, 13]]), h = 2.6, P = (u, v, r) => [32 + h + u, 22.5 + h + v, r];
+    const t = s.stand(0, 0, 66, 40, 15, { h: 6 }), f = left(2, 31, 10), c = cloud([[14, 14, 14], [32, 25, 20], [51, 13, 13]]), h = 2.6, P = (u, v, r) => [29 + h + u, 19.5 + h + v, r];
     s.acrylic(() => s.rest(t, [top(2, 12, 10), rrect(8, 0, 48, 19, 9), HIGH, 'white', () => s.form(shift(f, -9), c, 10, 'white', { hatch: 'right' })]), f, c, 9, { clear: .24, frost: .6 });
     s.part('arrow', () => raise(s, s.path(f, [c]), f, poly([P(-3.5, -13.5, 2), P(-3.5, 1.5, .5), P(-10.5, 1.5, 2), P(0, 13.5, 2.4), P(10.5, 1.5, 2), P(3.5, 1.5, .5), P(3.5, -13.5, 2)]), 'white', 'acrylic', h));
   } },

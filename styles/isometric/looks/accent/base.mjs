@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // Materials and drawing for the isometric style (2.5D). The rules are in GUIDE.md; this file
 // implements them. Reuse it as it is: new icons only call these helpers.
-import { plane, rrect, circle, arc, inset, project, shift, move, bez, tan, flip, cut, mix, lab, hex, f, pt, add, at } from '../../geometry.mjs';
+import { plane, rrect, circle, arc, inset, project, shift, move, bez, tan, flip, clockwise, cut, mix, lab, hex, f, pt, add, at } from '../../geometry.mjs';
 
 export const PRESETS = { blue: '#2F6BFF', orange: '#FF7A1A', violet: '#7C4DFF', green: '#0FBF8C', red: '#FF4060' };
 
@@ -49,22 +49,9 @@ const AXIS = { left: [-.35, .94], right: [.35, .94], top: [.5, .87] };
 // Mixed through OKLab, so a colour stays clean on its way to white or black.
 const ramp = (cs) => cs.slice(1).flatMap((c, i) => [0, .25, .5, .75].map((t) => [(i + t) / (cs.length - 1), mix(cs[i], c, t)])).concat([[1, cs.at(-1)]]);
 
-// A closed path of M, L and C in absolute coordinates, turned round if it runs the other way.
-function clockwise(d) {
-  return d.split(/(?=M)/).map((part) => {
-    const segs = [...part.matchAll(/([MLC])([^MLCZ]*)/g)].map(([, k, s]) => [k, s.match(/-?[\d.]+/g).map(Number)]), ends = segs.map(([, n]) => n.slice(-2));
-    let pts = [], area = 0; segs.forEach(([, n]) => { for (let i = 0; i < n.length; i += 2) pts.push([n[i], n[i + 1]]); });
-    pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; area += p[0] * q[1] - q[0] * p[1]; });
-    if (area >= 0) return part;
-    let out = `M${ends.at(-1).join(' ')}`;
-    for (let i = segs.length - 1; i > 0; i--) { const [k, n] = segs[i], to = ends[i - 1].join(' '); out += k === 'C' ? `C${n[2]} ${n[3]} ${n[0]} ${n[1]} ${to}` : `L${to}`; }
-    return out + 'Z';
-  }).join('');
-}
-
 /** Draws one icon. Bodies go back to front: what is drawn later covers what was drawn before. */
 export class Scene {
-  constructor(id, M, w = 1) { this.w = w; this.id = id; this.X = M; this.M = M; this.defs = []; this.body = []; this.n = 0; this.box = [1e9, 1e9, -1e9, -1e9]; this.panes = 0; this.below = []; this.names = []; this.skin = false; }
+  constructor(id, M, w = 1) { this.w = this.line = this.shine = w; this.edge = 1; this.id = id; this.X = M; this.M = M; this.defs = []; this.body = []; this.n = 0; this.box = [1e9, 1e9, -1e9, -1e9]; this.panes = 0; this.below = []; this.names = []; this.skin = false; }
   uid() { return `${this.id}-${++this.n}`; }
   def(tag, attrs, inner) { const id = this.uid(); this.defs.push(`<${tag} id="${id}" ${attrs}>${inner}</${tag}>`); return id; }
   grad(a, b, stops) { return `url(#${this.def('linearGradient', `gradientUnits="userSpaceOnUse" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"`, stops.map(([o, c, op]) => `<stop offset="${+o.toFixed(3)}" stop-color="${c}"${op === undefined ? '' : ` stop-opacity="${op}"`}/>`).join(''))})`; }
@@ -113,7 +100,7 @@ export class Scene {
   /** Straight lines on a plane, each a list of [u, v] points, as one <path> to give a stroke. */
   trace(pl, ...lines) { return `<path d="${lines.map((l) => 'M' + l.map((p) => pt(project(at(pl, p)))).join('L')).join('')}"/>`; }
   /** Lines on a plane, as path data in the plane's own axes: u right, v up on a wall. */
-  stroke(pl, d, color, w) { return this.raw(`<path d="${d}" transform="${this.matrix(pl)}" fill="none" stroke="${color}" stroke-width="${f(w * this.w)}" stroke-linecap="round" stroke-linejoin="round"/>`); }
+  stroke(pl, d, color, w) { return this.raw(`<path d="${d}" transform="${this.matrix(pl)}" fill="none" stroke="${color}" stroke-width="${f(w * this.line)}" stroke-linecap="round" stroke-linejoin="round"/>`); }
 
   /** A gradient fitted to a path along an axis. */
   along(d, [ax, ay], stops) {
@@ -137,10 +124,10 @@ export class Scene {
       let d = ''; for (let x = -190; x < 100; x += GAP * this.w / Math.cos(Math.PI / 6)) d += `M${f(x)} 95L${f(x + 205 * SLOPE)} -110`;
       this.lines = this.def('path', `d="${d}"`, '');
     }
-    return `<g ${this.clipTo(ds)}><use href="#${this.lines}" stroke="${stroke}" stroke-width="${f(WEIGHT * this.w)}" stroke-opacity="${op}"/></g>`;
+    return `<g ${this.clipTo(ds)}><use href="#${this.lines}" stroke="${stroke}" stroke-width="${f(WEIGHT * this.line)}" stroke-opacity="${op}"/></g>`;
   }
   /** Draws the rim of a hatched wall over in its own fills. */
-  margin(d, ...fills) { return `<g ${this.clipTo([d])}>${fills.filter(Boolean).map((c) => `<path d="${d}" stroke="${c}" stroke-width="${f(1.8 * this.w)}" stroke-linejoin="round"/>`).join('')}</g>`; }
+  margin(d, ...fills) { return `<g ${this.clipTo([d])}>${fills.filter(Boolean).map((c) => `<path d="${d}" stroke="${c}" stroke-width="${f(1.8 * this.line)}" stroke-linejoin="round"/>`).join('')}</g>`; }
   /** The visible walls, coloured by the way they face, so a bend turns without an edge. */
   sides(pl, contour, depth, M, hatched) {
     const back = pl.n.map((v) => -v * depth), e = project(back), l = Math.hypot(...e), px = [-e[1] / l, e[0] / l], dot = (p) => p[0] * px[0] + p[1] * px[1];
@@ -169,8 +156,8 @@ export class Scene {
    *  rule. Returns the silhouette, a list of paths; the first is the near face. */
   form(pl, contour, depth, mat, { holes = [], hatch = [], open = false } = {}) {
     const M = this.X[mat], box = contour.flatMap((s) => s.p), span = (i) => Math.max(...box.map((p) => p[i])) - Math.min(...box.map((p) => p[i]));
-    // The chamfer: the near face is drawn in, and the walls start as far behind it.
-    const e = Math.min(EDGE * this.w, depth * .3, Math.min(span(0), span(1)) * .07), near = inset(contour, e), behind = shift(pl, -e);
+    // The chamfer, which shows as the bright line of an edge: the near face is drawn in, and the walls start as far behind it.
+    const e = Math.min(EDGE * this.shine, depth * .3, Math.min(span(0), span(1)) * .07) * this.edge, near = inset(contour, e), behind = shift(pl, -e);
     const cut = holes.map((h) => this.path(pl, [h])), cap = this.path(pl, [near]) + cut.join(''), rim = this.path(behind, [contour]), faces = [].concat(hatch), walls = this.sides(behind, contour, depth - e, M, faces.includes('right')), n = this.bounds(behind, contour);
     this.bound(behind, contour); this.bound(pl, near);
     holes.forEach((h, i) => {
@@ -195,7 +182,7 @@ export class Scene {
    *  thin its edges, keeps that end out of sight. */
   slide(name, [x, y], far, draw) {
     const seen = this.dry(() => draw(0)), box = [...this.box], steps = Array.from({ length: Math.ceil(far) + 1 }, (_, i) => [[x * i - y * .5, y * i + x * .5], [x * i + y * .5, y * i - x * .5]]).flat();
-    const shapes = seen.map((d) => this.def('path', `d="${d}"`, '')), clip = this.def('clipPath', '', steps.flatMap(([a, b]) => shapes.map((id) => `<use href="#${id}" transform="translate(${f(a)} ${f(b)})"/>`)).join(''));
+    const shapes = seen.map((d) => this.def('path', `d="${clockwise(d)}"`, '')), clip = this.def('clipPath', '', steps.flatMap(([a, b]) => shapes.map((id) => `<use href="#${id}" transform="translate(${f(a)} ${f(b)})"/>`)).join(''));
     this.raw(`<g clip-path="url(#${clip})">${this.group(() => this.part(name, () => draw(far)))}</g>`);
     this.box = box;
     return seen;
@@ -259,7 +246,7 @@ export class Scene {
     const lit = (n) => `M-200-200h400v400h-400z${this.path(down, [move(contour, depth * n, -depth * n)])}`, layer = (n, [color, o], blur) => `<path d="${lit(n)}" fill="${color}" fill-rule="evenodd" opacity="${f(o * op)}" filter="${this.soft(blur, base)}"/>`;
     this.raw(`<g clip-path="${this.clip(hole)}"><path d="${hole}" fill="${M.R}"/>${walls}<g clip-path="${this.clip(base)}"><path d="${base}" fill="${floor}"/>${layer(.5, S.spread, Math.max(.8, depth * .6))}${layer(.2, S.contact, Math.max(.4, depth * .2))}</g></g>`);
     const edge = this.grad([b[0], b[1]], [b[2], b[3]], [[.45, '#FFFFFF', 0], [1, '#FFFFFF', .5]]);
-    this.raw(`<path d="${hole}" fill="none" stroke="${edge}" stroke-width="${f(.5 * this.w)}"/>`);
+    this.raw(`<path d="${hole}" fill="none" stroke="${edge}" stroke-width="${f(.5 * this.line)}"/>`);
     return hole;
   }
   /** An acrylic body over the artwork that `behind` draws. What it covers shows through softened
@@ -334,7 +321,7 @@ export class Scene {
   }
   // A low or a narrow icon covers less of the canvas than a full one, so it may reach further out.
   svg({ size = 128 } = {}) {
-    const b = this.box, w = b[2] - b[0], h = b[3] - b[1], fit = Math.min(111, 101 + 30 * (1 - Math.min(w, h) / Math.max(w, h))), k = Math.min(1.25, fit / Math.max(w, h)), x = 64 - (b[0] + b[2]) / 2 * k, y = 64 - (b[1] + b[3]) / 2 * k;
+    const b = this.box, w = b[2] - b[0], h = b[3] - b[1], fit = Math.min(100, 91 + 27 * (1 - Math.min(w, h) / Math.max(w, h))), k = Math.min(1.12, fit / Math.max(w, h)), x = 64 - (b[0] + b[2]) / 2 * k, y = 64 - (b[1] + b[3]) / 2 * k;
     this.scale = k; return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 128 128" fill="none"><defs>${this.defs.join('')}</defs><g transform="translate(${f(x)} ${f(y)}) scale(${+k.toFixed(3)})">${this.body.join('')}</g></svg>`;
   }
 }

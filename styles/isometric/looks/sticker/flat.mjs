@@ -1,15 +1,15 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
-// Turns the classes the sticker look draws with into plain attributes, for a size and a colour, so that the SVG stands alone
+// Turns the classes the sticker look draws with into plain attributes, for a size, a colour and the weight of its lines, so that the SVG stands alone
 // and opens anywhere.
 import { sweep } from '../color.mjs';
 
-const LINE = 5, EDGE = 1.3, SOFT = .5, n = (v) => +v.toFixed(3);
+const LINE = 2.25, EDGE = 1.3, SOFT = .5, n = (v) => +v.toFixed(3);
 /** The weight of the lines on an icon shown at a size, against 128: heavier when small, finer when large. The outline changes less than the fine lines. */
 const weights = (size) => { const r = 128 / Math.max(24, Math.min(512, size)); return { out: r ** .25, thin: r ** .6 }; };
 const number = (style, name, or) => { const m = new RegExp(`${name}:\\s*([\\d.]+)`).exec(style ?? ''); return m ? +m[1] : or; };
 
-export function flat(art, { size = 128, color } = {}) {
-  const { ink, stops } = sweep(color), { out, thin } = weights(size), own = / class="px"/.test(art); let k = 1, rim = 0, depth = 0, at = 0;
+export function flat(art, { size = 128, color, inner = 1, outer = 1 } = {}) {
+  const { ink, stops } = sweep(color), by = weights(size), out = by.out * outer, thin = by.thin * inner, own = / class="px"/.test(art); let k = 1, rim = 0, depth = 0, at = 0;
   return art.replace(/<(\/?)([a-zA-Z]+)((?:\s[^<>]*?)?)(\/?)>/g, (all, end, tag, attrs, shut) => {
     if (end) { if (rim && --depth < rim) rim = 0; return all; }
     const c = / class="([^"]*)"/.exec(attrs)?.[1].split(' ') ?? [], style = / style="([^"]*)"/.exec(attrs)?.[1]; let rest = attrs.replace(/ (?:class|style)="[^"]*"/g, '');

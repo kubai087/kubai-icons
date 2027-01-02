@@ -18,7 +18,6 @@ export const TUNE = {
   'map-pin': { off: [0, 1] },
   video: { on: [3] },
   stethoscope: { stand: true },
-  beaker: { off: [3, 4] },
   vault: { off: [0, 1, 2, 3] },
   castle: { off: [3, 4] },
   hotel: { off: [2, 3, 4] },
@@ -52,12 +51,12 @@ paint('anchor', [2, 3]);
 paint('toggle cloud-off shield-off', [1]);
 paint('bell-off podium', [3]);
 paint('edge-computing navigation shower timer', [2]);
-paint('printer-3d', [5]);
+paint('printer-3d', [4]);
 paint('range-hood', [0, 2]);
 paint('battery-low', [2, 3]);
 paint('battery-medium', [2, 3, 4]);
 paint('glass-water component', [3]);
-paint('puzzle shovel', [0]);
+paint('shovel', [0]);
 paint('map', [1]);
 paint('smart-speaker', [], [1]);
 paint('smart-valve ceiling-fan', [4]);
@@ -80,7 +79,7 @@ paint('calculator', [1, 2, 3, 4, 5, 6, 7, 8, 9]);
 paint('toaster', [2, 3, 4, 5]);
 paint('forklift', [13]);
 paint('sailboat signpost', [2]);
-paint('sofa', [4, 5]);
+paint('sofa', [5, 6]);
 paint('armchair', [4]);
 paint('bed', [3, 4]);
 paint('chair', [6]);
@@ -99,8 +98,8 @@ paint('heat-sink', [3, 5, 7]);
 paint('blockchain', [1]);
 paint('app-grid', [0, 6, 7], [4]);
 paint('conveyor', [4]);
-paint('crane', [5, 8]);
-paint('excavator', [7]);
+paint('crane', [5, 7]);
+paint('excavator', [14]);
 paint('crate', [3, 5]);
 paint('shelf', [3, 7, 10]);
 paint('fire-hydrant', [4, 6]);
@@ -126,7 +125,6 @@ paint('taxi', [6]);
 paint('police-car', [7, 8]);
 paint('ambulance', [9, 10]);
 paint('fire-truck', [8, 9]);
-paint('car-front', [8, 9], [6, 7]);
 paint('transmission-tower', [4, 5, 8, 9], [2, 3, 6, 7]);
 TUNE.stairs = { ...TUNE.stairs, on: [0, 1, 2, 3, 4].map((i) => `step${i}`) };
 paint('smoke-detector', [4], [3]);
@@ -140,6 +138,18 @@ TUNE.dice = { ...TUNE.dice, on: [3, 4, 5] };
 // Signals, lamps and levels that would not be seen to go out, or to fill, in a role of their own.
 for (const [n, as] of Object.entries({ antenna: { wave: 'white' }, 'radio-tower': { wave: 'white' }, 'bell-ring': { wave: 'white' }, 'progress-bar': { fill0: 'white', fill2: 'white' }, cctv: { lamp: 'black' }, 'office-desk': { screen: 'white' }, 'building-office': { lit0: 'black', lit1: 'black', lit2: 'black' } })) TUNE[n] = { ...TUNE[n], as };
 paint('scaffold', [4, 6], [5]);
+TUNE['shopping-bag'] = { white: ['handles'] };
+TUNE['car-front'] = { white: ['lamps'] };
+TUNE.lock = { clear: true };
+TUNE.banknote = { lines: 9, marks: 6, dense: true, on: Array.from({ length: 30 }, (_, i) => i) };
+TUNE.blocks = { on: Array.from({ length: 14 }, (_, i) => i) };
+TUNE['power-strip'] = { ...TUNE['power-strip'], on: Array.from({ length: 12 }, (_, i) => i) };
+TUNE['rice-cooker'] = { ...TUNE['rice-cooker'], on: [0, 1, 2, 3, 4] };
+TUNE.tram = { ...TUNE.tram, as: { pole: 'white' } };
+TUNE.turntable = { ...TUNE.turntable, as: { disc: 'white' } };
 paint('factory', [3, 4, 5]);
 paint('matrix', [1, 5, 9]);
 paint('remote', [2]);
+for (const n of 'charger fire-extinguisher ev-charger power-strip network-switch gantry-crane radio treadmill'.split(' ')) TUNE[n] = { ...TUNE[n], frame: 1.6 };
+TUNE.bridge = { ...TUNE.bridge, frame: 2, on: [0, 5] };
+paint('lightbulb', [], [], [2, 4, 6]);

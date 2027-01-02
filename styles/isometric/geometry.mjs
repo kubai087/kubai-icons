@@ -4,9 +4,10 @@
 // into a body. Reuse this file as it is.
 const COS = Math.cos(Math.PI / 6), SIN = 0.5;
 export const project = ([x, y, z]) => [(x - y) * COS, (x + y) * SIN - z];
-export const f = (n) => String(+n.toFixed(2));
+/** A number with two decimals, as toFixed rounds it. */
+export const f = (n) => { const h = n * 100, r = Math.floor(h); return Math.abs(h - r - .5) < 1e-6 || !(Math.abs(h) < 1e9) ? String(+n.toFixed(2)) : String((h - r > .5 ? r + 1 : r) / 100); };
 export const pt = (p) => `${f(p[0])} ${f(p[1])}`;
-export const add = (a, b, k = 1) => a.map((v, i) => v + b[i] * k);
+export const add = (a, b, k = 1) => a.length === 3 ? [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k] : [a[0] + b[0] * k, a[1] + b[1] * k];
 const lerp = (a, b, t) => a + (b - a) * t;
 
 // ---- planes: origin, two axes, outward normal (towards the viewer)
@@ -16,7 +17,7 @@ const PLANES = {
   right: { u: [0, -1, 0], v: [0, 0, 1], n: [1, 0, 0] }
 };
 export const plane = (side, o = [0, 0, 0]) => ({ side, o, ...PLANES[side] });
-export const at = (pl, [u, v]) => add(add(pl.o, pl.u, u), pl.v, v);
+export const at = ({ o, u: a, v: b }, [u, v]) => [o[0] + a[0] * u + b[0] * v, o[1] + a[1] * u + b[1] * v, o[2] + a[2] * u + b[2] * v];
 export const shift = (pl, d) => ({ ...pl, o: add(pl.o, pl.n, d) });
 
 // ---- contours: closed lists of cubics (lines are cubics flagged `line`)
@@ -78,6 +79,19 @@ export const curve = (start, ...segs) => { let p = start; return ccw(segs.map((s
 export const profile = (start, ...segs) => { let p = start; return segs.map((s) => { const g = s.length === 1 ? line(p, s[0]) : cubic(p, ...s); p = s.at(-1); return g; }); };
 export const move = (c, du, dv) => c.map((s) => ({ ...s, p: s.p.map(([u, v]) => [u + du, v + dv]) }));
 export const flip = (c) => c.slice().reverse().map((s) => ({ ...s, p: s.p.slice().reverse() }));
+/** A closed path of M, L and C in absolute coordinates, turned round if it runs the other way. Shapes that overlap in a clip have to run
+ *  the same way, or some renderers cut them out of each other. */
+export function clockwise(d) {
+  return d.split(/(?=M)/).map((part) => {
+    const segs = [...part.matchAll(/([MLC])([^MLCZ]*)/g)].map(([, k, s]) => [k, s.match(/-?[\d.]+/g).map(Number)]), ends = segs.map(([, n]) => n.slice(-2));
+    let pts = [], area = 0; segs.forEach(([, n]) => { for (let i = 0; i < n.length; i += 2) pts.push([n[i], n[i + 1]]); });
+    pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; area += p[0] * q[1] - q[0] * p[1]; });
+    if (area >= 0) return part;
+    let out = `M${ends.at(-1).join(' ')}`;
+    for (let i = segs.length - 1; i > 0; i--) { const [k, n] = segs[i], to = ends[i - 1].join(' '); out += k === 'C' ? `C${n[2]} ${n[3]} ${n[0]} ${n[1]} ${to}` : `L${to}`; }
+    return out + 'Z';
+  }).join('');
+}
 function ccw(c) {
   let a = 0;
   for (const s of c) { const ps = s.line ? s.p : [0, .25, .5, .75, 1].map((t) => bez(s, t)); for (let i = 1; i < ps.length; i++) a += ps[i - 1][0] * ps[i][1] - ps[i][0] * ps[i - 1][1]; }

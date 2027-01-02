@@ -59,9 +59,9 @@ export const ICONS = {
 
 
   'credit-card': { label: '银行卡', hover: lift('card'), draw(s) {
-    const c = rrect(0, 0, 62, 40, 5), t = top(0, 0, 14);
-    s.form(top(0, 0, 2.4), c, 2.4, 'paper', { cap: 1 });
-    s.part('card', () => s.form(t, c, 2.4, 'soft', { art: () => { s.patch(t, rrect(0, 6, 62, 7.4), 'deep', { level: 2, line: false }); s.patch(t, rrect(7, 19.5, 11, 8.4, 2), 'pop', { level: 1 }); } }));
+    const c = rrect(0, 0, 62, 40, 5), t = top(0, 0, 7);
+    s.form(top(0, 6, 3.5), c, 3.5, 'paper', { cap: 1 });
+    s.part('card', () => s.form(t, c, 3.5, 'soft', { art: () => { s.patch(t, rrect(7, 12, 11, 8.4, 2), 'pop', { level: 1 }); s.patch(t, rrect(7, 29, 22, 2.6, 1.3), 'deep', { level: 1, line: false }); s.patch(t, rrect(43, 29, 11, 2.6, 1.3), 'deep', { level: 1, line: false }); } }));
   } },
 
   camera: { label: '相机', hover: { play: 620, draw: (_, t) => ({ button: up(-2.2 * bump(t, 0, 320)), glint: { opacity: n2(1 - .9 * bump(t, 200, 420)) } }) }, draw(s) {

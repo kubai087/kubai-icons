@@ -1,8 +1,8 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // The example icons of the isometric style. Each has a label and draw(s), which builds it from the
 // helpers of kit.mjs; add new ones in the same form. Parts with a name move in motions.mjs.
-import { project, shift, poly, rrect, arc, circle, cloud, curve, profile, move, soften, band } from './geometry.mjs';
-import { top, left, right, INK, keyhole, HIGH, LOW, UP, OUT, board, cube, box, ribbon, standing, lying, spin, slice, raise, person, bust, page, phones, gable, wheel, sweep, sweepPath, heart, facing, plus, round, sit, sign, brick, star, girdle, jewel, wrap, swing, annular, puff, inside, peg, lit, onFloor } from './parts.mjs';
+import { project, shift, poly, rrect, circle, arc, cloud, curve, profile, move, soften, band } from './geometry.mjs';
+import { top, left, right, INK, keyhole, HIGH, LOW, UP, OUT, board, cube, box, ribbon, standing, lying, spin, slice, raise, person, bust, page, phones, gable, wheel, sweep, sweepPath, heart, plus, round, sit, sign, brick, star, girdle, jewel, wrap, swing, annular, puff, inside, peg, lit, onFloor, desk, scribe } from './parts.mjs';
 import { NATURE } from './set-nature.mjs';
 import { FOOD } from './set-food.mjs';
 import { HOME } from './set-home.mjs';
@@ -39,7 +39,7 @@ function dial(s, angle = 0) {
   s.form(left(0, 48.8, 13), circle(27, 28, 5.5), 3.4, 'white');
 }
 // The minute hand of `clock`, the needle of `compass`, the ring of `watch` and of `thermostat`, turned by an angle in degrees.
-function minute(s, angle = 0) { s.form(shift(left(0, 26, 9), 1.8), ribbon(spin([[0, -5], [0, 20]], [32, 32], -angle), 3.2), 1.4, 'main'); }
+function minute(s, angle = 0) { s.form(shift(left(0, 26, 9), -.4), ribbon(spin([[0, -5], [0, 20]], [32, 32], -angle), 3.2), .8, 'main'); }
 function pointer(s, angle = 0) {
   const c = [0, 0], q = top(0, 0, 24.6), at = (pts) => poly(spin(pts, c, 20 + angle)); s.form(q, at([[-5.4, 0, .6], [0, -23, .8], [5.4, 0, .6]]), 1.8, 'black'); s.form(q, at([[5.4, 0, .6], [0, 23, .8], [-5.4, 0, .6]]), 1.8, 'main'); s.disc(0, 0, 24.6, 3, 1.6, 'white');
 }
@@ -53,7 +53,7 @@ const bookCover = swing([0, 52, 25], (s) => { s.block(0, 0, 25, 68, 52, 4, 5, 'm
 const RINGS = Array.from({ length: 6 }, (_, k) => 9 + k * 9.6), notebookCover = swing([0, 0, 20], (s) => { s.block(0, 0, 20, 54, 66, 4, 5, 'main'); s.block(19, 14, 24, 26, 18, 1.6, 3, 'white'); s.decal(top(0, 0, 25.6), [rrect(24, 20, 16, 2, 1), rrect(24, 25, 10, 2, 1)], INK); s.decal(top(0, 0, 24), RINGS.map((y) => circle(6, y, 2.5)), INK); });
 const storeAwning = swing([0, 42, 54.6], (s) => { for (let i = 0; i < 6; i++) s.form(right(12 + i * 12, 42, 9), poly([[-11, 34, 1.2], [-11, 38.5, 1.2], [0, 45.6, .6], [0, 34, .6]]), 12, i % 2 ? 'white' : 'main'); }, 'x');
 const homeDoor = swing([21.4, 47.2, 0], (s) => { const f = left(3, 48, 9); s.form(f, rrect(18.4, .2, 15.2, 22.4, 2.6), 1.4, 'lite'); s.decal(f, circle(30.4, 11, 1.5), INK); }, 'z');
-const aidLid = swing([0, 12, 39], (s) => { s.form(left(0, 38, 9), poly([[0, 30, 1.6], [0, 42, 12], [74, 42, 12], [74, 30, 1.6]]), 26, 'main', { hatch: 'right' }); s.form(left(0, 28, 62), soften(curve([24, 0], [[24, 11]], [[50, 11]], [[50, 0]], [[45, 0]], [[45, 6]], [[29, 6]], [[29, 0]], [[24, 0]]), 2.4), 6, 'black'); s.form(left(0, 39.6, 40), rrect(54, -5, 8, 10, 2), 1.6, 'black'); s.form(left(0, 39.6, 40), rrect(12, -5, 8, 10, 2), 1.6, 'black'); }, 'x');
+const aidLid = swing([0, 12, 39], (s) => { s.form(left(0, 38, 9), poly([[0, 30, 1.6], [0, 42, 12], [74, 42, 12], [74, 30, 1.6]]), 26, 'main', { hatch: 'right' }); s.form(left(0, 28, 50.6), soften(curve([24, 0], [[24, 11]], [[50, 11]], [[50, 0]], [[45, 0]], [[45, 6]], [[29, 6]], [[29, 0]], [[24, 0]]), 2.4), 6, 'black'); s.form(left(0, 39.6, 40), rrect(54, -5, 8, 10, 2), 1.6, 'black'); s.form(left(0, 39.6, 40), rrect(12, -5, 8, 10, 2), 1.6, 'black'); }, 'x');
 export const ICONS = {
   'server-rack': { label: '服务器机柜', draw(s) {
     const t = s.stand(-6, 2, 52, 42, 19, { h: 5 }), f = left(0, 38, 9);
@@ -82,8 +82,8 @@ export const ICONS = {
     s.part('upper', () => box(38, 'main'));
   } },
   'cloud-upload': { label: '上传', draw(s) {
-    // The arrow is raised by h, which moves it down and to the left on screen; its contour makes up for that, so it sits in the middle of the cloud.
-    const t = s.stand(0, 0, 66, 40, 15, { h: 6 }), g = left(2, 31, 10), c = cloud([[14, 14, 14], [32, 25, 20], [51, 13, 13]]), h = 2.6, P = (u, v, r) => [32 + h + u, 22.5 + h + v, r];
+    // The arrow is raised by h, which moves it down and to the left on screen; its contour makes up for that, so it sits on the centre of mass of the cloud, which is lower than the middle of its box. Its side shows on the right, which counts as part of it: the face goes that much to the left.
+    const t = s.stand(0, 0, 66, 40, 15, { h: 6 }), g = left(2, 31, 10), c = cloud([[14, 14, 14], [32, 25, 20], [51, 13, 13]]), h = 2.6, P = (u, v, r) => [29 + h + u, 19.5 + h + v, r];
     const arrow = poly([P(-3.5, -13.5, 2), P(-3.5, 1.5, .5), P(-10.5, 1.5, 2), P(0, 13.5, 2.4), P(10.5, 1.5, 2), P(3.5, 1.5, .5), P(3.5, -13.5, 2)]);
     s.rest(t, [top(2, 12, 10), rrect(8, 0, 48, 19, 9), HIGH, 'white', () => s.form(g, c, 19, 'main', { hatch: 'right' }), 'cloud']);
     s.part('arrow', () => raise(s, s.path(g, [c]), g, arrow, 'white', 'main', h));
@@ -123,7 +123,7 @@ export const ICONS = {
       return all;
     };
     s.rest(t, [top(0, 0, 9), rrect(0, 0, 68, 32, 3), HIGH, 'white', () => [...brick(0, 0, 9, 'black'), ...brick(35, 0, 9, 'main')]]);
-    s.part('brick', () => brick(17.5, 0, 36, 'white'));
+    s.part('brick', () => brick(17.5, 0, 29, 'white'));
   } },
   'hard-drive': { label: '硬盘', redraw: { arm: driveArm }, draw(s) {
     s.block(-2, -2, 0, 78, 56, 4, 7, 'black');
@@ -140,15 +140,15 @@ export const ICONS = {
   } },
   'memory-stick': { label: '内存条', draw(s) {
     const t = s.stand(-7, -5, 92, 46, 12, { h: 5 }), slot = (y) => [top(0, y, 9), rrect(0, 0, 78, 11, 3), LOW, 'plain', () => { const all = s.block(0, y, 9, 78, 11, 7, 3, 'black'); s.decal(top(0, y, 16), rrect(5, 4, 68, 3, 1.5), '#000'); return all; }];
-    const clips = (y) => { for (const x of [0, 73]) s.block(x, y + 1, 16, 5, 9, 9, 1.6, 'white'); };
-    s.rest(t, slot(3), slot(22)); clips(3);
+    const clip = (x, y) => s.block(x, y + 1, 16, 5, 9, 9, 1.6, 'white');
+    s.rest(t, slot(3), slot(22)); clip(0, 3); clip(73, 3); clip(0, 22);
     s.slide('stick', UP, 5, (more) => {
       const f = left(5, 29.5, 15 - more), all = s.form(f, poly([[0, 0, .5], [0, 38 + more, 3], [68, 38 + more, 3], [68, 0, .5]]), 4, 'main', { hatch: 'right' });
       s.decal(f, Array.from({ length: 13 }, (_, k) => rrect(3.5 + k * 4.8 + (k > 6 ? 1.5 : 0), more + 2.6, 2.8, 5, .6)), '#fff');
       for (let k = 0; k < 4; k++) s.form(shift(f, 2), rrect(5 + k * 15.3, 14 + more, 12, 17, 1.8), 2, k % 2 ? 'white' : 'black');
       return all;
     });
-    clips(22);
+    clip(73, 22);
   } },
   'graphics-card': { label: '显卡', draw(s) {
     const t = s.stand(-9, 0, 92, 42, 19, { h: 5 }), f = left(0, 28, 15);
@@ -176,7 +176,7 @@ export const ICONS = {
     }]);
     const glass = () => s.turn(top(0, 0, z + 16), profile([9.5, 0], [[10, 9], [20, 13], [20, 26]], [[20, 37], [11, 46], [0, 46]]), 'acrylic');
     s.acrylic(() => s.turn(top(0, 0, z + 16), profile([5, 0], [[3, 14]]), 'white'), glass, { clear: .5, frost: .6 });
-    s.part('glow', () => s.raw(`<path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M-3.5 -35L-8 -47C-7.4 -55 -3.6 -55 -2.7 -49.5C-1.8 -44 1.8 -44 2.7 -49.5C3.6 -55 7.4 -55 8 -47L3.5 -35"/>`));
+    s.part('glow', () => s.stroke(left(0, 0, z + 16), 'M-2.6 13L-8.4 30L-4.2 25.6L0 30L4.2 25.6L8.4 30L2.6 13', '#fff', 2));
   } },
   megaphone: { label: '喇叭', draw(s) {
     const t = s.stand(-20, -6, 44, 74, 19, { h: 5 }), a = (y) => left(2, y, 38);
@@ -277,13 +277,16 @@ export const ICONS = {
       s.raw(`<g ${s.clipTo(cube)}><path d="${s.path(top(0, 0, 12), [rrect(-7, -7, 64, 64, 14)])}" fill="${s.M.C}"/></g>`);
       s.decal(top(0, 0, 9), rrect(0, 0, 50, 50, 10), s.M.main.R);
     }, top(0, 0, 61), rrect(0, 0, 50, 50, 10), 52, { clear: .28 });
-    s.part('star', () => jewel(s, [25, 25, 35], 20, ['#fff', s.M.white.L, s.M.lite.L], { n: 4, k: .3, tall: 1.3, deep: 6 }));
+    s.disc(25, 25, 9, 9, 2.4, 'white'); s.disc(25, 25, 11.4, 1.6, 9, 'white');
+    s.part('star', () => jewel(s, [25, 25, 38], 19, ['#fff', s.M.white.L, s.M.lite.L], { n: 4, k: .3, tall: 1.25, deep: 6 }));
+    // The near edge of the glass passes in front of what stands in it.
+    s.stroke(top(0, 0, 61), 'M14 50H40C46 50 50 46 50 40V14', s.M.lite.T, 1);
   } },
   'message-square': { label: '留言', draw(s) {
-    const t = s.plinth(28, 24, 28, { h: 8 }), f = left(-3, 31, 12);
-    s.rest(t, [top(-3, 18, 12), rrect(14, 1, 34, 11, 5), HIGH, 'white', () => {
-      const all = s.form(f, poly([[0, 9, 17], [0, 47, 17], [62, 47, 17], [62, 9, 17], [37, 9, 3], [24, 0, 3], [24, 9, 2]]), 13, 'main', { hatch: 'right' });
-      [16, 31, 46].forEach((u, i) => s.part(`dot${i}`, () => s.recess(f, circle(u, 28, 5.4), 1.7, 'main', '#fff', { shade: 'white' })));
+    const t = s.plinth(28, 24, 34, { h: 8 }), f = left(-3, 31, 12);
+    s.rest(t, [top(-3, 18, 12), rrect(1, 0, 17, 12, 3), HIGH, 'white', () => {
+      const all = s.form(f, poly([[0, 0, 2.4], [0, 50, 15], [62, 50, 15], [62, 10, 15], [18, 10, 3]]), 13, 'main', { hatch: 'right' });
+      [16, 31, 46].forEach((u, i) => s.part(`dot${i}`, () => s.recess(f, circle(u, 30, 5.4), 1.7, 'main', '#fff', { shade: 'white' })));
       return all;
     }, 'bubble']);
   } },
@@ -309,16 +312,16 @@ export const ICONS = {
     const well = s.recess(top(0, 0, 10), rrect(4, 4, 68, 48, 11), 2.4, 'white', s.M.white.L);
     s.rest(well, [top(9, 13, 7.6), rrect(0, 0, 56, 35, 6), LOW, 'plain', () => s.block(9, 13, 7.6, 56, 35, 4, 6, 'black')]);
     s.part('card', () => {
-      const [k] = s.block(9, 7, 15, 58, 37, 5, 7, 'main'), q = top(9, 7, 20);
-      s.raw(`<g clip-path="${s.clip(k)}">${s.group(() => s.decal(q, rrect(-2, 6, 62, 7.5, 0), INK))}</g>`).form(shift(q, 1.2), rrect(7, 18.5, 10, 8, 2.2), 1.2, 'white');
-      s.decal(q, [rrect(7, 30, 22, 2.4, 1.2), rrect(41, 30, 10, 2.4, 1.2)], '#fff');
+      s.block(9, 7, 11.6, 58, 37, 5, 7, 'main'); const q = top(9, 7, 16.6);
+      s.form(shift(q, 1.2), rrect(7, 18.5, 10, 8, 2.2), 1.2, 'white');
+      s.decal(q, [rrect(7, 30, 22, 2.4, 1.2), rrect(41, 30, 10, 2.4, 1.2)], '#fff'); s.decal(q, [circle(46, 9, 4.4), circle(51, 9, 4.4)], s.M.lite.T);
     });
   } },
   code: { label: '代码', draw(s) {
-    const t = s.stand(0, 0, 74, 48, 9, { h: 5 }), d = top(0, 0, 9), keys = Array.from({ length: 21 }, (_, i) => [[8 + i * 2.48, 14], [16.5 + i * 2.48, 31]]);
-    s.recess(d, rrect(5.5, 12, 63, 21, 4), 1.5, 'white', s.M.white.L, { shade: 'plain', op: .7 });
-    s.raw(`<g stroke="${INK}" stroke-width=".8">${s.trace(d, ...keys)}</g>`);
-    s.recess(d, rrect(27, 35.5, 20, 8.5, 2.5), 1.2, 'white', s.M.white.L, { shade: 'plain', op: .7 });
+    const t = s.stand(0, 0, 74, 48, 9, { h: 5 }), d = top(0, 0, 9), key = (j, i) => j === 2 && i === 3 ? rrect(7.4 + i * 6, 14 + j * 6.4, 22.4, 4.4, 1) : j === 2 && i > 3 && i < 7 ? null : rrect(7.4 + i * 6, 14 + j * 6.4, 4.4, 4.4, 1);
+    s.recess(d, rrect(5.4, 12, 63.2, 21.6, 2.6), 1.2, 'white', s.M.white.L, { shade: 'plain', op: .7 });
+    s.decal(shift(d, -1.2), [0, 1, 2].flatMap((j) => Array.from({ length: 10 }, (_, i) => key(j, i))).filter(Boolean), INK);
+    s.recess(d, rrect(27, 36, 20, 8.5, 2), 1.2, 'white', s.M.white.L, { shade: 'plain', op: .7 });
     const g = left(3, 8, 9);
     s.rest(t, [top(3, 1, 9), rrect(0, 0, 68, 7, 0), LOW, 'plain', () => s.form(g, rrect(0, 0, 68, 50, [3, 3, 9, 9]), 7, 'black')]);
     s.decal(g, rrect(5, 5, 58, 40, 5), s.M.C);
@@ -361,14 +364,14 @@ export const ICONS = {
     s.rest(t, tile(0, 0, 14, 'main'), tile(31, 0, 14, 'white', 'east'), tile(0, 31, 14, 'main'), [top(44.5, 44.5, 9), circle(0, 0, 14), LOW, 'plain', () => s.disc(44.5, 44.5, 9, 14, 14, 'black'), 'south']);
   } },
   puzzle: { label: '拼图', draw(s) {
-    const t = s.stand(-7, -7, 78, 60, 15, { h: 5 }), knob = (x, y, k) => [[[x, y - 2], [x + 3, y - 3], [x + 4, y - 5]], [[x + 6, y - 9 - k], [x + 13 + k, y - 7], [x + 13 + k, y]], [[x + 13 + k, y + 7], [x + 6, y + 9 + k], [x + 4, y + 5]], [[x + 3, y + 3], [x, y + 2], [x, y + 5]]];
-    const a = soften(curve([0, 0], [[30, 0]], [[30, 18]], ...knob(30, 23, 0), [[30, 46]], [[0, 46]], [[0, 0]]), 4), b = soften(curve([31, 0], [[31, 18]], ...knob(31, 23, 1), [[31, 46]], [[64, 46]], [[64, 0]], [[31, 0]]), 4);
-    s.rest(t, [top(0, 0, 9), rrect(0, 0, 64, 46, 4), LOW, 'white', () => s.form(top(0, 0, 21), b, 12, 'white')]);
-    s.part('piece', () => s.form(top(0, 0, 25), a, 16, 'main', { hatch: 'right' }));
+    const t = s.stand(-7, -6, 90, 56, 16, { h: 5 }), knob = (x, y, k) => [[[x, y - 2], [x + 3, y - 3], [x + 4, y - 5]], [[x + 6, y - 9 - k], [x + 13 + k, y - 7], [x + 13 + k, y]], [[x + 13 + k, y + 7], [x + 6, y + 9 + k], [x + 4, y + 5]], [[x + 3, y + 3], [x, y + 2], [x, y + 5]]];
+    const a = soften(curve([0, 0], [[28, 0]], [[28, 17]], ...knob(28, 22, 0), [[28, 44]], [[0, 44]], [[0, 0]]), 4), b = soften(curve([44, 0], [[44, 17]], ...knob(44, 22, 1), [[44, 44]], [[76, 44]], [[76, 0]], [[44, 0]]), 4);
+    s.rest(t, [top(0, 0, 9), rrect(0, 0, 28, 44, 4), HIGH, 'white', () => s.form(top(0, 0, 23), a, 14, 'main', { hatch: 'right' }), 'piece']);
+    s.rest(t, [top(0, 0, 9), rrect(44, 0, 32, 44, 4), HIGH, 'white', () => s.form(top(0, 0, 23), b, 14, 'white')]);
   } },
   'chart-pie': { label: '饼图', draw(s) {
     const t = s.plinth(0, 0, 37), piece = (c, h, m, name) => [top(0, 0, 9), c, LOW, m === 'black' ? 'plain' : 'white', () => s.form(top(0, 0, 9 + h), soften(c, 1.6), h, m, { hatch: m === 'main' ? 'right' : [] }), name];
-    s.rest(t, piece(slice(.6, -.6, 30, 268, 358), 11, 'black'), piece(slice(-.6, 0, 30, 92, 266), 18, 'main'), piece(slice(3, 3, 30, 2, 88), 24, 'white', 'piece'));
+    s.rest(t, piece(slice(-.6, 0, 30, 92, 266), 18, 'main'), piece(slice(.6, -.6, 30, 268, 358), 11, 'black'), piece(slice(3, 3, 30, 2, 88), 24, 'white', 'piece'));
   } },
   'chart-line': { label: '折线图', draw(s) {
     const t = s.stand(-6, 6.5, 84, 31, 15.5, { h: 5 }), f = left(0, 27, 9), pts = [[10, 11], [25, 25], [43, 16], [62, 40]];
@@ -416,7 +419,7 @@ export const ICONS = {
   key: { label: '钥匙', draw(s) {
     const t = s.stand(-7, -6, 88, 56, 19, { h: 5 }), c = [18, 22], a = .2527, k = (v) => ({ line: true, p: v }), pts = [[35.4, 17.5], [70, 17.5], [74, 22], [70, 26.5], [67, 26.5], [67, 36], [61, 36], [61, 30], [56, 30], [56, 34], [50, 34], [50, 26.5], [35.4, 26.5]];
     const body = soften([...arc(...c, 18, a, Math.PI * 2 - a), ...pts.slice(1).map((p, i) => k([pts[i], p]))], 1.3);
-    s.rest(t, [top(0, 0, 9), body, LOW, 'white', () => { const all = s.form(top(0, 0, 18), body, 9, 'main', { holes: [circle(13, 22, 6)], hatch: 'right' }); return all; }, 'key']);
+    s.rest(t, [top(0, 0, 9), body, LOW, 'white', () => { const all = s.form(top(0, 0, 15), body, 6, 'main', { holes: [circle(12.6, 22, 6.6)], open: true, hatch: 'right' }); return all; }, 'key']);
   } },
   vault: { label: '金库', draw(s) {
     const t = s.stand(-6, 6, 64, 46, 19, { h: 5 });
@@ -429,17 +432,16 @@ export const ICONS = {
   } },
   fingerprint: { label: '指纹', draw(s) {
     const t = s.plinth(27, 30, 37); s.rest(t, [top(27, 30, 9), circle(0, 0, 31), HIGH, 'white', () => s.disc(27, 30, 9, 31, 13, 'main', { hatch: true })]);
-    const w = s.recess(top(0, 0, 22), circle(27, 30, 25), 2, 'main', INK, { shade: 'black' }), [x, y] = project([27, 30, 20]).map((v) => +v.toFixed(2)), ridge = (r, a, b) => `M${-r} ${a}V0A${r} ${r} 0 0 1 ${r} 0V${b}`;
-    // Drawn upright and flattened, so that the print faces the viewer.
-    s.raw(`<g clip-path="${s.clip(w)}"><path transform="translate(${x} ${+(y - 1).toFixed(2)}) scale(1.3 .75)" d="M0 -1V14.5${ridge(5, 12.5, 9)}${ridge(10, 9, 12)}${ridge(15, 4, 6)}" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>${s.group(() => s.part('scan', () => s.raw(`<path d="M${x - 11} ${+(y + 12.4).toFixed(2)}H${x + 11}" stroke="${s.M.lite.L}" stroke-width="2.2" stroke-linecap="round"/>`)))}</g>`);
+    const w = s.recess(top(0, 0, 22), circle(27, 30, 25), 2, 'main', INK, { shade: 'black' }), q = desk(27, 30, 20), ridge = (r, a, b) => `M${-r} ${a}V0A${r} ${r} 0 0 1 ${r} 0V${b}`;
+    inside(s, w, () => { scribe(s, q, `M0 -1V15${ridge(5.6, 13, 10)}${ridge(11.2, 10, 13)}${ridge(16.8, 5, 7)}`, '#fff', 3); s.part('scan', () => scribe(s, q, 'M-16 18H16', s.M.lite.L, 2.8)); });
   } },
   cctv: { label: '监控摄像头', draw(s) {
     const t = s.plinth(14, 20, 24), f = left(0, 50, 46);
     s.rest(t, [top(14, 18, 9), circle(0, 0, 9), LOW, 'plain', () => [...s.disc(14, 18, 9, 9, 4, 'black'), ...s.disc(14, 18, 13, 4, 34, 'black')]]);
     s.form(f, rrect(2, 0, 24, 20, 6), 54, 'white');
-    s.form(shift(f, 6), curve([-1, 9], [[-1, 17]], [[-1, 21], [2, 24], [6, 24]], [[22, 24]], [[26, 24], [29, 21], [29, 17]], [[29, 9]], [[26, 9]], [[26, 17]], [[26, 19.5], [24.5, 21], [22, 21]], [[6, 21]], [[3.5, 21], [2, 19.5], [2, 17]], [[2, 9]], [[-1, 9]]), 62, 'main', { hatch: 'right' });
+    s.form(shift(f, 6), curve([-1, 13], [[-1, 17]], [[-1, 21], [2, 24], [6, 24]], [[22, 24]], [[26, 24], [29, 21], [29, 17]], [[29, 13]], [[26, 13]], [[26, 17]], [[26, 19.5], [24.5, 21], [22, 21]], [[6, 21]], [[3.5, 21], [2, 19.5], [2, 17]], [[2, 13]], [[-1, 13]]), 62, 'main', { hatch: 'right' });
     s.form(shift(f, 2.4), circle(12.5, 10, 7.6), 2.4, 'black'); s.form(shift(f, 3.4), circle(12.5, 10, 4.4), 1, 'main'); s.decal(shift(f, 3.4), circle(11.4, 11.4, 1.4), '#fff');
-    s.part('lamp', () => s.decal(f, circle(22.6, 4.4, 1.5), s.M.C));
+    s.part('lamp', () => s.decal(f, circle(21, 3.6, 1.7), s.M.C));
   } },
   'brick-wall': { label: '防火墙', draw(s) {
     const t = s.stand(-6, -1, 82, 31, 15.5, { h: 5 }), W = 27.7, H = 12, tone = { '0,1': 'black', '1,2': 'white', '2,0': 'white', '3,1': 'black' };
@@ -461,8 +463,8 @@ export const ICONS = {
   siren: { label: '警报', draw(s) {
     const t = s.plinth(0, 0, 31), z = 9;
     s.rest(t, [top(0, 0, z), circle(0, 0, 23), HIGH, 'plain', () => s.disc(0, 0, z, 23, 9, 'black')]);
-    s.acrylic(() => { s.disc(0, 0, z + 9, 20, 3, 'white'); s.turn(top(0, 0, z + 12), profile([11, 0], [[11, 12]], [[11, 18], [6, 22], [0, 22]]), 'main'); }, () => s.turn(top(0, 0, z + 9), profile([18, 0], [[18, 18]], [[18, 29], [10, 36], [0, 36]]), 'acrylic'), { clear: .6, frost: .5 });
-    s.part('lamp', () => girdle(s, top(0, 0, z + 12), 11, 4, 8, '#fff'));
+    s.acrylic(() => { s.disc(0, 0, z + 9, 13, 5, 'black'); s.turn(top(0, 0, z + 14), profile([10.4, 0], [[10.4, 11]], [[10.4, 16], [6, 20], [0, 20]]), 'main'); }, () => s.turn(top(0, 0, z + 9), profile([18, 0], [[18, 18]], [[18, 29], [10, 36], [0, 36]]), 'acrylic'), { clear: .6, frost: .5 });
+    s.part('lamp', () => girdle(s, top(0, 0, z + 14), 10.4, 4, 8, '#fff'));
   } },
   password: { label: '密码', draw(s) {
     const t = s.stand(-6, 4, 96, 31, 15.5, { h: 5 });
@@ -474,9 +476,9 @@ export const ICONS = {
     } });
   } },
   'key-card': { label: '门禁卡', draw(s) {
-    const t = s.stand(-7, 0, 72, 58, 19, { h: 5 });
-    s.rest(t, [top(14, 14, 9), rrect(7, 0, 26, 8, 3), HIGH, 'white', () => { const f = left(14, 22, 9), all = s.form(f, rrect(0, 0, 40, 64, 14), 8, 'main', { hatch: 'right' }); s.recess(f, rrect(5, 30, 30, 29, 9), 1.8, 'main', INK, { shade: 'black' }); const p = shift(f, -1.8); s.part('wave', () => s.stroke(p, 'M15 40Q19.5 44.5 15 49M20 37Q27 44.5 20 52', '#fff', 2.4)); s.decal(p, circle(10.5, 44.5, 1.8), '#fff'); return all; }],
-      [top(-1, 42, 9), rrect(0, 0, 46, 3, 1.5), LOW, 'white', () => { const g = left(-1, 46, 13), all = s.form(g, rrect(0, 0, 46, 30, 5), 2.4, 'white'); s.decal(g, rrect(5, 17, 10, 8, 2), s.M.C); s.decal(g, [rrect(5, 9.6, 22, 2, 1), rrect(5, 5, 14, 2, 1)], INK); return all; }, 'card']);
+    const t = s.stand(-7, 0, 72, 50, 19, { h: 5 });
+    s.rest(t, [top(14, 14, 9), rrect(7, 0, 26, 8, 3), HIGH, 'white', () => { const f = left(10, 22, 9), all = s.form(f, rrect(0, 0, 40, 68, 12), 10, 'main', { hatch: 'right' }); s.recess(f, rrect(5, 35, 30, 28, 8), 1.8, 'main', INK, { shade: 'black' }); const p = shift(f, -1.8); s.part('wave', () => s.stroke(p, 'M15 44.5Q19.5 49 15 53.5M20 41.5Q27 49 20 56.5', '#fff', 2.4)); s.decal(p, circle(10.5, 49, 1.8), '#fff'); return all; }],
+      [top(6, 22, 9), rrect(0, 0, 48, 3, 1.5), LOW, 'white', () => { const g = left(6, 25, 9), all = s.form(g, rrect(0, 0, 48, 30, 5), 3, 'white'); s.decal(g, rrect(5, 17, 10, 8, 2), s.M.C); s.decal(g, [rrect(5, 9.6, 22, 2, 1), rrect(5, 5, 14, 2, 1)], INK); return all; }, 'card']);
   } },
   'badge-verified': { label: '认证徽章', draw(s) {
     const t = s.plinth(33, 22, 27), n = 12, c = [33, 41], f = left(0, 27, 9);
@@ -487,9 +489,9 @@ export const ICONS = {
     });
   } },
   'messages-square': { label: '对话', draw(s) {
-    const t = s.stand(-6, -1, 78, 52, 19, { h: 5 }), bubble = (w, h, a) => poly([[0, 8, 12], [0, 8 + h, 12], [w, 8 + h, 12], [w, 8, 12], [a + 11, 8, 2.5], [a, 0, 2], [a - 1, 8, 1.5]]);
-    s.rest(t, [top(0, 9, 9), rrect(2, 1, 48, 7, 3), HIGH, 'white', () => { const all = s.form(left(0, 18, 15), bubble(56, 42, 13), 9, 'main', { hatch: 'right' }); s.decal(left(0, 18, 15), [rrect(9, 38, 30, 3.4, 1.7), rrect(9, 30, 20, 3.4, 1.7)], '#fff'); return all; }, 'first'],
-      [top(20, 32, 9), rrect(3, 1, 40, 7, 3), HIGH, 'white', () => { const g = left(20, 41, 11), all = s.form(g, bubble(46, 28, 22), 9, 'white'); [12, 23, 34].forEach((u) => s.decal(g, circle(u, 22, 3.1), INK)); return all; }, 'second']);
+    const t = s.stand(-6, -1, 88, 52, 19, { h: 5 });
+    s.rest(t, [top(0, 10, 9), rrect(1, 0, 14, 8, 2), HIGH, 'white', () => { const g = left(0, 18, 9), all = s.form(g, poly([[0, 0, 2], [0, 52, 12], [52, 52, 12], [52, 9, 12], [15, 9, 2.5]]), 9, 'main', { hatch: 'right' }); s.decal(g, [rrect(9, 40, 30, 3.4, 1.7), rrect(9, 32, 20, 3.4, 1.7)], '#fff'); return all; }, 'first'],
+      [top(32, 34, 9), rrect(29, 0, 14, 8, 2), HIGH, 'white', () => { const g = left(32, 42, 9), all = s.form(g, poly([[0, 8, 11], [0, 34, 11], [44, 34, 11], [44, 0, 2], [30, 8, 2.5]]), 9, 'white'); [11.6, 22, 32.4].forEach((u) => s.decal(g, circle(u, 21, 3), INK)); return all; }, 'second']);
   } },
   mail: { label: '邮件', redraw: { flap: mailFlap }, draw(s) {
     const t = s.stand(-6, 5.5, 86, 31, 15.5, { h: 5 }), f = left(0, 25, 9);
@@ -499,12 +501,11 @@ export const ICONS = {
   inbox: { label: '收件箱', draw(s) {
     const t = s.stand(-7, -7, 80, 68, 19, { h: 5 }); box(s, t, [0, 0, 66, 54, 18], 15, 'main');
     s.recess(top(0, 0, 27), rrect(5, 5, 56, 44, 10), 4, 'main', INK, { shade: 'black' }); s.recess(left(0, 54, 9), rrect(21, 5.5, 24, 7, 3.5), 1.8, 'main', '#fff', { shade: 'white' });
-    s.part('letter', () => { s.block(10, 9, 37, 46, 34, 5, 4, 'white'); const p = top(10, 9, 42); s.stroke(p, 'M3.5 4L20 18.5Q23 21 26 18.5L42.5 4', s.M.C, 2.2); });
+    s.block(12, 8, 23, 42, 32, 4, 3, 'lite'); s.part('letter', () => { s.block(11, 9, 27, 44, 32, 5, 3, 'white'); const p = top(11, 9, 32); s.stroke(p, 'M2 2L19 17.4Q22 20 25 17.4L42 2M2 30L15.4 16M42 30L28.6 16', s.M.C, 2); });
   } },
   bell: { label: '通知', draw(s) {
-    const t = s.plinth(0, 0, 30);
-    s.rest(t, [top(0, 0, 9), circle(0, 0, 10), LOW, 'plain', () => s.turn(top(0, 0, 9), profile([0, 0], [[5.5, 0], [10, 4.5], [10, 10]], [[10, 15.5], [5.5, 20], [0, 20]]), 'black'), 'clapper']);
-    s.part('bell', () => { s.turn(top(0, 0, 31), profile([24, 0], [[24, 3]], [[23.6, 4.4]], [[20.4, 9], [19, 14], [19, 24]], [[19, 38], [11.5, 46], [0, 46]]), 'main', { hatch: true }); s.turn(top(0, 0, 75), profile([0, 0], [[3, 0], [5.5, 2.5], [5.5, 5.5]], [[5.5, 8.5], [3, 11], [0, 11]]), 'white'); });
+    const t = s.plinth(0, 0, 31); s.rest(t, [top(0, 0, 9), circle(0, 0, 21), LOW, 'plain', () => s.disc(0, 0, 9, 21, 5, 'black')]);
+    s.part('bell', () => { s.turn(top(0, 0, 14), profile([24, 0], [[24, 3]], [[23.6, 4.4]], [[20.4, 9], [19, 14], [19, 24]], [[19, 38], [11.5, 46], [0, 46]]), 'main', { hatch: true }); s.turn(top(0, 0, 58), profile([0, 0], [[3, 0], [5.5, 2.5], [5.5, 5.5]], [[5.5, 8.5], [3, 11], [0, 11]]), 'white'); });
   } },
   headset: { label: '客服耳麦', draw(s) {
     const t = s.plinth(27, 20, 27);
@@ -597,19 +598,22 @@ export const ICONS = {
   } },
   wallet: { label: '钱包', draw(s) {
     const t = s.stand(-6, 2, 84, 36, 18, { h: 5 });
-    s.rest(t, [top(0, 4, 9), rrect(0, 0, 72, 26, 5), HIGH, 'white', () => [...s.form(left(0, 12, 9), rrect(0, 0, 72, 46, 11), 8, 'main', { hatch: [] }), ...s.dry(() => s.form(left(0, 30, 9), rrect(0, 0, 72, 46, 11), 26, 'main'))]]);
-    s.part('card0', () => s.form(left(8, 16, 12), rrect(0, 0, 52, 54, 5), 2, 'black')); s.part('card1', () => { s.form(left(12, 21, 12), rrect(0, 0, 52, 48, 5), 2, 'white'); s.decal(left(12, 21, 12), rrect(6, 39, 12, 3, 1.5), s.M.C); });
-    s.form(left(0, 30, 9), rrect(0, 0, 72, 42, 11), 8, 'main', { hatch: 'right' }); s.form(left(0, 32.6, 9), poly([[50, 13, 6], [50, 27, 6], [73, 27, 2], [73, 13, 2]]), 2.6, 'white'); s.decal(left(0, 32.6, 9), circle(58, 20, 2.8), s.M.C);
+    s.rest(t, [top(0, 4, 9), rrect(0, 0, 72, 26, 5), HIGH, 'white', () => [...s.form(left(0, 10, 9), rrect(0, 0, 72, 46, [8, 8, 8, 8]), 6, 'main', { hatch: [] }), ...s.form(left(0, 30, 9), rrect(0, 0, 72, 41, [8, 8, 3, 3]), 24, 'main', { hatch: [] })]]);
+    s.recess(top(0, 0, 50), rrect(4, 11, 64, 15, 1), 3, 'main', INK, { shade: 'plain' }); s.slide('card0', UP, 5, (more) => s.form(left(8, 15, 47 - more), rrect(0, 0, 52, 18 + more, [4, 4, 0, 0]), 2, 'black')); s.slide('card1', UP, 4, (more) => { const c = s.form(left(12, 21, 47 - more), rrect(0, 0, 52, 12 + more, [4, 4, 0, 0]), 2, 'white'); s.decal(left(12, 21, 20), rrect(6, 32, 12, 3, 1.5), s.M.C); return c; });
+    s.form(left(0, 30, 9), rrect(0, 0, 72, 41, [8, 8, 3, 3]), 4, 'main', { hatch: 'right' }); s.block(71, 6, 22, 2.6, 26.4, 14, .6, 'white'); s.form(left(0, 32.6, 9), poly([[50, 13, 6], [50, 27, 6], [73.6, 27, .6], [73.6, 13, .6]]), 2.6, 'white'); s.decal(left(0, 32.6, 9), circle(58, 20, 2.8), s.M.C);
   } },
   coins: { label: '硬币堆', draw(s) {
-    const t = s.stand(-20, -20, 74, 74, 23, { h: 5 });
-    const pile = (x, y, n, name, a, b) => [top(x, y, 9), circle(0, 0, 14), LOW, 'white', () => { const all = []; const coin = (i) => all.push(...s.disc(x, y, 9 + i * 6.4, 14, 6.4, (n - i) % 2 ? a : b)); for (let i = 0; i < n - 1; i++) coin(i); s.part(name, () => { coin(n - 1); s.recess(top(x, y, 9 + n * 6.4), circle(0, 0, 8.4), 1.4, a, a === 'white' ? s.M.C : '#fff', { shade: a === 'white' ? 'main' : 'white' }); }); return all; }];
-    s.rest(t, pile(0, 0, 6, 'pile0', 'main', 'lite'), pile(33, 3, 2, 'pile1', 'black', 'white'), pile(3, 33, 3, 'pile2', 'white', 'lite'));
+    const t = s.stand(-20, -20, 74, 74, 23, { h: 5 }), H = 4.4;
+    const pile = (x, y, n, name, a, b) => [top(x, y, 9), circle(0, 0, 14), LOW, 'white', () => { const all = []; const coin = (i) => all.push(...s.disc(x, y, 9 + i * H, 14.4, H, (n - i) % 2 ? a : b)); for (let i = 0; i < n - 1; i++) coin(i); s.part(name, () => { coin(n - 1); const z = 9 + n * H, q = top(x, y, z); s.recess(q, circle(0, 0, 11.6), .9, a, s.M[a].T, { shade: a === 'white' ? 'white' : 'plain' }); s.decal(top(x, y, z - .9), [circle(0, 0, 6), circle(0, 0, 3.4)], a === 'white' ? s.M.C : '#fff'); }); return all; }];
+    s.rest(t, pile(0, 0, 7, 'pile0', 'main', 'lite'), pile(33, 3, 3, 'pile1', 'black', 'white'), pile(3, 33, 4, 'pile2', 'white', 'lite'));
   } },
   banknote: { label: '纸币', draw(s) {
-    const t = s.stand(-7, -7, 92, 64, 19, { h: 5 }), b = box(s, t, [0, 0, 78, 50, 14], 6, 'white'); s.decal(left(0, 50, 9), [3.5, 7, 10.5].map((v) => rrect(7, v - .3, 64, .6, .3)), s.M.white.line); s.decal(right(78, 50, 9), [3.5, 7, 10.5].map((v) => rrect(7, v - .3, 36, .6, .3)), s.M.white.line);
-    s.decal(left(0, 50.1, 9), rrect(32, 0, 14, 15, 0), INK);
-    s.part('bill', () => { s.block(0, 0, 24.6, 78, 50, 3, 7, 'main'); const q = top(0, 0, 27.6); s.decal(q, [circle(39, 25, 13), circle(39, 25, 10.4)], '#fff'); s.decal(q, circle(39, 25, 5), '#fff'); s.decal(q, [circle(10, 9, 3), circle(68, 41, 3)], '#fff'); });
+    const t = s.stand(-7, -7, 92, 64, 19, { h: 5 }); box(s, t, [0, 0, 78, 50, 14], 3, 'white', { name: 'bill' });
+    s.part('bill', () => {
+      s.decal(left(0, 50, 9), [3.5, 7, 10.5].map((v) => rrect(7, v - .3, 64, .6, .3)), s.M.white.line); s.decal(right(78, 50, 9), [3.5, 7, 10.5].map((v) => rrect(7, v - .3, 36, .6, .3)), s.M.white.line);
+      s.block(0, 0, 23, 78, 50, 3, 3, 'main'); const q = top(0, 0, 26); s.decal(q, [rrect(5, 5, 68, 40, 2.4), rrect(7, 7, 64, 36, 1.4)], '#fff'); s.decal(q, [circle(8 + 31, 25, 11.6), circle(39, 25, 9.4)], '#fff'); s.decal(q, circle(39, 25, 4.6), '#fff'); s.decal(q, [circle(14, 25, 2.6), circle(64, 25, 2.6)], '#fff');
+      s.decal(q, rrect(19, .6, 6, 48.8, 0), INK); s.decal(left(0, 50.1, 9), rrect(19, .6, 6, 16.4, 0), INK);
+    });
   } },
   'shopping-cart': { label: '购物车', draw(s) {
     const t = s.stand(-9, -6, 90, 60, 19, { h: 5 }), f = left(0, 42, 9), wheel = (x, y) => { s.form(left(0, y, 9), circle(x, 6, 6), 4, 'black'); s.decal(left(0, y, 9), circle(x, 6, 2.4), '#fff'); };
@@ -617,23 +621,23 @@ export const ICONS = {
     wheel(16, 12); wheel(56, 12); s.block(8, 4, 19, 52, 34, 4, 2, 'black'); wheel(16, 43); wheel(56, 43);
     const arm = (y) => s.form(left(0, y, 53), ribbon([[5, -3], [-6, 3]], 3), 3, 'black'); arm(8); s.form(left(0, 42, 53), circle(-7, 3.6, 3), 40, 'black'); arm(40);
     const edge = poly([[9, 14, 4], [2, 44, 4], [72, 44, 4], [62, 14, 4]]), all = s.form(f, edge, 40, 'main', { hatch: 'right' }), q = top(0, 0, 53);
-    s.recess(q, rrect(7, 6, 60, 32, 4), 3, 'main', INK, { shade: 'black' });
+    s.recess(q, rrect(5, 5, 64, 34, 3), 12, 'main', INK, { shade: 'black' });
     s.decal(f, [18, 28, 38, 48].map((u) => rrect(u, 20, 3, 17, 1.5)), '#fff');
-    s.part('goods0', () => s.block(13, 11, 50, 20, 19, 20, 3.5, 'white')); s.part('goods1', () => s.disc(50, 20, 50, 9.5, 13, 'lite'));
+    s.part('goods0', () => s.block(12, 8, 46, 20, 18, 24, 3, 'white')); s.part('goods1', () => s.disc(47, 17, 46, 9.5, 17, 'lite'));
   } },
   'shopping-bag': { label: '购物袋', draw(s) {
-    const t = s.stand(-6, 4, 64, 42, 19, { h: 5 }), f = left(0, 38, 9), arch = (y, z) => s.form(left(0, y, z), soften(curve([14, 0], [[14, 17]], [[38, 17]], [[38, 0]], [[34.6, 0]], [[34.6, 13.6]], [[17.4, 13.6]], [[17.4, 0]], [[14, 0]]), 7), 2.6, 'black');
+    const t = s.stand(-6, 4, 64, 42, 19, { h: 5 }), f = left(0, 38, 9), arch = (y, z) => s.form(left(0, y, z), soften(curve([14, 0], [[14, 25]], [[38, 25]], [[38, 0]], [[34.6, 0]], [[34.6, 21.6]], [[17.4, 21.6]], [[17.4, 0]], [[14, 0]]), 6), 1.8, 'black');
     s.rest(t, [top(0, 12, 9), rrect(0, 0, 52, 26, 4), HIGH, 'white', () => s.form(f, poly([[3, 0, 7], [0, 54, 2], [52, 54, 2], [49, 0, 7]]), 26, 'main', { hatch: 'right' })]);
-    s.recess(top(0, 0, 63), rrect(3.5, 15.5, 45, 19, 2), 3, 'main', s.M.main.R, { shade: 'main' });
-    s.part('handles', () => { arch(20, 61); arch(35, 62); }); s.stroke(f, 'M15 29Q26 17 37 29', '#fff', 3.6);
+    s.recess(top(0, 0, 63), rrect(2, 14, 48, 22, 1), 12, 'main', s.M.main.R, { shade: 'main' });
+    s.part('handles', () => { arch(16, 55); arch(39.8, 54); }); s.stroke(f, 'M15 27Q26 15 37 27', '#fff', 3.6);
   } },
   gift: { label: '礼物', draw(s) {
     const t = s.stand(-9, -9, 70, 70, 19, { h: 5 }); box(s, t, [0, 0, 52, 52, 32], 8, 'main');
     s.decal(left(0, 52, 9), rrect(21, 0, 10, 32, 0), '#fff'); s.decal(right(52, 52, 9), rrect(21, 0, 10, 32, 0), s.M.white.R);
     s.part('lid', () => {
       s.block(-3, -3, 41, 58, 58, 11, 9, 'main'); const q = top(-3, -3, 52); s.decal(q, rrect(24, .8, 10, 56.4, 0), '#fff'); s.decal(q, rrect(.8, 24, 56.4, 10, 0), '#fff'); s.decal(left(-3, 55, 41), rrect(24, 0, 10, 10.6, 0), '#fff'); s.decal(right(55, 55, 41), rrect(24, 0, 10, 10.6, 0), s.M.white.R);
-      const at = [26, 26], loop = (d) => facing(soften(curve([26 + d * 2, 27.6], [[26 + d * 8, 33], [26 + d * 20, 36], [26 + d * 20, 30]], [[26 + d * 20, 27], [26 + d * 20, 25], [26 + d * 20, 22]], [[26 + d * 20, 16], [26 + d * 8, 19], [26 + d * 2, 24.4]]), 1.5), at);
-      for (const d of [-1, 1]) s.form(top(26, 26, 58), loop(d), 6, 'black'); s.form(top(26, 26, 60), facing(rrect(21.6, 21.8, 8.8, 8.4, 3), at), 8, 'black');
+      const loop = (d) => s.form(left(26, 30, 52), poly([[d * 1, 1, .6], [d * 12, 19, 7], [d * 26, 15, 7], [d * 20, 0, 3]]), 8, 'black', { open: true, holes: [poly([[d * 8, 4, 1], [d * 14, 14, 4], [d * 21, 11.6, 4], [d * 17.4, 4, 1.4]])] });
+      loop(-1); loop(1); s.block(21, 21, 52, 10, 10, 9, 3, 'black');
     });
   } },
   package: { label: '包裹', draw(s) {
@@ -646,8 +650,8 @@ export const ICONS = {
   store: { label: '商店', redraw: { awning: storeAwning }, draw(s) {
     const t = s.stand(-7, -7, 86, 68, 15, { h: 5 }), f = left(0, 42, 9);
     box(s, t, [0, 0, 72, 42, 46], 3, 'white'); s.recess(f, rrect(8, 0, 18, 29, 2), 2, 'white', INK, { shade: 'plain' }); s.decal(shift(f, -2), circle(22, 14, 1.4), '#fff'); s.recess(f, rrect(33, 9, 31, 20, 3), 2, 'white', s.M.lite.L, { shade: 'main' });
-    s.block(-2, -2, 55, 76, 46, 5, 4, 'main');
     s.part('awning', () => storeAwning(s));
+    s.block(-2, -2, 55, 76, 46, 5, 4, 'main');
   } },
   receipt: { label: '小票', draw(s) {
     const t = s.stand(-7, -6, 76, 56, 19, { h: 5 }); box(s, t, [0, 0, 62, 42, 18], 15, 'main'); const q = top(0, 0, 27); s.recess(q, rrect(7, 15, 48, 9, 4), 2, 'main', INK, { shade: 'black' });
@@ -655,9 +659,9 @@ export const ICONS = {
     s.decal(left(0, 42, 9), [rrect(16, 7.6, 12, 3, 1.5)], '#fff'); s.decal(left(0, 42, 9), circle(44, 9, 2.2), INK);
   } },
   tag: { label: '标签', draw(s) {
-    const t = s.plinth(27, 21, 26), f = left(0, 25, 9), c = circle(27, 57, 5);
+    const t = s.plinth(27, 21, 26), f = left(0, 25, 9), c = circle(27, 56.6, 6);
     s.rest(t, [top(13, 15, 9), rrect(0, 0, 28, 11, 4), LOW, 'plain', () => s.block(13, 15, 9, 28, 11, 7, 4, 'black')]); peg(s, 27, 21, 16);
-    s.part('tag', () => { s.form(f, poly([[2, 4, 11], [2, 50, 10], [20, 71, 9], [34, 71, 9], [52, 50, 10], [52, 4, 11]]), 8, 'main', { holes: [c], hatch: 'right' }); s.stroke(f, 'M18 17L36 37', '#fff', 3.8); s.decal(f, [circle(18, 35, 4.6), circle(18, 35, 1.9)], '#fff'); s.decal(f, [circle(36, 19, 4.6), circle(36, 19, 1.9)], '#fff'); });
+    s.part('tag', () => { s.form(f, poly([[2, 4, 11], [2, 50, 10], [20, 71, 9], [34, 71, 9], [52, 50, 10], [52, 4, 11]]), 6.5, 'main', { holes: [c], open: true, hatch: 'right' }); s.stroke(f, 'M18 17L36 37', '#fff', 3.8); s.decal(f, [circle(18, 35, 4.6), circle(18, 35, 1.9)], '#fff'); s.decal(f, [circle(36, 19, 4.6), circle(36, 19, 1.9)], '#fff'); });
   } },
   'pos-terminal': { label: '刷卡机', draw(s) {
     const t = s.stand(-6, 6, 62, 36, 18, { h: 5 }), f = left(0, 32, 9);
@@ -707,7 +711,7 @@ export const ICONS = {
   headphones: { label: '耳机', draw(s) {
     const t = s.plinth(30, 18, 27);
     s.rest(t, [top(30, 18, 9), circle(0, 0, 10), LOW, 'white', () => [...s.disc(30, 18, 9, 10, 4, 'lite'), ...s.disc(30, 18, 13, 4.4, 66, 'lite')]]);
-    s.part('set', () => { phones(s, [0, 18, 42], 60, 17, 5); s.form(right(71.4, 18, 42), circle(0, 0, 8), 1.2, 'white'); });
+    s.part('set', () => { phones(s, [0, 18, 42], 60, 17, 5); s.form(right(65.2, 18, 42), circle(0, 0, 8), 1.2, 'white'); });
   } },
   'smart-speaker': { label: '智能音箱', draw(s) {
     const t = s.plinth(0, 0, 33);
@@ -723,12 +727,11 @@ export const ICONS = {
     [[62, 13.6], [54.4, 22], [69.6, 22], [62, 30.4]].forEach(([x, y], i) => s.part(`key${i}`, () => s.disc(x, y, 26, 3.9, 3.4, i === 3 ? 'black' : 'white'))); s.decal(q, [rrect(36, 20.6, 4.4, 2.6, 1.3), rrect(43, 20.6, 4.4, 2.6, 1.3)], '#fff');
   } },
   projector: { label: '投影仪', draw(s) {
-    const t = s.stand(-7, -7, 84, 86, 19, { h: 5 }), f = left(0, 38, 14);
+    const t = s.stand(-7, -6, 84, 62, 19, { h: 5 }), f = left(0, 38, 14);
     for (const [x, y] of [[5, 28], [56, 28], [56, 9]]) s.block(x, y, 9, 8, 6, 6, 2.5, 'black');
     s.rest(t, [top(0, 6, 9), rrect(4, 0, 62, 32, 8), HIGH, 'white', () => s.form(f, rrect(0, 0, 70, 28, 12), 32, 'main', { hatch: 'right' })]);
-    s.decal(f, [0, 1, 2, 3].map((i) => rrect(44 + i * 5, 7, 2.2, 14, 1.1)), INK); s.form(shift(f, 4), circle(23, 14, 11), 4, 'black'); s.form(shift(f, 5), circle(23, 14, 7), 1, 'white'); s.decal(shift(f, 5), circle(23, 14, 4.4), s.M.C);
+    s.decal(f, [0, 1, 2, 3].map((i) => rrect(44 + i * 5, 7, 2.2, 14, 1.1)), INK); s.form(shift(f, 7), circle(23, 14, 11), 7, 'black'); s.recess(shift(f, 7), circle(23, 14, 8), 2, 'black', '#fff', { shade: 'white' }); s.part('beam', () => s.decal(shift(f, 5), circle(23, 14, 5.6), s.M.C));
     s.decal(top(0, 0, 42), [rrect(14, 13, 14, 4, 2)], '#fff'); s.decal(top(0, 0, 42), circle(34, 15, 2), '#fff');
-    s.part('beam', () => { const P = (x, y, z) => project([x, y, z]), a = P(23, 43, 34), b = P(23, 43, 22), c = P(23, 74, 9), d = P(50, 76, 9), e = P(-2, 72, 9); s.raw(`<path d="M${a[0] - 5} ${a[1] + 1}L${e[0]} ${e[1] - 8}Q${c[0]} ${c[1] + 12} ${d[0]} ${d[1] - 6}L${b[0] + 5} ${b[1] - 1}Z" fill="${s.grad(a, [c[0], c[1] + 8], [[0, s.M.lite.L, .85], [1, s.M.lite.L, .12]])}"/>`); });
   } },
   router: { label: '路由器', draw(s) {
     const t = s.stand(-7, -7, 90, 66, 19, { h: 5 }), f = left(0, 52, 9);
@@ -746,17 +749,17 @@ export const ICONS = {
     const t = s.plinth(31, 27, 34);
     s.rest(t, [top(31, 27, 9), circle(0, 0, 17), HIGH, 'white', () => s.disc(31, 27, 9, 18, 16, 'white')]); s.disc(31, 27, 25, 9, 9, 'black');
     s.part('head', () => {
-      s.form(right(-.6, 27, 38), rrect(-9, 0, 18, 15, 4), 4, 'black'); const f = left(0, 41, 29); s.form(f, rrect(0, 0, 62, 36, 15), 28, 'main', { hatch: 'right' });
+      s.form(right(-.6, 27, 38), rrect(-9, 0, 18, 17, 4.5), 4, 'white'); const f = left(0, 41, 29); s.form(f, rrect(0, 0, 62, 36, 15), 28, 'main', { hatch: 'right' });
       s.recess(f, rrect(6, 7, 50, 23, 10), 2, 'main', INK, { shade: 'black' }); s.decal(shift(f, -2), [rrect(17, 13, 6.4, 11, 3.2), rrect(38.6, 13, 6.4, 11, 3.2)], '#fff'); s.form(right(66, 27, 38), rrect(-9, 0, 18, 17, 4.5), 4, 'white');
       s.disc(31, 27, 65, 2, 9, 'black'); s.turn(top(31, 27, 72), profile([0, 0], [[2.6, 0], [4.8, 2.1], [4.8, 4.8]], [[4.8, 7.5], [2.6, 9.6], [0, 9.6]]), 'black');
     });
   } },
   'printer-3d': { label: '3D 打印机', draw(s) {
     const t = s.stand(-7, -7, 76, 72, 19, { h: 5 }), post = (x, y) => s.block(x, y, 20, 7, 7, 46, 2, 'main');
-    box(s, t, [0, 0, 62, 58, 11], 6, 'main'); s.decal(left(0, 58, 9), rrect(7, 4, 14, 3, 1.5), '#fff'); s.decal(left(0, 58, 9), circle(53, 5.5, 2), '#fff'); post(1, 10); post(54, 10);
-    s.block(12, 16, 20, 38, 34, 3.6, 4, 'black'); s.block(21, 23, 23.6, 20, 20, 7, 2, 'lite'); s.block(23, 25, 30.6, 16, 16, 7, 2, 'white');
-    s.form(left(6, 17, 51), rrect(0, 0, 50, 5, 1.4), 5, 'black');
-    s.part('nozzle', () => { s.turn(top(31, 20, 40), profile([1.4, 0], [[4.6, 6]], [[4.6, 7]]), 'white'); s.form(left(22, 26, 46), rrect(0, 0, 18, 14, 3), 12, 'white'); s.decal(left(22, 26, 46), circle(9, 7, 3), s.M.C); });
+    box(s, t, [0, 0, 62, 58, 11], 6, 'main'); s.decal(left(0, 58, 9), rrect(7, 4, 14, 3, 1.5), '#fff'); s.decal(left(0, 58, 9), circle(53, 5.5, 2), '#fff'); post(1, 10);
+    s.block(12, 3, 20, 38, 36, 3.6, 4, 'black'); s.block(21, 11, 23.6, 20, 20, 7, 2, 'lite'); s.block(23, 13, 30.6, 16, 16, 6.4, 2, 'white');
+    s.form(left(8, 17, 51), rrect(0, 0, 46, 5, 0), 5, 'black');
+    s.part('nozzle', () => { s.turn(top(31, 20, 40), profile([1.4, 0], [[4.6, 6]], [[4.6, 7]]), 'white'); s.form(left(22, 26, 46), rrect(0, 0, 18, 14, 3), 12, 'white'); s.decal(left(22, 26, 46), circle(9, 7, 3), s.M.C); }); post(54, 10);
     s.block(0, 9, 66, 62, 9, 7, 3, 'main');
   } },
   thermostat: { label: '温控器', draw(s) {
@@ -786,28 +789,27 @@ export const ICONS = {
     for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { const d = quad(6 + i * 16.6, .09 + j * .285, 20.4 + i * 16.6, .34 + j * .285); const light = (i + j) % 4 === 3; s.raw(L(d, light ? '#fff' : M.lite.T, .5)); s.part(`cell${i}${j}`, () => s.raw(L(d, light ? M.lite.T : M.main.L, .6))); }
   } },
   ship: { label: '轮船', draw(s) {
-    const t = s.stand(-7, -5, 104, 50, 19, { h: 5 }), f = left(0, 36, 9), hull = poly([[9, 0, 4], [0, 20, 2], [90, 20, 1.5], [78, 0, 6]]);
-    s.rest(t, [top(6, 6, 9), rrect(0, 0, 74, 30, 6), HIGH, 'white', () => s.form(f, hull, 32, 'main', { hatch: 'right' })]);
-    s.decal(f, poly([[7.6, 4.8, .4], [5.8, 8.6, .4], [81, 8.6, .4], [78.6, 4.8, .4]]), '#fff');
+    const t = s.stand(-6, -5, 110, 50, 19, { h: 5 }), plan = (x, i) => soften(curve([x, 5 + i], [[52, 5 + i]], [[72, 5 + i], [86, 12 + i * .6], [96 - i * 2, 20]], [[86, 28 - i * .6], [72, 35 - i], [52, 35 - i]], [[x, 35 - i]], [[x, 5 + i]]), 3);
+    s.rest(t, [top(0, 0, 9), plan(2, 0), HIGH, 'white', () => [...s.form(top(0, 0, 14), plan(2, 0), 5, 'white'), ...s.form(top(0, 0, 29), plan(2, 0), 15, 'main', { hatch: 'right' })]]);
     s.block(5, 9, 29, 15, 22, 24, 3, 'white'); s.decal(left(5, 31, 29), rrect(2.4, 15, 10, 4.4, 1.4), INK); s.decal(right(20, 31, 29), rrect(3, 15, 16, 4.4, 1.4), INK); s.disc(12, 18, 53, 4, 8, 'black');
     const load = (i, x, y, z, m) => s.part(`load${i}`, () => { s.block(x, y, z, 18, 12, 11, 1.4, m); s.decal(left(x, y + 12, z), [3, 6.6, 10.2, 13.8].map((u) => rrect(u, 2, 1.1, 7, .4)), m === 'white' ? s.M.white.right[1] : m === 'black' ? '#3A4152' : s.M.main.R); });
-    load(0, 26, 7, 29, 'white'); load(1, 46, 7, 29, 'main'); load(2, 26, 20, 29, 'main'); load(3, 46, 20, 29, 'black'); load(4, 26, 20, 40.4, 'white');
+    load(0, 26, 7.4, 29, 'white'); load(1, 46, 7.4, 29, 'main'); load(2, 26, 20.4, 29, 'main'); load(3, 46, 20.4, 29, 'black'); load(4, 26, 20.4, 40.4, 'white'); s.disc(84, 20, 29, 2.4, 6, 'black');
   } },
   forklift: { label: '叉车', draw(s) {
-    const t = s.stand(-7, -5, 104, 52, 19, { h: 5 });
+    const t = s.stand(-7, -5, 108, 52, 19, { h: 5 });
     s.rest(t, [top(3, 4, 9), rrect(0, 0, 44, 32, 5), LOW, 'plain', () => s.dry(() => s.block(3, 4, 9, 44, 32, 6, 3, 'black'))]);
     s.form(left(0, 34, 14), poly([[0, 0, 4], [0, 24, 6], [17, 24, 3], [22, 13, 2], [48, 13, 3], [48, 0, 3]]), 28, 'main', { hatch: 'right' }); wheel(s, 10, 36, 7); wheel(s, 40, 36, 7);
     s.block(22, 12, 27, 10, 14, 4, 2, 'black'); const post = (x, y) => s.block(x, y, x < 20 ? 38 : 27, 3.4, 3.4, x < 20 ? 32 : 43, 1, 'black'); post(38, 8); post(4, 29); post(38, 29); s.block(1, 5, 70, 44, 30, 4, 4, 'main');
-    for (const y of [10, 26]) s.block(50, y, 9, 3.6, 4.4, 58, 1, 'black');
-    s.part('load', () => { s.block(54, 9, 13, 32, 4, 2.2, .8, 'black'); s.block(54, 27, 13, 32, 4, 2.2, .8, 'black'); s.block(57, 6, 15.4, 27, 28, 25, 3, 'white'); s.decal(top(57, 6, 40.4), rrect(10.4, .8, 6, 26.4, 0), s.M.C); s.decal(left(57, 34, 15.4), rrect(10.4, 14, 6, 10.2, .4), s.M.C); });
+    for (const z of [11, 62]) s.block(50, 10, z, 3.4, 20, 4, .8, 'black'); for (const y of [7, 28]) s.block(50, y, 9, 4, 4.4, 60, 1, 'black');
+    s.part('load', () => { s.block(54, 7, 13, 2.4, 25, 32, .8, 'white'); for (const y of [10, 24]) s.block(56, y, 13, 37, 5, 2.4, .6, 'black'); s.block(58, 6, 15.4, 27, 27, 24, 2, 'white'); s.decal(top(58, 6, 39.4), rrect(10.4, .8, 6, 25.4, 0), s.M.C); s.decal(left(58, 33, 15.4), rrect(10.4, 13, 6, 10.2, .4), s.M.C); });
   } },
   'ev-charger': { label: '充电桩', draw(s) {
     const t = s.stand(-6, 2, 70, 38, 19, { h: 5 }), f = left(4, 28, 9);
-    s.block(1, 10, 9, 46, 21, 4, 8, 'black');
-    s.form(left(4, 28, 13), rrect(0, 0, 40, 70, 14), 15, 'main', { hatch: 'right' }); const g = left(4, 28, 13);
+    s.block(1, 7, 9, 46, 24, 4, 8, 'black');
+    s.form(left(4, 28, 13), rrect(0, 0, 40, 70, 14), 18, 'main', { hatch: 'right' }); const g = left(4, 28, 13);
     s.recess(g, rrect(5, 34, 30, 30, 9), 1.8, 'main', INK, { shade: 'black' }); [0, 1, 2].forEach((i) => s.slide(`cell${i}`, UP, 3, (more) => s.form(shift(g, .4), rrect(10.6 + i * 6.9, 41 - more, 5.2, 6 + i * 5 + more, 1.4), 2, i === 2 ? 'lite' : 'white')));
     s.decal(g, poly([[21, 29, .6], [12.6, 18, .6], [18.6, 18, .6], [16.6, 8, .6], [26.4, 20, .6], [20, 20, .6]]), '#fff');
-    s.stroke(right(44.6, 18, 0), 'M0 62C-8 66 -15 58 -14 42C-13 22 -4 16 1 26V36', INK, 3); s.form(right(48, 18, 0), rrect(-4, 36, 9, 20, 3), 4, 'black'); s.decal(right(48, 18, 0), rrect(-1.4, 42, 3.8, 8, 1.9), '#fff');
+    s.form(right(46, 19, 0), rrect(-7.4, 35, 6.4, 6, 1.6), 2, 'black'); s.stroke(right(46.4, 19, 0), 'M-4.2 37V25C-4.2 17.6 4.6 17.6 4.6 25V40', INK, 2.8); s.form(right(48, 19, 0), rrect(.4, 38, 8.4, 20, 3), 4, 'black'); s.decal(right(48, 19, 0), rrect(2.8, 44, 3.6, 8, 1.8), '#fff');
   } },
   rocket: { label: '火箭', draw(s) {
     const t = s.plinth(0, 0, 30), q = top(0, 0, 9);
@@ -831,8 +833,9 @@ export const ICONS = {
   } },
   factory: { label: '工厂', draw(s) {
     const t = s.stand(-7, -7, 90, 62, 19, { h: 5 }), f = left(0, 46, 9);
-    [[12, 46], [32, 40]].forEach(([x, h], i) => { s.disc(x, 12, 30, 6, h - 10, 'black'); s.disc(x, 12, 20 + h, 6, 5, 'white'); s.disc(x, 12, 25 + h, 6, 5, 'black'); if (!i) s.part('smoke', () => puff(s, [x, 12, 36 + h], .9)); });
-    s.rest(t, [top(0, 0, 9), rrect(0, 0, 76, 46, 2), HIGH, 'white', () => s.form(f, poly([[0, 0, 2], [0, 42, 1], [25, 27, .8], [25, 42, 1], [50, 27, .8], [50, 42, 1], [76, 26, 1], [76, 0, 2]]), 46, 'main', { hatch: 'right' })]);
+    // The chimneys stand on the ground behind the hall.
+    const chimney = (x, h, smoke) => [top(x, 3, 9), circle(0, 0, 6), LOW, 'plain', () => { const all = s.disc(x, 3, 9, 6, h + 11, 'black'); s.disc(x, 3, 20 + h, 6, 5, 'white'); s.disc(x, 3, 25 + h, 6, 5, 'black'); if (smoke) s.part('smoke', () => puff(s, [x, 3, 36 + h], .9)); return all; }];
+    s.rest(t, chimney(12, 46, true), chimney(34, 40), [top(0, 12, 9), rrect(0, 0, 76, 34, 2), HIGH, 'white', () => s.form(f, poly([[0, 0, 2], [0, 42, 1], [25, 27, .8], [25, 42, 1], [50, 27, .8], [50, 42, 1], [76, 26, 1], [76, 0, 2]]), 34, 'main', { hatch: 'right' })]);
     s.decal(f, [8, 27, 46].map((u) => rrect(u, 14, 13, 8, 2)), '#fff'); s.recess(f, rrect(62, 0, 9, 14, 1.4), 1.4, 'main', INK, { shade: 'black' });
   } },
   building: { label: '楼房', draw(s) {
@@ -848,7 +851,7 @@ export const ICONS = {
     const t = s.stand(-7, -7, 72, 66, 19, { h: 5 }), f = left(3, 48, 9);
     s.rest(t, [top(3, 4, 9), rrect(0, 0, 52, 44, 2), HIGH, 'white', () => s.form(f, poly([[0, 0, 2], [0, 27, .8], [26, 49, .8], [52, 27, .8], [52, 0, 2]]), 44, 'white')]);
     s.recess(f, rrect(18, 0, 16, 23, 3), 2, 'white', INK, { shade: 'plain' }); s.part('door', () => homeDoor(s));
-    s.form(left(0, 51, 9), poly([[-2, 23, 2.4], [-2, 29, 2], [29, 55, 4], [60, 29, 2], [60, 23, 2.4], [29, 48.4, 2.4]]), 50, 'main', { hatch: [] }); s.block(42, 14, 45, 8, 8, 17, 1.6, 'black');
+    s.form(left(0, 51, 9), poly([[-2, 23, 2.4], [-2, 29, 2], [29, 55, 4], [60, 29, 2], [60, 23, 2.4], [29, 48.4, 2.4]]), 50, 'main', { hatch: [] }); s.form(left(0, 21, 9), poly([[36, 49.1], [44.6, 41.9], [44.6, 64, 1], [36, 64, 1]]), 9, 'black');
   } },
   hospital: { label: '医院', draw(s) {
     const t = s.stand(-7, -7, 92, 60, 19, { h: 5 });
@@ -864,9 +867,9 @@ export const ICONS = {
   } },
   'map-pin': { label: '定位', draw(s) {
     const t = s.stand(-7, -7, 78, 70, 19, { h: 5 }); box(s, t, [0, 0, 64, 56, 7], 6, 'white', { reach: LOW }); const q = top(0, 0, 16);
-    s.decal(q, rrect(40, 34, 18, 16, 3), s.M.white.right[1]); s.decal(q, rrect(5, 5, 15, 13, 3), s.M.white.right[1]); s.raw(`<g fill="none" stroke="${s.M.C}" stroke-width="4" stroke-linejoin="round">${s.trace(q, [[1, 30], [18, 42], [31, 42], [31, 55]], [[31, 42], [44, 26], [63, 26]])}</g>`);
+    s.decal(q, rrect(40, 34, 18, 16, 3), s.M.white.right[1]); s.decal(q, rrect(5, 5, 15, 13, 3), s.M.white.right[1]); s.raw(`<g fill="none" stroke="${s.M.C}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${s.trace(q, [[4, 31], [18, 42], [31, 42], [31, 52]], [[31, 42], [44, 26], [60, 26]])}</g>`);
     s.decal(q, circle(31, 27, 6.4), INK);
-    s.part('pin', () => { s.turn(top(31, 27, 16), profile([0, 0], [[2, 6], [20, 24], [20, 42]], [[20, 53], [11, 62], [0, 62]]), 'main', { hatch: true }); wrap(s, [31, 27, 54], [16, profile([0, 0], [[2, 6], [20, 24], [20, 42]], [[20, 53], [11, 62], [0, 62]])], circle(0, 0, 11), '#fff'); });
+    s.part('pin', () => s.form(left(31, 32.5, 16), soften(curve([0, 0], [[-3, 7], [-21, 23], [-21, 41]], [[-21, 53], [-12, 62], [0, 62]], [[12, 62], [21, 53], [21, 41]], [[21, 23], [3, 7], [0, 0]]), 1.4), 11, 'main', { hatch: 'right', open: true, holes: [circle(0, 41, 9)] }));
   } },
   map: { label: '地图', draw(s) {
     const t = s.stand(-7, -7, 88, 70, 19, { h: 5 }), M = s.M, X = [0, 24.6, 49.2, 74], Z = [16.6, 11.4, 16.6, 11.4], D = 56, on = (x, y, lift = 0) => { const i = x < X[1] ? 0 : x < X[2] ? 1 : 2, k = (x - X[i]) / (X[i + 1] - X[i]); return project([x, y, Z[i] + (Z[i + 1] - Z[i]) * k + lift]); };
@@ -903,7 +906,7 @@ export const ICONS = {
     for (const u of [14, 42]) s.rest(t, [top(u, 17, 9), rrect(0, 0, 8, 8, 3), LOW, 'plain', () => s.block(u, 17, 9, 8, 8, 9, 3, 'black')]);
     s.form(f, circle(...c, 32), 9, 'main', { hatch: 'right' }); s.recess(f, circle(...c, 26), 2, 'main', s.M.white.L, { shade: 'white' }); const p = shift(f, -2);
     s.decal(p, [0, 90, 180, 270].map((a) => poly(spin([[-1.1, 18, .9], [1.1, 18, .9], [1.1, 22.4, .9], [-1.1, 22.4, .9]], c, a))), s.M.white.line);
-    s.form(shift(f, .6), ribbon([[32, 32], [44, 25]], 3.6), 1.4, 'black'); s.part('minute', () => minute(s)); s.form(shift(f, 2.6), circle(...c, 3.2), 1.4, 'black');
+    s.form(shift(f, -1.2), ribbon([[32, 32], [44, 25]], 3.6), .8, 'black'); s.part('minute', () => minute(s)); s.form(shift(f, .2), circle(...c, 3.2), .8, 'black');
   } },
   hourglass: { label: '沙漏', draw(s) {
     const t = s.plinth(0, 0, 30), glass = profile([17, 0], [[18, 1]], [[18, 15], [4, 18], [4, 25]], [[4, 32], [18, 35], [18, 49]], [[17, 50]]);
@@ -919,20 +922,18 @@ export const ICONS = {
     s.part('arrow', () => { const fins = poly([[-25, 0, .8], [-31, 8.6, 1.2], [-43, 8.6, 1.2], [-38, 0, .8], [-43, -8.6, 1.2], [-31, -8.6, 1.2]]); s.form(top(32, 24, 43), fins.map((g) => ({ ...g, p: g.p.map(([u, v]) => [v, -u]) })), 2, 'black'); s.form(right(33, 24, 42), fins, 2, 'black'); s.form(right(33.8, 24, 42), ribbon([[-30, 0], [1, 0]], 3.6), 3.6, 'black'); });
   } },
   trophy: { label: '奖杯', draw(s) {
-    const t = s.stand(-29, -29, 58, 58, 19, { h: 5 });
+    const t = s.stand(-29, -29, 58, 58, 19, { h: 5 }), cup = profile([3.6, 0], [[16, 4], [19, 18], [20, 42]]);
     s.rest(t, [top(-17, -17, 9), rrect(0, 0, 34, 34, 5), HIGH, 'plain', () => s.block(-17, -17, 9, 34, 34, 15, 5, 'black'), 'cup']);
     s.part('cup', () => {
-      s.decal(left(-17, 17, 9), rrect(10, 5, 14, 5.4, 1.6), '#fff');
-      for (const d of [-1, 1]) for (const [c, w, lift] of [[s.M.lite.R, 6, 0], [s.M.lite.T, 2.6, -.9]]) s.raw(`<path d="M${d * 21} ${-76 + lift}C${d * 42} ${-78 + lift} ${d * 41} ${-50 + lift} ${d * 18} ${-47 + lift}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`);
-      s.see([-39, -78]); s.see([39, -46]);
-      s.turn(top(0, 0, 24), profile([11, 0], [[11, 3]], [[5, 5], [3.6, 9], [3.6, 17]]), 'main'); s.turn(top(0, 0, 40), profile([3.6, 0], [[16, 4], [19, 18], [20, 42]]), 'main', { hatch: true });
-      s.recess(top(0, 0, 82), circle(0, 0, 17), 3, 'main', s.M.main.R, { shade: 'main' }); wrap(s, [0, 0, 51], [40, profile([3.6, 0], [[16, 4], [19, 18], [20, 42]])], star(11), '#fff');
+      s.decal(left(-17, 17, 9), rrect(10, 5, 14, 5.4, 1.6), '#fff'); const handle = (d) => s.form(left(0, 2.4, 40), ribbon([[d * 15, 36], [d * 32, 36, 9], [d * 30, 12, 12], [d * 15, 10]], 5), 5, 'lite'); handle(-1);
+      s.turn(top(0, 0, 24), profile([11, 0], [[11, 3]], [[5, 5], [3.6, 9], [3.6, 17]]), 'main'); s.turn(top(0, 0, 40), cup, 'main', { hatch: true }); handle(1);
+      s.recess(top(0, 0, 82), circle(0, 0, 17), 3, 'main', s.M.main.R, { shade: 'main' }); wrap(s, [0, 0, 51], [40, cup], star(11), '#fff', { turn: -30 });
     });
   } },
   'graduation-cap': { label: '学士帽', draw(s) {
     const t = s.stand(-36, -36, 72, 72, 19, { h: 5 });
     s.rest(t, [top(0, 0, 9), circle(0, 0, 21), HIGH, 'white', () => s.turn(top(0, 0, 9), profile([21, 0], [[20, 10], [20, 16], [21, 24]]), 'black')]);
-    s.part('cap', () => { s.block(-31, -31, 37, 62, 62, 5, 4, 'main'); const q = top(0, 0, 42); s.stroke(q, 'M0 0L24 24', '#fff', 2.2); s.stroke(right(31.4, 24, 0), 'M0 42V24', '#fff', 2.2); s.stroke(q, 'M24 24H31', '#fff', 2.2); s.form(right(33, 24, 0), poly([[-2.4, 24, 1.4], [2.4, 24, 1.4], [4, 11, 1], [-4, 11, 1]]), 3, 'black'); s.disc(0, 0, 42, 4, 2.6, 'white'); });
+    s.part('cap', () => { s.block(-31, -31, 37, 62, 62, 5, 4, 'main'); const q = top(0, 0, 42); s.stroke(q, 'M0 0H31', '#fff', 2.2); s.stroke(right(31.4, 0, 0), 'M0 42V24', '#fff', 2.2); s.form(right(33, 0, 0), poly([[-2.4, 24, 1.4], [2.4, 24, 1.4], [4, 11, 1], [-4, 11, 1]]), 3, 'black'); s.disc(0, 0, 42, 4, 2.6, 'white'); });
   } },
   'first-aid': { label: '急救箱', redraw: { lid: aidLid }, draw(s) {
     const t = s.stand(-6, 4, 86, 42, 19, { h: 5 }), f = left(0, 38, 9);

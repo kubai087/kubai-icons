@@ -302,9 +302,9 @@ export class Blue extends Scene {
   /** Nested bands that grow from a corner of a face, pale to blue. */
   bands(pl, [u, v], [su, sv], sizes, tones) { sizes.forEach((k, i) => this.decal(pl, rrect(Math.min(u, u + su * k), Math.min(v, v + sv * k), k, k, 0), tones[i], { stroke: C.edge, w: .35 })); }
 
-  svg({ size = 128 } = {}) {
+  svg({ size = 128, inner = 1 } = {}) {
     const b = this.box, w = b[2] - b[0], h = b[3] - b[1], k = Math.min(1.25, Math.min(111, 101 + 30 * (1 - Math.min(w, h) / Math.max(w, h))) / Math.max(w, h)), x = 64 - (b[0] + b[2]) / 2 * k, y = 64 - (b[1] + b[3]) / 2 * k;
-    this.fit = k / weight(size);
+    this.fit = k / (weight(size) * inner);
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 128 128" fill="none" data-k="${this.fit.toFixed(3)}"><defs>${finish(this.defs.join(''), this.fit)}</defs><g transform="translate(${f(x)} ${f(y)}) scale(${+k.toFixed(3)})">${finish(this.body.join(''), this.fit)}</g></svg>`;
   }
 }
@@ -346,7 +346,7 @@ export function tint(art, color = C.blue) {
     return map.get(key);
   });
 }
-export function render(icon, { id = 'icon', size, moving = false, color } = {}) {
-  const s = new Blue(id); icon.draw(s); const out = tint(s.svg({ size }), color);
+export function render(icon, { id = 'icon', size, moving = false, color, inner } = {}) {
+  const s = new Blue(id); icon.draw(s); const out = tint(s.svg({ size, inner }), color);
   return moving ? out : out.replace(/ data-(?:n|at|k)="[^"]*"/g, '');
 }

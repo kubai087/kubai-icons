@@ -13,15 +13,26 @@ export const ICONS = {
   package: { label: '包裹', draw(s) {
     const f = left(0, 46, 0), t = top(0, 0, 44); s.part(() => { s.form(f, poly([[0, 0], [0, 44], [46, 44], [46, 0]]), 46); s.ink(t, rrect(17, -.6, 12, 46.6)); s.ink(f, poly([[17, 44], [29, 44], [29, 28], [25, 31], [21, 28], [17, 31]])); }, { name: 'box' });
   } },
+  // One piece, whose knob and socket show against the ground.
+  puzzle: { label: '拼图', draw(s) {
+    const knob = (x, y, d) => (i) => { const a = (i / 15 * 1.56 - .78) * Math.PI; return [x + d * (6.4 + 8.4 * Math.cos(a)), y + 8.4 * Math.sin(a)]; }, turned = (f) => (i) => { const [u, v] = f(i); return [v, u]; };
+    const run = (f, back) => Array.from({ length: 16 }, (_, i) => f(back ? 15 - i : i));
+    s.part(() => s.form(top(0, 0, 18), poly([[0, 0, 5], [46, 0, 5], ...run(knob(46, 23, 1)), [46, 46, 5], ...run(turned(knob(46, 23, -1)), true), [0, 46, 5]]), 18), { name: 'piece' });
+  } },
+  sparkles: { label: '智能生成', draw(s) {
+    const spark = (r, k = .38) => poly(Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4, d = i % 2 ? r * k : r; return [d * Math.cos(a), d * Math.sin(a), i % 2 ? r * .16 : r * .08]; }));
+    const f = left(0, 40, 0); s.part(() => s.form(f, rrect(0, 0, 62, 62, 13), 40, { edges: 1 }));
+    s.sign(f, move(spark(25), 27, 28), 4, 'star'); s.sign(f, move(spark(9), 50, 49), 3, 'spark');
+  } },
   'cloud-upload': { label: '上传', draw(s) {
-    const f = left(0, 22, 0); s.part(() => s.form(f, cloud([[15, 15, 15], [36, 27, 21], [58, 14, 14]]), 22)); s.sign(f, move(arrow(13.5), 35, 23), 3, 'arrow');
+    const f = left(0, 22, 0); s.part(() => s.form(f, cloud([[14, 14, 14], [35, 28, 20], [58, 14, 14]]), 22)); s.sign(f, move(arrow(13.5), 33, 20.2), 3, 'arrow');
   } },
   lock: { label: '锁', draw(s) {
     const f = left(0, 26, 0); s.part(() => s.form(f, rrect(0, 0, 54, 42, 9), 26));
     // The bow reaches down into the body, and shows only above the two holes it stands in.
-    const over = (x0, x1, z) => { const P = (x, y, h) => s.put([x, y, h]).map((v) => v.toFixed(2)).join(' '); return `M${P(x0, 17.5, z)}L${P(x1, 17.5, z)}L${P(x1, 8.5, z)}L${P(x1, 8.5, 99)}L${P(x0, 8.5, 99)}L${P(x0, 17.5, 99)}Z`; };
-    const within = s.clip([[8, 18.4, 42], [35.6, 46, 42], [8, 46, 60]].map((a) => over(...a)).join(''));
-    s.part(() => s.form(left(27, 17.5, 42), poly([[-17, -6], [-17, 33, 17], [17, 33, 17], [17, -6], [8.6, -6], [8.6, 24.6, 8.6], [-8.6, 24.6, 8.6], [-8.6, -6]]), 9, { edges: 1, bends: 0 }), { seam: 1, name: 'shackle', within });
+    const over = (x0, x1, z) => { const P = (x, y, h) => s.put([x, y, h]).map((v) => v.toFixed(2)).join(' '); return `M${P(x0, 16, z)}L${P(x1, 16, z)}L${P(x1, 10, z)}L${P(x1, 10, 99)}L${P(x0, 10, 99)}L${P(x0, 16, 99)}Z`; };
+    const within = s.clip([[6, 14, 42], [40, 48, 42], [6, 48, 56]].map((a) => over(...a)).join(''));
+    s.part(() => s.form(left(27, 16, 42), poly([[-20, -6], [-20, 38, 20], [20, 38, 20], [20, -6], [14, -6], [14, 32, 14], [-14, 32, 14], [-14, -6]]), 5, { edges: 1, bends: 0 }), { seam: 1, name: 'shackle', within });
     s.sign(f, circle(27, 21, 12), 2.4); s.ink(shift(f, 2.4), keyhole(28.2, 24.6, 3.6, 1.7, 9));
   } },
   'message-square': { label: '留言', draw(s) {
@@ -31,7 +42,10 @@ export const ICONS = {
   database: { label: '数据库', draw(s) {
     for (const i of [0, 1, 2]) { s.part(() => s.disc(0, 0, i * 17, 28, 17), { seam: i ? 1.1 : 0, name: i ? `disc${i}` : undefined }); for (const a of [18]) { const t = a * Math.PI / 180, c = Math.cos(t), n = Math.sin(t); s.white({ side: 'right', o: [28 * c, 28 * n, i * 17 + 8], u: [n, -c, 0], v: [0, 0, 1], n: [c, n, 0] }, circle(0, 0, 3)); } }
   } },
-  settings: { label: '设置', turns: 'gear', draw(s, angle) { s.part(() => { s.form(top(0, 0, 15), teeth(36, 8, angle), 15, { bends: 0 }); s.ink(top(0, 0, 15), circle(0, 0, 12.4)); }, { name: 'gear' }); } },
+  settings: { label: '设置', turns: 'gear', draw(s, angle) {
+    s.part(() => s.disc(0, 0, 10, 35, 12));
+    s.part(() => s.form(top(0, 0, 18), teeth(29, 8, angle), 8, { bends: 0, fill: '#fff', sides: 'var(--pz-ink)', holes: [circle(0, 0, 10)] }), { seam: 1, name: 'gear' });
+  } },
   shield: { label: '防护', draw(s) {
     const f = left(0, 16, 0);
     const edge = soften(curve([30, 0], [[46, 8], [60, 20], [60, 42]], [[60, 62]], [[48, 62], [38, 66], [30, 72]], [[22, 66], [12, 62], [0, 62]], [[0, 42]], [[0, 20], [14, 8], [30, 0]]), 2.4);
@@ -61,6 +75,8 @@ export const ICONS = {
 };
 /** The motions of those that move in a way of their own. */
 export const HOVER = {
+  puzzle: { hold: [0], draw: ([h]) => ({ piece: up(3.6 * h) }) },
+  sparkles: { play: 620, draw: (_, t) => ({ star: up(3 * bump(t, 0, 420)), spark: up(4 * bump(t, 140, 480)) }) },
   package: { hold: [0], draw: ([h]) => ({ box: up(3.6 * h) }) },
   'cloud-upload': { play: 620, draw: (_, t) => ({ arrow: up(5 * bump(t, 0, 620)) }) },
   'message-square': { play: 700, draw: (_, t) => Object.fromEntries([0, 1, 2].map((i) => [`dot${i}`, up(4 * bump(t, i * 110, 420))])) },

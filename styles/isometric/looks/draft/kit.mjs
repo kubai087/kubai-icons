@@ -36,15 +36,21 @@ const SLOPE = 1 / Math.sqrt(3), RUN = Math.sqrt(3) / 2;
 const toWall = ([x, y]) => [x / RUN, y + x * SLOPE], toScreen = ([i, j]) => [i * RUN, j - i / 2];
 // The order in which the blocks of a 4 by 4 tile fill up as a tone gets darker.
 const ORDER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
-// How far a point lies inside a region of rings: negative outside.
-const depthIn = (A, [x, y]) => {
-  let inside = false, near = 1e9;
-  for (const g of A) for (let j = 0; j < g.length; j++) {
-    const [ax, ay] = g[j], [bx, by] = g[(j + 1) % g.length], dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy;
-    if (ay > y !== by > y && x < ax + dx * (y - ay) / dy) inside = !inside;
-    const t = l ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l)) : 0; near = Math.min(near, Math.hypot(ax + dx * t - x, ay + dy * t - y));
-  }
-  return inside ? near : -near;
+// How far a point lies inside a region of rings, negative outside, as a function. Distances beyond `far` may come out as
+// `far`: the sides are sorted into rows by height, and a point is only held against those within reach of its row.
+const depthIn = (A, far) => {
+  const sides = A.flatMap((g) => g.map(([ax, ay], j) => { const [bx, by] = g[(j + 1) % g.length], dx = bx - ax, dy = by - ay; return { ax, ay, by, dx, dy, l: dx * dx + dy * dy, x0: Math.min(ax, bx) - far, x1: Math.max(ax, bx) + far, y0: Math.min(ay, by) - far, y1: Math.max(ay, by) + far }; }));
+  const low = Math.min(...sides.map((s) => s.y0)), tall = (Math.max(...sides.map((s) => s.y1)) - low) / 48 || 1, row = (y) => Math.max(0, Math.min(47, Math.floor((y - low) / tall))), rows = Array.from({ length: 48 }, () => []);
+  for (const s of sides) for (let k = row(s.y0); k <= row(s.y1); k++) rows[k].push(s);
+  return ([x, y]) => {
+    let inside = false, near = far;
+    for (const { ax, ay, by, dx, dy, l, x0, x1, y0, y1 } of rows[row(y)]) {
+      if (ay > y !== by > y && x < ax + dx * (y - ay) / dy) inside = !inside;
+      if (x < x0 || x > x1 || y < y0 || y > y1) continue;
+      const t = l ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l)) : 0; near = Math.min(near, Math.hypot(ax + dx * t - x, ay + dy * t - y));
+    }
+    return inside ? near : -near;
+  };
 };
 
 export class Scene {
@@ -97,7 +103,7 @@ export class Scene {
   /** A grid of dots on a region. The grid is shifted to where the most dots fit, and none touches the edge. */
   dots(A, { color = this.P.hatch } = {}) {
     const p = this.gap * 1.4, r = this.hair * 1.1, room = r + this.inner, W = A.flat().map(toWall), lo = [0, 1].map((c) => Math.min(...W.map((w) => w[c]))), hi = [0, 1].map((c) => Math.max(...W.map((w) => w[c])));
-    const at = (a, b) => { const out = []; let score = 0; for (let i = lo[0] + a * p; i < hi[0]; i += p) for (let j = lo[1] + b * p; j < hi[1]; j += p) { const q = toScreen([i, j]), d = depthIn(A, q); if (d > room) { out.push(q); score += Math.min(d, p / 2); } } return { out, score }; };
+    const depth = depthIn(A, Math.max(room, p / 2) + .01), at = (a, b) => { const out = []; let score = 0; for (let i = lo[0] + a * p; i < hi[0]; i += p) for (let j = lo[1] + b * p; j < hi[1]; j += p) { const q = toScreen([i, j]), d = depth(q); if (d > room) { out.push(q); score += Math.min(d, p / 2); } } return { out, score }; };
     let best = { score: -1 }, a = .5, b = .5;
     for (let n = 0; n < 8; n++) { const c = at(a, n / 8); if (c.score > best.score) { best = c; b = n / 8; } }
     for (let n = 0; n < 8; n++) { const c = at(n / 8, b); if (c.score > best.score) best = c; }
@@ -230,7 +236,7 @@ export class Scene {
       const at = stack.at(-1), get = (name) => tag.match(new RegExp(` ${name}="([^"]*)"`))?.[1];
       if (tag === '</g>') { stack.pop(); continue; }
       if (tag.startsWith('<g')) {
-        const name = get('data-n'), turn = get('transform'), cut = get('data-c'), node = { open: `<g${name ? ` data-n="${name}" data-rim=""` : ''}${turn ? ` transform="${turn}"` : ''}${cut ? ` clip-path="url(#${cut})"` : ''}>`, kids: [], sets: {}, plain: !name && !turn && !cut, turn, cut };
+        const name = get('data-n'), turn = get('transform'), cut = get('data-c'), node = { open: `<g${name ? ` data-n="${name}" data-rim=""` : ''}${turn ? ` transform="${turn}"` : ''}${cut ? ` clip-path="url(#${cut})"` : ''}>`, kids: [], sets: {}, plain: !name && !turn && !cut, turn, cut, all: get('data-all') !== undefined };
         if (!at || get('clip-path') && !cut) stack.push(null); else { at.kids.push(node); stack.push(node); } continue;
       }
       const own = get('data-o'); if (!at || own === undefined) continue;
@@ -248,7 +254,7 @@ export class Scene {
       // Under a see-through body the inner half would show.
       + (this.clear ? `<g fill="#fff">${write(root, (d, own, at, name) => own === '0' ? `<path d="${d}"${more(at, name)}/>` : '')}</g>` : '');
   }
-  fit() { const b = this.box, w = b[2] - b[0], h = b[3] - b[1], room = Math.min(114, 102 + 30 * (1 - Math.min(w, h) / Math.max(w, h))); return Math.min(1.5, room / Math.max(w, h)); }
+  fit() { const b = this.box, w = b[2] - b[0], h = b[3] - b[1], room = Math.min(99, 88 + 26 * (1 - Math.min(w, h) / Math.max(w, h))); return Math.min(1.3, room / Math.max(w, h)); }
   svg({ size: px = 128 } = {}) {
     const art = this.body.join(''), b = this.box, k = this.k, x = 64 - (b[0] + b[2]) / 2 * k, y = 64 - (b[1] + b[3]) / 2 * k;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 128 128" fill="none">${this.defs.length ? `<defs>${this.defs.join('')}</defs>` : ''}<g transform="translate(${f(x)} ${f(y)}) scale(${+k.toFixed(4)})">${this.edge(art)}${art.replace(/ data-[oc]="[^"]*"/g, '')}</g></svg>`;

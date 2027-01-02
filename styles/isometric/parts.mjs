@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Kubai087. Licensed under the Kubai Icons License; see LICENSE.
 // What the icons are put together from: bodies, outlines and marks that more than one of them needs.
-import { project, f, plane, at, add, shift, bez, tan, mix, poly, rrect, arc, circle, cloud, curve, profile, move, flip, cut, soften } from './geometry.mjs';
+import { project, f, plane, at, add, shift, bez, tan, poly, rrect, arc, circle, cloud, curve, profile, move, flip, clockwise, cut, soften } from './geometry.mjs';
 
 export const top = (x, y, z) => plane('top', [x, y, z]);
 export const left = (x, y, z) => plane('left', [x, y, z]);
@@ -66,9 +66,10 @@ export const page = (s, t, draw) => {
 // Headphones: a band across x with a cup at each end. cup: its radius.
 export function phones(s, [x, y, z], w, cup, thick) {
   const disc = (at, r, d, m, o) => s.form(right(at, y, z), circle(0, 0, r), d, m, o);
-  disc(x + 3, cup, 7, 'main'); disc(x + 7.4, cup - 2.4, 4.4, 'black'); s.decal(right(x + 7.5, y, z), circle(0, 0, cup * .5), s.M.C);
+  disc(x + 3, cup, 7, 'main');
   const P = (r) => [[x + w / 2 - r, z + 2], r], ring = (r) => [...arc(x + w / 2, z + 12, r, 0, Math.PI)], out = ring(w / 2 + 1), inn = flip(ring(w / 2 + 1 - thick)), o = (c) => c.at(-1).p.at(-1), k = (a, b) => ({ line: true, p: [a, b] }), q = x + w / 2, R = w / 2 + 1;
   s.form(left(0, y + 5, 0), [...out, k([q - R, z + 12], [q - R, z]), k([q - R, z], [q - R + thick, z]), k([q - R + thick, z], [q - R + thick, z + 12]), ...inn, k([q + R - thick, z + 12], [q + R - thick, z]), k([q + R - thick, z], [q + R, z]), k([q + R, z], [q + R, z + 12])], 10, 'black');
+  disc(x + 7.4, cup - 2.4, 4.4, 'black'); s.decal(right(x + 7.5, y, z), circle(0, 0, cup * .5), s.M.C);
   disc(x + w - 3.4, cup - 2.4, 4.4, 'black'); disc(x + w + 4, cup, 7.4, 'main', { hatch: [] });
 }
 // A body with its gable on the right: an outline in y and z, drawn out along x from x0 by w.
@@ -145,10 +146,10 @@ export const peg = (s, x, y, z, mat = 'black') => brick(s, [x, y, z], [6, 4, 8],
 export const sign = (s, contour, { r = 31, d = 9, mat = 'main', foot = 24, name, holes } = {}) => {
   const t = s.plinth(0, 0, 27), f = left(0, 4.5, 9 + r + 5); let face;
   sit(s, t, [[0, 0, [foot, 11]], () => brick(s, [0, 0, 9], [foot, 11, 6 + (r > 31 ? 0 : 31 - r)], 4, mat === 'black' ? 'white' : 'black'), undefined, LOW, 'plain']); if (name) peg(s, 0, 0, 15 + (r > 31 ? 0 : 31 - r), mat === 'black' ? 'white' : 'black');
-  const draw = () => { face = s.form(f, contour, d, mat, { hatch: lines(mat), holes })[0]; }; name ? s.part(name, draw) : draw();
+  const draw = () => { face = s.form(f, contour, d, mat, { hatch: lines(mat), holes, open: !!holes })[0]; }; name ? s.part(name, draw) : draw();
   return { face, f };
 };
-/** The cloud of `cloud-upload`. Returns its face and plane; its middle is at (32, 22). */
+/** The cloud of `cloud-upload`. Returns its face and plane; a sign looks centred at (29.5, 19.5). */
 export const cloudy = (s, name = 'cloud') => { const t = s.stand(0, 0, 66, 40, 15, { h: 6 }), f = left(2, 31, 10), c = cloud([[14, 14, 14], [32, 25, 20], [51, 13, 13]]); s.rest(t, [top(2, 12, 10), rrect(8, 0, 48, 19, 9), HIGH, 'white', () => s.form(f, c, 19, 'main', { hatch: 'right' }), name]); return { f, face: s.path(f, [c]) }; };
 /** An open folder front of `folder-*`. Returns its face and plane; the middle is at (31, 18). */
 export const foldered = (s, { paper = 'white' } = {}) => {
@@ -201,7 +202,7 @@ export const hoop = (r, w, from, to) => { const k = Math.PI / 180, [a, b] = [fro
 export const house = (r = 10) => poly([[-r * .72, -r * .7, r * .16], [-r * .72, r * .06, .4], [-r, r * .06, r * .14], [0, r * .92, r * .16], [r, r * .06, r * .14], [r * .72, r * .06, .4], [r * .72, -r * .7, r * .16]]);
 export const bellish = (k = 1, u = 0, v = 0) => move(soften(curve([-7 * k, -5 * k], [[-5 * k, -3 * k], [-5 * k, 0], [-5 * k, 2 * k]], [[-5 * k, 5.6 * k], [-2.8 * k, 7.6 * k], [0, 7.6 * k]], [[2.8 * k, 7.6 * k], [5 * k, 5.6 * k], [5 * k, 2 * k]], [[5 * k, 0], [5 * k, -3 * k], [7 * k, -5 * k]], [[-7 * k, -5 * k]]), 1 * k), u, v);
 /** A padlock in two outlines, the body and the bow, k times 12 high. */
-export const padlock = (k = 1, open = 0) => [rrect(-7 * k, -8 * k, 14 * k, 11 * k, 2.6 * k), ribbon([[-4.2 * k, 2 * k], [-4.2 * k, (5.6 + open) * k], [-2.9 * k, (7.9 + open) * k], [0, (9 + open) * k], [2.9 * k, (7.9 + open) * k], [4.2 * k, (5.6 + open) * k], ...(open ? [] : [[4.2 * k, 2 * k]])], 2.4 * k)];
+export const padlock = (k = 1, open = 0) => [rrect(-7 * k, -8 * k, 14 * k, 11 * k, 2.6 * k), ribbon([[-4.2 * k, 2 * k], [-4.2 * k, (9.4 + open) * k, 4.2 * k], [4.2 * k, (9.4 + open) * k, 4.2 * k], [4.2 * k, (open ? 4.4 + open : 2) * k]], 2.4 * k)];
 
 // ---- marks in true perspective: on a floor, around a turned body, on a ball
 const ends = (pts) => pts.map((p) => p.map((v) => v.toFixed(2)).join(' ')).join('L');
@@ -209,7 +210,7 @@ const area = (s, lists, fill) => { const all = lists.filter((l) => l.length > 2)
 const dense = (c, n = 10) => c.flatMap((g) => Array.from({ length: n }, (_, i) => bez(g, i / n)));
 const all = (c) => Array.isArray(c[0]) ? c : [c];
 /** A plane that lies flat with its u to the right of the screen and its v away from the viewer, so that a sign on it reads upright. */
-export const desk = (x, y, z) => { const k = 1 / Math.sqrt(3); return { side: 'top', o: [x, y, z], u: [k, -k, 0], v: [-k, -k, 0], n: [0, 0, 1] }; };
+export const desk = (x, y, z) => ({ side: 'top', o: [x, y, z], u: [.88, 0, 0], v: [0, -.88, 0], n: [0, 0, 1] });
 /** Path data with y down, drawn on a plane. */
 export const scribe = (s, pl, d, color, w) => s.stroke({ ...pl, v: pl.v.map((v) => -v) }, d, color, w);
 /** A thick line between points in space. */
@@ -312,5 +313,24 @@ export const lit = (s, name, draw, on = 'white', off = 'lite') => { draw(off); s
 export const inside = (s, hole, draw) => s.raw(`<g clip-path="${s.clip(hole)}">${s.group(draw)}</g>`);
 /** What `draw` adds to the floor of a recess: cut to the opening and to the floor, so that the walls stay clear. pl: the plane of the floor. */
 export const onFloor = (s, hole, pl, contour, draw) => inside(s, hole, () => inside(s, s.path(pl, [contour]), draw));
+// Cut to one side of a line across the scene. The line art keeps the outline of what is left: data-c names the same cut for it.
+const cutOff = (s, points, draw) => { const cut = s.clip(`M${points.map((p) => p.map((n) => n.toFixed(2)).join(' ')).join('L')}Z`); return s.raw(`<g clip-path="${cut}" data-c="${cut.slice(5, -1)}" data-all="">${s.group(draw)}</g>`); };
+/** What comes up from behind the far left rim of a round top and stays in front of the rest of it. */
+export const behind = (s, [x, y, z], r, draw) => {
+  const rim = Array.from({ length: 13 }, (_, i) => { const t = (135 + 90 * i / 12) * Math.PI / 180; return project([x + r * Math.cos(t), y + r * Math.sin(t), z]); }), [p, q] = [rim[0], rim.at(-1)];
+  return cutOff(s, [[p[0] - 99, p[1] - 299], [p[0] - 99, p[1]], ...rim, [q[0], q[1] + 199], [q[0] + 199, q[1] + 199], [q[0] + 199, p[1] - 299]], draw);
+};
+/** What stands in an opening of a level top, cut along the near edge of the opening: give `draw` a body that reaches below it. at: the middle, [w, d]: the size, r: the corners. */
+export const rooted = (s, [x, y, z], [w, d], r, draw) => {
+  const a = w / 2 - r, b = d / 2 - r, turn = (cx, cy, from, to) => Array.from({ length: 7 }, (_, i) => { const t = (from + (to - from) * i / 6) * Math.PI / 180; return project([cx + r * Math.cos(t), cy + r * Math.sin(t), z]); });
+  const edge = [...turn(x - a, y + b, 135, 90), ...turn(x + a, y + b, 90, 0), ...turn(x + a, y - b, 0, -45)], [p, q] = [edge[0], edge.at(-1)];
+  return cutOff(s, [[p[0] - 99, p[1] - 299], [p[0] - 99, p[1]], ...edge, [q[0] + 99, q[1]], [q[0] + 99, p[1] - 299]], draw);
+};
+/** A body that runs through a round opening in a wall and out to the front, in one piece. pl: the face of the wall, hole: its opening, ends: the corners [x, z] of what comes through, clockwise from the upper left, far: how far it reaches. */
+export const emerging = (s, pl, hole, ends, far, draw) => {
+  const swept = (grow) => { const [a, b, c, d] = ends.map(([x, z], i) => [x + (i % 3 ? grow : -grow), pl.o[1], z + (i < 2 ? grow : -grow)]), out = ([x, y, z]) => [x, y + far, z]; return `M${[a, b, c, out(c), out(d), out(a)].map((p) => project(p).map((n) => n.toFixed(2)).join(' ')).join('L')}Z`; };
+  const cut = (...ds) => s.def('clipPath', '', ds.map((d) => `<path d="${clockwise(d)}"/>`).join(''));
+  return s.raw(`<g clip-path="url(#${cut(s.path(pl, [hole]), swept(.3))})" data-c="${cut(swept(2))}" data-all="">${s.group(draw)}</g>`);
+};
 /** The same for what slides out of the opening, by up to `far`: in front of the face nothing covers it. */
 export const through = (s, pl, contour, far, draw) => { const id = s.def('clipPath', '', Array.from({ length: far * 2 + 1 }, (_, i) => `<path d="${s.path(shift(pl, i / 2), [contour])}"/>`).join('')); return s.raw(`<g clip-path="url(#${id})">${s.group(draw)}</g>`); };

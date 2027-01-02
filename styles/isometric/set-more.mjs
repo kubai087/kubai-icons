@@ -2,7 +2,7 @@
 // Icons of machines, city fixtures and equipment. Each entry has a label, a hover motion and draw(s).
 // The origin is the middle of the stand, whose top lies at z = 9. Farther bodies are drawn first.
 import { shift, poly, rrect, circle } from './geometry.mjs';
-import { top, left, right, INK, LOW, round, slab, sit, rod, brick, turned, lathe, ball, front, aside, cabinet, board, ribbon, spin, strut, scribe, girdle, wrap, desk, hoop, annular, bolt, drop, flame, house, arrow, star, tick, slant, swing, inside, lit } from './parts.mjs';
+import { top, left, right, INK, LOW, round, slab, sit, rod, brick, turned, lathe, ball, front, aside, cabinet, board, ribbon, spin, strut, scribe, girdle, wrap, desk, hoop, annular, bolt, drop, flame, house, arrow, star, tick, slant, swing, inside, emerging, lit } from './parts.mjs';
 import { n2, bump, smooth, by, up, along, lift, nudge, hop, blink, rock, tap, onFloor, inWall, turnTo, again, turning, clamp } from './hover.mjs';
 
 // A box, and art on its left, right and top faces. Each plane starts at the corner that is low and to the left on it.
@@ -21,13 +21,13 @@ const mast = (s, [x, y, z], a, h, n, color, w = 1.8) => {
 // ---- parts that turn in depth
 function fan(s, angle = 0) { const f = top(0, 0, 47); s.decal(f, row(5, 72, (a) => annular(15.6, 11, a + angle, a + angle + 40)), s.M.C); s.decal(f, circle(0, 0, 4.4), '#fff'); }
 function scoop(s, angle = 0) {
-  const A = [0, 33], turn = (pts, o, a) => spin(pts, o, a), pl = [2, 3, 0], a = -angle;
-  const boom = turn([[-7, 30, 1], [13, 70, 4], [20, 72, 4], [36, 56, 2], [31, 52, 2], [18, 62, 4], [4, 30, 1]], A, a), stick = turn([[30, 59, 2], [37, 59, 2], [40, 33, 2], [35, 32, 2]], A, a), cup = turn([[32, 37, 2], [44, 35, 2], [46, 21, 4], [36, 17, 3], [30, 24, 2]], A, a);
-  front(s, pl, poly(boom), 6, 'main'); front(s, [2, 4, 0], poly(stick), 8, 'lite'); front(s, [2, 7, 0], poly(cup), 14, 'black');
+  const A = [12, 37], turn = (pts) => spin(pts.map(([u, v, r]) => [u - A[0], v - A[1], r]), A, -angle);
+  const boom = turn([[7.6, 36, 2], [15, 68, 5], [22, 73, 4], [46, 62, 3], [44, 56, 2.4], [23, 64, 4], [16.4, 37, 2], [12, 32.6, 3]]), stick = turn([[41, 64, 2], [47.6, 63, 2], [50, 31, 2], [45, 30, 2]]), cup = turn([[44, 34, 2], [52, 33, 3], [54, 20, 7], [44, 11.6, 4], [34, 13, 1], [35, 17, 1]]);
+  front(s, [0, 2, 0], poly(boom), 5, 'main'); front(s, [0, 3.4, 0], poly(stick), 7.6, 'lite'); for (const y of [-5, 0, 5]) front(s, [0, y + 1.4, 0], poly(turn([[36, 12.4, .4], [29.6, 13.6, .8], [35.4, 17, .4]])), 2.4, 'white'); front(s, [0, 7, 0], poly(cup), 14, 'black');
 }
 function groove(s, angle = 0) { const f = top(-9, 0, 26); for (const r of [18.6, 14.8]) s.decal(f, [0, 180].map((a) => hoop(r, 1, a + angle - 26, a + angle + 26)), s.M.lite.L); }
 
-const parcelDoor = swing([-18, 14, 0], (s) => { const f = left(-42, 14, 9); s.form(shift(f, 2), rrect(24, 32, 17, 21, 1), 2, 'white'); s.decal(shift(f, 2), bar(37, 40, 1.4, 5, .5), s.M.C); }, 'z');
+const parcelDoor = swing([-18, 14, 0], (s) => { const f = left(-42, 14, 9); s.form(shift(f, .6), rrect(24, 32, 17, 21, 1), .6, 'white'); s.decal(shift(f, .6), bar(37, 40, 1.4, 5, .5), s.M.C); }, 'z');
 const planDoor = swing([-23, 31, 0], (s) => s.form(left(-39, 31.8, 11), rrect(16, 0, 10, 7.4, .4), .8, 'main', { hatch: [] }), 'z');
 // Loads on a belt: each goes on to its end, fades, and comes back at the start. at: where the middle of each one rests; half: how far the belt reaches.
 const carried = (at, half, ms) => ({ loop: ms, draw: (_, t) => Object.fromEntries(Object.entries(at).map(([n, x]) => { const c = (x + half + 2 * half * t / ms) % (2 * half) - half; return [n, { ...along(c - x), opacity: n2(clamp((half - Math.abs(c)) / 9)) }]; })) });
@@ -37,10 +37,10 @@ export const MORE = {
     const t = slab(s, 94, 52); sit(s, t, ...[-27, 0, 27].map((x, i) => [[x, 0, [22, 34]], () => [box(s, [x, 0, 9], [22, 34, 54], ['white', 'main', 'black'][i], { l: (f) => { for (let k = 0; k < 5; k++) { s.decal(f, bar(3, 5 + k * 9.6, 16, 6.4, 1), i === 1 ? s.M.main.R : s.M.C); } s.part(`lamp${i}`, () => s.decal(f, [0, 1, 2, 3, 4].flatMap((k) => [circle(6, 8.2 + k * 9.6, 1.1), bar(10, 7.6 + k * 9.6, 6.4, 1.2, .5)]), '#fff')); } })]]));
   } },
   'network-switch': { label: '交换机', hover: again(blink('lamp0', 'lamp1', 'lamp2'), 300), draw(s) {
-    const t = slab(s, 96, 68); sit(s, t, [[0, -6, [80, 42]], () => [brick(s, [0, -6, 9], [74, 36, 3], 2, 'black'), box(s, [0, -6, 12], [80, 42, 17], 'main', { l: (f) => {
+    const t = slab(s, 96, 72); sit(s, t, [[0, -8, [80, 42]], () => [brick(s, [0, -8, 9], [74, 36, 3], 2, 'black'), box(s, [0, -8, 12], [80, 42, 17], 'main', { l: (f) => {
       s.decal(f, row(6, 10, (u) => bar(8 + u, 3.4, 7.4, 6, .8)), INK); for (const i of [0, 1, 2]) s.part(`lamp${i}`, () => s.decal(f, [0, 1].map((k) => circle(11.7 + i * 20 + k * 10, 12.6, 1.2)), '#fff')); s.decal(f, bar(69, 3.4, 7, 10, .8), s.M.lite.L);
     }, t: (f) => s.decal(f, row(7, 7, (u) => bar(18 + u, 11, 2.6, 20, 1.3)), s.M.main.R) })]]);
-    for (const [i, c] of [[0, INK], [2, s.M.C], [4, INK]]) { const x = -28.3 + i * 10; strut(s, [[x, 15.6, 18.6], [x, 21, 18.6], [x, 24, 10], [x, 30, 9.6]], c, 2.6); }
+    for (const [i, c, m] of [[0, INK, 'white'], [2, s.M.C, 'white'], [4, INK, 'white']]) { const x = -28.3 + i * 10; strut(s, [[x, 20, 18.2], [x, 23, 17.4], [x, 26, 10.4], [x, 35.4, 10]], c, 2.8); brick(s, [x, 16.6, 15.6], [6.2, 7.6, 5.2], .8, m); }
   } },
   wafer: { label: '晶圆', hover: lift('die'), draw(s) {
     const t = round(s, 42), z = 20; sit(s, t, [[0, 0, 30], () => [rod(s, [0, 0, 9], 28, 7, 'black'), rod(s, [0, 0, 16], 36, 4, 'main')]]); const f = top(0, 0, z), pale = [], deep = []; s.decal(f, circle(0, 0, 33), s.M.lite.T);
@@ -63,8 +63,8 @@ export const MORE = {
   } },
   browser: { label: '浏览器', hover: { hold: [0], draw: ([h]) => ({ hero: by(-3 * h, 1.7 * h) }) }, draw(s) {
     const t = slab(s, 98, 38), y = 8; board(s, t, [-42, y, 84, 62, 7], 3, 'main', { draw: (f) => {
-      s.decal(f, [7, 13, 19].map((u) => circle(u, 55, 2)), ['#fff'][0]); s.decal(f, rrect(27, 52, 50, 6, 1), s.M.main.R); s.decal(f, rrect(4, 4, 76, 44, 1.6), s.M.white.L); s.decal(f, [bar(48, 38, 26, 4), bar(48, 30, 20, 3), bar(48, 24, 23, 3)], s.M.lite.L); s.decal(f, rrect(48, 12, 15, 6, 1), s.M.C); s.decal(f, [bar(10, 8, 9, 3), bar(23, 8, 9, 3)], s.M.lite.L);
-      s.part('hero', () => { const g = shift(f, 4); s.form(g, rrect(9, 15, 32, 27, 1.6), 3, 'black'); s.decal(g, poly([[12, 18], [21, 31], [26, 25], [30, 29], [38, 18]]), s.M.C); s.decal(g, circle(33, 35.4, 2.8), '#fff'); });
+      s.decal(f, [7, 13, 19].map((u) => circle(u, 55, 2)), ['#fff'][0]); s.decal(f, rrect(27, 52, 50, 6, 1), s.M.main.R); s.decal(f, rrect(4, 4, 76, 44, 1.6), s.M.white.L); s.decal(f, [bar(48, 38, 26, 4), bar(48, 30, 20, 3), bar(48, 24, 23, 3)], s.M.lite.L); s.decal(f, rrect(48, 12, 15, 6, 1), s.M.C); s.decal(f, [bar(9, 8, 11, 3), bar(23, 8, 11, 3)], s.M.lite.L);
+      s.part('hero', () => { const g = shift(f, 4); s.form(g, rrect(9, 20, 32, 22, 1.6), 3, 'black'); s.decal(g, poly([[12, 23], [21, 34], [26, 29], [30, 32], [38, 23]]), s.M.C); s.decal(g, circle(33.4, 37, 2.2), '#fff'); });
     } });
   } },
   'app-grid': { label: '应用宫格', hover: hop('a', 'b', 'c'), draw(s) {
@@ -77,9 +77,9 @@ export const MORE = {
     s.decal(f, [eye(1, 1), eye(9, 1), eye(1, 9)].flat(), INK); s.decal(f, dots.split(' ').map((p) => p.split('.').map(Number)).map(([i, j]) => rrect(i * k, j * k, k * .94, k * .94, .3)), s.M.C); s.part('scan', () => s.form(top(-26, -33, 22), rrect(0, 0, 3.4, 66, 1), 2, 'lite'));
   } },
   'barcode-scanner': { label: '扫码枪', hover: again(blink('beam'), 400), draw(s) {
-    const t = slab(s, 104, 54); s.decal(top(14, -15, 9), rrect(0, 0, 32, 30, 1.6), s.M.lite.T); s.decal(top(14, -15, 9), [[4, 2], [8, 4], [14, 1.6], [18, 3], [23, 1.6], [26, 2.4]].map(([u, w]) => bar(u, 4, w, 22, .2)), INK);
-    s.part('beam', () => s.decal(left(0, 0, 9), poly([[4, 44], [15, 0], [46, 0], [10, 50]]), s.M.lite.L)); sit(s, t, [[-28, 0, [30, 24]], () => [brick(s, [-28, 0, 9], [32, 26, 4], 3, 'black'), front(s, [0, 6, 0], poly([[-36, 13, 3], [-22, 13, 3], [-14, 46, 2], [-30, 46, 2]]), 12, 'black'), front(s, [0, 9, 0], poly([[-40, 48, 5], [-36, 64, 6], [4, 64, 4], [10, 58, 3], [2, 42, 3], [-34, 42, 4]]), 18, 'main')]]);
-    s.decal(slant([2, 42], [10, 58], 9), rrect(3, 3, 12, 12, 1), INK); s.decal(left(0, 9, 0), rrect(-28, 50, 18, 6, 1.6), '#fff'); front(s, [0, 2.4, 0], poly([[-14, 42], [-11, 42], [-13, 33], [-16, 35]]), 5, 'white');
+    const t = slab(s, 104, 54); s.decal(top(14, -15, 9), rrect(0, 0, 32, 30, 1.6), s.M.lite.T); s.decal(top(14, -15, 9), [[4, 2], [8, 4], [14, 1.6], [18, 3], [23, 1.6]].map(([v, h]) => bar(4, v, 24, h, .2)), INK);
+    sit(s, t, [[-28, 0, [30, 24]], () => [brick(s, [-28, 0, 9], [32, 26, 4], 3, 'black'), front(s, [0, 6, 0], poly([[-36, 13, 3], [-22, 13, 3], [-14, 46, 2], [-30, 46, 2]]), 12, 'black'), front(s, [0, 9, 0], poly([[-40, 48, 5], [-36, 64, 6], [4, 64, 4], [10, 58, 3], [2, 42, 3], [-34, 42, 4]]), 18, 'main')]]);
+    s.decal(slant([2, 42], [10, 58], 9), rrect(3, 3, 12, 12, 1), INK); s.part('beam', () => s.raw(`<g opacity=".8">${s.group(() => s.decal(slant([6, 50], [30, 9]), poly([[-5, 0], [5, 0], [12, 47.5], [-12, 47.5]]), s.M.lite.L))}</g>`)); s.decal(left(0, 9, 0), rrect(-28, 50, 18, 6, 1.6), '#fff');
   } },
   blueprint: { label: '工程图纸', hover: nudge('rule', 3, 1.7), draw(s) {
     const t = slab(s, 104, 84, 20); sit(s, t, [[0, 2, [84, 58]], () => box(s, [0, 2, 9], [84, 58, 2], 'main', { k: 1 })], [[0, -28, [84, 10]], () => [rolled(s, [-42, -28, 16], [[7, 0], [7, 84]], 'main')]]);
@@ -88,8 +88,8 @@ export const MORE = {
   } },
   // ---- energy and industry
   'power-strip': { label: '插线板', hover: blink('lamp'), draw(s) {
-    const t = slab(s, 112, 52); strut(s, [[-44, 0, 15], [-52, 0, 15], [-54, 6, 10], [-54, 20, 9.6]], INK, 3.4); sit(s, t, [[0, 0, [88, 30]], () => [brick(s, [0, 0, 9], [88, 30, 13], 5, 'white')]]); const f = top(0, 0, 22);
-    for (const x of [-10, 12, 34]) { s.recess(shift({ ...f, o: [x - 2, 0, 22] }, 0), circle(0, 0, 9.4), 3, 'white', s.M.C, { shade: 'main' }); s.decal(top(x - 2, 0, 19), [circle(0, -3.6, 1.5), circle(0, 3.6, 1.5)], INK); } s.form(top(-32, 0, 25), rrect(-6, -8, 12, 16, 2), 3, 'main'); s.part('lamp', () => s.decal(top(-32, 0, 25), bar(-1, -4, 2, 8, 1), '#fff'));
+    const t = slab(s, 116, 58); sit(s, t, [[-8, -6, [84, 30]], () => [brick(s, [-8, -6, 9], [84, 30, 13], 5, 'white')]]); brick(s, [37, -6, 12], [7, 5, 5], 1.6, 'black'); strut(s, [[41, -6, 14.4], [46, -6, 13], [49, -5, 10.6], [49, 8, 10.6]], INK, 3); brick(s, [49, 13, 9], [9, 10, 7], 2.4, 'black'); for (const d of [-2, 2]) s.form(left(49 + d, 22.6, 12.4), circle(0, 0, 1.2), 4.6, 'white');
+    for (const x of [-20, 2, 24]) { s.recess(top(x, -6, 22), circle(0, 0, 9.4), 3, 'white', s.M.C, { shade: 'main' }); s.decal(top(x, -6, 19), [circle(0, -3.6, 1.5), circle(0, 3.6, 1.5)], INK); } s.form(top(-40, -6, 25), rrect(-5, -8, 10, 16, 2), 3, 'main'); s.part('lamp', () => s.decal(top(-40, -6, 25), bar(-1, -4, 2, 8, 1), '#fff'));
   } },
   generator: { label: '发电机', hover: { loop: 160, draw: (_, t) => { const k = Math.sin(t / 160 * Math.PI * 2); return { engine: by(.45 * k, .3 * k) }; } }, draw(s) {
     const t = slab(s, 92, 66, 20), x = 34, y = 22, z = 52, P = (a, b, c) => [a * x, b * y, c]; for (const p of [[P(-1, -1, 11), P(-1, -1, z), P(1, -1, z), P(1, -1, 11)], [P(-1, -1, z), P(-1, 1, z)]]) strut(s, p, s.M.C, 3);
@@ -121,13 +121,13 @@ export const MORE = {
   } },
   crane: { label: '塔吊', hover: { hold: [0], draw: ([h]) => ({ load: along(-5 * h) }) }, draw(s) {
     const t = slab(s, 108, 48), x = -18; sit(s, t, [[x, 0, [26, 26]], () => brick(s, [x, 0, 9], [26, 26, 6], 2, 'black')]); mast(s, [x, 0, 15], 5, 56, 6, s.M.C, 2.4);
-    strut(s, [[x, 0, 90], [-44, 0, 78]], INK, 1.4); brick(s, [-41, 0, 66], [12, 12, 13], 2, 'black'); brick(s, [x - 15, 0, 74], [36, 5, 4], 1, 'main'); brick(s, [x, 0, 71], [13, 13, 4], 1, 'black'); brick(s, [x + 1, 0, 75], [10, 10, 10], 2, 'white'); s.decal(left(x - 4, 5, 75), rrect(2, 3, 8, 5, .6), INK); strut(s, [[x, 0, 85], [x, 0, 90], [28, 0, 79]], INK, 1.4); brick(s, [22, 0, 74], [70, 5, 4], 1, 'main');
-    s.part('load', () => { brick(s, [40, 0, 71], [8, 7, 3], 1, 'black'); strut(s, [[40, 0, 71], [40, 0, 48]], INK, 1.4); strut(s, [[33, 0, 39], [40, 0, 48], [47, 0, 39]], INK, 1.2); brick(s, [40, 0, 28], [18, 18, 11], 1, 'white'); });
+    brick(s, [-41, 0, 62], [12, 12, 13], 2, 'black'); brick(s, [x, 0, 71], [13, 13, 4], 1, 'black'); brick(s, [-36, 0, 75], [30, 5, 4], 1, 'main'); brick(s, [x + 1, 0, 75], [10, 10, 10], 2, 'white'); s.decal(left(x - 4, 5, 75), rrect(2, 3, 8, 5, .6), INK);
+    s.part('load', () => { brick(s, [40, 0, 72], [8, 7, 3], 1, 'black'); strut(s, [[40, 0, 71], [40, 0, 48]], INK, 1.4); strut(s, [[33, 0, 39], [40, 0, 48], [47, 0, 39]], INK, 1.2); brick(s, [40, 0, 28], [18, 18, 11], 1, 'white'); }); brick(s, [22.5, 0, 75], [69, 5, 4], 1, 'main'); strut(s, [[-44, 0, 79], [x, 0, 90], [28, 0, 79]], INK, 1.4); strut(s, [[x, 0, 85], [x, 0, 90]], INK, 1.4);
   } },
   excavator: { label: '挖掘机', redraw: { arm: scoop }, hover: { hold: [0], draw: ([h]) => ({ arm: { angle: n2(9 * h) } }) }, draw(s) {
-    const t = slab(s, 108, 62, 20), track = (y) => { front(s, [-42, y, 9], rrect(0, 0, 56, 15, 7.5), 11, 'black'); s.decal(left(-42, y, 9), row(4, 12.6, (u) => circle(9 + u, 7.5, 3.4)), s.M.lite.L); };
-    sit(s, t, [[-14, 0, [54, 42]], () => [track(-11), brick(s, [-14, 0, 18], [22, 20, 7], 2, 'black'), brick(s, [-16, 0, 25], [46, 34, 5], 2, 'white'), brick(s, [-28, 0, 30], [22, 32, 18], 3, 'main')]]); s.part('arm', () => scoop(s));
-    front(s, [-16, 17, 30], poly([[0, 0, 2], [0, 32, 3], [16, 32, 3], [22, 14, 2], [22, 0, 2]]), 13, 'white'); s.decal(left(-16, 17, 30), poly([[3, 12, 1], [3, 28, 1.4], [13.6, 28, 1.4], [18.4, 13, 1]]), INK); track(22); s.decal(left(-39, 16, 30), row(3, 5, (v) => bar(3, 4 + v, 14, 2, 1)), '#fff');
+    const t = slab(s, 112, 60, 20), track = (y) => { front(s, [-44, y, 9], rrect(0, 0, 60, 15, 7.5), 11, 'black'); s.decal(left(-44, y, 9), row(4, 13.6, (u) => circle(9.6 + u, 7.5, 3.4)), s.M.lite.L); }, lug = (y) => front(s, [0, y, 29], poly([[5, 0, .6], [8, 11, 3.4], [16, 11, 3.4], [19, 0, .6]]), 2.4, 'black');
+    sit(s, t, [[-14, 0, [58, 42]], () => [track(-11), brick(s, [-14, 0, 18], [24, 20, 6], 2, 'black'), track(22), brick(s, [-11, 0, 24], [62, 36, 5], 2, 'white'), brick(s, [-31, 0, 29], [20, 34, 18], 3, 'main')]]); lug(-5); s.part('arm', () => scoop(s)); lug(6.4); s.form(left(12, 7.6, 37), circle(0, 0, 2.2), 1.2, 'white');
+    front(s, [-20, 18, 29], poly([[0, 0, 2], [0, 32, 3], [15, 32, 3], [21, 14, 2], [21, 0, 2]]), 14, 'white'); s.decal(left(-20, 18, 29), poly([[3, 12, 1], [3, 28, 1.4], [12.8, 28, 1.4], [17.6, 13, 1]]), INK); s.decal(right(1, 18, 29), rrect(2.4, 4, 9, 8, 1.2), INK); s.decal(left(-41, 17, 29), row(3, 5, (v) => bar(3, 4 + v, 14, 2, 1)), '#fff');
   } },
   crate: { label: '木箱', hover: lift('lid'), draw(s) {
     const t = slab(s, 74, 74, 20), a = 50, h = 37; sit(s, t, [[0, 0, [a, a]], () => [[-17, 17].map((y) => brick(s, [0, y, 9], [a, 8, 5], 1, 'black')), brick(s, [0, 0, 14], [a, a, h], 1, 'lite')]]);
@@ -145,7 +145,7 @@ export const MORE = {
   // ---- around town
   'fire-extinguisher': { label: '灭火器', hover: tap('grip', 0, 1.6), draw(s) {
     const t = round(s, 32), B = [[16, 0], [17, 3, 3], [17, 42, 12], [5, 53, 3], [4, 55]]; sit(s, t, [[0, 0, 17], () => [rod(s, [0, 0, 9], 17.4, 4, 'black'), lathe(s, [0, 0, 13], B, 'main')]]); girdle(s, top(0, 0, 13), B, 14, 32, '#fff'); wrap(s, [0, 0, 36], 17, flame(8), s.M.C, { low: true }); rod(s, [0, 0, 67], 4, 5, 'white');
-    scribe(s, left(0, 0, 73), 'M-3 0C-20 -4 -27 12 -26 34', INK, 3); s.see([-25, -58]); front(s, [-26, 2, 28], poly([[-3, 0], [3, 0], [1.6, 13], [-1.6, 13]]), 4, 'black'); front(s, [0, 2.4, 71], poly([[-4, 0, 1], [-4, 5, 1], [18, 8, 1], [18, 5, 1], [4, 0, 1]]), 5, 'black'); s.part('grip', () => front(s, [0, 2.4, 75.8], poly([[-4, 0, 1], [-4, 3.4, 1], [18, 9, 1], [19, 6, 1]]), 5, 'main'));
+    scribe(s, left(0, 0, 73), 'M-3 0C-20 -6 -33 12 -31 36', INK, 3); s.see([-29, -58]); front(s, [-27.5, 5.5, 28], poly([[-3, 0], [3, 0], [1.6, 13], [-1.6, 13]]), 4, 'black'); front(s, [0, 2.4, 71], poly([[-4, 0, 1], [-4, 5, 1], [18, 8, 1], [18, 5, 1], [4, 0, 1]]), 5, 'black'); s.part('grip', () => front(s, [0, 2.4, 75.8], poly([[-4, 0, 1], [-4, 3.4, 1], [18, 9, 1], [19, 6, 1]]), 5, 'main'));
   } },
   'fire-hydrant': { label: '消防栓', hover: { play: 760, draw: (_, t) => ({ nut: inWall(t >= 760 ? 0 : 90 * smooth(t / 760), -19.92, -28.5) }) }, draw(s) {
     const t = round(s, 34), q = (pl, turns) => { s.form(shift(pl, 5), circle(0, 0, 9), 8, 'black'); s.form(shift(pl, 9), circle(0, 0, 6.6), 4, 'white'); const nut = () => s.decal(shift(pl, 9), rrect(-2.8, -2.8, 5.6, 5.6, .6), s.M.C); turns ? s.part('nut', nut) : nut(); };
@@ -166,7 +166,7 @@ export const MORE = {
   } },
   kiosk: { label: '自助终端', hover: { hold: [0, 80], draw: (h) => ({ tile0: up(1.1 * h[0]), tile1: up(1.1 * h[1]) }) }, draw(s) {
     const t = slab(s, 62, 52, 20); sit(s, t, [[0, 2, [34, 24]], () => [brick(s, [0, 2, 9], [36, 26, 4], 2, 'black'), box(s, [0, 2, 13], [30, 12, 20], 'white')]]); front(s, [-22, 9, 31], rrect(0, 0, 44, 60, 3), 9, 'main'); const f = left(-22, 9, 31), h = s.recess(f, rrect(4, 9, 36, 47, 1.4), 1.6, 'main', s.M.white.L, { shade: 'white' }), g = shift(f, -1.6); inside(s, h, () => { s.decal(g, rrect(3, 44, 38, 13, 0), INK); s.decal(g, bar(8, 48, 17, 3, 1), '#fff'); });
-    const tile = (u, v, c) => s.decal(g, rrect(u, v, 14, 13, 1), c); tile(7, 13, s.M.lite.L); s.part('tile0', () => tile(7, 28, s.M.C)); tile(23.4, 28, s.M.lite.L); s.part('tile1', () => tile(23.4, 13, s.M.C)); s.decal(f, bar(15, 3.4, 14, 2, .8), '#fff'); box(s, [0, 11, 21], [16, 8, 6], 'black', { t: (q) => s.decal(q, bar(3, 3, 10, 1.6, .4), '#fff') });
+    const tile = (u, v, c) => s.decal(g, rrect(u, v, 14, 13, 1), c); tile(7, 13, s.M.lite.L); s.part('tile0', () => tile(7, 28, s.M.C)); tile(23.4, 28, s.M.lite.L); s.part('tile1', () => tile(23.4, 13, s.M.C)); s.decal(f, bar(15, 3.4, 14, 2, .8), '#fff');
   } },
   turnstile: { label: '闸机', hover: blink('lamp'), draw(s) {
     const t = slab(s, 92, 74, 20), gate = (x, n) => [[x, 0, [14, 56]], () => { const all = [box(s, [x, 0, 9], [14, 56, 36], 'white', { l: (f) => s.part('lamp', () => s.decal(f, arrow(4.4).map((g) => ({ ...g, p: g.p.map(([u, v]) => [u + 7, v + 24]) })), s.M.C)) }), brick(s, [x, 0, 45], [16, 58, 4], 2, 'main')]; s.decal(top(x, 18, 49), rrect(-4, -6, 8, 12, 1), INK); return all; }];
@@ -177,12 +177,13 @@ export const MORE = {
     s.decal(f, rrect(19, 60, 20, 8, 1), INK); s.decal(f, [poly([[23, 62.4], [29, 62.4], [26, 66]]), poly([[30, 65.6], [36, 65.6], [33, 62]])], '#fff'); s.decal(f, [circle(53, 30, 1.7), circle(53, 25, 1.7)], '#fff');
   } },
   stairs: { label: '楼梯', hover: blink('step4', 'step3', 'step2', 'step1', 'step0'), draw(s) {
-    const t = slab(s, 90, 58, 20), P = (i) => [-28 + i * 14, 9 + (5 - i) * 10]; for (let i = 0; i < 5; i += 2) { const [x, z] = P(i); strut(s, [[x, -19, z], [x, -19, z + 24]], INK, 2); } strut(s, [[-28, -19, P(0)[1] + 24], [28, -19, P(4)[1] + 24]], INK, 3); s.see([-8, -92]);
+    const t = slab(s, 90, 58, 20), P = (i) => [-28 + i * 14, 9 + (5 - i) * 10]; s.see([-8, -92]);
     sit(s, t, [[0, 0, [70, 42]], () => row(5, 1, (_, i) => { const [x, z] = P(i); const all = brick(s, [x, 0, 9], [14, 42, z - 12], .6, 'main'); brick(s, [x + .8, 0, z - 3], [15.6, 42, 3], .6, 'lite'); s.part(`step${i}`, () => { const { T, L, R } = s.M.white; s.decal(top(x + .8, 0, z), rrect(-7.8, -21, 15.6, 42, .6), T); s.decal(left(x + .8, 21, z - 3), rrect(-7.8, 0, 15.6, 3, .4), L); s.decal(right(x + 8.6, 0, z - 3), rrect(-21, 0, 42, 3, .4), R); }); return [all]; })]);
+    for (let i = 0; i < 5; i += 2) { const [x, z] = P(i); strut(s, [[x, -19, z], [x, -19, z + 24]], INK, 2); } strut(s, [[-28, -19, P(0)[1] + 24], [28, -19, P(4)[1] + 24]], INK, 3);
   } },
   'bus-stop': { label: '公交站', hover: blink('sign'), draw(s) {
     const t = slab(s, 102, 50), x = 34; sit(s, t, [[0, -12, [72, 6]], () => [brick(s, [-x, -13, 9], [4, 4, 52], .6, 'black'), front(s, [-32, -12, 20], rrect(0, 0, 64, 36, 1), 2, 'lite'), brick(s, [x, -13, 9], [4, 4, 52], .6, 'black')], undefined, LOW], [[-4, 1, [44, 10]], () => [brick(s, [-18, 1, 9], [3, 9, 9], .6, 'black'), brick(s, [10, 1, 9], [3, 9, 9], .6, 'black'), brick(s, [-4, 1, 18], [44, 12, 3], 1, 'white')], undefined, LOW]);
-    const f = left(-32, -12, 20); s.decal(f, rrect(5, 8, 15, 24, 1), '#fff'); s.decal(f, [bar(7.4, 26, 10, 2.6), bar(7.4, 21, 7, 2)], s.M.C); brick(s, [0, -2, 61], [82, 34, 4], 1, 'main'); rod(s, [41, 17, 9], 1.6, 40, 'black'); front(s, [41, 19, 46], rrect(-8, 0, 16, 16, 3), 3, 'main'); s.part('sign', () => { s.decal(left(41, 19, 46), [rrect(-5, 4, 10, 8.6, 1.4), rrect(-3.6, 7.6, 7.2, 3.4, .5)], '#fff'); s.decal(left(41, 19, 46), [circle(-3, 3.4, 1.2), circle(3, 3.4, 1.2)], '#fff'); });
+    const f = left(-32, -12, 20); s.decal(f, rrect(5, 8, 15, 24, 1), '#fff'); s.decal(f, [bar(7.4, 26, 10, 2.6), bar(7.4, 21, 7, 2)], s.M.C); brick(s, [0, -2, 61], [76, 30, 4], 1, 'main'); rod(s, [43, 18, 9], 1.6, 32, 'black'); front(s, [43, 20, 38], rrect(-8, 0, 16, 16, 3), 3, 'main'); s.part('sign', () => { s.decal(left(43, 20, 38), [rrect(-5, 4, 10, 8.6, 1.4), rrect(-3.6, 7.6, 7.2, 3.4, .5)], '#fff'); s.decal(left(43, 20, 38), [circle(-3, 3.4, 1.2), circle(3, 3.4, 1.2)], '#fff'); });
   } },
   'phone-booth': { label: '电话亭', hover: blink('pane0', 'pane1', 'pane2'), draw(s) {
     const t = slab(s, 60, 60, 20), a = 38; sit(s, t, [[0, 0, [a, a]], () => [brick(s, [0, 0, 9], [a + 2, a + 2, 4], 1, 'black'), brick(s, [0, 0, 13], [a, a, 62], 1, 'main')]]); const L = left(-a / 2, a / 2, 13), R = right(a / 2, a / 2, 13);
@@ -195,18 +196,18 @@ export const MORE = {
   } },
   // ---- lab, body and leisure
   microscope: { label: '显微镜', hover: tap('tube', 0, 3), draw(s) {
-    const t = slab(s, 78, 56, 20); sit(s, t, [[0, 0, [58, 36]], () => [brick(s, [0, 0, 9], [58, 36, 7], 4, 'white'), front(s, [0, 6, 16], poly([[-26, 0, 2], [-26, 40, 14], [-8, 60, 6], [10, 60, 2], [10, 47, 2], [-4, 47, 4], [-13, 36, 8], [-13, 0, 2]]), 12, 'main')]]); rod(s, [10, 0, 16], 7, 5, 'black'); brick(s, [7, 0, 28], [36, 30, 3.4], 1, 'black'); s.decal(top(10, 0, 31.4), rrect(-9, -4, 18, 8, .6), s.M.lite.L); s.decal(top(10, 0, 31.4), circle(0, 0, 2.6), s.M.C);
-    s.part('tube', () => { lathe(s, [10, 0, 37], [[2.4, 0], [4, 7], [4, 12]], 'black'); rod(s, [10, 0, 49], 8, 6, 'white'); rod(s, [10, 0, 55], 7, 27, 'main'); rod(s, [10, 0, 82], 5, 7, 'black'); }); s.form(left(-19, 10, 27), circle(0, 0, 5), 4, 'white'); s.decal(left(-19, 10, 27), circle(0, 0, 2), s.M.C);
+    const t = slab(s, 78, 56, 20); sit(s, t, [[0, 0, [58, 36]], () => [brick(s, [0, 0, 9], [58, 36, 7], 4, 'white'), front(s, [0, 6, 16], poly([[-26, 0, 2], [-26, 40, 14], [-8, 60, 6], [10, 60, 2], [10, 47, 2], [-4, 47, 4], [-13, 36, 8], [-13, 0, 2]]), 12, 'main')]]); s.form(left(-19, 10, 27), circle(0, 0, 5), 4, 'white'); s.decal(left(-19, 10, 27), circle(0, 0, 2), s.M.C); rod(s, [10, 0, 16], 7, 12, 'black'); brick(s, [6, 0, 28], [38, 30, 3.4], 1, 'black'); s.decal(top(10, 0, 31.4), rrect(-9, -4, 18, 8, .6), s.M.lite.L); s.decal(top(10, 0, 31.4), circle(0, 0, 2.6), s.M.C);
+    s.part('tube', () => { lathe(s, [10, 0, 37], [[2.4, 0], [4, 7], [4, 12]], 'black'); rod(s, [10, 0, 49], 8, 6, 'white'); rod(s, [10, 0, 55], 7, 27, 'main'); rod(s, [10, 0, 82], 5, 7, 'black'); });
   } },
   'ct-scanner': { label: 'CT 机', hover: again(blink('ring'), 500), draw(s) {
     const t = slab(s, 86, 100, 20), y = -10, z = 43, pl = left(0, y, z), hole = circle(0, 0, 16), bed = () => { brick(s, [0, 8, z - 13], [17, 84, 4], 1, 'black'); brick(s, [0, 8, z - 9], [15, 82, 3], 1, 'main', { hatch: [] }); };
     sit(s, t, [[0, y - 12, [60, 24]], () => { bed(); return [brick(s, [0, y - 12, 9], [60, 26, 6], 2, 'black', { hatch: [] }), front(s, [0, y, z], rrect(-34, -29, 68, 64, 24), 24, 'white', { open: true, holes: [hole] })]; }], [[0, 26, [14, 26]], () => brick(s, [0, 26, 9], [14, 26, z - 22], 2, 'main')]);
-    s.part('ring', () => s.decal(pl, [circle(0, 0, 21), circle(0, 0, 18.4)], s.M.C)); inside(s, s.path(pl, [hole]), bed); const near = []; s.group(() => near.push(...brick(s, [0, (50 + y) / 2, z - 13], [17, 50 - y, 4], 1, 'black'), ...brick(s, [0, (49 + y) / 2, z - 9], [15, 49 - y, 3], 1, 'main', { hatch: [] }))); s.raw(`<g clip-path="${clipAll(s, near)}">${s.group(bed)}</g>`);
-    s.decal(pl, rrect(-27, 23, 10, 5, 1), INK); s.decal(pl, [circle(22, 25.5, 1.6), circle(27, 23, 1.6)], s.M.C);
+    s.part('ring', () => s.decal(pl, [circle(0, 0, 21), circle(0, 0, 18.4)], s.M.C)); emerging(s, pl, hole, [[-8.5, z - 6], [8.5, z - 6], [8.5, z - 13], [-8.5, z - 13]], 60, bed);
+    s.decal(pl, rrect(-15, 26.4, 11, 4, 1), INK); s.decal(pl, [circle(8, 28.4, 1.6), circle(14, 28.4, 1.6)], s.M.C);
   } },
   treadmill: { label: '跑步机', hover: { loop: 1100, draw: (_, t) => ({ belt: along(13 * t / 1100) }) }, draw(s) {
     const t = slab(s, 112, 58, 20); sit(s, t, [[0, 0, [94, 38]], () => [brick(s, [0, 0, 9], [94, 38, 8], 3, 'main'), brick(s, [6, 0, 17], [76, 28, 2], 1, 'black')]]); s.part('belt', () => s.decal(top(0, 0, 19), row(5, 13, (u) => bar(-26 + u, -10, 2, 20, 0)), s.M.C));
-    const post = (y) => front(s, [-44, y, 17], poly([[0, 0, 1], [4, 46, 1], [10, 46, 1], [8, 0, 1]]), 4, 'white'); post(-13); strut(s, [[-36, -15, 54], [-14, -15, 50]], INK, 3.4); aside(s, [-28, 0, 56], poly([[-19, 0, 2], [-19, 16, 2], [19, 16, 2], [19, 0, 2]]), 10, 'main'); s.decal(right(-28, 0, 56), rrect(-14, 4, 28, 9, 1), INK); s.decal(right(-28, 0, 56), ribbon([[-10, 7], [-4, 7], [-1, 10.6], [2, 6], [5, 8], [10, 8]], 1.2), '#fff'); post(17); strut(s, [[-36, 15, 54], [-14, 15, 50]], INK, 3.4);
+    const post = (y) => front(s, [-44, y, 17], poly([[0, 0, 1], [3.4, 39], [9.4, 39], [8, 0, 1]]), 4, 'white'); post(-13); post(17); for (const y of [-15, 15]) strut(s, [[-36, y, 54], [-14, y, 50]], INK, 3.4); aside(s, [-31, 0, 56], poly([[-19, 0, 2], [-19, 16, 2], [19, 16, 2], [19, 0, 2]]), 10, 'main'); s.decal(right(-31, 0, 56), rrect(-14, 4, 28, 9, 1), INK); s.decal(right(-31, 0, 56), ribbon([[-10, 7], [-4, 7], [-1, 10.6], [2, 6], [5, 8], [10, 8]], 1.2), '#fff');
   } },
   piano: { label: '钢琴', hover: tap('key', 0, 1.6, 420), draw(s) {
     const t = slab(s, 96, 62, 20); sit(s, t, [[0, -6, [78, 24]], () => [box(s, [0, -8, 9], [78, 22, 58], 'main', { l: (f) => { s.decal(f, rrect(5, 5, 68, 14, 1), s.M.main.R); } }), brick(s, [0, -8, 67], [82, 25, 3], 1, 'black')]], [[0, 16, [78, 8]], () => [[-34, 34].map((x) => brick(s, [x, 15, 9], [6, 6, 22], 1, 'black')), brick(s, [0, 12, 31], [78, 20, 5], 1, 'black')], undefined, LOW]);
@@ -221,7 +222,7 @@ export const MORE = {
     rod(s, [28, -18, 22], 6, 5, 'white'); strut(s, [[28, -18, 29], [27, 6, 29], [9, 12, 28]], INK, 2.4); ball(s, [28, -18, 26], 3, 'black'); brick(s, [7, 12.4, 26], [7, 4, 2.4], .6, 'white'); rod(s, [28, 19, 22], 4, 3, 'white'); s.decal(top(14, 23, 22), bar(-4, -1, 8, 2, 1), '#fff');
   } },
   'office-desk': { label: '办公桌', hover: blink('screen'), draw(s) {
-    const t = slab(s, 104, 58, 20); sit(s, t, [[0, 0, [88, 40]], () => [brick(s, [-40, -16, 9], [4, 4, 32], .6, 'black'), brick(s, [40, -16, 9], [4, 4, 32], .6, 'black'), brick(s, [-40, 16, 9], [4, 4, 32], .6, 'black'), box(s, [25, 0, 9], [26, 34, 32], 'white', { l: (f) => { s.decal(f, [10.6, 21.2].map((v) => bar(0, v - .3, 26, .7, 0)), s.M.C); s.decal(f, [4.6, 15.2, 25.8].map((v) => bar(9, v, 8, 1.8, .6)), s.M.C); } }), brick(s, [40, 16, 9], [4, 4, 32], .6, 'black'), brick(s, [0, 0, 41], [90, 42, 4], 1, 'main')]]);
+    const t = slab(s, 104, 58, 20); sit(s, t, [[0, 0, [88, 40]], () => [brick(s, [-40, -16, 9], [4, 4, 32], .6, 'black'), brick(s, [-40, 16, 9], [4, 4, 32], .6, 'black'), box(s, [25, 0, 9], [26, 34, 32], 'white', { l: (f) => { s.decal(f, [10.6, 21.2].map((v) => bar(0, v - .3, 26, .7, 0)), s.M.C); s.decal(f, [4.6, 15.2, 25.8].map((v) => bar(9, v, 8, 1.8, .6)), s.M.C); } }), brick(s, [40, -16, 9], [4, 4, 32], .6, 'black'), brick(s, [40, 16, 9], [4, 4, 32], .6, 'black'), brick(s, [0, 0, 41], [90, 42, 4], 1, 'main')]]);
     brick(s, [-8, -8, 45], [18, 10, 2], 1, 'black'); brick(s, [-8, -9, 47], [5, 3, 8], .6, 'black'); front(s, [-29, -6, 52], rrect(0, 0, 42, 27, 1.6), 3, 'black'); s.part('screen', () => s.decal(left(-29, -6, 52), rrect(2.4, 2.4, 37.2, 22.2, .8), s.M.C)); s.decal(left(-29, -6, 52), [bar(7, 17, 16, 2.4, .6), bar(7, 12, 23, 2, .6), bar(7, 8, 12, 2, .6)], '#fff'); brick(s, [-8, 11, 45], [28, 9, 1.6], .6, 'white'); rod(s, [30, -2, 45], 4, 8, 'white'); s.decal(top(30, -2, 53), circle(0, 0, 2.8), INK);
   } },
   stadium: { label: '体育场', hover: blink('light'), draw(s) {
@@ -236,4 +237,3 @@ export const MORE = {
 };
 function plusOf(r) { return poly([[-1.5, -r], [1.5, -r], [1.5, -1.5], [r, -1.5], [r, 1.5], [1.5, 1.5], [1.5, r], [-1.5, r], [-1.5, 1.5], [-r, 1.5], [-r, -1.5], [-1.5, -1.5]]); }
 // A clip that covers several shapes at once.
-function clipAll(s, list) { return `url(#${s.def('clipPath', '', [...new Set(list)].map((d) => `<path d="${d}"/>`).join(''))})`; }

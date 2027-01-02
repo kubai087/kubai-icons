@@ -2,7 +2,7 @@
 // Draws the icons of the shared shapes in the line-art material: it takes the drawing calls of the isometric kit
 // and turns every colour into a grey, except one role per icon, which carries the accent.
 import { Scene, DEFAULTS } from './kit.mjs';
-import { project, shift, bez, tan, arc, circle, rrect, plane, flip, f, pt, add, at } from '../../geometry.mjs';
+import { project, shift, bez, tan, arc, circle, rrect, plane, flip, clockwise, f, pt, add, at } from '../../geometry.mjs';
 
 // Icons ask for a colour by role and tone. Each is a marker here, which becomes a grey or the accent when it is drawn.
 const SMALL = .6, INNER = .42, ROLES = ['main', 'lite', 'white', 'black', 'acrylic', 'mark', 'beam'], mark = (role, tone) => `#E${ROLES.indexOf(role)}C0D${tone}`;
@@ -20,8 +20,9 @@ const within = (r, [x, y]) => r.reduce((is, [ax, ay], i) => { const [bx, by] = r
 /** The rings of a mark as groups of a shape and its holes, if some of the shapes overlap. */
 function merged(rings) {
   if (rings.length < 2) return null;
-  const inside = rings.map((r, i) => rings.findIndex((o, j) => j !== i && r.every((p) => within(o, p)))), outer = rings.map((_, i) => i).filter((i) => inside[i] < 0);
-  if (!outer.some((i) => outer.some((j) => j !== i && rings[i].some((p) => within(rings[j], p))))) return null;
+  const box = rings.map((r) => r.reduce(([a, b, c, d], [x, y]) => [Math.min(a, x), Math.min(b, y), Math.max(c, x), Math.max(d, y)], [1e9, 1e9, -1e9, -1e9])), holds = (j, p) => p[0] >= box[j][0] && p[0] <= box[j][2] && p[1] >= box[j][1] && p[1] <= box[j][3] && within(rings[j], p);
+  const inside = rings.map((r, i) => rings.findIndex((_, j) => j !== i && r.every((p) => holds(j, p)))), outer = rings.map((_, i) => i).filter((i) => inside[i] < 0);
+  if (!outer.some((i) => outer.some((j) => j !== i && rings[i].some((p) => holds(j, p))))) return null;
   return outer.map((i) => [i, ...rings.map((_, j) => j).filter((j) => inside[j] === i)]);
 }
 
@@ -184,10 +185,10 @@ export class Line extends Scene {
   }
   /** A part that slides out of what holds it by up to `far`. draw(more) draws it with `more` length on its hidden end, which a clip keeps out of sight. */
   slide(name, [x, y], far, draw) {
-    const seen = this.dry(() => draw(0)), box = [...this.box], shapes = [...new Set(seen)].map((d) => this.def('path', `d="${d}"`, ''));
-    const cut = (r) => this.def('clipPath', '', Array.from({ length: Math.ceil(far + r) + 1 }, (_, i) => [1, -1].map((m) => [x * i - y * r * m, y * i + x * r * m])).flat().flatMap(([a, b]) => shapes.map((id) => `<use href="#${id}" transform="translate(${f(a)} ${f(b)})"/>`)).join(''));
-    // The part at rest lies under it, for the line where the part goes in.
-    draw(0); const art = this.group(() => this.part(name, () => draw(far))); super.raw(`<g clip-path="url(#${cut(this.outer / 2)})" data-c="${cut(this.rim + .1)}">${art}</g>`);
+    const seen = this.dry(() => draw(0)), box = [...this.box], shapes = [...new Set(seen)].map((d) => this.def('path', `d="${clockwise(d)}"`, ''));
+    const cut = (r, off = 0) => this.def('clipPath', '', Array.from({ length: Math.ceil(far + r) + 1 }, (_, i) => [1, -1].map((m) => [x * (i + off) - y * r * m, y * (i + off) + x * r * m])).flat().flatMap(([a, b]) => shapes.map((id) => `<use href="#${id}" transform="translate(${f(a)} ${f(b)})"/>`)).join(''));
+    // The part at rest lies under it, for the line where the part goes in. The part that moves starts clear of that line, or it would cover half its width.
+    draw(0); const art = this.group(() => this.part(name, () => draw(far))); super.raw(`<g clip-path="url(#${cut(this.outer / 2, this.outer * 1.6)})" data-c="${cut(this.rim + .1)}">${art}</g>`);
     this.box = box; return seen;
   }
   // ---- stands: a thin plate, which shows only under what needs one. A tall one is a housing and always shows.
@@ -200,11 +201,11 @@ export class Line extends Scene {
   plinth(x, y, r, { h = 5 } = {}) { return this.base(plane('top', [x, y, h + 4]), circle(0, 0, r), 3, h); }
 }
 
-// The room a drawing takes, by the shapes in its outline. What slides is counted where it rests.
+// The room a drawing takes, by the shapes in its outline. What slides is counted where it rests, and what is cut to one side of a line in full.
 const TURN = (t) => { const v = (t.match(/-?\d*\.?\d+/g) ?? []).map(Number); if (t.startsWith('matrix')) return v; if (t.startsWith('rotate')) { const [a, x = 0, y = 0] = v, c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return [c, s, -s, c, x - c * x + s * y, y - s * x - c * y]; } const [, x, y, sx, sy] = t.match(/translate\(([-\d.]+) ([-\d.]+)\)(?: scale\(([\d.]+)(?: ([\d.]+))?\))?/); return [+(sx ?? 1), 0, 0, +(sy ?? sx ?? 1), +x, +y]; };
 function boxOf(root) {
   const b = [1e9, 1e9, -1e9, -1e9], go = (node, ways) => {
-    if (node.cut) return; const on = node.turn ? [...ways, TURN(node.turn)] : ways;
+    if (node.cut && !node.all) return; const on = node.turn ? [...ways, TURN(node.turn)] : ways;
     for (const [key, ds] of Object.entries(node.sets)) { const [width, at] = key.split('|'), own = +width || 0, ms = at ? [...on, TURN(at)] : on, r = own / 2 * (ms.length ? Math.hypot(...ms.at(-1).slice(0, 2)) : 1); for (const d of ds) for (const ring of curves(d)) for (let p of ring) { for (const [a, c, e, g, x, y] of [...ms].reverse()) p = [a * p[0] + e * p[1] + x, c * p[0] + g * p[1] + y]; b[0] = Math.min(b[0], p[0] - r); b[1] = Math.min(b[1], p[1] - r); b[2] = Math.max(b[2], p[0] + r); b[3] = Math.max(b[3], p[1] + r); } }
     node.kids.forEach((n) => go(n, on));
   }; go(root, []); return b;

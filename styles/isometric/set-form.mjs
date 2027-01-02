@@ -2,7 +2,7 @@
 // Icons of square build: data, interfaces, abstract blocks and boxy things. Each entry has a label, a hover motion and draw(s).
 // The origin is the middle of the stand, whose top lies at z = 9. Farther bodies are drawn first.
 import { shift, poly, rrect, circle } from './geometry.mjs';
-import { top, left, INK, LOW, HIGH, OUT, UP, slab, sit, brick, front, aside, board, ribbon, hoop, strut, scribe, wires, desk, star, arrow, inside, through } from './parts.mjs';
+import { top, left, INK, LOW, HIGH, OUT, UP, slab, sit, brick, front, aside, board, ribbon, hoop, strut, scribe, wires, desk, star, arrow, inside, rooted } from './parts.mjs';
 import { box, bar, row } from './set-more.mjs';
 import { by, up, out, along, lift, float, hop, blink, stamp, tap, again } from './hover.mjs';
 
@@ -40,7 +40,7 @@ export const FORM = {
   } },
   treemap: { label: '矩形树图', hover: lift('big', 'mid'), draw(s) {
     const t = slab(s, 94, 82, 18), tile = ([x, y, w, d], h, m, name, mark) => [[x + w / 2, y + d / 2, [w, d]], () => box(s, [x + w / 2, y + d / 2, 9], [w, d, h], m, { k: 3, t: (f) => mark && s.decal(f, [bar(6, 6, mark, 3, 1.5), bar(6, 12, mark * .6, 3, 1.5)], m === 'white' ? s.M.C : '#fff') }), name, LOW];
-    flock(s, t, [78, 66], [tile([-39, -33, 42, 38], 13, 'main', 'big', 20), tile([6, -33, 33, 22], 8, 'white', undefined, 14), tile([6, -8, 15, 41], 8, 'black'), tile([-39, 8, 24, 25], 8, 'lite'), tile([-12, 8, 15, 25], 8, 'white'), tile([24, -8, 15, 24], 11, 'main', 'mid'), tile([24, 19, 15, 14], 8, 'lite')]);
+    flock(s, t, [78, 66], [tile([-39, -33, 42, 38], 13, 'main', 'big', 20), tile([6, -33, 33, 22], 8, 'white', undefined, 14), tile([-39, 8, 24, 25], 8, 'lite'), tile([-12, 8, 15, 25], 8, 'white'), tile([6, -8, 15, 41], 8, 'black'), tile([24, -8, 15, 24], 11, 'main', 'mid'), tile([24, 19, 15, 14], 8, 'lite')]);
   } },
   'load-balancer': { label: '负载均衡', hover: again(blink('l0', 'l1', 'l2'), 400), draw(s) {
     const t = slab(s, 102, 88, 20); wires(s, s.M.C, 3, [[-26, 0], [2, 0]], [[2, 0], [2, -27], [30, -27]], [[2, 0], [30, 0]], [[2, 0], [2, 27], [30, 27]]);
@@ -110,7 +110,7 @@ export const FORM = {
   } },
   keycap: { label: '快捷键', hover: tap('cap', 0, 3, 420), draw(s) {
     const t = slab(s, 86, 86, 21); sit(s, t, [[0, 0, [66, 66]], () => brick(s, [0, 0, 9], [66, 66, 11], 9, 'black')]); const f = top(0, 0, 20), c = rrect(-27, -27, 54, 54, 8); s.recess(f, c, 3, 'black', INK, { shade: 'plain' });
-    through(s, f, c, 34, () => s.part('cap', () => { brick(s, [0, 0, 12], [50, 50, 24], 8, 'main'); s.recess(top(0, 0, 36), rrect(-20, -20, 40, 40, 6), 1.2, 'main', s.M.main.L, { shade: 'main' }); const q = desk(0, 0, 34.8), a = 4.4, d = 5; scribe(s, q, `M${-a} ${-a}H${a}V${a}H${-a}Z${[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => `M${x * a} ${y * a}V${y * (a + d)}A${d} ${d} 0 1 ${x * y > 0 ? 0 : 1} ${x * (a + d)} ${y * a}H${x * a}`).join('')}`, '#fff', 2.8); }));
+    rooted(s, [0, 0, 20], [54, 54], 8, () => s.part('cap', () => { brick(s, [0, 0, 12], [50, 50, 24], 8, 'main'); s.recess(top(0, 0, 36), rrect(-20, -20, 40, 40, 6), 1.2, 'main', s.M.main.L, { shade: 'main' }); const q = desk(0, 0, 34.8), a = 4.4, d = 5; scribe(s, q, `M${-a} ${-a}H${a}V${a}H${-a}Z${[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => `M${x * a} ${y * a}V${y * (a + d)}A${d} ${d} 0 1 ${x * y > 0 ? 0 : 1} ${x * (a + d)} ${y * a}H${x * a}`).join('')}`, '#fff', 2.8); }));
   } },
   segmented: { label: '分段控件', hover: { hold: [0], draw: ([h]) => ({ thumb: along(5 * h) }) }, draw(s) {
     const t = slab(s, 110, 54, 22); sit(s, t, [[0, 0, [94, 36]], () => brick(s, [0, 0, 9], [94, 36, 11], 12, 'main')]); const f = top(0, 0, 20); s.recess(f, rrect(-42, -13, 84, 26, 8), 2.4, 'main', s.M.white.L, { shade: 'white' }); s.decal(top(0, 0, 17.6), [bar(-4, -1.6, 14, 3.2, 1.6), bar(21, -1.6, 14, 3.2, 1.6)], s.M.C); s.part('thumb', () => { brick(s, [-25, 0, 17.6], [29, 21, 8], 6, 'black', { hatch: [] }); s.decal(top(-25, 0, 25.6), bar(-7, -1.6, 14, 3.2, 1.6), '#fff'); });
@@ -136,8 +136,8 @@ export const FORM = {
     sit(s, t, [[11, -11, [40, 5]], () => card(-11, -8, [INK, s.M.main.R, s.M.C])], [[-9, 10, [40, 5]], () => card(-31, 13, [s.M.C, s.M.lite.L, INK]), 'near']);
   } },
   transform: { label: '变换', hover: { hold: [0], draw: ([h]) => ({ grip: along(5 * h) }) }, draw(s) {
-    const t = slab(s, 94, 94, 20), a = 32; sit(s, t, [[0, 0, [48, 48]], () => box(s, [0, 0, 9], [46, 46, 14], 'main', { k: 5 })]); for (const [p, q] of [[[-a, -a], [a, -a]], [[-a, -a], [-a, a]], [[a, -a], [a, a]], [[-a, a], [a, a]]]) brick(s, [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, 9], [Math.max(3, q[0] - p[0]), Math.max(3, q[1] - p[1]), 3], 1, 'lite', { hatch: [] });
-    for (const [x, y] of [[-a, -a], [0, -a], [-a, 0], [a, -a], [-a, a]]) brick(s, [x, y, 9], [10, 10, 9], 2.4, 'black'); s.part('grip', () => brick(s, [a, 0, 9], [10, 10, 9], 2.4, 'white')); for (const [x, y] of [[0, a], [a, a]]) brick(s, [x, y, 9], [10, 10, 9], 2.4, 'black');
+    const t = slab(s, 94, 94, 20), a = 32, rail = (...ends) => { for (const [p, q] of ends) brick(s, [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, 9], [Math.max(3, q[0] - p[0]), Math.max(3, q[1] - p[1]), 3], 1, 'lite', { hatch: [] }); }, grip = (...at) => { for (const [x, y] of at) brick(s, [x, y, 9], [10, 10, 9], 2.4, 'black'); };
+    sit(s, t, [[0, 0, [48, 48]], () => { rail([[-a, -a], [a, -a]], [[-a, -a], [-a, a]]); grip([-a, -a], [0, -a], [-a, 0], [a, -a], [-a, a]); return box(s, [0, 0, 9], [46, 46, 14], 'main', { k: 5 }); }]); rail([[a, -a], [a, a]], [[-a, a], [a, a]]); grip([a, -a], [-a, a]); s.part('grip', () => brick(s, [a, 0, 9], [10, 10, 9], 2.4, 'white')); grip([0, a], [a, a]);
   } },
   hash: { label: '话题', hover: lift('sign'), draw(s) {
     const t = slab(s, 84, 46, 20), w = 9, A = 17, B = 39, E = 60, q = 2.4, P = (u, v, r) => [u, v, r]; sit(s, t, [[0, 0, [56, 22]], () => brick(s, [0, 1, 9], [58, 24, 5], 5, 'black')]); s.part('sign', () => front(s, [-30, 8, 14], poly([P(A, 0, q), P(A + w, 0, q), P(A + w, A, .6), P(B - w + 4, A, .6), P(B - w + 4, 0, q), P(B + 4, 0, q), P(B + 4, A, .6), P(E, A, q), P(E, A + w, q), P(B + 4, A + w, .6), P(B + 4, B - w + 4, .6), P(E, B - w + 4, q), P(E, B + 4, q), P(B + 4, B + 4, .6), P(B + 4, E, q), P(B - w + 4, E, q), P(B - w + 4, B + 4, .6), P(A + w, B + 4, .6), P(A + w, E, q), P(A, E, q), P(A, B + 4, .6), P(0, B + 4, q), P(0, B - w + 4, q), P(A, B - w + 4, .6), P(A, A + w, .6), P(0, A + w, q), P(0, A, q), P(A, A, .6)]), 14, 'main', { open: true, holes: [rrect(A + w, A + w, B - w + 4 - A - w, B - w + 4 - A - w, .6)] }));
@@ -155,8 +155,8 @@ export const FORM = {
     s.decal(f, rrect(4, 4, 62, 54, 3), s.M.main.R); M.forEach((m, k) => { if (k !== 4) cell(k % 3, Math.floor(k / 3), m); }); s.slide('box', OUT, 5, (more) => cell(1, 1, 'black', more));
   } },
   backup: { label: '备份', hover: lift('copy'), draw(s) {
-    const t = slab(s, 86, 70, 20), disk = (z, m, o) => box(s, [0, 0, z], [68, 50, 14], m, { k: 7, l: (f) => { s.decal(f, bar(9, 5.4, 22, 3.2, 1.6), m === 'white' ? s.M.C : '#fff'); s.decal(f, [circle(50, 7, 1.7), circle(56, 7, 1.7)], m === 'white' ? INK : '#fff'); }, ...o }); sit(s, t, [[0, 0, [68, 50]], () => [disk(9, 'black'), disk(25, 'lite')], undefined, HIGH]);
-    for (const z of [23, 39]) brick(s, [0, 0, z], [56, 38, 2], 3, 'black'); s.part('copy', () => { disk(41, 'main'); const q = desk(0, 0, 55); s.decal(q, hoop(9, 3.2, 20, 300), '#fff'); s.decal(q, poly([[3, -1, .6], [15, -1, .6], [9, 6.4, .6]]), '#fff'); });
+    const t = slab(s, 86, 70, 20), disk = (z, m, o) => box(s, [0, 0, z], [68, 50, 14], m, { k: 7, l: (f) => { s.decal(f, bar(9, 5.4, 22, 3.2, 1.6), m === 'white' ? s.M.C : '#fff'); s.decal(f, [circle(50, 7, 1.7), circle(56, 7, 1.7)], m === 'white' ? INK : '#fff'); }, ...o }), plate = (z) => brick(s, [0, 0, z], [56, 38, 2], 3, 'black'); sit(s, t, [[0, 0, [68, 50]], () => [disk(9, 'black'), plate(23), disk(25, 'lite'), plate(39)], undefined, HIGH]);
+    s.part('copy', () => { disk(41, 'main'); const q = desk(0, 0, 55); s.decal(q, hoop(9, 3.2, 20, 300), '#fff'); s.decal(q, poly([[3, 3.6, .6], [15, 3.6, .6], [9, -4, .6]]), '#fff'); });
   } },
   'virtual-machine': { label: '虚拟机', hover: { hold: [0], draw: ([h]) => ({ guest: out(4 * h) }) }, draw(s) {
     const t = slab(s, 102, 46); board(s, t, [-43, 2, 86, 62, 10], 8, 'main', { draw: (f) => { const c = rrect(5, 5, 76, 52, 5), d = rrect(21, 13, 42, 34, 4); s.recess(f, c, 3, 'main', s.M.white.L, { shade: 'white' }); s.slide('guest', OUT, 5, (more) => { const g = shift(f, 9), all = s.form(g, d, 12 + more, 'black'); s.recess(g, rrect(25, 17, 34, 26, 2.4), 1.2, 'black', s.M.C, { shade: 'plain' }); s.decal(shift(g, -1.2), [bar(31, 34, 15, 2.8, 1.4), bar(31, 27, 9, 2.8, 1.4)], '#fff'); return all; }); } });
@@ -237,7 +237,7 @@ export const FORM = {
     [0, 1, 2, 3, 4].forEach((i) => { const go = () => { const m = i === 1 ? 'black' : 'white', h = i === 1 ? 7 : 4; brick(s, [x(i), 0, 19], [15.4, 17, h], 3.6, m, { hatch: [] }); s.decal(top(x(i), 0, 19 + h), mark[i], m === 'black' ? '#fff' : s.M.C); }; i === 1 ? s.part('pick', go) : go(); });
   } },
   boolean: { label: '布尔运算', hover: lift('core'), draw(s) {
-    const t = slab(s, 88, 88, 20); sit(s, t, [[0, 0, [66, 66]], () => [brick(s, [-12, -12, 9], [42, 42, 20], 3, 'main'), brick(s, [12, 12, 9], [42, 42, 20], 3, 'white')]]); s.decal(top(-9, -9, 29), rrect(0, 0, 18, 18, 1), s.M.lite.R); s.part('core', () => brick(s, [0, 0, 29], [18, 18, 7], 2, 'black'));
+    const t = slab(s, 98, 80, 20), body = (c, m) => s.form(top(0, 0, 27), poly(c), 18, m, { hatch: m === 'main' ? 'right' : [] }); sit(s, t, [[0, 0, [66, 44]], () => [...body([[-35, -10, 3], [-35, 26, 3], [5, 26, 3], [5, 10, .4], [-5, 10, .4], [-5, -10, 3]], 'main'), ...body([[-5, -26, 3], [35, -26, 3], [35, 10, 3], [5, 10, .4], [5, -10, .4], [-5, -10, .4]], 'white')]]); s.decal(top(0, 0, 27), rrect(-5, -10, 10, 20, 0), INK); s.part('core', () => brick(s, [0, 0, 27], [10, 20, 10], 1, 'black'));
   } },
   flip: { label: '镜像', hover: { hold: [0], draw: ([h]) => ({ a: along(-3.4 * h), 'a-pool': along(-3.4 * h), b: along(3.4 * h), 'b-pool': along(3.4 * h) }) }, draw(s) {
     const t = slab(s, 106, 74, 20), ell = (k, m) => () => s.form(top(k * 9, 0, 21), poly([[0, -23, 2], [k * 15, -23, 2], [k * 15, 8, .6], [k * 32, 8, 2], [k * 32, 23, 2], [0, 23, 2]]), 12, m, { hatch: m === 'main' ? 'right' : [] }); sit(s, t, [[-25, 0, [32, 46]], ell(-1, 'main'), 'a'], [[0, 0, [4, 58]], () => [-25, -12.5, 0, 12.5, 25].map((y) => brick(s, [0, y, 9], [4, 8, 5], 1.4, 'black')), undefined, LOW, 'plain'], [[25, 0, [32, 46]], ell(1, 'white'), 'b']);

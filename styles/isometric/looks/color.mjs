@@ -25,24 +25,28 @@ export function drift(h, by) {
   let d = (h * 180 / Math.PI + 360) % 360; if (d < 20) d += 360; const i = Math.max(1, DRIFT.findIndex((e) => e[0] >= d)), [a, b] = [DRIFT[i - 1], DRIFT[i]], t = (d - a[0]) / (b[0] - a[0]), k = by > 0 ? 1 : 2;
   return h + (a[k] + (b[k] - a[k]) * t) * Math.abs(by) * Math.PI / 180;
 }
-const INK = '#303134';
+const INK = '#484A51';
 /** The sticker look in a colour: its outline, and the five stops of its gradient from the far corner to white. */
 export function sweep(hex = INK) {
   const [L, c, h] = held(hex, .5, .72);
-  if (c < .04) { const [l, k, a] = toLch(hex === INK ? INK : toHex(held(hex, .2, .48))); return { ink: toHex([l, k, a]), stops: [.05, .2, .48, .8, 1].map((t) => toHex([l + (1 - l) * t, k * (1 - t), a])) }; }
+  if (c < .04) { const [l, k, a] = toLch(hex === INK ? INK : toHex(held(hex, .41, .5))); return { ink: toHex([l, k, a]), stops: [.06, .24, .52, .83, 1].map((t) => toHex([l + (1 - l) * t, k * (1 - t), a])) }; }
   const up = (k, share, by) => toHex([L + (1 - L) * k, c * share, drift(h, by)]);
   return { ink: toHex([L * .82, c, drift(h, -1)]), stops: [toHex([L * .96, c, drift(h, -.4)]), toHex([L, c, h]), up(.42, .74, .5), up(.78, .32, 1), '#FFFFFF'] };
 }
 /** The pale tones of an accent, in the form the line material takes. */
 export const accent = (hex) => { const [, c, h] = toLch(hex), at = (L, k) => toHex([L, Math.min(c, k), h]); return { tones: [at(.99, .012), at(.97, .032), at(.97, .032), at(.94, .06)], mark: at(.81, .1), block: at(.89, .085), lit: at(.86, .14) }; };
+/** How red a colour is, from 0 to 1. */
+export const redness = (hex) => { const [, c, h] = toLch(hex), d = ((h * 180 / Math.PI + 540 - 27) % 360) - 180; return Math.max(0, 1 - Math.abs(d) / 24) * Math.min(1, c / .15); };
 /** A function that moves the shades of one blue over to another main colour and leaves every other colour. */
 export function mover(from, span) {
   const F = toLch(from), deg = (h) => ((h * 180 / Math.PI) + 360) % 360, maps = new Map();
   return (art, color) => {
     if (!maps.has(color)) maps.set(color, new Map()); const map = maps.get(color), T = held(color, .42, .74);
+    // A red turns pink where it gets pale or leans to blue, so its light shades stay nearer to it, and all keep its hue.
+    const red = redness(color), deep = 1 + 1.3 * red;
     return art.replace(/#[\dA-F]{6}(?=")/gi, (hex) => {
       const key = hex.toUpperCase();
-      if (!map.has(key)) { const [L, c, h] = toLch(key), own = c > .012 && deg(h) > span[0] && deg(h) < span[1]; map.set(key, own ? toHex([L < F[0] ? L * (T[0] / F[0]) : T[0] + (L - F[0]) / (1 - F[0]) * (1 - T[0]), c * T[1] / F[1], h + T[2] - F[2]]) : key); }
+      if (!map.has(key)) { const [L, c, h] = toLch(key), own = c > .012 && deg(h) > span[0] && deg(h) < span[1]; map.set(key, own ? toHex([L < F[0] ? L * (T[0] / F[0]) : T[0] + ((L - F[0]) / (1 - F[0])) ** deep * (1 - T[0]), c * T[1] / F[1] * (L > F[0] ? 1 + .5 * (deep - 1) : 1), T[2] + (h - F[2]) * (1 - red)]) : key); }
       return map.get(key);
     });
   };

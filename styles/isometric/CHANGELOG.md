@@ -9,6 +9,26 @@
 - **造型怪异的图标透视和结构容易出错。** 自由曲面、带斜杠的状态和扭曲的形状换成方正的设备、界面和用方块表达的抽象概念，总数不变。见第 1 节。
 - **里面的部件盖住外壳的边，一体的零件被拆开。** 增加连接、嵌套和包含的规则，逐个改正。见第 2 节。
 - **动作不符合实物，例如盘片平移。** 动作先核对实物会不会这样动；转动的圆心与轴重合。见第 8 节。
+- **动效离不开脚本，不方便放进其他技术栈。** 增加 `embed`，输出自带 CSS 动效的 SVG。见第 8 节。
+- **同一尺寸下线稿、点缀、柔光和贴纸看着偏大。** 这几种风格在画布里留更宽的边。见第 12 节。
+- **描边粗细不能调。** 增加 `inner`（内部的线）、`edge`（点缀和柔光的边缘高光）和 `outer`（线稿和贴纸的外轮廓），导出时用 `--inner`、`--edge`、`--outer`。见第 12 节。
+- **部件转动时闪动。** 每一帧沿用静止时的渐变范围和线条取舍。见第 12 节。
+- **抽拉部件的接缝线发虚。** 裁切边盖住了线的一半，改为整根露出。见第 12 节。
+- **贴纸的凹形物体露出一块深色。** 正面和侧壁的路径绕向相反，重叠处在裁切时互相抵消；改为统一绕向。见第 12 节。
+- **云朵上的图案偏上。** 改为对准云朵的重心，并把标记的厚度算进去。见第 2 节。
+- **部分图标结构不对：部件悬空、断口外露、缺少必要的结构。** 逐个对照实物改正，贴纸里看不清的细节重新取舍。见第 2 节。
+- **随附图标能不能用在产品里没有写明。** 图标单独适用 `LICENSE-ISOMETRIC`：可用于任何产品，不能作为图标集或图标库发布；绘制代码和方法仍适用 `LICENSE`。
+- **点缀的高光在小图上太粗。** 高光原来和细线一起随尺寸加粗；现在小图按大图的比例画。见第 12 节。
+- **贴纸的爱心等立牌底部露出一小块。** 贴纸不画底座，支脚已经省去，立牌与支脚之间的插销也一并省去。
+- **部件的前后顺序不对，例如闹钟的铃跑到表壳后面、沙发扶手插进靠背。** 500 个图标逐个复核：立在上面的后画并从表面开始，紧贴的一面改为直角，配件移到平面部分上。增加 `order.mjs`，自检会列出顺序可疑的部件；增加 `rooted`、`behind`、`emerging` 三种画法。见第 2 节「前后顺序」。改动的图标：
+  - 家具和家居：`sofa`、`armchair`、`bed`、`chair`、`office-desk`、`bath`、`fridge`、`basket`、`luggage`、`lightbulb`、`coffee-machine`、`water-purifier`、`stairs`、`filing-cabinet`。
+  - 设备：`alarm-clock`、`stopwatch`、`desktop`、`walkie-talkie`、`charger`、`wireless-charger`、`earbuds`、`printer-3d`、`microscope`、`treadmill`、`fire-extinguisher`、`barcode-scanner`、`ct-scanner`、`action-cam`、`mini-pc`、`inverter`、`parcel-locker`、`memory-stick`、`circuit-board`、`bot`。
+  - 交通和建筑：`bus`、`tram`、`tractor`、`camper-van`、`excavator`、`crane`、`bus-stop`、`bridge`、`factory`、`school`、`store`、`city`。
+  - 工具和其他：`paint-bucket`、`triangle-ruler`、`tape-measure`、`nail`、`hard-hat`、`scroll`、`presentation`、`key`、`tag`、`test-tube`、`dice`、`block-game`、`tower-game`、`graduation-cap`、`map-pin`、`mail-check`、`mail-plus`、`browser`、`treemap`、`transform`、`chart-pie`。
+- **按键和圆牌顶面的符号转了 45°，平放的笔方向不对。** `desk` 改为顺着 x 轴，笔照实际方向画。涉及 `keycap`、`serverless`、`app-grid`、`ai-chip`、`smart-hub`、`nfc`、`backup`、`fingerprint`、`contract`、`notepad`。见第 2 节。
+- **贴纸里的软管和电线被省掉，部件看着悬空。** 灭火器、充电器、充电桩、桥的拉索等改为留下。见第 12 节「贴纸」。
+- **抽出的部件与开口之间有细缝。** 裁切的几段绕向不同，重叠处互相抵消；统一绕向。
+- **放到网页上体积偏大，鼠标移过一片图标时掉帧。** 输出前去掉看不见的渐变节点和重复路径；自带动效的 SVG 里，变量不再向下继承，悬停时少算一遍样式。画面不变。
 
 ## 1.1.0（2027-01-02）
 
