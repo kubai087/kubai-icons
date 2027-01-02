@@ -164,6 +164,7 @@ npm run validate && npm run build && npm test   # library changes
 node scripts/check.mjs                          # skill changes; must print `No script errors.`
 node styles/duotone/check.mjs                   # two-tone style changes; findings.md must list no findings
 node styles/line/check.mjs                      # line style changes; findings.md must list no findings
+node styles/isometric/check.mjs --style all     # isometric style changes; findings.md must list no findings
 ```
 
 For a change to `packages/swift`, `packages/flutter`, `packages/rust` or `packages/nsh`, also run its tests (see [The Swift package](#the-swift-package), [The Flutter package](#the-flutter-package), [The Rust package](#the-rust-package) and [The NSH package](#the-nsh-package)).
@@ -204,6 +205,12 @@ A third zip, `-workbuddy.zip`, is for the listing on [WorkBuddy](https://open.wo
    ```
 
 4. Upload `dist/kubai-icons-v<version>-workbuddy.zip` on WorkBuddy (发布管理 → 技能 → 更新版本) and submit it for review.
+
+The isometric style is a skill of its own with its own version, in `styles/isometric/SKILL.md`. Release it the same way, under its own tag, and leave the "Latest" mark where it is:
+
+```bash
+gh release create kubai-icons-isometric-v<version> --latest=false dist/kubai-icons-isometric-v<version>.zip dist/kubai-icons-isometric-v<version>-platform.zip
+```
 
 ## Licensing
 

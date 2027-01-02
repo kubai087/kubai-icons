@@ -3,10 +3,12 @@
 // Checks isometric icons against the rules of GUIDE.md that can be measured, and draws the sheets
 // for the rest.
 //
-//   node check.mjs [--style soft] [--only name,name] [--with name,name] [--primary #hex] [--no-sheets] [--out dir]
+//   node check.mjs [--style soft] [--only name,name] [--with name,name] [--primary #hex] [--no-sheets]
+//                  [--icons file] [--out dir]
 //
 // --style is draft, accent, soft, facet or sticker, several of them, or all. --with adds icons to
-// compare with; they show on the sheets and are not measured. --no-sheets writes findings.md alone,
+// compare with; they show on the sheets and are not measured. --icons adds the ICONS of another file,
+// and checks those alone unless --only says otherwise. --no-sheets writes findings.md alone,
 // which is quicker for a large set; split one over several runs. Writes to check-out/: findings.md,
 // sheet.png, variants.png (other colours, a dark page for soft, 64 and 48 px), frames.png (the motion,
 // moment by moment) and hover.html. Exit status: 1 with findings, 3 when there is no browser and
@@ -24,7 +26,7 @@ import { MOTIONS } from './motions.mjs';
 import { misplaced, crossed } from './order.mjs';
 import { asked, cell, start } from './preview.mjs';
 
-const here = path.dirname(fileURLToPath(import.meta.url)), { list, names, styles, primary, out } = asked(process.argv.slice(2)), shown = [...new Set([...names, ...list('--with')])];
+const here = path.dirname(fileURLToPath(import.meta.url)), { opt, list, names, styles, primary, out } = await asked(process.argv.slice(2)), shown = [...new Set([...names, ...list('--with')])];
 needChrome();
 fs.mkdirSync(out, { recursive: true });
 const findings = [], many = styles.length > 1, report = (icon, rule, text, style) => findings.push({ icon, rule, text, style });
@@ -38,6 +40,11 @@ if (soft && (L < .5 || L > .76)) report('-', 'primary', `Lightness ${L.toFixed(2
 if (soft && chroma < .12) report('-', 'primary', `Chroma ${chroma.toFixed(2)}; under 0.12 the body looks grey.`);
 
 // ---- what the markup tells
+// What takes the most room in a file that is too large.
+const heavy = (svg) => {
+  const [what, all] = Object.entries({ 'clip paths': 'clipPath', gradients: '(?:linear|radial)Gradient', filters: 'filter' }).map(([what, tag]) => [what, svg.match(new RegExp(`<${tag}\\b[\\s\\S]*?</${tag}>`, 'g')) ?? []]).sort((p, q) => q[1].join('').length - p[1].join('').length)[0], size = all.join('').length;
+  return size > svg.length / 5 ? ` ${(size / 1000).toFixed(0)} KB of it are ${what}, ${all.length} of them.` : '';
+};
 const still = new Set();
 let paned = 0;
 const room = ({ mat, room: r }) => `${mat} at ${r.map(([a, b], k) => `${'xyz'[k]} ${a.toFixed(0)}–${b.toFixed(0)}`).join(', ')}`;
@@ -52,7 +59,7 @@ for (const n of names) {
     if (new Set(ids).size < ids.length) say('markup', 'An id is used twice.');
     for (const [, id] of svg.matchAll(/(?:url\(|href=")#([^)"]+)/g)) if (!ids.includes(id)) say('markup', `Nothing has the id ${id}.`);
     if (style === 'soft' && blurs > LIMIT.blurs) say('cost', `${blurs} blurs; ${LIMIT.blurs} at most, since every frame of the motion draws them again.`);
-    if (svg.length > LIMIT.bytes[style]) say('cost', `${(svg.length / 1000).toFixed(0)} KB; ${LIMIT.bytes[style] / 1000} at most.`);
+    if (svg.length > LIMIT.bytes[style]) say('cost', `${(svg.length / 1000).toFixed(0)} KB; ${LIMIT.bytes[style] / 1000} at most.${heavy(svg)}`);
 
     const motion = LOOKS[style].motion(n), parts = new Set([...svg.matchAll(/data-n="([^"]+)"/g)].map((m) => m[1]));
     if (!motion) { still.add(n); continue; }
@@ -114,12 +121,20 @@ const jobs = {
 for (const m of icons) { const t = Number(m.cell.dataset.t); if (!t) continue; m.set(true); m.step(t < 0 ? 1200 : t); if (t < 0) { m.set(false); m.step(120); } }</script>`, { width: W, height: 48 + names.length * styles.length * 158, scale: 1 }]
 };
 if (!process.argv.includes('--no-sheets')) for (const [file, [html, size]] of Object.entries(jobs)) screenshot(html, path.join(out, file), size);
-if (!process.argv.includes('--no-sheets')) execFileSync(process.execPath, [path.join(here, 'preview.mjs'), '--only', shown.join(','), '--style', styles.join(','), ...(primary ? ['--primary', primary] : []), '--out', out], { stdio: 'ignore' });
+if (!process.argv.includes('--no-sheets')) execFileSync(process.execPath, [path.join(here, 'preview.mjs'), '--only', shown.join(','), '--style', styles.join(','), ...(primary ? ['--primary', primary] : []), ...(opt('--icons') ? ['--icons', opt('--icons')] : []), '--out', out], { stdio: 'ignore' });
 
 const line = (v) => `${v.icon}${v.style && (many || v.style !== 'soft') ? ` (${v.style})` : ''}`;
+// The details that the sticker style leaves out, by their number in looks/sticker/tune.mjs; neighbours of a kind go together.
+const gone = styles.includes('sticker') ? names.flatMap((n) => {
+  const runs = [];
+  for (const d of LOOKS.sticker.details(n).filter((d) => !d.kept)) { const last = runs.at(-1); if (last && last.kind === d.kind && last.of.at(-1).i === d.i - 1) last.of.push(d); else runs.push({ kind: d.kind, of: [d] }); }
+  const mid = (of, k) => Math.round(of.reduce((sum, d) => sum + d.at[k], 0) / of.length);
+  return runs.length ? [`- ${n}: ${runs.map(({ kind, of }) => `${of.length > 1 ? `${of[0].i}–${of.at(-1).i}` : of[0].i} (${kind} at ${mid(of, 0)}, ${mid(of, 1)})`).join('; ')}`] : [];
+}) : [];
 const table = soft ? names.map((n) => { const m = measured[`${n} soft`], p = (v) => `${(v * 100).toFixed(0)}%`; return `| ${n} | ${p(m.main)} | ${p(m.white)} | ${p(m.black)} | ${(m.grey * 100).toFixed(1)}% | ${m.out.join(', ')} |`; }) : [];
-fs.writeFileSync(path.join(out, 'findings.md'), `# Findings\n\n${findings.length ? findings.map((v) => `- **${line(v)}** \`${v.rule}\` ${v.text}`).join('\n') : 'None.'}\n${table.length ? `\n## Measured, in the soft style\n\n| Icon | Primary | White | Black | Grey | Reach with motion |\n| --- | --- | --- | --- | --- | --- |\n${table.join('\n')}\n` : ''}${still.size ? `\nWithout a hover motion: ${[...still].join(', ')}.\n` : ''}`);
+fs.writeFileSync(path.join(out, 'findings.md'), `# Findings\n\n${findings.length ? findings.map((v) => `- **${line(v)}** \`${v.rule}\` ${v.text}`).join('\n') : 'None.'}\n${table.length ? `\n## Measured, in the soft style\n\n| Icon | Primary | White | Black | Grey | Reach with motion |\n| --- | --- | --- | --- | --- | --- |\n${table.join('\n')}\n` : ''}${gone.length ? `\n## Left out in the sticker style\n\nLook whether an icon needs one of these to be recognised; \`on\` in looks/sticker/tune.mjs keeps it. The place is on the 128 canvas.\n\n${gone.join('\n')}\n` : ''}${still.size ? `\nWithout a hover motion: ${[...still].join(', ')}.\n` : ''}`);
 for (const v of findings) console.log(`${line(v)}: ${v.rule}: ${v.text}`);
+if (gone.length) console.log(`The sticker style leaves out details of ${gone.length} icon(s); findings.md lists them.`);
 if (still.size) console.log(`Without a hover motion: ${[...still].join(', ')}.`);
 console.log(`${names.length} icon(s) in ${styles.join(', ')}, ${findings.length} finding(s) → ${path.relative(process.cwd(), out) || '.'}`);
 process.exitCode = findings.length ? 1 : 0;

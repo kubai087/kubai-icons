@@ -27,7 +27,7 @@ Use, change and redistribute these freely, in commercial work or not. Keep the c
 
 ## The skill: Kubai Icons License
 
-[`LICENSE`](LICENSE) (source-available) covers the skill: `SKILL.md`, `PROMPT.md`, `src/`, `index.html`, `scripts/`, `history/`, the two-tone style in `styles/duotone/`, the line style in `styles/line/` and the isometric style in `styles/isometric/` (the first two are also released on their own as the `kubai-duotone` and `kubai-line` skills, under the same licence), and the README media in `assets/`. You may install and run the skill for any work, and the icons you draw with it are yours. You may not publish or sell them as a general-purpose icon set, pack or library; an icon set for your own product, brand or design system is fine. See the licence for the rest.
+[`LICENSE`](LICENSE) (source-available) covers the skill: `SKILL.md`, `PROMPT.md`, `src/`, `index.html`, `scripts/`, `history/`, the two-tone style in `styles/duotone/`, the line style in `styles/line/` and the isometric style in `styles/isometric/` (each is also released on its own, as the `kubai-duotone`, `kubai-line` and `kubai-icons-isometric` skills, under the same licence), and the README media in `assets/`. You may install and run the skill for any work, and the icons you draw with it are yours. You may not publish or sell them as a general-purpose icon set, pack or library; an icon set for your own product, brand or design system is fine. See the licence for the rest.
 
 ## Third-party notices
 
