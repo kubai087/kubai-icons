@@ -48,6 +48,7 @@ export default function Page() {
       <ul>
         <li><code>--style</code>：一种风格，或用逗号分隔的多种风格，也可以写 <code>all</code>。多种风格会各放一个文件夹。</li>
         <li><code>--only</code>：图标名。不填时导出全部图标。</li>
+        <li><code>--saturation</code>：颜色的纯度，范围 0–1.5，默认 1。</li>
         <li><code>--inner</code>、<code>--edge</code> 和 <code>--outer</code>：内部线条、边缘高光和外轮廓的粗细，范围 0.25–2。边缘高光仅点缀和柔光有，外轮廓仅线稿和贴纸有。</li>
         <li><code>--dark</code>：用于深色页面，仅对柔光有效。</li>
         <li><code>--no-shadow</code>：去掉地面投影，仅对点缀有效。</li>

@@ -1581,8 +1581,12 @@
  "The Accent style has a shadow on the ground. The Shadow switch in the advanced settings turns it off, also in what you copy and download.": "Der Stil „Akzent“ hat einen Schatten auf dem Boden. Der Schalter „Schatten“ unter „Erweiterte Einstellungen“ entfernt ihn, auch aus allem, was du kopierst und herunterlädst.",
  "Adjustable": "Einstellbar",
  "Every style takes any color. To use one, pick it above the icons, put its name in an image address, or name it when you ask the skill for an icon.": "Jeder Stil lässt sich beliebig einfärben. Wähle ihn über den Icons aus, setze seinen Namen in eine Bildadresse oder nenne ihn, wenn du den Skill um ein Icon bittest.",
- "Inner lines, outline": "Innere Linien, Kontur",
- "Inner lines, highlights, shadow": "Innere Linien, Glanzkanten, Schatten",
- "Inner lines, highlights": "Innere Linien, Glanzkanten",
- "Inner lines": "Innere Linien"
+ "The advanced settings above the icons change how strong the colors are and how heavy the lines. Each style keeps its own color and settings, so a change to one leaves the others as they are.": "Unter „Erweiterte Einstellungen“ über den Icons stellst du ein, wie kräftig die Farben und wie dick die Linien sind. Jeder Stil behält seine eigene Farbe und seine eigenen Einstellungen; eine Änderung an einem lässt die anderen unverändert.",
+ "Saturation, inner lines, outline": "Sättigung, Innere Linien, Kontur",
+ "Saturation, inner lines, highlights, shadow": "Sättigung, Innere Linien, Glanzkanten, Schatten",
+ "Saturation, inner lines, highlights": "Sättigung, Innere Linien, Glanzkanten",
+ "Saturation, inner lines": "Sättigung, Innere Linien",
+ "<0>saturation</0>: how strong the colors are, in percent, from 0 to 150. Default: 100.": "<0>saturation</0>: wie kräftig die Farben sind, in Prozent, von 0 bis 150. Standard: 100.",
+ "<0>--saturation</0>: how strong the colors are, from 0 to 1.5. Default: 1.": "<0>--saturation</0>: wie kräftig die Farben sind, von 0 bis 1,5. Standard: 1.",
+ "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "<0>Im Projekt nutzen</0> neben diesen Einstellungen liefert passenden Code: ein Bild für eine Webseite und einen Prompt, mit dem der Skill die Icons exportiert."
 }

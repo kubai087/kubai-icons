@@ -1581,8 +1581,12 @@
  "The Accent style has a shadow on the ground. The Shadow switch in the advanced settings turns it off, also in what you copy and download.": "Lo stile “Accento” ha un’ombra a terra. L’interruttore “Ombra” in “Impostazioni avanzate” la rimuove, anche da ciò che copi e scarichi.",
  "Adjustable": "Regolabile",
  "Every style takes any color. To use one, pick it above the icons, put its name in an image address, or name it when you ask the skill for an icon.": "Ogni stile accetta qualsiasi colore. Per usarne uno, sceglilo sopra le icone, inserisci il suo nome in un indirizzo immagine o indicalo quando chiedi un’icona allo skill.",
- "Inner lines, outline": "Linee interne, contorno",
- "Inner lines, highlights, shadow": "Linee interne, riflessi, ombra",
- "Inner lines, highlights": "Linee interne, riflessi",
- "Inner lines": "Linee interne"
+ "The advanced settings above the icons change how strong the colors are and how heavy the lines. Each style keeps its own color and settings, so a change to one leaves the others as they are.": "In “Impostazioni avanzate”, sopra le icone, si regolano l’intensità dei colori e lo spessore delle linee. Ogni stile conserva il proprio colore e le proprie impostazioni, quindi modificarne uno non cambia gli altri.",
+ "Saturation, inner lines, outline": "Saturazione, linee interne, contorno",
+ "Saturation, inner lines, highlights, shadow": "Saturazione, linee interne, riflessi, ombra",
+ "Saturation, inner lines, highlights": "Saturazione, linee interne, riflessi",
+ "Saturation, inner lines": "Saturazione, linee interne",
+ "<0>saturation</0>: how strong the colors are, in percent, from 0 to 150. Default: 100.": "<0>saturation</0>: l’intensità dei colori, in percentuale, da 0 a 150. Predefinito: 100.",
+ "<0>--saturation</0>: how strong the colors are, from 0 to 1.5. Default: 1.": "<0>--saturation</0>: l’intensità dei colori, da 0 a 1,5. Predefinito: 1.",
+ "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "<0>Usa nel progetto</0>, accanto a queste impostazioni, fornisce il codice corrispondente: un’immagine da inserire in una pagina web e un prompt per far esportare le icone alla Skill."
 }

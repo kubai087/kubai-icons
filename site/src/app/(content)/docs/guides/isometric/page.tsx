@@ -22,14 +22,16 @@ export default function Page({ locale = "en" }: { locale?: Locale } = {}) {
       <table className="stack-phone">
         <thead><tr><th>Style</th><th>Look</th><th>Suits</th><th>Adjustable</th></tr></thead>
         <tbody>
-          <tr><td>Draft</td><td>Thin lines on light gray, with one pale accent</td><td>Documentation and dense pages</td><td>Inner lines, outline</td></tr>
-          <tr><td>Accent</td><td>Cool grays with one main color and a shadow on the ground</td><td>Dashboards, hardware and industry</td><td>Inner lines, highlights, shadow</td></tr>
-          <tr><td>Soft</td><td>Studio light, soft shadows and a little clear acrylic</td><td>Product and feature pages</td><td>Inner lines, highlights</td></tr>
-          <tr><td>Facet</td><td>Square corners and hard edges</td><td>Technical and data products</td><td>Inner lines</td></tr>
-          <tr><td>Sticker</td><td>One gradient inside a dark outline</td><td>Places that need to stand out</td><td>Inner lines, outline</td></tr>
+          <tr><td>Draft</td><td>Thin lines on light gray, with one pale accent</td><td>Documentation and dense pages</td><td>Saturation, inner lines, outline</td></tr>
+          <tr><td>Accent</td><td>Cool grays with one main color and a shadow on the ground</td><td>Dashboards, hardware and industry</td><td>Saturation, inner lines, highlights, shadow</td></tr>
+          <tr><td>Soft</td><td>Studio light, soft shadows and a little clear acrylic</td><td>Product and feature pages</td><td>Saturation, inner lines, highlights</td></tr>
+          <tr><td>Facet</td><td>Square corners and hard edges</td><td>Technical and data products</td><td>Saturation, inner lines</td></tr>
+          <tr><td>Sticker</td><td>One gradient inside a dark outline</td><td>Places that need to stand out</td><td>Saturation, inner lines, outline</td></tr>
         </tbody>
       </table>
       <p>Every style takes any color. To use one, pick it above the icons, put its name in an image address, or name it when you ask the skill for an icon.</p>
+      <p>The advanced settings above the icons change how strong the colors are and how heavy the lines. Each style keeps its own color and settings, so a change to one leaves the others as they are.</p>
+      <p><strong>Use in project</strong>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.</p>
       <p>Keep to one style in a product. The icons are made for 64 to 200 pixels; below 48, use a <Link href="/docs/guides/duotone/">two-tone</Link> or <Link href="/docs/guides/line/">line</Link> icon.</p>
       <h2>Get an icon</h2>
       <p>Click an icon to open its panel, and set the style, color, line weights and size. There is no package to install. The panel gives you:</p>
@@ -58,6 +60,7 @@ export default function Page({ locale = "en" }: { locale?: Locale } = {}) {
       <ul>
         <li>The style: <code>draft</code>, <code>accent</code>, <code>soft</code>, <code>facet</code> or <code>sticker</code>.</li>
         <li><code>color</code>: the main color, as a six-digit hex value. Without it, the style uses its own.</li>
+        <li><code>saturation</code>: how strong the colors are, in percent, from 0 to 150. Default: 100.</li>
         <li><code>size</code>: width and height in pixels, from 16 to 1024. Default: 128. Lines are drawn to suit the size, so ask for the one you show.</li>
         <li><code>inner</code>: how heavy the lines within the icon are, in percent, from 25 to 200. Default: 100.</li>
         <li><code>edge</code>: the same for the highlights along the edges, in the accent and soft styles.</li>

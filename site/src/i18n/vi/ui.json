@@ -474,5 +474,8 @@
   "Advanced settings": "Cài đặt nâng cao",
   "Followers": "Người theo dõi",
   "Posts": "Bài đăng",
-  "Shadow": "Bóng"
+  "Shadow": "Bóng",
+  "Saturation": "Độ bão hòa",
+  "Reset saturation": "Đặt lại độ bão hòa",
+  "Use the Kubai Icons Isometric skill to export the icons this project needs.\nIf it is not installed, first copy the folder styles/isometric from {repo}\ninto your skills folder as kubai-icons-isometric.\nRun its export.mjs with these options, and name the icons with --only:\n{options}": "Dùng Skill Kubai Icons Isometric để xuất các biểu tượng mà dự án này cần.\nNếu chưa cài, trước tiên hãy sao chép thư mục styles/isometric từ {repo}\nvào thư mục skills của bạn với tên kubai-icons-isometric.\nChạy export.mjs với các tùy chọn sau và chỉ định tên biểu tượng bằng --only:\n{options}"
 }

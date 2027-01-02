@@ -1581,8 +1581,12 @@
  "The Accent style has a shadow on the ground. The Shadow switch in the advanced settings turns it off, also in what you copy and download.": "لنمط «لمسة لونية» ظل على الأرض. يزيله مفتاح «الظل» في «إعدادات متقدمة»، بما في ذلك مما تنسخه وتنزّله.",
  "Adjustable": "قابل للضبط",
  "Every style takes any color. To use one, pick it above the icons, put its name in an image address, or name it when you ask the skill for an icon.": "يقبل كل نمط أي لون. لاستخدام نمط، اختره أعلى الأيقونات، أو ضع اسمه في عنوان الصورة، أو اذكره عندما تطلب أيقونة من المهارة.",
- "Inner lines, outline": "الخطوط الداخلية، الحد الخارجي",
- "Inner lines, highlights, shadow": "الخطوط الداخلية، الإضاءة على الحواف، الظل",
- "Inner lines, highlights": "الخطوط الداخلية، الإضاءة على الحواف",
- "Inner lines": "الخطوط الداخلية"
+ "The advanced settings above the icons change how strong the colors are and how heavy the lines. Each style keeps its own color and settings, so a change to one leaves the others as they are.": "من «إعدادات متقدمة» فوق الأيقونات يمكن ضبط تشبّع الألوان وسُمك الخطوط. يحتفظ كل نمط بلونه وإعداداته، فلا يؤثر تغيير أحدها في البقية.",
+ "Saturation, inner lines, outline": "التشبّع، الخطوط الداخلية، الحد الخارجي",
+ "Saturation, inner lines, highlights, shadow": "التشبّع، الخطوط الداخلية، الإضاءة على الحواف، الظل",
+ "Saturation, inner lines, highlights": "التشبّع، الخطوط الداخلية، الإضاءة على الحواف",
+ "Saturation, inner lines": "التشبّع، الخطوط الداخلية",
+ "<0>saturation</0>: how strong the colors are, in percent, from 0 to 150. Default: 100.": "<0>saturation</0>: تشبّع الألوان كنسبة مئوية من 0 إلى 150. الافتراضي: 100.",
+ "<0>--saturation</0>: how strong the colors are, from 0 to 1.5. Default: 1.": "<0>--saturation</0>: تشبّع الألوان من 0 إلى 1.5. الافتراضي: 1.",
+ "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "يوفّر <0>استخدام في مشروع</0> بجانب هذه الإعدادات شيفرة تتبعها: صورة لوضعها في صفحة ويب، وأمرًا نصيًا يجعل المهارة تصدّر الأيقونات."
 }

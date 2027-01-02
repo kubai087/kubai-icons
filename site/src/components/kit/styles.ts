@@ -24,6 +24,9 @@ export const navItem = cva("focus-inset flex w-full items-center gap-2 rounded-c
   defaultVariants: { active: false },
 });
 
+/** How many icons a row of the sidebar lists, at its end. */
+export const rowCount = "ms-auto text-caption text-muted-foreground tabular-nums";
+
 /** A small filter button, plain text like the site's nav; the chosen one sits on a soft fill. */
 export const chip = cva("focus-inset inline-flex h-7 shrink-0 items-center rounded-control px-2.5 text-caption transition-colors pointer-coarse:h-9", {
   variants: {

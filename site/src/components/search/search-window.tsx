@@ -291,7 +291,7 @@ function SearchPanel({ phone, mac, input, clear, left, onClose }: { phone: boole
             autoCapitalize="off"
             spellCheck={false}
             enterKeyHint="go"
-            className="h-full min-w-0 flex-1 bg-transparent text-body outline-none placeholder:text-muted-foreground"
+            className="h-full min-w-0 flex-1 bg-transparent text-body outline-none placeholder:text-placeholder"
           />
           {q && (
             <button type="button" aria-label={tr("Clear", "清除")} {...clearing} className={cn("group/clear tap relative -ms-3 grid h-full w-10 shrink-0 place-items-center text-muted-foreground", !phone && "-me-3")}>

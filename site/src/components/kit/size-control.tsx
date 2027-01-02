@@ -1,5 +1,5 @@
 "use client";
-import { useId } from "react";
+import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Slider } from "@/components/ui/slider";
 import { Glide } from "@/components/kit/glide";
@@ -20,8 +20,8 @@ type SizeProps = {
   pixelsLabel: string;
 };
 
-/** The field's panel: the common presets and a slider, which snaps to `step`. */
-function SizePanel({ value, onChange, min, max, step = 1, presets, label, commonLabel }: SizeProps) {
+/** The button's panel. */
+function SizePanel({ value, onChange, min, max, step = 1, decimals, presets, label, commonLabel, pixelsLabel }: SizeProps) {
   return (
     <div className="flex items-center gap-2.5">
       <div role="group" aria-label={commonLabel} className="relative isolate flex w-32 shrink-0 justify-between pointer-coarse:w-auto">
@@ -47,36 +47,33 @@ function SizePanel({ value, onChange, min, max, step = 1, presets, label, common
       <div className="min-w-16 flex-1">
         <Slider aria-label={label} value={[value]} min={min} max={max} step={step} onValueChange={(v) => onChange(Array.isArray(v) ? v[0] : (v as number))} />
       </div>
+      <NumberInput value={value} onChange={onChange} min={min} max={max} step={step} decimals={decimals} label={pixelsLabel} />
     </div>
   );
 }
 
 /**
- * A size as a field: the icon size in pixels, and the line style's stroke width. It has its icon, the
- * number to type, and the common presets and a slider in a panel. The slider, the arrow keys and typed
- * values all snap to `step`; `decimals` allows typing a decimal point (stroke widths such as 2.25).
- * The icon keeps the field equally narrow in every language, with the name in its hint. Focus shows on
- * the edge of the whole field. `name`: what first-look.ts knows it by.
+ * A size as a button with its icon and value: the icon size in pixels, and the line style's stroke width. Its panel
+ * has the common presets, a slider and the number to type, which all snap to `step`; `decimals` allows typing a
+ * decimal point (stroke widths such as 2.25). The icon keeps the button equally narrow in every language, with the
+ * name in its hint. `name`: what first-look.ts knows it by.
  */
 export function SizeField({ icon: Icon, name, className, ...props }: SizeProps & { icon: React.ComponentType<{ className?: string }>; name?: string; className?: string }) {
-  const id = useId();
-  const { value, onChange, min, max, step, decimals, label, commonLabel, pixelsLabel } = props;
+  const { value, label } = props;
   return (
-    <div className={cn("field flex h-8 min-w-0 items-center rounded-lg border border-input-edge bg-input-fill shadow-(--control-field-shadow) transition-[border-color] pointer-coarse:h-10", className)}>
-      <label htmlFor={id} className="flex h-full min-w-0 items-center text-control text-muted-foreground">
-        <span data-tip={label} className="grid h-full place-items-center ps-2.5"><Icon className="size-4" /></span>
-      </label>
-      <span data-number={name} className="relative ms-auto h-full shrink-0 text-control tabular-nums pointer-coarse:text-body">
-        <NumberInput id={id} value={value} onChange={onChange} min={min} max={max} step={step} decimals={decimals} label={pixelsLabel} className="h-full w-10 rounded-none border-0 bg-transparent px-1 text-end text-control shadow-none outline-none focus-visible:outline-none pointer-coarse:h-full max-sm:w-12 dark:bg-transparent" />
-      </span>
-      <Popover>
-        <PopoverTrigger aria-label={commonLabel} className="focus-inset grid h-full w-7 shrink-0 place-items-center rounded-e-(--radius-in-1) text-muted-foreground transition-colors hover:text-foreground aria-expanded:text-foreground pointer-coarse:w-9">
-          <ChevronDownIcon aria-hidden className="size-4" />
-        </PopoverTrigger>
-        <PopoverContent align="end" className="w-80 max-w-[calc(100vw-2rem)] p-3">
-          <SizePanel {...props} />
-        </PopoverContent>
-      </Popover>
-    </div>
+    <Popover>
+      <PopoverTrigger
+        aria-label={`${label}: ${value}`}
+        data-tip={label}
+        render={<Button variant="ghost" className={cn("gap-0 border-input-edge bg-input-fill ps-2.5 pe-2 font-normal shadow-(--control-field-shadow) pointer-coarse:h-10", className)} />}
+      >
+        <Icon className="size-4 text-muted-foreground" />
+        <span data-number={name} className="relative ms-auto min-w-10 pe-1.5 text-end tabular-nums"><span>{value}</span></span>
+        <ChevronDownIcon aria-hidden className="size-4 text-muted-foreground" />
+      </PopoverTrigger>
+      <PopoverContent align="end" className="w-88 max-w-[calc(100vw-2rem)] p-3">
+        <SizePanel {...props} />
+      </PopoverContent>
+    </Popover>
   );
 }

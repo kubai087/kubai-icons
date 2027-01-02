@@ -10,14 +10,14 @@ import { Empty } from "@/components/kit/empty";
 import { Glide } from "@/components/kit/glide";
 import { Segmented } from "@/components/kit/segmented";
 import { SizeField } from "@/components/kit/size-control";
-import { navItem } from "@/components/kit/styles";
+import { navItem, rowCount } from "@/components/kit/styles";
 import { Swatches } from "@/components/kit/swatches";
 import { ChevronDownIcon, RulerIcon, SlidersIcon } from "@/components/kit/ui-icons";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { track } from "@/lib/analytics";
 import { loadKeywords, onKeywords, peekKeywords, prepare, searchObjects, type Category } from "@/lib/icons";
 import { ISO_STYLES, isIsoStyle, isoFile, loadLook, roomy, WIDE, type IsoIcon, type IsoLook, type IsoModule, type IsoStyle } from "@/lib/isometric";
-import { isoColors, OWN, SHADED, SIZES, type IsoLines } from "@/lib/isometric-prefs";
+import { colorOf, drawnWith, isoColors, OWN, SHADED, SIZES, type IsoLines } from "@/lib/isometric-prefs";
 import { markFeatureSeen } from "@/lib/seen-new";
 import { requestUrl } from "@/lib/site";
 import { useDark } from "@/lib/use-dark";
@@ -26,10 +26,13 @@ import { useSettled } from "@/lib/use-settled";
 import { cn } from "@/lib/utils";
 import { IsoDetail } from "./iso-detail";
 import { IsoGrid } from "./iso-grid";
-import { IsoLineControls } from "./iso-lines";
+import { IsoFineControls } from "./iso-lines";
 import { useIsoPrefs } from "./iso-prefs";
+import { IsoUse } from "./iso-use";
 
 const noKeywords = () => null;
+/** The icon the sample code names. */
+const EXAMPLE = "cloud";
 
 /** The isometric icons: search, categories, and one style, colour and size for all of them. */
 export function IsoBrowser({ styles, worker, icons, categories }: { styles: IsoModule[]; worker: string; icons: IsoIcon[]; categories: Category[] }) {
@@ -100,8 +103,11 @@ export function IsoBrowser({ styles, worker, icons, categories }: { styles: IsoM
   const searching = Boolean(q);
   useEffect(() => { if (searching) loadKeywords(locale).catch(() => { /* names still search */ }); }, [searching, locale]);
   const list = useMemo(() => icons.flatMap((i) => prepare([i], i.own ? {} : keywords ?? {}, locale)).map((i) => ({ ...i, base: undefined })), [icons, keywords, locale]);
+  /** How many icons each entry of the sidebar lists. */
+  const counts = useMemo(() => { const n = new Map([["", icons.length]]); for (const { category } of icons) n.set(category, (n.get(category) ?? 0) + 1); return n; }, [icons]);
   const place = useMemo(() => new Map(icons.map((i, n) => [i.name, n])), [icons]);
   const byName = useMemo(() => new Map(icons.map((i) => [i.name, i])), [icons]);
+  const example = byName.get(EXAMPLE) ?? icons[0];
   const query = useDeferredValue(q);
   const results = useMemo(() => searchObjects(list, query, cat).flatMap((i) => byName.get(i.name) ?? []), [list, query, cat, byName]);
   useEffect(() => {
@@ -118,14 +124,19 @@ export function IsoBrowser({ styles, worker, icons, categories }: { styles: IsoM
     if (window.scrollY > top) window.scrollTo({ top, behavior: "instant" });
   }, [cat, query]);
 
-  const style = prefs.style, { color: own, lines: kinds } = styles.find((s) => s.id === style)!;
+  const style = prefs.style, module = styles.find((s) => s.id === style)!, { color: own, lines: kinds } = module;
   const others = useMemo(() => (about ? [about, ...(roomy() ? styles.map((s) => s.id).filter((id) => id !== about) : [])].filter((id) => id !== style) : []), [about, styles, style]);
-  const { same, palette } = useMemo(() => isoColors(own), [own]);
-  const picked = same.includes(prefs.color) ? OWN : prefs.color, primary = picked === OWN ? undefined : picked;
+  const { palette } = useMemo(() => isoColors(own), [own]);
+  const primary = colorOf(module, prefs), picked = primary ?? OWN;
+  const { colors, saturation, lines, shadow } = prefs;
+  const looks = useMemo(() => Object.fromEntries(styles.map((s) => [s.id, { ...drawnWith(s, { colors, saturation, lines, shadow }), ...(s.id === "soft" && dark && { dark }) }])) as Record<IsoStyle, ReturnType<typeof drawnWith>>, [styles, colors, saturation, lines, shadow, dark]);
   const openIcon = useCallback((icon: IsoIcon) => { setOpen(icon); track("icon_open", { icon: `isometric/${icon.name}` }); }, []);
   const pickStyle = (next: IsoStyle) => { update({ style: next }); track("switch_style", { style: `isometric/${next}` }); };
   const pickCat = (id: string) => { setCat(id); if (id) track("filter_category", { category: id, in: "isometric" }); };
-  const setLines = (own: IsoLines) => update({ lines: { ...prefs.lines, [style]: own } });
+  // A colour, a saturation and the lines are of the style on show; the others keep theirs.
+  const setColor = (color: string) => update({ colors: { ...colors, [style]: color } });
+  const setSaturation = (v: number) => update({ saturation: { ...saturation, [style]: v } });
+  const setLines = (own: IsoLines) => update({ lines: { ...lines, [style]: own } });
   const setShadow = (shadow: boolean) => update({ shadow });
   const [fine, setFine] = useState(false);
 
@@ -133,6 +144,7 @@ export function IsoBrowser({ styles, worker, icons, categories }: { styles: IsoM
     const row = (id: string, name: string) => (
       <button key={id} type="button" data-row={id} aria-current={cat === id} onClick={() => pickCat(id)} className={cn(navItem({ active: cat === id }), sheet && "py-2.5 text-body")}>
         <span className="truncate">{name}</span>
+        <span className={rowCount}>{counts.get(id)}</span>
       </button>
     );
     return (
@@ -155,7 +167,7 @@ export function IsoBrowser({ styles, worker, icons, categories }: { styles: IsoM
       className={className}
       value={picked}
       options={tones}
-      onChange={(color) => update({ color })}
+      onChange={setColor}
       label={tr("Accent color", "主色")}
       customLabel={tr("Custom color", "自定义颜色")}
       hexLabel={tr("Hex color", "十六进制颜色")}
@@ -184,7 +196,12 @@ export function IsoBrowser({ styles, worker, icons, categories }: { styles: IsoM
         </div>
       </>}
     >
-      <OpenRow open={fine}><IsoLineControls lines={prefs.lines[style]} kinds={kinds} onChange={setLines} shadow={style === SHADED ? prefs.shadow : undefined} onShadow={setShadow} className="px-1 pt-3" /></OpenRow>
+      <OpenRow open={fine}>
+        <div className="flex flex-wrap items-start gap-x-6 gap-y-3 px-1 pt-3 sm:flex-nowrap">
+          <div className="flex h-7 items-center max-sm:h-auto sm:pointer-coarse:h-9"><IsoUse icon={example} style={style} options={{ size: prefs.size, ...looks[style] }} /></div>
+          <IsoFineControls saturation={saturation[style]} onSaturation={setSaturation} lines={lines[style]} kinds={kinds} onChange={setLines} shadow={style === SHADED ? shadow : undefined} onShadow={setShadow} className="min-w-0 flex-1 max-sm:basis-full" />
+        </div>
+      </OpenRow>
     </IconControls>
     <div className="grid gap-8 lg:grid-cols-[220px_1fr]">
       <IconAside label={tr("Categories", "分类")}>{categoryList()}</IconAside>
@@ -197,7 +214,7 @@ export function IsoBrowser({ styles, worker, icons, categories }: { styles: IsoM
               <a data-slot="button" href={requestUrl(query)} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "outline" })}>{tr("Request this icon", "申请此图标")}</a>
             </Empty>
           ) : (
-            <IsoGrid icons={results} place={place} styles={styles} worker={worker} look={shown} style={style} others={others} size={prefs.size} primary={primary} lines={prefs.lines} shadow={prefs.shadow} dark={dark} active={open?.name} onOpen={openIcon} />
+            <IsoGrid icons={results} place={place} styles={styles} worker={worker} look={shown} style={style} others={others} size={prefs.size} drawnWith={looks} active={open?.name} onOpen={openIcon} />
           )}
         </div>
       </div>
@@ -216,14 +233,16 @@ export function IsoBrowser({ styles, worker, icons, categories }: { styles: IsoM
             onStyle={pickStyle}
             primary={primary}
             own={own}
-            lines={prefs.lines[style]}
-            drawnLines={prefs.lines[shown?.style ?? style]}
+            saturation={saturation[style]}
+            onSaturation={setSaturation}
+            lines={lines[style]}
+            drawnWith={looks[shown?.style ?? style]}
             kinds={kinds}
             onLines={setLines}
-            shadow={prefs.shadow}
+            shadow={shadow}
             onShadow={setShadow}
             swatches={palette}
-            onColor={(color) => update({ color })}
+            onColor={setColor}
             dark={dark}
             onCategory={(id) => { pickCat(id); setOpen(null); }}
             title={title}

@@ -2,6 +2,7 @@
 // A standalone SVG of a 2.5D icon in any style and main colour, for tools that cannot draw one themselves.
 // inner, edge, outer: the weight of the lines within, the bright edges (accent, soft) and the outline (draft, sticker),
 // in percent. dark=1: for dark pages (soft).
+// saturation: how strong the colours are, in percent, from 0 to 150.
 // shadow=0: no shadow on the ground (accent).
 import { LOOKS } from '../../../../styles/isometric/looks/index.mjs';
 
@@ -22,12 +23,14 @@ export async function onRequestGet({ params, request, waitUntil }) {
   if (!Number.isInteger(size) || size < 16 || size > 1024) return fail(400, 'size must be a whole number from 16 to 1024');
   const weights = ['inner', 'edge', 'outer'].map((k) => [k, Number(query.get(k) ?? 100)]);
   if (!weights.every(([, v]) => Number.isInteger(v) && v >= 25 && v <= 200)) return fail(400, 'inner, edge and outer must be whole numbers from 25 to 200');
+  const saturation = Number(query.get('saturation') ?? 100);
+  if (!Number.isInteger(saturation) || saturation < 0 || saturation > 150) return fail(400, 'saturation must be a whole number from 0 to 150');
   const dark = flag(query.get('dark')), shadow = flag(query.get('shadow'));
   if (dark === null || shadow === null) return fail(400, 'dark and shadow must be 0 or 1');
 
   // Drawing takes work, so a picture is kept under an address that holds only what it depends on.
   const own = color && color.toUpperCase() !== look.color.slice(1).toUpperCase() ? { primary: `#${color.toUpperCase()}` } : {};
-  const o = { id: `${name}-${params.style}`, size, ...own, ...Object.fromEntries(weights.filter(([k, v]) => v !== 100 && look.lines.includes(k)).map(([k, v]) => [k, v / 100])), ...(params.style === 'soft' && dark ? { dark } : {}), ...(params.style === 'accent' && shadow === false ? { shadow } : {}) };
+  const o = { id: `${name}-${params.style}`, size, ...own, ...(saturation !== 100 && { saturation: saturation / 100 }), ...Object.fromEntries(weights.filter(([k, v]) => v !== 100 && look.lines.includes(k)).map(([k, v]) => [k, v / 100])), ...(params.style === 'soft' && dark ? { dark } : {}), ...(params.style === 'accent' && shadow === false ? { shadow } : {}) };
   const key = new URL(url.pathname, url); for (const k of Object.keys(o).sort()) if (k !== 'id') key.searchParams.set(k, o[k]);
   const kept = globalThis.caches?.default, found = await kept?.match(key);
   if (found) return found;

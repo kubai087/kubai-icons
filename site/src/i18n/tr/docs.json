@@ -1581,8 +1581,12 @@
  "The Accent style has a shadow on the ground. The Shadow switch in the advanced settings turns it off, also in what you copy and download.": "“Vurgu” stilinde zeminde bir gölge vardır. “Gelişmiş ayarlar” içindeki “Gölge” anahtarı gölgeyi kapatır; kopyaladığınız ve indirdiğiniz dosyalarda da gölge olmaz.",
  "Adjustable": "Ayarlanabilir",
  "Every style takes any color. To use one, pick it above the icons, put its name in an image address, or name it when you ask the skill for an icon.": "Her stil istediğiniz rengi alır. Bir stili kullanmak için ikonların üstünden seçin, adını görsel adresine yazın veya skill’den ikon isterken belirtin.",
- "Inner lines, outline": "İç çizgiler, dış çizgi",
- "Inner lines, highlights, shadow": "İç çizgiler, parlak kenarlar, gölge",
- "Inner lines, highlights": "İç çizgiler, parlak kenarlar",
- "Inner lines": "İç çizgiler"
+ "The advanced settings above the icons change how strong the colors are and how heavy the lines. Each style keeps its own color and settings, so a change to one leaves the others as they are.": "Simgelerin üstündeki “Gelişmiş ayarlar” bölümünden renklerin doygunluğu ve çizgilerin kalınlığı değiştirilir. Her stil kendi rengini ve ayarlarını korur; birini değiştirmek diğerlerini etkilemez.",
+ "Saturation, inner lines, outline": "Doygunluk, i̇ç çizgiler, dış çizgi",
+ "Saturation, inner lines, highlights, shadow": "Doygunluk, i̇ç çizgiler, parlak kenarlar, gölge",
+ "Saturation, inner lines, highlights": "Doygunluk, i̇ç çizgiler, parlak kenarlar",
+ "Saturation, inner lines": "Doygunluk, i̇ç çizgiler",
+ "<0>saturation</0>: how strong the colors are, in percent, from 0 to 150. Default: 100.": "<0>saturation</0>: renklerin doygunluğu, yüzde olarak, 0 ile 150 arasında. Varsayılan: 100.",
+ "<0>--saturation</0>: how strong the colors are, from 0 to 1.5. Default: 1.": "<0>--saturation</0>: renklerin doygunluğu, 0 ile 1,5 arasında. Varsayılan: 1.",
+ "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "Bu ayarların yanındaki <0>Projede kullan</0>, ayarlara uyan kodu verir: web sayfasına konacak bir görsel ve Skill’e simgeleri dışa aktartan bir prompt."
 }

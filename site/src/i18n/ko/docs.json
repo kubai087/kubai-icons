@@ -1581,8 +1581,12 @@
  "The Accent style has a shadow on the ground. The Shadow switch in the advanced settings turns it off, also in what you copy and download.": "‘포인트’ 스타일에는 바닥 그림자가 있습니다. ‘고급 설정’의 ‘그림자’ 스위치로 끄면 복사하거나 다운로드하는 파일에서도 그림자가 빠집니다.",
  "Adjustable": "조정 항목",
  "Every style takes any color. To use one, pick it above the icons, put its name in an image address, or name it when you ask the skill for an icon.": "모든 스타일은 원하는 색으로 바꿀 수 있습니다. 아이콘 위에서 스타일을 고르거나, 이미지 주소에 스타일 이름을 넣거나, Skill에 아이콘을 요청할 때 스타일 이름을 알려 주세요.",
- "Inner lines, outline": "안쪽 선, 윤곽선",
- "Inner lines, highlights, shadow": "안쪽 선, 하이라이트, 그림자",
- "Inner lines, highlights": "안쪽 선, 하이라이트",
- "Inner lines": "안쪽 선"
+ "The advanced settings above the icons change how strong the colors are and how heavy the lines. Each style keeps its own color and settings, so a change to one leaves the others as they are.": "아이콘 위의 ‘고급 설정’에서 색의 채도와 선 굵기를 바꿀 수 있습니다. 색과 설정은 스타일마다 따로 저장되므로 하나를 바꿔도 다른 스타일은 그대로입니다.",
+ "Saturation, inner lines, outline": "채도, 안쪽 선, 윤곽선",
+ "Saturation, inner lines, highlights, shadow": "채도, 안쪽 선, 하이라이트, 그림자",
+ "Saturation, inner lines, highlights": "채도, 안쪽 선, 하이라이트",
+ "Saturation, inner lines": "채도, 안쪽 선",
+ "<0>saturation</0>: how strong the colors are, in percent, from 0 to 150. Default: 100.": "<0>saturation</0>: 색의 채도로, 0에서 150 사이의 백분율입니다. 기본값: 100.",
+ "<0>--saturation</0>: how strong the colors are, from 0 to 1.5. Default: 1.": "<0>--saturation</0>: 색의 채도로, 0에서 1.5 사이의 값입니다. 기본값: 1.",
+ "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "설정 옆의 <0>프로젝트에 사용</0>에서 현재 설정이 반영된 코드를 얻을 수 있습니다. 웹 페이지에 넣을 이미지와, Skill로 아이콘을 내보내는 프롬프트입니다."
 }

@@ -87,7 +87,7 @@ export function SearchLauncher({ quiet = false }: { quiet?: boolean }) {
         )}
       >
         <SearchIcon className={cn("size-[18px] shrink-0", !quiet && "lg:size-4")} />
-        {!quiet && <span className="hidden min-w-0 truncate lg:inline">{label}</span>}
+        {!quiet && <span className="hidden min-w-0 truncate text-placeholder lg:inline">{label}</span>}
         {/* Room for the wider of the two, so the words keep theirs once the key is known. */}
         {!quiet && <span className="ms-auto hidden w-11 shrink-0 justify-end lg:flex"><Kbd className="min-w-8">{mac === null ? "" : mac ? "⌘K" : "Ctrl K"}</Kbd></span>}
       </button>

@@ -14,11 +14,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { track } from "@/lib/analytics";
 import { highlightSnippet } from "@/lib/highlight-snippet";
 import type { Category } from "@/lib/icons";
-import { isoAddress, ISO_STYLES, type IsoIcon, type IsoLine, type IsoLook, type IsoMotion, type IsoStyle } from "@/lib/isometric";
-import { linesOf, SHADED, type IsoLines } from "@/lib/isometric-prefs";
+import { isoAddress, ISO_STYLES, type IsoIcon, type IsoLine, type IsoLook, type IsoMotion, type IsoOptions, type IsoStyle } from "@/lib/isometric";
+import { SHADED, type IsoLines } from "@/lib/isometric-prefs";
 import { useLocalize, useTr } from "@/lib/use-locale";
 import { cn } from "@/lib/utils";
-import { IsoLineControls } from "./iso-lines";
+import { IsoFineControls } from "./iso-lines";
 
 /** The sizes a file can be drawn for. The lines are as thick as each size needs. */
 const FILE = { min: 32, max: 512, step: 8, presets: [64, 128, 256, 512] };
@@ -30,7 +30,7 @@ const SAMPLES = [32, 48, 64, 80];
 const PLAY = 1400;
 
 /** One icon: its preview, its look, and its files. */
-export function IsoDetail({ icon, categories, look, drawn, style, onStyle, primary, own, swatches, onColor, lines, drawnLines, kinds, onLines, shadow, onShadow, dark, onCategory, title: Title, description: Description }: {
+export function IsoDetail({ icon, categories, look, drawn, style, onStyle, primary, own, swatches, onColor, saturation, onSaturation, lines, drawnWith, kinds, onLines, shadow, onShadow, dark, onCategory, title: Title, description: Description }: {
   icon: IsoIcon;
   categories: Category[];
   /** The module of `drawn`, the style on show: the one picked, once its module is here. */
@@ -38,15 +38,18 @@ export function IsoDetail({ icon, categories, look, drawn, style, onStyle, prima
   drawn: IsoStyle;
   style: IsoStyle;
   onStyle: (style: IsoStyle) => void;
-  /** The main colour picked, or none for the style's own. */
+  /** The main colour picked for the style, or none for its own. */
   primary?: string;
   /** The style's own main colour. */
   own: string;
   swatches: Swatch[];
   onColor: (hex: string) => void;
-  /** The line weights picked for the style, and those of `drawn`. */
+  /** How strong the style's colours are, in percent, and the line weights picked for it. */
+  saturation?: number;
+  onSaturation: (v: number) => void;
   lines?: IsoLines;
-  drawnLines?: IsoLines;
+  /** What `drawn` is drawn with, apart from the size. */
+  drawnWith: Omit<IsoOptions, "id" | "size">;
   /** The lines of the style whose weight can be set. */
   kinds: IsoLine[];
   onLines: (lines: IsoLines) => void;
@@ -63,7 +66,7 @@ export function IsoDetail({ icon, categories, look, drawn, style, onStyle, prima
   const [size, setSize] = useState(128);
   const [night, setNight] = useState(dark);
   const box = useRef<HTMLSpanElement>(null), motion = useRef<IsoMotion>(null), timer = useRef(0);
-  const options = { size, ...linesOf(drawnLines), ...(primary ? { primary } : {}), ...(drawn === "soft" && night ? { dark: true } : {}), ...(drawn === SHADED ? { shadow } : {}) };
+  const options = { size, ...drawnWith, dark: drawn === "soft" && night };
   const key = JSON.stringify(options);
   const play = () => {
     window.clearTimeout(timer.current);
@@ -77,7 +80,7 @@ export function IsoDetail({ icon, categories, look, drawn, style, onStyle, prima
   useEffect(() => () => window.clearTimeout(timer.current), []);
   const samples = useMemo(() => SAMPLES.map((s) => ({ s, art: look?.render(icon.name, { ...JSON.parse(key), size: s, id: `iso-sample-${s}` }) ?? "" })), [look, icon.name, key]);
   // The ids inside a file tell the icon, its style and its colour, so several files can share a page.
-  const id = [icon.name, drawn, ...(primary ? [primary.slice(1).toLowerCase()] : [])].join("-");
+  const id = [icon.name, drawn, ...(options.primary ? [options.primary.slice(1).toLowerCase()] : [])].join("-");
   const svgText = () => look?.render(icon.name, { ...options, id }) ?? "";
   const address = isoAddress(drawn, icon.name, options);
   const copies = [
@@ -132,7 +135,7 @@ export function IsoDetail({ icon, categories, look, drawn, style, onStyle, prima
         </header>
         <div className="space-y-3">
           <Segmented fill value={style} onChange={onStyle} label={tr("Style", "风格")} options={ISO_STYLES.map((o) => ({ value: o.value, label: tr(o.en, o.zh) }))} />
-          <IsoLineControls lines={lines} kinds={kinds} onChange={onLines} shadow={style === SHADED ? shadow : undefined} onShadow={onShadow} />
+          <IsoFineControls saturation={saturation} onSaturation={onSaturation} lines={lines} kinds={kinds} onChange={onLines} shadow={style === SHADED ? shadow : undefined} onShadow={onShadow} className="lg:min-h-19" />
         </div>
         <div className="space-y-2">
           <div className="flex flex-wrap gap-2">

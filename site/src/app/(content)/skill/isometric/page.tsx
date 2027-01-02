@@ -49,6 +49,7 @@ export default function Page({ locale = "en" }: { locale?: Locale } = {}) {
       <ul>
         <li><code>--style</code>: one style, several separated by commas, or <code>all</code>. Several styles go into a folder each.</li>
         <li><code>--only</code>: the names of the icons. Without it, every icon is exported.</li>
+        <li><code>--saturation</code>: how strong the colors are, from 0 to 1.5. Default: 1.</li>
         <li><code>--inner</code>, <code>--edge</code> and <code>--outer</code>: the weight of the inner lines, the bright edges and the outline, from 0.25 to 2. Bright edges are in Accent and Soft, outlines in Draft and Sticker.</li>
         <li><code>--dark</code>: for dark pages, Soft only.</li>
         <li><code>--no-shadow</code>: without the shadow on the ground, Accent only.</li>

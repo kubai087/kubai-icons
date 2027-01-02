@@ -2,8 +2,7 @@
 import { createContext, memo, useContext, useEffect, useRef, useState, type CSSProperties } from "react";
 import { tile } from "@/components/kit/styles";
 import { TileName } from "@/components/kit/tile-name";
-import { FIRST, IsoBoard, sheetAt, type IsoCell, type IsoIcon, type IsoLook, type IsoModule, type IsoPaint, type IsoStyle } from "@/lib/isometric";
-import { linesOf, SHADED, type IsoPrefs } from "@/lib/isometric-prefs";
+import { FIRST, IsoBoard, sheetAt, type IsoCell, type IsoIcon, type IsoLook, type IsoModule, type IsoOptions, type IsoPaint, type IsoStyle } from "@/lib/isometric";
 import { cn } from "@/lib/utils";
 
 const Board = createContext<IsoBoard | null>(null);
@@ -43,14 +42,14 @@ const IsoTile = memo(function IsoTile({ icon, place, total, opened, onOpen }: { 
   );
 });
 
-/** How long the size, the colour and the lines have to rest before the icons are drawn for them, in milliseconds. Until then they scale. */
+/** How long the size, the colours and the lines have to rest before the icons are drawn for them, in milliseconds. Until then they scale. */
 const REST = 140;
 
 /**
  * Every icon as a tile. The tiles are in the page's HTML with their names and the icons of the first
  * screen, and the others follow as they come near the window.
  */
-export function IsoGrid({ icons, place, styles, worker, look, style, others, size, primary, lines, shadow, dark, active, onOpen }: {
+export function IsoGrid({ icons, place, styles, worker, look, style, others, size, drawnWith, active, onOpen }: {
   icons: IsoIcon[];
   /** The place of each icon in the whole list. */
   place: Map<string, number>;
@@ -62,11 +61,8 @@ export function IsoGrid({ icons, place, styles, worker, look, style, others, siz
   /** The styles to draw ahead for the icons in view, when a visitor is about to switch. */
   others: IsoStyle[];
   size: number;
-  primary?: string;
-  lines: IsoPrefs["lines"];
-  /** Whether the style that has a shadow on the ground shows it. */
-  shadow: boolean;
-  dark: boolean;
+  /** What each style is drawn with, apart from the size. */
+  drawnWith: Record<IsoStyle, Omit<IsoOptions, "id" | "size">>;
   active?: string;
   onOpen: (icon: IsoIcon) => void;
 }) {
@@ -86,19 +82,19 @@ export function IsoGrid({ icons, place, styles, worker, look, style, others, siz
   const last = useRef<string>(null);
   useEffect(() => {
     if (!board) return;
-    const paint = (s: IsoStyle): IsoPaint => ({ style: s, size, ...linesOf(lines[s]), ...(primary ? { primary } : {}), ...(s === "soft" && dark ? { dark } : {}), ...(s === SHADED && !shadow ? { shadow } : {}) });
+    const paint = (s: IsoStyle): IsoPaint => ({ style: s, size, ...drawnWith[s] });
     const draw = () => board.paint(paint(style), others.map(paint));
-    // A change of style, theme or shadow shows at once, one of size, colour or lines when it has come to rest.
-    const now = `${style} ${dark} ${shadow}`, wait = last.current === now;
+    // A change of style, theme or shadow shows at once, one of size, colour, saturation or lines when it has come to rest.
+    const now = `${style} ${drawnWith[style].dark} ${drawnWith[style].shadow}`, wait = last.current === now;
     last.current = now;
     if (!wait) { draw(); return; }
     const id = setTimeout(draw, REST);
     return () => clearTimeout(id);
-  }, [board, style, others, size, primary, lines, shadow, dark]);
+  }, [board, style, others, size, drawnWith]);
   useEffect(() => { if (look) board?.arm(look.style, look.look); }, [board, look]);
   return (
     <Board.Provider value={board}>
-      <div ref={grid} className={cn("iso-grid", !drawn && "skeleton")} data-iso={primary || lines[style] || (style === SHADED && !shadow) ? "none" : style} data-lift={style === "sticker" ? "" : undefined} style={{ "--iso-set": `${size}px` } as CSSProperties}>
+      <div ref={grid} className={cn("iso-grid", !drawn && "skeleton")} data-iso={Object.keys(drawnWith[style]).some((k) => k !== "dark") ? "none" : style} data-lift={style === "sticker" ? "" : undefined} style={{ "--iso-set": `${size}px` } as CSSProperties}>
         {icons.map((icon) => <IsoTile key={icon.name} icon={icon} place={place.get(icon.name)!} total={place.size} opened={active === icon.name} onOpen={onOpen} />)}
       </div>
     </Board.Provider>

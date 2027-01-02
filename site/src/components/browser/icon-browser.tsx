@@ -12,11 +12,12 @@ import { Swatches } from "@/components/kit/swatches";
 import { LayeredVariantSelect } from "@/components/kit/variant-select";
 import { Empty } from "@/components/kit/empty";
 import { Glide } from "@/components/kit/glide";
-import { heading, navItem } from "@/components/kit/styles";
+import { heading, navItem, rowCount } from "@/components/kit/styles";
 import { BottomNav } from "@/components/kit/bottom-nav";
 import { useCollection } from "@/lib/collection";
 import { SetsEntry } from "@/learn/sets-entry";
 import { setPath, type BrowserSet } from "@/learn/set-paths";
+import type { RowCounts } from "@/lib/catalog";
 import { latestIn, loadIcon, loadIndex, loadKeywords, loadKeywordsLater, onKeywords, peekIcon, peekKeywords, prepare, searchObjects, togglesFor, type Category, type IconIndex, type IconMeta, type IconStyle, type LineToggle, type Searchable } from "@/lib/icons";
 import { track } from "@/lib/analytics";
 import { onBrowseRequest } from "@/lib/browse-request";
@@ -111,12 +112,13 @@ async function findSketched(style: IconStyle, strokes: Stroke[], scope: Searchab
 }
 
 /**
+ * `counts`: how many icons each entry of the sidebar lists.
  * `fresh`: the styles with new icons, so the New category has its place before the icons load.
  * `sets`: each style's icon sets, on the English and Chinese pages, which open in place.
  * `footer`: the layered style's "All icons by category" section, shown under the browser while
  * the layered style is on show; the other styles show their own in its place.
  */
-export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer }: { categories: Category[]; firstChunk?: string; fresh?: IconStyle[]; sets?: Record<IconStyle, BrowserSet[]>; footer?: React.ReactNode }) {
+export function IconBrowser({ categories: cats, counts, firstChunk, fresh, sets, footer }: { categories: Category[]; counts: RowCounts; firstChunk?: string; fresh?: IconStyle[]; sets?: Record<IconStyle, BrowserSet[]>; footer?: React.ReactNode }) {
   // Both start downloading with the page instead of waiting for the app to start.
   preload(asset("/data/index.json"), { as: "fetch", crossOrigin: "anonymous" });
   if (firstChunk) preloadModule(asset(firstChunk), { as: "script" });
@@ -377,6 +379,12 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
   /** What only some styles have, each in its place. Until the page is settled all of it is there, and CSS shows what the style has. */
   const inStyle = (has: (style: IconStyle) => boolean, show: (style: IconStyle) => React.ReactNode) =>
     settled ? has(styleKey) && show(styleKey) : STYLE_OPTIONS.map(({ value: s }) => has(s) && <div key={s} data-for={s} className="contents">{show(s)}</div>);
+  /** The number at the end of a row. Until the page is settled each style's is there, and CSS shows the right one. */
+  const countOf = (id: string) => (
+    <span className={rowCount}>
+      {settled ? counts[styleKey][id]?.toLocaleString("en") : STYLE_OPTIONS.map(({ value: s }) => <span key={s} data-for={s} className="contents">{counts[s][id]?.toLocaleString("en")}</span>)}
+    </span>
+  );
   // The category list: the sidebar on wide screens, the bottom sheet on phones, whose rows are taller.
   const categoryList = (sheet = false) => {
     const big = sheet ? "py-2.5 text-body" : undefined;
@@ -385,17 +393,20 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
         <Glide still selector="[aria-current=true]" className="rounded-control bg-muted" />
         <button type="button" data-row="" aria-current={!cat} onClick={() => pickCat("")} className={cn(navItem({ active: !cat }), big)}>
           <span className="truncate">{tr("All", "全部")}</span>
+          {countOf("")}
         </button>
         {inStyle((s) => (index ? newSet !== "" : Boolean(fresh?.includes(s))), () => (
           <button type="button" data-row={NEW_CAT} aria-current={cat === NEW_CAT} onClick={() => pickCat(NEW_CAT)} className={cn(navItem({ active: cat === NEW_CAT }), big)}>
             <span className="truncate">{tr("New", "新增")}</span>
             {index && !newSeen && <NewDot />}
+            {countOf(NEW_CAT)}
           </button>
         ))}
         {inStyle((s) => s === "line", () => (
           <button type="button" data-row={STATES_CAT} aria-current={cat === STATES_CAT} onClick={() => pickCat(STATES_CAT)} className={cn(navItem({ active: cat === STATES_CAT }), big)}>
             <span className="truncate">{tr("Two states", "状态切换")}</span>
             {!statesSeen && <NewDot />}
+            {countOf(STATES_CAT)}
           </button>
         ))}
         {inStyle((s) => Boolean(sets?.[s]?.length), (s) => <SetsEntry style={s} sets={sets![s]} current={openSet?.id ?? ""} open={setsOpen} onToggle={() => setSetsOpen((v) => !v)} onPick={(e, id) => filterTo(e, SET + id)} rowClassName={big} />)}
@@ -404,6 +415,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
         {styleCats.map((c) => (
           <a key={c.id} data-row={c.id} href={asset(loc(`/icons/category/${c.id}/`))} aria-current={cat === c.id} onClick={(e) => filterTo(e, c.id)} className={cn(navItem({ active: cat === c.id }), big)}>
             <span className="truncate">{tr(c.en, c.zh ?? c.en)}</span>
+            {countOf(c.id)}
           </a>
         ))}
       </>
@@ -578,7 +590,7 @@ export function IconBrowser({ categories: cats, firstChunk, fresh, sets, footer 
         className="lg:hidden"
         title={styleSets.length ? tr("Icons", "图标") : tr("Categories", "分类")}
         raised={saved > 0}
-        label={<><span data-row-name>{catName}</span>{index ? <span className="ms-1.5 font-normal text-muted-foreground tabular-nums">{shown.length}</span> : failed ? null : <span aria-hidden className="skeleton-in ms-1.5 inline-block h-2.5 w-[4ch] rounded-sm bg-skeleton" />}</>}
+        label={<><span data-row-name>{catName}</span>{index ? <span className="ms-1.5 font-normal text-muted-foreground tabular-nums">{shown.length.toLocaleString("en")}</span> : failed ? null : <span aria-hidden className="skeleton-in ms-1.5 inline-block h-2.5 w-[4ch] rounded-sm bg-skeleton" />}</>}
       >
         <nav className="relative isolate space-y-0.5">{categoryList(true)}</nav>
       </BottomNav>

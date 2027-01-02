@@ -1581,8 +1581,12 @@
  "The Accent style has a shadow on the ground. The Shadow switch in the advanced settings turns it off, also in what you copy and download.": "У стиля «Акцент» есть тень на земле. Переключатель «Тень» в разделе «Дополнительные настройки» убирает её, в том числе из того, что вы копируете и скачиваете.",
  "Adjustable": "Что настраивается",
  "Every style takes any color. To use one, pick it above the icons, put its name in an image address, or name it when you ask the skill for an icon.": "Любой стиль можно перекрасить в любой цвет. Выберите стиль над иконками, укажите его название в адресе изображения или назовите его, когда просите skill нарисовать иконку.",
- "Inner lines, outline": "Внутренние линии, контур",
- "Inner lines, highlights, shadow": "Внутренние линии, блики, тень",
- "Inner lines, highlights": "Внутренние линии, блики",
- "Inner lines": "Внутренние линии"
+ "The advanced settings above the icons change how strong the colors are and how heavy the lines. Each style keeps its own color and settings, so a change to one leaves the others as they are.": "В разделе «Дополнительные настройки» над иконками настраиваются насыщенность цветов и толщина линий. У каждого стиля свои цвет и настройки, поэтому изменение одного не затрагивает остальные.",
+ "Saturation, inner lines, outline": "Насыщенность, внутренние линии, контур",
+ "Saturation, inner lines, highlights, shadow": "Насыщенность, внутренние линии, блики, тень",
+ "Saturation, inner lines, highlights": "Насыщенность, внутренние линии, блики",
+ "Saturation, inner lines": "Насыщенность, внутренние линии",
+ "<0>saturation</0>: how strong the colors are, in percent, from 0 to 150. Default: 100.": "<0>saturation</0>: насыщенность цветов в процентах, от 0 до 150. По умолчанию: 100.",
+ "<0>--saturation</0>: how strong the colors are, from 0 to 1.5. Default: 1.": "<0>--saturation</0>: насыщенность цветов, от 0 до 1,5. По умолчанию: 1.",
+ "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "<0>Взять в проект</0> рядом с этими настройками даёт код, который их учитывает: изображение для веб-страницы и промпт, по которому Skill экспортирует иконки."
 }

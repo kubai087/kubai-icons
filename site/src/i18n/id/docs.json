@@ -1581,8 +1581,12 @@
  "The Accent style has a shadow on the ground. The Shadow switch in the advanced settings turns it off, also in what you copy and download.": "Gaya “Aksen” memiliki bayangan di permukaan. Sakelar “Bayangan” di “Setelan lanjutan” menghilangkannya, juga dari yang Anda salin dan unduh.",
  "Adjustable": "Dapat diatur",
  "Every style takes any color. To use one, pick it above the icons, put its name in an image address, or name it when you ask the skill for an icon.": "Setiap gaya bisa memakai warna apa pun. Untuk memakainya, pilih di atas ikon, tulis namanya di alamat gambar, atau sebutkan saat meminta ikon kepada skill.",
- "Inner lines, outline": "Garis dalam, garis tepi",
- "Inner lines, highlights, shadow": "Garis dalam, sorotan, bayangan",
- "Inner lines, highlights": "Garis dalam, sorotan",
- "Inner lines": "Garis dalam"
+ "The advanced settings above the icons change how strong the colors are and how heavy the lines. Each style keeps its own color and settings, so a change to one leaves the others as they are.": "“Setelan lanjutan” di atas ikon mengatur kekuatan warna dan ketebalan garis. Setiap gaya menyimpan warna dan pengaturannya sendiri, jadi mengubah satu gaya tidak memengaruhi yang lain.",
+ "Saturation, inner lines, outline": "Saturasi, garis dalam, garis tepi",
+ "Saturation, inner lines, highlights, shadow": "Saturasi, garis dalam, sorotan, bayangan",
+ "Saturation, inner lines, highlights": "Saturasi, garis dalam, sorotan",
+ "Saturation, inner lines": "Saturasi, garis dalam",
+ "<0>saturation</0>: how strong the colors are, in percent, from 0 to 150. Default: 100.": "<0>saturation</0>: kekuatan warna, dalam persen, dari 0 hingga 150. Default: 100.",
+ "<0>--saturation</0>: how strong the colors are, from 0 to 1.5. Default: 1.": "<0>--saturation</0>: kekuatan warna, dari 0 hingga 1,5. Default: 1.",
+ "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "<0>Gunakan di proyek</0>, di samping pengaturan ini, memberikan kode yang mengikutinya: gambar untuk halaman web dan prompt agar Skill mengekspor ikon."
 }

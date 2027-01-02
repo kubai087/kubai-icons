@@ -1581,8 +1581,12 @@
  "The Accent style has a shadow on the ground. The Shadow switch in the advanced settings turns it off, also in what you copy and download.": "Kiểu “Điểm nhấn” có bóng trên mặt đất. Công tắc “Bóng” trong “Cài đặt nâng cao” sẽ tắt bóng, kể cả trong những gì bạn sao chép và tải xuống.",
  "Adjustable": "Có thể điều chỉnh",
  "Every style takes any color. To use one, pick it above the icons, put its name in an image address, or name it when you ask the skill for an icon.": "Phong cách nào cũng dùng được mọi màu. Để dùng, hãy chọn phong cách phía trên các biểu tượng, ghi tên của nó trong địa chỉ hình ảnh, hoặc nêu tên khi yêu cầu skill vẽ biểu tượng.",
- "Inner lines, outline": "Nét bên trong, đường viền",
- "Inner lines, highlights, shadow": "Nét bên trong, vệt sáng, bóng",
- "Inner lines, highlights": "Nét bên trong, vệt sáng",
- "Inner lines": "Nét bên trong"
+ "The advanced settings above the icons change how strong the colors are and how heavy the lines. Each style keeps its own color and settings, so a change to one leaves the others as they are.": "Mục “Cài đặt nâng cao” phía trên các biểu tượng cho phép chỉnh độ bão hòa của màu và độ dày của nét. Mỗi kiểu giữ màu và thiết lập riêng, nên thay đổi một kiểu không ảnh hưởng đến các kiểu khác.",
+ "Saturation, inner lines, outline": "Độ bão hòa, nét bên trong, đường viền",
+ "Saturation, inner lines, highlights, shadow": "Độ bão hòa, nét bên trong, vệt sáng, bóng",
+ "Saturation, inner lines, highlights": "Độ bão hòa, nét bên trong, vệt sáng",
+ "Saturation, inner lines": "Độ bão hòa, nét bên trong",
+ "<0>saturation</0>: how strong the colors are, in percent, from 0 to 150. Default: 100.": "<0>saturation</0>: độ bão hòa của màu, tính theo phần trăm, từ 0 đến 150. Mặc định: 100.",
+ "<0>--saturation</0>: how strong the colors are, from 0 to 1.5. Default: 1.": "<0>--saturation</0>: độ bão hòa của màu, từ 0 đến 1,5. Mặc định: 1.",
+ "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "<0>Dùng trong dự án</0> bên cạnh các thiết lập này cung cấp mã theo đúng thiết lập: một hình ảnh để đặt vào trang web và một prompt để Skill xuất biểu tượng."
 }

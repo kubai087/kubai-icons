@@ -13,8 +13,8 @@ export type IsoModule = { id: IsoStyle; color: string; lines: IsoLine[]; file: s
 /** The lines within an icon, its bright edges (accent, soft) and its outline (draft, sticker). */
 export type IsoLine = "inner" | "edge" | "outer";
 export const ISO_LINES: IsoLine[] = ["inner", "edge", "outer"];
-/** `inner`, `edge`, `outer`: how heavy those lines are, 1 as drawn. `primary`: the main colour, if not the style's own. `dark`: for a dark page (soft). `shadow`: on the ground (accent). */
-export type IsoOptions = { id: string; size: number; primary?: string; dark?: boolean; shadow?: boolean } & Partial<Record<IsoLine, number>>;
+/** `inner`, `edge`, `outer`: how heavy those lines are, 1 as drawn. `primary`: the main colour, if not the style's own. `dark`: for a dark page (soft). `shadow`: on the ground (accent). `saturation`: how strong the colours are, 1 as drawn and 0 none. */
+export type IsoOptions = { id: string; size: number; primary?: string; saturation?: number; dark?: boolean; shadow?: boolean } & Partial<Record<IsoLine, number>>;
 export type IsoMotion = { hover: (on: boolean) => void };
 /** `embed`: the icon with its hover motion inside, as one piece of SVG. */
 export type IsoLook = { render: (name: string, o: IsoOptions) => string; embed: (name: string, o: IsoOptions) => string; show: (box: HTMLElement, name: string, o: IsoOptions) => IsoMotion };
@@ -52,10 +52,16 @@ export const WIDE = "(min-width: 40rem)";
 export const isoFile = (file: string) => asset(`/data/isometric/${file}`);
 
 /** The address of an icon as an image: see functions/api/isometric. */
-export function isoAddress(style: IsoStyle, name: string, { size, primary, dark, shadow = true, ...lines }: Omit<IsoOptions, "id">): string {
-  const query = new URLSearchParams({ size: String(size), ...(primary && { color: primary.replace("#", "") }), ...Object.fromEntries(ISO_LINES.flatMap((k) => ((lines[k] ?? 1) === 1 ? [] : [[k, String(Math.round(lines[k]! * 100))]]))), ...(dark && { dark: "1" }), ...(!shadow && { shadow: "0" }) });
+export function isoAddress(style: IsoStyle, name: string, { size, primary, saturation = 1, dark, shadow = true, ...lines }: Omit<IsoOptions, "id">): string {
+  const query = new URLSearchParams({ size: String(size), ...(primary && { color: primary.replace("#", "") }), ...(saturation !== 1 && { saturation: String(Math.round(saturation * 100)) }), ...Object.fromEntries(ISO_LINES.flatMap((k) => ((lines[k] ?? 1) === 1 ? [] : [[k, String(Math.round(lines[k]! * 100))]]))), ...(dark && { dark: "1" }), ...(!shadow && { shadow: "0" }) });
   return `${SITE_URL}/api/isometric/${style}/${name}.svg?${query}`;
 }
+
+/** The same look as options of the skill's export.mjs. */
+export const isoExportOptions = (style: IsoStyle, { size, primary, saturation = 1, dark, shadow = true, ...lines }: Omit<IsoOptions, "id">) => [
+  `--style ${style}`, `--size ${size}`, ...(primary ? [`--primary "${primary}"`] : []), ...(saturation !== 1 ? [`--saturation ${saturation}`] : []),
+  ...ISO_LINES.flatMap((k) => ((lines[k] ?? 1) === 1 ? [] : [`--${k} ${lines[k]}`])), ...(dark ? ["--dark"] : []), ...(shadow ? [] : ["--no-shadow"]),
+].join(" ");
 
 const looks = new Map<string, Promise<IsoLook>>();
 export function loadLook({ file }: Pick<IsoModule, "file">): Promise<IsoLook> {
@@ -217,7 +223,7 @@ export class IsoBoard {
     this.painter.stop();
   }
 
-  private keyOf({ style, ...o }: IsoPaint, name: string) { return `${name} ${style} ${o.size} ${o.primary ?? ""} ${ISO_LINES.map((k) => o[k] ?? 1).join(" ")} ${o.dark ? 1 : 0} ${o.shadow === false ? 0 : 1} ${window.devicePixelRatio}`; }
+  private keyOf({ style, ...o }: IsoPaint, name: string) { return `${name} ${style} ${o.size} ${o.primary ?? ""} ${o.saturation ?? 1} ${ISO_LINES.map((k) => o[k] ?? 1).join(" ")} ${o.dark ? 1 : 0} ${o.shadow === false ? 0 : 1} ${window.devicePixelRatio}`; }
   /** Back to the picture. */
   private still(cell: IsoCell) {
     cell.live?.remove();
@@ -254,8 +260,8 @@ export class IsoBoard {
     return [...cells.filter((c) => !wait(c)), ...cells.filter(wait)];
   }
   /** The sheets that show what is asked for, if any do. */
-  private sheetsOf({ style, size, primary, dark, shadow = true, inner = 1, edge = 1, outer = 1 }: IsoPaint) {
-    if (primary || !shadow || inner !== 1 || edge !== 1 || outer !== 1 || size > sheetSize(window.devicePixelRatio || 1)) return null;
+  private sheetsOf({ style, size, primary, saturation = 1, dark, shadow = true, inner = 1, edge = 1, outer = 1 }: IsoPaint) {
+    if (primary || saturation !== 1 || !shadow || inner !== 1 || edge !== 1 || outer !== 1 || size > sheetSize(window.devicePixelRatio || 1)) return null;
     const { sheets, night } = this.styles.find((s) => s.id === style)!;
     return (dark && night) || sheets;
   }

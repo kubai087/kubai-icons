@@ -1581,8 +1581,12 @@
  "The Accent style has a shadow on the ground. The Shadow switch in the advanced settings turns it off, also in what you copy and download.": "Le style « Accent » a une ombre au sol. L’interrupteur « Ombre » dans « Réglages avancés » la retire, y compris de ce que vous copiez et téléchargez.",
  "Adjustable": "Réglable",
  "Every style takes any color. To use one, pick it above the icons, put its name in an image address, or name it when you ask the skill for an icon.": "Chaque style accepte toutes les couleurs. Pour en utiliser un, choisissez-le au-dessus des icônes, mettez son nom dans une adresse d’image ou précisez-le quand vous demandez une icône au skill.",
- "Inner lines, outline": "Traits intérieurs, contour",
- "Inner lines, highlights, shadow": "Traits intérieurs, reflets, ombre",
- "Inner lines, highlights": "Traits intérieurs, reflets",
- "Inner lines": "Traits intérieurs"
+ "The advanced settings above the icons change how strong the colors are and how heavy the lines. Each style keeps its own color and settings, so a change to one leaves the others as they are.": "« Réglages avancés », au-dessus des icônes, règle l’intensité des couleurs et l’épaisseur des traits. Chaque style garde sa couleur et ses réglages : en modifier un ne change pas les autres.",
+ "Saturation, inner lines, outline": "Saturation, traits intérieurs, contour",
+ "Saturation, inner lines, highlights, shadow": "Saturation, traits intérieurs, reflets, ombre",
+ "Saturation, inner lines, highlights": "Saturation, traits intérieurs, reflets",
+ "Saturation, inner lines": "Saturation, traits intérieurs",
+ "<0>saturation</0>: how strong the colors are, in percent, from 0 to 150. Default: 100.": "<0>saturation</0> : l’intensité des couleurs, en pourcentage, de 0 à 150. Par défaut : 100.",
+ "<0>--saturation</0>: how strong the colors are, from 0 to 1.5. Default: 1.": "<0>--saturation</0> : l’intensité des couleurs, de 0 à 1,5. Par défaut : 1.",
+ "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "<0>Ajouter au projet</0>, à côté de ces réglages, fournit le code correspondant : une image à placer dans une page web et un prompt qui fait exporter les icônes par le Skill."
 }

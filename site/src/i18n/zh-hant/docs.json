@@ -1581,8 +1581,12 @@
  "The Accent style has a shadow on the ground. The Shadow switch in the advanced settings turns it off, also in what you copy and download.": "「點綴」風格帶有地面陰影，可在「進階設定」中用「陰影」開關關閉，複製和下載的檔案也會一併去掉陰影。",
  "Adjustable": "可調項",
  "Every style takes any color. To use one, pick it above the icons, put its name in an image address, or name it when you ask the skill for an icon.": "每種風格都可以任意換色。使用時，在圖示上方選擇風格，在圖片網址中寫上風格的英文名稱，或在請 Skill 繪製圖示時說明風格。",
- "Inner lines, outline": "內部線條、外輪廓",
- "Inner lines, highlights, shadow": "內部線條、高光、陰影",
- "Inner lines, highlights": "內部線條、高光",
- "Inner lines": "內部線條"
+ "The advanced settings above the icons change how strong the colors are and how heavy the lines. Each style keeps its own color and settings, so a change to one leaves the others as they are.": "圖示上方的進階設定可以調整顏色的純度和線條的粗細。每種風格的顏色和設定分別保存，修改其中一種不會影響其他風格。",
+ "Saturation, inner lines, outline": "純度、內部線條、外輪廓",
+ "Saturation, inner lines, highlights, shadow": "純度、內部線條、高光、陰影",
+ "Saturation, inner lines, highlights": "純度、內部線條、高光",
+ "Saturation, inner lines": "純度、內部線條",
+ "<0>saturation</0>: how strong the colors are, in percent, from 0 to 150. Default: 100.": "<0>saturation</0>：顏色的純度，以百分比表示，範圍為 0 到 150。預設：100。",
+ "<0>--saturation</0>: how strong the colors are, from 0 to 1.5. Default: 1.": "<0>--saturation</0>：顏色的純度，範圍為 0 到 1.5。預設：1。",
+ "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "設定旁的<0>套用風格</0>提供帶有目前設定的程式碼：一種是放進網頁的圖片，一種是讓 Skill 匯出圖示的提示詞。"
 }

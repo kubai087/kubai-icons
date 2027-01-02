@@ -474,5 +474,8 @@
   "Advanced settings": "उन्नत सेटिंग",
   "Followers": "फ़ॉलोअर",
   "Posts": "पोस्ट",
-  "Shadow": "छाया"
+  "Shadow": "छाया",
+  "Saturation": "सैचुरेशन",
+  "Reset saturation": "सैचुरेशन रीसेट करें",
+  "Use the Kubai Icons Isometric skill to export the icons this project needs.\nIf it is not installed, first copy the folder styles/isometric from {repo}\ninto your skills folder as kubai-icons-isometric.\nRun its export.mjs with these options, and name the icons with --only:\n{options}": "Kubai Icons Isometric Skill का इस्तेमाल करके इस प्रोजेक्ट के लिए ज़रूरी आइकन एक्सपोर्ट करें।\nअगर यह इंस्टॉल नहीं है, तो पहले {repo} से styles/isometric फ़ोल्डर को\nअपने skills फ़ोल्डर में kubai-icons-isometric नाम से कॉपी करें।\nexport.mjs को इन विकल्पों के साथ चलाएँ और आइकन के नाम --only से बताएँ:\n{options}"
 }

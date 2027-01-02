@@ -27,13 +27,13 @@ export function IconSearch({ ref, className, hint, shortHint, children, ...props
   return (
     <div ref={band} data-find className="sticky top-header z-35 -mx-gutter flex h-(--find) items-center bg-background/85 px-gutter backdrop-blur-xl">
       <div className="relative mx-auto w-full max-w-xl">
-        <SearchIcon className="pointer-events-none absolute top-1/2 start-4 size-5 -translate-y-1/2 text-muted-foreground" />
-        <Input ref={ref} data-own-search placeholder=" " className={cn("peer h-11 rounded-card ps-11.5 pe-12 text-body md:text-body lg:h-12", className)} {...props} />
+        <SearchIcon className="pointer-events-none absolute top-1/2 start-4 size-4.5 -translate-y-1/2 text-muted-foreground" />
+        <Input ref={ref} data-own-search placeholder=" " className={cn("peer h-11 rounded-card ps-11 pe-12 text-control shadow-(--search-shadow) md:text-control pointer-coarse:text-body lg:h-12", className)} {...props} />
         {/* The page's width picks the words, so they are the right ones before its script runs. */}
-        <span aria-hidden data-hint className={cn("pointer-events-none absolute inset-y-0 start-0 hidden max-w-full items-center border border-transparent ps-11.5 pe-12 text-body text-muted-foreground peer-placeholder-shown:flex", className)}>
+        <span aria-hidden data-hint className={cn("pointer-events-none absolute inset-y-0 start-0 hidden max-w-full items-center border border-transparent ps-11 pe-12 text-control text-placeholder pointer-coarse:text-body peer-placeholder-shown:flex", className)}>
           <span className="truncate sm:hidden">{shortHint}</span><span className="truncate max-sm:hidden">{hint}</span>
         </span>
-        <span aria-hidden data-asked className={cn("pointer-events-none absolute inset-y-0 start-0 flex max-w-full items-center border border-transparent ps-11.5 pe-12 text-body empty:after:truncate", className)} />
+        <span aria-hidden data-asked className={cn("pointer-events-none absolute inset-y-0 start-0 flex max-w-full items-center border border-transparent ps-11 pe-12 text-control pointer-coarse:text-body empty:after:truncate", className)} />
         <Kbd className={cn("absolute top-1/2 -translate-y-1/2 max-sm:hidden pointer-coarse:hidden", children ? "end-12" : "end-3.5")}>/</Kbd>
         {children}
       </div>

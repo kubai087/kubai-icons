@@ -1581,8 +1581,12 @@
  "The Accent style has a shadow on the ground. The Shadow switch in the advanced settings turns it off, also in what you copy and download.": "El estilo «Acento» tiene una sombra en el suelo. El interruptor «Sombra» de «Ajustes avanzados» la quita, también de lo que copias y descargas.",
  "Adjustable": "Ajustable",
  "Every style takes any color. To use one, pick it above the icons, put its name in an image address, or name it when you ask the skill for an icon.": "Todos los estilos admiten cualquier color. Para usar uno, elígelo encima de los iconos, pon su nombre en una dirección de imagen o indícalo al pedirle un icono al skill.",
- "Inner lines, outline": "Líneas interiores, contorno",
- "Inner lines, highlights, shadow": "Líneas interiores, brillos, sombra",
- "Inner lines, highlights": "Líneas interiores, brillos",
- "Inner lines": "Líneas interiores"
+ "The advanced settings above the icons change how strong the colors are and how heavy the lines. Each style keeps its own color and settings, so a change to one leaves the others as they are.": "En «Ajustes avanzados», encima de los iconos, se ajustan la intensidad de los colores y el grosor de las líneas. Cada estilo conserva su propio color y sus ajustes, así que cambiar uno no afecta a los demás.",
+ "Saturation, inner lines, outline": "Saturación, líneas interiores, contorno",
+ "Saturation, inner lines, highlights, shadow": "Saturación, líneas interiores, brillos, sombra",
+ "Saturation, inner lines, highlights": "Saturación, líneas interiores, brillos",
+ "Saturation, inner lines": "Saturación, líneas interiores",
+ "<0>saturation</0>: how strong the colors are, in percent, from 0 to 150. Default: 100.": "<0>saturation</0>: la intensidad de los colores, en porcentaje, de 0 a 150. Por defecto: 100.",
+ "<0>--saturation</0>: how strong the colors are, from 0 to 1.5. Default: 1.": "<0>--saturation</0>: la intensidad de los colores, de 0 a 1,5. Por defecto: 1.",
+ "<0>Use in project</0>, beside these settings, gives you code that follows them: an image to put on a web page, and a prompt that has the skill export the icons.": "<0>Usar en proyecto</0>, junto a estos ajustes, ofrece código que los aplica: una imagen para una página web y un prompt para que la Skill exporte los iconos."
 }

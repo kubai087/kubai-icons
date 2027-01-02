@@ -94,5 +94,18 @@ export const freshStyles = (): IconStyle[] => {
   return ([["layered", ix.icons], ["duotone", ix.duotone], ["line", ix.line]] as const).flatMap(([style, icons]) => (icons?.some((i) => i.new) ? [style] : []));
 };
 
+/** How many icons each entry of the sidebar lists, by style: all of them (""), those of a category, the new ones and those with two states. */
+export type RowCounts = Record<IconStyle, Record<string, number>>;
+export const rowCounts = (): RowCounts => {
+  const ix = index(), count = (icons: IconMeta[] = []) => {
+    // A new badge on an icon that is new itself is listed with it.
+    const fresh = new Set(icons.flatMap((i) => (i.new ? [i.name] : [])));
+    const rows: Record<string, number> = { "": 0, new: icons.filter((i) => i.new && !(i.base && fresh.has(i.base))).length };
+    for (const { base, category } of icons) if (!base) { rows[""]++; rows[category] = (rows[category] ?? 0) + 1; }
+    return rows;
+  };
+  return { layered: count(ix.icons), duotone: count(ix.duotone), line: { ...count(ix.line), states: ix.toggles.length } };
+};
+
 /** The icons on the showcase page's wall, as the build put them in their own chunk. */
 export const showcaseIcons = () => index().showcase ?? [];

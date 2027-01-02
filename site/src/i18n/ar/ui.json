@@ -474,5 +474,8 @@
   "Advanced settings": "إعدادات متقدمة",
   "Followers": "متابِع",
   "Posts": "منشور",
-  "Shadow": "الظل"
+  "Shadow": "الظل",
+  "Saturation": "التشبّع",
+  "Reset saturation": "إعادة التشبّع إلى الافتراضي",
+  "Use the Kubai Icons Isometric skill to export the icons this project needs.\nIf it is not installed, first copy the folder styles/isometric from {repo}\ninto your skills folder as kubai-icons-isometric.\nRun its export.mjs with these options, and name the icons with --only:\n{options}": "استخدم مهارة Kubai Icons Isometric لتصدير الأيقونات التي يحتاجها هذا المشروع.\nإذا لم تكن مثبّتة، فانسخ أولًا المجلد ⁦styles/isometric⁩ من {repo}\nإلى مجلد المهارات لديك باسم kubai-icons-isometric.\nشغّل export.mjs بهذه الخيارات وحدّد أسماء الأيقونات باستخدام --only:\n{options}"
 }

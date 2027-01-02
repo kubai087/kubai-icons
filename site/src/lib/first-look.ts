@@ -13,7 +13,7 @@ export const firstLookTools = String.raw`const css=[],add=(...r)=>css.push(...r)
 ring="box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--foreground) 60%,transparent)!important",
 pick=(g,v)=>add('[data-picks="'+g+'"] .still-thumb{--still:initial!important;color:var(--muted-foreground)!important}','[data-picks="'+g+'"] .still-thumb[data-value="'+v+'"]{--still:""!important;color:var(--foreground)!important}'),
 swatch=(i,c)=>{add('[data-spot]{box-shadow:none!important}','[data-spot="'+(i<0?"own":i)+'"]{'+ring+'}');if(i<0&&hex(c))add('[data-spot="own"]>span{background:'+c+'!important;border-color:transparent!important}','[data-spot="own"] svg{visibility:hidden}')},
-number=(f,n)=>add('[data-number="'+f+'"]>input{color:transparent!important}','[data-number="'+f+'"]::after{content:"'+n+'"}'),
+number=(f,n)=>add('[data-number="'+f+'"]>span{visibility:hidden}','[data-number="'+f+'"]::after{content:"'+n+'"}'),
 row=id=>add('[data-row]{background:none!important;color:var(--muted-foreground)!important}','[data-row='+text(id)+']{background:var(--muted)!important;color:var(--foreground)!important}','[data-row-name]{visibility:hidden}'),
 asked=q=>add('[data-find] [data-hint]{display:none!important}','[data-asked]::after{content:'+text(q)+'}'),
 done=()=>{if(css.length)document.head.append(Object.assign(document.createElement("style"),{id:"first-look",textContent:css.join("")}))},

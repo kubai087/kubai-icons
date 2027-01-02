@@ -6,22 +6,21 @@ import { useState } from "react";
 import { CodeBlock } from "@/components/code-block";
 import { DocLink } from "@/components/doc-link";
 import { FeedbackLink } from "@/components/feedback-link";
+import { ApplyStyle } from "./apply-style";
 import { OpenRow } from "./open-row";
 import { Segmented } from "@/components/kit/segmented";
 import { StyleCommandNote } from "@/components/style-command-note";
 import { NumberInput } from "@/components/kit/number-input";
 import { StyleSlider } from "@/components/kit/style-slider";
-import { ChevronDownIcon, InfoIcon, RocketIcon, SlidersIcon } from "@/components/kit/ui-icons";
+import { ChevronDownIcon, RocketIcon, SlidersIcon } from "@/components/kit/ui-icons";
 import { Button } from "@/components/ui/button";
-import { Drawer, DrawerBody, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger, drawerEnd } from "@/components/ui/drawer";
-import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "@/components/ui/popover";
+import { Popover, PopoverContent, PopoverDescription, PopoverTrigger } from "@/components/ui/popover";
 import { Slider } from "@/components/ui/slider";
 import { ENGINE_VERSION, LINE_SHAPES, pointOf, shapeAt, shapeCommand, type LineShape } from "@/lib/line";
 import { setLineSettings, useLineSettings } from "@/lib/line-settings";
 import { retryShapes, useEngineState, warmShapes } from "@/lib/line-shape";
 import { track } from "@/lib/analytics";
 import { useTr } from "@/lib/use-locale";
-import { usePhone } from "@/lib/use-phone";
 import { textLink } from "@/components/kit/styles";
 import { cn } from "@/lib/utils";
 
@@ -76,42 +75,16 @@ function Alpha() {
   );
 }
 
-/** The command and what it works with, in a popover, or in a drawer on phones. */
-function ApplyStyle() {
+/** The command and what it works with. */
+function ApplyShape() {
   const tr = useTr();
-  const phone = usePhone();
-  const look = "group/use tap relative inline-flex shrink-0 items-center gap-1 text-control";
-  const name = <><span className={cn(textLink, "group-hover/use:decoration-foreground/70")}>{tr("Use in project", "应用风格")}</span><InfoIcon className="size-3.5 text-muted-foreground transition-colors group-hover/use:text-foreground group-aria-expanded/use:text-foreground" /></>;
-  const title = tr("Use this style in a project", "把当前风格应用到项目");
-  const note = tr("Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid, React Native and plain JavaScript", "在项目根目录运行，当前支持线性图标（React、Vue、Svelte、Solid、React Native 与原生 JavaScript）");
-  const guide = <DocLink href="/docs/guides/style-engine/" about={tr("Style engine", "风格引擎")} />;
-  if (phone) {
-    return (
-      <Drawer>
-        <DrawerTrigger className={look}>{name}</DrawerTrigger>
-        <DrawerContent>
-          <DrawerBody className={cn("flex flex-col gap-4 px-panel pt-5", drawerEnd)}>
-            <DrawerTitle className="pe-10">{title}</DrawerTitle>
-            <ShapeCommand via="controls" />
-            <DrawerDescription>{note}</DrawerDescription>
-            {guide}
-          </DrawerBody>
-        </DrawerContent>
-      </Drawer>
-    );
-  }
   return (
-    <Popover>
-      <PopoverTrigger className={look}>{name}</PopoverTrigger>
-      <PopoverContent align="start" className="w-96 max-w-[calc(100vw-2rem)] gap-3 p-4">
-        <div className="flex items-baseline justify-between gap-3">
-          <PopoverTitle>{title}</PopoverTitle>
-          <span className="shrink-0">{guide}</span>
-        </div>
-        <ShapeCommand via="controls" />
-        <PopoverDescription>{note}</PopoverDescription>
-      </PopoverContent>
-    </Popover>
+    <ApplyStyle
+      guide={<DocLink small href="/docs/guides/style-engine/" about={tr("Style engine", "风格引擎")} />}
+      note={tr("Run it in your project’s root folder. Supports line icons in React, Vue, Svelte, Solid, React Native and plain JavaScript", "在项目根目录运行，当前支持线性图标（React、Vue、Svelte、Solid、React Native 与原生 JavaScript）")}
+    >
+      <ShapeCommand via="controls" />
+    </ApplyStyle>
   );
 }
 
@@ -148,7 +121,7 @@ export function StyleEngineRow({ open }: { open: boolean }) {
     <OpenRow open={open} onPointerEnter={warm} onFocus={warm}>
       <div className="pt-3 pb-0.5">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3 sm:flex-nowrap">
-          <ApplyStyle />
+          <ApplyShape />
           <div className="flex min-w-0 flex-1 items-center gap-2 max-sm:basis-full">
             <StyleSlider
               value={at ?? Math.round((1 - shape.corner) * 100)}

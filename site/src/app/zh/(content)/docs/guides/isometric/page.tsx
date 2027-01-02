@@ -21,14 +21,16 @@ export default function Page() {
       <table className="stack-phone">
         <thead><tr><th>风格</th><th>外观</th><th>适用场景</th><th>可调项</th></tr></thead>
         <tbody>
-          <tr><td>线稿</td><td>浅灰底上的细线，加一处淡淡的点缀色</td><td>文档和内容密集的页面</td><td>内描边、外描边</td></tr>
-          <tr><td>点缀</td><td>冷灰色加一个主色，地面有投影</td><td>后台、硬件和工业类产品</td><td>内描边、高光、投影</td></tr>
-          <tr><td>柔光</td><td>棚拍光影，投影柔和，少量亚克力</td><td>产品页和功能介绍</td><td>内描边、高光</td></tr>
-          <tr><td>棱面</td><td>直角、硬边</td><td>技术和数据类产品</td><td>内描边</td></tr>
-          <tr><td>贴纸</td><td>深色描边，内部只有一道渐变</td><td>需要醒目的位置</td><td>内描边、外描边</td></tr>
+          <tr><td>线稿</td><td>浅灰底上的细线，加一处淡淡的点缀色</td><td>文档和内容密集的页面</td><td>纯度、内描边、外描边</td></tr>
+          <tr><td>点缀</td><td>冷灰色加一个主色，地面有投影</td><td>后台、硬件和工业类产品</td><td>纯度、内描边、高光、投影</td></tr>
+          <tr><td>柔光</td><td>棚拍光影，投影柔和，少量亚克力</td><td>产品页和功能介绍</td><td>纯度、内描边、高光</td></tr>
+          <tr><td>棱面</td><td>直角、硬边</td><td>技术和数据类产品</td><td>纯度、内描边</td></tr>
+          <tr><td>贴纸</td><td>深色描边，内部只有一道渐变</td><td>需要醒目的位置</td><td>纯度、内描边、外描边</td></tr>
         </tbody>
       </table>
       <p>每种风格都可以任意换色。使用时，在图标上方选择风格，在图片地址中写上风格的英文名，或在请 Skill 画图标时说明风格。</p>
+      <p>图标上方的高级设置可以调整颜色的纯度和描边的粗细。每种风格的颜色和设置分别保存，修改其中一种不影响其他风格。</p>
+      <p>设置左侧的<strong>应用风格</strong>提供带有当前设置的代码：一种是放进网页的图片，一种是让 Skill 导出图标的提示词。</p>
       <p>一个产品中建议只用一种风格。图标按 64–200 像素设计；小于 48 像素时，改用<Link href="/zh/docs/guides/duotone/">双色</Link>或<Link href="/zh/docs/guides/line/">线性</Link>图标。</p>
       <h2>获取图标</h2>
       <p>点击图标打开详情，设置风格、颜色、描边粗细和尺寸。不需要安装软件包。详情中提供：</p>
@@ -57,6 +59,7 @@ export default function Page() {
       <ul>
         <li>风格：<code>draft</code>（线稿）、<code>accent</code>（点缀）、<code>soft</code>（柔光）、<code>facet</code>（棱面）或 <code>sticker</code>（贴纸）。</li>
         <li><code>color</code>：主色，六位十六进制色值。不填时使用该风格的默认色。</li>
+        <li><code>saturation</code>：颜色的纯度，单位为百分比，范围 0–150，默认 100。</li>
         <li><code>size</code>：宽高，单位为像素，范围 16–1024，默认 128。线条粗细随尺寸变化，请按实际显示的尺寸填写。</li>
         <li><code>inner</code>：图标内部线条的粗细，单位为百分比，范围 25–200，默认 100。</li>
         <li><code>edge</code>：边缘高光的宽度，取值相同，仅对点缀和柔光有效。</li>

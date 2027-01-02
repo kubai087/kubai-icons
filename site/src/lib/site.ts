@@ -256,6 +256,22 @@ Export them as SVG that moves on hover.`,
 风格：柔光。主色：#0FBF8C。尺寸：128 像素。
 导出为悬停时有动效的 SVG。`,
   );
+/** A prompt that has the isometric skill export icons with a look. */
+export const exportIsoSkillPrompt = (options: string, locale: Locale = "en") =>
+  pick(
+    locale,
+    `Use the Kubai Icons Isometric skill to export the icons this project needs.
+If it is not installed, first copy the folder styles/isometric from {repo}
+into your skills folder as kubai-icons-isometric.
+Run its export.mjs with these options, and name the icons with --only:
+{options}`,
+    `使用 Kubai Icons Isometric Skill，导出这个项目需要的图标。
+如尚未安装，请先将 {repo} 中的 styles/isometric 文件夹
+复制到你的 skills 文件夹中，目录名为 kubai-icons-isometric。
+运行其中的 export.mjs 时使用以下参数，并用 --only 指定图标名：
+{options}`,
+    { options, repo: REPO },
+  );
 /** A prompt that has a coding agent clone or update the skill in its skills folder. */
 export const installSkillPrompt = (locale: Locale = "en") =>
   pick(
