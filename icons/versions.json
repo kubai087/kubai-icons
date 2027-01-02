@@ -1135,5 +1135,31 @@
     "water-purifier",
     "weather-station",
     "work-order"
+  ],
+  "0.43.0": [
+    "file-doc",
+    "file-md",
+    "file-ofd",
+    "file-ppt",
+    "file-txt",
+    "file-xls",
+    "language-ar",
+    "language-de",
+    "language-en",
+    "language-es",
+    "language-fr",
+    "language-it",
+    "language-ja",
+    "language-ko",
+    "language-pt",
+    "language-ru",
+    "language-th",
+    "language-tr",
+    "language-vi",
+    "language-zh-hans",
+    "language-zh-hant",
+    "text-split-2",
+    "text-split-3",
+    "text-split-4"
   ]
 }
