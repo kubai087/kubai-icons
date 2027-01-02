@@ -18,11 +18,7 @@
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hover-dark.webp">
-    <source media="(prefers-color-scheme: light)" srcset="assets/hover.webp">
-    <img src="assets/hover.webp" alt="Sixteen icons opening one after another on hover: a folder opens, an envelope unseals, a calendar turns a page, a lock springs open, a gear turns">
-  </picture>
+  <img src="assets/hover.webp" alt="Sixteen icons opening one after another on hover: a folder opens, an envelope unseals, a calendar turns a page, a lock springs open, a gear turns">
 </p>
 
 <p align="center"><strong>Sponsors</strong></p>
@@ -59,11 +55,7 @@ Every style takes any color and has a hover motion that acts out what the icon s
 Every icon is a back piece, optional white content and a front piece, like a folder holding a sheet of paper. Its gradients, outlines and shadows all derive from one accent color, so a single value repaints the whole icon.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/palettes-dark.webp">
-    <source media="(prefers-color-scheme: light)" srcset="assets/palettes.webp">
-    <img src="assets/palettes.webp" alt="Eight icons moving through seven palettes: one color per icon, five clear tones, and black">
-  </picture>
+  <img src="assets/palettes.webp" alt="Eight icons moving through seven palettes: one color per icon, five clear tones, and black">
 </p>
 
 ### Two-tone
@@ -71,11 +63,7 @@ Every icon is a back piece, optional white content and a front piece, like a fol
 Solid icons on a 16 grid, made for navigation, buttons and lists. The image shows a selection.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/duotone-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/readme/duotone-light.png">
-    <img src="assets/readme/duotone-light.png" alt="Sixty-four two-tone solid icons in four rows, from a folder, a calendar and a camera to a rocket, a flask and a planet, and variants with a plus, a check, a sparkle or an off slash">
-  </picture>
+  <img src="assets/readme/duotone.png" alt="Sixty-four two-tone solid icons in four rows, from a folder, a calendar and a camera to a rocket, a flask and a planet, and variants with a plus, a check, a sparkle or an off slash">
 </p>
 
 ### Line
@@ -83,11 +71,7 @@ Solid icons on a 16 grid, made for navigation, buttons and lists. The image show
 Line icons on a 24 grid, made to sit beside text. One drawing gives four variants, from top to bottom: line, line two-tone, solid and solid tint.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/line-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/readme/line-light.png">
-    <img src="assets/readme/line-light.png" alt="Sixteen line icons, among them a house, a gear, a calendar, a map pin and a rocket, each in four variants: line, line two-tone, solid and solid tint">
-  </picture>
+  <img src="assets/readme/line.png" alt="Sixteen line icons, among them a house, a gear, a calendar, a map pin and a rocket, each in four variants: line, line two-tone, solid and solid tint">
 </p>
 
 ### Isometric icons
@@ -95,11 +79,7 @@ Line icons on a 24 grid, made to sit beside text. One drawing gives four variant
 Each object is drawn once and rendered in five styles, shown from top to bottom:
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/isometric-dark.webp">
-    <source media="(prefers-color-scheme: light)" srcset="assets/readme/isometric-light.webp">
-    <img src="assets/readme/isometric-light.webp" alt="Eight isometric icons playing their hover motion in five rows, one for each style: a cloud with an arrow, a shield, a database, a laptop, a credit card, a camera, a server rack and a conveyor belt">
-  </picture>
+  <img src="assets/readme/isometric.webp" alt="Eight isometric icons playing their hover motion in five rows, one for each style: a cloud with an arrow, a shield, a database, a laptop, a credit card, a camera, a server rack and a conveyor belt">
 </p>
 
 | Style | Looks | Suits |
@@ -242,11 +222,7 @@ Describe the icons you need in plain language. The skill does not have to be nam
 The agent picks an everyday object for each feature, draws it after the closest of 66 worked examples, then checks its own screenshots beside existing icons and repeats until the checklist passes. The result is animated SVG with JavaScript, or static SVG.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/skill-dark.webp">
-    <source media="(prefers-color-scheme: light)" srcset="assets/skill.webp">
-    <img src="assets/skill.webp" alt="Six icons on hover: an alarm clock rings, a notebook opens, a scan line sweeps a QR code, a door opens to an exit arrow, a calculator key presses, a compass needle settles north">
-  </picture>
+  <img src="assets/skill.webp" alt="Six icons on hover: an alarm clock rings, a notebook opens, a scan line sweeps a QR code, a door opens to an exit arrow, a calculator key presses, a compass needle settles north">
 </p>
 
 <p align="center"><sub>Drawn in a blind test by a new Claude session given only <code>SKILL.md</code> and <code>PROMPT.md</code>. Gaps found in each blind test are then closed in the rules.</sub></p>
