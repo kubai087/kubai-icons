@@ -3,13 +3,18 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
-/* Between phones and wide screens, where the line icons' controls don't fit on one line (browser/icon-controls.tsx). In the languages
-   with the shorter words they fit sooner. */
+/* Between phones and wide screens, where the line icons' controls don't fit on one line with the style engine's name on it
+   (browser/icon-controls.tsx): `tight` is where they do without the name, and `split` where they take two lines. Both depend on how long
+   the language's words are. */
 @custom-variant split {
-  @media (width >= 40rem) and (width < 59rem) { @slot; }
-  @media (width >= 59rem) and (width < 64rem) {
-    &:not(:is(:lang(en), :lang(zh), :lang(ja), :lang(ko), :lang(hi), :lang(ar), :lang(tr))) { @slot; }
-  }
+  @media (width >= 40rem) and (width < 52rem) { @slot; }
+  @media (width >= 52rem) and (width < 57rem) { &:is(:lang(de), :lang(id), :lang(pt), :lang(ru)) { @slot; } }
+  @media (width >= 57rem) and (width < 64rem) { &:lang(ru) { @slot; } }
+}
+@custom-variant tight {
+  @media (width >= 52rem) and (width < 57rem) { &:not(:is(:lang(de), :lang(id), :lang(pt), :lang(ru))) { @slot; } }
+  @media (width >= 57rem) and (width < 59rem) { &:not(:lang(ru)) { @slot; } }
+  @media (width >= 59rem) and (width < 64rem) { &:is(:lang(de), :lang(es), :lang(fr), :lang(id), :lang(it), :lang(pt), :lang(vi)) { @slot; } }
 }
 
 @theme inline {

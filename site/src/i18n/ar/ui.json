@@ -453,12 +453,10 @@
   "Browse isometric icons": "تصفح أيقونات 2.5D",
   "Copy animated SVG": "نسخ SVG المتحرك",
   "Copy image address": "نسخ عنوان الصورة",
-  "Five styles for feature sections and slides, in any color, with hover motion.": "خمسة أنماط لأقسام الميزات والعروض التقديمية، بأي لون ومع حركة عند التمرير.",
   "Flat": "مسطّحة",
   "Install the Kubai Icons Isometric skill for me:\ncopy the folder styles/isometric from {repo}\ninto your skills folder as kubai-icons-isometric\n(~/.claude/skills in Claude Code, ~/.agents/skills in Codex;\nif it's already there, replace it with the latest version),\nmake sure SKILL.md exists in that folder, and tell me when it's ready.": "ثبّت مهارة Kubai Icons Isometric لي:\nانسخ المجلد ⁦styles/isometric⁩ من {repo}\nإلى مجلد المهارات لديك باسم kubai-icons-isometric\n(⁦~/.claude/skills⁩ في Claude Code، و ⁦~/.agents/skills⁩ في Codex؛\nوإذا كان موجودًا بالفعل، فاستبدله بأحدث إصدار)،\nوتأكد من وجود ملف SKILL.md داخل ذلك المجلد، ثم أخبرني عندما تصبح جاهزة.",
   "Kind of icons": "نوع الأيقونات",
   "More formats": "صيغ أخرى",
-  "New: isometric icons": "الآن بأسلوب 2.5D أيضًا",
   "Search isometric icons for “{query}”": "البحث عن «{query}» في أيقونات 2.5D",
   "Inner lines": "الخطوط الداخلية",
   "Outline": "الحد الخارجي",
@@ -480,5 +478,7 @@
   "Advanced": "متقدمة",
   "cloud": "سحابة",
   "orange": "برتقالية",
-  "celebrate": "احتفال"
+  "celebrate": "احتفال",
+  "Isometric icons are here": "أيقونات 2.5D متوفرة الآن",
+  "Five styles in any color, animated on hover. Made for feature sections and slides.": "خمسة أنماط بأي لون تريده، تتحرك عند تمرير المؤشر. مناسبة لأقسام الميزات والعروض التقديمية."
 }

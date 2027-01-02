@@ -95,12 +95,13 @@ const warm = () => { warmShapes().catch(() => { /* the row says so */ }); };
 export function StyleEngineHead({ open, onOpen, className }: { open: boolean; onOpen: (open: boolean) => void; className?: string }) {
   const tr = useTr();
   return (
-    <div className={cn("relative flex h-8 w-fit items-center gap-1.5 rounded-control px-2 text-control transition-colors hover:bg-muted max-sm:-ms-2 pointer-coarse:h-10", open && "bg-muted", className)} onPointerEnter={warm} onFocus={warm} data-kubai-trigger>
+    <div className={cn("relative flex h-8 w-fit items-center gap-1.5 rounded-control px-2 text-control transition-colors hover:bg-muted max-sm:-ms-2 pointer-coarse:h-10", open && "bg-muted", className)} onPointerEnter={warm} onFocus={warm}>
       <button type="button" aria-expanded={open} onClick={() => onOpen(!open)} className="flex items-center gap-1.5 font-semibold outline-none after:absolute after:inset-0 after:rounded-control focus-visible:after:outline-2 focus-visible:after:outline-(--focus) in-data-pointer:after:outline-none">
         <RocketIcon className="size-4" />
-        {tr("Style engine", "风格引擎")}
+        <span className="tight:sr-only">{tr("Style engine", "风格引擎")}</span>
+        <span aria-hidden data-tip={tr("Style engine", "风格引擎")} className="absolute inset-0 z-10 hidden tight:block" />
       </button>
-      <span className="relative z-10 inline-flex"><Alpha /></span>
+      <span className="relative z-10 inline-flex tight:hidden"><Alpha /></span>
       <ChevronDownIcon className={cn("pointer-events-none size-4 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none", open && "rotate-180")} />
     </div>
   );
