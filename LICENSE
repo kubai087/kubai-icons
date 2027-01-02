@@ -7,6 +7,11 @@ PROMPT.md and SKILL.md, the engine in src/engine.js, the example icons in
 src/icons.js, the gallery in index.html and src/app.js, the self-check in
 scripts/, the early versions in history/, and the documentation and images.
 
+The styles in styles/ are part of the Skill too, also where one is released as a
+skill of its own. The "code of a style" is its .mjs files and the folders and
+pages they use, such as looks/ in the isometric style. The "documents of a style"
+are its SKILL.md, GUIDE.md, CATALOG.md and CHANGELOG.md, as far as it has them.
+
 The Skill is source-available, not open source. You may use it as set out below.
 All other rights are reserved.
 
@@ -54,15 +59,15 @@ All other rights are reserved.
 4. Shipping icons with the engine
 
    Your Output needs the engine to run. You may copy src/engine.js,
-   src/icons.js, src/app.js, index.html and scripts/ into a project that holds
-   your icon set, change them as that project needs, and distribute that
-   project inside your products, or on its own where section 3 allows,
-   commercial or not, as long as:
+   src/icons.js, src/app.js, index.html and scripts/, or the code of a style,
+   into a project that holds your icon set, change them as that project needs,
+   and distribute that project inside your products, or on its own where
+   section 3 allows, commercial or not, as long as:
 
    (a) the copyright notice at the top of each copied file stays in place; and
-   (b) the project does not include PROMPT.md, SKILL.md, or text copied,
-       adapted or translated from them, and is not offered as a skill, prompt
-       or template for generating icons.
+   (b) the project does not include PROMPT.md, SKILL.md, the documents of a
+       style, or text copied, adapted or translated from any of them, and is
+       not offered as a skill, prompt or template for generating icons.
 
 5. Private changes
 
@@ -79,8 +84,8 @@ All other rights are reserved.
 7. What you may not do
 
    - Distribute a modified version of the Skill, or any work that copies,
-     adapts or translates PROMPT.md or SKILL.md, except as sections 4 and 6
-     allow.
+     adapts or translates PROMPT.md, SKILL.md or the documents of a style,
+     except as sections 4 and 6 allow.
    - Present the Skill or any part of it under another name or as your own
      work, or remove or change its copyright and license notices.
    - Sell, rent or sublicense the Skill itself, or charge for access to it.

@@ -17,7 +17,8 @@ describe('the skill scripts without a browser', () => {
   it.each([
     ['scripts/check.mjs', '文件夹'],
     ['styles/duotone/check.mjs', 'folder'],
-    ['styles/line/check.mjs', 'lock']
+    ['styles/line/check.mjs', 'lock'],
+    ['styles/isometric/check.mjs', 'lock']
   ])('%s reports that nothing was checked', (script, icon) => {
     const out = path.join(tmp, script);
     const r = run(script, '--only', icon, '--out', out);
@@ -30,7 +31,8 @@ describe('the skill scripts without a browser', () => {
   it.each([
     ['scripts/export.mjs', '文件夹'],
     ['styles/duotone/export.mjs', 'folder'],
-    ['styles/line/export.mjs', 'lock']
+    ['styles/line/export.mjs', 'lock'],
+    ['styles/isometric/export.mjs', 'lock']
   ])('%s still exports', (script, icon) => {
     const out = path.join(tmp, script);
     expect(run(script, '--only', icon, '--out', out).status).toBe(0);

@@ -33,6 +33,7 @@ export function lights(motion, at, accent) {
 }
 /** Mounts a motion as mount() does, with a light for the parts that fade. */
 export function animate(svg, motion, { redraw, accent } = {}) {
+  if (!motion) return mount(svg);
   const at = {}, all = [...svg.querySelectorAll('[data-n]')]; for (const el of all) if (el.dataset.at) at[el.dataset.n] = el.dataset.at.split(' ').map(Number);
   const names = new Set(fading(motion, at).filter((n) => all.some((el) => el.dataset.n === n)));
   for (const el of all) {
