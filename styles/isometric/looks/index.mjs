@@ -9,7 +9,7 @@ import * as facet from './facet/index.mjs';
 import * as sticker from './sticker/index.mjs';
 
 export const LOOKS = { draft, accent, soft, facet, sticker };
-/** An icon as SVG text. o: { id, size, primary, inner, moving }, and { outer } for draft and sticker, { edge } for accent and soft, { dark } for soft, { shadow } for accent. */
+/** An icon as SVG text. o: { id, size, primary, saturation, inner, moving }, and { outer } for draft and sticker, { edge } for accent and soft, { dark } for soft, { shadow } for accent. */
 export const render = (look, name, o) => LOOKS[look].render(name, o);
 /** Draws an icon into an element and mounts its motion. Returns what mount() of motion.mjs returns. */
 export const show = (box, look, name, o) => play.show(box, LOOKS[look], name, o);

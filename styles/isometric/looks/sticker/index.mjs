@@ -7,6 +7,7 @@ import * as kit from './kit.mjs';
 import { ICONS as OWN, HOVER } from './own.mjs';
 import { TUNE } from './tune.mjs';
 import { flat } from './flat.mjs';
+import { saturate } from '../color.mjs';
 import { slim } from '../slim.mjs';
 
 export const label = '贴纸';
@@ -37,24 +38,24 @@ function named(svg, part) {
 }
 /** Whether there is an icon of this name. */
 export const has = (name) => Object.hasOwn(SHARED, name);
-/** An icon as SVG text. moving: keep the names that motion needs. inner, outer: how heavy the lines within and the outline are, 1 as drawn. */
-export const render = (name, { id = name, size = 128, primary, inner, outer, moving = false } = {}) => slim(flat(OWN[name] ? own(name, id, { moving }) : solid.render(SHARED[name], { id, moving, tune: tune(name), fades: moving ? fades(name) : undefined }), { size, color: primary, inner, outer }).replace(/ role="img" aria-label="[^"]*"/, '').replace('<svg ', `<svg width="${size}" height="${size}" `));
+/** An icon as SVG text. moving: keep the names that motion needs. saturation: how strong the colours are, 1 as drawn. inner, outer: how heavy the lines within and the outline are, 1 as drawn. */
+export const render = (name, { id = name, size = 128, primary, saturation, inner, outer, moving = false } = {}) => slim(saturate(flat(OWN[name] ? own(name, id, { moving }) : solid.render(SHARED[name], { id, moving, tune: tune(name), fades: moving ? fades(name) : undefined }), { size, color: primary, inner, outer }).replace(/ role="img" aria-label="[^"]*"/, '').replace('<svg ', `<svg width="${size}" height="${size}" `), saturation));
 /** The parts that turn in depth, as functions that give the whole icon with the part at an angle. */
 const whole = (name, id) => OWN[name] ? (OWN[name].turns ? { [OWN[name].turns]: (angle) => own(name, `${id}-t`, { moving: true, angle }) } : {}) : Object.fromEntries(Object.entries(REDRAW[name] ?? {}).map(([part, draw]) => [part, solid.turner(SHARED[name], part, draw, { id, tune: tune(name), fades: fades(name) })]));
 /** A part lies in the outline and in the artwork: each gets its own half of the icon drawn at the angle. svg: the icon on the page. */
-export function turns(name, { id, size, primary, inner, outer }, svg) {
+export function turns(name, { id, size, primary, saturation, inner, outer }, svg) {
   const made = whole(name, id), redraw = {};
   for (const part of Object.keys(made)) {
     const all = [...svg.querySelectorAll(`[data-n="${part}"]`)], hold = document.createElement('div'); let at, pieces;
     redraw[part] = (angle, el) => {
-      if (at !== angle) { at = angle; hold.innerHTML = flat(made[part](angle), { size, color: primary, inner, outer }); pieces = [...hold.querySelectorAll(`[data-n="${part}"]`)].map((e) => e.innerHTML); }
+      if (at !== angle) { at = angle; hold.innerHTML = saturate(flat(made[part](angle), { size, color: primary, inner, outer }), saturation); pieces = [...hold.querySelectorAll(`[data-n="${part}"]`)].map((e) => e.innerHTML); }
       const i = all.indexOf(el); return (i === all.length - 1 ? hold.querySelector('defs').outerHTML : '') + (pieces[i] ?? '');
     };
   }
   return redraw;
 }
 /** The same as text, for embed.mjs: a part at an angle, once for each of its groups in the file. */
-export const frames = (name, { id, size, primary, inner, outer }) => Object.fromEntries(Object.entries(whole(name, id)).map(([part, made]) => [part, (angle, els) => {
-  const art = flat(made(angle), { size, color: primary, inner, outer }), all = named(art, part), defs = art.match(/<defs>[\s\S]*?<\/defs>/)?.[0] ?? '';
+export const frames = (name, { id, size, primary, saturation, inner, outer }) => Object.fromEntries(Object.entries(whole(name, id)).map(([part, made]) => [part, (angle, els) => {
+  const art = saturate(flat(made(angle), { size, color: primary, inner, outer }), saturation), all = named(art, part), defs = art.match(/<defs>[\s\S]*?<\/defs>/)?.[0] ?? '';
   return els.map((_, i) => (i === els.length - 1 ? defs : '') + (all[i] ?? ''));
 }]));

@@ -7,12 +7,12 @@ import { look, BLUE } from './kit.mjs';
 import { ICONS as OWN, HOVER, REDRAW } from './own.mjs';
 import { RECIPES } from './recipes.mjs';
 import { choose } from './choose.mjs';
-import { mover, redness } from '../color.mjs';
+import { mover, redness, saturate } from '../color.mjs';
 import { slim } from '../slim.mjs';
 
 export const label = '点缀';
-export const color = BLUE;
-// The artwork is mixed in its own violet blue with red accents; another main colour takes the place of the blue.
+export const color = '#F97316';
+// The artwork is mixed in a violet blue with red accents; the main colour takes the place of the blue.
 const dyed = mover(BLUE, [262, 300]), made = new Map(), still = new Map();
 const icon = (name) => { if (!made.has(name)) made.set(name, OWN[name] ?? { ...SHARED[name], recipe: RECIPES[name] ?? choose(SHARED[name]) }); return made.get(name); };
 const red = (primary = color) => redness(primary), drawn = (name, { id, size, primary, inner, edge }) => look(icon(name), { id, size, inner, edge, onRed: red(primary) > .3 });
@@ -31,10 +31,10 @@ export const lines = ['inner', 'edge'];
 export const motion = (name) => { if (!still.has(name)) still.set(name, held((OWN[name] && HOVER[name]) ?? MOTIONS[name])); return still.get(name); };
 /** Whether there is an icon of this name. */
 export const has = (name) => Object.hasOwn(SHARED, name);
-/** An icon as SVG text. moving: keep the names that motion needs. shadow: the flat shadow on the ground. inner, edge: how heavy the fine lines and the bright edges are, 1 as drawn. */
-export const render = (name, { id = name, size = 128, primary, inner, edge, moving = false, shadow = true } = {}) => {
+/** An icon as SVG text. moving: keep the names that motion needs. shadow: the flat shadow on the ground. saturation: how strong the colours are, 1 as drawn. inner, edge: how heavy the fine lines and the bright edges are, 1 as drawn. */
+export const render = (name, { id = name, size = 128, primary, saturation, inner, edge, moving = false, shadow = true } = {}) => {
   let out = dye(drawn(name, { id, size, primary, inner, edge }).art, primary); if (!moving) out = out.replace(/ data-(?:n|at)="[^"]*"/g, '');
-  return slim(shadow ? out : out.replace(/<g class="ap-shadow"[\s\S]*?<\/g>/g, ''));
+  return slim(saturate(shadow ? out : out.replace(/<g class="ap-shadow"[\s\S]*?<\/g>/g, ''), saturation));
 };
 /** The parts that turn in depth, as functions that give their artwork at an angle. */
-export const turns = (name, { id, size, primary, inner, edge }) => { const parts = (OWN[name] ? REDRAW[name] : TURNS[name]) ?? {}, s = Object.keys(parts).length ? drawn(name, { id, size, primary, inner, edge }) : null; return Object.fromEntries(Object.entries(parts).map(([part, draw]) => [part, (angle) => slim(dye(s.again(part, () => draw(s, angle)), primary))])); };
+export const turns = (name, { id, size, primary, saturation, inner, edge }) => { const parts = (OWN[name] ? REDRAW[name] : TURNS[name]) ?? {}, s = Object.keys(parts).length ? drawn(name, { id, size, primary, inner, edge }) : null; return Object.fromEntries(Object.entries(parts).map(([part, draw]) => [part, (angle) => slim(saturate(dye(s.again(part, () => draw(s, angle)), primary), saturation))])); };

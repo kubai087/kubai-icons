@@ -13,7 +13,7 @@ const toRgb = ([L, c, h]) => {
 };
 /** The colour with the chroma asked for, or the most a screen can show at this lightness and hue. */
 export function toHex([L, c, h]) {
-  const fits = (k) => toRgb([L, k, h]).every((x) => x > -.0005 && x < 1.0005); let k = c;
+  const fits = (k) => shown([L, k, h]); let k = c;
   if (!fits(c)) { let a = 0, b = c; for (let i = 0; i < 18; i++) { const m = (a + b) / 2; fits(m) ? a = m : b = m; } k = a; }
   return '#' + toRgb([L, k, h]).map((v) => Math.round(Math.max(0, Math.min(1, gamma(Math.max(0, v)))) * 255).toString(16).padStart(2, '0')).join('').toUpperCase();
 }
@@ -37,6 +37,27 @@ export function sweep(hex = INK) {
 export const accent = (hex) => { const [, c, h] = toLch(hex), at = (L, k) => toHex([L, Math.min(c, k), h]); return { tones: [at(.99, .012), at(.97, .032), at(.97, .032), at(.94, .06)], mark: at(.81, .1), block: at(.89, .085), lit: at(.86, .14) }; };
 /** How red a colour is, from 0 to 1. */
 export const redness = (hex) => { const [, c, h] = toLch(hex), d = ((h * 180 / Math.PI + 540 - 27) % 360) - 180; return Math.max(0, 1 - Math.abs(d) / 24) * Math.min(1, c / .15); };
+const levels = new Map(), cusps = new Map();
+const shown = (lch) => toRgb(lch).every((x) => x > -.0005 && x < 1.0005);
+/** The most colour a lightness and a hue can have on a screen. */
+const most = (L, h) => { let lo = 0, hi = .4; for (let i = 0; i < 14; i++) { const c = (lo + hi) / 2; if (shown([L, c, h])) lo = c; else hi = c; } return lo; };
+/** The lightness at which a hue has the most colour. */
+const cusp = (h) => { const key = Math.round(h * 100); if (!cusps.has(key)) { let best = [0, 0]; for (let L = .4; L < .98; L += .02) { const c = most(L, h); if (c > best[1]) best = [L, c]; } cusps.set(key, best[0]); } return cusps.get(key); };
+/** A colour `up` stronger, 0 to .5. Most colours already have about all a screen can show at their lightness, so each also moves to where its hue has more: a pale one gives up some of its white, and a deep one gets a little lighter, not so much that it glares. */
+const stronger = ([L, c, h], up) => {
+  const share = Math.max(0, Math.min(1, (c - .02) / .05)), off = L - cusp(h), at = L - 2 * up * share * (off > 0 ? Math.min(.11, .8 * off) : Math.max(-.03, .3 * off));
+  return [at, Math.max(c, Math.min(c * (1 + up * share), .97 * most(at, h))), h];
+};
+/** Artwork with its colours stronger or weaker. by: 1 as drawn, 0 without any colour, 1.5 the strongest. Greys that only lean to a colour stay as they are, so that they stay clean. */
+export function saturate(art, by = 1) {
+  if (by === 1) return art;
+  if (!levels.has(by)) levels.set(by, new Map()); const map = levels.get(by);
+  return art.replace(/#[\dA-F]{6}(?![\dA-F\w-])/gi, (hex) => {
+    const key = hex.toUpperCase();
+    if (!map.has(key)) { const [L, c, h] = toLch(key); map.set(key, toHex(by < 1 ? [L, c * by, h] : stronger([L, c, h], by - 1))); }
+    return map.get(key);
+  });
+}
 /** A function that moves the shades of one blue over to another main colour and leaves every other colour. */
 export function mover(from, span) {
   const F = toLch(from), deg = (h) => ((h * 180 / Math.PI) + 360) % 360, maps = new Map();
